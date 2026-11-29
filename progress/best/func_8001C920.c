@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK guMtxIdent(M2C_UNK *);                      /* extern */
+void guMtxIdent(M2C_UNK *);                      /* extern */
 extern M2C_UNK D_66DB0;
 extern M2C_UNK D_66E00;
 extern s16 D_80066DB4;
@@ -53,8 +53,8 @@ s32 func_8001C920(void) {
     D_8011B8EC = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, M2C_UNK **, 4) = &D_66E00;
     D_8011B8EC = temp_v0_2 + 0x10;
-    D_8011B8EC = temp_v0_2 + 0x18;
     M2C_FIELD(temp_v0_2, s32 *, 0x14) = 0x200000;
+    D_8011B8EC = temp_v0_2 + 0x18;
     D_8011B8EC = temp_v0_2 + 0x20;
     M2C_FIELD(temp_v0_2, s32 *, 0x18) = 0xD7000000;
     D_8011B8EC = temp_v0_2 + 0x28;
@@ -65,10 +65,10 @@ s32 func_8001C920(void) {
     D_8011B8EC = temp_v0_2 + 0x48;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xDA380003;
     M2C_FIELD(temp_v0_2, s32 *, 8) = 0xD9FFFBFF;
-    M2C_FIELD(temp_v0_2, s32 *, 0xC) = 0;
     M2C_FIELD(temp_v0_2, s32 *, 0x10) = 0xD9FFFFFF;
     M2C_FIELD(temp_v0_2, s32 *, 0x1C) = 0x80008000;
     M2C_FIELD(temp_v0_2, s32 *, 0x20) = 0xE3000A01;
+    M2C_FIELD(temp_v0_2, s32 *, 0xC) = 0;
     M2C_FIELD(temp_v0_2, s32 *, 0x24) = 0;
     M2C_FIELD(temp_v0_2, s32 *, 0x28) = 0xFCFFFFFF;
     M2C_FIELD(temp_v0_2, s32 *, 0x2C) = 0xFFFE793C;

@@ -33,8 +33,8 @@ void func_800055BC(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     if (D_8011F7D8 & 4) {
         var_s1 = 0;
         if (arg4 != 0) {
-            temp_fs0 = D_80063B80;
-            do {
+            
+            do { do { temp_fs0 = D_80063B80; } while (0);
                 temp_s0 = func_8001FDBC(0x1FF, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
                 temp_fv0 = (f32) func_80020578(0x384, 0x44C) / 100.0f;
                 M2C_FIELD(temp_s0, f32 *, 0xA4) = arg1;

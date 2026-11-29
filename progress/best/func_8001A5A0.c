@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,15 +14,16 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_8001A740(f32 *); /* matched callee */
-f32 func_800242EC(s32);                             /* extern */
-M2C_UNK func_8002432C(void *, f32 *);               /* extern */
+void func_8001A740();
+f32 func_800242EC();
+s32 func_8002432C();
 f64 func_800536D0(f64, f64);                        /* extern */
 
 void func_8001A5A0(void *arg0) {
     f32 sp10[3];
-    f32 *var_v1;
+    char *var_v1;
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv1;
@@ -42,9 +42,9 @@ void func_8001A5A0(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x178) < temp_fv1) {
         func_8002432C(arg0 + 0xA0, sp10);
         M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (sp10[0] * M2C_FIELD(arg0, f32 *, 0x178));
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (sp10[1] * M2C_FIELD(arg0, f32 *, 0x178));
+        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0x178) * sp10[1]);
         M2C_FIELD(arg0, f32 *, 0x180) = (f32) M2C_FIELD(arg0, f32 *, 0x178);
-        M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (sp10[2] * M2C_FIELD(arg0, f32 *, 0x178));
+        do { do { do { M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (sp10[2] * M2C_FIELD(arg0, f32 *, 0x178)); } while (0); } while (0); } while (0);
         goto block_7;
     }
     var_v1 = arg0 + 0xAC;
@@ -58,7 +58,7 @@ block_7:
     }
     var_a0 = 0;
     do {
-        var_fv1 = *var_v1;
+        var_fv1 = *(f32 *)var_v1;
         if (var_fv1 < 0.0f) {
             var_fv1 = -var_fv1;
         }
@@ -68,10 +68,10 @@ block_7:
         } else if (var_fv1 < 0.0017453291f) {
             var_fv1 = 0.0f;
         }
-        if (*var_v1 < 0.0f) {
+        if (*(f32 *)var_v1 < 0.0f) {
             var_fv1 = -var_fv1;
         }
-        *var_v1 = var_fv1;
+        *(f32 *)var_v1 = var_fv1;
         var_a0 += 1;
         var_v1 += 4;
     } while (var_a0 < 3U);

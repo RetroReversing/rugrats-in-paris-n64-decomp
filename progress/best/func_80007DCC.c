@@ -26,7 +26,7 @@ void func_80007DCC(s32 arg0, void *arg1_in) {
     f32 temp_load_1;
     f32 temp_load_2;
     f32 __repair_pin_0 = 6.283185f;
-    u16 unset_v0;
+    s32 unset_v0;
     s32 var_s2;
     u16 temp_a0;
     void *temp_v0;
@@ -42,10 +42,10 @@ void func_80007DCC(s32 arg0, void *arg1_in) {
             if (temp_v0 != NULL) {
                 M2C_FIELD(temp_v0, f32 *, 0xE4) = 0.6f;
                 M2C_FIELD(temp_v0, f32 *, 0xE0) = 0.6f;
-                temp_load_1 = M2C_FIELD(arg1, f32 *, 0);
+                { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); temp_load_1 = M2C_FIELD(__fence_arg1, f32 *, 0); }
                 M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) temp_load_1;
-                M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg1, f32 *, 4);
-                temp_load_2 = M2C_FIELD(arg1, f32 *, 8);
+                { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(__fence_arg1, f32 *, 4); }
+                { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); temp_load_2 = M2C_FIELD(__fence_arg1, f32 *, 8); }
                 M2C_FIELD(temp_v0, s8 *, 0x10C) = 0;
                 do { M2C_FIELD(temp_v0, f32 *, 0xE8) = 0.34906584f;
                 M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) temp_load_2;
@@ -54,9 +54,9 @@ void func_80007DCC(s32 arg0, void *arg1_in) {
                 M2C_FIELD(unset_v0, f32 *, 4) = 0.0f;
                 M2C_FIELD(unset_v0, s16 *, 0x14) = 0;
                 *(s32 *)unset_v0 = ((__repair_pin_0 = 6.283185f) / (f32) temp_a0) * (f32) (var_s2 & 0xFFFF);
-                M2C_FIELD(unset_v0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 0);
-                M2C_FIELD(unset_v0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 4);
-                do { do { M2C_FIELD(unset_v0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 8); } while (0); } while (0); } while (0);
+                { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); M2C_FIELD(unset_v0, f32 *, 8) = (f32) M2C_FIELD(__fence_arg1, f32 *, 0); }
+                { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); M2C_FIELD(unset_v0, f32 *, 0xC) = (f32) M2C_FIELD(__fence_arg1, f32 *, 4); }
+                do { do { { void *__fence_arg1; do { __fence_arg1 = arg1; } while (0); M2C_FIELD(unset_v0, f32 *, 0x10) = (f32) M2C_FIELD(__fence_arg1, f32 *, 8); } } while (0); } while (0); } while (0);
                 M2C_FIELD(temp_v0, M2C_UNK **, 0x90) = &func_80007C20;
             }
             var_s2 += 1;

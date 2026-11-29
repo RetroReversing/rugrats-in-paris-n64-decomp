@@ -47,7 +47,7 @@ void func_8002ABF0(void) {
     s32 temp_v0;
     u32 temp_v1;
     u32 temp_v1_2;
-    u32 temp_v1_3;
+    
     u64 temp_ret_2;
     u64 temp_v0_2;
 
@@ -61,15 +61,16 @@ void func_8002ABF0(void) {
     temp_v1 = (u32) (u64) temp_ret;
     D_80112390 = temp_v0;
     D_80112394 = temp_v1;
-    temp_v1_2 = temp_v1 - D_800C0D94;
-    temp_ret_2 = func_80055B50((((temp_v0 - D_800C0D90) - (temp_v1 < (u32) D_800C0D94)) << 6) | (temp_v1_2 >> 0x1A), temp_v1_2 << 6, 0, 0xBB8);
+    temp_ret_2 = func_80055B50((((temp_v0 - D_800C0D90) - (temp_v1 < (u32) D_800C0D94)) << 6) | ((temp_v1_2 = temp_v1 - D_800C0D94) >> 0x1A), temp_v1_2 << 6, 0, 0xBB8);
     temp_v0_2 = temp_ret_2;
-    temp_v1_3 = (u32) temp_ret_2;
-    if (func_80055770(temp_v0_2, temp_v1_3, 0, 0) > 0) {
-        var_fv1 = func_80055EC0(temp_v0_2, temp_v1_3);
+    temp_v1_2 = (u32) temp_ret_2;
+    if (func_80055770(temp_v0_2, temp_v1_2, 0, 0) > 0) {
+        var_fv1 = func_80055EC0(temp_v0_2, temp_v1_2);
     } else {
-        temp_a2 = temp_v0_2 << 0x1F;
-        var_fv1 = 2.0f * func_80055EC0((temp_v0_2 & 0) | (temp_v0_2 >> 1), (temp_v1_3 & 1) | ((temp_v1_3 >> 1) | temp_a2), temp_a2);
+  u32 temp;
+        do { temp_a2 = temp_v0_2 << 0x1F; } while (0);
+        temp = (temp_v1_2 & 1) | ((temp_v1_2 >> 1) | temp_a2);
+        var_fv1 = 2.0f * func_80055EC0((temp_v0_2 & 0) | (temp_v0_2 >> 1), temp);
     }
     D_8011FC68 = 1000000.0f / var_fv1;
     if (D_800606ED != 0) {
@@ -80,6 +81,8 @@ void func_8002ABF0(void) {
     }
     osViSwapBuffer(*(&D_8011F9C0 + D_800606D4 * 2));
     D_800606D8 = D_800606D4;
-    D_800606D4 = -1;
-    func_8002A8D4();
+    do {
+        D_800606D4 = -1;
+        func_8002A8D4();
+    } while (0);
 }

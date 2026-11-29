@@ -34,7 +34,6 @@ s32 func_8001B638(s32 *arg0) {
     M2C_UNK var_s2;
     s32 var_s0;
     s32 var_v0;
-    u32 temp_v0;
     u32 temp_v0_2;
 
     var_s0 = 0;
@@ -44,27 +43,7 @@ s32 func_8001B638(s32 *arg0) {
     }
     if ((D_800C1E28 != 0) || (var_v0 = func_8001B52C(0), (var_v0 == 0))) {
 loop_4:
-        if (var_s0 != 0) {
-            if (var_s0 != 1) {
-                goto loop_4;
-            }
-            temp_v0 = func_80028ADC(&D_800C0600, sp18, arg0, 0x200);
-            switch (temp_v0) {                      /* switch 2 */
-case 3: goto switch_2_3;
-case 4: goto switch_2_4;
-case 5: goto switch_2_5;
-default: goto switch_2_default;
-            case 0:                                 /* switch 2 */
-                return -(func_8001BC8C(arg0) != M2C_FIELD(arg0, s32 *, 8)) & 6;
-            case 2:                                 /* switch 2 */
-                if (func_8001BD04() & 0xFF) {
-                    return 0xA;
-                }
-                goto block_19;
-            case 6:                                 /* switch 2 */
-                return 6;
-            }
-        } else {
+        if (var_s0 == 0) {
             temp_v0_2 = func_800289B8(&D_800C0600, 0x3738, var_s2, &D_8005E2D0, &D_8005E2E0, &sp18);
             switch (temp_v0_2) {                    /* switch 1 */
             case 0:                                 /* switch 1 */
@@ -72,9 +51,9 @@ default: goto switch_2_default;
                 goto loop_4;
             case 2:                                 /* switch 1 */
                 if (func_8001BD04() & 0xFF) {
-                    return 0xA;
+                    { long long phantom_wide = sp18; }
+                    goto __shared_return_10;
                 }
-block_19:
                 var_v0 = 7;
                 if (func_8001BD24() & 0xFF) {
                     return 0xB;
@@ -95,6 +74,33 @@ switch_2_default:
                 var_v0 = 1;
                 /* Duplicate return node #25. Try simplifying control flow for better match */
                 return var_v0;
+            }
+        } else {
+      u32 temp_v0;
+            if (var_s0 != 1) {
+                goto loop_4;
+            }
+            temp_v0 = func_80028ADC(&D_800C0600, sp18, arg0, 0x200);
+            switch (temp_v0) {                      /* switch 2 */
+case 3: goto switch_2_3;
+case 4: goto switch_2_4;
+case 5: goto switch_2_5;
+default: goto switch_2_default;
+            case 0:                                 /* switch 2 */
+                return -(func_8001BC8C(arg0) != M2C_FIELD(arg0, s32 *, 8)) & 6;
+            case 2:                                 /* switch 2 */
+                if (func_8001BD04() & 0xFF) {
+                    __shared_return_10:
+    return 0xA;
+                }
+                var_v0 = 7;
+                if (func_8001BD24() & 0xFF) {
+                    return 0xB;
+                }
+                /* Duplicate return node #25. Try simplifying control flow for better match */
+                return var_v0;
+            case 6:                                 /* switch 2 */
+                return 6;
             }
         }
     } else {

@@ -28,7 +28,23 @@ void func_8000C190(s32 arg0, void *arg1) {
     s32 temp_v1;
 
     temp_v1 = M2C_FIELD(arg1, s32 *, 0xC);
-    if (!(temp_v1 & 0x2000)) {
+    if (temp_v1 & 0x2000) {
+        temp_fv0_3 = D_8011BD84 - 1.5707963f;
+        D_8011BD84 = temp_fv0_3;
+        if (temp_fv0_3 > 3.1415925f) {
+            do {
+                temp_fv0_4 = D_8011BD84 - 6.283185f;
+                D_8011BD84 = temp_fv0_4;
+            } while (temp_fv0_4 > 3.1415925f);
+        }
+        var_fv0_2 = D_8011BD84;
+        if (var_fv0_2 <= -3.1415925f) {
+            do {
+                var_fv0_2 += 6.283185f;
+                do { D_8011BD84 = var_fv0_2; } while (0);
+            } while (var_fv0_2 <= -3.1415925f);
+        }
+    } else {
         if (temp_v1 & 0x8000) {
             temp_fv0 = D_8011BD84 + 1.5707963f;
             D_8011BD84 = temp_fv0;
@@ -42,25 +58,9 @@ void func_8000C190(s32 arg0, void *arg1) {
             if (var_fv0 <= -3.1415925f) {
                 do {
                     var_fv0 += 6.283185f;
-                    D_8011BD84 = var_fv0;
+                    do { D_8011BD84 = var_fv0; } while (0);
                 } while (var_fv0 <= -3.1415925f);
             }
-        }
-    } else {
-        temp_fv0_3 = D_8011BD84 - 1.5707963f;
-        D_8011BD84 = temp_fv0_3;
-        if (temp_fv0_3 > 3.1415925f) {
-            do {
-                temp_fv0_4 = D_8011BD84 - 6.283185f;
-                D_8011BD84 = temp_fv0_4;
-            } while (temp_fv0_4 > 3.1415925f);
-        }
-        var_fv0_2 = D_8011BD84;
-        if (var_fv0_2 <= -3.1415925f) {
-            do {
-                var_fv0_2 += 6.283185f;
-                D_8011BD84 = var_fv0_2;
-            } while (var_fv0_2 <= -3.1415925f);
         }
     }
 }

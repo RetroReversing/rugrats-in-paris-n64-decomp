@@ -36,8 +36,8 @@ void func_80012AEC(void) {
     s32 var_s0_3;
 
     if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        var_s0 = 0;
         func_80021F10(0xFE02, 0x1D00002E, 31.0f, 29.0f, 0);
+        var_s0 = 0;
         func_80021F10(0xFE0B, 0x1D00002F, 127.0f, 41.0f, 0);
         func_80021F10(0xFE0C, 0x1D000030, 166.0f, 41.0f, 0);
         func_80021F10(0xFE0D, 0x1D000031, 214.0f, 41.0f, 0);
@@ -49,8 +49,8 @@ void func_80012AEC(void) {
             var_s0 += 1;
             var_a0 = var_s0 + 0xFE0B;
         } while ((u32) (var_s0 & 0xFFFF) < 4U);
-        var_s0_2 = 0xFE15;
         func_8001290C(var_a0);
+        var_s0_2 = 0xFE15;
         do {
             func_80021F90(var_s0_2 & 0xFFFF, &func_8000B0D0);
             var_s0_2 += 1;
