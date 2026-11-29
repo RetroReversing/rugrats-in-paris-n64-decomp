@@ -93252,6 +93252,92 @@
    "vram": 2148778912,
    "unit": "local_source_1129576400403",
    "mode": "rom"
+  },
+  "dequantizeSpectralSlot": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "8f2a423e686d4ed4a4b860fec5729ba222eec0b9d277d7f249bc462f047738a4",
+   "recorded_at": 1795986897.763391,
+   "attempt_id": 1129576414729,
+   "source_sha256": "a9103e9a1e7d00bc9a16f3e38b20fdb5eb5c1b6014ef1d48f76067b7270666ba",
+   "header_sha256": "6c59d89c431ceec97475743272d9fb3da672d4e63c2970cbf5760ec968d0e74e",
+   "context_version": 309,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-G",
+     "0"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "11c6e743eb8507a0abef4a8df2d6e14c3af1e9f2baaea10ad200c8b3ecf57c8c",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-G",
+      "0"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-G",
+     "0",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "exact_header_6c59d89c431ceec9",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "6c59d89c431ceec97475743272d9fb3da672d4e63c2970cbf5760ec968d0e74e"
+   },
+   "target_sha256": "8da53d8dd65a732dcd038bf5f12a15036057d4b9edb13b518dac0b9f0b5f19b2",
+   "relocations_sha256": "323d7e5c30d79b9c4915b3782e3fd4ce3053657fe8b2632a891fc08be61f7b13",
+   "vram": 2147697712,
+   "unit": "exact_header_6c59d89c431ceec9",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -94330,12 +94416,14 @@
   "eca3a7899f9fc1b624b2a504a527fd35df54b9f420204d7dffe21fe4b91d8534": "/* identical to func_80134BA0 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8001DD24(M2C_UNK, M2C_UNK);            /* extern */\nextern s8 D_8011F939;\n\ns32 func_80134B68(void) {\n    M2C_UNK var_a0;\n\n    if (D_8011F939 == 0x14)\n    {\n      func_8001DD24(0xA, 0x64);\n    }\n    else\n    {\n      func_8001DD24(9, 0x64);\n    }\n    return 0;\n}\n",
   "240034081cfeac42d2b763a995922a8e31fa208616597699b30ebf4213cb5da9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8001DD24(M2C_UNK, M2C_UNK);            /* extern */\nextern s8 D_8011F939;\n\ns32 func_80134BA0(void) {\n    M2C_UNK var_a0;\n\n    if (D_8011F939 == 0x14)\n    {\n      func_8001DD24(0xA, 0x64);\n    }\n    else\n    {\n      func_8001DD24(9, 0x64);\n    }\n    return 0;\n}\n",
   "7e59b14fed5238c0d432cc760d0c10427dc7a74c829ecb6f0fa2bcee3b6645e1": "/* identical to func_80003130 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid func_80139350(void) {\n\n}\n",
-  "5541b562637c2a258e6c72b8475726ebc06f18e5827742aa5ed898f4e21cf6a7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8000BED0(s32);                         /* extern */\n\nvoid func_8013C3A0(void *arg0) {\n    func_8000BED0(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), s32 *, 4));\n}"
+  "5541b562637c2a258e6c72b8475726ebc06f18e5827742aa5ed898f4e21cf6a7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8000BED0(s32);                         /* extern */\n\nvoid func_8013C3A0(void *arg0) {\n    func_8000BED0(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x24), s32 *, 4));\n}",
+  "a9103e9a1e7d00bc9a16f3e38b20fdb5eb5c1b6014ef1d48f76067b7270666ba": "void dequantizeSpectralSlot(GsmState *state, s16 *coded, s16 *samples, s16 *output) {\n    s16 *decoded;\n\n    decoded = state->larpp[state->phase];\n\n    decoded[0] = ((((s32)(coded[0] - 32) << 10) * 13107 + 16384) >> 15) << 1;\n    decoded[1] = ((((s32)(coded[1] - 32) << 10) * 13107 + 16384) >> 15) << 1;\n    decoded[2] = ((((s32)(coded[2] - 16) << 10) * 13107 - 4096 * 13107 + 16384) >> 15) << 1;\n    decoded[3] = ((((s32)(coded[3] - 16) << 10) * 13107 + 5120 * 13107 + 16384) >> 15) << 1;\n    decoded[4] = ((((s32)(coded[4] - 8) << 10) * 19223 - 188 * 19223 + 16384) >> 15) << 1;\n    decoded[5] = ((((s32)(coded[5] - 8) << 10) * 17476 + 3584 * 17476 + 16384) >> 15) << 1;\n    decoded[6] = ((((s32)(coded[6] - 4) << 10) * 31454 + 682 * 31454 + 16384) >> 15) << 1;\n    decoded[7] = ((((s32)(coded[7] - 4) << 10) * 29708 + 2288 * 29708 + 16384) >> 15) << 1;\n\n    func_80035C14(state, samples, output);\n    state->phase ^= 1;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
   "a9c510078a7258fe25612fe48e7a3c93cd5ecaf1eeff52be0de16403e0abe185": "typedef unsigned char u8;\ntypedef unsigned short u16;\ntypedef signed int s32;\nextern u16 D_80037758;\nextern u16 D_80037754;\nextern void func_80028B10(void);\nextern s32 func_8002C0B0(void);\nextern void func_80028260(void *, s32, void (*)(void *), void *, void *, s32);\nextern void func_80034C90(void *);\nextern s32 D_80000300;\nextern u8 D_80057BD0[];\nextern u8 D_80059D80[];\nvoid func_80001124(void *arg0) ;",
   "81c443f5f05200383a246be3aa9c79c4c9a2ca528ad8a34648fc3b66c8c07f21": "/* context.h for TWINE: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Observed in the exact-matched slot update at 0x8011B460. */\ntypedef struct { u8 pad0[0x10]; u8 flags; } TwineSlotEventState;\ntypedef struct {\n    u8 pad0[0xB4];\n    TwineSlotEventState *event;\n    u8 padB8[0xCA];\n    s8 index;\n} TwineSlotEventActor;\n\n/* Field offsets verified in func_800969B4. */\ntypedef struct {\n    s8 active;\n    u8 pad;\n    u8 code;\n    u8 bank;\n    u16 volume;\n    u8 rest[12];\n} TwineAudioChannel;\n\ntypedef struct {\n    u8 pad[0xC2];\n    TwineAudioChannel channel[10];\n} TwineAudioChannelBank;\n\n/* Fields used by the type-0x46 object query at 0x8003D848. */\ntypedef struct { f32 x, y, z; } TwineProbeVector;\ntypedef struct {\n    u8 pad0[0x18];\n    f32 minX, maxX, minY, maxY, minZ, maxZ;\n} TwineProbeBounds;\ntypedef struct TwineProbeObject {\n    u8 pad0[0x10];\n    struct TwineProbeObject *next;\n    struct TwineProbeObject *attachedNext;\n    struct TwineProbeObject *attachedTo;\n    u8 pad1C[4];\n    u8 *hostData;\n    u8 pad24[4];\n    f32 groundY;\n    u8 pad2C[0x10];\n    TwineProbeBounds *bounds;\n    f32 center[3];\n    f32 distance;\n    u8 pad50[8];\n    u16 type;\n} TwineProbeObject;\n\ns32 create_centered_sprite(s32 assetId, s32 frameIndex);\n\nvoid spherical_to_cartesian(f32 *out, f32 radius, f32 yaw, f32 pitch);\n\ns32 soundQueueInsert(void *object, f32 sortKey, f32 value0, f32 value1, f32 value2, f32 value3);\n\nvoid updateMenuState(void);\n\nvoid func_80087A80(void);\n\nvoid func_8008C3D8(s32 index, u16 *data);\n\nvoid func_800081C4(s32 fill);\n\nf32 randomFloatScaled(f32 scale);\nf32 randomFloatMinusOffset(f32 scale, f32 offset);\n\ns32 func_800819EC(s32 bank, s32 index);\ns32 seqReadIndirectVar(void *arg0, s32 arg1);\n\nextern char D_800D2D44[];\n\ntypedef s32 (*TwineDisplayUpdateCallback)(u32, u32, u32, u32, void *);\n\nvoid mat3_mul(const f32 a[3][3], const f32 b[3][3], f32 out[3][3]);\n\nvoid playRandomMarkerSoundForActor(f32 *);\n\ns32 testRayCapsulePart(void *, void *, void *, void *, void *, void *, f32, f32);\n\nextern f64 D_800D66C0;\nextern f32 D_800CEE98[6];\nextern s32 gBurstParticleOffsets[18];\n\n/* Bounds face rejection for a segment, with a separate Y margin. */\ns32 segmentPassesBoundsRejection(void *bounds, void *start, void *end, f32 yMargin);\n\nvoid cameraUpdateProjection(void *arg0, f32 arg1);\n\n/* Sprite rectangle setup; verified from exact-matched setViewportRect. */\nvoid setViewportRect(void *sprite, f32 x, f32 y, f32 width, f32 height, f32 scaleX, f32 scaleY);\n\nextern void *jtbl_8011EF48[11];\n\n/* RSP task message posted to the SP event queue: type 1 = start task, 2 = yield, 0x81 = RSP done. */\ntypedef struct {\n    u8 type;\n    u8 pad[3];\n    s32 task;\n} RspMsg;\n\nextern void *jtbl_8011EF48[11];\n\n/* Probe actor layout. */\ntypedef struct ProbeActor {\n    u8 pad0[0x24];\n    f32 pos[3];\n    f32 pos2[3];\n    u8 pad1[0x58 - 0x3C];\n    s32 flags;\n    u8 pad2[0x7B - 0x5C];\n    u8 probeIndex;\n} ProbeActor;\n\n/* Track marker object (updateTrackMarkerTrigger): pos at 0x24, trigger data pointer at 0x6C, mode at 0x78. */\ntypedef struct TrackMarkerTrigger {\n    f32 scale;        /* 0x00 */\n    s16 timer;        /* 0x04 */\n    u16 sfxId;        /* 0x06 */\n    u8 trackIndex;    /* 0x08 index into gTrackMarkerDone */\n    u8 expectedState; /* 0x09 */\n    u8 soundParam;    /* 0x0A */\n    u8 doneFlagIndex; /* 0x0B */\n    u8 notifyFlag;    /* 0x0C */\n    u8 useAltSpawn;   /* 0x0D */\n} TrackMarkerTrigger;\n\ntypedef struct TrackMarker {\n    u8 pad0[0x24];\n    f32 pos[3];       /* 0x24 */\n    u8 pad1[0x60 - 0x30];\n    s32 flags;        /* 0x60 */\n    u8 pad2[0x6C - 0x64];\n    TrackMarkerTrigger *trigger; /* 0x6C */\n    u8 pad3[0x78 - 0x70];\n    u16 mode;         /* 0x78 */\n} TrackMarker;\n",
-  "a89d503091fbadbabcc05549132723a627f4f2a22f06eaaa0c98b1fd2285d0ba": "typedef unsigned short\t\t\tu16;\ntypedef unsigned long\t\t\tu32;\ntypedef long\t\t\t\ts32;"
+  "a89d503091fbadbabcc05549132723a627f4f2a22f06eaaa0c98b1fd2285d0ba": "typedef unsigned short\t\t\tu16;\ntypedef unsigned long\t\t\tu32;\ntypedef long\t\t\t\ts32;",
+  "6c59d89c431ceec97475743272d9fb3da672d4e63c2970cbf5760ec968d0e74e": "/* decompdecomp donor translation unit v1 */\n\ntypedef unsigned char u8;\ntypedef short s16;\ntypedef int s32;\n\ntypedef struct GsmState {\n    u8 pad_000[0x168];\n    s16 larpp[2][8];\n    s16 phase;\n} GsmState;\n\nextern void func_80035C14(GsmState *state, s16 *samples, s16 *output);\n\n"
  }
 }

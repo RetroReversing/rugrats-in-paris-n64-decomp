@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795986588.836562,
- "revision": 1174,
+ "saved_at": 1795986904.2699761,
+ "revision": 1178,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -6174,6 +6174,21 @@
     "-O2",
     "-g"
    ]
+  },
+  "217136:2147697712": {
+   "function": "dequantizeSpectralSlot",
+   "vram": 2147697712,
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips2",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul",
+    "-G",
+    "0"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -6487,7 +6502,8 @@
   "local_source_1129576400374": "common_local_source_1129576400374.h",
   "local_source_1129576400377": "common_local_source_1129576400377.h",
   "local_source_1129576400381": "common_local_source_1129576400381.h",
-  "local_source_1129576400403": "common_local_source_1129576400403.h"
+  "local_source_1129576400403": "common_local_source_1129576400403.h",
+  "exact_header_6c59d89c431ceec9": "common_exact_header_6c59d89c431ceec9.h"
  },
  "functions": {
   "func_80000460": {
@@ -11507,8 +11523,8 @@
   },
   "dequantizeSpectralSlot": {
    "vram": 2147697712,
-   "best_score": 10654,
-   "best_by": "autopilot-named-donors"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "decodeAudioSubframes": {
    "vram": 2147698216,
