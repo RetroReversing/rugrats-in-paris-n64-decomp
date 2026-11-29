@@ -1,0 +1,107 @@
+name: Rugrats In Paris (North America)
+sha1: 7a80199973c42b08490da1f6255b5f17569ba15e
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: rugratsinparis
+  target_path: baserom.z64
+  elf_path: build/rugratsinparis.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: rugratsinparis.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - - 4096
+    - hasm
+- name: main
+  type: code
+  start: 4192
+  vram: 2147484768
+  follows_vram: entry
+  bss_size: 757824
+  subsegments:
+  - - 4192
+    - c
+    - main
+  - - 222604
+    - rodata
+    - main_data_3658C
+  - - 222612
+    - c
+    - main_text_36594
+  - - 222792
+    - rodata
+    - main_data_36648
+  - - 222800
+    - c
+    - main_text_36650
+  - - 355728
+    - rodata
+    - main_data_56D90
+  - - 355808
+    - data
+  - type: bss
+    vram: 2147904864
+- type: bin
+  start: 424288
+  follows_vram: main
+- name: code_8010C1B0
+  type: code
+  start: 478800
+  vram: 2148581808
+  subsegments:
+  - - 478800
+    - c
+    - code_8010C1B0
+- type: bin
+  start: 517488
+- name: code_80117FA8
+  type: code
+  start: 527432
+  vram: 2148630440
+  subsegments:
+  - - 527432
+    - c
+    - code_80117FA8
+- name: code_80124E10
+  type: code
+  start: 580272
+  vram: 2148683280
+  subsegments:
+  - - 580272
+    - c
+    - code_80124E10
+  - - 656864
+    - rodata
+    - code_80124E10_data_A05E0
+  - - 656944
+    - c
+    - code_80124E10_text_A0630
+- type: bin
+  start: 675952
+- - 16777216
