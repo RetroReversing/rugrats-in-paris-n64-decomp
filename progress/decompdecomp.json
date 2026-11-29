@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795986904.2699761,
- "revision": 1178,
+ "saved_at": 1795986928.5821,
+ "revision": 1179,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -6189,6 +6189,21 @@
     "0"
    ],
    "timeout": 20
+  },
+  "215888:2147696464": {
+   "function": "initAudioStreamState",
+   "vram": 2147696464,
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips2",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul",
+    "-G",
+    "0"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -6503,7 +6518,8 @@
   "local_source_1129576400377": "common_local_source_1129576400377.h",
   "local_source_1129576400381": "common_local_source_1129576400381.h",
   "local_source_1129576400403": "common_local_source_1129576400403.h",
-  "exact_header_6c59d89c431ceec9": "common_exact_header_6c59d89c431ceec9.h"
+  "exact_header_6c59d89c431ceec9": "common_exact_header_6c59d89c431ceec9.h",
+  "exact_header_3b018c606fcc802d": "common_exact_header_3b018c606fcc802d.h"
  },
  "functions": {
   "func_80000460": {
@@ -11498,8 +11514,8 @@
   },
   "initAudioStreamState": {
    "vram": 2147696464,
-   "best_score": 2328,
-   "best_by": "permuter"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "updateAudioStream": {
    "vram": 2147696660,
