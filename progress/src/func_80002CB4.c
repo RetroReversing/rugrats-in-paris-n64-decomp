@@ -36,7 +36,7 @@ extern s32 D_800606B4;
 extern M2C_UNK *D_80117818;
 extern s32 D_8011781C;
 extern s16 D_8011B8DA;
-extern s32 D_8011F7DC;
+extern struct { s32 value; } D_8011F7DC;
 extern u8 D_8011F810;
 extern u8 D_8011F811;
 extern M2C_UNK func_8000E800;
@@ -45,33 +45,39 @@ void func_80002CB4(void) {
     M2C_UNK *var_v0;
 
     func_800278F8(2);
-    if (D_8011F7DC & 0x80) {
+    if (D_8011F7DC.value & 0x80) {
         func_8001C2C0(0);
     }
     func_8002B548(256.0f);
     func_8000B7C8();
     D_800606B4 = 1;
-    D_8011F7DC = (D_8011F7DC | 2) & ~0x140;
+    D_8011F7DC.value = (D_8011F7DC.value | 2) & ~0x140;
     func_8001D734(-1);
     func_8000B528(0xBC);
     func_8000B528(0xBB);
-    if (D_8011F7DC & 0x80) {
+    if (D_8011F7DC.value & 0x80) {
         if (D_8011B8DA >= 0) {
-            var_v0 = &D_8005D128;
+          M2C_UNK *var_v0_1;
+            var_v0_1 = &D_8005D128;
+          D_80117818 = var_v0_1;
         } else {
-            var_v0 = &D_8005D210;
+          M2C_UNK *var_v0_2;
+            var_v0_2 = &D_8005D210;
+          D_80117818 = var_v0_2;
         }
     } else {
-        var_v0 = &D_8005D8DC;
+      M2C_UNK *var_v0_3;
+        var_v0_3 = &D_8005D8DC;
+      D_80117818 = var_v0_3;
     }
-    D_80117818 = var_v0;
+    
     D_8011781C = 0;
 loop_8:
     if (func_8001C35C() & 0xFF) {
         func_800278F8(1);
         goto loop_8;
     }
-    D_8011F7DC &= ~0x200;
+    D_8011F7DC.value &= ~0x200;
     func_8002C9A4();
     func_8002A448(0, 0, 0);
     func_8001DADC((s16) D_8011F811);
