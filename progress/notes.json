@@ -6051,14 +6051,6 @@
   "score_after": 1970
  },
  {
-  "function": "func_800055BC",
-  "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986084.480242,
-  "score_before": 1240,
-  "score_after": 270
- },
- {
   "function": "func_800167B8",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -6178,5 +6170,21 @@
   "score_before": 15938,
   "score_after": 16028,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:6d92ef86e26f6bf0991b3b779d7949915ea89fdacda02497e462e43f5ffaa52a"
+ },
+ {
+  "function": "func_800055BC",
+  "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986084.480242,
+  "score_before": 1240,
+  "score_after": 270
+ },
+ {
+  "function": "func_800055BC",
+  "text": "Profile probe: this saved C scores 120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795987053.206877,
+  "score_before": 1090,
+  "score_after": 120
  }
 ]
