@@ -17,14 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80000D70(void *arg0, s32 **arg1) {
+    s32 key_copy;
+    s32 __cursor_val;
     s32 key;
     s32 *temp_v0;
 
-    key = M2C_FIELD(arg0, s32 *, 0x10);
-    do {
-    temp_v0 = *arg1;
-    *arg1 = (s8 *) temp_v0 + 4;
-    *arg1 = (*temp_v0 * 4) + key;
+    do { temp_v0 = *arg1;
+    __cursor_val = *temp_v0;
+    *arg1 = (s8 *) temp_v0 + 4; key_copy = M2C_FIELD(arg0, s32 *, 0x10); } while (0);
+  do {
+    *arg1 = (key = key_copy) + (__cursor_val * 4);
     } while (0);
     return 0;
 }
