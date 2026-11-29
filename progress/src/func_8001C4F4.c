@@ -32,7 +32,6 @@ extern M2C_UNK func_8001CBC0;
 void func_8001C4F4(void) {
     s32 temp_s2;
     s32 temp_s5;
-    s32 temp_v0;
     s32 temp_v1;
     s32 var_a0;
 
@@ -59,13 +58,12 @@ void func_8001C4F4(void) {
             if (temp_v1 < 0) {
                 D_80066DFC = 0;
             }
-            temp_v0 = (((D_80066DFC * 0x140) / 240) + 1) & ~1;
-            D_80066DF8 = temp_v0;
-            if (temp_v0 >= 0x141) {
+            D_80066DF8 = (((D_80066DFC * 0x140) / 240) + 1) & ~1;
+            if (D_80066DF8 >= 0x141) {
                 D_80066DF8 = 0x140;
             }
-            D_80066DF4 = (s32) ((s32) 0xF0 - (s32) D_80066DFC) / 2;
             D_80066DF0 = (s32) ((s32) 0x140 - (s32) D_80066DF8) / 2;
+            D_80066DF4 = (s32) ((s32) 0xF0 - (s32) D_80066DFC) / 2;
         } while (D_80066DFC > 0);
     }
     func_800278F8(2);
