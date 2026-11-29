@@ -46,11 +46,12 @@ s32 func_8002A468(s32 arg0, s32 arg1, s32 arg2) {
     osCreateThread(D_80119698, 6, &func_8002B3D4, 0, D_800BDCB0, 0x58);
     osStartThread(D_80119698);
     func_80049F80(D_800606F4);
-    var_v0 = 0;
     if (func_80042710(0xAC44, arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, 0U, 0) == 0) {
         initDataBankBuffers(1);
         func_80049E74(0x7F, 0xFA, 1, 1);
         var_v0 = 1;
+    } else {
+        var_v0 = 0;
     }
     return var_v0;
 }
