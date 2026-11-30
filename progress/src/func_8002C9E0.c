@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *func_80026690();
 
-void func_8002C9E0(const void *arg0) {
+void *func_8002C9E0(const void *arg0) {
     s32 temp_t0;
     s32 var_v1;
     s32 var_v1_2;
@@ -65,4 +65,5 @@ if (var_s0 != temp_t0) goto __repair_rows;
     M2C_FIELD(temp_v0, u8 *, 0x3B) = 0xFF;
     M2C_FIELD(temp_v0, u8 *, 0x3C) = 0xFF;
     M2C_FIELD(temp_v0, u8 *, 0x3D) = 0xFF;
+    return temp_v0;
 }
