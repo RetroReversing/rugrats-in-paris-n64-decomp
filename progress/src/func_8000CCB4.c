@@ -33,7 +33,7 @@ void func_8000CCB4(void) {
 
 loop_1:
     if (func_8002C9C8() & 0xFF) {
-        temp_a0 = (s32)held_D_8011F7DC;
+        temp_a0 = *held_D_8011F7DC;
         do { if (!(temp_a0 & 0x100)) {
             temp_v1 = D_800C1DC4 - D_800BF248;
             D_800C1DC4 = temp_v1;
@@ -45,7 +45,7 @@ loop_1:
                         func_8001DD24(0x17, 0x50);
                     }
                 } else {
-                    D_8011F7DC = temp_a0 | 0x20;
+                    *held_D_8011F7DC = temp_a0 | 0x20;
                     func_8002798C();
                 }
                 D_800C1DC4 += 0x3C;
