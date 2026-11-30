@@ -5530,14 +5530,6 @@
   "score_after": 95
  },
  {
-  "function": "func_800172D0",
-  "text": "Profile probe: this saved C scores 1115 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795983179.809298,
-  "score_before": 1375,
-  "score_after": 1115
- },
- {
   "function": "func_80002CB4",
   "text": "Profile probe: this saved C scores 2817 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7706,5 +7698,13 @@
   "created_at": 1795998259.56669,
   "score_before": 3195,
   "score_after": 1225
+ },
+ {
+  "function": "func_800172D0",
+  "text": "Profile probe: this saved C scores 1115 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795983179.809298,
+  "score_before": 1375,
+  "score_after": 1115
  }
 ]
