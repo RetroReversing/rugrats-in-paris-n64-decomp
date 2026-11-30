@@ -101637,6 +101637,94 @@
    "vram": 2148582220,
    "unit": "local_source_1129576400345",
    "mode": "rom"
+  },
+  "func_80021AB0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "8f2a423e686d4ed4a4b860fec5729ba222eec0b9d277d7f249bc462f047738a4",
+   "recorded_at": 1796057602.2812319,
+   "attempt_id": 1129576420486,
+   "source_sha256": "ea3233ee4558b4b4c774d01fb59b3c7d0504532b5f5a3a7f41dc59b643dd2098",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 380,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399456",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "e6c95637c8f90ececbf935eeff56b64a52716859f74b836a95f683cb8a84ae4d",
+   "relocations_sha256": "c2eaa7f35a3dd8635f0673d6bdcd1d825a60aacd3e3936e2117476ca3f0064a7",
+   "vram": 2147621552,
+   "unit": "local_source_1129576399456",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -102811,7 +102899,8 @@
   "aeeaff19c4dad0482942676d47a8debf27065833abd44bffa3aac7321c197364": "typedef struct Tbl0B428 { s32 count; u32 *items[1]; } Tbl0B428;\nextern u8 D_8011BF08[];\nextern Tbl0B428 *func_80024844(void *, s32);\nextern void func_8002CAE4(u32 *, s32, s32);\nvoid func_8000B428(s32 arg0, s32 arg1, s32 arg2) {\n    Tbl0B428 *tbl = func_80024844(D_8011BF08, arg0);\n    s32 count = tbl->count;\n    u32 **p = tbl->items;\n    s32 i;\n    for (i = 0; i < count; i++) {\n        if (*p[i] & 0x100) {\n            *p[i] |= 2;\n        }\n        func_8002CAE4(p[i], arg1, arg2);\n    }\n}\n",
   "dee7347b4fab4bfbad11777dee0c7138be856b3190e00f012fe873609b45a970": "typedef struct Node276C0 { struct Node276C0 *next; struct Task276C0 *task; } Node276C0;\ntypedef struct Ctx276C0 { u8 data[0x60]; } Ctx276C0;\ntypedef struct Task276C0 { Node276C0 *node; Ctx276C0 *ctx; u8 pad[0x20]; } Task276C0;\nextern Node276C0 *D_80066EB8;\nextern Node276C0 *D_80066EBC;\nextern Node276C0 *D_80066EC0;\nextern Task276C0 *D_80066EB4;\nextern Ctx276C0 *D_80066EB0;\nextern void *D_800BF254;\nextern void *D_80117824;\nextern void *func_80026690(s32);\nextern void func_80026140(Node276C0 **, Node276C0 *, s32, s32 *);\nextern void func_80027D20(void);\n\ns32 func_800276C0(s32 arg0) {\n    s32 sp10;\n    s32 i;\n    D_80066EB8 = NULL;\n    D_80066EBC = NULL;\n    D_80066EC0 = func_80026690(arg0 * sizeof(Node276C0));\n    D_80066EB4 = func_80026690(arg0 * sizeof(Task276C0));\n    D_80066EB0 = func_80026690(arg0 * sizeof(Ctx276C0));\n    for (i = 0; i < arg0; i++) {\n        D_80066EC0[i].task = &D_80066EB4[i];\n        D_80066EB4[i].ctx = &D_80066EB0[i];\n        func_80026140(&D_80066EBC, &D_80066EC0[i], 1, &sp10);\n    }\n    D_800BF254 = NULL;\n    D_80117824 = NULL;\n    func_80027D20();\n    return 0;\n}\n",
   "9020ecfe35ce8df06f8fdd406edc3ca00d1223b309bde6f9b55cc5738873f4b5": "typedef struct Node277D0 { struct Node277D0 *next; struct Task277D0 *task; } Node277D0;\ntypedef struct Task277D0 {\n    Node277D0 *node;\n    void *ctx;\n    s32 id;\n    s32 prio;\n    s32 u10;\n    s32 stack_sz;\n    s32 data_sz;\n    s32 u1C;\n    s32 u20;\n    void *data;\n} Task277D0;\nextern Node277D0 *D_80066EB8;\nextern Node277D0 *D_80066EBC;\nextern void func_80027CA8(void);\nextern void func_800261E0(Node277D0 **, s32, Node277D0 **, s32 *);\nextern void *func_80026690(s32);\nextern void func_80027D48(void *, void *, void *, s32, s32);\nextern void func_80026268(Node277D0 **, Node277D0 *, s32, void (*)(void), s32 *);\n\nTask277D0 *func_800277D0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {\n    Node277D0 *sp18;\n    s32 sp1C;\n    Task277D0 *task;\n    if (arg3 < 0) {\n        arg3 = 0;\n    }\n    func_800261E0(&D_80066EBC, 1, &sp18, &sp1C);\n    task = sp18->task;\n    task->node = sp18;\n    task->id = arg2;\n    task->prio = arg3;\n    task->u10 = 0;\n    task->stack_sz = (arg4 + 7) & ~7;\n    task->u20 = arg1;\n    task->data_sz = (arg5 + 7) & ~7;\n    task->u1C = arg6;\n    task->data = func_80026690(arg4 + arg5);\n    func_80027D48(task->ctx, arg0, task->data, arg4, arg5);\n    func_80026268(&D_80066EB8, sp18, 1, func_80027CA8, &sp1C);\n    return task;\n}\n",
-  "f10370a8221d2d79f3e328b8a11cf6944da5241be77948b91fa72cae37456e87": "typedef struct Vec3 { f32 x, y, z; } Vec3;\ntypedef struct Mtx4 { f32 m[4][4]; } Mtx4;\ntypedef struct Sub10C34C { u8 pad[0x10]; u8 *u10; Mtx4 mtx; } Sub10C34C;\ntypedef struct Obj10C34C {\n    u32 u0; Sub10C34C *sub; u8 pad[0x60]; Vec3 pos; u8 pad2[0x134];\n    f32 u1A8, u1AC, u1B0, u1B4, u1B8, u1BC;\n} Obj10C34C;\nextern Vec3 D_80123BC0;\nextern void func_8002286C(void *, Mtx4 *, Mtx4 *);\nextern f32 func_800242EC(Vec3 *);\nextern void func_80000580(Obj10C34C *, s32);\n\nvoid func_8010C34C(Obj10C34C *arg0, f32 arg1) {\n    Mtx4 sp10;\n    Vec3 sp50;\n    Sub10C34C *sub = arg0->sub;\n    f32 half;\n    func_8002286C(sub->u10 + 0x63C, &sub->mtx, &sp10);\n    D_80123BC0.x = sp10.m[3][0];\n    D_80123BC0.y = sp10.m[3][1];\n    D_80123BC0.z = sp10.m[3][2];\n    sp50.x = sp10.m[3][0] - arg0->pos.x;\n    sp50.y = 0.0f;\n    sp50.z = sp10.m[3][2] - arg0->pos.z;\n    arg0->u1BC = func_800242EC(&sp50) + 128.0f;\n    arg0->u1AC = 0.0f;\n    arg0->u1B0 = 0.0f;\n    arg0->u1B8 = 0.0f;\n    half = arg1 / 2.0f;\n    arg0->u1B4 = half;\n    arg0->u1A8 = -half;\n    func_80000580(arg0, 0);\n}\n"
+  "f10370a8221d2d79f3e328b8a11cf6944da5241be77948b91fa72cae37456e87": "typedef struct Vec3 { f32 x, y, z; } Vec3;\ntypedef struct Mtx4 { f32 m[4][4]; } Mtx4;\ntypedef struct Sub10C34C { u8 pad[0x10]; u8 *u10; Mtx4 mtx; } Sub10C34C;\ntypedef struct Obj10C34C {\n    u32 u0; Sub10C34C *sub; u8 pad[0x60]; Vec3 pos; u8 pad2[0x134];\n    f32 u1A8, u1AC, u1B0, u1B4, u1B8, u1BC;\n} Obj10C34C;\nextern Vec3 D_80123BC0;\nextern void func_8002286C(void *, Mtx4 *, Mtx4 *);\nextern f32 func_800242EC(Vec3 *);\nextern void func_80000580(Obj10C34C *, s32);\n\nvoid func_8010C34C(Obj10C34C *arg0, f32 arg1) {\n    Mtx4 sp10;\n    Vec3 sp50;\n    Sub10C34C *sub = arg0->sub;\n    f32 half;\n    func_8002286C(sub->u10 + 0x63C, &sub->mtx, &sp10);\n    D_80123BC0.x = sp10.m[3][0];\n    D_80123BC0.y = sp10.m[3][1];\n    D_80123BC0.z = sp10.m[3][2];\n    sp50.x = sp10.m[3][0] - arg0->pos.x;\n    sp50.y = 0.0f;\n    sp50.z = sp10.m[3][2] - arg0->pos.z;\n    arg0->u1BC = func_800242EC(&sp50) + 128.0f;\n    arg0->u1AC = 0.0f;\n    arg0->u1B0 = 0.0f;\n    arg0->u1B8 = 0.0f;\n    half = arg1 / 2.0f;\n    arg0->u1B4 = half;\n    arg0->u1A8 = -half;\n    func_80000580(arg0, 0);\n}\n",
+  "ea3233ee4558b4b4c774d01fb59b3c7d0504532b5f5a3a7f41dc59b643dd2098": "typedef struct Vtx21AB0 { u8 pad[0xC]; u8 r, g, b, a; } Vtx21AB0;\ntypedef struct Spr21AB0 {\n    struct Spr21AB0 *next;\n    s32 u4;\n    Vtx21AB0 vtx[2][4];\n    u8 pad88[0x80];\n    s32 u108, u10C, u110, u114;\n    f32 u118, u11C, u120, u124, u128, u12C;\n    f32 u130, u134, u138, u13C, u140, u144, u148, u14C;\n    s32 u150, u154;\n    s16 u158, u15A, u15C, u15E, u160, u162, u164, u166;\n} Spr21AB0;\nextern Spr21AB0 *func_80026690(s32);\nextern u16 D_800BEB1C;\nextern Spr21AB0 *D_8011BE80;\nextern f32 D_8011BEE4;\n\nSpr21AB0 *func_80021AB0(s16 arg0) {\n    Spr21AB0 *s = func_80026690(sizeof(Spr21AB0));\n    s32 i, j;\n    if (s != NULL) {\n        s->next = D_8011BE80;\n        D_8011BE80 = s;\n        s->u150 = 0x80808080;\n        s->u154 = -1;\n        s->u15A = arg0;\n        s->u158 = 0x300;\n        s->u15C = 0;\n        s->u114 = 0;\n        s->u162 = 0;\n        s->u164 = 0;\n        s->u108 = 0;\n        s->u10C = 0;\n        s->u4 = 0;\n        s->u130 = s->u134 = s->u144 = s->u148 = s->u14C = s->u138 = s->u13C = s->u140 = 0.0f;\n        s->u12C = 0.0f;\n        s->u118 = 0.0f;\n        s->u11C = 0.0f;\n        s->u124 = 1.0f;\n        s->u128 = 1.0f;\n        s->u120 = D_8011BEE4;\n        for (i = 0; i < 2; i++) {\n            for (j = 0; j < 4; j++) {\n                s->vtx[i][j].r = 0xFF;\n                s->vtx[i][j].g = 0xFF;\n                s->vtx[i][j].b = 0xFF;\n                s->vtx[i][j].a = 0xFF;\n            }\n        }\n        D_800BEB1C &= ~1;\n        return s;\n    }\n    return NULL;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
