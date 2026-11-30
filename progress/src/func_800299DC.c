@@ -42,6 +42,7 @@ s32 func_800299DC(s32 arg0, void *arg1, s32 *arg2) {
     temp_t0 = *temp_v0;
     var_a1 = arg0 + 4;
     var_a2 = 0;
+    { s8 *base = (s8 *)temp_v0 + 4;
     var_v1 = (temp_t0 * 8); var_a0 = var_a1 + var_v1;
     if (temp_t0 != 0) {
         do {
@@ -49,8 +50,7 @@ s32 func_800299DC(s32 arg0, void *arg1, s32 *arg2) {
             M2C_FIELD(var_a1, s32 **, 4) = var_a0;
             if (M2C_FIELD(var_a1, u32 *, 0) != 0) {
                 do {
-                    add_4 = 4;
-                    *var_a0 = (s32) ((s8 *) temp_v0 + add_4 + (*var_a0 << 6));
+                    *var_a0 = (s32) (base + (*var_a0 << 6));
                     var_v1 += 1;
                     var_a0 += 1;
                 } while (var_v1 < (u32) M2C_FIELD(var_a1, u32 *, 0));
@@ -62,4 +62,5 @@ s32 func_800299DC(s32 arg0, void *arg1, s32 *arg2) {
     M2C_FIELD(arg1, u16 *, 2) &= 0xFFFE;
     *arg2 = arg0;
     return 1;
+}
 }
