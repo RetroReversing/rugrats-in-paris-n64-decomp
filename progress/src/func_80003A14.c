@@ -27,6 +27,8 @@ extern f64 D_80063B50;
 extern s32 D_8011F7D8;
 
 void func_80003A14(void *arg0, f32 arg1, s32 arg2) {
+int __repair_literal;
+
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fs1;
@@ -37,10 +39,14 @@ void func_80003A14(void *arg0, f32 arg1, s32 arg2) {
     s32 var_s1;
     s32 var_v0;
     void *temp_v0;
+    s32 temp;
 
-    if (D_8011F7D8 & 4) {
+    temp = D_8011F7D8 & 4;
+    if (temp) {
         var_s1 = 0;
-        if ((arg2 & 0xFFFF) > 0) {
+__repair_literal = 0;
+
+        if ((arg2 & 0xFFFF) > __repair_literal) {
             temp_fs2 = D_80063B48;
             do {
                 temp_v0 = func_8001FDBC(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
@@ -56,11 +62,15 @@ void func_80003A14(void *arg0, f32 arg1, s32 arg2) {
                     M2C_FIELD(temp_v0, f32 *, 0xE4) = temp_fv0_2;
                     M2C_FIELD(temp_v0, f32 *, 0xE0) = temp_fv0_2;
                     if (func_800205BC(0x28) & 0xFF) {
-                        var_v0 = 0x80707010;
+                      s32 var_v0_1;
+                        var_v0_1 = 0x80707010;
+                      M2C_FIELD(temp_v0, s32 *, 0x10C) = var_v0_1;
                     } else {
-                        var_v0 = 0x80808080;
+                      s32 var_v0_2;
+                        var_v0_2 = 0x80808080;
+                      M2C_FIELD(temp_v0, s32 *, 0x10C) = var_v0_2;
                     }
-                    M2C_FIELD(temp_v0, s32 *, 0x10C) = var_v0;
+                    
                     M2C_FIELD(temp_v0, f32 *, 0xF4) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs2) / 100.0f);
                     M2C_FIELD(temp_v0, f32 *, 0xF8) = (f32) ((f32) ((f64) func_80020578(0, 3) * temp_fs2) / 100.0f);
                     M2C_FIELD(temp_v0, f32 *, 0xFC) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs2) / 100.0f);
