@@ -6474,5 +6474,13 @@
   "created_at": 1795993650.9135969,
   "score_before": 260,
   "score_after": 100
+ },
+ {
+  "function": "func_8002432C",
+  "text": "Profile probe: this saved C scores 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (437 functions of this project were built with it), 1165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991882.64063,
+  "score_before": 1165,
+  "score_after": 1005
  }
 ]
