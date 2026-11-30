@@ -25,6 +25,7 @@ extern M2C_UNK D_8005C41C;
 extern u16 D_800BEB1C;
 extern void *D_80117818;
 extern s16 D_8011BE34;
+extern s32 D_8011F7DC[];
 extern M2C_UNK func_8000B234;
 
 void func_800106FC(void) {
@@ -33,11 +34,8 @@ void func_800106FC(void) {
     u16 var_v0_1;
     u16 var_v0_2;
 
-    do
-    {
-      temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    }
-    while (0);
+    D_8011F7DC[0] |= 0x80;
+    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
     if (!(temp_v1 & 4)) {
         func_8000E370(&D_8005C41C, 0x180);
         func_80021F90(0x180, &func_8000B234);
