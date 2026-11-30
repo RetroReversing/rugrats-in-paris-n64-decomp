@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001E6FC(s32, s32); /* matched callee */
-void func_80020EB4(void *, s32); /* matched callee */
+s32 func_8001E6FC(s32, s32); /* matched callee */
+s32 func_80020EB4(void *, s32); /* matched callee */
 extern u8 D_800BCC68[];
 extern M2C_UNK D_800BCC7C;
 extern M2C_UNK D_800BFE60;
@@ -40,9 +40,7 @@ void func_8000B54C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)((u8 *)&D_800BFE7C + temp_s0) = arg2;
     *(s32 *)((u8 *)&D_800BFE80 + temp_s0) = arg3;
     *(s32 *)((u8 *)&D_8011BD44 + temp_v1) = temp_s0 + (u8 *)&D_800BFE60;
-    func_8001E6FC((s32) (temp_v1 + (u8 *)&D_8011BD44), arg0);
+    *(s32 *)((u8 *)&D_800BFE84 + temp_s0) = func_8001E6FC((s32) (temp_v1 + (u8 *)&D_8011BD44), arg0);
     temp_s1 = arg0 * 0x18;
-    *(s32 *)((u8 *)&D_800BFE84 + temp_s0) = arg0;
-    func_80020EB4(temp_s1 + D_800BCC68, arg0);
-    *(s32 *)((u8 *)&D_800BCC7C + temp_s1) = arg0;
+    *(s32 *)((u8 *)&D_800BCC7C + temp_s1) = func_80020EB4(temp_s1 + D_800BCC68, arg0);
 }
