@@ -2220,22 +2220,6 @@
   "score_after": 50
  },
  {
-  "function": "func_80029774",
-  "text": "Compiler detection: func_80029774's saved C scores 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 185 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1795962644.33856,
-  "score_before": 185,
-  "score_after": 25
- },
- {
-  "function": "func_80029774",
-  "text": "Profile probe: this saved C scores 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795962644.446465,
-  "score_before": 185,
-  "score_after": 25
- },
- {
   "function": "func_80020C18",
   "text": "Compiler detection: func_80020C18's saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 290 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "",
@@ -6290,5 +6274,21 @@
   "created_at": 1795991614.08622,
   "score_before": 470,
   "score_after": 310
+ },
+ {
+  "function": "func_80029774",
+  "text": "Compiler detection: func_80029774's saved C scores 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 185 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "",
+  "created_at": 1795962644.33856,
+  "score_before": 185,
+  "score_after": 25
+ },
+ {
+  "function": "func_80029774",
+  "text": "Profile probe: this saved C scores 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795962644.446465,
+  "score_before": 185,
+  "score_after": 25
  }
 ]
