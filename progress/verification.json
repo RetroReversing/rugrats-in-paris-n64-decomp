@@ -101989,6 +101989,94 @@
    "vram": 2147649184,
    "unit": "local_source_1129576399695",
    "mode": "rom"
+  },
+  "func_800223CC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "8f2a423e686d4ed4a4b860fec5729ba222eec0b9d277d7f249bc462f047738a4",
+   "recorded_at": 1796057628.9382558,
+   "attempt_id": 1129576420505,
+   "source_sha256": "bcf0438cb456eb107fd5e666771e59e5e2051a95d52a2832e7a4e2c87a561fa4",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 384,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399473",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "eb1007ca872e4bf343c38e83a975926f2f9c8c0bdeb8750b2cf2b0c0fa4d0a54",
+   "relocations_sha256": "dd2c66964a036e49d6be28f11ffe7c494da633dfb929c2f6f4929e041d3df51e",
+   "vram": 2147623884,
+   "unit": "local_source_1129576399473",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -103167,7 +103255,8 @@
   "ea3233ee4558b4b4c774d01fb59b3c7d0504532b5f5a3a7f41dc59b643dd2098": "typedef struct Vtx21AB0 { u8 pad[0xC]; u8 r, g, b, a; } Vtx21AB0;\ntypedef struct Spr21AB0 {\n    struct Spr21AB0 *next;\n    s32 u4;\n    Vtx21AB0 vtx[2][4];\n    u8 pad88[0x80];\n    s32 u108, u10C, u110, u114;\n    f32 u118, u11C, u120, u124, u128, u12C;\n    f32 u130, u134, u138, u13C, u140, u144, u148, u14C;\n    s32 u150, u154;\n    s16 u158, u15A, u15C, u15E, u160, u162, u164, u166;\n} Spr21AB0;\nextern Spr21AB0 *func_80026690(s32);\nextern u16 D_800BEB1C;\nextern Spr21AB0 *D_8011BE80;\nextern f32 D_8011BEE4;\n\nSpr21AB0 *func_80021AB0(s16 arg0) {\n    Spr21AB0 *s = func_80026690(sizeof(Spr21AB0));\n    s32 i, j;\n    if (s != NULL) {\n        s->next = D_8011BE80;\n        D_8011BE80 = s;\n        s->u150 = 0x80808080;\n        s->u154 = -1;\n        s->u15A = arg0;\n        s->u158 = 0x300;\n        s->u15C = 0;\n        s->u114 = 0;\n        s->u162 = 0;\n        s->u164 = 0;\n        s->u108 = 0;\n        s->u10C = 0;\n        s->u4 = 0;\n        s->u130 = s->u134 = s->u144 = s->u148 = s->u14C = s->u138 = s->u13C = s->u140 = 0.0f;\n        s->u12C = 0.0f;\n        s->u118 = 0.0f;\n        s->u11C = 0.0f;\n        s->u124 = 1.0f;\n        s->u128 = 1.0f;\n        s->u120 = D_8011BEE4;\n        for (i = 0; i < 2; i++) {\n            for (j = 0; j < 4; j++) {\n                s->vtx[i][j].r = 0xFF;\n                s->vtx[i][j].g = 0xFF;\n                s->vtx[i][j].b = 0xFF;\n                s->vtx[i][j].a = 0xFF;\n            }\n        }\n        D_800BEB1C &= ~1;\n        return s;\n    }\n    return NULL;\n}\n",
   "ac80f5aa83e3e14d5f0b7ac8735f6c9a54d271898bf82eb8e97b32a726b17521": "typedef struct Quat { f32 x, y, z, w; } Quat;\nextern u8 func_800230D0(Quat *);\n\nvoid func_80023A58(Quat *arg0, Quat *arg1, f32 arg2, Quat *arg3) {\n    Quat sp10;\n    u8 ok0 = func_800230D0(arg0);\n    u8 ok1 = func_800230D0(arg1);\n    if (!ok0 | !ok1) {\n        return;\n    }\n    if ((arg0->x * arg1->x + arg0->y * arg1->y) + (arg0->z * arg1->z + arg0->w * arg1->w) < 0.0f) {\n        sp10.x = -arg1->x;\n        sp10.y = -arg1->y;\n        sp10.z = -arg1->z;\n        sp10.w = -arg1->w;\n    } else {\n        sp10.x = arg1->x;\n        sp10.y = arg1->y;\n        sp10.z = arg1->z;\n        sp10.w = arg1->w;\n    }\n    {\n        f32 t = 1.0f - arg2;\n        arg3->x = t * arg0->x + arg2 * sp10.x;\n        arg3->y = t * arg0->y + arg2 * sp10.y;\n        arg3->z = t * arg0->z + arg2 * sp10.z;\n        arg3->w = t * arg0->w + arg2 * sp10.w;\n    }\n}\n",
   "b7f68bdb520cebd5c850294f253d44480c92fc839abb365a78e4bb9194d1502d": "typedef struct {\n    u16 button;\n    s8 stick_x;\n    s8 stick_y;\n    u8 err;\n    u8 pad;\n} OSContPad6;\n\ntypedef struct {\n    s32 f[9];\n} Pad87B8;\n\nvoid osContGetReadData(void *);\ns32 osRecvMesg(void *, void *, s32);\nvoid func_80028BAC(OSContPad6 *, Pad87B8 *);\nextern Pad87B8 D_800C0140[];\nextern s32 D_80119694;\nextern OSContPad6 D_8011B910[];\nextern u8 D_8011FD48[];\n\nvoid func_800287B8(u8 arg0) {\n    s32 i;\n\n    osRecvMesg(D_8011FD48, NULL, 1);\n    osContGetReadData(D_8011B910);\n    if (arg0) {\n        for (i = 0; i < D_80119694; i++) {\n            D_8011B910[i].button = 0;\n            D_8011B910[i].stick_x = 0;\n            D_8011B910[i].stick_y = 0;\n        }\n    }\n    for (i = 0; i < D_80119694; i++) {\n        func_80028BAC(&D_8011B910[i], &D_800C0140[i]);\n    }\n}\n",
-  "255da0f90f66943358b93c8e467766160c45d8163f6008882f26fbaa97f54fe3": "typedef struct {\n    s32 f00;\n    s32 f04;\n    s32 f08;\n    s32 f0C;\n    s32 f10;\n    s32 f14;\n    s32 f18;\n    s32 f1C;\n    s32 f20;\n} Pad86A0;\n\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, s32);\nvoid osContInit(void *, u8 *, void *);\nvoid osContSetCh(u8);\nextern u8 D_800BCB68[];\nextern Pad86A0 D_800C0140[];\nextern s32 D_80119694;\nextern u8 D_8011984C[];\nextern u8 D_8011FD48[];\n\nvoid func_800286A0(s32 arg0) {\n    u8 bitpattern;\n    s32 i;\n\n    osCreateMesgQueue(D_8011FD48, D_8011984C, 1);\n    osSetEventMesg(5, D_8011FD48, 0);\n    osContInit(D_8011FD48, &bitpattern, D_800BCB68);\n    osContSetCh(arg0);\n    D_80119694 = arg0;\n    for (i = 0; i < arg0; i++) {\n        D_800C0140[i].f00 = 0x10000;\n        D_800C0140[i].f04 = 0;\n        D_800C0140[i].f08 = 0;\n        D_800C0140[i].f0C = 0;\n        D_800C0140[i].f10 = 0;\n        D_800C0140[i].f14 = 0;\n        D_800C0140[i].f18 = 0;\n    }\n}\n"
+  "255da0f90f66943358b93c8e467766160c45d8163f6008882f26fbaa97f54fe3": "typedef struct {\n    s32 f00;\n    s32 f04;\n    s32 f08;\n    s32 f0C;\n    s32 f10;\n    s32 f14;\n    s32 f18;\n    s32 f1C;\n    s32 f20;\n} Pad86A0;\n\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, s32);\nvoid osContInit(void *, u8 *, void *);\nvoid osContSetCh(u8);\nextern u8 D_800BCB68[];\nextern Pad86A0 D_800C0140[];\nextern s32 D_80119694;\nextern u8 D_8011984C[];\nextern u8 D_8011FD48[];\n\nvoid func_800286A0(s32 arg0) {\n    u8 bitpattern;\n    s32 i;\n\n    osCreateMesgQueue(D_8011FD48, D_8011984C, 1);\n    osSetEventMesg(5, D_8011FD48, 0);\n    osContInit(D_8011FD48, &bitpattern, D_800BCB68);\n    osContSetCh(arg0);\n    D_80119694 = arg0;\n    for (i = 0; i < arg0; i++) {\n        D_800C0140[i].f00 = 0x10000;\n        D_800C0140[i].f04 = 0;\n        D_800C0140[i].f08 = 0;\n        D_800C0140[i].f0C = 0;\n        D_800C0140[i].f10 = 0;\n        D_800C0140[i].f14 = 0;\n        D_800C0140[i].f18 = 0;\n    }\n}\n",
+  "bcf0438cb456eb107fd5e666771e59e5e2051a95d52a2832e7a4e2c87a561fa4": "typedef struct Sprite223CC {\n    struct Sprite223CC *next;\n    u8 pad04[0x114];\n    f32 x;\n    f32 y;\n    f32 z;\n    u8 pad124[0x8];\n    f32 f12C;\n    f32 f130;\n    f32 f134;\n    f32 vx;\n    f32 vy;\n    f32 vz;\n    f32 ax;\n    f32 ay;\n    f32 az;\n    u8 pad150[0x14];\n    u16 timer;\n} Sprite223CC;\n\nvoid func_80021C0C(Sprite223CC *);\nextern Sprite223CC *D_8011BE80;\n\nvoid func_800223CC(void) {\n    Sprite223CC *cur;\n    Sprite223CC *tmp;\n\n    for (cur = D_8011BE80; cur != NULL; ) {\n        cur->x += cur->vx;\n        cur->y += cur->vy;\n        cur->z += cur->vz;\n        cur->f12C += cur->f130;\n        cur->vx += cur->ax;\n        cur->vy += cur->ay;\n        cur->vz += cur->az;\n        cur->f130 += cur->f134;\n        if (cur->timer != 0 && --cur->timer == 0) {\n            tmp = cur;\n            cur = cur->next;\n            func_80021C0C(tmp);\n        } else {\n            cur = cur->next;\n        }\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
