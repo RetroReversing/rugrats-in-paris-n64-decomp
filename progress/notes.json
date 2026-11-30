@@ -3796,14 +3796,6 @@
   "score_after": 930
  },
  {
-  "function": "func_800276C0",
-  "text": "Profile probe: this saved C scores 282 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795975303.042014,
-  "score_before": 602,
-  "score_after": 282
- },
- {
   "function": "func_800119AC",
   "text": "Profile probe: this saved C scores 2468 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -4274,14 +4266,6 @@
   "created_at": 1795981794.356982,
   "score_before": 360,
   "score_after": 200
- },
- {
-  "function": "func_800276C0",
-  "text": "Profile probe: this saved C scores 195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795981814.6164129,
-  "score_before": 515,
-  "score_after": 195
  },
  {
   "function": "func_8000E25C",
@@ -6586,5 +6570,29 @@
   "created_at": 1795992327.7567759,
   "score_before": 340,
   "score_after": 180
+ },
+ {
+  "function": "func_800276C0",
+  "text": "Profile probe: this saved C scores 282 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795975303.042014,
+  "score_before": 602,
+  "score_after": 282
+ },
+ {
+  "function": "func_800276C0",
+  "text": "Profile probe: this saved C scores 195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795981814.6164129,
+  "score_before": 515,
+  "score_after": 195
+ },
+ {
+  "function": "func_800276C0",
+  "text": "Profile probe: this saved C scores 195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795995337.889639,
+  "score_before": 515,
+  "score_after": 195
  }
 ]
