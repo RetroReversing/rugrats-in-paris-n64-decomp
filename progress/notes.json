@@ -974,15 +974,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:0d07f6dab0c9aac807b5956c54c52e2880828a890bea0e4ed5205fa4b947728c"
  },
  {
-  "function": "func_8002A7B8",
-  "text": "Profile probe: this saved C scores 520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795910465.508586,
-  "score_before": 1350,
-  "score_after": 520,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:dd80db456e66533a93a851f7011ce79551cfaeaaa8e1ed8b42730fdab8de44c2"
- },
- {
   "function": "func_800225FC",
   "text": "Profile probe: this saved C scores 100 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -3140,14 +3131,6 @@
   "created_at": 1795970385.701442,
   "score_before": 3115,
   "score_after": 2630
- },
- {
-  "function": "func_8002A7B8",
-  "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795970996.048668,
-  "score_before": 520,
-  "score_after": 200
  },
  {
   "function": "func_8000B744",
@@ -6762,5 +6745,22 @@
   "created_at": 1795996953.450727,
   "score_before": 565,
   "score_after": 105
+ },
+ {
+  "function": "func_8002A7B8",
+  "text": "Profile probe: this saved C scores 520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795910465.508586,
+  "score_before": 1350,
+  "score_after": 520,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:dd80db456e66533a93a851f7011ce79551cfaeaaa8e1ed8b42730fdab8de44c2"
+ },
+ {
+  "function": "func_8002A7B8",
+  "text": "Profile probe: this saved C scores 200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795970996.048668,
+  "score_before": 520,
+  "score_after": 200
  }
 ]
