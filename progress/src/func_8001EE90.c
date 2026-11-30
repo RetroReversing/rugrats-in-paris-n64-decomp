@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80026690(s32); /* matched callee */
-extern s32 D_800BEB40;
+void *func_80026690(s32); /* matched callee */
+extern void *D_800BEB40;
 extern void *D_800C010C;
 extern void *D_801172B0;
 extern s32 D_8011FD40;
@@ -29,11 +29,9 @@ void func_8001EE90(s32 arg0) {
     void *temp_v0;
     void *var_v1;
 
-    func_80026690(arg0 * 0x54);
-    D_800BEB40 = arg0;
-    func_80026690(arg0 * 8);
-    var_a1 = D_800BEB40;
-    var_v1 = arg0;
+    D_800BEB40 = func_80026690(arg0 * 0x54);
+    var_v1 = func_80026690(arg0 * 8);
+    var_a1 = (s32)D_800BEB40;
     temp_a2 = arg0 - 1;
     D_801172B0 = var_v1;
     D_800C010C = var_v1;

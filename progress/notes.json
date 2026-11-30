@@ -2379,14 +2379,6 @@
   "score_after": 364
  },
  {
-  "function": "func_8001EE90",
-  "text": "Profile probe: this saved C scores 393 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (297 functions of this project were built with it), 553 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795963085.8679621,
-  "score_before": 553,
-  "score_after": 393
- },
- {
   "function": "func_8000CD88",
   "text": "Profile probe: this saved C scores 415 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (298 functions of this project were built with it), 675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3017,14 +3009,6 @@
   "created_at": 1795965463.221281,
   "score_before": 220,
   "score_after": 60
- },
- {
-  "function": "func_8001EE90",
-  "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (338 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795965464.972329,
-  "score_before": 180,
-  "score_after": 20
  },
  {
   "function": "func_800298F0",
@@ -3913,14 +3897,6 @@
   "created_at": 1795971265.4836018,
   "score_before": 2720,
   "score_after": 1460
- },
- {
-  "function": "func_8001EE90",
-  "text": "Compiler detection: func_8001EE90's saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 180 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1795971316.191753,
-  "score_before": 180,
-  "score_after": 20
  },
  {
   "function": "func_8002B8B4",
@@ -6290,5 +6266,37 @@
   "created_at": 1795972009.3107378,
   "score_before": 370,
   "score_after": 10
+ },
+ {
+  "function": "func_8001EE90",
+  "text": "Profile probe: this saved C scores 393 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (297 functions of this project were built with it), 553 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795963085.8679621,
+  "score_before": 553,
+  "score_after": 393
+ },
+ {
+  "function": "func_8001EE90",
+  "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (338 functions of this project were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795965464.972329,
+  "score_before": 180,
+  "score_after": 20
+ },
+ {
+  "function": "func_8001EE90",
+  "text": "Compiler detection: func_8001EE90's saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 180 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "",
+  "created_at": 1795971316.191753,
+  "score_before": 180,
+  "score_after": 20
+ },
+ {
+  "function": "func_8001EE90",
+  "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795992238.502134,
+  "score_before": 180,
+  "score_after": 20
  }
 ]
