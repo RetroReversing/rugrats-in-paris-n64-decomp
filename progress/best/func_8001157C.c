@@ -56,11 +56,13 @@ typedef struct {
 } Rec_func_8001157C_D_800BEC1C;
 
 void func_8001157C(void) {
+    u16 size;
     M2C_UNK *var_a1_2;
     M2C_UNK var_a1;
     s32 var_a0;
     s32 var_a0_2;
     s32 var_v0;
+    s32 temp;
 
     if (D_800C1E38 == -2) {
         D_8011781C = 1;
@@ -68,13 +70,18 @@ void func_8001157C(void) {
     }
     if (D_800C1E38 == -1) {
         var_a1 = -1;
-        if (D_800C0144 & 0x10) {
-            var_a0 = D_800BF244 - 1;
+        temp = D_800C0144 & 0x10;
+        if (temp) {
+          s32 var_a0_1;
+            var_a0_1 = D_800BF244 - 1;
+          D_800C1E38 = func_80011544(var_a0_1, var_a1);
         } else {
-            var_a0 = 0;
+          s32 var_a0_2_;
+            var_a0_2_ = 0;
             var_a1 = 1;
+          D_800C1E38 = func_80011544(var_a0_2_, var_a1);
         }
-        D_800C1E38 = func_80011544(var_a0, var_a1);
+        
         if (D_800C1E38 < 0) {
             D_8011781C = 1;
             D_800C1E38 = -1;
@@ -83,7 +90,9 @@ void func_8001157C(void) {
             func_8000E4D8(D_80117818, D_8011781E);
             func_80021F90(0x1FE, &func_8000B2B4);
             func_80021F90(0x1FE, &func_8000B194);
-            var_a0_2 = 0x1FD;
+        do { (void)&size;
+        size = 0x1FD; var_a0_2 = size; } while (0);
+            size = var_a0_2;
             var_a1_2 = &func_8000B2B4;
         } else {
             D_8011781C = 0;
@@ -92,7 +101,7 @@ void func_8001157C(void) {
             func_8000E4D8(D_80117818, D_8011781E);
             func_80021F90(0x1FE, &func_8000B2B4);
             func_80021F90(0x1FE, &func_8000B194);
-            var_a0_2 = 0x1FD;
+            var_a0_2 = size;
             var_a1_2 = &func_8000B2B4;
         }
         goto block_23;
@@ -142,7 +151,8 @@ block_20:
         (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m158) = (u16) (((((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m158) | 0x300) & 0xFFDF);
         func_80021F90(0x102, &func_8000B294, D_800BEC1C);
         var_a1_2 = &func_8000B154;
-        var_a0_2 = (D_800C1E38 + 0x104) & 0xFFFF;
+        var_a0_2 = D_800C1E38 + 0x104;
+        var_a0_2 &= 0xFFFF;
 block_23:
         func_80021F90(var_a0_2, var_a1_2);
     }

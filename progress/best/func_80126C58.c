@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80000964(void *, s32);                     /* extern */
-M2C_UNK func_8000C88C(f32, M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
+void func_80000964(void *, void *); /* matched callee */
+void func_80019D34(void *, f32, s32); /* matched callee */
+void func_8002432C(void *, void *); /* matched callee */
+void func_800278F8(s32); /* matched callee */
+f32 func_8004B760(f32); /* matched callee */
+M2C_UNK func_8000C88C(f32, M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
 s32 func_800190D8(void *, void *, f32 *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_80019D34(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_8002432C(f32 *, f32 *);                /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-f32 func_8004B760(f32);                             /* extern */
 extern M2C_UNK D_8009E928;
 extern void *D_80117824;
 extern s32 D_8011F7DC;
@@ -31,6 +31,7 @@ void func_80126C58(void) {
     s32 sp20;
     s32 sp60;
     s32 sp50;
+    f32 unset_f0;
     f32 sp18;
     f32 sp28;
     s32 sp2C;
@@ -42,7 +43,6 @@ void func_80126C58(void) {
     f32 sp58;
     M2C_UNK sp68;
     M2C_UNK sp6C;
-    M2C_UNK var_a1;
     f32 temp_fa0;
     f32 temp_fa0_2;
     f32 temp_fs0;
@@ -51,14 +51,15 @@ void func_80126C58(void) {
     f32 temp_fv0_2;
     f32 temp_fv1;
     f32 temp_fv1_2;
+    f32 var_a1;
     f32 var_ft1;
     f32 var_fv1;
     f32 var_fv1_2;
     s32 var_s2;
-    s32 var_s3;
     s32 var_v0;
     void *temp_s0;
     void *temp_s1;
+    void *var_s3;
 
     temp_s1 = *M2C_FIELD(D_80117824, void ***, 0x24);
     var_s3 = temp_s1 + 0x68;
@@ -104,7 +105,8 @@ loop_3:
             M2C_FIELD(temp_s1, f32 *, 0xA0) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA0) + (sp48 * temp_fs0_2));
             M2C_FIELD(temp_s1, f32 *, 0xA8) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA8) + (sp50 * temp_fs0_2));
             func_8000C88C(temp_fa0_2, 0x2F, var_s3, 0x43800000, 0x45A00000);
-            var_fv1_2 = func_80000964(temp_s0, var_s3);
+            func_80000964(temp_s0, var_s3);
+            var_fv1_2 = unset_f0;
             if (var_fv1_2 > 3.1415925f) {
                 do {
                     var_fv1_2 -= 6.283185f;
@@ -116,14 +118,14 @@ loop_3:
                 } while (var_fv1_2 <= -3.1415925f);
             }
             if (var_fv1_2 < 0.0f) {
-                var_a1 = 0xC2B40000;
+                var_a1 = -90.0f;
                 if (var_fv1_2 > -0.34906584f) {
-                    var_a1 = 0xC3870000;
+                    var_a1 = -270.0f;
                 }
             } else {
-                var_a1 = 0x42B40000;
+                var_a1 = 90.0f;
                 if (var_fv1_2 < 0.34906584f) {
-                    var_a1 = 0x43870000;
+                    var_a1 = 270.0f;
                 }
             }
             func_80019D34(temp_s1, var_a1, 1);

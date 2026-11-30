@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F734();  /* extern */
+void func_8002F734(void **, u32, u32); /* matched callee */
 extern void *D_80066ED8;
 extern s32 D_80066EDC;
 
@@ -37,12 +37,12 @@ typedef struct {
 } Rec_func_8002E404_arg1;
 typedef struct {
     char pad0[0x10];
-    s32 m10;
-    s32 m14;
+    u32 m10;
+    u32 m14;
 } Rec_func_8002E404_D_80066ED8;
 typedef struct {
-    s32 m0;
-    s32 m4;
+    u32 m0;
+    u32 m4;
 } Rec_func_8002E404_temp_v0;
 typedef struct {
     s32 m0;
@@ -81,8 +81,8 @@ typedef struct {
     s32 m4;
 } Rec_func_8002E404_temp_v1_4;
 typedef struct {
-    s32 m0;
-    s32 m4;
+    u32 m0;
+    u32 m4;
 } Rec_func_8002E404_temp_v0_4;
 typedef struct {
     s32 m0;
@@ -118,17 +118,17 @@ void func_8002E404(void *arg0, void *arg1, void **arg2, void *arg3) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 temp_v1_8;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a2;
-    s32 var_a2_4;
     s32 var_s0;
     s32 var_s0_2;
     u16 temp_v0_2;
     u16 temp_v0_3;
     u32 temp_a0_2;
+    u32 var_a1;
+    u32 var_a1_2;
+    u32 var_a2;
     u32 var_a2_2;
     u32 var_a2_3;
+    u32 var_a2_4;
     u32 var_a2_5;
     void *temp_a0;
     void *temp_a0_3;
@@ -213,7 +213,7 @@ void func_8002E404(void *arg0, void *arg1, void **arg2, void *arg3) {
         var_a2_4 = (((Rec_func_8002E404_temp_v0_4 *) temp_v0_4)->m4);
         var_s0_2 = temp_s0_2 | 0xFF;
     }
-    func_8002F734(arg2, var_a1_2, var_a2_4, 0x03000000);
+    func_8002F734(arg2, var_a1_2, var_a2_4);
     temp_v1_5 = *arg2;
     *arg2 = temp_v1_5 + 8;
     (((Rec_func_8002E404_temp_v1_5 *) temp_v1_5)->m0) = 0x02100000;

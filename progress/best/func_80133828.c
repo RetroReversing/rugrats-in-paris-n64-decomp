@@ -49,7 +49,7 @@ void func_80133828(void) {
     s32 temp_s1;
     s32 temp_s1_2;
     s32 temp_s6;
-    s32 var_s1;
+    
     s32 var_s4;
     s32 var_s4_2;
     s32 var_s5;
@@ -62,12 +62,12 @@ void func_80133828(void) {
     M2C_FIELD(&func_801254DC, s8 *, 5) = 1;
     M2C_FIELD(&func_801253D4, s32 *, 0xF0) = 0;
     temp_s0 = func_80021F10(0xCD00, 0x11000014, 25.0f, 0x42200000, 0);
-    temp_s1 = func_80021F10(0xCD00, 0x11000015, (f32) ((func_80031510(0x11000014) & 0xFFFF) + 0x19), 0x42200000, 0);
+    var_s4 = func_80021F10(0xCD00, 0x11000015, (f32) ((func_80031510(0x11000014) & 0xFFFF) + 0x19), 0x42200000, 0);
     temp_s0_2 = func_80021F10(0xCD00, *(&D_8005A228 + (D_8011F7F4 * 4)), 61.0f, 0x43110000, 0);
     func_80021BEC(temp_s0, 0x12C);
-    func_80021BEC(temp_s1, 0x12C);
+    func_80021BEC(var_s4, 0x12C);
     func_80021BEC(temp_s0_2, 0x12B);
-    var_s1 = 0x60;
+    temp_s1 = 0x60;
     func_8000D6D4(M2C_FIELD(&D_80123F98, s32 *, 0), D_8011F7FA, 1);
     D_80123FA0 = 0xB6;
     D_80123FA4 = 0x47;
@@ -81,9 +81,9 @@ void func_80133828(void) {
         var_s0 += 4;
         var_s4 += 1;
         func_8000D6D4(temp_s6, (u16) temp_a1, 0);
-        M2C_FIELD(&D_80123F98, s32 *, 8) = var_s1;
+        M2C_FIELD(&D_80123F98, s32 *, 8) = temp_s1;
         func_8000E370((&D_80123F98 + 8) - 8, 0xCD01);
-        var_s1 += 0x12;
+        temp_s1 += 0x12;
     } while (var_s4 < 9);
     func_8000D6D4(temp_s6, (u16) func_801254C0, 0);
     D_80123FA0 = (func_80031510(0x11000014) & 0xFFFF) + 0x84;
@@ -98,7 +98,8 @@ void func_80133828(void) {
         var_s2 = (M2C_UNK *)((s8 *)&func_80124F00 + 0x29C);
         var_s7 = 0x60;
         var_s3 = &D_800C00E8;
-loop_4:
+for (;;)
+{
         if ((*var_s3 == 0) && (var_s4_2 < (M2C_FIELD(temp_v1, s32 *, 4) - 1))) {
             func_80122E30(temp_s6);
             return;
@@ -132,7 +133,9 @@ loop_4:
             func_8000E370(&D_80123FA0 - 8, (var_s4_2 - 0x32FE) & 0xFFFF);
             return;
         }
-        goto loop_4;
+        continue;
+break;
+}
     }
     func_8000D6D4(temp_s6, (u16) M2C_FIELD(&func_801253D4, s32 *, 0xF0), 0);
     D_80123FA0 = (func_80031510(0x11000014) & 0xFFFF) + 0x84;

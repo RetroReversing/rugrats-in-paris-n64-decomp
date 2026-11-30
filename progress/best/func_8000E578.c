@@ -29,26 +29,33 @@ s32 func_8000E578(void *arg0, s32 arg1) {
     M2C_UNK var_a0;
     s32 temp_a2;
     s32 temp_a3;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v0;
     void *temp_t0;
     void *temp_v0_3;
 
     if (arg1 != 0) {
         temp_a3 = D_8011781C;
-        temp_t0 = (temp_a3 * 0x18) + arg0;
-        temp_a2 = M2C_FIELD(temp_t0, s32 *, 0x1C);
+        { void *__fence_temp; loop_goto_1:
+        {
+ __fence_temp = ((void *) ((temp_a3 * 0x18) + (s32) arg0));
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
+ temp_t0 = __fence_temp; }
+        do
+        {
+          temp_a2 = M2C_FIELD(temp_t0, s32 *, 0x1C);
+        }
+        while (0);
         if (temp_a2 & 0x400) {
             ((s32 (*)())D_800BEB18)(temp_a2, temp_a3);
             return 1;
         }
         if (D_800C014C & 0x10) {
-            var_v0 = D_800C014C & 0x400;
             if (arg1 >= 2) {
-                temp_v0 = temp_a3 - 1;
-                D_8011781C = temp_v0;
-                if (temp_v0 < 0) {
+                D_8011781C = (temp_a3 - 1);
+                if ((temp_a3 - 1) < 0) {
                     D_8011781C = arg1 - 1;
                 }
                 var_a0 = 0x1A;
@@ -56,15 +63,17 @@ s32 func_8000E578(void *arg0, s32 arg1) {
                     D_800BEB18(0x1A, temp_a2, temp_a3);
                     var_a0 = 0x1A;
                 }
-                goto block_35;
+                {
+func_8001DC84(var_a0);
+return 1;
+}
             }
             goto block_28;
         }
         if (D_800C014C & 0x20) {
-            temp_v0_2 = temp_a3 + 1;
             if (arg1 >= 2) {
-                D_8011781C = temp_v0_2;
-                if (temp_v0_2 >= arg1) {
+                D_8011781C = (temp_a3 + 1);
+                if ((temp_a3 + 1) >= arg1) {
                     D_8011781C = 0;
                 }
                 var_a0 = 0x17;
@@ -72,7 +81,10 @@ s32 func_8000E578(void *arg0, s32 arg1) {
                     D_800BEB18(0x17, temp_a2, temp_a3);
                     var_a0 = 0x17;
                 }
-                goto block_35;
+                {
+func_8001DC84(var_a0);
+return 1;
+}
             }
             goto block_27;
         }
@@ -80,7 +92,10 @@ s32 func_8000E578(void *arg0, s32 arg1) {
             if (temp_a2 & 0x180) {
                 M2C_FIELD(temp_t0, M2C_UNK (**)(M2C_UNK, s32, s32), 0x28)(-1, temp_a2, temp_a3);
                 var_a0 = 0x18;
-                goto block_35;
+                {
+func_8001DC84(var_a0);
+return 1;
+}
             }
             goto block_27;
         }
@@ -88,7 +103,10 @@ s32 func_8000E578(void *arg0, s32 arg1) {
             if (temp_a2 & 0x180) {
                 M2C_FIELD(temp_t0, M2C_UNK (**)(M2C_UNK, s32, s32), 0x28)(1, temp_a2, temp_a3);
                 var_a0 = 0x19;
-                goto block_35;
+                {
+func_8001DC84(var_a0);
+return 1;
+}
             }
             goto block_27;
         }
@@ -96,42 +114,54 @@ s32 func_8000E578(void *arg0, s32 arg1) {
             if (temp_a2 & 0x200) {
                 M2C_FIELD(temp_t0, M2C_UNK (**)(M2C_UNK, s32, s32), 0x28)(-1, temp_a2, temp_a3);
                 var_a0 = 0x18;
-                goto block_35;
+                {
+func_8001DC84(var_a0);
+return 1;
+}
             }
             goto block_27;
         }
         if ((D_800C0144 & 0x80) && (temp_a2 & 0x200)) {
             M2C_FIELD(temp_t0, M2C_UNK (**)(M2C_UNK, s32, s32), 0x28)(1, temp_a2, temp_a3);
             var_a0 = 0x19;
-            goto block_35;
+            {
+func_8001DC84(var_a0);
+return 1;
+}
         }
 block_27:
-        var_v0 = D_800C014C & 0x400;
 block_28:
-        if (var_v0 != 0) {
-            temp_v0_3 = (D_8011781C * 0x18) + arg0;
+        if ((D_800C014C & 0x400) != 0) {
+            { s32 __repair_sum; __repair_sum = (D_8011781C * 0x18) + (s32) arg0; temp_v0_3 = (void *) __repair_sum; }
             temp_v1 = M2C_FIELD(temp_v0_3, M2C_UNK (**)(s32, s32), 0x28);
             if (temp_v1 != NULL) {
                 if (!(M2C_FIELD(temp_v0_3, s32 *, 0x1C) & 0x880)) {
                     temp_v1(temp_a2, temp_a3);
                     var_a0 = 2;
-                    goto block_35;
+                    {
+func_8001DC84(var_a0);
+return 1;
+}
                 }
                 /* Duplicate return node #37. Try simplifying control flow for better match */
                 return 0;
             }
-            goto block_36;
+            {
+return 0;
+}
         }
         if ((D_800C014C & 0x800) && !(M2C_FIELD(arg0, s32 *, 8) & 0x200000)) {
             func_8000D358();
             D_8011B8C2 = 1;
             var_a0 = 1;
-block_35:
+
             func_8001DC84(var_a0);
             return 1;
         }
-        goto block_36;
+        {
+return 0;
+}
     }
-block_36:
+
     return 0;
 }

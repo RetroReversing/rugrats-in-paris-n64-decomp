@@ -50,7 +50,7 @@ extern u8 D_800BE96E;
 extern char D_800BE96F[];
 extern u8 D_800BEA8D;
 extern void *D_80117818;
-extern s32 D_8011F7D8;
+extern s32 D_8011F7D8[];
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
@@ -72,7 +72,8 @@ void func_80010D08(void) {
     s32 *var_s3;
     s32 temp_v0;
     s32 var_t8;
-    s32 var_t8_2;
+    
+    
     char *var_s1;
     char *var_t9;
     u16 temp_v0_2;
@@ -81,44 +82,68 @@ void func_80010D08(void) {
     if (M2C_FIELD(D_80117818, s32 *, 8) & 1) {
         if (!(func_8001B604() & 0xFF)) {
             var_a0 = D_8005D508;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         }
         temp_v0 = func_8001B638(D_800BE918);
         switch (temp_v0) {
         case 3:
             var_a0 = D_8005D408;
-block_11:
+
             func_8000D1DC(var_a0);
             func_8000D18C(D_80117818, 0);
             return;
         case 2:
             var_a0 = D_8005D454;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         case 10:
             var_a0 = D_8005D4A0;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         case 11:
             var_a0 = D_8005D4D4;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         case 8:
             var_a0 = D_8005D588;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         case 7:
             var_a0 = D_8005D53C;
-            goto block_11;
+            {
+func_8000D1DC(var_a0);
+func_8000D18C(D_80117818, 0);
+return;
+}
         default:
             func_8000D3D8((s32) &D_8005C198);
             func_800278F8(0x14);
             func_80021CB4(0x180);
             func_8000D3D8((s32) &D_8005C1AC);
             func_800278F8(0x14);
-            var_t8 = 0;
-            var_s3 = D_8011F7D8 + 0x24;
-            var_s2 = D_800BE93C + 0x1C;
-            var_s1 = D_8011F7D8 + 0x2E;
+            /*__repair_loop_weight*/do { var_t8 = 0; } while (0);
+            var_s3 = D_8011F7D8[0] + 0x24;
+            do { var_s2 = D_800BE93C + 0x1C; } while (0);
             var_t9 = D_800BE93C + 0x26;
             D_8011F93A = -3;
-            D_8011F7D8 = D_800BE93C;
+            var_s1 = D_8011F7D8[0] + 0x2E;
+            D_8011F7D8[0] = D_800BE93C;
             D_8011F810 = D_800BE96C;
             D_8011F811 = D_800BE96D;
             D_8011F817 = D_800BE96E;
@@ -137,16 +162,16 @@ block_11:
                 var_t8 += 1;
                 *(u16 *)var_s1 = temp_v0_2;
                 temp_v0_3 = *var_s2;
-                var_s2 += 2;
+                (s8 *)var_s2 += 2;
                 var_s1 += 2;
                 *var_s3 = temp_v0_3;
-                var_s3 += 2;
+                (s8 *)var_s3 += 2;
             } while (var_t8 < 5);
-            var_t8_2 = 0;
+            do { var_t8 = 0; } while (0);
             do {
-                *(D_8011F819 + var_t8_2) = *(D_800BE96F + var_t8_2);
-                var_t8_2 += 1;
-            } while (var_t8_2 < 0x11E);
+                *(D_8011F819 + var_t8) = *(D_800BE96F + var_t8);
+                var_t8 += 1;
+            } while (var_t8 < 0x11E);
             func_8001DADC((s16) D_8011F811);
             func_8001DB38((s16) D_8011F810);
             M2C_FIELD(D_80117818, s32 *, 8) |= 0x18;

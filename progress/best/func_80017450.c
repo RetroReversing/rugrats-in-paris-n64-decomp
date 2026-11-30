@@ -22,7 +22,6 @@ s32 func_80017450(void *arg0, void *arg1, void *arg2) {
     f32 temp_fs0;
     f32 temp_ft0;
     f32 temp_ft1;
-    f32 temp_ft2;
     f32 temp_ft3_2;
     f32 temp_ft4;
     f32 temp_ft5;
@@ -36,15 +35,15 @@ s32 func_80017450(void *arg0, void *arg1, void *arg2) {
     s32 var_v1;
     s32 var_v1_2;
 
-    temp_ft2 = M2C_FIELD(arg1, f32 *, 0);
+    temp_fv1_2 = M2C_FIELD(arg1, f32 *, 0);
     temp_ft4 = M2C_FIELD(arg0, f32 *, 0x14) - (M2C_FIELD(arg0, f32 *, 8));
-    temp_fs0 = temp_ft2 - M2C_FIELD(arg1, f32 *, 0xC);
+    temp_fs0 = temp_fv1_2 - M2C_FIELD(arg1, f32 *, 0xC);
     temp_ft0 = M2C_FIELD(arg0, f32 *, 0);
     temp_ft1 = M2C_FIELD(arg1, f32 *, 8);
-    temp_fa1 = M2C_FIELD(arg0, f32 *, 0xC) - temp_ft0;
+    do { do { temp_fa1 = M2C_FIELD(arg0, f32 *, 0xC) - temp_ft0; } while (0); } while (0);
     temp_ft5 = temp_ft1 - M2C_FIELD(arg1, f32 *, 0x14);
     temp_ft3_2 = (M2C_FIELD(arg0, f32 *, 8)) - temp_ft1;
-    temp_ft0 = temp_ft0 - temp_ft2;
+    temp_ft0 = temp_ft0 - temp_fv1_2;
     temp_fa0 = (temp_ft4 * temp_fs0) - (temp_fa1 * temp_ft5);
     if (temp_fa0 == 0.0f) {
         goto block_25;

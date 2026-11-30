@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,34 +14,35 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80002E48(void); /* matched callee */
-s32 func_80002EE0(void); /* matched callee */
-void func_80002FB4(void); /* matched callee */
-void func_8001B3B0(void); /* matched callee */
-void func_8001DADC(s16); /* matched callee */
-void func_8001DB38(s16); /* matched callee */
-s32 func_8001ED90(void); /* matched callee */
-void func_800204A0(void); /* matched callee */
-void func_80025CF8(void); /* matched callee */
-void func_80027A64(s32); /* matched callee */
-void func_80028790(void); /* matched callee */
+s32 func_80002E48();
+s32 func_80002EE0();
+void func_80002FB4();
+void func_8001B3B0();
+void func_8001DADC();
+void func_8001DB38();
+s32 func_8001ED90();
+void func_800204A0();
+void func_80025CF8();
+void func_80027A64();
+void func_80028790();
 void func_8002B548(f32); /* matched callee */
 void func_8002B564(f32); /* matched callee */
-M2C_UNK func_80002C5C();                            /* extern */
-M2C_UNK func_800030C8();                            /* extern */
-M2C_UNK func_8000BE0C();                            /* extern */
-s32 func_8000FF90();                                /* extern */
-M2C_UNK func_8001D6B0();                            /* extern */
-M2C_UNK func_800204C0();                            /* extern */
-M2C_UNK func_800260D0(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800286A0(M2C_UNK);                     /* extern */
-M2C_UNK func_800287B8(s32);                         /* extern */
-M2C_UNK func_80029CA0(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8002B960(M2C_UNK);                     /* extern */
-M2C_UNK func_80031460(M2C_UNK);                     /* extern */
-extern M2C_UNK D_800BCC7C;
+s32 func_80002C5C();
+s32 func_800030C8();
+s32 func_8000BE0C();
+s32 func_8000FF90();
+s32 func_8001D6B0();
+s32 func_800204C0();
+s32 func_800260D0();
+s32 func_800277D0();
+s32 func_800286A0();
+s32 func_800287B8();
+s32 func_80029CA0();
+s32 func_8002B960();
+s32 func_80031460();
+extern char D_800BCC7C[];
 extern s16 D_800BE8C0;
 extern s32 D_800BECA0;
 extern f32 D_800BFE60;
@@ -51,21 +51,28 @@ extern s32 D_800BFE68;
 extern s32 D_800BFE6C;
 extern f32 D_800BFE70;
 extern s32 D_800BFE74;
-extern M2C_UNK D_800BFE84;
+extern char D_800BFE84[];
 extern s32 D_800C0118;
 extern s32 D_800C0140;
 extern s32 D_801172B4;
-extern M2C_UNK D_801177D0;
+extern char D_801177D0[];
 extern s16 D_8011B8DA;
 extern s32 D_8011BE64;
-extern s32 D_8011F7DC;
-extern M2C_UNK func_8000A1A0;
-extern M2C_UNK func_8001BE00;
+extern s32 D_8011F7DC[];
+extern s32 func_8000A1A0;
+extern s32 func_8001BE00;
 
 void func_80001C30(void) {
-    s32 *var_a1;
-    s32 *var_a2_2;
-    s32 *var_a3;
+s16 __repair_constant = -1;
+
+  void *__repair_entry_temp_t0;
+    s32 __repair_store_0;
+    s32 __repair_store_1;
+    s32 __repair_store_2;
+    s32 __repair_store_3;
+    char *var_a1;
+    char *var_a2_2;
+    char *var_a3;
     s32 var_a0;
     s32 var_a2;
     s32 var_t0;
@@ -73,22 +80,29 @@ void func_80001C30(void) {
     void *temp_t0;
 
     func_8001B3B0();
-    var_t0 = 0;
-    var_a2 = 0;
+    loop_goto_1:
+    {
+    /*__repair_loop_weight*/do { var_t0 = 0; } while (0);
+     var_a2 = 0; 
     var_a1 = &D_800BECA0;
-    var_a0 = 0;
-    var_v1 = 0;
+    do { var_a0 = 0; } while (0);
+    do { var_v1 = 0; } while (0);
     D_800C0118 = 0;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     do {
-        *((M2C_UNK *)((s8 *)&D_800BCC7C + var_v1)) = -1;
-        *((M2C_UNK *)((s8 *)&D_801177D0 + var_a0)) = -1;
-        *var_a1 = -1;
-        *((M2C_UNK *)((s8 *)&D_800BFE84 + var_a2)) = -1;
-        var_a2 += 0x28;
+        *((s32 *)((s8 *)D_800BCC7C + var_v1)) = __repair_constant;
+        *((s32 *)((s8 *)D_801177D0 + var_a0)) = __repair_constant;
+        *(s32 *)var_a1 = __repair_constant;
+        *((s32 *)((s8 *)D_800BFE84 + var_a2)) = __repair_constant;
+        do { var_a2 += 0x28; } while (0);
         var_a1 += 4;
-        var_a0 += 0x34;
-        var_t0 += 1;
-        var_v1 += 0x18;
+        do { var_a0 += 0x34; } while (0);
+        do { var_t0 += 1; } while (0);
+        do { var_v1 += 0x18; } while (0);
     } while (var_t0 < 2);
     func_80002E48();
     func_80029CA0(0x140, 0xF0);
@@ -108,7 +122,7 @@ void func_80001C30(void) {
     D_800BFE64 = 512.0f;
     D_800BFE70 = 512.0f;
     func_800204A0();
-    D_8011F7DC = 0;
+    D_8011F7DC[0] = 0;
     func_80002FB4();
     func_80031460(0x12C);
     func_8002B960(0xC8);
@@ -117,30 +131,35 @@ void func_80001C30(void) {
     func_80002C5C();
 loop_3:
     func_80028790();
-loop_4:
+for (;;)
+{
     func_800204C0();
     D_801172B4 = D_8011BE64;
-    func_800287B8(D_8011F7DC & 0x40);
+    func_800287B8(D_8011F7DC[0] & 0x40);
     if ((D_8011B8DA >= 0) && (D_800BE8C0 > 0)) {
         var_a3 = &D_800C0140;
-        if (!(D_8011F7DC & 2)) {
-            var_a2_2 = (D_800BE8C0 * 0x24) + &D_800C0140;
+        __repair_entry_temp_t0 = temp_t0; if (!(D_8011F7DC[0] & 2)) {
+            var_a2_2 = (D_800BE8C0 * 0x24) + (u8 *)&D_800C0140;
             temp_t0 = var_a2_2 + 0x20;
-            do {
-                M2C_FIELD(var_a3, s32 *, 0) = M2C_FIELD(var_a2_2, s32 *, 0);
-                M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2_2, s32 *, 4);
-                M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2_2, s32 *, 8);
-                M2C_FIELD(var_a3, s32 *, 0xC) = (s32) M2C_FIELD(var_a2_2, s32 *, 0xC);
-                var_a2_2 += 0x10;
-                var_a3 += 0x10;
-            } while (var_a2_2 != temp_t0);
-            *var_a3 = *var_a2_2;
+            loop_1: {
+                __repair_store_0 = M2C_FIELD(var_a2_2, s32 *, 0);
+                __repair_store_1 = (s32) M2C_FIELD(var_a2_2, s32 *, 4);
+                __repair_store_2 = (s32) M2C_FIELD(var_a2_2, s32 *, 8);
+                __repair_store_3 = (s32) M2C_FIELD(var_a2_2, s32 *, 0xC);
+                M2C_FIELD(var_a3, s32 *, 0) = __repair_store_0;
+                M2C_FIELD(var_a3, s32 *, 4) = __repair_store_1;
+                M2C_FIELD(var_a3, s32 *, 8) = __repair_store_2;
+                M2C_FIELD(var_a3, s32 *, 0xC) = __repair_store_3;
+                do { var_a2_2 += 0x10; } while (0);
+                do { var_a3 += 0x10; } while (0);
+            } if (var_a2_2 != __repair_entry_temp_t0) { goto loop_1; }
+            *(s32 *)var_a3 = *(s32 *)var_a2_2;
         }
     }
     func_800030C8();
-    if (!(D_8011F7DC & 1)) {
+    if (!(D_8011F7DC[0] & 1)) {
         D_800C0118 += 1;
-        if (D_8011F7DC & 0x600) {
+        if (D_8011F7DC[0] & 0x600) {
             func_80027A64(1);
         } else {
             func_80027A64(0);
@@ -151,5 +170,7 @@ loop_4:
     func_80028790();
     func_80025CF8();
     func_8000BE0C();
-    goto loop_4;
+    continue;
+break;
+}
 }

@@ -59,11 +59,12 @@ void func_8000CF10(void *arg0, s32 arg1) {
     s32 temp_a0;
     s32 var_s0;
     u16 var_v0;
-    u32 temp_v0;
     u32 var_s1;
     void *temp_s0;
+    void *temp;
 
-    temp_s0 = arg0 + ((D_8011781C * 0x18) + 0x18);
+    temp = arg0 + ((D_8011781C * 0x18) + 0x18);
+    temp_s0 = temp;
     temp_fs1 = func_8000DD44(temp_s0, &sp18);
     temp_fs0 = func_8000D940(arg0, 6, 6, D_8011781E, arg1 & 0xFFFF);
     temp_fv0 = (func_8000D8F8(temp_s0, &sp1C) + 4.0f) / 40.0f;
@@ -72,27 +73,30 @@ void func_8000CF10(void *arg0, s32 arg1) {
     (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m124) = (f32) ((sp18 + 10.0f) / 40.0f);
     (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m128) = temp_fv0;
     if (((((Rec_func_8000CF10_temp_s0 *) temp_s0)->m4) & 0x2000) || !((((Rec_func_8000CF10_arg0 *) arg0)->m8) & 1)) {
-        var_v0 = (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) | 0x20;
+      u16 var_v0_1;
+        var_v0_1 = (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) | 0x20;
+      (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) = var_v0_1;
     } else {
-        var_v0 = (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF;
+      u16 var_v0_2;
+        var_v0_2 = (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF;
+      (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) = var_v0_2;
     }
-    (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) = var_v0;
+    
     (((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_8000CF10_D_800BEC1C *) D_800BEC1C)->m158) | 0x300);
-    temp_v0 = arg1 & 0xFFFF;
-    var_s1 = 0;
-    if (temp_v0 != 0) {
-        var_s0 = 0x101;
+    /*__repair_loop_weight*/ var_s1 = 0; 
+    if ((arg1 & 0xFFFF) > var_s1) {
+        do { var_s0 = 0x101; } while (0);
         do {
             temp_a0 = var_s0 & 0xFFFF;
             if (var_s1 == D_8011781C) {
-                var_a1 = &func_8000B1D4;
+                var_a1 = func_8000B1D4;
             } else {
-                var_a1 = &func_8000B294;
+                var_a1 = func_8000B294;
             }
-            var_s0 += 1;
+            do { var_s0 += 1; } while (0);
             func_80021F90(temp_a0, var_a1);
-            var_s1 += 1;
-        } while (var_s1 < temp_v0);
+            do { var_s1 += 1; } while (0);
+        } while (var_s1 < (arg1 & 0xFFFF));
     }
     func_80021CB4(0x1FE);
     func_80021CB4(0x1FD);

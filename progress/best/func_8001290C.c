@@ -33,25 +33,29 @@ extern s32 func_8000B1F4;
 extern M2C_UNK func_8000B2C0;
 
 void func_8001290C(void) {
+    u8 **__base_D_80058854;
+    u16 held_65049 = 65049;
+    u16 held_65045 = 65045;
+    u16 held_65047 = 65047;
+    u16 held_65048 = 65048;
     f32 sp28;
     f32 temp_fv0;
-    s32 temp_s0;
     s32 var_s0;
 
-    var_s0 = 0xFE15;
+    do { var_s0 = 0xFE15;
     do {
         func_80021CB4(var_s0 & 0xFFFF);
         var_s0 += 1;
     } while ((var_s0 & 0xFFFF) < 0xFE1F);
-    func_8000D8D8(D_80058854, *(&D_8005BAE8 + D_8011F818));
+    __base_D_80058854 = &D_80058854;
+    func_8000D8D8((*__base_D_80058854), *(&D_8005BAE8 + D_8011F818));
     D_8005885C = 0xA0;
     D_80058860 = 0x6E;
-    func_80007758((s32) &D_80058854, 0xFE15 & 0xFFFF, &func_8000B1F4);
-    temp_fv0 = func_8000DD44(&D_80058854, &sp28);
-    temp_s0 = 0xFE17 & 0xFFFF;
-    func_80021E40(temp_s0, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0U, 0U, 0U);
-    func_80021F90(temp_s0, &func_8000B2C0);
-    func_80021E40(0xFE18 & 0xFFFF, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
-    func_80021BEC(func_80021E40(0xFE19 & 0xFFFF, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
+    func_80007758((s32) __base_D_80058854, held_65045, &func_8000B1F4); } while (0);
+    temp_fv0 = func_8000DD44(__base_D_80058854, &sp28);
+    func_80021E40(held_65047, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0U, 0U, 0U);
+    func_80021F90(held_65047, &func_8000B2C0);
+    func_80021E40(held_65048, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
+    func_80021BEC(func_80021E40(held_65049, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
     func_800126E8();
 }

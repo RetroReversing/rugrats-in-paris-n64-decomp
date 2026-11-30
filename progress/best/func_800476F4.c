@@ -25,6 +25,7 @@ s32 func_80042708(s32);
 u8 *func_8004535C(s32);
 /* Starts a linear ramp of a voice parameter from startValue to a target computed from the note (optionally mapped through a 127-entry curve), with a per-tick step over the note's duration. */ s32 func_800476F4(VoiceA804 *voice, NoteA804 *note, s32 startValue)
 {
+  u32 __repair_shifted_byte;
   s32 ticks;
   u32 scaled;
   u32 target;
@@ -33,10 +34,12 @@ u8 *func_8004535C(s32);
   u32 frac;
   u16 curveId;
   u8 *entry;
-  u32 word0;
+  
   s32 unused[4];
-  voice->fB4 = note->h4;
-  if (((*((u32 *) (&note->h4))) >> 8) & 1)
+  u16 temp;
+  temp = note->h4;
+  voice->fB4 = temp;
+  do { if (((*((u32 *) (&note->h4))) >> 8) & 1)
   {
     func_80042698(&voice->fB4, note);
   }
@@ -50,11 +53,12 @@ u8 *func_8004535C(s32);
     ticks = 1;
   }
   {
-      u32 __repair_shifted_byte = ((u8 *) note)[1] << 16;
+      
+      __repair_shifted_byte = ((u8 *) note)[1] << 16;
       scaled = ((u32) (voice->f30 * ((u8 *) note)[2])) >> 7;
       scaled += __repair_shifted_byte;
-      if (__repair_shifted_byte & 1) word0 = note->w0;
-      else word0 = note->w0;
+      if (__repair_shifted_byte & 1) __repair_shifted_byte = note->w0;
+      else __repair_shifted_byte = note->w0;
   }
   if (scaled > 0x7F0000)
   {
@@ -62,12 +66,12 @@ u8 *func_8004535C(s32);
   }
   if (note->h4)
   {
-    curveId = (word0 >> 24) | (note->b7 << 8);
+    curveId = (__repair_shifted_byte >> 24) | (note->b7 << 8);
     target = scaled;
   }
   else
   {
-    curveId = (word0 >> 24) | (note->b7 << 8);
+    curveId = (__repair_shifted_byte >> 24) | (note->b7 << 8);
     target = scaled;
   }
   if (curveId != 0)
@@ -81,7 +85,8 @@ u8 *func_8004535C(s32);
       {
         entry = (void *) (index + ((s32) curve));
         {
-          u32 d = (entry[1] - entry[0]) * frac;
+          u32 d;
+          d = (entry[1] - entry[0]) * frac;
           target = (entry[0] << 16) + d;
         }
       }
@@ -90,8 +95,7 @@ u8 *func_8004535C(s32);
         target = curve[index] << 16;
       }
     }
-  }
-  scaled = target;
+  } } while (0); scaled = target;
   voice->f88 = scaled;
   voice->f30 = startValue;
   voice->f24 |= 0x20000;

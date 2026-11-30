@@ -34,21 +34,24 @@ extern M2C_UNK func_8000B194;
 extern M2C_UNK func_8000B1B4;
 
 void func_800126E8(void) {
+    u16 held_65055 = 65055;
     M2C_UNK *var_a0_2;
     M2C_UNK *var_a1;
     s32 var_a0;
     s32 var_s0;
+    s32 temp;
 
     func_80021CB4(0xFE1F);
     if (D_8011F818 != 2) {
-        if ((s32) D_8011F818 < 3) {
+        temp = (s32) D_8011F818;
+        if (temp < 3) {
             if (D_8011F818 != 1) {
                 return;
             }
             if (D_800C0140 & 0x100000) {
                 func_8000E370(&D_8005C1D4, 0xFE1F);
-                var_a1 = &func_8000B1B4;
                 var_a0 = 0xFE1F;
+                var_a1 = func_8000B1B4;
             } else {
                 func_8000E370(&D_8005C25C, 0xFE1F);
                 var_a0 = 0xFE1F;
@@ -62,22 +65,22 @@ void func_800126E8(void) {
             }
             if ((D_800C0140 & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000) && (D_800C01AC & 0x100000)) {
                 func_8000E370(&D_8005C218, 0xFE1F);
-                var_a1 = &func_8000B1B4;
+                var_a1 = func_8000B1B4;
                 var_a0 = 0xFE1F;
             } else {
                 var_a0_2 = &D_8005C328;
-                var_s0 = 0xFE1F & 0xFFFF;
+                var_s0 = held_65055;
                 goto block_25;
             }
             goto block_27;
         }
         if ((D_800C0140 & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000)) {
             func_8000E370(&D_8005C218, 0xFE1F);
-            var_a1 = &func_8000B1B4;
             var_a0 = 0xFE1F;
+            var_a1 = &func_8000B1B4;
         } else {
             var_a0_2 = &D_8005C2E4;
-            var_s0 = 0xFE1F & 0xFFFF;
+            var_s0 = held_65055;
             goto block_25;
         }
         goto block_27;
@@ -88,7 +91,7 @@ void func_800126E8(void) {
         var_a0 = 0xFE1F;
     } else {
         var_a0_2 = &D_8005C2A0;
-        var_s0 = 0xFE1F & 0xFFFF;
+        var_s0 = held_65055;
 block_25:
         func_8000E370(var_a0_2, var_s0);
         var_a0 = var_s0;

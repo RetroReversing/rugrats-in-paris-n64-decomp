@@ -26,36 +26,44 @@ extern M2C_UNK func_800046C0;
 extern M2C_UNK func_800047D0;
 
 void func_800048DC(f32 *arg0, s16 arg1) {
+    f32 temp_load;
     M2C_UNK var_a1;
     f32 *var_s2;
     s32 temp_s3;
-    s32 temp_v1;
+    
     void *temp_v0;
     void *temp_v0_2;
     void *var_s1;
+    int temp;
 
     var_s2 = arg0;
-    temp_s3 = arg1 & 0xFFFF;
-    var_s1 = (s8 *) var_s2 + 8;
+    temp = arg1 & 0xFFFF;
+    temp_s3 = temp;
+    var_s1 = (void *)((s8 *) var_s2); var_s1 = (void *)((char *)var_s1 + (s32)(8));
     do {
 loop_1:
         if (D_8011F7D8 & 4) {
             if (temp_s3 == 2) {
-                var_a1 = 0x1F000028;
+              M2C_UNK var_a1_1;
+                var_a1_1 = 0x1F000028;
+              temp_v0 = func_8001FDBC(0x1FF, var_a1_1, 0, 0, 0.0f, 0);
             } else {
-                var_a1 = 0x1F000003;
+              M2C_UNK var_a1_2;
+                var_a1_2 = 0x1F000003;
+              temp_v0 = func_8001FDBC(0x1FF, var_a1_2, 0, 0, 0.0f, 0);
             }
-            temp_v0 = func_8001FDBC(0x1FF, var_a1, 0, 0, 0.0f, 0);
+            
             if (temp_v0 != NULL) {
                 M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) *var_s2;
                 M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) (M2C_FIELD(var_s1, f32 *, -4) + 128.0f);
-                M2C_FIELD(temp_v0, f32 *, 0xF8) = 2.56f;
                 M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(var_s1, f32 *, 0);
+                M2C_FIELD(temp_v0, f32 *, 0xF8) = 2.56f;
                 temp_v0_2 = func_80026690(0xC);
                 M2C_FIELD(temp_v0, M2C_UNK **, 0x94) = temp_v0_2;
                 M2C_FIELD(temp_v0_2, s32 *, 0) = 0;
+                temp_load = M2C_FIELD(temp_v0, f32 *, 0xA8);
                 M2C_FIELD(temp_v0_2, s16 *, 8) = arg1;
-                M2C_FIELD(temp_v0_2, f32 *, 4) = (f32) M2C_FIELD(temp_v0, f32 *, 0xA8);
+                M2C_FIELD(temp_v0_2, f32 *, 4) = (f32) temp_load;
                 if (temp_s3 == 2) {
                     M2C_FIELD(temp_v0, s32 *, 0x120) = 0x1F000036;
                     M2C_FIELD(temp_v0, f32 *, 0xE4) = 3.0f;
@@ -65,9 +73,9 @@ loop_1:
                 } else {
                     M2C_FIELD(temp_v0, f32 *, 0xE0) = 3.0f;
                     M2C_FIELD(temp_v0, f32 *, 0xE4) = 5.0f;
-                    temp_v1 = (&D_8005A310)[func_8002050C(7)];
+                    temp_s3 = (&D_8005A310)[func_8002050C(7)];
                     M2C_FIELD(temp_v0, M2C_UNK **, 0x90) = &func_800046C0;
-                    M2C_FIELD(temp_v0, s32 *, 0x10C) = (s32) (temp_v1 | 0x80000000);
+                    M2C_FIELD(temp_v0, s32 *, 0x10C) = (s32) (temp_s3 | 0x80000000);
                 }
             }
         }

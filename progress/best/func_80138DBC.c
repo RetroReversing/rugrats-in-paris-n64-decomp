@@ -30,7 +30,6 @@ void func_80138DBC(void) {
     f32 sp10;
     f32 sp18;
     f32 sp20;
-f32 __repair_sp20_1;
     f32 sp28;
 f32 __repair_sp28_1;
     f32 sp30;
@@ -61,9 +60,9 @@ f32 __repair_sp28_1;
 if (0) goto __repair_rows;
 for (;;)
 {
-    (void)&temp_fv1;
+    do { (void)&temp_fv1;
     temp_fv1 = sp20 + sp30;
-    __repair_sp20_1 = temp_fv1;
+    __repair_sp28_1 = temp_fv1;
     if (sp30 < 0.0f) {
         func_80120800();
         return;
@@ -76,7 +75,7 @@ for (;;)
     if (sp38 < 0.0f) {
         func_80120850();
         return;
-    }
+    } } while (0);
     __repair_sp28_1 = temp_fv1;
     if (sp18 < temp_fv1) {
         sp28 = sp18;

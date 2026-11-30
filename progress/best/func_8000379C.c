@@ -42,8 +42,8 @@ void func_8000379C(void *arg0, s32 arg1) {
         var_s2 = 0;
         if (arg1 & 0xFFFF) {
             temp_fs4 = D_80063B38;
-            temp_fs3 = D_80063B40;
-            do {
+            
+            do { temp_fs3 = D_80063B40;
                 temp_v0 = func_8001FDBC(0x5488, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
                 if (temp_v0 != NULL) {
                     temp_fv0 = (f32) func_80020578(0x32, 0x3C) / 10.0f;

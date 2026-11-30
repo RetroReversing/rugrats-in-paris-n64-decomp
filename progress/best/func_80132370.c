@@ -31,14 +31,10 @@ M2C_UNK func_8001EC50(M2C_UNK, void *, s32);        /* extern */
 void func_80132370(void *arg0) {
     s32 spF8[3];
     s32 spE0;
-    s32 spE8;
+    
     M2C_UNK sp18;
-    M2C_UNK sp28[2];
-    M2C_UNK sp38;
-    M2C_UNK sp98;
-    M2C_UNK spA8;
-    f32 spB4[3];
-    s32 spC8[3];
+    M2C_UNK sp28[3];
+    struct { char sp38[0x60]; char sp98[0x10]; char spA8[0xC]; f32 spB4[3]; unsigned char gap_C0[8]; s32 spC8[3]; } repair_stack_record;
     s32 sp108;
     f32 temp_a0;
     f32 temp_ft0;
@@ -56,27 +52,29 @@ void func_80132370(void *arg0) {
     func_80019CC4((s32) arg0);
     temp_s4 = arg0 + 0x68;
     func_8001EC50(0, temp_s4, M2C_FIELD(arg0, s32 *, 4) + 0x14);
+    do { } while (0);
     temp_s3 = arg0 + 0x1A8;
-    temp_s1 = arg0 + 0x1C0;
-    M2C_FIELD(arg0, M2C_UNK32 *, 0x1AC) = 0;
-    func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, temp_s1, &sp38);
+    arg0 += 0x1C0;
+    temp_s1 = arg0;
+    M2C_FIELD(arg0, f32 *, 0x1AC) = 0;
+    func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, arg0, repair_stack_record.sp38);
     func_80000580(arg0, 4);
     func_80000888(arg0, 0);
-    func_80018E20(arg0, &sp108, &sp18, &sp98, sp28);
+    func_80018E20(arg0, &sp108, &sp18, repair_stack_record.sp98, sp28);
     if (sp108 != 0) {
-        M2C_FIELD(arg0, s32 *, 0xA4) = 0;
         M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (M2C_FIELD(arg0, f32 *, 0x6C) + sp28[1]);
+        M2C_FIELD(arg0, s32 *, 0xA4) = 0;
         func_8001EC50(0, temp_s4, M2C_FIELD(arg0, s32 *, 4) + 0x14);
-        func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, temp_s1, &sp38);
+        func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, arg0, repair_stack_record.sp38);
     }
-    M2C_FIELD(arg0, M2C_UNK32 *, 0x1AC) = 0x43000000;
-    func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, temp_s1, &sp38);
+    M2C_FIELD(arg0, f32 *, 0x1AC) = 0x43000000;
+    func_80016E90(temp_s3, M2C_FIELD(arg0, s32 *, 4) + 0x14, arg0, repair_stack_record.sp38);
     func_80000580(arg0, 0);
-    spC8[1] = 0;
-    spC8[0] = 0;
-    func_80019900(arg0, &spA8);
-    if (spC8[1] != 0) {
-        if (spC8[2] >= 3U) {
+    repair_stack_record.spC8[1] = 0;
+    repair_stack_record.spC8[0] = 0;
+    func_80019900(arg0, repair_stack_record.spA8);
+    if (repair_stack_record.spC8[1] != 0) {
+        if (repair_stack_record.spC8[2] >= 3U) {
             /* Duplicate return node #4. Try simplifying control flow for better match */
             temp_a0 = M2C_FIELD(arg0, f32 *, 0x88);
             temp_a1 = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -89,11 +87,11 @@ void func_80132370(void *arg0) {
             func_8012192C(temp_a0, temp_a1);
             return;
         }
-        if ((spC8[2] != 2) || (temp_fv1 = M2C_FIELD(arg0, f32 *, 0x68) - M2C_FIELD(arg0, f32 *, 0x80), spB4[0] = temp_fv1, temp_ft0 = M2C_FIELD(arg0, f32 *, 0x6C) - M2C_FIELD(arg0, f32 *, 0x84), spB4[1] = temp_ft0, temp_ft1 = M2C_FIELD(arg0, f32 *, 0x70) - M2C_FIELD(arg0, f32 *, 0x88), spB4[2] = temp_ft1, (((temp_fv1 * spF8[0]) + (temp_ft0 * spF8[1]) + (temp_ft1 * spF8[2])) >= 0.0f))) {
-            M2C_FIELD(arg0, f32 *, 0x68) = (f32) (M2C_FIELD(arg0, f32 *, 0x68) + spE0);
-            M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) + spE8);
-            func_8001EC50(0, arg0 + 0x68, M2C_FIELD(arg0, s32 *, 4) + 0x14);
-            func_80016E90(arg0 + 0x1A8, M2C_FIELD(arg0, s32 *, 4) + 0x14, arg0 + 0x1C0, &sp38);
+        if ((repair_stack_record.spC8[2] != 2) || (temp_fv1 = M2C_FIELD(arg0, f32 *, 0x68) - M2C_FIELD(arg0, f32 *, 0x80), repair_stack_record.spB4[0] = temp_fv1, temp_ft0 = M2C_FIELD(arg0, f32 *, 0x6C) - M2C_FIELD(arg0, f32 *, 0x84), repair_stack_record.spB4[1] = temp_ft0, temp_ft1 = M2C_FIELD(arg0, f32 *, 0x70) - M2C_FIELD(arg0, f32 *, 0x88), repair_stack_record.spB4[2] = temp_ft1, (((temp_fv1 * spF8[0]) + (temp_ft0 * spF8[1]) + (temp_ft1 * spF8[2])) >= 0.0f))) {
+            do { do { do { do { M2C_FIELD(arg0, f32 *, 0x68) = (f32) (M2C_FIELD(arg0, f32 *, 0x68) + spE0); } while (0); } while (0); } while (0); } while (0);
+            M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) + spE0);
+            do { func_8001EC50(0, arg0 + 0x68, M2C_FIELD(arg0, s32 *, 4) + 0x14);
+            func_80016E90(arg0 + 0x1A8, M2C_FIELD(arg0, s32 *, 4) + 0x14, arg0 + 0x1C0, repair_stack_record.sp38); } while (0);
         } else {
             temp_a0 = M2C_FIELD(arg0, f32 *, 0x88);
             temp_a1 = M2C_FIELD(arg0, s32 *, 0x8C);

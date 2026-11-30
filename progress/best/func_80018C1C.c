@@ -22,9 +22,10 @@ void func_80018674(void *, void *, void *); /* matched callee */
 s32 func_8001719C(M2C_UNK *, void *);               /* extern */
 s32 func_800178AC(M2C_UNK *, M2C_UNK, s32 *, M2C_UNK, s32 *, f32 *, M2C_UNK *, s32, s32); /* extern */
 
+struct __rows_spBC_c { struct { f32 m0; f32 m4; f32 m8; } e[1]; };
 void func_80018C1C(void *arg0, s32 *arg1, void *arg2, s32 arg3, s32 arg4) {
-    M2C_UNK sp28;
-    M2C_UNK sp40;
+    char sp28[0x18];
+    char sp40[0x30];
     f32 sp70[3];
     f32 sp80[3];
     s32 sp90;
@@ -44,58 +45,59 @@ void func_80018C1C(void *arg0, s32 *arg1, void *arg2, s32 arg3, s32 arg4) {
     void *temp_s6;
     void *var_fp;
 
-    var_fp = arg0;
     sp9C = arg1;
     spA4 = arg2;
     spAC = arg3;
     spB4 = 0;
-    spBC = &sp40;
+    spBC = sp40;
+    var_fp = arg0;
     sp90 = 0;
-loop_1:
-    temp_s6 = M2C_FIELD(var_fp, M2C_UNK **, 0x1D8);
-    if (temp_s6 != NULL) {
-        var_s5 = 0;
+    for (;;) {
+        temp_s6 = M2C_FIELD(var_fp, M2C_UNK **, 0x1D8);
+        if (temp_s6 != NULL) {
+            int temp;
+            var_s5 = 0;
 loop_10:
-        if (!((var_s5 < (s32) M2C_FIELD(temp_s6, u16 *, 0x2E)) & (sp90 == 0))) {
-            var_fp += 4;
-            temp_t0 = spB4 + 1;
-            spB4 = temp_t0;
-            if (!((temp_t0 < 4) & (sp90 == 0))) {
-                goto block_12;
+            temp = (var_s5 < (s32) M2C_FIELD(temp_s6, u16 *, 0x2E)) & (sp90 == 0);
+            if (!temp) {
+                var_fp += 4;
+                temp_t0 = spB4 + 1;
+                spB4 = temp_t0;
+                temp_t0 = spB4;
+                if ((temp_t0 < 4) & (sp90 == 0)) {
+                continue;
             }
-            goto loop_1;
-        }
-        temp_s3 = *(s32 *)((var_s5 * 4) + M2C_FIELD(temp_s6, s32 *, 0x38));
-        temp_s4 = M2C_FIELD(temp_s3, s32 **, 4);
-        if (*temp_s4 & 0x100) {
-            func_80018674(arg0 + 0x1C0, temp_s3 + 0x14, &sp28);
-            var_s2 = 0;
-            if (func_8001719C(&sp28, temp_s4 + 0x14) & 0xFF) {
-                var_s0 = spBC;
-                var_s1 = 0;
-                do {
-                    func_8001860C(M2C_FIELD(arg0, s32 *, 0x198) + var_s1, temp_s3 + 0x14, sp80);
-                    M2C_FIELD(var_s0, f32 *, 0) = sp80[0];
-                    var_s2 += 1;
-                    M2C_FIELD(var_s0, f32 *, 4) = sp80[1];
-                    var_s1 += 0xC;
-                    M2C_FIELD(var_s0, f32 *, 8) = sp80[2];
-                    var_s0 += 0xC;
-                } while (var_s2 < 4);
-                if ((func_800178AC(&sp40, 4, temp_s4, 0x110, &sp90, sp70, &sp94, spAC, arg4) & 0xFF) == 1) {
-                    *sp9C = sp90;
-                    M2C_FIELD(spA4, f32 *, 0) = sp70[0];
-                    M2C_FIELD(spA4, f32 *, 4) = sp70[1];
-                    M2C_FIELD(spA4, f32 *, 8) = sp70[2];
-                    func_80018640(spA4, temp_s3 + 0x14, spA4);
-                    return;
+                else {
+                    goto block_12;
+                }}
+            do { do { temp_s3 = *(s32 *)((var_s5 * 4) + M2C_FIELD(temp_s6, s32 *, 0x38)); } while (0); } while (0);
+            temp_s4 = M2C_FIELD(temp_s3, s32 **, 4);
+            if (*temp_s4 & 0x100) {
+                do { func_80018674(arg0 + 0x1C0, temp_s3 + 0x14, sp28); } while (0);
+                if (func_8001719C(sp28, (s8 *) temp_s4 + 0x14) & 0xFF) {
+                    var_s2 = 0;
+                    for (; var_s2 < 4; var_s2++) {
+                        func_8001860C(M2C_FIELD(arg0, s32 *, 0x198) + ((0) + var_s2 * 12), temp_s3 + 0x14, sp80);
+                        (((struct __rows_spBC_c *)spBC)->e[var_s2].m0) = sp80[0];
+                        (((struct __rows_spBC_c *)spBC)->e[var_s2].m4) = sp80[1];
+                        (((struct __rows_spBC_c *)spBC)->e[var_s2].m8) = sp80[2];
+                    }
+                    do { if ((func_800178AC(sp40, 4, temp_s4, 0x110, &sp90, sp70, &sp94, spAC, arg4) & 0xFF) == 1) {
+                        *sp9C = sp90;
+                        M2C_FIELD(spA4, f32 *, 0) = sp70[0];
+                        M2C_FIELD(spA4, f32 *, 4) = sp70[1];
+                        M2C_FIELD(spA4, f32 *, 8) = sp70[2];
+                        func_80018640(spA4, temp_s3 + 0x14, spA4);
+                        return;
+                    } } while (0);
+                    goto block_9;
                 }
-                goto block_9;
             }
-        }
 block_9:
-        var_s5 += 1;
-        goto loop_10;
+            var_s5 += 1;
+            goto loop_10;
+        }
+        break;
     }
 block_12:
     *sp9C = sp90;

@@ -82,21 +82,17 @@ typedef struct {
     s32 m4;
 } Rec_func_8002E10C_temp_v1_4;
 
-void func_8002E10C(void *arg0, void *arg1, void **arg2) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+void func_8002E10C(void *arg0, void *arg1_in, void **arg2) {
+  void * arg1;
     s32 temp_v1_3;
     s32 var_a1;
     s32 var_a1_2;
     s32 var_a2;
     s32 var_a2_2;
     s32 var_s0;
-    s32 var_s0_2;
     u16 temp_v0_2;
     u32 temp_a0;
     u32 var_s1;
-    u32 var_s1_2;
-    u32 var_s1_3;
     void *temp_a0_2;
     void *temp_a1;
     void *temp_v0;
@@ -107,73 +103,72 @@ void func_8002E10C(void *arg0, void *arg1, void **arg2) {
     void *var_s3;
     void *var_s3_2;
     void *var_s5;
+  arg1 = arg1_in;
+  arg1_in = 0;
 
     if ((u32) (((Rec_func_8002E10C_arg0 *) arg0)->m2C) < 0x21U) {
         var_s1 = 0;
-        var_s5 = arg1;
-        var_s3 = arg1;
-        do {
-            temp_s0 = ((((Rec_func_8002E10C_var_s3 *) var_s3)->mC) << 0x18) | ((((Rec_func_8002E10C_var_s3 *) var_s3)->mD) << 0x10) | ((((Rec_func_8002E10C_var_s3 *) var_s3)->mE) << 8);
+        for (; var_s1 < 4U; var_s1++) {
+            var_s0 = ((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mC) << 0x18);
+            var_s0 |= ((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mD) << 0x10);
+            var_s0 |= (((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mE) << 8));
             if ((((Rec_func_8002E10C_arg1 *) arg1)->m0) & 0x02000000) {
                 (((Rec_func_8002E10C_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002E10C_arg0 *) arg0)->m0) | 0x02000000);
                 var_a1 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m10);
-                var_a2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14);
-                var_s0 = temp_s0 | 0x7F;
+                do { var_a2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14); } while (0);
+                var_s0 = var_s0 | 0x7F;
             } else {
-                temp_v0 = (D_80066EDC * 8) + D_80066ED8;
+                { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0 = (void *) __repair_sum; }
                 var_a1 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m0);
-                var_a2 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m4);
-                var_s0 = temp_s0 | 0xFF;
+                do { var_a2 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m4); } while (0);
+                var_s0 = var_s0 | 0xFF;
             }
-            var_s3 += 4;
-            func_8002F734(arg2, var_a1, var_a2);
-            temp_v1 = *arg2;
+            { func_8002F734(arg2, var_a1, var_a2); }
+            do { temp_v1 = *arg2; } while (0);
             *arg2 = temp_v1 + 8;
-            var_s1 += 1;
             (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m4) = var_s0;
-            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m0) = (s32) ((((((Rec_func_8002E10C_var_s5 *) var_s5)->m4) * 2) & 0xFFFF) | 0x02100000);
-            var_s5 += 2;
-        } while (var_s1 < 4U);
+            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m0) = (s32) ((((((Rec_func_8002E10C_var_s5 *) (arg1 + var_s1 * 2))->m4) * 2) & 0xFFFF) | 0x02100000);
+        }
         temp_a1 = *arg2;
         *arg2 = temp_a1 + 8;
         (((Rec_func_8002E10C_temp_a1 *) temp_a1)->m0) = (s32) (((((((Rec_func_8002E10C_arg1 *) arg1)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002E10C_arg1 *) arg1)->m6) << 9) & 0xFE00) | (((((Rec_func_8002E10C_arg1 *) arg1)->m8) * 2) & 0xFF) | 0x06000000);
         (((Rec_func_8002E10C_temp_a1 *) temp_a1)->m4) = (s32) (((((((Rec_func_8002E10C_arg1 *) arg1)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002E10C_arg1 *) arg1)->m8) << 9) & 0xFE00) | (((((Rec_func_8002E10C_arg1 *) arg1)->mA) * 2) & 0xFF));
         return;
     }
-    var_s1_2 = 0;
+    var_s1 = 0;
     do {
         temp_v1_2 = *arg2;
-        temp_a0 = var_s1_2 + 1;
+        temp_a0 = var_s1 + 1;
         *arg2 = temp_v1_2 + 8;
         (((Rec_func_8002E10C_temp_v1_2 *) temp_v1_2)->m0) = (s32) (((temp_a0 & 0x7F) * 2) | 0x01001000);
-        temp_v0_2 = M2C_FIELD(((var_s1_2 * 2) + arg1), u16 *, 4);
-        var_s1_2 = temp_a0;
+        temp_v0_2 = M2C_FIELD(((var_s1 * 2) + arg1), u16 *, 4);
+        var_s1 = temp_a0;
         (((Rec_func_8002E10C_temp_v1_2 *) temp_v1_2)->m4) = (s32) ((temp_v0_2 * 0x10) + 0x03000000);
-    } while (var_s1_2 < 4U);
-    var_s1_3 = 0;
-    var_s3_2 = arg1;
-    do {
-        temp_s0_2 = ((((Rec_func_8002E10C_var_s3_2 *) var_s3_2)->mC) << 0x18) | ((((Rec_func_8002E10C_var_s3_2 *) var_s3_2)->mD) << 0x10) | ((((Rec_func_8002E10C_var_s3_2 *) var_s3_2)->mE) << 8);
+    } while (var_s1 < 4U);
+    var_s1 = 0;
+    for (; var_s1 < 4U; var_s1++) {
+        var_s0 = ((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mC) << 0x18);
+        var_s0 |= ((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mD) << 0x10);
+        var_s0 |= (((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mE) << 8));
         if ((((Rec_func_8002E10C_arg1 *) arg1)->m0) & 0x02000000) {
             (((Rec_func_8002E10C_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002E10C_arg0 *) arg0)->m0) | 0x02000000);
             var_a1_2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m10);
             var_a2_2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14);
-            var_s0_2 = temp_s0_2 | 0x7F;
+            var_s0 = var_s0 | 0x7F;
+          func_8002F734(arg2, var_a1_2, var_a2_2);
         } else {
-            temp_v0_3 = (D_80066EDC * 8) + D_80066ED8;
-            var_a1_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m0);
+            { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0_3 = (void *) __repair_sum; }
+            { void *__fence_temp_v0_3; do { __fence_temp_v0_3 = temp_v0_3; } while (0); var_a1_2 = (((Rec_func_8002E10C_temp_v0_3 *) __fence_temp_v0_3)->m0); }
             var_a2_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m4);
-            var_s0_2 = temp_s0_2 | 0xFF;
+            var_s0 = var_s0 | 0xFF;
+          do { do { func_8002F734(arg2, var_a1_2, var_a2_2); } while (0); } while (0);
         }
-        var_s3_2 += 4;
-        func_8002F734(arg2, var_a1_2, var_a2_2);
         temp_a0_2 = *arg2;
-        temp_v1_3 = var_s1_3 * 2;
-        var_s1_3 += 1;
+        temp_v1_3 = var_s1 * 2;
         *arg2 = temp_a0_2 + 8;
         (((Rec_func_8002E10C_temp_a0_2 *) temp_a0_2)->m0) = (s32) ((temp_v1_3 & 0xFFFF) | 0x02100000);
-        (((Rec_func_8002E10C_temp_a0_2 *) temp_a0_2)->m4) = var_s0_2;
-    } while (var_s1_3 < 4U);
+        (((Rec_func_8002E10C_temp_a0_2 *) temp_a0_2)->m4) = var_s0;
+    }
     temp_v1_4 = *arg2;
     *arg2 = temp_v1_4 + 8;
     (((Rec_func_8002E10C_temp_v1_4 *) temp_v1_4)->m0) = 0x06000204;

@@ -23,7 +23,7 @@ M2C_UNK func_8001DDF0(u16, M2C_UNK);                /* extern */
 s32 func_8002050C(M2C_UNK);                         /* extern */
 s32 func_800205BC(M2C_UNK);                         /* extern */
 M2C_UNK func_80021C0C(s32);                         /* extern */
-void *func_80021F10(s32, M2C_UNK, f32, M2C_UNK, s32); /* extern */
+void *func_80021F10(s32, M2C_UNK, f32, f32, s32); /* extern */
 M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
 extern s32 func_8012140C;
 extern M2C_UNK D_8005A310;
@@ -56,13 +56,13 @@ void func_80138884(void) {
     if (temp_v0 > 0) {
         var_s0 = &sp18[0];
         do {
-            temp_v0_2 = func_80021F10((var_s1 - 0x45EF) & 0xFFFF, 0x1F000003, ((f32) var_s1 * 35.0f) + 50.0f, 0x435C0000, 0);
+            temp_v0_2 = func_80021F10((var_s1 - 0x45EF) & 0xFFFF, 0x1F000003, ((f32) var_s1 * 35.0f) + 50.0f, 220.0f, 0);
             *var_s0 = temp_v0_2;
             (((Rec_func_80138884_temp_v0_2 *) temp_v0_2)->m15C) = 0x1388;
             var_s1 += 1;
-            M2C_FIELD(*var_s0, s32 *, 0x150) = (s32) (*((func_8002050C(7) * 4) + &D_8005A310) | 0x80000000);
+            M2C_FIELD(*var_s0, s32 *, 0x150) = (s32) ((&D_8005A310)[func_8002050C(7)] | 0x80000000);
             temp_v1 = *var_s0;
-            var_s0 += 4;
+            var_s0 += 1;
             (((Rec_func_80138884_temp_v1 *) temp_v1)->m124) = 0.5f;
         } while (var_s1 < D_80121408);
     }
@@ -79,8 +79,8 @@ void func_80138884(void) {
 block_9:
         M2C_FIELD(M2C_FIELD(&(&sp18[0])[func_8012140C], M2C_UNK **, -4), M2C_UNK **, 0x114) = &D_80121398;
         func_800278F8(0xA);
-        func_80021C0C(M2C_FIELD(&(&sp18[0])[func_8012140C], s32 *, -4));
-        func_8012140C -= 1;
+        do { func_80021C0C(M2C_FIELD(&(&sp18[0])[func_8012140C], s32 *, -4));
+        func_8012140C -= 1; } while (0);
         /* Duplicate return node #10. Try simplifying control flow for better match */
         func_800278F8(1);
         func_801202F8();

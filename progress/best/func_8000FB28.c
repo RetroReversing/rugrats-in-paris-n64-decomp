@@ -5,7 +5,8 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_FIELD_PTR(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -70,29 +71,31 @@ extern char D_8011F819[];
 extern u8 D_8011F939;
 
 void func_8000FB28(void) {
+    int *__base_D_800BE924;
     s32 *var_a0;
     s32 *var_s3;
     s32 *var_s4;
     s32 temp_v0_3;
     s32 var_t8;
-    s32 var_t8_2;
+    
     char *var_s2;
     char *var_t9;
     u16 temp_v0;
     u16 temp_v0_2;
 
-    if (M2C_FIELD(D_80117818, s32 *, 8) & 4) {
-        var_t8 = 0;
-        if (!(func_8001B604() & 0xFF)) {
+    if (M2C_FIELD(D_80117818, const s32 *, 8) & 4) {
+        do { if (!(func_8001B604() & 0xFF)) {
             func_8000D38C((s32) &D_8005B000);
             var_t8 = 0;
+        } else {
+            var_t8 = 0;
         }
-        var_s4 = D_800BE93C + 0x1C;
         var_s3 = D_8011F7D8 + 0x24;
-        var_s2 = D_800BE93C + 0x26;
-        var_t9 = D_8011F7D8 + 0x2E;
+        var_t9 = D_8011F7D8 + 0x2E; } while (0);
+        var_s4 = (*(s32 *)((s8 *)&D_800BE938 + 0x4)) + 0x1C;
+        var_s2 = (*(s32 *)((s8 *)&D_800BE938 + 0x4)) + 0x26;
         D_800BEA8E = -3;
-        D_800BE93C = D_8011F7D8;
+        (*(s32 *)((s8 *)&D_800BE938 + 0x4)) = D_8011F7D8;
         D_800BE96C = D_8011F810;
         D_800BE96D = D_8011F811;
         D_800BE96E = D_8011F817;
@@ -102,14 +105,15 @@ void func_8000FB28(void) {
         D_800BE952 = D_8011F7F8;
         D_800BE940 = D_8011F7E0;
         D_800BE944 = D_8011F7E4;
+        __base_D_800BE924 = &D_800BE924;
+        (*__base_D_800BE924) = (s32) M2C_FIELD(D_8009E928, const s32 *, 0x68);
         D_800BE954 = D_8011F7F6;
-        D_800BE924 = (s32) M2C_FIELD(D_8009E928, s32 *, 0x68);
-        D_800BE928 = (s32) M2C_FIELD(D_8009E928, s32 *, 0x6C);
-        D_800BE92C = (s32) M2C_FIELD(D_8009E928, s32 *, 0x70);
-        D_800BE930 = (s32) M2C_FIELD(D_8009E928, s32 *, 0x74);
-        D_800BE934 = (s32) M2C_FIELD(D_8009E928, s32 *, 0x78);
-        D_800BE938 = (s32) M2C_FIELD(D_8009E928, s32 *, 0x7C);
+        D_800BE928 = (s32) M2C_FIELD_PTR(D_8009E928, const s32 *, 0x6C);
+        D_800BE92C = (s32) M2C_FIELD(D_8009E928, const s32 *, 0x70);
         D_800BE948 = D_8011F7EC;
+        D_800BE938 = (s32) M2C_FIELD(D_8009E928, const s32 *, 0x7C);
+        D_800BE930 = (s32) M2C_FIELD(D_8009E928, const s32 *, 0x74);
+        D_800BE934 = (s32) M2C_FIELD(D_8009E928, const s32 *, 0x78);
         D_800BE94C = D_8011F7F0;
         do {
             temp_v0 = *(u16 *)var_t9;
@@ -117,17 +121,17 @@ void func_8000FB28(void) {
             var_t8 += 1;
             *(u16 *)var_s2 = temp_v0;
             temp_v0_2 = *var_s3;
-            var_s3 += 2;
+            (s8 *)var_s3 += 2;
             var_s2 += 2;
             *var_s4 = temp_v0_2;
-            var_s4 += 2;
+            (s8 *)var_s4 += 2;
         } while (var_t8 < 5);
-        var_t8_2 = 0;
+        var_t8 = 0;
         do {
-            *(D_800BE96F + var_t8_2) = *(D_8011F819 + var_t8_2);
-            var_t8_2 += 1;
-        } while (var_t8_2 < 0x11E);
-        D_800BE920 = func_8001BC8C(&D_800BE918);
+            *(D_800BE96F + var_t8) = *(D_8011F819 + var_t8);
+            var_t8 += 1;
+        } while (var_t8 < 0x11E);
+        D_800BE920 = func_8001BC8C(&D_800BE918, __base_D_800BE924);
         temp_v0_3 = func_8001B7F4(&D_800BE918);
         switch (temp_v0_3) {
         case 3:

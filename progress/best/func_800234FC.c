@@ -46,7 +46,7 @@ void func_800234FC(void *arg0, void *arg1) {
     f32 temp_fv0_2;
     float temp;
 
-    do { do { do { if (func_800230D0() & 0xFF) {
+    if (func_800230D0() & 0xFF) {
         temp_ft2 = (((Rec_func_800234FC_arg0 *) arg0)->m0);
         { temp = 2.0f * temp_ft2;
         temp_fs1 = temp;
@@ -54,16 +54,17 @@ void func_800234FC(void *arg0, void *arg1) {
         temp_fa0 = temp_ft2 * temp_fs1;
         temp_ft4 = 2.0f * temp_ft3;
         temp_fv0 = (((Rec_func_800234FC_arg0 *) arg0)->m8);
-        temp_fs0 = temp_ft2 * temp_ft4; temp_ft1 = 2.0f * temp_fv0;
+        do { temp_fs0 = temp_ft2 * temp_ft4; temp_ft1 = 2.0f * temp_fv0; } while (0);
         }
         temp_ft2 = temp_ft2 * temp_ft1;
         temp_fs4 = temp_ft3 * temp_ft4;
         temp_fv0 = temp_fv0 * temp_ft1;
         temp_fa1 = (((Rec_func_800234FC_arg0 *) arg0)->mC);
         temp_ft5 = temp_fa1 * temp_ft1;
-        { temp_ft4 = temp_fa1 * temp_ft4;
+        {
+  f32 temp2; temp2 = temp_fa1 * temp_fs1; temp_ft4 = temp_fa1 * temp_ft4;
         temp_ft1 = temp_ft3 * temp_ft1;
-        temp_fs1 = temp_fa1 * temp_fs1;
+        temp_fs1 = temp2;
         (((Rec_func_800234FC_arg1 *) arg1)->m30) = 0;
         (((Rec_func_800234FC_arg1 *) arg1)->m34) = 0;
         (((Rec_func_800234FC_arg1 *) arg1)->m38) = 0;
@@ -71,14 +72,14 @@ void func_800234FC(void *arg0, void *arg1) {
         (((Rec_func_800234FC_arg1 *) arg1)->m1C) = 0;
         (((Rec_func_800234FC_arg1 *) arg1)->m2C) = 0;
         (((Rec_func_800234FC_arg1 *) arg1)->m3C) = 1.0f;
-        (((Rec_func_800234FC_arg1 *) arg1)->m10) = (f32) (temp_fs0 - temp_ft5);
         (((Rec_func_800234FC_arg1 *) arg1)->m0) = (f32) (D_80066350 - (f64) (temp_fs4 + temp_fv0));
         (((Rec_func_800234FC_arg1 *) arg1)->m20) = (f32) (temp_ft2 + temp_ft4);
         (((Rec_func_800234FC_arg1 *) arg1)->m24) = (f32) (temp_ft1 - temp_fs1);
+        (((Rec_func_800234FC_arg1 *) arg1)->m10) = (f32) (temp_fs0 - temp_ft5);
         (((Rec_func_800234FC_arg1 *) arg1)->m8) = (f32) (temp_ft2 - temp_ft4);
         (((Rec_func_800234FC_arg1 *) arg1)->m4) = (f32) (temp_fs0 + temp_ft5);
         (((Rec_func_800234FC_arg1 *) arg1)->m14) = (f32) (D_80066350 - (f64) (temp_fa0 + temp_fv0));
         (((Rec_func_800234FC_arg1 *) arg1)->m18) = (f32) (temp_ft1 + temp_fs1);
         (((Rec_func_800234FC_arg1 *) arg1)->m28) = (f32) (D_80066350 - (f64) (temp_fa0 + temp_fs4));
-    } } while (0); } while (0); } while (0);
+    }
 }

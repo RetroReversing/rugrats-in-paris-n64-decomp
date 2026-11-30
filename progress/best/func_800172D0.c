@@ -23,28 +23,55 @@ s32 func_800172D0(void *arg0, void *arg1, void *arg2_in, s32 arg3) {
   void * arg2;
     f32 sp10[8];
     s32 temp_s5;
-    u32 var_s0;
+    
     u32 var_s0_2;
     void *var_s1;
     void *var_s2;
   arg2 = arg2_in;
   arg2_in = 0;
 
-    var_s1 = M2C_FIELD(arg1, M2C_UNK **, 0x40);
-    var_s2 = M2C_FIELD(arg1, M2C_UNK **, 0x3C);
-    temp_s5 = M2C_FIELD(arg1, s32 *, 0x38);
-    sp10[0] = M2C_FIELD(arg0, f32 *, 0);
-    sp10[1] = M2C_FIELD(arg0, f32 *, 4);
-    sp10[2] = M2C_FIELD(arg0, f32 *, 8);
-    if (arg3 == 1) {
-        var_s0 = 0;
-        if (M2C_FIELD(arg1, u32 *, 0x30) != 0) {
+    var_s1 = (*(s32 **)((s8 *)arg1 + 0x40));
+    var_s2 = (*(s32 **)((s8 *)arg1 + 0x3C));
+    temp_s5 = (*(s32 *)((s8 *)arg1 + 0x38));
+    sp10[0] = (*(f32 *)((s8 *)arg0 + 0));
+    sp10[1] = (*(f32 *)((s8 *)arg0 + 4));
+    sp10[2] = (*(f32 *)((s8 *)arg0 + 8));
+    switch (arg3) {
+    case 0:
+                if ((*(u32 *)((s8 *)arg1 + 0x30)) != 0) {
+        var_s0_2 = 0;
+        for (;;)
+        {
+                    if (!(func_8001873C(sp10, var_s1, temp_s5 + ((*(u16 *)((s8 *)var_s2 + 4)) * 0xC)) < 0.0f)) {
+                        var_s2 = func_8002D34C(var_s2);
+                        var_s0_2 += 1;
+                        var_s1 += 0xC;
+                        if (var_s0_2 >= (u32) (*(u32 *)((s8 *)arg1 + 0x30))) {
+                            return 1;
+                        }
+                        continue;
+                    }
+        break;
+        }
+        block_6:
+                    (*(f32 *)((s8 *)arg2 + 0)) = (f32) (*(f32 *)((s8 *)var_s1 + 0));
+                    (*(f32 *)((s8 *)arg2 + 4)) = (f32) (*(f32 *)((s8 *)var_s1 + 4));
+                    (*(f32 *)((s8 *)arg2 + 8)) = (f32) (*(f32 *)((s8 *)var_s1 + 8));
+                    return 0;
+                }
+                /* Duplicate return node #13. Try simplifying control flow for better match */
+                return 1;
+    default:
+        return 1;
+    case 1:
+        var_s0_2 = 0;
+        if ((*(u32 *)((s8 *)arg1 + 0x30)) != 0) {
             while (1) {
-                if (!(func_8001873C(sp10, var_s1, temp_s5 + (M2C_FIELD(var_s2, u16 *, 4) * 0xC)) > 0.0f)) {
+                if (!(func_8001873C(sp10, var_s1, temp_s5 + ((*(u16 *)((s8 *)var_s2 + 4)) * 0xC)) > 0.0f)) {
                     var_s2 = func_8002D34C(var_s2);
-                    var_s0 += 1;
+                    var_s0_2 += 1;
                     var_s1 += 0xC;
-                    if (var_s0 >= (u32) M2C_FIELD(arg1, u32 *, 0x30)) {
+                    if (var_s0_2 >= (u32) (*(u32 *)((s8 *)arg1 + 0x30))) {
                         return 1;
                     }
                 } else {
@@ -55,27 +82,4 @@ s32 func_800172D0(void *arg0, void *arg1, void *arg2_in, s32 arg3) {
         }
         return 1;
     }
-    if (arg3 == 0) {
-        var_s0_2 = 0;
-        if (M2C_FIELD(arg1, u32 *, 0x30) != 0) {
-loop_10:
-            if (!(func_8001873C(sp10, var_s1, temp_s5 + (M2C_FIELD(var_s2, u16 *, 4) * 0xC)) < 0.0f)) {
-                var_s2 = func_8002D34C(var_s2);
-                var_s0_2 += 1;
-                var_s1 += 0xC;
-                if (var_s0_2 >= (u32) M2C_FIELD(arg1, u32 *, 0x30)) {
-                    return 1;
-                }
-                goto loop_10;
-            }
-block_6:
-            M2C_FIELD(arg2, f32 *, 0) = (f32) M2C_FIELD(var_s1, f32 *, 0);
-            M2C_FIELD(arg2, f32 *, 4) = (f32) M2C_FIELD(var_s1, f32 *, 4);
-            M2C_FIELD(arg2, f32 *, 8) = (f32) M2C_FIELD(var_s1, f32 *, 8);
-            return 0;
-        }
-        /* Duplicate return node #13. Try simplifying control flow for better match */
-        return 1;
-    }
-    return 1;
 }

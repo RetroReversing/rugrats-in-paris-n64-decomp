@@ -1,140 +1,116 @@
-/* Partial candidate from function #184683594962 in project #43; rechecked locally. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_80053CE8(s8 *, s32, s32);                  /* extern */
-f64 func_80056030(f64, f64 *);                      /* extern */
-extern M2C_UNK D_80066BE0;
-extern M2C_UNK D_80066BE4;
+/* adapted from similar verified C in func_8009E6DC in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to ecvt_digits in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+extern char D_80085598[];
+s32 func_80053CE8(s8 *arg0, s32 arg1, s32 arg2);
+f64 func_80056030(f64 arg0, f64 *arg2);
+extern f64 D_80061CA0;
+extern f64 D_80061C58;
+extern char D_80066BE0[];
+extern char D_80066BE4[];
 extern f64 D_80066BE8;
-extern f64 D_80066BF0;
+extern f64 D_800ACDB0;
 extern f64 D_80066BF8;
 extern f64 D_80066C00;
 extern f64 D_80066C08;
-extern f64 D_80066C10;
-extern f64 D_80066C18;
-extern M2C_UNK D_80061C58;
-extern M2C_UNK D_80061CA0;
-extern s8 D_80085598;
 
-s8 *func_80053ECC(f64 arg0, f32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
-    f64 sp10;
-    f64 sp18;
-    f64 temp_fs0;
-    f64 var_fa0;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v0;
-    s32 var_a2;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
-    s8 *var_s0;
-    s8 *var_s0_2;
+typedef union {
+    f64 d;
+    u32 w[2];
+} DBits;
 
-    var_fa0 = arg0;
-    var_s3 = arg2;
-    var_s1 = 0;
-    var_a2 = 0x100;
-    *arg4 = 0;
-    var_s2 = var_s3;
-    if (var_s3 >= 0x14) {
-        var_s3 = 0x14;
-        var_s2 = 0x13;
+/* Converts value to ndigit significant decimal digits in D_80085598 (no
+ * decimal point), setting *decpt to the decimal exponent and *sign to 1 for a
+ * negative value. Handles zero, NaN and infinity. Returns D_80085598. */
+char *func_80053ECC(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
+    char *__base_D_80066BE4;
+    DBits bits;
+    volatile f64 x;
+    f64 ip;
+    f64 ten;
+    s32 exp10;
+    s32 bit;
+    s32 n;
+    s32 i;
+    f64 *pp_1;
+    f64 *pp_2;
+    f64 *np;
+    char *p;
+
+    exp10 = 0; 
+    bit = 0x100;
+    n = ndigit;
+    do {*sign = 0;}while(0);
+    if (ndigit >= 20) {
+        ndigit = 20;
+        n = 19;
     }
-    temp_v0 = M2C_BITWISE(s32, arg1) & 0x7FF00000;
-    switch (temp_v0) {                              /* irregular */
-    case 0x0:
-        var_s0 = &D_80085598;
-        var_v1 = 0;
-        if (var_s3 > 0) {
-            do {
-                *var_s0 = 0x30;
-                var_v1 += 1;
-                var_s0 += 1;
-            } while (var_v1 < var_s3);
+    bits.d = value; switch (bits.w[0] & 0x7FF00000) {
+    case 0:
+        p = D_80085598;
+        for (i = 0; i < ndigit; i++) {
+            *p++ = '0';
         }
-        var_v0 = 1;
-block_36:
-        *arg3 = var_v0;
-        return &D_80085598;
+        *decpt = 1;
+        return D_80085598;
     case 0x7FF00000:
-        *arg3 = 0x7FFFFFFF;
-        if ((M2C_BITWISE(s32, arg1) & 0xFFFFF) || (M2C_BITWISE(s32, var_fa0) != 0)) {
-            D_80085598 = M2C_UNALIGNED32(D_80066BE0);
-            *arg4 = 0;
-            return &D_80085598;
+        *decpt = 0x7FFFFFFF;
+        if ((bits.w[0] & 0xFFFFF) || bits.w[1]) {
+            __builtin_memcpy(D_80085598, D_80066BE0, 4);
+            *sign = 0;
+            return D_80085598;
         }
-        D_80085598 = M2C_UNALIGNED32(D_80066BE4);
-        return &D_80085598;
-    default:
-        if (var_fa0 < 0.0) {
-            var_fa0 = -var_fa0;
-            *arg4 = 1;
-        }
-        var_v1_2 = 8;
-        if (D_80066BE8 <= var_fa0) {
-            do {
-                temp_a0 = var_v1_2 * 8;
-                if (*(temp_a0 + &D_80061C58) <= var_fa0) {
-                    var_fa0 *= *(temp_a0 + &D_80061CA0);
-                    var_s1 += var_a2;
-                }
-                var_v1_2 -= 1;
-                var_a2 = var_a2 >> 1;
-            } while (var_v1_2 >= 0);
-        } else {
-            do {
-                temp_a0_2 = var_v1_2 * 8;
-                if (var_fa0 < *(temp_a0_2 + &D_80061CA0)) {
-                    var_fa0 *= *(temp_a0_2 + &D_80061C58);
-                    var_s1 -= var_a2;
-                }
-                var_v1_2 -= 1;
-                var_a2 = var_a2 >> 1;
-            } while (var_v1_2 >= 0);
-            var_fa0 *= D_80066BF0;
-            var_s1 -= 1;
-        }
-        sp10 = var_fa0;
-loop_27:
-        if (D_80066BF8 <= sp10) {
-            sp10 *= D_80066C00;
-            var_s1 += 1;
-            goto loop_27;
-        }
-        if (sp10 < D_80066C08) {
-            sp10 *= D_80066C10;
-            var_s1 -= 1;
-            goto loop_27;
-        }
-        var_s0_2 = &D_80085598;
-        temp_fs0 = D_80066C18;
-        do {
-            sp10 = func_80056030(sp10, &sp18) * temp_fs0;
-            *var_s0_2 = (s32) sp18 + 0x30;
-            var_s2 -= 1;
-            var_s0_2 += 1;
-        } while (var_s2 >= 0);
-        if (var_s3 >= 0x14) {
-            var_v0 = var_s1 + 1;
-        } else {
-            var_v0 = func_80053CE8(&D_80085598, var_s1, var_s3) + 1;
-        }
-        goto block_36;
+        __base_D_80066BE4 = D_80066BE4;
+        __builtin_memcpy(D_80085598, __base_D_80066BE4, 4); return D_80085598;
     }
+    if (value < 0.0) {
+        *sign = 1;
+        value = -value;
+    }
+    if (value >= 1.0) {
+        np = &D_80061C58;
+        pp_1 = &D_80061CA0;
+        for (i = 8; i >= 0; i--) {
+            if (value >= *pp_1) {
+                exp10 += bit; { f64 *__fence_np; do { __fence_np = np; } while (0); value *= *__fence_np; }
+            }
+            pp_1--;
+            np--;
+            bit >>= 1;
+        }
+        do { x = value; } while (0);
+    } else {
+        np = &D_80061CA0;
+        pp_2 = &D_80061C58;
+        for (i = 8; i >= 0; i--) {
+            if (value < *pp_2) {
+                exp10 -= bit; value *= *np;
+            }
+            pp_2--;
+            np--;
+            bit >>= 1;
+        }
+        exp10--; value *= D_800ACDB0;
+        do { x = value; } while (0);
+    }
+again:
+    if (x >= (*(f64 *)((char *)__base_D_80066BE4 + 0x14))) {
+        exp10++;
+        x *= 0.1; goto again;
+    }
+    if (x < 1.0) {
+        exp10--;
+        x *= 10.0; goto again;
+    }
+    p = D_80085598;
+    ten = 10.0;
+    do {
+        x = func_80056030(x, &ip) * ten;
+        *p++ = (s32)ip + '0';
+    } while (--n >= 0);
+    if (ndigit >= 20) {
+        *decpt = exp10 + 1;
+    } else {
+        *decpt = func_80053CE8(D_80085598, exp10, ndigit) + 1;
+    }
+    return D_80085598;
 }

@@ -30,11 +30,11 @@ void func_8000A0BC(void) {
     s32 temp_s1;
     s32 temp_s2;
     s32 temp_s3;
-    s32 var_s0;
+    u16 var_s0;
     s32 var_v1;
-    u16 var_v1_2;
     s32 temp;
     s32 *temp2;
+    char *temp3;
     base_D_8005A564 = D_8005A564;
     var_v1 = base_D_8005A564;
 
@@ -53,11 +53,12 @@ loop_1:
       var_s0 = 0;
         if (temp_s2 > 0) {
             do {
-                if (*(u8 *)(temp_s1 + var_v1_2 + held_D_8011F819) == 0) {
-                    func_80009F14(temp_s3 + (var_v1_2 * 0xC), (var_s0 + temp_s1) & 0xFFFF);
-                }
-                var_s0 += 1;
-                var_v1_2 = var_s0;
+                temp3 = var_s0 + held_D_8011F819;
+                if (*(u8 *)(temp_s1 + temp3) == 0) {
+                    func_80009F14(temp_s3 + (var_s0 * 0xC), (unsigned short)(var_s0 + temp_s1));
+                var_s0 += 1; } else { var_s0 += 1; }
+                var_s0 = var_s0;
+                var_s0 = var_s0;
             } while ((var_s0 & 0xFFFF) < (var_v1 = temp_s2));
         }
     } else {

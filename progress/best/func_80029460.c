@@ -36,12 +36,13 @@ s32 func_80029460(s32 arg0_in, void *arg1, s32 *arg2) {
         __base_D_8011BD28 = D_8011BD28;
         func_800247D0(__base_D_8011BD28, func_8005385C(arg1 + 8), arg0);
     }
-    if (*(s32 *)arg0 != 0) {
-__repair_arg0_arm = arg0;
-        /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0);
+    /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0);
+    __repair_arg0_arm = arg0; if (*(s32 *)arg0 != 0) {
+
         { var_s0 = __repair_arg0_arm; }
         __repair_rows: {
-            __base_D_8011BD28 = (void *) (*(s32 *)((s8 *)var_s0 + 4)); temp_a1 = arg0 + (u32) __base_D_8011BD28;
+            __base_D_8011BD28 = (void *) (*(s32 *)((s8 *)var_s0 + 4)); (void)&temp_a1;
+            temp_a1 = arg0 + (u32) __base_D_8011BD28;
             (*(s32 *)((s8 *)var_s0 + 4)) = temp_a1;
             func_80029534(__repair_arg0_arm, temp_a1);
             var_s1 += 1;

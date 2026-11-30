@@ -25,7 +25,7 @@ u64 func_80055B50(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 f32 func_80055EC0();                   /* extern */
 s32 osGetTime();                                    /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800606C4;
+extern volatile s32 D_800606C4;
 extern s32 D_800606D0;
 extern s32 D_800606E0;
 extern s32 D_800606E8;
@@ -43,21 +43,18 @@ void func_8002A900(void) {
     f32 var_fv1;
     f32 var_fv1_2;
     s32 temp_a2;
-    s32 temp_a2_2;
     s32 temp_ret;
     s32 temp_ret_3;
-    s32 temp_v0;
     s32 temp_v0_3;
     u32 temp_v1;
     u32 temp_v1_2;
-    u32 temp_v1_3;
-    u32 temp_v1_4;
-    u32 temp_v1_5;
-    u32 temp_v1_6;
+    
+
+    
     u64 temp_ret_2;
     u64 temp_ret_4;
     u64 temp_v0_2;
-    u64 temp_v0_4;
+    u64 temp;
 
     if (D_800606E0 != 0) {
         func_80050F10();
@@ -70,23 +67,22 @@ void func_8002A900(void) {
             goto block_15;
         }
         if (osSpTaskYielded(&D_800BCC20) == 0) {
-            D_800606E8 = 0;
             *((M2C_UNK *)((s8 *)&D_8011BE40 + (D_800606D0 * 0xC))) = 1;
             D_800606D0 = -1;
+            D_800606E8 = 0;
             temp_ret = osGetTime();
-            temp_v0 = temp_ret;
-            temp_v1 = (u32) (u64) temp_ret;
-            D_80085828 = temp_v0;
+            D_80085828 = temp_ret;
+            temp = (u64) temp_ret;
+            temp_v1 = (u32) temp;
             D_8008582C = temp_v1;
-            temp_v1_2 = temp_v1 - D_8011BE8C;
-            temp_ret_2 = func_80055B50((((temp_v0 - D_8011BE88) - (temp_v1 < (u32) D_8011BE8C)) << 6) | (temp_v1_2 >> 0x1A), temp_v1_2 << 6, 0, 0xBB8);
+            temp_ret_2 = func_80055B50((((D_80085828 - D_8011BE88) - (temp_v1 < (u32) D_8011BE8C)) << 6) | ((temp_v1_2 = temp_v1 - D_8011BE8C) >> 0x1A), temp_v1_2 << 6, 0, 0xBB8);
+            temp_v1_2 = (u32) temp_ret_2;
             temp_v0_2 = temp_ret_2;
-            temp_v1_3 = (u32) temp_ret_2;
-            if (func_80055770(temp_v0_2, temp_v1_3, 0, 0) > 0) {
-                var_fv1 = func_80055EC0(temp_v0_2, temp_v1_3);
+            if (func_80055770(temp_v0_2, temp_v1_2, 0, 0) > 0) {
+                var_fv1 = func_80055EC0(temp_v0_2, temp_v1_2);
             } else {
-                temp_a2 = temp_v0_2 << 0x1F;
-                var_fv1 = 2.0f * func_80055EC0((temp_v0_2 & 0) | (temp_v0_2 >> 1), (temp_v1_3 & 1) | ((temp_v1_3 >> 1) | temp_a2), temp_a2);
+                do { temp_a2 = temp_v0_2 << 0x1F; } while (0);
+                var_fv1 = 2.0f * func_80055EC0((temp_v0_2 & 0) | (temp_v0_2 >> 1), (temp_v1_2 & 1) | ((temp_v1_2 >> 1) | temp_a2), temp_a2);
             }
             D_800C0C64 = 1000000.0f / var_fv1;
         }
@@ -98,18 +94,19 @@ void func_8002A900(void) {
     D_800606D0 = -1;
     temp_ret_3 = osGetTime();
     temp_v0_3 = temp_ret_3;
-    temp_v1_4 = (u32) (u64) temp_ret_3;
+    temp_v1 = (u32) (u64) temp_ret_3;
     D_80085828 = temp_v0_3;
-    D_8008582C = temp_v1_4;
-    temp_v1_5 = temp_v1_4 - D_8011BE8C;
-    temp_ret_4 = func_80055B50((((temp_v0_3 - D_8011BE88) - (temp_v1_4 < (u32) D_8011BE8C)) << 6) | (temp_v1_5 >> 0x1A), temp_v1_5 << 6, 0, 0xBB8);
-    temp_v0_4 = temp_ret_4;
-    temp_v1_6 = (u32) temp_ret_4;
-    if (func_80055770(temp_v0_4, temp_v1_6, 0, 0) > 0) {
-        var_fv1_2 = func_80055EC0(temp_v0_4, temp_v1_6);
+    D_8008582C = temp_v1;
+    temp_v1_2 = temp_v1 - D_8011BE8C;
+    temp_ret_4 = func_80055B50((((temp_v0_3 - D_8011BE88) - (temp_v1 < (u32) D_8011BE8C)) << 6) | (temp_v1_2 >> 0x1A), temp_v1_2 << 6, 0, 0xBB8);
+    temp_v1_2 = (u32) temp_ret_4;
+    temp_v0_2 = temp_ret_4;
+    temp_ret_4 = temp_v0_2;
+    if (func_80055770(temp_v0_2, temp_v1_2, 0, 0) > 0) {
+        var_fv1_2 = func_80055EC0(temp_v0_2, temp_v1_2);
     } else {
-        temp_a2_2 = temp_v0_4 << 0x1F;
-        var_fv1_2 = 2.0f * func_80055EC0((temp_v0_4 & 0) | (temp_v0_4 >> 1), (temp_v1_6 & 1) | ((temp_v1_6 >> 1) | temp_a2_2), temp_a2_2);
+        temp_a2 = temp_v0_2 << 0x1F;
+        var_fv1_2 = 2.0f * func_80055EC0((temp_v0_2 & 0) | (temp_v0_2 >> 1), (temp_v1_2 & 1) | ((temp_v1_2 >> 1) | temp_a2), temp_a2);
     }
     D_800C0C64 = 1000000.0f / var_fv1_2;
 block_15:

@@ -1,59 +1,55 @@
-/* Partial candidate from function #936302871681 in project #218; rechecked locally. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Same-name source lead: sqrt in superbowling64-decomp; donor defaults. Destination verification required. */
+double sqrt( double x ) {
+    DoubleBits root;
+    DoubleBits m;
+    FloatBits  mf;
+    FloatBits  est;
+    float      y;
+    int        e;
+int __repair_phase_e;
+    int        rootExp;
+    
+    u32        expBits;
+    int i;
+    i = 0;
 
-f64 func_80055700(M2C_UNK, M2C_UNK *, M2C_UNK, f64, s32, s32, s32, s32); /* extern */
-extern f64 D_80066D48;
-extern f64 D_80066D50;
-
-f64 sqrt(f64 arg0) {
-    f32 unset_f9;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 var_a1_2;
-    f64 var_a1;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 var_a3;
-
-    temp_a0 = unset_f9;
-    if (temp_a0 < 0) {
-        return func_80055700(1, "sqrt", unset_f9, arg0, 0, 0, 0, 0);
+    do { m.d = x; } while (0);
+    do { root.d = x; } while (0);
+    if ( (int)root.w.hi < 0 ) {
+        return func_80056690( 1 , "sqrt", x, 0.0, 0.0 );
     }
-    temp_a2 = ((u32) temp_a0 >> 0x14) & 0x7FF;
-    if (temp_a2 == 0) {
+    do { e = root.w.hi >> 20; } while (0);
+    e &= 0x7FF;
+    if ( e == 0 ) {
         return 0.0;
     }
-    temp_f0 = (f32) arg0;
-    temp_a1 = (M2C_BITWISE(s32, temp_f0) & 0xC07FFFFF) | 0x3D000000;
-    if ((temp_a2 - 0x3FF) & 1) {
-        var_a1_2 = (f32) ((f64) (temp_f0 + M2C_BITWISE(f32, temp_a1)) + D_80066D48);
+    e -= 0x3FF ;
+    do { __repair_phase_e = ( root.w.hi & 0x800FFFFF  ); root.w.hi = __repair_phase_e | 0x3FD00000; } while (0);
+    do { y = root.d; } while (0);
+    do { est.f = y; } while (0);
+    est.w = ( est.w & 0xC07FFFFF  ) | 0x3D000000;
+    if ( e & 1 ) {
+        e--;
+        do { est.f = y + est.f + 0.4375;
+        do { m.w.hi = ( m.w.hi & 0x800FFFFF  ) | 0x3FE00000; } while (0);
+        rootExp = e >> 1;
+        do { mf.f = m.d; } while (0); } while (0);
     } else {
-        var_a1_2 = (f32) ((f64) (temp_f0 - M2C_BITWISE(f32, temp_a1)) + D_80066D50);
+        rootExp = e >> 1;
+        est.f = y - est.f + 0.28125;
+        do { m.w.hi = ( m.w.hi & 0x800FFFFF  ) | 0x3FD00000; } while (0);
+        do { mf.f = m.d; } while (0);
     }
-    temp_f0_2 = var_a1_2 + ((f32) arg0 / var_a1_2);
-    var_a1 = (f64) ((M2C_BITWISE(s32, temp_f0_2) & 0xC07FFFFF) | (((M2C_BITWISE(s32, temp_f0_2) & 0x3F800000) + 0xFF800000) & 0x3F800000));
-    var_a3 = 0;
-    __repair_rows: {
-        var_a1 += arg0 / var_a1;
-        var_a3 += 1;
+    /*__repair_chain_scope*/do { est.f = est.f + mf.f / est.f;
+    expBits = est.w & 0x3F800000 ; } while (0);
+    /*__repair_chain_scope*/do { est.w = ( est.w & 0xC07FFFFF  ) | ( ( expBits - 0x00800000  ) & 0x3F800000  ); } while (0);
+    root.d = est.f;
+    
+    for ( ; i < 2; i++ ) {
+        do { do { root.d = root.d + m.d / root.d; } while (0); } while (0);
+        do { expBits = root.w.hi & 0x7FF00000 ; } while (0);
+        do { root.w.hi = ( root.w.hi & 0x800FFFFF  ) | ( ( expBits - 0x00100000  ) & 0x7FF00000  ); } while (0);
     }
-if (var_a3 < 2) goto __repair_rows;
-    return var_a1;
+    __repair_phase_e = ( root.w.hi & 0x800FFFFF  ); root.w.hi = __repair_phase_e | ( ( ( rootExp + 0x3FF  ) & 0x7FF ) << 20 );
+    return root.d;
 }

@@ -24,7 +24,7 @@ extern s32 D_80066DF0;
 extern s32 D_80066DF4;
 extern s32 D_80066DF8;
 extern s32 D_80066DFC;
-extern u8 D_80066E40;
+extern volatile u8 D_80066E40;
 extern s32 D_800BF248;
 extern s32 D_8011F7DC;
 extern M2C_UNK func_8001CAD0;
@@ -36,10 +36,11 @@ void func_8001C6F8(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1_2;
+s32 __repair_phase_temp_v1_2;
     u8 temp_v1;
 
     D_80066E40 = 0xFF;
-    D_8011F7DC = (D_8011F7DC | 0x100) & ~0x200;
+    temp_v0_2 = (D_8011F7DC | 0x100); D_8011F7DC = temp_v0_2 & ~0x200;
     func_800278F8(4, &D_8011F7DC);
     func_8002C9A4();
     temp_s3 = func_800260D0(0x10002, &func_8001CAD0, 0);
@@ -56,19 +57,18 @@ void func_8001C6F8(void) {
             D_80066DFC = 0xF0;
         }
         temp_v0_2 = (((D_80066DFC * 0x140) / 240) + 1) & ~1;
-        D_80066DF8 = temp_v0_2;
+        do { D_80066DF8 = temp_v0_2;
         if (temp_v0_2 >= 0x141) {
             D_80066DF8 = 0x140;
         }
-        D_80066DF4 = (s32) ((s32) 0xF0 - (s32) D_80066DFC) / 2;
-        D_80066DF0 = (s32) ((s32) 0x140 - (s32) D_80066DF8) / 2;
+        D_80066DF0 = (s32) ((s32) 0x140 - (s32) D_80066DF8) / 2; D_80066DF4 = (s32) ((s32) 0xF0 - (s32) D_80066DFC) / 2; } while (0);
     } while (D_80066DFC < 0xF0);
     func_80025B64(temp_s3, D_80066DFC);
     if (D_80066E40 != 0) {
         do {
             func_800278F8(1);
-            temp_v1_2 = D_80066E40 - (D_800BF248 * 5);
-            temp_v1 = temp_v1_2 & ((s32) ~temp_v1_2 >> 0x1F);
+            __repair_phase_temp_v1_2 = D_80066E40 - (D_800BF248 * 5);
+            temp_v1 = __repair_phase_temp_v1_2 & ((s32) ~__repair_phase_temp_v1_2 >> 0x1F);
             D_80066E40 = temp_v1;
         } while (temp_v1 & 0xFF);
     }

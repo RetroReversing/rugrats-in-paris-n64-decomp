@@ -33,38 +33,39 @@ void func_80003CAC(void *arg0, s32 arg1, s16 arg2, s16 arg3) {
     void *temp_v0;
 
     if (D_8011F7D8 & 4) {
-        var_s1 = 0;
-        if ((arg1 & 0xFFFF) > 0) {
-            temp_fs0 = D_80063B58;
-            do {
-                temp_v0 = func_8001FDBC(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
-                if (temp_v0 != NULL) {
-                    func_80020578(0x3C, 0x5A);
-                    M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
-                    M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 4) + (f32) arg2);
-                    M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) (M2C_FIELD(arg0, f32 *, 8) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
-                    temp_fv0 = (f32) func_80020578(0x1E, 0x32) / 100.0f;
-                    M2C_FIELD(temp_v0, f32 *, 0xE4) = temp_fv0;
-                    M2C_FIELD(temp_v0, f32 *, 0xE0) = temp_fv0;
-                    if (!(func_800205BC(0x32) & 0xFF)) {
-                        var_v0 = 0x80808080;
-                    } else if (arg3 != 0) {
-                        var_v0 = 0x80801010;
-                    } else {
-                        var_v0 = 0x80707010;
+        
+var_s1 = 0;
+if (var_s1 < (arg1 & 0xFFFF)) {
+    temp_fs0 = D_80063B58;
+    for (; var_s1 < (arg1 & 0xFFFF); var_s1 += 1) {
+
+                    temp_v0 = func_8001FDBC(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
+                    if (temp_v0 != NULL) {
+                        func_80020578(0x3C, 0x5A);
+                        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
+                        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 4) + (f32) arg2);
+                        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) (M2C_FIELD(arg0, f32 *, 8) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
+                        temp_fv0 = (f32) func_80020578(0x1E, 0x32) / 100.0f;
+                        M2C_FIELD(temp_v0, f32 *, 0xE4) = temp_fv0;
+                        M2C_FIELD(temp_v0, f32 *, 0xE0) = temp_fv0;
+                        if (!(func_800205BC(0x32) & 0xFF)) {
+                            var_v0 = 0x80808080;
+                        } else if (arg3 != 0) {
+                            var_v0 = 0x80801010;
+                        } else {
+                            var_v0 = 0x80707010;
+                        }
+                        do { M2C_FIELD(temp_v0, s32 *, 0x10C) = var_v0; } while (0);
+                        M2C_FIELD(temp_v0, f32 *, 0xF4) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
+                        M2C_FIELD(temp_v0, f32 *, 0xF8) = (f32) ((f32) ((f64) func_80020578(0, 3) * temp_fs0) / 100.0f);
+                        M2C_FIELD(temp_v0, f32 *, 0xFC) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
+                        temp_fv1 = (f64) func_80020540(0x14) * D_80063B60;
+                        M2C_FIELD(temp_v0, s16 *, 0x12A) = 0x11;
+                        M2C_FIELD(temp_v0, s8 *, 0x11C) = -7;
+                        M2C_FIELD(temp_v0, f32 *, 0x104) = -2.048f;
+                        M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv1;
                     }
-                    M2C_FIELD(temp_v0, s32 *, 0x10C) = var_v0;
-                    M2C_FIELD(temp_v0, f32 *, 0xF4) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
-                    M2C_FIELD(temp_v0, f32 *, 0xF8) = (f32) ((f32) ((f64) func_80020578(0, 3) * temp_fs0) / 100.0f);
-                    M2C_FIELD(temp_v0, f32 *, 0xFC) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
-                    temp_fv1 = (f64) func_80020540(0x14) * D_80063B60;
-                    M2C_FIELD(temp_v0, s16 *, 0x12A) = 0x11;
-                    M2C_FIELD(temp_v0, s8 *, 0x11C) = -7;
-                    M2C_FIELD(temp_v0, f32 *, 0x104) = -2.048f;
-                    M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv1;
-                }
-                var_s1 += 1;
-            } while (var_s1 < (arg1 & 0xFFFF));
-        }
+    }
+}
     }
 }

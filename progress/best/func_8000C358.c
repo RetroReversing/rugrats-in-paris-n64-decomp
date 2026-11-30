@@ -32,7 +32,7 @@ void func_8000C358(void *arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, u8 arg5
     var_fs0 = (f32) func_800536D0((f64) -arg1, (f64) arg2);
     if (var_fs0 > 3.1415925f) {
         do {
-            var_fs0 -= 6.283185f;
+            do { do { var_fs0 -= 6.283185f; } while (0); } while (0);
         } while (var_fs0 > 3.1415925f);
     }
     if (var_fs0 <= -3.1415925f) {
@@ -75,7 +75,7 @@ void func_8000C358(void *arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, u8 arg5
         var_fv0_3 = temp_fv1;
         if (var_fv0_3 > 3.1415925f) {
             do {
-                var_fv0_3 -= 6.283185f;
+                do { do { var_fv0_3 -= 6.283185f; } while (0); } while (0);
             } while (var_fv0_3 > 3.1415925f);
         }
         if (var_fv0_3 <= -3.1415925f) {
