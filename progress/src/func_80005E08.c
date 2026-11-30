@@ -40,9 +40,8 @@ void func_80005E08(void *arg0, s32 arg1) {
     if (D_8011F7D8 & 4) {
         var_s2 = 0;
         if (arg1 & 0xFFFF) {
-            temp_fs3 = D_80063BA0;
-            do {
-                temp_v0 = func_8001FDBC(0x5488, 0x1F000017, 0.0f, 0.0f, 0.0f, 0x45);
+            
+            do {                temp_v0 = func_8001FDBC(0x5488, 0x1F000017, 0.0f, 0.0f, 0.0f, 0x45);
                 if (temp_v0 != NULL) {
                     M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0x68);
                     M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 0x6C);
@@ -57,9 +56,9 @@ void func_80005E08(void *arg0, s32 arg1) {
                     temp_fs0_2 = temp_fs0 + (f32) ((f64) func_80020540(0x2D) * D_80063BA8);
                     temp_fs1 = func_8004C250(temp_fs0_2);
                     temp_fs2 = func_8004B770(temp_fs0_2);
-                    temp_fs0_3 = (f32) ((f64) func_80020578(5, 0xA) * temp_fs3) / 100.0f;
+                    temp_fs0_3 = (f32) ((f64) func_80020578(5, 0xA) * (256.0)) / 100.0f;
                     M2C_FIELD(temp_v0, f32 *, 0xF4) = (f32) (temp_fs0_3 * temp_fs1);
-                    temp_fv0_2 = (f32) ((f64) func_80020540(0xA) * temp_fs3) / 100.0f;
+                    temp_fv0_2 = (f32) ((f64) func_80020540(0xA) * (256.0)) / 100.0f;
                     M2C_FIELD(temp_v0, f32 *, 0x104) = 10.24f;
                     M2C_FIELD(temp_v0, f32 *, 0xFC) = (f32) (temp_fs0_3 * temp_fs2);
                     M2C_FIELD(temp_v0, f32 *, 0xF8) = temp_fv0_2;
