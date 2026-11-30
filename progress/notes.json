@@ -3835,14 +3835,6 @@
   "score_after": 1285
  },
  {
-  "function": "func_8000DB00",
-  "text": "Profile probe: this saved C scores 1946 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (361 functions of this project were built with it), 2262 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "manual-3629d071de754234",
-  "created_at": 1795969498.482538,
-  "score_before": 2262,
-  "score_after": 1946
- },
- {
   "function": "func_80016730",
   "text": "Profile probe: this saved C scores 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (361 functions of this project were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "manual-3bed353585984ad5",
@@ -4401,14 +4393,6 @@
   "created_at": 1795972388.8899899,
   "score_before": 625,
   "score_after": 105
- },
- {
-  "function": "func_8000DB00",
-  "text": "Profile probe: this saved C scores 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (368 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795972461.836407,
-  "score_before": 1500,
-  "score_after": 1180
  },
  {
   "function": "func_8000AC94",
@@ -6507,14 +6491,6 @@
   "score_after": 850
  },
  {
-  "function": "func_8000DB00",
-  "text": "Profile probe: this saved C scores 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795992720.9649081,
-  "score_before": 1500,
-  "score_after": 1180
- },
- {
   "function": "func_8000CB24",
   "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7706,5 +7682,29 @@
   "created_at": 1795986546.5987468,
   "score_before": 1790,
   "score_after": 1230
+ },
+ {
+  "function": "func_8000DB00",
+  "text": "Profile probe: this saved C scores 1946 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (361 functions of this project were built with it), 2262 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "manual-3629d071de754234",
+  "created_at": 1795969498.482538,
+  "score_before": 2262,
+  "score_after": 1946
+ },
+ {
+  "function": "func_8000DB00",
+  "text": "Profile probe: this saved C scores 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (368 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795972461.836407,
+  "score_before": 1500,
+  "score_after": 1180
+ },
+ {
+  "function": "func_8000DB00",
+  "text": "Profile probe: this saved C scores 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795992720.9649081,
+  "score_before": 1500,
+  "score_after": 1180
  }
 ]
