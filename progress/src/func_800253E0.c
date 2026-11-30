@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80026690();
+s32 *func_80026690(s32);
 s32 func_80027FC8();
 extern char D_800855C0[];
 extern u16 D_800855C2;
@@ -28,8 +28,7 @@ block_4:
         if (D_800855C2 & 1) {
             var_s0 = D_8011BEE8;
         } else {
-            func_80026690(*(s32 *) D_800855C4);
-            var_s0 = unset_v0;
+            var_s0 = func_80026690(*(s32 *) D_800855C4);
         }
         if (func_80027FC8(D_8011F7D0, D_8011BEE8, D_800BC960, *(s32 *) D_800855C4, 0) & 0xFF) {
             D_800BC960 += *(s32 *) D_800855C4;

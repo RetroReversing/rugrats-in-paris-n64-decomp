@@ -3686,14 +3686,6 @@
   "score_after": 1128
  },
  {
-  "function": "func_800253E0",
-  "text": "Profile probe: this saved C scores 985 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795977521.927708,
-  "score_before": 1445,
-  "score_after": 985
- },
- {
   "function": "func_8001B3C8",
   "text": "Profile probe: this saved C scores 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -4044,14 +4036,6 @@
   "created_at": 1795982654.030082,
   "score_before": 960,
   "score_after": 795
- },
- {
-  "function": "func_800253E0",
-  "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982804.715905,
-  "score_before": 565,
-  "score_after": 105
  },
  {
   "function": "func_8001591C",
@@ -6754,5 +6738,29 @@
   "created_at": 1795984360.8642209,
   "score_before": 615,
   "score_after": 455
+ },
+ {
+  "function": "func_800253E0",
+  "text": "Profile probe: this saved C scores 985 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795977521.927708,
+  "score_before": 1445,
+  "score_after": 985
+ },
+ {
+  "function": "func_800253E0",
+  "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982804.715905,
+  "score_before": 565,
+  "score_after": 105
+ },
+ {
+  "function": "func_800253E0",
+  "text": "Profile probe: this saved C scores 105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795996953.450727,
+  "score_before": 565,
+  "score_after": 105
  }
 ]
