@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 func_80020540(s32); /* matched callee */
-void func_80026690(s32); /* matched callee */
+void *func_80026690(s32); /* matched callee */
 M2C_UNK func_80004DE4(void *);                      /* extern */
 extern f64 D_80063BD0;
 
 void func_80006674(void *arg0, f32 arg1) {
-    s32 unset_v0;
+    void *p;
     f64 temp_fv0;
     void *temp_v0;
 
@@ -38,11 +38,11 @@ void func_80006674(void *arg0, f32 arg1) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x90) = func_80004DE4;
         M2C_FIELD(temp_v0, f32 *, 0x104) = -25.6f;
         M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv0;
-        func_80026690(0xC);
-        M2C_FIELD(temp_v0, s32 *, 0x94) = (s32) unset_v0;
-        *(s32 *)unset_v0 = 1;
-        M2C_FIELD(unset_v0, s16 *, 2) = 0;
-        M2C_FIELD(unset_v0, s16 *, 4) = 2;
+        p = func_80026690(0xC);
+        M2C_FIELD(temp_v0, void **, 0x94) = p;
+        *(s16 *)p = 1;
+        M2C_FIELD(p, s16 *, 2) = 0;
+        M2C_FIELD(p, s16 *, 4) = 2;
         func_80004DE4(temp_v0);
     }
 }
