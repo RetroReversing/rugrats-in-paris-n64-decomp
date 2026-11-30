@@ -3096,22 +3096,6 @@
   "score_after": 791
  },
  {
-  "function": "func_80018578",
-  "text": "Profile probe: this saved C scores 870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (346 functions of this project were built with it), 1158 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795967037.8020768,
-  "score_before": 1158,
-  "score_after": 870
- },
- {
-  "function": "func_80018578",
-  "text": "Profile probe: this saved C scores 437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (347 functions of this project were built with it), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795967498.610534,
-  "score_before": 590,
-  "score_after": 437
- },
- {
   "function": "func_800266BC",
   "text": "Profile probe: this saved C scores 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3598,14 +3582,6 @@
   "created_at": 1795971818.187417,
   "score_before": 230,
   "score_after": 465
- },
- {
-  "function": "func_80018578",
-  "text": "Profile probe: this saved C scores 422 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795971872.130174,
-  "score_before": 542,
-  "score_after": 422
  },
  {
   "function": "func_80026CA8",
@@ -6530,5 +6506,37 @@
   "created_at": 1795994755.106914,
   "score_before": 4155,
   "score_after": 1285
+ },
+ {
+  "function": "func_80018578",
+  "text": "Profile probe: this saved C scores 870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (346 functions of this project were built with it), 1158 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795967037.8020768,
+  "score_before": 1158,
+  "score_after": 870
+ },
+ {
+  "function": "func_80018578",
+  "text": "Profile probe: this saved C scores 437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (347 functions of this project were built with it), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795967498.610534,
+  "score_before": 590,
+  "score_after": 437
+ },
+ {
+  "function": "func_80018578",
+  "text": "Profile probe: this saved C scores 422 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 542 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795971872.130174,
+  "score_before": 542,
+  "score_after": 422
+ },
+ {
+  "function": "func_80018578",
+  "text": "Profile probe: this saved C scores 422 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (437 functions of this project were built with it), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991987.0857768,
+  "score_before": 590,
+  "score_after": 422
  }
 ]
