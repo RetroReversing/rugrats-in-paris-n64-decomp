@@ -49,9 +49,9 @@ s32 func_8000E25C(void *arg0) {
                 {
                   temp_v0 = func_80021F10(0xFE01, *(s32 *)var_s2, (f32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14 - 8), (f32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14 - 4), (s32) M2C_FIELD(var_s1, u16 *, var_s3 * 0x14 + 6)); func_80021BEC(temp_v0, (0x7530 - var_s3) & 0xFFFF); }
                 while (0);
-                var_s2 += 0x14;
                 M2C_FIELD(temp_v0, s32 *, 0x150) = (s32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14);
-                M2C_FIELD(temp_v0, s32 *, 0x150) = 0;
+                M2C_FIELD(temp_v0, s8 *, 0x150) = 0;
+                var_s2 += 0x14;
                 var_s3 += 1;
             } while (*(s32 *)var_s2 != 0);
         }
