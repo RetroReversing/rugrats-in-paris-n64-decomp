@@ -28,8 +28,8 @@ s32 func_80026F20(void *arg0, s32 arg1) {
     void *temp_v0;
 
     temp_v0 = D_80060614(M2C_FIELD(arg0, s32 *, 8));
-    temp_s3 = arg0 + 4;
-    temp_s4 = func_80026CFC(temp_s3, M2C_FIELD(temp_v0, s32 *, 4) + (M2C_FIELD(temp_v0, s32 *, 8) - arg1), arg1);
+    { s32 sz = M2C_FIELD(temp_v0, s32 *, 8); temp_s3 = arg0 + 4;
+    temp_s4 = func_80026CFC(temp_s3, M2C_FIELD(temp_v0, s32 *, 4) + (sz - arg1), arg1); }
     if ((M2C_FIELD(temp_v0, s32 *, 8)) == arg1) {
         func_80027270(arg0 + 8, temp_v0);
         func_800272A8(temp_s3, temp_v0);
