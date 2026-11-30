@@ -1604,15 +1604,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:eac70c774212e10ed84e02653c452e9d3d44af077fe870dddb3c2dec85f549b4"
  },
  {
-  "function": "func_80004030",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5055 under its own settings (the saved C: 3470); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953467.456408,
-  "score_before": 3470,
-  "score_after": 3440,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:a8f29ff35475809110e85cf5741605c4c657900bf5537c70ac0d4aae9554ce45"
- },
- {
   "function": "func_80023A58",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4033 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5963 under its own settings (the saved C: 1770); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4916,14 +4907,6 @@
   "score_after": 3220
  },
  {
-  "function": "func_80004030",
-  "text": "Profile probe: this saved C scores 2975 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 4805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795976162.239382,
-  "score_before": 4805,
-  "score_after": 2975
- },
- {
   "function": "func_80021700",
   "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (381 functions of this project were built with it), 875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5802,14 +5785,6 @@
   "created_at": 1795984340.498396,
   "score_before": 420,
   "score_after": 60
- },
- {
-  "function": "func_80004030",
-  "text": "Profile probe: this saved C scores 1485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984342.2026439,
-  "score_before": 1845,
-  "score_after": 1485
  },
  {
   "function": "func_8000A1A0",
@@ -7084,14 +7059,6 @@
   "score_after": 1900
  },
  {
-  "function": "func_80004030",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795996242.315401,
-  "score_before": 4805,
-  "score_after": 3325
- },
- {
   "function": "func_80021700",
   "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7706,5 +7673,38 @@
   "created_at": 1796001945.727763,
   "score_before": 2271,
   "score_after": 1512
+ },
+ {
+  "function": "func_80004030",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5055 under its own settings (the saved C: 3470); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953467.456408,
+  "score_before": 3470,
+  "score_after": 3440,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:a8f29ff35475809110e85cf5741605c4c657900bf5537c70ac0d4aae9554ce45"
+ },
+ {
+  "function": "func_80004030",
+  "text": "Profile probe: this saved C scores 2975 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 4805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795976162.239382,
+  "score_before": 4805,
+  "score_after": 2975
+ },
+ {
+  "function": "func_80004030",
+  "text": "Profile probe: this saved C scores 1485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984342.2026439,
+  "score_before": 1845,
+  "score_after": 1485
+ },
+ {
+  "function": "func_80004030",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795996242.315401,
+  "score_before": 4805,
+  "score_after": 3325
  }
 ]
