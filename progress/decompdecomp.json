@@ -7362,6 +7362,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "4256:2147484832": {
+   "vram": 2147484832,
+   "function": "func_800004A0",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -7737,7 +7751,8 @@
   "local_source_1129576399485": "common_local_source_1129576399485.h",
   "local_source_1129576399243": "common_local_source_1129576399243.h",
   "local_source_1129576399621": "common_local_source_1129576399621.h",
-  "local_source_1129576399081": "common_local_source_1129576399081.h"
+  "local_source_1129576399081": "common_local_source_1129576399081.h",
+  "local_source_1129576398850": "common_local_source_1129576398850.h"
  },
  "functions": {
   "func_80000460": {
@@ -7747,8 +7762,8 @@
   },
   "func_800004A0": {
    "vram": 2147484832,
-   "best_score": 695,
-   "best_by": ""
+   "matched_by": "manual-8188cd7724914df0",
+   "readable": false
   },
   "func_80000580": {
    "vram": 2147485056,
