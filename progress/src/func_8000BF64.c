@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80002C5C();
 s32 func_800277D0();
 extern u8 D_8005C16C[];
-extern s32 D_80085658;
+extern s16 D_80085658[];
 extern s16 D_800BE8C0;
 extern s32 D_800C00E8;
 extern s32 D_800C0C80;
@@ -71,7 +71,7 @@ temp_v1 = (*held_D_8011F93A);
             temp_v1_2 = D_800BE8C0 + 1;
             D_800BE8C0 = temp_v1_2;
             if (temp_v1_2 >= (s32) D_8011F818) {
-                temp_a0_2 = (((s16 *)D_80085658)[D_8011B8DA] * 4) + D_8005C16C;
+                temp_a0_2 = (D_80085658[D_8011B8DA] * 4) + D_8005C16C;
                 temp_v1_3 = *temp_a0_2;
                 D_800BE8C0 = 0;
                 if ((u32) (temp_v1_3 - 0x14) < 8U) {
