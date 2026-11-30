@@ -41,5 +41,5 @@ void func_80133C1C(void) {
     M2C_FIELD(M2C_FIELD(&func_801253D4, M2C_UNK **, 0xE0), f32 *, 0x68) = -84.48f;
     M2C_FIELD(M2C_FIELD(&func_801253D4, M2C_UNK **, 0xE0), f32 *, 0x6C) = 384.0f;
     M2C_FIELD(M2C_FIELD(&func_801253D4, M2C_UNK **, 0xE0), f32 *, 0x70) = -709.12f;
-    func_8001EC50(0, M2C_FIELD(&func_801253D4, s8 **, 0xE0) + 0x68, M2C_FIELD(M2C_FIELD(&func_801253D4, M2C_UNK **, 0xE0), M2C_UNK **, 4) + 0x14);
+    func_8001EC50(0, M2C_FIELD(&func_801253D4, s8 **, 0xE0) + 0x68, M2C_FIELD(M2C_FIELD(&func_801253D4, M2C_UNK **, 0xE0), s8 **, 4) + 0x14);
 }
