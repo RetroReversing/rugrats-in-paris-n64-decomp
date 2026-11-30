@@ -42,7 +42,7 @@ void func_80004DE4(void *arg0) {
             func_80004C88(arg0 + 0xD4, (*(f32 *)((s8 *)arg0 + 0xE0)) + 5.0f);
         }
         if ((*(f32 *)((s8 *)arg0 + 0xA8)) <= 0.0f) {
-            (*(f32 *)((s8 *)arg0 + 0xA8)) = 0.0f;
+            do { (*(f32 *)((s8 *)arg0 + 0xA8)) = 0.0f;
             if ((*(u16 *)((s8 *)temp_s1 + 4)) == 2) {
                 (*(f32 *)((s8 *)arg0 + 0xF4)) = 0.0f;
                 (*(f32 *)((s8 *)arg0 + 0xF8)) = 0.0f;
@@ -55,13 +55,12 @@ void func_80004DE4(void *arg0) {
                 temp_fv0 = (f32) func_80020578(6, 8);
                 do { (*(s32 **)((s8 *)arg0 + 0x90)) = &func_80004D6C;
                 (*(f32 *)((s8 *)arg0 + 0xE4)) = temp_fv0;
-                (*(f32 *)((s8 *)arg0 + 0xE0)) = temp_fv0; } while (0);
-                (*(u16 *)((s8 *)temp_s1 + 2)) = 8U;
+                (*(f32 *)((s8 *)arg0 + 0xE0)) = temp_fv0; (*(u16 *)((s8 *)temp_s1 + 2)) = 8U; } while (0);
                 return;
             }
             (*(f32 *)((s8 *)arg0 + 0xEC)) = (f32) -(*(f32 *)((s8 *)arg0 + 0xEC));
-            (*(f32 *)((s8 *)arg0 + 0xF8)) = (f32) -((*(f32 *)((s8 *)arg0 + 0xF8)) / 2.0f);
-            if ((*(f32 *)((s8 *)arg0 + 0xF8)) < (*(f32 *)((s8 *)temp_s1 + 8))) {
+            (*(f32 *)((s8 *)arg0 + 0xF8)) = (f32) -((*(f32 *)((s8 *)arg0 + 0xF8)) / 2.0f); } while (0);
+            if ((*(volatile f32 *)((s8 *)arg0 + 0xF8)) < (*(f32 *)((s8 *)temp_s1 + 8))) {
                 (*(f32 *)((s8 *)arg0 + 0xF4)) = 0.0f;
                 (*(f32 *)((s8 *)arg0 + 0xF8)) = 0.0f;
                 (*(f32 *)((s8 *)arg0 + 0xFC)) = 0.0f;
