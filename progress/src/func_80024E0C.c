@@ -45,7 +45,8 @@ s32 func_80024E0C(s32 arg0, s32 *arg1, s32 *arg2) {
         func_800256B0(1);
         return 0;
     }
-    var_s0 = M2C_FIELD(sp10, s32 *, 8) - 1;
+    var_s0 = M2C_FIELD(sp10, s32 *, 8);
+    var_s0--;
     if (D_800BECA8 & 1) {
         D_8011BEE8 = func_80026690(M2C_FIELD(sp10, s32 *, 0xC));
     }
@@ -53,11 +54,11 @@ s32 func_80024E0C(s32 arg0, s32 *arg1, s32 *arg2) {
         do {
             func_800252A8(&sp14, &sp18);
             temp_v0 = func_800257A4(*sp14);
-            var_s0 -= 1;
             if (temp_v0 != NULL) {
                 temp_v0(sp18, sp14, arg2);
             }
             func_8002537C();
+            var_s0 -= 1;
         } while (var_s0 != -1);
     }
     if (!(D_800BECA8 & 1) && (M2C_FIELD(sp10, s32 *, 4) & 1)) {
