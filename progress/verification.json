@@ -99006,6 +99006,94 @@
    "vram": 2147609380,
    "unit": "local_source_1129576399376",
    "mode": "rom"
+  },
+  "func_8001EB74": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "8f2a423e686d4ed4a4b860fec5729ba222eec0b9d277d7f249bc462f047738a4",
+   "recorded_at": 1796050249.7346199,
+   "attempt_id": 1129576420045,
+   "source_sha256": "5e70a4808f3510d08736d4d275e551da4fdca96bf4f1582cd08a0244b7ba53a9",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 353,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399377",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "c674f4cfd782d408961fb461ef87178176823166f45a25e9f960edfeb5716e6a",
+   "relocations_sha256": "b9531725375f87aee3220d425fb81eb0445067e7f520958a10ec7ab8d92ab86a",
+   "vram": 2147609460,
+   "unit": "local_source_1129576399377",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -100150,7 +100238,8 @@
   "3816d4097835f4132871aa6f5b38631848331347f890bbe57ca0eeacce9a3f5a": "extern void func_80022520(f32 *);\nvoid func_8000C838(f32 *arg0, f32 arg1) {\n    func_80022520(arg0);\n    arg0[0] = arg1;\n    arg0[5] = arg1;\n    arg0[10] = arg1;\n    arg0[15] = 1.0f;\n}\n",
   "c36e3a0fa57837463c5730e741543fae0aadd1304ed855432665b3fba0e5d669": "extern f32 func_80023F08(void *, void *);\nextern f32 sqrtf(f32);\nf32 func_80023F2C(void *arg0, void *arg1) {\n    return sqrtf(func_80023F08(arg0, arg1));\n}\n",
   "f94ebd65aebe5a88bdd35c4e28d5690a90b98e517772faa4a4b8e9637f6dea3e": "/* identical to func_80023F2C (matched), with its names changed by decompdecomp */\nextern f32 func_80023F08(void *, void *);\nextern f32 sqrtf(f32);\nf32 func_800242EC(void *arg0, void *arg1) {\n    return sqrtf(func_80023F08(arg0, arg1));\n}\n",
-  "533bdbd8813dc31f97ab92e4d80cc25e9215b351c3694f29379dc5ecc3385f36": "typedef void (*Fn1EB24)(void *, s32 **, f32);\nextern Fn1EB24 D_800585E0[];\ns32 func_8001EB24(void *arg0, s32 **arg1) {\n    s32 *p = *arg1;\n    Fn1EB24 fn = D_800585E0[*(u16 *)p];\n    f32 f;\n    *arg1 = p + 1;\n    f = *(f32 *)(*arg1);\n    *arg1 = p + 2;\n    fn(arg0, arg1, f);\n    return 0;\n}\n"
+  "533bdbd8813dc31f97ab92e4d80cc25e9215b351c3694f29379dc5ecc3385f36": "typedef void (*Fn1EB24)(void *, s32 **, f32);\nextern Fn1EB24 D_800585E0[];\ns32 func_8001EB24(void *arg0, s32 **arg1) {\n    s32 *p = *arg1;\n    Fn1EB24 fn = D_800585E0[*(u16 *)p];\n    f32 f;\n    *arg1 = p + 1;\n    f = *(f32 *)(*arg1);\n    *arg1 = p + 2;\n    fn(arg0, arg1, f);\n    return 0;\n}\n",
+  "5e70a4808f3510d08736d4d275e551da4fdca96bf4f1582cd08a0244b7ba53a9": "typedef void (*Fn1EB74)(void *, s32 **, f32, f32);\nextern Fn1EB74 D_800585E0[];\ns32 func_8001EB74(void *arg0, s32 **arg1) {\n    s32 *p = *arg1;\n    Fn1EB74 fn = D_800585E0[*(u16 *)p];\n    f32 f1, f2;\n    *arg1 = p + 1;\n    f1 = *(f32 *)(*arg1);\n    *arg1 = p + 2;\n    f2 = *(f32 *)(*arg1);\n    *arg1 = p + 3;\n    fn(arg0, arg1, f1, f2);\n    return 0;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
