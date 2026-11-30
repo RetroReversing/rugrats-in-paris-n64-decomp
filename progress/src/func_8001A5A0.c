@@ -42,9 +42,9 @@ void func_8001A5A0(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x178) < temp_fv1) {
         func_8002432C(arg0 + 0xA0, sp10);
         M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (sp10[0] * M2C_FIELD(arg0, f32 *, 0x178));
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0x178) * sp10[1]);
+        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (sp10[1] * M2C_FIELD(arg0, f32 *, 0x178));
+        M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (sp10[2] * M2C_FIELD(arg0, f32 *, 0x178));
         M2C_FIELD(arg0, f32 *, 0x180) = (f32) M2C_FIELD(arg0, f32 *, 0x178);
-        do { do { do { M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (sp10[2] * M2C_FIELD(arg0, f32 *, 0x178)); } while (0); } while (0); } while (0);
         goto block_7;
     }
     var_v1 = arg0 + 0xAC;
