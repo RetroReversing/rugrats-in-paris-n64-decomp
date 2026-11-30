@@ -3755,14 +3755,6 @@
   "score_after": 20
  },
  {
-  "function": "func_80020894",
-  "text": "Profile probe: this saved C scores 546 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 706 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795970297.342924,
-  "score_before": 706,
-  "score_after": 546
- },
- {
   "function": "func_8002D800",
   "text": "Profile probe: this saved C scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -6322,5 +6314,21 @@
   "created_at": 1795991417.638526,
   "score_before": 1245,
   "score_after": 1085
+ },
+ {
+  "function": "func_80020894",
+  "text": "Profile probe: this saved C scores 546 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 706 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795970297.342924,
+  "score_before": 706,
+  "score_after": 546
+ },
+ {
+  "function": "func_80020894",
+  "text": "Profile probe: this saved C scores 546 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 706 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991614.271193,
+  "score_before": 706,
+  "score_after": 546
  }
 ]
