@@ -37,6 +37,7 @@ extern u8 D_8011FD20;
 extern M2C_UNK D_BECB8;
 
 void func_8001BE00(void) {
+    s32 size;
     f32 temp_fs0;
     f32 temp_fs0_2;
     f64 temp_fv0;
@@ -45,25 +46,30 @@ void func_8001BE00(void) {
     void *temp_v1_3;
     void *temp_v1_4;
     void *temp_v1_5;
+    s32 temp;
 
     if (func_8002C9C8() & 0xFF) {
         D_8005E928 = 0xF7000000;
         temp_v1 = ((D_800C0C60 << 8) & 0xF800) | ((D_8011FD20 * 8) & 0x7C0) | (((u8) D_8011F625 >> 2) & 0x3E);
-        D_8005E92C = ((temp_v1 | 1) << 0x10) | 1 | temp_v1;
+        temp = ((temp_v1 | 1) << 0x10) | 1;
+        D_8005E92C = temp | temp_v1;
     } else {
         D_8005E928 = 0xF7000000;
         D_8005E92C = 0x10001;
     }
+    do {
     temp_v1_2 = D_8011B8EC;
+    do { size = 0xDE000000; } while (0);
     D_8011B8EC = temp_v1_2 + 8;
     M2C_FIELD(temp_v1_2, M2C_UNK **, 4) = &D_5E830;
     D_8011B8EC = temp_v1_2 + 0x10;
     M2C_FIELD(temp_v1_2, M2C_UNK **, 0xC) = &D_5E8E8;
     D_8011B8EC = temp_v1_2 + 0x18;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xDE000000;
-    M2C_FIELD(temp_v1_2, s32 *, 8) = 0xDE000000;
-    M2C_FIELD(temp_v1_2, s32 *, 0x10) = 0xDE000000;
+    M2C_FIELD(temp_v1_2, s32 *, 0) = size;
+    M2C_FIELD(temp_v1_2, s32 *, 8) = size;
+    M2C_FIELD(temp_v1_2, s32 *, 0x10) = size;
     M2C_FIELD(temp_v1_2, M2C_UNK **, 0x14) = &D_5E928;
+    } while (0);
     temp_fs0 = -func_8002B578();
     guFrustum(&D_80119878, -160.0f, 160.0f, -120.0f, 120.0f, temp_fs0, -func_8002B588(), 1.0f);
     temp_v1_3 = D_8011B8EC;
