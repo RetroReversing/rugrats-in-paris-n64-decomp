@@ -821,15 +821,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:de3a0a5fad3f75f382a40a981dead7efe7578a5c6205f6afd4f4447e6026e8ad"
  },
  {
-  "function": "func_80024A70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795910378.375616,
-  "score_before": 2045,
-  "score_after": 1480,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:19f8ca70e8a9054f1811a3c8772ab6d3e9d4ff6e694312bf84a3da802705acc8"
- },
- {
   "function": "func_80019D34",
   "text": "Profile probe: this saved C scores 100 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2089,14 +2080,6 @@
   "score_after": 510
  },
  {
-  "function": "func_80024A70",
-  "text": "Profile probe: this saved C scores 1175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (18 functions of this project were built with it), 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795962403.957516,
-  "score_before": 2045,
-  "score_after": 1175
- },
- {
   "function": "func_8001E198",
   "text": "Profile probe: this saved C scores 420 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -2991,14 +2974,6 @@
   "created_at": 1795965428.9905431,
   "score_before": 365,
   "score_after": 205
- },
- {
-  "function": "func_80024A70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2045 under its own settings (the saved C: 460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795965430.904674,
-  "score_before": 460,
-  "score_after": 1480
  },
  {
   "function": "func_80032314",
@@ -6258,5 +6233,30 @@
   "created_at": 1795991300.2153652,
   "score_before": 220,
   "score_after": 60
+ },
+ {
+  "function": "func_80024A70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795910378.375616,
+  "score_before": 2045,
+  "score_after": 1480,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:19f8ca70e8a9054f1811a3c8772ab6d3e9d4ff6e694312bf84a3da802705acc8"
+ },
+ {
+  "function": "func_80024A70",
+  "text": "Profile probe: this saved C scores 1175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (18 functions of this project were built with it), 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795962403.957516,
+  "score_before": 2045,
+  "score_after": 1175
+ },
+ {
+  "function": "func_80024A70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2045 under its own settings (the saved C: 460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795965430.904674,
+  "score_before": 460,
+  "score_after": 1480
  }
 ]
