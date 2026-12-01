@@ -1352,7 +1352,12 @@
     "src/main/func_80028CA0.c": "583f0d3f86114cae09d4d0229e658b72f332cefb4bf8f54e3a8c0c7dd0f7f18a",
     "src/main/func_80014288.c": "8fbaa41840f0567107e35eb81676c0efa489bb62cdfa52047da989968d94b79a",
     "src/main/func_80010D08.c": "ef793fd007e4d1111053930b489fb23163f2cb77025ff4f3fd8dd391b333df45",
-    "src/main/func_80019F00.c": "48bffa727308bf67d154bb4752a0855b04f865533dc73bc37f433481b3935837"
+    "src/main/func_80019F00.c": "48bffa727308bf67d154bb4752a0855b04f865533dc73bc37f433481b3935837",
+    "src/main/func_80006020.c": "504dae58045c15d0921bc82207241e1822006648f4521b60bae411ca4cb91b8e",
+    "src/main/func_800234FC.c": "13319b20ee0020080c2e889ea1793a60417c4d6ab52036b9a2abf6ef87102842",
+    "src/main/func_8000FB28.c": "51d1493c751e3bdd8ed368f3ccb94755ba6a181737af742620cbbd6479d9aaba",
+    "src/main/func_8000F848.c": "6ce6d328086ff27cf954b0bc6b3e2cc785c5305f95f8de84c58bacb735363d1e",
+    "src/code_80124E10/func_801325FC.c": "972ba62aeba8fa8e51875283e5f54cdcd6d09af45784e83c316ed637a6b1ee9a"
   },
   "accepted": [
     "__osCheckId",
@@ -1495,6 +1500,7 @@
     "func_800059C8",
     "func_80005C08",
     "func_80005E08",
+    "func_80006020",
     "func_80006674",
     "func_80006774",
     "func_80006918",
@@ -1655,6 +1661,8 @@
     "func_8000F748",
     "func_8000F778",
     "func_8000F7E4",
+    "func_8000F848",
+    "func_8000FB28",
     "func_8000FDE8",
     "func_8000FF44",
     "func_8000FF78",
@@ -2005,6 +2013,7 @@
     "func_80022EB0",
     "func_80023060",
     "func_800231EC",
+    "func_800234FC",
     "func_80023664",
     "func_800237B0",
     "func_80023840",
@@ -2627,6 +2636,7 @@
     "func_801255D8",
     "func_80131594",
     "func_80131AE0",
+    "func_801325FC",
     "func_80132CD4",
     "func_80133BF4",
     "func_80133C1C",
@@ -3043,11 +3053,11 @@
     },
     {
       "function": "func_80126FA8",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-o0frkmvs/build.py\", line 1480, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-o0frkmvs/build.py\", line 1374, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nau92z1k/build.py\", line 1480, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nau92z1k/build.py\", line 1374, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1436,
+  "matched_app": 1441,
   "build_tools": {
     "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
     "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
