@@ -1568,15 +1568,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:7b2643f54b0196b7570bda08abe4f1c5867ccdfa819d86ce881916cb76f7da17"
  },
  {
-  "function": "func_800308C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4130 under its own settings (the saved C: 3430); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953457.500063,
-  "score_before": 3430,
-  "score_after": 3600,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:f5d5b4b41ba09285c6aee1219d1d702483299a7625a42cc5431538e944e0787c"
- },
- {
   "function": "func_8002FA64",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2473 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2814 under its own settings (the saved C: 1397); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7706,5 +7697,14 @@
   "created_at": 1795982826.4315891,
   "score_before": 1545,
   "score_after": 1225
+ },
+ {
+  "function": "func_800308C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4130 under its own settings (the saved C: 3430); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953457.500063,
+  "score_before": 3430,
+  "score_after": 3600,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:f5d5b4b41ba09285c6aee1219d1d702483299a7625a42cc5431538e944e0787c"
  }
 ]
