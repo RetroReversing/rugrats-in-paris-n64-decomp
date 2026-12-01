@@ -4224,14 +4224,6 @@
   "score_after": 30
  },
  {
-  "function": "func_8002F7C0",
-  "text": "Profile probe: this saved C scores 1993 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (367 functions of this project were built with it), 2243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "manual-66d80ff754e64a7a",
-  "created_at": 1795971454.268982,
-  "score_before": 2243,
-  "score_after": 1993
- },
- {
   "function": "func_800206B4",
   "text": "Profile probe: this saved C scores 926 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1386 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "manual-3f0b6340f0584c8d",
@@ -4302,14 +4294,6 @@
   "created_at": 1795971914.02804,
   "score_before": 250,
   "score_after": 1745
- },
- {
-  "function": "func_8002F7C0",
-  "text": "Profile probe: this saved C scores 1087 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (368 functions of this project were built with it), 1347 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795971940.92477,
-  "score_before": 1347,
-  "score_after": 1087
  },
  {
   "function": "func_8001D6B0",
@@ -6472,14 +6456,6 @@
   "score_after": 180
  },
  {
-  "function": "func_8002F7C0",
-  "text": "Profile probe: this saved C scores 1087 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1347 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795992472.3625238,
-  "score_before": 1347,
-  "score_after": 1087
- },
- {
   "function": "func_8000D6D4",
   "text": "Profile probe: this saved C scores 85 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7706,5 +7682,29 @@
   "created_at": 1795998090.31344,
   "score_before": 1150,
   "score_after": 390
+ },
+ {
+  "function": "func_8002F7C0",
+  "text": "Profile probe: this saved C scores 1993 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (367 functions of this project were built with it), 2243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "manual-66d80ff754e64a7a",
+  "created_at": 1795971454.268982,
+  "score_before": 2243,
+  "score_after": 1993
+ },
+ {
+  "function": "func_8002F7C0",
+  "text": "Profile probe: this saved C scores 1087 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (368 functions of this project were built with it), 1347 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795971940.92477,
+  "score_before": 1347,
+  "score_after": 1087
+ },
+ {
+  "function": "func_8002F7C0",
+  "text": "Profile probe: this saved C scores 1087 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1347 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795992472.3625238,
+  "score_before": 1347,
+  "score_after": 1087
  }
 ]
