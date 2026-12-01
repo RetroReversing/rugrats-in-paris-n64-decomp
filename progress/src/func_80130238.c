@@ -20,7 +20,7 @@ s32 func_80000460(void); /* matched callee */
 void * func_8001EF34(s32 *, s32, s32, s32); /* matched callee */
 float func_8004B770(float); /* matched callee */
 float func_8004C250(float); /* matched callee */
-void func_80130238(void *arg0, void *arg1, s32 arg2) {
+s32 func_80130238(void *arg0, void *arg1, s32 arg2) {
     f32 temp_fv0;
     s32 temp_s0;
 
@@ -41,6 +41,7 @@ void func_80130238(void *arg0, void *arg1, s32 arg2) {
     temp_fv0 = M2C_FIELD(arg1, f32 *, 0x70) + (M2C_FIELD(arg0, f32 *, 0x48) * func_8004B770(M2C_FIELD(arg1, f32 *, 0x78) + M2C_FIELD(arg0, f32 *, 0x44)));
     M2C_FIELD(temp_s0, s32 *, 0x74) = 0;
     M2C_FIELD(temp_s0, f32 *, 0x70) = temp_fv0;
-    M2C_FIELD(temp_s0, s32 *, 0x7C) = 0;
     M2C_FIELD(temp_s0, f32 *, 0x78) = (f32) M2C_FIELD(arg1, f32 *, 0x78);
+    M2C_FIELD(temp_s0, s32 *, 0x7C) = 0;
+    return temp_s0;
 }
