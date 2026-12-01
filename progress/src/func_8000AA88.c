@@ -60,13 +60,11 @@ void func_8000AA88(void *arg0) {
         func_8001DDF0(D_8011F7F4, 0x28);
         M2C_FIELD(arg0, f32 *, 0xE4) = 1.8f;
         M2C_FIELD(arg0, f32 *, 0xE0) = 1.8f;
+        M2C_FIELD(arg0, f32 *, 0xA8) = M2C_FIELD(D_8009E928[0], f32 *, 0x6C) + 179.2f;
         M2C_FIELD(arg0, M2C_UNK **, 0xA0) = &D_8005A358;
         M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-        var_fv0_2 = M2C_FIELD(D_8009E928[0], f32 *, 0x6C) + 179.2f;
-
         M2C_FIELD(arg0, s32 *, 0x104) = 0;
         M2C_FIELD(arg0, s16 *, 0x12A) = 0xC;
         M2C_FIELD(arg0, s32 *, 0x90) = 0;
-        M2C_FIELD(arg0, f32 *, 0xA8) = var_fv0_2;
     }
 }
