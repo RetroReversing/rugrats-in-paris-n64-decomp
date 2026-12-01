@@ -21,10 +21,8 @@ extern M2C_UNK func_80009A80;
 extern M2C_UNK func_80121D48;
 
 s32 func_80112524(s32 arg0) {
-    void *temp_v1;
-
-    temp_v1 = M2C_FIELD(func_800277D0((M2C_UNK *)((s8 *)&func_80121D48 + 0x38), (s32) &func_80009A80, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
-    M2C_FIELD(temp_v1, s32 *, 0) = arg0;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0x16;
+    s32 *p = M2C_FIELD(func_800277D0((M2C_UNK *)((s8 *)&func_80121D48 + 0x38), (s32) &func_80009A80, 0, 0xFA, 0x800, 0, 0), s32 **, 0x24);
+    *p++ = arg0;
+    *p = 0x16;
     return 0;
 }
