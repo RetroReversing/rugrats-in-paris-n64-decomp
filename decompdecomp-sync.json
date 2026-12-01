@@ -1357,7 +1357,11 @@
     "src/main/func_800234FC.c": "13319b20ee0020080c2e889ea1793a60417c4d6ab52036b9a2abf6ef87102842",
     "src/main/func_8000FB28.c": "51d1493c751e3bdd8ed368f3ccb94755ba6a181737af742620cbbd6479d9aaba",
     "src/main/func_8000F848.c": "6ce6d328086ff27cf954b0bc6b3e2cc785c5305f95f8de84c58bacb735363d1e",
-    "src/code_80124E10/func_801325FC.c": "972ba62aeba8fa8e51875283e5f54cdcd6d09af45784e83c316ed637a6b1ee9a"
+    "src/code_80124E10/func_801325FC.c": "972ba62aeba8fa8e51875283e5f54cdcd6d09af45784e83c316ed637a6b1ee9a",
+    "src/main/func_80018020.c": "615995da617fe94d487734f102907792d5a4829c9a403e04fb12ecdf7f4542b8",
+    "src/code_80124E10_text_A0630/func_801390A4.c": "2372608be26d4ad7d6a81620f018949d9e9915f35b2156b6620f7064000ba293",
+    "src/main/func_800063EC.c": "8050cc08825505ab0b8534a898cd914726746485d045997762b3ac12a723769d",
+    "src/main/func_8002D590.c": "5bdd91a86193a2752fc2e92e1220a47d5fdf6bb31518373c018d0d809e188a28"
   },
   "accepted": [
     "__osCheckId",
@@ -1501,6 +1505,7 @@
     "func_80005C08",
     "func_80005E08",
     "func_80006020",
+    "func_800063EC",
     "func_80006674",
     "func_80006774",
     "func_80006918",
@@ -1768,6 +1773,7 @@
     "func_800172D0",
     "func_80017450",
     "func_80017620",
+    "func_80018020",
     "func_800183D4",
     "func_80018460",
     "func_800184EC",
@@ -2284,6 +2290,7 @@
     "func_8002D4AC",
     "func_8002D4C0",
     "func_8002D55C",
+    "func_8002D590",
     "func_8002D800",
     "func_8002D87C",
     "func_8002D8D0",
@@ -2650,6 +2657,7 @@
     "func_80134B68",
     "func_80134BA0",
     "func_80138F60",
+    "func_801390A4",
     "func_80139350",
     "func_80139358",
     "func_8013C3A0",
@@ -2772,6 +2780,14 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_801111A4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801118F0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80111BD4",
       "reason": "No corresponding repository function boundary."
     },
@@ -2801,6 +2817,10 @@
     },
     {
       "function": "func_80111DE4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80111E5C",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2889,6 +2909,10 @@
     },
     {
       "function": "func_8011B724",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011B74C",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -3052,12 +3076,16 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80139A80",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80126FA8",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nau92z1k/build.py\", line 1480, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nau92z1k/build.py\", line 1374, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g1g1ep9r/build.py\", line 1480, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g1g1ep9r/build.py\", line 1374, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1441,
+  "matched_app": 1450,
   "build_tools": {
     "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
     "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
