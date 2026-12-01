@@ -57,15 +57,17 @@ void func_800255C0(s32 arg0, s32 arg1, u32 arg2) {
             do { var_t2 += 0x10; } while (0);
         } if (var_a2 >= 4U) { goto loop_0; }
     }
-    if (var_a2 != 0) {
-        var_a2_2 = var_a2 - 1;
-        loop_1: {
-            temp_v0_2 = *(s32 *)var_t1;
-            do { var_t1 += 4; } while (0);
-            temp_v1_2 = var_a2_2; var_a2_2 -= 1;
-            *(s32 *)var_t2 = temp_v0_2;
-            do { } while (0);
-            do { var_t2 += 4; } while (0);
-        } if (temp_v1_2 != 0) { goto loop_1; }
+    {
+        u32 rem = var_a2;
+        var_a2 -= 1;
+        if (rem != 0) {
+            loop_1: {
+                temp_v0_2 = *(s32 *)var_t1;
+                do { var_t1 += 4; } while (0);
+                temp_v1_2 = var_a2; var_a2 -= 1;
+                *(s32 *)var_t2 = temp_v0_2;
+                do { var_t2 += 4; } while (0);
+            } if (temp_v1_2 != 0) { goto loop_1; }
+        }
     }
 }
