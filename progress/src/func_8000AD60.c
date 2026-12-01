@@ -24,7 +24,8 @@ extern s8 D_8011F939;
 
 void func_8000AD60(void) {
     u16 *__base_D_8005A688;
-    s32 sp10[16];
+    u16 sp10[72];
+    u16 *sp_base;
     s32 temp_s5;
     s32 var_a0_2;
     s32 var_s1;
@@ -43,8 +44,7 @@ void func_8000AD60(void) {
             var_a0 += 0xC;
         } while (*(u16 *)var_a0 != D_8011F939);
     }
-    temp = (u16) M2C_FIELD(var_a0, u16 *, 2);
-    temp_s4 = temp;
+    temp_s4 = (u16) M2C_FIELD(var_a0, u16 *, 2);
     temp_s6 = M2C_FIELD(var_a0, u16 *, 4);
     temp_s5 = M2C_FIELD(var_a0, s32 *, 8);
     /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
@@ -54,11 +54,13 @@ void func_8000AD60(void) {
             var_s1 += 1;
         } while ((u32) (var_s1 & 0xFFFF) < (temp_s4 & 0xFFFF));
     }
+temp = (u32)temp_s4 > 0U;
+    sp_base = sp10;
 loop_6:
     var_s1 = 0;
     do { if (temp != 0) {
         do {
-            temp_s0 = &(&sp10[0])[(var_s1 & 0xFFFF)];
+            temp_s0 = (u16 *)(((var_s1 & 0xFFFF) * 2) + (s32)sp_base);
             temp_v0_2 = *temp_s0 - 1;
             *temp_s0 = temp_v0_2;
             if (!(temp_v0_2 & 0xFFFF)) {
