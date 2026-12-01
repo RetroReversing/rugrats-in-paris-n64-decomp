@@ -100,17 +100,12 @@ void func_8002C740(void *arg0, void *arg1, void *arg2) {
     temp_a2 = M2C_FIELD(((D_800606C8 * 4) + arg0), s32 *, 0x5C);
     if ((D_8011BD38 != 0) && ((M2C_FIELD(var_s1, s32 *, 0x44)) != 0)) {
         if (M2C_FIELD(arg1, s32 *, 0) & 0xF00000) {
-            void *var_a0;
-            var_a0 = arg1;
-            var_a1 = 0;
-            loop_0: {
-                temp_t0 = (M2C_FIELD(var_a0, void **, 0x40));
-                if ((temp_t0 != NULL) && (M2C_FIELD(arg1, s32 *, 0) & (0x100000 << var_a1)) && ((M2C_FIELD(arg0, f32 *, 0x10)) <= (M2C_FIELD(var_a0, f32 *, 0x44)))) {
-                    { void *__fence_temp_t0; do { __fence_temp_t0 = temp_t0; } while (0); var_s1 = __fence_temp_t0; }
+            for (var_a1 = 0; var_a1 <= 0; var_a1++) {
+                temp_t0 = ((void **)((s8 *)arg1 + 0x40))[var_a1];
+                if ((temp_t0 != NULL) && (M2C_FIELD(arg1, s32 *, 0) & (0x100000 << var_a1)) && ((M2C_FIELD(arg0, f32 *, 0x10)) <= ((f32 *)((s8 *)arg1 + 0x44))[var_a1])) {
+                    var_s1 = temp_t0;
                 }
-                var_a1 += 1;
-                var_a0 += 4;
-            } if (var_a1 <= 0) { goto loop_0; }
+            }
         }
         gRawWords(D_8011B8EC++, 0xDB06000C, temp_a2 - 0x80000000);
         if (M2C_FIELD(arg1, s32 *, 0) & 0x10000000) {
@@ -121,7 +116,7 @@ void func_8002C740(void *arg0, void *arg1, void *arg2) {
         if ((M2C_FIELD(arg1, s32 *, 0) & 0x04000000) && ((M2C_FIELD(arg1, u16 *, 0x3A) != 0xFFFF) || ((M2C_FIELD(arg1, s32 *, 0x3C) & 0xFFFF0000) != 0xFFFF0000))) {
             gDPPipeSync(D_8011B8EC++);
             gSPSetOtherMode(D_8011B8EC++, 0xe3, 20, 2, 0x100000);
-            gDPSetPrimColor(D_8011B8EC++, 0xff, 0xff, (u8) M2C_FIELD(arg1, u16 *, 0x3A), M2C_FIELD(arg1, u8 *, 0x3B), (u8) M2C_FIELD(arg1, s32 *, 0x3C), M2C_FIELD(arg1, u8 *, 0x3D));
+            gDPSetPrimColor(D_8011B8EC++, 0xff, 0xff, M2C_FIELD(arg1, u8 *, 0x3A), M2C_FIELD(arg1, u8 *, 0x3B), M2C_FIELD(arg1, u8 *, 0x3C), M2C_FIELD(arg1, u8 *, 0x3D));
             gSPDisplayList(D_8011B8EC++, (M2C_FIELD(var_s1, s32 *, 0x48)) - 0x80000000);
             return;
         }
