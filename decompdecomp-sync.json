@@ -1312,7 +1312,16 @@
     "src/main/func_80013E60.c": "bc5933fbad84ba9088dddf69282a5a2f7c2bf5050e00c602e95679bc2cef0f37",
     "src/main/func_8002E10C.c": "6af51778885f5f6d2e9562336e9701d66f878f52b375d534129de0e9fa4e006d",
     "src/main/func_80001968.c": "65fbbe2ef42bceac7ce620c8ab0061ac05d98b63fe5c826e4ebe663666ac60cf",
-    "src/main/func_8000EE2C.c": "a25b96ef32bbdfdac76ebf8b3792e9f0542a5327e9918dcd98bb3c105d59dfff"
+    "src/main/func_8000EE2C.c": "a25b96ef32bbdfdac76ebf8b3792e9f0542a5327e9918dcd98bb3c105d59dfff",
+    "src/main/func_8002D924.c": "710a8a63007c8393227fcfb5d5852467301f91245e4a2ca6f32e1a02437222b9",
+    "src/main/func_8002DB7C.c": "346110068a9ee991a81c43d8f0334e81324260157e19e648795001efc6ba7535",
+    "src/main/func_8002AEBC.c": "2ec6101bf93fe1170d26d94706ead00064f6ee9be4635533ad72faaa36046900",
+    "src/code_80124E10_text_A0630/func_80138F60.c": "78ae17ca24f0155271d2e0f100c1573ba93ba262c3ac99f6b6bce4d2f5e02d82",
+    "src/main/func_8000E578.c": "40bfde14b3745da6bfea01aa8560cb86f7f923693786fc9a2466572111ba353b",
+    "src/main/func_8002966C.c": "17c0ecada71fa4fe53427ccd3d1cac9452bd649795e62db379ddc6f114bcf662",
+    "src/code_80124E10_text_A0630/func_80139358.c": "9c359e06133c18d7795b5a8bc0e9191a4afe004fd672aa06527bcb97d2e8e6a5",
+    "src/main/func_8002675C.c": "b0c27c17cb555a650b4640e2afc11d9b746566f0c791faa14702e1f445b7489e",
+    "src/main/func_8001157C.c": "7f6f42056ca2114577f1b839039eeb7e56791559c7cb05b6023def32258649c3"
   },
   "accepted": [
     "__osCheckId",
@@ -1592,6 +1601,7 @@
     "func_8000E460",
     "func_8000E4D8",
     "func_8000E540",
+    "func_8000E578",
     "func_8000E800",
     "func_8000EA50",
     "func_8000EA78",
@@ -1645,6 +1655,7 @@
     "func_80011310",
     "func_80011340",
     "func_80011544",
+    "func_8001157C",
     "func_80011AC0",
     "func_80011BB8",
     "func_80011C88",
@@ -2062,6 +2073,7 @@
     "func_80026670",
     "func_80026690",
     "func_800266BC",
+    "func_8002675C",
     "func_80026860",
     "func_800269AC",
     "func_800269F4",
@@ -2147,6 +2159,7 @@
     "func_80028EC0",
     "func_80029534",
     "func_80029580",
+    "func_8002966C",
     "func_8002973C",
     "func_80029774",
     "func_800299DC",
@@ -2163,6 +2176,7 @@
     "func_8002A8CC",
     "func_8002A8D4",
     "func_8002ADA0",
+    "func_8002AEBC",
     "func_8002B118",
     "func_8002B1A8",
     "func_8002B268",
@@ -2202,6 +2216,8 @@
     "func_8002D55C",
     "func_8002D87C",
     "func_8002D8D0",
+    "func_8002D924",
+    "func_8002DB7C",
     "func_8002E10C",
     "func_8002F734",
     "func_8002F7C0",
@@ -2561,7 +2577,9 @@
     "func_80134B30",
     "func_80134B68",
     "func_80134BA0",
+    "func_80138F60",
     "func_80139350",
+    "func_80139358",
     "func_8013C3A0",
     "getDataBankLoadProgress",
     "grTranslateF",
@@ -2834,7 +2852,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80125448",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80125E70",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80125EF0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80127188",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2843,6 +2873,10 @@
     },
     {
       "function": "func_80127944",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80127A68",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2890,11 +2924,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012A064",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_8012AEC0",
       "reason": "No corresponding repository function boundary."
     },
     {
       "function": "func_8012AF00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80130238",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2920,10 +2962,14 @@
     {
       "function": "func_80136EFC",
       "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801378F0",
+      "reason": "No corresponding repository function boundary."
     }
   ],
   "verified_build": true,
-  "matched_app": 1385,
+  "matched_app": 1401,
   "build_tools": {
     "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
     "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
