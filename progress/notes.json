@@ -3820,14 +3820,6 @@
   "score_after": 817
  },
  {
-  "function": "func_8000A0BC",
-  "text": "Profile probe: this saved C scores 2390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 2905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "manual-2641617bcd3041f8",
-  "created_at": 1795968957.6015449,
-  "score_before": 2905,
-  "score_after": 2390
- },
- {
   "function": "func_80010498",
   "text": "Profile probe: this saved C scores 1140 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (358 functions of this project were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "manual-287c2c1f1f51408a",
@@ -7706,5 +7698,13 @@
   "created_at": 1795995960.293301,
   "score_before": 420,
   "score_after": 250
+ },
+ {
+  "function": "func_8000A0BC",
+  "text": "Profile probe: this saved C scores 2390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 2905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "manual-2641617bcd3041f8",
+  "created_at": 1795968957.6015449,
+  "score_before": 2905,
+  "score_after": 2390
  }
 ]
