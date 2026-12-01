@@ -1667,15 +1667,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:3dcdf9983f9a51e6f8613b7bf445a2d1578a7b7c840e3c8bd4ad7623f2c2853a"
  },
  {
-  "function": "func_80019F00",
-  "text": "Profile probe: this saved C scores 7294 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10177 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953499.653315,
-  "score_before": 10177,
-  "score_after": 7294,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:7962a805915ca9fbd4d9b166d6ebdc2fa9eed4bf1900cfbf842c34ea666c7eae"
- },
- {
   "function": "func_80032364",
   "text": "Profile probe: this saved C scores 42206 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54618 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7706,5 +7697,14 @@
   "created_at": 1795986545.223536,
   "score_before": 1320,
   "score_after": 760
+ },
+ {
+  "function": "func_80019F00",
+  "text": "Profile probe: this saved C scores 7294 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10177 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953499.653315,
+  "score_before": 10177,
+  "score_after": 7294,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:7962a805915ca9fbd4d9b166d6ebdc2fa9eed4bf1900cfbf842c34ea666c7eae"
  }
 ]
