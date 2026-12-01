@@ -20,11 +20,11 @@ s32 func_8001DC84(s32); /* matched callee */
 s32 func_8001FE4C(void *); /* matched callee */
 s32 func_80020578(s32, s32); /* matched callee */
 void * func_800277D0(void *, s32, s32, s32, s32, s32, s32); /* matched callee */
-M2C_UNK func_80122F84(M2C_UNK);                     /* extern */
+M2C_UNK func_80122F84(f32);                     /* extern */
 extern M2C_UNK func_8000416C;
 
 void func_8010DBB0(void *arg0) {
-    M2C_UNK var_fa0;
+    
     void *temp_s0;
 
     if (M2C_FIELD(arg0, f32 *, 0xA8) < 76.8f) {
@@ -39,12 +39,12 @@ void func_8010DBB0(void *arg0) {
         M2C_FIELD(temp_s0, s32 *, 0x18) = func_80020578(0x10, 0x14);
         M2C_FIELD(temp_s0, s32 *, 0x1C) = func_80020578(3, 4);
         M2C_FIELD(temp_s0, s32 *, 0x20) = func_80020578(3, 5);
-        var_fa0 = 0x41CCCCCD;
         M2C_FIELD(temp_s0, s32 *, 0x24) = 0x303080;
         if ((M2C_FIELD(temp_s0, f32 *, 0) > 25.6f) && (M2C_FIELD(temp_s0, f32 *, 8) > 25.6f)) {
-            var_fa0 = 0x42CCCCCD;
+            func_80122F84(102.4f);
+        } else {
+            func_80122F84(25.6f);
         }
-        func_80122F84(var_fa0);
         func_8001FE4C(arg0);
     }
 }
