@@ -124372,6 +124372,94 @@
    "vram": 2147670016,
    "unit": "local_source_1129576399786",
    "mode": "rom"
+  },
+  "func_800231EC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "d905becf646eb2ea33bc4c89ef3b35a9c2e95f9aea1b99bdad53479d818fc433",
+   "recorded_at": 1796136935.6415691,
+   "attempt_id": 1129576423607,
+   "source_sha256": "2cacc0e4b0a4b130a80215d3c65f2a456409a5871b6b986b05016b6c4369ed21",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 613,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399495",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "436c59e3a4c6332f3c64334b405de4c84fc21be1816cf09fd6d5fb1cd6cbc4dd",
+   "relocations_sha256": "41718ad25c8a97e1c0f7c95e3ae3fae50ff846f8264ec703b141320d8a63b477",
+   "vram": 2147627500,
+   "unit": "local_source_1129576399495",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -125805,7 +125893,8 @@
   "b50018f092e6180ab6313fcb35fb08157b3e35fc5a54597748fbe3d68809b6fb": "typedef struct {\n    f32 x, y, z;\n} Vec3;\n\ntypedef struct {\n    s32 flags;\n    u8 pad[0x10];\n    u8 aabb[0x18];\n} Mesh;\n\ntypedef struct {\n    s32 unk0;\n    Mesh *mesh;\n    u8 pad[0xC];\n    u8 mat[0x30];\n} Obj;\n\ntypedef struct {\n    u8 pad[0x14];\n    u8 aabb[0x18];\n    u16 unk2C;\n    u16 count;\n    u8 pad2[8];\n    Obj **objs;\n} Group;\n\ntypedef struct {\n    u8 pad[0x68];\n    Vec3 p0;\n    u8 pad2[0xC];\n    Vec3 p1;\n    u8 pad3[0x108];\n    u32 vert_count;\n    Vec3 *verts;\n    u8 pad4[0x24];\n    u8 aabb[0x18];\n    Group *groups[4];\n} Entity;\n\ntypedef struct {\n    Vec3 *verts;\n    u32 count;\n    Mesh *mesh;\n    Vec3 delta;\n    s32 unk18;\n    s32 unk1C;\n    s32 flags;\n    s32 hit;\n    s32 hit_count;\n    Vec3 pos;\n    Vec3 norm;\n    Vec3 unk44;\n    Vec3 sum_norm;\n    s32 unk5C;\n} Query;\n\nvoid func_8001860C(Vec3 *, void *, Vec3 *);\nvoid func_80018640(Vec3 *, void *, Vec3 *);\nvoid func_80018674(void *, void *, void *);\nf32 func_8002405C(Vec3 *, Vec3 *);\nu8 func_8001719C(void *, void *);\nu8 func_80017C20(Query *);\n\nvoid func_80019900(Entity *arg0, Query *arg1) {\n    Query q;\n    Vec3 xform[8];\n    u8 aabb[0x18];\n    s32 i, j;\n    u32 k;\n\n    q.verts = xform;\n    q.count = arg0->vert_count;\n    q.delta.x = arg0->p0.x - arg0->p1.x;\n    q.delta.y = arg0->p0.y - arg0->p1.y;\n    q.delta.z = arg0->p0.z - arg0->p1.z;\n    q.flags = arg1->flags | 0x140;\n    arg1->hit = 0;\n    arg1->hit_count = 0;\n\n    for (i = 0; i < 4; i++) {\n        Group *g = arg0->groups[i];\n        if (g == NULL) {\n            break;\n        }\n        if (func_8001719C(arg0->aabb, g->aabb)) {\n            for (j = 0; j < g->count; j++) {\n                Obj *o = g->objs[j];\n                Mesh *m = o->mesh;\n                func_80018674(arg0->aabb, o->mat, aabb);\n                if (func_8001719C(aabb, m->aabb)) {\n                    for (k = 0; k < arg0->vert_count; k++) {\n                        func_8001860C(&arg0->verts[k], o->mat, &xform[k]);\n                    }\n                    q.mesh = m;\n                    q.unk18 = 0;\n                    q.unk1C = 0;\n                    while (func_80017C20(&q)) {\n                        func_80018640(&q.pos, o->mat, &q.pos);\n                        if (arg1->hit_count == 0) {\n                            arg1->hit_count = 1;\n                            arg1->unk18 = q.unk18;\n                            arg1->hit = q.hit;\n                            arg1->pos = q.pos;\n                            arg1->norm = q.norm;\n                            arg1->unk44 = q.unk44;\n                            arg1->sum_norm = q.unk44;\n                        } else if (func_8002405C(&q.unk44, &arg1->unk44) < 0.9f) {\n                            arg1->hit_count++;\n                            arg1->sum_norm.x += q.unk44.x;\n                            arg1->sum_norm.y += q.unk44.y;\n                            arg1->sum_norm.z += q.unk44.z;\n                        }\n                    }\n                }\n            }\n        }\n    }\n}\n",
   "c78da45b0c7771326ec300f2452f6edddc9a75df8e228249b033a071122f8973": "typedef struct {\n    f32 x, y, z;\n} Vec3;\n\ntypedef struct {\n    f32 m[4][4];\n} Mtx;\n\ntypedef struct {\n    u8 pad[0x14];\n    Mtx mat;\n} Obj;\n\ntypedef struct {\n    s32 flags;\n    s32 type;\n    f32 val;\n    s32 unkC;\n    f32 angle;\n    s32 unk14;\n} Track;\n\ntypedef struct {\n    u32 unk0;\n    Obj *obj;\n    u8 pad[0x70];\n    f32 yaw;\n    u8 pad2[0x24];\n    Vec3 vel;\n    Vec3 rot;\n    Track tracks[8];\n} Entity;\n\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\nvoid func_80022B40(Mtx *, Vec3 *, Vec3 *);\nvoid readRom(void *, Mtx *);\nextern f32 D_800C0110;\n\nvoid func_80019F00(Entity *arg0) {\n    Mtx sp10;\n    Vec3 sp50;\n    Vec3 sp60;\n    s32 i;\n    Track *t;\n\n    for (i = 0, t = arg0->tracks; i < 8; i++, t++) {\n        switch (t->type) {\n        case 1:\n            if (t->flags & 1) {\n                arg0->rot.x += t->val;\n            } else {\n                arg0->rot.x += t->val * D_800C0110;\n            }\n            break;\n        case 2:\n            if (t->flags & 1) {\n                arg0->rot.y += t->val;\n            } else {\n                arg0->rot.y += t->val * D_800C0110;\n            }\n            break;\n        case 3:\n            if (t->flags & 1) {\n                arg0->rot.z += t->val;\n            } else {\n                arg0->rot.z += t->val * D_800C0110;\n            }\n            break;\n        case 4:\n            if (t->flags & 1) {\n                if (t->flags & 0x10000) {\n                    arg0->vel.x += t->val * func_8004C250(arg0->yaw);\n                    arg0->vel.z += t->val * func_8004B770(arg0->yaw);\n                } else {\n                    arg0->vel.x += t->val * func_8004C250(t->angle);\n                    arg0->vel.z += t->val * func_8004B770(t->angle);\n                }\n            } else {\n                if (t->flags & 0x10000) {\n                    arg0->vel.x += t->val * func_8004C250(arg0->yaw) * D_800C0110;\n                    arg0->vel.z += t->val * func_8004B770(arg0->yaw) * D_800C0110;\n                } else {\n                    arg0->vel.x += t->val * func_8004C250(t->angle) * D_800C0110;\n                    arg0->vel.z += t->val * func_8004B770(t->angle) * D_800C0110;\n                }\n            }\n            break;\n        case 5:\n            sp50.x = 0.0f;\n            sp50.y = 0.0f;\n            if (t->flags & 1) {\n                sp50.z = t->val;\n            } else {\n                sp50.z = t->val * D_800C0110;\n            }\n            if (t->flags & 0x100000) {\n                sp10 = arg0->obj->mat;\n                sp10.m[3][0] = 0.0f;\n                sp10.m[3][1] = 0.0f;\n                sp10.m[3][2] = 0.0f;\n            } else {\n                readRom(&t->unkC, &sp10);\n            }\n            func_80022B40(&sp10, &sp50, &sp60);\n            arg0->vel.x += sp60.x;\n            arg0->vel.y += sp60.y;\n            arg0->vel.z += sp60.z;\n            break;\n        case 6:\n            if (t->flags & 1) {\n                arg0->vel.y += t->val;\n            } else {\n                arg0->vel.y += t->val * D_800C0110;\n            }\n            break;\n        }\n        t->type = 0;\n    }\n}\n",
   "486c29e1398b75a941eb340aada939a6b3ae1484f3dd4defd691425976cdeef3": "typedef struct {\n    u16 button;\n    s8 stick_x;\n    s8 stick_y;\n} Pad;\n\ntypedef struct {\n    s32 flags;\n    u8 pad[0x10];\n    f32 stick_x;\n    f32 stick_y;\n} Ctrl;\n\nvoid func_80028CA0(Pad *arg0, Ctrl *arg1) {\n    s32 x, y;\n    f32 val;\n\n    arg1->flags |= 0x10000;\n\n    x = arg0->stick_x;\n    if (x <= -40) {\n        arg0->button |= 0x200;\n    } else if (x >= 40) {\n        arg0->button |= 0x100;\n    }\n\n    if (x < -7) {\n        x += 7;\n        val = (f32)x / 73.0f;\n        val = (val > -1.0f) ? val : -1.0f;\n    } else if (x > 7) {\n        x -= 7;\n        val = (f32)x / 73.0f;\n        val = (val < 1.0f) ? val : 1.0f;\n    } else {\n        val = 0.0f;\n    }\n    arg1->stick_x = val;\n\n    y = arg0->stick_y;\n    if (y <= -40) {\n        arg0->button |= 0x400;\n    } else if (y >= 40) {\n        arg0->button |= 0x800;\n    }\n\n    if (y < -7) {\n        y += 7;\n        val = (f32)y / 73.0f;\n        val = (val > -1.0f) ? val : -1.0f;\n    } else if (y > 7) {\n        y -= 7;\n        val = (f32)y / 73.0f;\n        val = (val < 1.0f) ? val : 1.0f;\n    } else {\n        val = 0.0f;\n    }\n    arg1->stick_y = val;\n}\n",
-  "c630508176755e2995c8f6cb6091b8790b6fc1e80d98cd5ce404b8b2775548d8": "typedef struct {\n    void *fn;\n    s32 size;\n} PolyType;\n\ntypedef struct {\n    u8 pad[0x30];\n    u32 count;\n    u8 pad2[8];\n    u8 *polys;\n} Mesh;\n\nextern PolyType D_80060720[];\n\nu32 func_8002D800(Mesh *arg0, s32 arg1, u8 *arg2, u8 **arg3) {\n    u32 i;\n\n    *arg3 = arg0->polys;\n    for (i = 0; i < arg0->count; i++) {\n        s32 flags = *(s32 *)*arg3;\n        PolyType *pt = &D_80060720[flags & 7];\n        if (arg2[i] == 0 && (flags & 6) == arg1) {\n            return i;\n        }\n        *arg3 += pt->size;\n    }\n    return -1U;\n}\n"
+  "c630508176755e2995c8f6cb6091b8790b6fc1e80d98cd5ce404b8b2775548d8": "typedef struct {\n    void *fn;\n    s32 size;\n} PolyType;\n\ntypedef struct {\n    u8 pad[0x30];\n    u32 count;\n    u8 pad2[8];\n    u8 *polys;\n} Mesh;\n\nextern PolyType D_80060720[];\n\nu32 func_8002D800(Mesh *arg0, s32 arg1, u8 *arg2, u8 **arg3) {\n    u32 i;\n\n    *arg3 = arg0->polys;\n    for (i = 0; i < arg0->count; i++) {\n        s32 flags = *(s32 *)*arg3;\n        PolyType *pt = &D_80060720[flags & 7];\n        if (arg2[i] == 0 && (flags & 6) == arg1) {\n            return i;\n        }\n        *arg3 += pt->size;\n    }\n    return -1U;\n}\n",
+  "2cacc0e4b0a4b130a80215d3c65f2a456409a5871b6b986b05016b6c4369ed21": "typedef struct {\n    f32 x, y, z, w;\n} Quat;\n\nu8 func_800230D0(Quat *);\nf64 sqrt(f64);\n\nvoid func_800231EC(f32 m[4][4], Quat *q) {\n    f32 tr, s;\n    f32 tmp[4];\n    s32 i, j, k;\n\n    if (func_800230D0(q)) {\n        s32 nxt[3] = { 1, 2, 0 };\n\n        tr = m[0][0] + (m[1][1] + m[2][2]);\n        if (tr > 0.0) {\n            s = sqrt(tr + 1.0);\n            q->w = s / 2.0;\n            s = 0.5 / s;\n            q->x = (m[2][1] - m[1][2]) * s;\n            q->y = (m[0][2] - m[2][0]) * s;\n            q->z = (m[1][0] - m[0][1]) * s;\n        } else {\n            i = 0;\n            if (m[1][1] > m[0][0]) i = 1;\n            if (m[2][2] > m[i][i]) i = 2;\n            j = nxt[i];\n            k = nxt[j];\n            s = sqrt((m[i][i] - (m[j][j] + m[k][k])) + 1.0);\n            tmp[i] = s * 0.5;\n            if (s != 0.0) s = 0.5 / s;\n            tmp[3] = (m[j][k] - m[k][j]) * s;\n            tmp[j] = (m[i][j] - m[j][i]) * s;\n            tmp[k] = (m[i][k] - m[k][i]) * s;\n            q->x = tmp[0];\n            q->y = tmp[1];\n            q->z = tmp[2];\n            q->w = tmp[3];\n        }\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
