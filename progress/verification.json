@@ -125692,6 +125692,94 @@
    "vram": 2148604144,
    "unit": "local_source_1129576400428",
    "mode": "rom"
+  },
+  "func_801111A4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "d905becf646eb2ea33bc4c89ef3b35a9c2e95f9aea1b99bdad53479d818fc433",
+   "recorded_at": 1796143886.248849,
+   "attempt_id": 1129576423662,
+   "source_sha256": "a828702534d0597e29efa58711558c654044685c1acb8ceb00e75eff884bfd10",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 628,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400426",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "3bf028945c5c94d9da3f3a8921d1c41995780b17963cd0553c92fef5e91bd81f",
+   "relocations_sha256": "340a3f287a22053136b058d46e2529d0700d3c7f2047065a71636e8ada4e7430",
+   "vram": 2148602276,
+   "unit": "local_source_1129576400426",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -127140,7 +127228,8 @@
   "868e921892f2dc081d69b8e8172013883c1d982654aacd0448bc0e9737bb15bf": "void *func_8001FDBC(s32, s32, f32, f32, f32, s32);\ns32 func_80020540(s32);\ns16 *func_80026690(s32);\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\ns32 func_80004DE4(void *);\ns32 func_80020578(s32, s32);\nextern s32 D_8005A334;\nextern s32 D_8011F7D8;\n\nvoid func_800063EC(f32 *arg0, f32 arg1, u16 arg2) {\n    u16 i;\n    void *obj;\n    f32 scale, spread, angle, f1, f2, f3;\n    s16 *p;\n\n    if (D_8011F7D8 & 4) {\n        for (i = 0; i < arg2; i++) {\n            obj = func_8001FDBC(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);\n            *(void **)((u8 *)obj + 0xA0) = &D_8005A334;\n            scale = (f32)func_80020578(0x12C, 0x1F4) / 100.0f;\n            *(f32 *)((u8 *)obj + 0xE0) = *(f32 *)((u8 *)obj + 0xE4) = scale;\n            *(f32 *)((u8 *)obj + 0xA4) = arg0[0];\n            *(f32 *)((u8 *)obj + 0xA8) = arg0[1];\n            *(f32 *)((u8 *)obj + 0xAC) = arg0[2];\n            spread = (f32)((f64)func_80020578(0x2D, 0x5A) * 0.017453291681077746);\n            if (i >= (arg2 >> 1)) {\n                spread = -spread;\n            }\n            angle = arg1 + spread;\n            f1 = func_8004C250(angle);\n            f2 = func_8004B770(angle);\n            f3 = (f32)((f64)func_80020578(0xA, 0x1E) * 256.0) / 100.0f;\n            *(f32 *)((u8 *)obj + 0xF4) = f3 * f1;\n            *(f32 *)((u8 *)obj + 0xF8) = (f32)((f64)func_80020578(0x23, 0x28) * 256.0) / 100.0f;\n            *(f32 *)((u8 *)obj + 0xFC) = f3 * f2;\n            *(f32 *)((u8 *)obj + 0xEC) = (f32)((f64)func_80020540(0xA) * 0.017453291681077746);\n            *(void **)((u8 *)obj + 0x90) = func_80004DE4;\n            *(f32 *)((u8 *)obj + 0x104) = -12.8f;\n            p = func_80026690(0xC);\n            *(s16 **)((u8 *)obj + 0x94) = p;\n            p[0] = 1;\n            p[1] = 0;\n            p[2] = 2;\n            func_80004DE4(obj);\n        }\n    }\n}\n",
   "ce04e9b5007daf6bd5b22093c91577d96d8d9d38dda37f9d7eafd0b54469ce71": "typedef struct { f32 x, y, z; } Vec3f;\n\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\nf64 func_80053358(f64);\ns32 func_80017450(void *, void *, void *);\ns32 func_800178AC(void *, s32, void *, s32, void *, void *, void *, void *, void *);\nvoid func_800183D4(f32, s32, void *, void *);\nvoid func_80023F6C(void *);\n\ns32 func_80018020(f32 arg0, s32 *arg1, u8 *arg2, Vec3f *arg3, Vec3f *arg4, f32 *arg5) {\n    Vec3f seg[2];\n    Vec3f ray[2];\n    Vec3f hitPos;\n    u32 pad64;\n    Vec3f sp68;\n    u32 pad74;\n    Vec3f sp78;\n    u32 pad84;\n    Vec3f sp88;\n    u32 pad94;\n    Vec3f v1;\n    u32 padA4;\n    Vec3f v2;\n    u32 padB4;\n    s32 spB8;\n    s32 spBC;\n    Vec3f *verts;\n    u16 *indices;\n    s32 count;\n    s32 i;\n    f32 t;\n\n    verts = *(Vec3f **)(arg2 + 0x38);\n    *arg5 = 0.0f;\n    count = 3;\n    if (!(*arg1 & 1)) {\n        count = 4;\n    }\n    indices = (u16 *)(arg1 + 1);\n    seg[1].x = verts[indices[count - 1]].x;\n    seg[1].y = verts[indices[count - 1]].y;\n    seg[1].z = verts[indices[count - 1]].z;\n    for (i = 0; i < count; i++) {\n        seg[0] = seg[1];\n        seg[1].x = verts[indices[i]].x;\n        seg[1].y = verts[indices[i]].y;\n        seg[1].z = verts[indices[i]].z;\n        if (!(func_80017450(arg3, seg, &sp78) & 0xFF)) {\n            continue;\n        }\n        v1.x = sp78.x;\n        v1.y = arg4->y;\n        v1.z = sp78.z;\n        func_800183D4(arg0, 7, &v1, &ray[0]);\n        ray[0].y = seg[0].y;\n        ray[1] = ray[0];\n        ray[0].y += 120.0f;\n        ray[1].y -= 120.0f;\n        if (!(func_800178AC(ray, 2, arg2, 0x210, &spB8, arg4, &spBC, &sp68, &sp88) & 0xFF)) {\n            continue;\n        }\n        if (spB8 & 2) {\n            v1.y = 0.0f;\n            v2.y = 0.0f;\n            ray[0].x = seg[0].x - arg3[0].x;\n            ray[0].z = seg[0].z - arg3[0].z;\n            ray[1].x = seg[1].x - arg3[1].x;\n            ray[1].z = seg[1].z - arg3[1].z;\n            t = func_8004B770(arg0) * ray[0].x;\n            t -= func_8004C250(arg0) * ray[0].z;\n            v1.x = t;\n            t = func_8004B770(arg0) * ray[1].x;\n            t -= func_8004C250(arg0) * ray[1].z;\n            v2.x = t;\n            if (v2.x < v1.x) {\n                v2.x = seg[0].x - hitPos.x;\n                v2.z = seg[0].z - hitPos.z;\n            } else {\n                v2.x = seg[1].x - hitPos.x;\n                v2.z = seg[1].z - hitPos.z;\n            }\n            v1.x = arg3[0].x - hitPos.x;\n            v1.z = arg3[0].z - hitPos.z;\n            func_80023F6C(&v1);\n            func_80023F6C(&v2);\n            *arg5 = (v1.x * v2.x) + (v1.z * v2.z);\n            *arg5 = (f32)func_80053358((f64)*arg5);\n            return 1;\n        }\n    }\n    return 0;\n}\n",
   "93dc524d5693c2f39144c338c12859dfa328ef28d5ebd9ee7fa13de528a0745d": "typedef struct { f32 x, y, z; } Vec3f;\ntypedef struct { Vec3f pos; Vec3f rot; } Transform;\n\ntypedef struct {\n    s32 unk0[3];\n    s32 unkC[12];\n    s32 unk3C[15];\n    Vec3f unk78[12];\n} StageData;\n\ntypedef struct {\n    s32 flags;\n    u8 pad4[0x37];\n    u8 unk3B;\n} StateF7DC;\n\nvoid func_80021298(void *);\nvoid func_8000BCA4(s32, s32);\nvoid func_8001EC50(s32, void *, void *);\ns32 func_8002050C(s32);\nvoid func_800212D8(void *, f32, s32);\nvoid func_800277D0(void *, s32, s32, s32, s32, s32, s32);\nvoid func_800278F8(s32);\nvoid func_8002798C(void);\nvoid *func_8002D4AC(s32, s32);\ns32 func_80120430(void);\n\nextern StateF7DC D_8011F7DC;\nextern s32 D_8012071C;\nextern s32 D_80121384[];\nextern f64 D_801213D0;\nextern u8 **D_801213EC;\nextern u8 *D_801213F0;\nextern u8 *func_801213F4;\nextern s32 D_801213F8;\nextern s32 D_801213FC;\nextern s32 D_80121400;\nextern s32 D_80121408;\nextern Transform D_80121410;\nextern StageData *D_80121430;\n\nvoid func_801390A4(void) {\n    Transform sp20;\n    s32 done;\n    u8 *obj1;\n    u8 *obj2;\n\n    obj1 = D_801213EC[D_80121430->unkC[D_80121400]];\n    obj2 = D_801213EC[D_80121430->unk3C[D_80121400]];\n    D_80121410.pos.x = *(f32 *)(obj1 + 0x44);\n    D_80121410.pos.y = *(f32 *)(obj1 + 0x48);\n    D_80121410.pos.z = *(f32 *)(obj1 + 0x4C);\n    D_801213F0 = obj1;\n    func_801213F4 = obj2;\n    D_80121410.rot.x = 0.0f;\n    D_80121410.rot.y = (f32)((f64)(func_8002050C(3) * 0x5A) * D_801213D0);\n    D_80121410.rot.z = 0.0f;\n    D_801213F8 = 1;\n    D_801213FC = 1;\n    func_800277D0(&D_8012071C, 0, 0x20000, 0xC8, 0x1000, 0, 0);\n    do {\n        done = func_80120430();\n        func_8001EC50(0, &D_80121410, D_801213F0 + 0x14);\n        sp20 = D_80121410;\n        sp20.pos.y = D_80121430->unk78[D_80121400].x;\n        sp20.pos.z = D_80121410.pos.z - -7.68f;\n        func_8001EC50(0, &sp20, func_801213F4 + 0x14);\n        if (D_8011F7DC.unk3B != 0 && (D_8011F7DC.flags & 0x20)) {\n            D_80121408 -= 1;\n            func_8000BCA4(0, D_80121384[D_8011F7DC.unk3B]);\n        }\n        func_800278F8(1);\n    } while (!(done & 0xFF));\n    func_800212D8(func_8002D4AC(*(s32 *)(D_801213F0 + 0xC), 0), 1536.0f, 1);\n    func_80021298(func_8002D4AC(*(s32 *)(func_801213F4 + 0xC), 0));\n    func_8002798C();\n}\n",
-  "f7e6e1647b1a2fd8a4ffa8b13d4c329fc1963ad0ec851c7406a9c166d88fec44": "typedef struct { f32 x, y, z; } Vec3f;\n\ns32 func_80000460(void);\nvoid func_8000C0F8(void *, void *, s32, void *);\nvoid *func_8001EF34(s32 *, s32, s32, s32);\nvoid *func_8001FDBC(s32, s32, f32, f32, f32, s32);\ns32 func_80020540(s32);\nvoid *func_80026690(s32);\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\nvoid func_800063EC(void *, f32, s32);\nvoid func_8000C88C(s32, void *, f32, f32);\n\nextern void *D_8009E928[2];\nextern s32 D_80120A90;\nextern s32 D_80121210;\nextern Vec3f D_80127C40;\nextern f64 D_80127C50;\n\nvoid func_801118F0(u8 *arg0) {\n    f32 sp18[4][4];\n    Vec3f sp58;\n    f32 s, c;\n    u8 *obj;\n    u8 *obj2;\n    void **data;\n\n    sp58 = D_80127C40;\n    obj = func_8001FDBC(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);\n    if (obj != NULL) {\n        func_8000C0F8(arg0, sp18, 0xF, &sp58);\n        *(f32 *)(obj + 0xA4) = sp18[3][0];\n        *(f32 *)(obj + 0xA8) = sp18[3][1];\n        *(f32 *)(obj + 0xAC) = sp18[3][2];\n        *(f32 *)(obj + 0xD4) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj + 0xD8) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj + 0xDC) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj + 0xE0) = *(f32 *)(obj + 0xE4) = 3.0f;\n        s = func_8004C250(*(f32 *)(arg0 + 0x78));\n        c = func_8004B770(*(f32 *)(arg0 + 0x78));\n        *(f32 *)(obj + 0xF4) = s * 153.6f;\n        *(f32 *)(obj + 0xF8) = -10.24f;\n        *(f32 *)(obj + 0xFC) = c * 153.6f;\n        *(f32 *)(obj + 0xEC) = (f32)((f64)func_80020540(0x14) * D_80127C50);\n        *(s16 *)(obj + 0x12A) = 0x12C;\n        *(f32 *)(obj + 0x100) = s * 25.6f;\n        *(f32 *)(obj + 0x108) = c * 25.6f;\n        func_8000C88C(0x87, obj + 0xA4, 2560.0f, 25600.0f);\n        func_800063EC(obj + 0xA4, *(f32 *)(arg0 + 0x78), 0xA);\n        obj2 = (u8 *)func_80000460();\n        *(void **)(obj2 + 4) = func_8001EF34(NULL, 0, 0, 0);\n        *(f32 *)(obj2 + 0x68) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj2 + 0x6C) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj2 + 0x70) = *(f32 *)(obj + 0xAC);\n        func_8000C88C(0x86, obj2 + 0x68, 2560.0f, 25600.0f);\n        *(s32 *)(obj2 + 0x194) = 4;\n        *(f32 *)(obj2 + 0x1A8) = -179.2f;\n        *(f32 *)(obj2 + 0x1AC) = -179.2f;\n        *(f32 *)(obj2 + 0x1B0) = -179.2f;\n        *(f32 *)(obj2 + 0x1B4) = 179.2f;\n        *(f32 *)(obj2 + 0x1B8) = 179.2f;\n        *(f32 *)(obj2 + 0x1BC) = 179.2f;\n        *(void **)(obj2 + 0x198) = func_80026690(0x30);\n        *(s32 *)(obj2 + 0x19C) = 0;\n        data = func_80026690(0xC);\n        *(void **)(obj + 0x94) = data;\n        *(s16 *)((u8 *)data + 8) = 0;\n        data[0] = obj2;\n        if (arg0 == D_8009E928[0]) {\n            data[1] = D_8009E928[1];\n        } else {\n            data[1] = D_8009E928[0];\n        }\n        *(void **)(obj + 0x90) = &D_80121210;\n        *(void **)(obj + 0x98) = &D_80120A90;\n    }\n}\n"
+  "f7e6e1647b1a2fd8a4ffa8b13d4c329fc1963ad0ec851c7406a9c166d88fec44": "typedef struct { f32 x, y, z; } Vec3f;\n\ns32 func_80000460(void);\nvoid func_8000C0F8(void *, void *, s32, void *);\nvoid *func_8001EF34(s32 *, s32, s32, s32);\nvoid *func_8001FDBC(s32, s32, f32, f32, f32, s32);\ns32 func_80020540(s32);\nvoid *func_80026690(s32);\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\nvoid func_800063EC(void *, f32, s32);\nvoid func_8000C88C(s32, void *, f32, f32);\n\nextern void *D_8009E928[2];\nextern s32 D_80120A90;\nextern s32 D_80121210;\nextern Vec3f D_80127C40;\nextern f64 D_80127C50;\n\nvoid func_801118F0(u8 *arg0) {\n    f32 sp18[4][4];\n    Vec3f sp58;\n    f32 s, c;\n    u8 *obj;\n    u8 *obj2;\n    void **data;\n\n    sp58 = D_80127C40;\n    obj = func_8001FDBC(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);\n    if (obj != NULL) {\n        func_8000C0F8(arg0, sp18, 0xF, &sp58);\n        *(f32 *)(obj + 0xA4) = sp18[3][0];\n        *(f32 *)(obj + 0xA8) = sp18[3][1];\n        *(f32 *)(obj + 0xAC) = sp18[3][2];\n        *(f32 *)(obj + 0xD4) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj + 0xD8) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj + 0xDC) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj + 0xE0) = *(f32 *)(obj + 0xE4) = 3.0f;\n        s = func_8004C250(*(f32 *)(arg0 + 0x78));\n        c = func_8004B770(*(f32 *)(arg0 + 0x78));\n        *(f32 *)(obj + 0xF4) = s * 153.6f;\n        *(f32 *)(obj + 0xF8) = -10.24f;\n        *(f32 *)(obj + 0xFC) = c * 153.6f;\n        *(f32 *)(obj + 0xEC) = (f32)((f64)func_80020540(0x14) * D_80127C50);\n        *(s16 *)(obj + 0x12A) = 0x12C;\n        *(f32 *)(obj + 0x100) = s * 25.6f;\n        *(f32 *)(obj + 0x108) = c * 25.6f;\n        func_8000C88C(0x87, obj + 0xA4, 2560.0f, 25600.0f);\n        func_800063EC(obj + 0xA4, *(f32 *)(arg0 + 0x78), 0xA);\n        obj2 = (u8 *)func_80000460();\n        *(void **)(obj2 + 4) = func_8001EF34(NULL, 0, 0, 0);\n        *(f32 *)(obj2 + 0x68) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj2 + 0x6C) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj2 + 0x70) = *(f32 *)(obj + 0xAC);\n        func_8000C88C(0x86, obj2 + 0x68, 2560.0f, 25600.0f);\n        *(s32 *)(obj2 + 0x194) = 4;\n        *(f32 *)(obj2 + 0x1A8) = -179.2f;\n        *(f32 *)(obj2 + 0x1AC) = -179.2f;\n        *(f32 *)(obj2 + 0x1B0) = -179.2f;\n        *(f32 *)(obj2 + 0x1B4) = 179.2f;\n        *(f32 *)(obj2 + 0x1B8) = 179.2f;\n        *(f32 *)(obj2 + 0x1BC) = 179.2f;\n        *(void **)(obj2 + 0x198) = func_80026690(0x30);\n        *(s32 *)(obj2 + 0x19C) = 0;\n        data = func_80026690(0xC);\n        *(void **)(obj + 0x94) = data;\n        *(s16 *)((u8 *)data + 8) = 0;\n        data[0] = obj2;\n        if (arg0 == D_8009E928[0]) {\n            data[1] = D_8009E928[1];\n        } else {\n            data[1] = D_8009E928[0];\n        }\n        *(void **)(obj + 0x90) = &D_80121210;\n        *(void **)(obj + 0x98) = &D_80120A90;\n    }\n}\n",
+  "a828702534d0597e29efa58711558c654044685c1acb8ceb00e75eff884bfd10": "typedef struct { f32 x, y, z; } Vec3f;\n\ns32 func_80000460(void);\nvoid func_80005798(void *, f32, s32);\nvoid func_8000C0F8(void *, void *, s32, void *);\nvoid *func_8001EF34(s32 *, s32, s32, s32);\nvoid *func_8001FDBC(s32, s32, f32, f32, f32, s32);\ns32 func_80020540(s32);\nvoid *func_80026690(s32);\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\n\nextern void *D_8009E928[2];\nextern s32 D_80120A90;\nextern s32 D_80120AD8;\nextern s32 D_801259CC;\nextern Vec3f D_80127C28;\nextern f64 D_80127C38;\n\nvoid func_801111A4(u8 *arg0) {\n    f32 sp18[4][4];\n    Vec3f sp58;\n    f32 s, c;\n    u8 *obj;\n    u8 *obj2;\n    void **data;\n\n    sp58 = D_80127C28;\n    obj = func_8001FDBC(0x1FF, 0x3E, 0.0f, 0.0f, 0.0f, 4);\n    if (obj != NULL) {\n        *(void **)(obj + 0xA0) = &D_801259CC;\n        func_8000C0F8(arg0, sp18, 0x1C, &sp58);\n        *(f32 *)(obj + 0xA4) = sp18[3][0];\n        *(f32 *)(obj + 0xA8) = sp18[3][1];\n        *(f32 *)(obj + 0xAC) = sp18[3][2];\n        *(f32 *)(obj + 0xD4) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj + 0xD8) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj + 0xDC) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj + 0xE0) = *(f32 *)(obj + 0xE4) = 15.0f;\n        *(s32 *)(obj + 0x10C) = 0x80606060;\n        s = func_8004C250(*(f32 *)(arg0 + 0x78));\n        c = func_8004B770(*(f32 *)(arg0 + 0x78));\n        *(f32 *)(obj + 0xF4) = s * 128.0f;\n        *(f32 *)(obj + 0xF8) = -10.24f;\n        *(f32 *)(obj + 0xFC) = c * 128.0f;\n        *(f32 *)(obj + 0xEC) = (f32)((f64)func_80020540(0x14) * D_80127C38);\n        *(s16 *)(obj + 0x12A) = 0x12C;\n        *(f32 *)(obj + 0x100) = s * 25.6f;\n        *(f32 *)(obj + 0x108) = c * 25.6f;\n        func_80005798(obj + 0xA4, *(f32 *)(arg0 + 0x78), 8);\n        obj2 = (u8 *)func_80000460();\n        *(void **)(obj2 + 4) = func_8001EF34(NULL, 0, 0, 0);\n        *(f32 *)(obj2 + 0x68) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj2 + 0x6C) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj2 + 0x70) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj2 + 0x1A8) = -179.2f;\n        *(f32 *)(obj2 + 0x1AC) = -179.2f;\n        *(f32 *)(obj2 + 0x1B0) = -179.2f;\n        *(f32 *)(obj2 + 0x1B4) = 179.2f;\n        *(f32 *)(obj2 + 0x1B8) = 179.2f;\n        *(f32 *)(obj2 + 0x1BC) = 179.2f;\n        *(s32 *)(obj2 + 0x194) = 4;\n        *(void **)(obj2 + 0x198) = func_80026690(0x30);\n        *(s32 *)(obj2 + 0x19C) = 0;\n        data = func_80026690(0xC);\n        *(void **)(obj + 0x94) = data;\n        *(s16 *)((u8 *)data + 8) = 0;\n        data[0] = obj2;\n        if (arg0 == D_8009E928[0]) {\n            data[1] = D_8009E928[1];\n        } else {\n            data[1] = D_8009E928[0];\n        }\n        *(void **)(obj + 0x90) = &D_80120AD8;\n        *(void **)(obj + 0x98) = &D_80120A90;\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
