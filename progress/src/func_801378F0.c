@@ -28,7 +28,7 @@ void func_801378F0(void) {
     var_s0 = (M2C_UNK *)((s8 *)&func_80121F5C + 0x1BC);
     do {
         temp_a0 = *var_s0;
-        var_s0 += 4;
+        var_s0 += 1;
         var_s1 += 1;
         func_8000BED0(temp_a0);
     } while (var_s1 < 0xD);
