@@ -22,28 +22,31 @@ void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
 M2C_UNK func_80122F24();                            /* extern */
 M2C_UNK func_80122FA0();                            /* extern */
 extern M2C_UNK func_801204A8;
-extern M2C_UNK func_80127AEC;
+extern u16 D_80127DEC;
+extern u16 D_80127DEE;
+extern void *D_80127DDC;
+extern void *D_80127DE0;
 
 void func_80113224(void) {
     void *temp_s1;
     void *temp_v0;
     void *temp_v0_2;
 
-    M2C_FIELD(&func_80127AEC, u16 *, 0x300) = 0x28U;
-    M2C_FIELD(&func_80127AEC, u16 *, 0x302) = 0x28U;
+    D_80127DEC = 0x28U;
+    D_80127DEE = 0x28U;
     func_80021BEC(func_80021E40(0x4300, 221.0f, 58.0f, 0, 0x28U, 6U, 0U, 0U, 0U), 0x190);
     func_80021BEC(func_80021F10(0x4200, 0x48, 240.0f, 60.0f, 0), 0x18E);
-    temp_v0 = func_80021E40(0x4300, 221.0f, 58.0f, 0, (u16) (s32) M2C_FIELD(&func_80127AEC, u16 *, 0x300), 6U, 0U, 0U, 0xF0U);
-    M2C_FIELD(&func_80127AEC, M2C_UNK **, 0x2F0) = temp_v0;
+    temp_v0 = func_80021E40(0x4300, 221.0f, 58.0f, 0, (u16) (s32) D_80127DEC, 6U, 0U, 0U, 0xF0U);
+    D_80127DDC = temp_v0;
     func_80021BEC(temp_v0, 0x18F);
     temp_s1 = (M2C_UNK *)((s8 *)&func_801204A8 + 0xAC);
-    M2C_FIELD(M2C_FIELD(&func_80127AEC, M2C_UNK **, 0x2F0), M2C_UNK **, 0x108) = temp_s1;
+    M2C_FIELD(D_80127DDC, M2C_UNK **, 0x108) = temp_s1;
     func_80021BEC(func_80021E40(0x4301, 61.0f, 58.0f, 0, 0x28U, 6U, 0U, 0U, 0U), 0x190);
     func_80021BEC(func_80021F10(0x4200, 0x49, 80.0f, 60.0f, 0), 0x18E);
-    temp_v0_2 = func_80021E40(0x4301, 61.0f, 58.0f, 0, (u16) (s32) M2C_FIELD(&func_80127AEC, u16 *, 0x302), 6U, 0U, 0U, 0xF0U);
-    M2C_FIELD(&func_80127AEC, M2C_UNK **, 0x2F4) = temp_v0_2;
+    temp_v0_2 = func_80021E40(0x4301, 61.0f, 58.0f, 0, (u16) (s32) D_80127DEE, 6U, 0U, 0U, 0xF0U);
+    D_80127DE0 = temp_v0_2;
     func_80021BEC(temp_v0_2, 0x18F);
-    M2C_FIELD(M2C_FIELD(&func_80127AEC, M2C_UNK **, 0x2F4), M2C_UNK **, 0x108) = temp_s1;
+    M2C_FIELD(D_80127DE0, M2C_UNK **, 0x108) = temp_s1;
     func_80122FA0();
     func_80021BEC(func_80021F10(0x4101, 0x3E, 255.0f, 200.0f, 0x400), 0x190);
     func_80122F24();
