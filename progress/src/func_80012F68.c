@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
 M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_800220A4(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_80065D58;
+typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[5]; } S5D58; extern S5D58 D_80065D58;
 extern void *D_80117818;
 extern u8 D_8011F817;
 extern M2C_UNK func_8000B0D0;
@@ -27,8 +27,7 @@ extern M2C_UNK func_8000B350;
 extern M2C_UNK func_8000B360;
 
 void func_80012F68(void) {
-    M2C_UNK *__base_D_80065D58;
-    char sp18[0x28];
+    S5D58 sp18 = D_80065D58;
     M2C_UNK *var_a1;
     M2C_UNK *var_a2;
     M2C_UNK *var_a3;
@@ -41,37 +40,12 @@ void func_80012F68(void) {
     s32 var_s0;
     void *temp_v0;
 
-    var_a3 = sp18;
-    __base_D_80065D58 = &D_80065D58;
-    var_a2 = __base_D_80065D58;
-    __repair_rows: {
-        M2C_FIELD(var_a3, s32 *, 0) = (s32) M2C_FIELD(var_a2, const s32 *, 0);
-        M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, const s32 *, 4);
-        M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2, const s32 *, 8);
-        M2C_FIELD(var_a3, s32 *, 0xC) = (s32) M2C_FIELD(var_a2, const s32 *, 0xC);
-        var_a2 += 4;
-        var_a3 += 4;
-    }
-if (var_a2 != ((s8 *) __base_D_80065D58 + 0x20)) { do { goto __repair_rows; } while (0); }
-    M2C_FIELD(var_a3, s32 *, 0) = (s32) M2C_FIELD(var_a2, const s32 *, 0);
-    M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, const s32 *, 4);
     var_s0 = 0;
     if (!(M2C_FIELD(D_80117818, const s32 *, 8) & 4)) {
         func_80021F10(0xFE02, 0x1D000026, 51.0f, 85.0f, 0);
-        var_a0 = 0xFE0B;
-        do {
-            temp_a1 = var_s0 & 0xFFFF;
-            do { temp_v0 = (void *)((temp_a1 * 8)); temp_v0 = (void *)((char *)temp_v0 + (s32)(sp18)); } while (0);
-            var_s0 += 1;
-            do
-            {
-              temp_a3 = M2C_FIELD(temp_v0, const f32 *, 4);
-            }
-            while (0);
-            temp_a1_2 = temp_a1 + 0x1D000028;
-            func_80021F10(var_a0 & 0xFFFF, temp_a1_2, (M2C_FIELD(temp_v0, const f32 *, 0)), temp_a3, 0);
-            var_a0 = var_s0 + 0xFE0B;
-        } while ((u32) (var_s0 & 0xFFFF) < 5U);
+        for (var_s0 = 0; (u16)var_s0 < 5; var_s0++) {
+            func_80021F10((var_s0 + 0xFE0B) & 0xFFFF, (u16)var_s0 + 0x1D000028, ((u16)var_s0)[sp18.p].x, ((u16)var_s0)[sp18.p].y, 0);
+        }
         func_800220A4(0xFE00, &func_8000B0D0);
         var_s0 = 0;
     }
