@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK func_801216C0();                            /* extern */
 M2C_UNK func_80122F24();                            /* extern */
 extern s32 D_8009E928;
-extern M2C_UNK func_80127AEC;
+extern u16 D_80127DD6;
 
 s32 func_80111C54(s32 arg0) {
     func_801216C0();
     if (arg0 == D_8009E928) {
-        M2C_FIELD(&func_80127AEC, u16 *, 0x2EA) = (u16) (M2C_FIELD(&func_80127AEC, u16 *, 0x2EA) - 1);
+        D_80127DD6--;
         func_80122F24();
     }
     return 0;
