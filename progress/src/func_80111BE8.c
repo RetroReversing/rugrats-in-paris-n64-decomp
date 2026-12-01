@@ -20,14 +20,14 @@ s32 func_8001DC84(s32); /* matched callee */
 M2C_UNK func_80120F74(s32);                         /* extern */
 M2C_UNK func_80122F24();                            /* extern */
 extern s32 D_8009E928;
-extern M2C_UNK func_80127AEC;
+extern u16 D_80127DD6;
 
 s32 func_80111BE8(s32 arg0) {
     func_8001DC84(0x84);
     func_8001DC84(0x85);
     func_80120F74(arg0);
     if (arg0 == D_8009E928) {
-        M2C_FIELD(&func_80127AEC, u16 *, 0x2EA) = (u16) (M2C_FIELD(&func_80127AEC, u16 *, 0x2EA) - 1);
+        D_80127DD6--;
         func_80122F24();
     }
     return 0;
