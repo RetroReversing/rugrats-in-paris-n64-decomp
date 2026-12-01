@@ -118652,6 +118652,94 @@
    "vram": 2147678820,
    "unit": "local_source_1129576399802",
    "mode": "rom"
+  },
+  "func_8000A1A0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "d905becf646eb2ea33bc4c89ef3b35a9c2e95f9aea1b99bdad53479d818fc433",
+   "recorded_at": 1796093054.0675259,
+   "attempt_id": 1129576423271,
+   "source_sha256": "0ea08536d51190d37356e373f660fc9519cc6a27702fb22979fd292032946248",
+   "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
+   "context_version": 548,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576398992",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
+   },
+   "target_sha256": "503370546ed39217f5e1931fea6846d8b028f313c53c3266b740e71e01e79fb2",
+   "relocations_sha256": "a6ae2f451e4e7a2cba5157e257f20f9d01ea841f5b33f4556537ce970b278e44",
+   "vram": 2147525024,
+   "unit": "local_source_1129576398992",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -120020,7 +120108,8 @@
   "058ad19680fd0c5f06e2983863a8849415f55b38c1fd5476406eb754ef8ae514": "typedef struct { f32 x, y, z; } Vec3;\nvoid func_8002FB5C(s32 count, const Vec3 *src, Vec3 *dst, const f32 m[4][4]) {\n    s32 i;\n    f32 y = src->y, z = src->z, x = src->x;\n    f32 m0 = m[0][0], m1 = m[1][0], m2 = m[2][0], m3 = m[3][0];\n    for (i = 0; i < count; i++) {\n        y *= m1;\n        x *= m0;\n        z *= m2;\n        x += y;\n        z += m3;\n        x += z;\n        src++;\n        y = src->y;\n        z = src->z;\n        dst->x = x;\n        x = src->x;\n        dst++;\n    }\n}\n",
   "b1a7bc7d305d34cdb55f81d7e1b2f9b4f9b91bbf6356e6eb51696b707437cb08": "typedef struct { f32 x, y, z; } Vec3;\ntypedef struct { s16 x; u8 pad[14]; } Vtx10;\nvoid func_8002FBE4(s32 count, const Vec3 *src, Vtx10 *dst, const f32 m[4][4]) {\n    s32 i;\n    f32 y = src->y, z = src->z, x = src->x;\n    f32 m0 = m[0][0], m1 = m[1][0], m2 = m[2][0], m3 = m[3][0];\n    for (i = 0; i < count; i++) {\n        y *= m1;\n        x *= m0;\n        z *= m2;\n        x += y;\n        z += m3;\n        src++;\n        y = src->y;\n        x += z;\n        z = src->z;\n        dst->x = (s16)(s32)x;\n        dst++;\n        x = src->x;\n    }\n}\n",
   "9f807dd2b427e81840c38d2b2718c5b9919dc5112cd1cef42a126e581b19723e": "void func_8002286C(void *, void *, f32 (*)[4]);\nvoid func_8002FC78(s32, s32, s32, f32 *, f32 *);\n\ntypedef struct { u8 pad[0x64]; u8 mtx[0x40]; } Bone;\ntypedef struct { u8 pad[0x14]; Bone bones[1]; } Arg0;\ntypedef struct { u8 pad[0x8]; s32 count; s32 unkC; s32 unk10; } Mesh;\ntypedef struct { u16 unk0; u16 num_meshes; Mesh *meshes; } Model;\ntypedef struct { u8 pad[0x38]; s32 unk38; u8 pad2[0x10]; Model *model; } Arg1;\n\nvoid func_8002F96C(Arg0 *arg0, Arg1 *arg1, f32 *arg2, void *arg3) {\n    f32 mtx[4][4];\n    Model *model = arg1->model;\n    u16 i;\n    s32 j;\n    s32 unk38 = arg1->unk38;\n    Mesh *mesh = model->meshes;\n    Bone *bone = arg0->bones;\n\n    for (i = 0; i < model->num_meshes; i++, mesh++, bone++) {\n        if (mesh->count != 0) {\n            f32 *p;\n            f32 *m;\n            func_8002286C(&bone->mtx, arg3, mtx);\n            m = &mtx[0][0];\n            p = arg2;\n            for (j = 0; j < 3; p++, m++, j++) {\n                func_8002FC78(mesh->count, mesh->unkC, unk38, p, m);\n            }\n        }\n    }\n}\n",
-  "dc49cb407adbba790e7d1d08fe303bdf4e10668f8192556362b3ac37e1475643": "void func_8002286C(void *, void *, f32 (*)[4]);\nvoid func_8002FD38(s32, s32, s32, s16 *, f32 *);\n\ntypedef struct { u8 pad[0x64]; u8 mtx[0x40]; } Bone;\ntypedef struct { u8 pad[0x14]; Bone bones[1]; } Arg0;\ntypedef struct { u8 pad[0x8]; s32 count; s32 unkC; s32 unk10; } Mesh;\ntypedef struct { u16 unk0; u16 num_meshes; Mesh *meshes; } Model;\ntypedef struct { u8 pad[0x38]; s32 unk38; u8 pad2[0x10]; Model *model; } Arg1;\n\nvoid func_8002FA64(Arg0 *arg0, Arg1 *arg1, s16 *arg2, void *arg3) {\n    f32 mtx[4][4];\n    Model *model = arg1->model;\n    u16 i;\n    s32 j;\n    s32 unk38 = arg1->unk38;\n    Mesh *mesh = model->meshes;\n    Bone *bone = arg0->bones;\n\n    for (i = 0; i < model->num_meshes; i++, mesh++, bone++) {\n        if (mesh->count != 0) {\n            s16 *p;\n            f32 *m;\n            func_8002286C(&bone->mtx, arg3, mtx);\n            m = &mtx[0][0];\n            p = arg2;\n            for (j = 0; j < 3; p++, m++, j++) {\n                func_8002FD38(mesh->count, mesh->unkC, unk38, p, m);\n            }\n        }\n    }\n}\n"
+  "dc49cb407adbba790e7d1d08fe303bdf4e10668f8192556362b3ac37e1475643": "void func_8002286C(void *, void *, f32 (*)[4]);\nvoid func_8002FD38(s32, s32, s32, s16 *, f32 *);\n\ntypedef struct { u8 pad[0x64]; u8 mtx[0x40]; } Bone;\ntypedef struct { u8 pad[0x14]; Bone bones[1]; } Arg0;\ntypedef struct { u8 pad[0x8]; s32 count; s32 unkC; s32 unk10; } Mesh;\ntypedef struct { u16 unk0; u16 num_meshes; Mesh *meshes; } Model;\ntypedef struct { u8 pad[0x38]; s32 unk38; u8 pad2[0x10]; Model *model; } Arg1;\n\nvoid func_8002FA64(Arg0 *arg0, Arg1 *arg1, s16 *arg2, void *arg3) {\n    f32 mtx[4][4];\n    Model *model = arg1->model;\n    u16 i;\n    s32 j;\n    s32 unk38 = arg1->unk38;\n    Mesh *mesh = model->meshes;\n    Bone *bone = arg0->bones;\n\n    for (i = 0; i < model->num_meshes; i++, mesh++, bone++) {\n        if (mesh->count != 0) {\n            s16 *p;\n            f32 *m;\n            func_8002286C(&bone->mtx, arg3, mtx);\n            m = &mtx[0][0];\n            p = arg2;\n            for (j = 0; j < 3; p++, m++, j++) {\n                func_8002FD38(mesh->count, mesh->unkC, unk38, p, m);\n            }\n        }\n    }\n}\n",
+  "0ea08536d51190d37356e373f660fc9519cc6a27702fb22979fd292032946248": "void func_800278F8(s32);\nvoid func_80009AEC(s32, void *);\nvoid func_80009F14(void *, u16);\nvoid func_8000C88C(s32, void *, s32, f32);\nextern s32 D_8005A564;\ntypedef struct {\n    u8 slots[0x120];\n    s8 level;\n} S1F819;\nextern S1F819 D_8011F819;\n\nvoid func_8000A1A0(void) {\n    while (1) {\n        s32 *p = &D_8005A564;\n        do {\n            s32 level = *p++;\n            s32 base = *p++;\n            s32 count = *p++;\n            s8 *positions = (s8 *)*p++;\n            u16 i;\n            for (i = 0; i < count; i++) {\n                u8 *slot = &D_8011F819.slots[base + i];\n                if (*slot != 0) {\n                    if (--(*slot) == 0 && D_8011F819.level == level) {\n                        s8 *pos = positions + i * 0xC;\n                        func_80009F14(pos, (u16)(i + base));\n                        func_8000C88C(0x1C, pos, 0, 6400.0f);\n                        func_80009AEC(6, pos);\n                    }\n                }\n            }\n        } while (*p != -1);\n        func_800278F8(0xE1);\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
