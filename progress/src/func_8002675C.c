@@ -23,16 +23,13 @@ extern M2C_UNK D_80066384;
 extern void *D_800C00E0;
 extern void *D_8011BE30;
 
-s32 func_8002675C(s32 arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
-  s32 arg0;
+s32 func_8002675C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
     
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1_2;
     void *temp_s0;
     void *temp_v1;
-  arg0 = arg0_in;
-  arg0_in = 0;
 
     if (D_800C00E0 == NULL) {
         func_80027CF0(&D_80066384);
@@ -55,13 +52,13 @@ break;
     D_800C00E0 = temp_v1;
     func_80026CA8(arg0, arg4);
     temp_v0 = arg4 * 0xC;
+    arg1 -= temp_v0;
     temp_v0_2 = arg0 + temp_v0;
     temp_v1_2 = (temp_v0_2 + 7) & ~7;
+    arg1 -= temp_v1_2 - temp_v0_2;
     M2C_FIELD(temp_s0, s32 *, 0x14) = temp_v1_2;
-    arg0 = arg1 - temp_v0;
-    arg0 -= temp_v1_2 - temp_v0_2;
-    arg0 &= ~7;
-    M2C_FIELD(temp_s0, s32 *, 0x18) = arg0;
-    M2C_FIELD(temp_s0, s32 *, 8) = func_80026CFC(temp_s0 + 4, M2C_FIELD(temp_s0, s32 *, 0x14), arg0);
+    arg1 &= ~7;
+    M2C_FIELD(temp_s0, s32 *, 0x18) = arg1;
+    M2C_FIELD(temp_s0, s32 *, 8) = func_80026CFC(temp_s0 + 4, M2C_FIELD(temp_s0, s32 *, 0x14), arg1);
     return M2C_FIELD(temp_s0, s32 *, 0x20);
 }
