@@ -31,14 +31,9 @@ void func_80008188(void *arg0) {
     f32 temp_fv0;
     void *temp_s0;
 
-    do {
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-    temp_ft1 = (f32) D_800BF248;
-    temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0) - (M2C_FIELD(temp_s0, f32 *, 8) * temp_ft1);
-    M2C_FIELD(temp_s0, f32 *, 0x10) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x10) - (M2C_FIELD(temp_s0, f32 *, 0x14) * temp_ft1));
-    M2C_FIELD(temp_s0, f32 *, 0) = temp_fv0;
-    } while (0);
-    if (temp_fv0 <= 0.0f) {
+    M2C_FIELD(temp_s0, f32 *, 0x10) -= M2C_FIELD(temp_s0, f32 *, 0x14) * (f32) D_800BF248;
+    M2C_FIELD(temp_s0, f32 *, 0) = temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0) - (M2C_FIELD(temp_s0, f32 *, 8) * (f32) D_800BF248); if (temp_fv0 <= 0.0f) {
         if (M2C_FIELD(temp_s0, u16 *, 0x24) == 0) {
             func_8001DC84(0xD);
             func_80007F44(0xE, arg0 + 0xA4);
