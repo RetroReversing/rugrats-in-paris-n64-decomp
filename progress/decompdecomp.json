@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796088968.579278,
- "revision": 2162,
+ "saved_at": 1796089070.5337532,
+ "revision": 2163,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -9212,6 +9212,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "543956:2148646964": {
+   "vram": 2148646964,
+   "function": "func_8011C034",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -9743,7 +9757,8 @@
   "local_source_1129576400421": "common_local_source_1129576400421.h",
   "local_source_1129576400416": "common_local_source_1129576400416.h",
   "local_source_1129576400435": "common_local_source_1129576400435.h",
-  "local_source_1129576400436": "common_local_source_1129576400436.h"
+  "local_source_1129576400436": "common_local_source_1129576400436.h",
+  "local_source_1129576400472": "common_local_source_1129576400472.h"
  },
  "functions": {
   "func_80000460": {
@@ -17223,8 +17238,8 @@
   },
   "func_8011C034": {
    "vram": 2148646964,
-   "best_score": 2276,
-   "best_by": "autopilot"
+   "matched_by": "manual-cf20b7cd9d794557",
+   "readable": false
   },
   "func_8011C1E0": {
    "vram": 2148647392,
