@@ -4732,14 +4732,6 @@
   "score_after": 2975
  },
  {
-  "function": "func_80021700",
-  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (381 functions of this project were built with it), 875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795976164.2899342,
-  "score_before": 875,
-  "score_after": 405
- },
- {
   "function": "func_8001D99C",
   "text": "Profile probe: this saved C scores 543 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 863 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5162,14 +5154,6 @@
   "created_at": 1795982323.688855,
   "score_before": 635,
   "score_after": 60
- },
- {
-  "function": "func_80021700",
-  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982397.137076,
-  "score_before": 700,
-  "score_after": 405
  },
  {
   "function": "func_8001D99C",
@@ -6660,14 +6644,6 @@
   "score_after": 3325
  },
  {
-  "function": "func_80021700",
-  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795996243.599275,
-  "score_before": 700,
-  "score_after": 405
- },
- {
   "function": "func_8001D99C",
   "text": "Profile probe: this saved C scores 510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7706,5 +7682,29 @@
   "created_at": 1795995178.5647202,
   "score_before": 1050,
   "score_after": 690
+ },
+ {
+  "function": "func_80021700",
+  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (381 functions of this project were built with it), 875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795976164.2899342,
+  "score_before": 875,
+  "score_after": 405
+ },
+ {
+  "function": "func_80021700",
+  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982397.137076,
+  "score_before": 700,
+  "score_after": 405
+ },
+ {
+  "function": "func_80021700",
+  "text": "Profile probe: this saved C scores 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795996243.599275,
+  "score_before": 700,
+  "score_after": 405
  }
 ]
