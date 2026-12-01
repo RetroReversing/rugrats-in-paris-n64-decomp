@@ -21,6 +21,6 @@ extern M2C_UNK func_80120A54;
 extern M2C_UNK func_80120F8C;
 
 s32 func_8011AB6C(void) {
-    M2C_FIELD(M2C_FIELD(func_800277D0((M2C_UNK *)((s8 *)&func_80120A54 + 0x178), (s32) (&func_80120F8C + 0xC8), 0x30000, 0xC8, 0x800, 0, 0), M2C_UNK **, 0x24), s8 *, 8) = 1;
+    M2C_FIELD(M2C_FIELD(func_800277D0((M2C_UNK *)((s8 *)&func_80120A54 + 0x178), (s32) ((s8 *)&func_80120F8C + 0xC8), 0x30000, 0xC8, 0x800, 0, 0), M2C_UNK **, 0x24), s8 *, 8) = 1;
     return 0;
 }
