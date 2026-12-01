@@ -115,19 +115,20 @@ void func_8002E10C(void *arg0, void *arg1_in, void **arg2) {
             if ((((Rec_func_8002E10C_arg1 *) arg1)->m0) & 0x02000000) {
                 (((Rec_func_8002E10C_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002E10C_arg0 *) arg0)->m0) | 0x02000000);
                 var_a1 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m10);
-                do { var_a2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14); } while (0);
+                var_a2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14);
                 var_s0 = var_s0 | 0x7F;
+                func_8002F734(arg2, var_a1, var_a2);
             } else {
                 { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0 = (void *) __repair_sum; }
                 var_a1 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m0);
-                do { var_a2 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m4); } while (0);
+                var_a2 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m4);
+                func_8002F734(arg2, var_a1, var_a2);
                 var_s0 = var_s0 | 0xFF;
             }
-            { func_8002F734(arg2, var_a1, var_a2); }
-            do { temp_v1 = *arg2; } while (0);
+            temp_v1 = *arg2;
             *arg2 = temp_v1 + 8;
-            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m4) = var_s0;
             (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m0) = (s32) ((((((Rec_func_8002E10C_var_s5 *) (arg1 + var_s1 * 2))->m4) * 2) & 0xFFFF) | 0x02100000);
+            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m4) = var_s0;
         }
         temp_a1 = *arg2;
         *arg2 = temp_a1 + 8;
@@ -158,10 +159,10 @@ void func_8002E10C(void *arg0, void *arg1_in, void **arg2) {
           func_8002F734(arg2, var_a1_2, var_a2_2);
         } else {
             { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0_3 = (void *) __repair_sum; }
-            { void *__fence_temp_v0_3; do { __fence_temp_v0_3 = temp_v0_3; } while (0); var_a1_2 = (((Rec_func_8002E10C_temp_v0_3 *) __fence_temp_v0_3)->m0); }
+            var_a1_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m0);
             var_a2_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m4);
+            func_8002F734(arg2, var_a1_2, var_a2_2);
             var_s0 = var_s0 | 0xFF;
-          do { do { func_8002F734(arg2, var_a1_2, var_a2_2); } while (0); } while (0);
         }
         temp_a0_2 = *arg2;
         temp_v1_3 = var_s1 * 2;
