@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796085046.5063622,
- "revision": 2067,
+ "saved_at": 1796087999.827279,
+ "revision": 2114,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -8321,8 +8321,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "86628:2147567204": {
    "vram": 2147567204,
@@ -8335,8 +8334,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "123700:2147604276": {
    "vram": 2147604276,
@@ -8349,8 +8347,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "124316:2147604892": {
    "vram": 2147604892,
@@ -8363,8 +8360,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "164072:2147644648": {
    "vram": 2147644648,
@@ -8377,8 +8373,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "110268:2147590844": {
    "vram": 2147590844,
@@ -8391,8 +8386,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "149480:2147630056": {
    "vram": 2147630056,
@@ -8405,8 +8399,189 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
+  },
+  "18604:2147499180": {
+   "vram": 2147499180,
+   "function": "func_80003CAC",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "17308:2147497884": {
+   "vram": 2147497884,
+   "function": "func_8000379C",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "591332:2148694340": {
+   "vram": 2148694340,
+   "function": "func_80127944",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "541636:2148644644": {
+   "vram": 2148644644,
+   "function": "func_8011B724",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "82660:2147563236": {
+   "vram": 2147563236,
+   "function": "func_800136E4",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "145816:2147626392": {
+   "vram": 2147626392,
+   "function": "func_80022D98",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "132204:2147612780": {
+   "vram": 2147612780,
+   "function": "func_8001F86C",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "152264:2147632840": {
+   "vram": 2147632840,
+   "function": "func_800246C8",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "601292:2148704300": {
+   "function": "func_8012A02C",
+   "vram": 2148704300,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "539424:2148642432": {
+   "function": "func_8011AE80",
+   "vram": 2148642432,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "569400:2148672408": {
+   "function": "func_80122398",
+   "vram": 2148672408,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "584592:2148687600": {
+   "function": "func_80125EF0",
+   "vram": 2148687600,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "598408:2148701416": {
+   "function": "func_801294E8",
+   "vram": 2148701416,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
+  },
+  "601252:2148704260": {
+   "function": "func_8012A004",
+   "vram": 2148704260,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ]
   }
  },
  "instructions": "",
@@ -8439,6 +8614,8 @@
   "local_source_1129576398920": "common_local_source_1129576398920.h",
   "local_source_1129576398921": "common_local_source_1129576398921.h",
   "local_source_1129576398922": "common_local_source_1129576398922.h",
+  "local_source_1129576398923": "common_local_source_1129576398923.h",
+  "local_source_1129576398925": "common_local_source_1129576398925.h",
   "local_source_1129576398927": "common_local_source_1129576398927.h",
   "local_source_1129576398928": "common_local_source_1129576398928.h",
   "local_source_1129576398930": "common_local_source_1129576398930.h",
@@ -8465,6 +8642,7 @@
   "local_source_1129576398973": "common_local_source_1129576398973.h",
   "local_source_1129576398974": "common_local_source_1129576398974.h",
   "local_source_1129576398976": "common_local_source_1129576398976.h",
+  "local_source_1129576398982": "common_local_source_1129576398982.h",
   "local_source_1129576398983": "common_local_source_1129576398983.h",
   "local_source_1129576398985": "common_local_source_1129576398985.h",
   "local_source_1129576398986": "common_local_source_1129576398986.h",
@@ -8550,6 +8728,8 @@
   "local_source_1129576399174": "common_local_source_1129576399174.h",
   "local_source_1129576399175": "common_local_source_1129576399175.h",
   "local_source_1129576399176": "common_local_source_1129576399176.h",
+  "local_source_1129576399190": "common_local_source_1129576399190.h",
+  "local_source_1129576399195": "common_local_source_1129576399195.h",
   "local_source_1129576399197": "common_local_source_1129576399197.h",
   "local_source_1129576399198": "common_local_source_1129576399198.h",
   "local_source_1129576399199": "common_local_source_1129576399199.h",
@@ -8576,6 +8756,7 @@
   "local_source_1129576399262": "common_local_source_1129576399262.h",
   "local_source_1129576399263": "common_local_source_1129576399263.h",
   "local_source_1129576399264": "common_local_source_1129576399264.h",
+  "local_source_1129576399266": "common_local_source_1129576399266.h",
   "local_source_1129576399268": "common_local_source_1129576399268.h",
   "local_source_1129576399270": "common_local_source_1129576399270.h",
   "local_source_1129576399272": "common_local_source_1129576399272.h",
@@ -8597,7 +8778,9 @@
   "local_source_1129576399315": "common_local_source_1129576399315.h",
   "local_source_1129576399318": "common_local_source_1129576399318.h",
   "local_source_1129576399320": "common_local_source_1129576399320.h",
+  "local_source_1129576399321": "common_local_source_1129576399321.h",
   "local_source_1129576399322": "common_local_source_1129576399322.h",
+  "local_source_1129576399323": "common_local_source_1129576399323.h",
   "local_source_1129576399324": "common_local_source_1129576399324.h",
   "local_source_1129576399325": "common_local_source_1129576399325.h",
   "local_source_1129576399326": "common_local_source_1129576399326.h",
@@ -8632,6 +8815,7 @@
   "local_source_1129576399390": "common_local_source_1129576399390.h",
   "local_source_1129576399392": "common_local_source_1129576399392.h",
   "local_source_1129576399393": "common_local_source_1129576399393.h",
+  "local_source_1129576399395": "common_local_source_1129576399395.h",
   "local_source_1129576399396": "common_local_source_1129576399396.h",
   "local_source_1129576399397": "common_local_source_1129576399397.h",
   "local_source_1129576399398": "common_local_source_1129576399398.h",
@@ -8695,6 +8879,7 @@
   "local_source_1129576399499": "common_local_source_1129576399499.h",
   "local_source_1129576399500": "common_local_source_1129576399500.h",
   "local_source_1129576399502": "common_local_source_1129576399502.h",
+  "local_source_1129576399503": "common_local_source_1129576399503.h",
   "local_source_1129576399505": "common_local_source_1129576399505.h",
   "local_source_1129576399510": "common_local_source_1129576399510.h",
   "local_source_1129576399511": "common_local_source_1129576399511.h",
@@ -8709,6 +8894,7 @@
   "local_source_1129576399533": "common_local_source_1129576399533.h",
   "local_source_1129576399534": "common_local_source_1129576399534.h",
   "local_source_1129576399535": "common_local_source_1129576399535.h",
+  "local_source_1129576399536": "common_local_source_1129576399536.h",
   "local_source_1129576399537": "common_local_source_1129576399537.h",
   "local_source_1129576399539": "common_local_source_1129576399539.h",
   "local_source_1129576399540": "common_local_source_1129576399540.h",
@@ -8768,6 +8954,7 @@
   "local_source_1129576399642": "common_local_source_1129576399642.h",
   "local_source_1129576399643": "common_local_source_1129576399643.h",
   "local_source_1129576399645": "common_local_source_1129576399645.h",
+  "local_source_1129576399654": "common_local_source_1129576399654.h",
   "local_source_1129576399655": "common_local_source_1129576399655.h",
   "local_source_1129576399656": "common_local_source_1129576399656.h",
   "local_source_1129576399659": "common_local_source_1129576399659.h",
@@ -8861,6 +9048,7 @@
   "local_source_1129576399853": "common_local_source_1129576399853.h",
   "local_source_1129576399855": "common_local_source_1129576399855.h",
   "local_source_1129576399856": "common_local_source_1129576399856.h",
+  "local_source_1129576400106": "common_local_source_1129576400106.h",
   "local_source_1129576400167": "common_local_source_1129576400167.h",
   "local_source_1129576400303": "common_local_source_1129576400303.h",
   "local_source_1129576400320": "common_local_source_1129576400320.h",
@@ -8878,13 +9066,9 @@
   "local_source_1129576400377": "common_local_source_1129576400377.h",
   "local_source_1129576400381": "common_local_source_1129576400381.h",
   "local_source_1129576400403": "common_local_source_1129576400403.h",
-  "local_source_1129576398982": "common_local_source_1129576398982.h",
-  "local_source_1129576399195": "common_local_source_1129576399195.h",
-  "local_source_1129576399321": "common_local_source_1129576399321.h",
-  "local_source_1129576399323": "common_local_source_1129576399323.h",
-  "local_source_1129576399654": "common_local_source_1129576399654.h",
-  "local_source_1129576399266": "common_local_source_1129576399266.h",
-  "local_source_1129576399503": "common_local_source_1129576399503.h"
+  "local_source_1129576400404": "common_local_source_1129576400404.h",
+  "local_source_1129576400469": "common_local_source_1129576400469.h",
+  "local_source_1129576400563": "common_local_source_1129576400563.h"
  },
  "functions": {
   "func_80000460": {
@@ -9259,8 +9443,8 @@
   },
   "func_8000379C": {
    "vram": 2147497884,
-   "best_score": 1330,
-   "best_by": "permuter"
+   "matched_by": "manual-515cb3a6d0d249cd",
+   "readable": false
   },
   "func_80003A14": {
    "vram": 2147498516,
@@ -9269,8 +9453,8 @@
   },
   "func_80003CAC": {
    "vram": 2147499180,
-   "best_score": 1075,
-   "best_by": "permuter"
+   "matched_by": "manual-f09b099620e84093",
+   "readable": false
   },
   "func_80003F3C": {
    "vram": 2147499836,
@@ -10594,8 +10778,8 @@
   },
   "func_800136E4": {
    "vram": 2147563236,
-   "best_score": 360,
-   "best_by": "permuter"
+   "matched_by": "manual-f5f27286d1534857",
+   "readable": false
   },
   "func_800137F0": {
    "vram": 2147563504,
@@ -11619,8 +11803,8 @@
   },
   "func_8001F86C": {
    "vram": 2147612780,
-   "best_score": 881,
-   "best_by": "permuter"
+   "matched_by": "manual-f5f27286d1534857",
+   "readable": false
   },
   "func_8001FA94": {
    "vram": 2147613332,
@@ -12092,6 +12276,11 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "func_80022D98": {
+   "vram": 2147626392,
+   "matched_by": "manual-f5f27286d1534857",
+   "readable": false
+  },
   "func_80022DD4": {
    "vram": 2147626452,
    "matched_by": "autopilot",
@@ -12324,8 +12513,8 @@
   },
   "func_800246C8": {
    "vram": 2147632840,
-   "best_score": 950,
-   "best_by": "autopilot"
+   "matched_by": "manual-50a0b38b7d134adb",
+   "readable": false
   },
   "func_80024770": {
    "vram": 2147633008,
@@ -15119,8 +15308,8 @@
   },
   "func_800475FC": {
    "vram": 2147775996,
-   "best_score": 20,
-   "best_by": "autopilot"
+   "matched_by": "manual-64f32fa52007486d",
+   "readable": false
   },
   "func_800476F4": {
    "vram": 2147776244,
@@ -16057,10 +16246,445 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "func_8010D66C": {
+   "vram": 2148587116,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8010D8A0": {
+   "vram": 2148587680,
+   "best_score": 5429,
+   "best_by": "autopilot"
+  },
+  "func_8010DBB0": {
+   "vram": 2148588464,
+   "best_score": 1390,
+   "best_by": "autopilot"
+  },
+  "func_8010DD48": {
+   "vram": 2148588872,
+   "best_score": 7493,
+   "best_by": "autopilot"
+  },
+  "func_8010DFB8": {
+   "vram": 2148589496,
+   "best_score": 210,
+   "best_by": "autopilot"
+  },
+  "func_8010DFEC": {
+   "vram": 2148589548,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8010EE24": {
+   "vram": 2148593188,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_801106D0": {
+   "vram": 2148599504,
+   "best_score": 875,
+   "best_by": "autopilot"
+  },
+  "func_80110784": {
+   "vram": 2148599684,
+   "best_score": 980,
+   "best_by": "autopilot"
+  },
+  "func_80110810": {
+   "vram": 2148599824,
+   "best_score": 2618,
+   "best_by": "autopilot"
+  },
+  "func_801108B4": {
+   "vram": 2148599988,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_801108E8": {
+   "vram": 2148600040,
+   "best_score": 12065,
+   "best_by": "autopilot"
+  },
+  "func_80110B00": {
+   "vram": 2148600576,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80110B2C": {
+   "vram": 2148600620,
+   "best_score": 982,
+   "best_by": "autopilot"
+  },
+  "func_80110BEC": {
+   "vram": 2148600812,
+   "best_score": 940,
+   "best_by": "autopilot"
+  },
+  "func_80110C84": {
+   "vram": 2148600964,
+   "best_score": 1080,
+   "best_by": "autopilot"
+  },
+  "func_80110CC0": {
+   "vram": 2148601024,
+   "best_score": 570,
+   "best_by": "autopilot"
+  },
+  "func_80110D08": {
+   "vram": 2148601096,
+   "best_score": 5819,
+   "best_by": "autopilot"
+  },
+  "func_801111A4": {
+   "vram": 2148602276,
+   "best_score": 6537,
+   "best_by": "autopilot"
+  },
+  "func_80111440": {
+   "vram": 2148602944,
+   "best_score": 6339,
+   "best_by": "autopilot"
+  },
+  "func_801118F0": {
+   "vram": 2148604144,
+   "best_score": 6547,
+   "best_by": "autopilot"
+  },
+  "func_80111BD4": {
+   "vram": 2148604884,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80111BE8": {
+   "vram": 2148604904,
+   "best_score": 825,
+   "best_by": "autopilot"
+  },
+  "func_80111C54": {
+   "vram": 2148605012,
+   "best_score": 825,
+   "best_by": "autopilot"
+  },
+  "func_80111CAC": {
+   "vram": 2148605100,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80111CBC": {
+   "vram": 2148605116,
+   "best_score": 100,
+   "best_by": "autopilot"
+  },
+  "func_80111D14": {
+   "vram": 2148605204,
+   "best_score": 100,
+   "best_by": "autopilot"
+  },
+  "func_80111D6C": {
+   "vram": 2148605292,
+   "best_score": 3370,
+   "best_by": "autopilot"
+  },
+  "func_80111DE4": {
+   "vram": 2148605412,
+   "best_score": 3370,
+   "best_by": "autopilot"
+  },
+  "func_80111E5C": {
+   "vram": 2148605532,
+   "best_score": 7424,
+   "best_by": "autopilot"
+  },
+  "func_80111F94": {
+   "vram": 2148605844,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80111FA4": {
+   "vram": 2148605860,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80111FB0": {
+   "vram": 2148605872,
+   "best_score": 16137,
+   "best_by": "autopilot"
+  },
+  "func_80112524": {
+   "vram": 2148607268,
+   "best_score": 180,
+   "best_by": "autopilot"
+  },
+  "func_80112588": {
+   "vram": 2148607368,
+   "best_score": 180,
+   "best_by": "autopilot"
+  },
+  "func_801125EC": {
+   "vram": 2148607468,
+   "best_score": 180,
+   "best_by": "autopilot"
+  },
+  "func_80112650": {
+   "vram": 2148607568,
+   "best_score": 180,
+   "best_by": "autopilot"
+  },
+  "func_801126B4": {
+   "vram": 2148607668,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_801126F8": {
+   "vram": 2148607736,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80112738": {
+   "vram": 2148607800,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_801127CC": {
+   "vram": 2148607948,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80112830": {
+   "vram": 2148608048,
+   "best_score": 891,
+   "best_by": "autopilot"
+  },
+  "func_80113154": {
+   "vram": 2148610388,
+   "best_score": 1127,
+   "best_by": "autopilot"
+  },
+  "func_801131D0": {
+   "vram": 2148610512,
+   "best_score": 1720,
+   "best_by": "autopilot"
+  },
+  "func_80113224": {
+   "vram": 2148610596,
+   "best_score": 2380,
+   "best_by": "autopilot"
+  },
+  "func_80113478": {
+   "vram": 2148611192,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80118AC0": {
+   "vram": 2148633280,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_801195DC": {
+   "vram": 2148636124,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80119634": {
+   "vram": 2148636212,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8011AA60": {
+   "vram": 2148641376,
+   "best_score": 3045,
+   "best_by": "autopilot"
+  },
+  "func_8011AB30": {
+   "vram": 2148641584,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8011AB6C": {
+   "vram": 2148641644,
+   "best_score": 300,
+   "best_by": "autopilot"
+  },
+  "func_8011ABBC": {
+   "vram": 2148641724,
+   "best_score": 4079,
+   "best_by": "autopilot"
+  },
+  "func_8011AC90": {
+   "vram": 2148641936,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8011ACF4": {
+   "vram": 2148642036,
+   "best_score": 2845,
+   "best_by": "autopilot"
+  },
+  "func_8011AE80": {
+   "vram": 2148642432,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8011B724": {
+   "vram": 2148644644,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8011B74C": {
+   "vram": 2148644684,
+   "best_score": 4171,
+   "best_by": "autopilot"
+  },
+  "func_8011BC28": {
+   "vram": 2148645928,
+   "best_score": 12251,
+   "best_by": "autopilot"
+  },
+  "func_8011BE40": {
+   "vram": 2148646464,
+   "best_score": 2465,
+   "best_by": "autopilot"
+  },
+  "func_8011C034": {
+   "vram": 2148646964,
+   "best_score": 2276,
+   "best_by": "autopilot"
+  },
+  "func_8011C1E0": {
+   "vram": 2148647392,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8011C610": {
+   "vram": 2148648464,
+   "best_score": 260,
+   "best_by": "autopilot"
+  },
+  "func_8011C664": {
+   "vram": 2148648548,
+   "best_score": 260,
+   "best_by": "autopilot"
+  },
+  "func_8011D320": {
+   "vram": 2148651808,
+   "best_score": 2892,
+   "best_by": "autopilot"
+  },
+  "func_8011E44C": {
+   "vram": 2148656204,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8011EF7C": {
+   "vram": 2148659068,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_801203F0": {
+   "vram": 2148664304,
+   "best_score": 2067,
+   "best_by": "autopilot"
+  },
+  "func_801204A0": {
+   "vram": 2148664480,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80120A54": {
+   "vram": 2148665940,
+   "best_score": 6086,
+   "best_by": "autopilot"
+  },
+  "func_80121490": {
+   "vram": 2148668560,
+   "best_score": 715,
+   "best_by": "autopilot"
+  },
+  "func_801216C0": {
+   "vram": 2148669120,
+   "best_score": 962,
+   "best_by": "autopilot"
+  },
+  "func_801216F0": {
+   "vram": 2148669168,
+   "best_score": 3426,
+   "best_by": "autopilot"
+  },
+  "func_8012178C": {
+   "vram": 2148669324,
+   "best_score": 2224,
+   "best_by": "autopilot"
+  },
+  "func_80121B6C": {
+   "vram": 2148670316,
+   "best_score": 2050,
+   "best_by": "autopilot"
+  },
+  "func_80121F5C": {
+   "vram": 2148671324,
+   "best_score": 7076,
+   "best_by": "autopilot"
+  },
+  "func_80122398": {
+   "vram": 2148672408,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_801226F4": {
+   "vram": 2148673268,
+   "best_score": 6240,
+   "best_by": "autopilot"
+  },
+  "func_80122CE4": {
+   "vram": 2148674788,
+   "best_score": 200,
+   "best_by": "autopilot"
+  },
+  "func_80122F24": {
+   "vram": 2148675364,
+   "best_score": 1420,
+   "best_by": "autopilot"
+  },
+  "func_80123014": {
+   "vram": 2148675604,
+   "best_score": 1178,
+   "best_by": "autopilot"
+  },
+  "func_801230F8": {
+   "vram": 2148675832,
+   "best_score": 100,
+   "best_by": "autopilot"
+  },
+  "func_80123248": {
+   "vram": 2148676168,
+   "best_score": 5076,
+   "best_by": "autopilot"
+  },
+  "func_80123484": {
+   "vram": 2148676740,
+   "best_score": 2870,
+   "best_by": "autopilot"
+  },
+  "func_80123634": {
+   "vram": 2148677172,
+   "best_score": 5616,
+   "best_by": "autopilot"
+  },
+  "func_80123C40": {
+   "vram": 2148678720,
+   "best_score": 13367,
+   "best_by": "autopilot"
+  },
   "func_80124E10": {
    "vram": 2148683280,
    "best_score": 1861,
    "best_by": "permuter"
+  },
+  "func_8012527C": {
+   "vram": 2148684412,
+   "best_score": 2312,
+   "best_by": "autopilot"
   },
   "func_80125318": {
    "vram": 2148684568,
@@ -16069,8 +16693,13 @@
   },
   "func_801253D4": {
    "vram": 2148684756,
-   "best_score": 3993,
+   "best_score": 713,
    "best_by": "permuter"
+  },
+  "func_80125448": {
+   "vram": 2148684872,
+   "best_score": 170,
+   "best_by": "autopilot"
   },
   "func_801254DC": {
    "vram": 2148685020,
@@ -16084,7 +16713,22 @@
   },
   "func_80125678": {
    "vram": 2148685432,
-   "best_score": 88628,
+   "best_score": 19268,
+   "best_by": "autopilot"
+  },
+  "func_80125E70": {
+   "vram": 2148687472,
+   "best_score": 362,
+   "best_by": "autopilot"
+  },
+  "func_80125EF0": {
+   "vram": 2148687600,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80125F18": {
+   "vram": 2148687640,
+   "best_score": 3892,
    "best_by": "autopilot"
   },
   "func_8012694C": {
@@ -16095,6 +16739,261 @@
   "func_80126C58": {
    "vram": 2148691032,
    "best_score": 10951,
+   "best_by": "autopilot"
+  },
+  "func_80126FA8": {
+   "vram": 2148691880,
+   "best_score": 1974,
+   "best_by": "autopilot"
+  },
+  "func_801270A0": {
+   "vram": 2148692128,
+   "best_score": 950,
+   "best_by": "autopilot"
+  },
+  "func_80127188": {
+   "vram": 2148692360,
+   "best_score": 362,
+   "best_by": "autopilot"
+  },
+  "func_801278EC": {
+   "vram": 2148694252,
+   "best_score": 1000,
+   "best_by": "autopilot"
+  },
+  "func_80127944": {
+   "vram": 2148694340,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80127A68": {
+   "vram": 2148694632,
+   "best_score": 1093,
+   "best_by": "autopilot"
+  },
+  "func_80127AEC": {
+   "vram": 2148694764,
+   "best_score": 6735,
+   "best_by": "autopilot"
+  },
+  "func_80127E48": {
+   "vram": 2148695624,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80127E9C": {
+   "vram": 2148695708,
+   "best_score": 5752,
+   "best_by": "autopilot"
+  },
+  "func_80128108": {
+   "vram": 2148696328,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80128190": {
+   "vram": 2148696464,
+   "best_score": 3980,
+   "best_by": "autopilot"
+  },
+  "func_801283A8": {
+   "vram": 2148697000,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80128444": {
+   "vram": 2148697156,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_801284E0": {
+   "vram": 2148697312,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80128D54": {
+   "vram": 2148699476,
+   "best_score": 5345,
+   "best_by": "autopilot"
+  },
+  "func_801294E8": {
+   "vram": 2148701416,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80129510": {
+   "vram": 2148701456,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8012957C": {
+   "vram": 2148701564,
+   "best_score": 450,
+   "best_by": "autopilot"
+  },
+  "func_801295A0": {
+   "vram": 2148701600,
+   "best_score": 5679,
+   "best_by": "autopilot"
+  },
+  "func_80129858": {
+   "vram": 2148702296,
+   "best_score": 1975,
+   "best_by": "autopilot"
+  },
+  "func_80129908": {
+   "vram": 2148702472,
+   "best_score": 460,
+   "best_by": "autopilot"
+  },
+  "func_801299E8": {
+   "vram": 2148702696,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80129A1C": {
+   "vram": 2148702748,
+   "best_score": 1036,
+   "best_by": "autopilot"
+  },
+  "func_80129B30": {
+   "vram": 2148703024,
+   "best_score": 14859,
+   "best_by": "autopilot"
+  },
+  "func_8012A004": {
+   "vram": 2148704260,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8012A02C": {
+   "vram": 2148704300,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8012A064": {
+   "vram": 2148704356,
+   "best_score": 555,
+   "best_by": "autopilot"
+  },
+  "func_8012A120": {
+   "vram": 2148704544,
+   "best_score": 21636,
+   "best_by": "autopilot"
+  },
+  "func_8012A5B8": {
+   "vram": 2148705720,
+   "best_score": 11672,
+   "best_by": "autopilot"
+  },
+  "func_8012AE58": {
+   "vram": 2148707928,
+   "best_score": 782,
+   "best_by": "autopilot"
+  },
+  "func_8012AEC0": {
+   "vram": 2148708032,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_8012AF00": {
+   "vram": 2148708096,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8012AF08": {
+   "vram": 2148708104,
+   "best_score": 2875,
+   "best_by": "autopilot"
+  },
+  "func_8012B020": {
+   "vram": 2148708384,
+   "best_score": 4100,
+   "best_by": "autopilot"
+  },
+  "func_8012B0F8": {
+   "vram": 2148708600,
+   "best_score": 2932,
+   "best_by": "autopilot"
+  },
+  "func_8012B1F4": {
+   "vram": 2148708852,
+   "best_score": 5337,
+   "best_by": "autopilot"
+  },
+  "func_8012B320": {
+   "vram": 2148709152,
+   "best_score": 3497,
+   "best_by": "autopilot"
+  },
+  "func_8012B420": {
+   "vram": 2148709408,
+   "best_score": 3505,
+   "best_by": "autopilot"
+  },
+  "func_8012B530": {
+   "vram": 2148709680,
+   "best_score": 1170,
+   "best_by": "autopilot"
+  },
+  "func_8012B574": {
+   "vram": 2148709748,
+   "best_score": 388,
+   "best_by": "autopilot"
+  },
+  "func_8012BD90": {
+   "vram": 2148711824,
+   "best_score": 29497,
+   "best_by": "autopilot"
+  },
+  "func_8012C43C": {
+   "vram": 2148713532,
+   "best_score": 13280,
+   "best_by": "autopilot"
+  },
+  "func_8012F66C": {
+   "vram": 2148726380,
+   "best_score": 9660,
+   "best_by": "autopilot"
+  },
+  "func_8012FBFC": {
+   "vram": 2148727804,
+   "best_score": 4840,
+   "best_by": "autopilot"
+  },
+  "func_8012FD4C": {
+   "vram": 2148728140,
+   "best_score": 410,
+   "best_by": "autopilot"
+  },
+  "func_8012FEC0": {
+   "vram": 2148728512,
+   "best_score": 5914,
+   "best_by": "autopilot"
+  },
+  "func_80130238": {
+   "vram": 2148729400,
+   "best_score": 1065,
+   "best_by": "autopilot"
+  },
+  "func_80130394": {
+   "vram": 2148729748,
+   "best_score": 5612,
+   "best_by": "autopilot"
+  },
+  "func_80130688": {
+   "vram": 2148730504,
+   "best_score": 1680,
+   "best_by": "autopilot"
+  },
+  "func_80130794": {
+   "vram": 2148730772,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_8013079C": {
+   "vram": 2148730780,
+   "best_score": 360,
    "best_by": "autopilot"
   },
   "func_80131594": {
@@ -16149,7 +17048,7 @@
   },
   "func_80132CFC": {
    "vram": 2148740348,
-   "best_score": 9261,
+   "best_score": 7748,
    "best_by": "autopilot"
   },
   "func_80133114": {
@@ -16247,9 +17146,54 @@
    "matched_by": "",
    "readable": false
   },
+  "func_80136A6C": {
+   "vram": 2148756076,
+   "best_score": 160,
+   "best_by": "autopilot"
+  },
+  "func_80136B3C": {
+   "vram": 2148756284,
+   "best_score": 7825,
+   "best_by": "autopilot"
+  },
+  "func_80136EC8": {
+   "vram": 2148757192,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80136EE0": {
+   "vram": 2148757216,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80136EEC": {
+   "vram": 2148757228,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80136EFC": {
+   "vram": 2148757244,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "func_80136F0C": {
+   "vram": 2148757260,
+   "best_score": 10086,
+   "best_by": "autopilot"
+  },
+  "func_801378C8": {
+   "vram": 2148759752,
+   "best_score": 360,
+   "best_by": "autopilot"
+  },
+  "func_801378F0": {
+   "vram": 2148759792,
+   "best_score": 310,
+   "best_by": "autopilot"
+  },
   "func_80138884": {
    "vram": 2148763780,
-   "best_score": 3720,
+   "best_score": 4920,
    "best_by": "permuter"
   },
   "func_80138A90": {
@@ -16259,12 +17203,12 @@
   },
   "func_80138AD0": {
    "vram": 2148764368,
-   "best_score": 3000,
+   "best_score": 4500,
    "best_by": "permuter"
   },
   "func_80138D58": {
    "vram": 2148765016,
-   "best_score": 625,
+   "best_score": 1220,
    "best_by": "autopilot"
   },
   "func_80138DBC": {
@@ -16279,7 +17223,7 @@
   },
   "func_801390A4": {
    "vram": 2148765860,
-   "best_score": 3074,
+   "best_score": 3974,
    "best_by": "permuter"
   },
   "func_80139350": {
@@ -16289,8 +17233,13 @@
   },
   "func_80139358": {
    "vram": 2148766552,
-   "best_score": 590,
+   "best_score": 2390,
    "best_by": "permuter"
+  },
+  "func_80139A80": {
+   "vram": 2148768384,
+   "best_score": 6564,
+   "best_by": "autopilot"
   },
   "func_80139CBC": {
    "vram": 2148768956,
@@ -16299,12 +17248,12 @@
   },
   "func_8013A788": {
    "vram": 2148771720,
-   "best_score": 15896,
+   "best_score": 17396,
    "best_by": "autopilot"
   },
   "func_8013AD14": {
    "vram": 2148773140,
-   "best_score": 20229,
+   "best_score": 20529,
    "best_by": "autopilot"
   },
   "func_8013B2AC": {
@@ -16314,7 +17263,7 @@
   },
   "func_8013BDC8": {
    "vram": 2148777416,
-   "best_score": 15069,
+   "best_score": 15669,
    "best_by": "autopilot"
   },
   "func_8013C3A0": {
@@ -16341,6 +17290,8 @@
   "func_80003304": "local_source_1129576398920",
   "func_800033C0": "local_source_1129576398921",
   "func_8000352C": "local_source_1129576398922",
+  "func_8000379C": "local_source_1129576398923",
+  "func_80003CAC": "local_source_1129576398925",
   "func_80004030": "local_source_1129576398927",
   "func_8000416C": "local_source_1129576398928",
   "func_80004304": "local_source_1129576398930",
@@ -16367,6 +17318,7 @@
   "func_80008C50": "local_source_1129576398973",
   "func_80008C80": "local_source_1129576398974",
   "func_800090FC": "local_source_1129576398976",
+  "func_8000949C": "local_source_1129576398982",
   "func_8000979C": "local_source_1129576398983",
   "func_800098D8": "local_source_1129576398985",
   "func_80009A80": "local_source_1129576398986",
@@ -16452,6 +17404,8 @@
   "func_80012584": "local_source_1129576399174",
   "func_800125A4": "local_source_1129576399175",
   "func_800125CC": "local_source_1129576399176",
+  "func_800136E4": "local_source_1129576399190",
+  "func_80014664": "local_source_1129576399195",
   "func_80015044": "local_source_1129576399197",
   "func_800150B4": "local_source_1129576399198",
   "func_800150E4": "local_source_1129576399199",
@@ -16478,6 +17432,7 @@
   "func_80019DD4": "local_source_1129576399262",
   "func_80019E24": "local_source_1129576399263",
   "func_80019E88": "local_source_1129576399264",
+  "func_8001A2BC": "local_source_1129576399266",
   "readRom": "local_source_1129576399268",
   "func_8001A5A0": "local_source_1129576399270",
   "func_8001A7E0": "local_source_1129576399272",
@@ -16499,7 +17454,9 @@
   "func_8001C4F4": "local_source_1129576399315",
   "func_8001CAD0": "local_source_1129576399318",
   "func_8001D6B0": "local_source_1129576399320",
+  "func_8001D734": "local_source_1129576399321",
   "func_8001D8E8": "local_source_1129576399322",
+  "func_8001D99C": "local_source_1129576399323",
   "func_8001DADC": "local_source_1129576399324",
   "func_8001DB38": "local_source_1129576399325",
   "func_8001DB94": "local_source_1129576399326",
@@ -16534,6 +17491,7 @@
   "func_8001F1A8": "local_source_1129576399390",
   "func_8001F210": "local_source_1129576399392",
   "func_8001F2C4": "local_source_1129576399393",
+  "func_8001F86C": "local_source_1129576399395",
   "func_8001FA94": "local_source_1129576399396",
   "func_8001FB30": "local_source_1129576399397",
   "func_8001FCD0": "local_source_1129576399398",
@@ -16589,6 +17547,7 @@
   "func_80022B40": "local_source_1129576399486",
   "func_80022D20": "local_source_1129576399488",
   "func_80022D5C": "local_source_1129576399489",
+  "func_80022D98": "local_source_1129576400404",
   "func_80022DD4": "local_source_1129576399490",
   "func_80022E10": "local_source_1129576399491",
   "func_80022EB0": "local_source_1129576399492",
@@ -16597,6 +17556,7 @@
   "func_80023840": "local_source_1129576399499",
   "func_80023894": "local_source_1129576399500",
   "func_80023A58": "local_source_1129576399502",
+  "func_80023BE8": "local_source_1129576399503",
   "func_80023E10": "local_source_1129576399505",
   "func_80023F2C": "local_source_1129576399510",
   "func_80023F6C": "local_source_1129576399511",
@@ -16611,6 +17571,7 @@
   "func_8002454C": "local_source_1129576399533",
   "func_8002458C": "local_source_1129576399534",
   "vec3f_xy_dist": "local_source_1129576399535",
+  "func_800246C8": "local_source_1129576399536",
   "func_80024770": "local_source_1129576399537",
   "func_800247D0": "local_source_1129576399539",
   "func_80024844": "local_source_1129576399540",
@@ -16670,6 +17631,7 @@
   "func_8002710C": "local_source_1129576399642",
   "func_80027168": "local_source_1129576399643",
   "func_800271E4": "local_source_1129576399645",
+  "func_800274E8": "local_source_1129576399654",
   "func_80027614": "local_source_1129576399655",
   "func_80027650": "local_source_1129576399656",
   "func_800276C0": "local_source_1129576399659",
@@ -16761,6 +17723,7 @@
   "advanceDataBankPlayback": "local_source_1129576399852",
   "advanceStreamStateToThree": "local_source_1129576399853",
   "decodeAudioSubframes": "local_source_1129576399856",
+  "func_800475FC": "local_source_1129576400106",
   "func_8004B760": "local_source_1129576400167",
   "func_8005385C": "local_source_1129576400303",
   "sqrt": "local_source_1129576400320",
@@ -16769,7 +17732,9 @@
   "func_8010C34C": "local_source_1129576400345",
   "func_8010C428": "local_source_1129576400346",
   "func_8010C53C": "local_source_1129576400348",
+  "func_8011B724": "local_source_1129576400469",
   "func_801255D8": "local_source_1129576400355",
+  "func_80127944": "local_source_1129576400563",
   "func_80131594": "local_source_1129576400359",
   "func_80131AE0": "local_source_1129576400362",
   "func_80132CD4": "local_source_1129576400368",
@@ -20623,6 +21588,12 @@
   {
    "name": "func_80022D5C",
    "vram": 2147626332,
+   "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "func_80022D98",
+   "vram": 2147626392,
    "size": 60,
    "status": "open"
   },
@@ -25781,6 +26752,900 @@
    "status": "open"
   },
   {
+   "name": "func_8010C58C",
+   "vram": 2148582796,
+   "size": 4320,
+   "status": "open"
+  },
+  {
+   "name": "func_8010D66C",
+   "vram": 2148587116,
+   "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "func_8010D6F4",
+   "vram": 2148587252,
+   "size": 428,
+   "status": "open"
+  },
+  {
+   "name": "func_8010D8A0",
+   "vram": 2148587680,
+   "size": 784,
+   "status": "open"
+  },
+  {
+   "name": "func_8010DBB0",
+   "vram": 2148588464,
+   "size": 408,
+   "status": "open"
+  },
+  {
+   "name": "func_8010DD48",
+   "vram": 2148588872,
+   "size": 624,
+   "status": "open"
+  },
+  {
+   "name": "func_8010DFB8",
+   "vram": 2148589496,
+   "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "func_8010DFEC",
+   "vram": 2148589548,
+   "size": 92,
+   "status": "open"
+  },
+  {
+   "name": "func_8010E048",
+   "vram": 2148589640,
+   "size": 3548,
+   "status": "open"
+  },
+  {
+   "name": "func_8010EE24",
+   "vram": 2148593188,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_801106D0",
+   "vram": 2148599504,
+   "size": 180,
+   "status": "open"
+  },
+  {
+   "name": "func_80110784",
+   "vram": 2148599684,
+   "size": 140,
+   "status": "open"
+  },
+  {
+   "name": "func_80110810",
+   "vram": 2148599824,
+   "size": 164,
+   "status": "open"
+  },
+  {
+   "name": "func_801108B4",
+   "vram": 2148599988,
+   "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "func_801108E8",
+   "vram": 2148600040,
+   "size": 536,
+   "status": "open"
+  },
+  {
+   "name": "func_80110B00",
+   "vram": 2148600576,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "func_80110B2C",
+   "vram": 2148600620,
+   "size": 192,
+   "status": "open"
+  },
+  {
+   "name": "func_80110BEC",
+   "vram": 2148600812,
+   "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "func_80110C84",
+   "vram": 2148600964,
+   "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "func_80110CC0",
+   "vram": 2148601024,
+   "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_80110D08",
+   "vram": 2148601096,
+   "size": 1180,
+   "status": "open"
+  },
+  {
+   "name": "func_801111A4",
+   "vram": 2148602276,
+   "size": 668,
+   "status": "open"
+  },
+  {
+   "name": "func_80111440",
+   "vram": 2148602944,
+   "size": 1200,
+   "status": "open"
+  },
+  {
+   "name": "func_801118F0",
+   "vram": 2148604144,
+   "size": 740,
+   "status": "open"
+  },
+  {
+   "name": "func_80111BD4",
+   "vram": 2148604884,
+   "size": 20,
+   "status": "open"
+  },
+  {
+   "name": "func_80111BE8",
+   "vram": 2148604904,
+   "size": 108,
+   "status": "open"
+  },
+  {
+   "name": "func_80111C54",
+   "vram": 2148605012,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80111CAC",
+   "vram": 2148605100,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80111CBC",
+   "vram": 2148605116,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80111D14",
+   "vram": 2148605204,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80111D6C",
+   "vram": 2148605292,
+   "size": 120,
+   "status": "open"
+  },
+  {
+   "name": "func_80111DE4",
+   "vram": 2148605412,
+   "size": 120,
+   "status": "open"
+  },
+  {
+   "name": "func_80111E5C",
+   "vram": 2148605532,
+   "size": 312,
+   "status": "open"
+  },
+  {
+   "name": "func_80111F94",
+   "vram": 2148605844,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80111FA4",
+   "vram": 2148605860,
+   "size": 12,
+   "status": "open"
+  },
+  {
+   "name": "func_80111FB0",
+   "vram": 2148605872,
+   "size": 1396,
+   "status": "open"
+  },
+  {
+   "name": "func_80112524",
+   "vram": 2148607268,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_80112588",
+   "vram": 2148607368,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_801125EC",
+   "vram": 2148607468,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_80112650",
+   "vram": 2148607568,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_801126B4",
+   "vram": 2148607668,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "func_801126F8",
+   "vram": 2148607736,
+   "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "func_80112738",
+   "vram": 2148607800,
+   "size": 148,
+   "status": "open"
+  },
+  {
+   "name": "func_801127CC",
+   "vram": 2148607948,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_80112830",
+   "vram": 2148608048,
+   "size": 244,
+   "status": "open"
+  },
+  {
+   "name": "func_80112924",
+   "vram": 2148608292,
+   "size": 2096,
+   "status": "open"
+  },
+  {
+   "name": "func_80113154",
+   "vram": 2148610388,
+   "size": 124,
+   "status": "open"
+  },
+  {
+   "name": "func_801131D0",
+   "vram": 2148610512,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_80113224",
+   "vram": 2148610596,
+   "size": 596,
+   "status": "open"
+  },
+  {
+   "name": "func_80113478",
+   "vram": 2148611192,
+   "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "func_801134D8",
+   "vram": 2148611288,
+   "size": 9200,
+   "status": "open"
+  },
+  {
+   "name": "func_80117FA8",
+   "vram": 2148630440,
+   "size": 2840,
+   "status": "open"
+  },
+  {
+   "name": "func_80118AC0",
+   "vram": 2148633280,
+   "size": 8,
+   "status": "open"
+  },
+  {
+   "name": "func_80118AC8",
+   "vram": 2148633288,
+   "size": 2836,
+   "status": "open"
+  },
+  {
+   "name": "func_801195DC",
+   "vram": 2148636124,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80119634",
+   "vram": 2148636212,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AA60",
+   "vram": 2148641376,
+   "size": 208,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AB30",
+   "vram": 2148641584,
+   "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AB6C",
+   "vram": 2148641644,
+   "size": 80,
+   "status": "open"
+  },
+  {
+   "name": "func_8011ABBC",
+   "vram": 2148641724,
+   "size": 212,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AC90",
+   "vram": 2148641936,
+   "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "func_8011ACF4",
+   "vram": 2148642036,
+   "size": 396,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AE80",
+   "vram": 2148642432,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_8011AEA8",
+   "vram": 2148642472,
+   "size": 2172,
+   "status": "open"
+  },
+  {
+   "name": "func_8011B724",
+   "vram": 2148644644,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_8011B74C",
+   "vram": 2148644684,
+   "size": 1244,
+   "status": "open"
+  },
+  {
+   "name": "func_8011BC28",
+   "vram": 2148645928,
+   "size": 536,
+   "status": "open"
+  },
+  {
+   "name": "func_8011BE40",
+   "vram": 2148646464,
+   "size": 500,
+   "status": "open"
+  },
+  {
+   "name": "func_8011C034",
+   "vram": 2148646964,
+   "size": 428,
+   "status": "open"
+  },
+  {
+   "name": "func_8011C1E0",
+   "vram": 2148647392,
+   "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "func_8011C610",
+   "vram": 2148648464,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_8011C664",
+   "vram": 2148648548,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_8011C6BC",
+   "vram": 2148648636,
+   "size": 3172,
+   "status": "open"
+  },
+  {
+   "name": "func_8011D320",
+   "vram": 2148651808,
+   "size": 352,
+   "status": "open"
+  },
+  {
+   "name": "func_8011D480",
+   "vram": 2148652160,
+   "size": 4044,
+   "status": "open"
+  },
+  {
+   "name": "func_8011E44C",
+   "vram": 2148656204,
+   "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_8011E494",
+   "vram": 2148656276,
+   "size": 2792,
+   "status": "open"
+  },
+  {
+   "name": "func_8011EF7C",
+   "vram": 2148659068,
+   "size": 80,
+   "status": "open"
+  },
+  {
+   "name": "func_8011FDA0",
+   "vram": 2148662688,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_8011FDF4",
+   "vram": 2148662772,
+   "size": 328,
+   "status": "open"
+  },
+  {
+   "name": "func_8011FF3C",
+   "vram": 2148663100,
+   "size": 220,
+   "status": "open"
+  },
+  {
+   "name": "func_80120018",
+   "vram": 2148663320,
+   "size": 180,
+   "status": "open"
+  },
+  {
+   "name": "func_801200CC",
+   "vram": 2148663500,
+   "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "func_8012012C",
+   "vram": 2148663596,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_8012017C",
+   "vram": 2148663676,
+   "size": 80,
+   "status": "open"
+  },
+  {
+   "name": "func_801201CC",
+   "vram": 2148663756,
+   "size": 452,
+   "status": "open"
+  },
+  {
+   "name": "func_80120390",
+   "vram": 2148664208,
+   "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "func_801203F0",
+   "vram": 2148664304,
+   "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "func_801204A0",
+   "vram": 2148664480,
+   "size": 8,
+   "status": "open"
+  },
+  {
+   "name": "func_801204A8",
+   "vram": 2148664488,
+   "size": 188,
+   "status": "open"
+  },
+  {
+   "name": "func_80120564",
+   "vram": 2148664676,
+   "size": 124,
+   "status": "open"
+  },
+  {
+   "name": "func_801205E0",
+   "vram": 2148664800,
+   "size": 128,
+   "status": "asm"
+  },
+  {
+   "name": "func_8012065C",
+   "vram": 2148664924,
+   "size": 120,
+   "status": "open"
+  },
+  {
+   "name": "func_801206D4",
+   "vram": 2148665044,
+   "size": 260,
+   "status": "open"
+  },
+  {
+   "name": "func_801207D8",
+   "vram": 2148665304,
+   "size": 36,
+   "status": "open"
+  },
+  {
+   "name": "func_801207FC",
+   "vram": 2148665340,
+   "size": 256,
+   "status": "open"
+  },
+  {
+   "name": "func_801208FC",
+   "vram": 2148665596,
+   "size": 196,
+   "status": "open"
+  },
+  {
+   "name": "func_801209BC",
+   "vram": 2148665788,
+   "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "func_80120A54",
+   "vram": 2148665940,
+   "size": 444,
+   "status": "open"
+  },
+  {
+   "name": "func_80120C10",
+   "vram": 2148666384,
+   "size": 716,
+   "status": "open"
+  },
+  {
+   "name": "func_80120EDC",
+   "vram": 2148667100,
+   "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "func_80120F74",
+   "vram": 2148667252,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "func_80120F8C",
+   "vram": 2148667276,
+   "size": 240,
+   "status": "open"
+  },
+  {
+   "name": "func_8012107C",
+   "vram": 2148667516,
+   "size": 448,
+   "status": "asm"
+  },
+  {
+   "name": "func_8012123C",
+   "vram": 2148667964,
+   "size": 168,
+   "status": "open"
+  },
+  {
+   "name": "func_801212E4",
+   "vram": 2148668132,
+   "size": 228,
+   "status": "open"
+  },
+  {
+   "name": "func_801213C8",
+   "vram": 2148668360,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "func_801213DC",
+   "vram": 2148668380,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80121434",
+   "vram": 2148668468,
+   "size": 88,
+   "status": "asm"
+  },
+  {
+   "name": "func_8012148C",
+   "vram": 2148668556,
+   "size": 4,
+   "status": "open"
+  },
+  {
+   "name": "func_80121490",
+   "vram": 2148668560,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "func_801214B0",
+   "vram": 2148668592,
+   "size": 168,
+   "status": "open"
+  },
+  {
+   "name": "func_80121558",
+   "vram": 2148668760,
+   "size": 364,
+   "status": "asm"
+  },
+  {
+   "name": "func_801216C0",
+   "vram": 2148669120,
+   "size": 48,
+   "status": "open"
+  },
+  {
+   "name": "func_801216F0",
+   "vram": 2148669168,
+   "size": 160,
+   "status": "open"
+  },
+  {
+   "name": "func_8012178C",
+   "vram": 2148669324,
+   "size": 356,
+   "status": "open"
+  },
+  {
+   "name": "func_801218F0",
+   "vram": 2148669680,
+   "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_80121938",
+   "vram": 2148669752,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "func_80121964",
+   "vram": 2148669796,
+   "size": 412,
+   "status": "asm"
+  },
+  {
+   "name": "func_80121B00",
+   "vram": 2148670208,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80121B10",
+   "vram": 2148670224,
+   "size": 92,
+   "status": "open"
+  },
+  {
+   "name": "func_80121B6C",
+   "vram": 2148670316,
+   "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "func_80121BA8",
+   "vram": 2148670376,
+   "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "func_80121BDC",
+   "vram": 2148670428,
+   "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_80121C24",
+   "vram": 2148670500,
+   "size": 224,
+   "status": "asm"
+  },
+  {
+   "name": "func_80121D04",
+   "vram": 2148670724,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "func_80121D48",
+   "vram": 2148670792,
+   "size": 532,
+   "status": "open"
+  },
+  {
+   "name": "func_80121F5C",
+   "vram": 2148671324,
+   "size": 1084,
+   "status": "open"
+  },
+  {
+   "name": "func_80122398",
+   "vram": 2148672408,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_801223C0",
+   "vram": 2148672448,
+   "size": 824,
+   "status": "open"
+  },
+  {
+   "name": "func_801226F4",
+   "vram": 2148673268,
+   "size": 324,
+   "status": "open"
+  },
+  {
+   "name": "func_80122838",
+   "vram": 2148673592,
+   "size": 476,
+   "status": "open"
+  },
+  {
+   "name": "func_80122A14",
+   "vram": 2148674068,
+   "size": 620,
+   "status": "asm"
+  },
+  {
+   "name": "func_80122C7C",
+   "vram": 2148674684,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "func_80122CE4",
+   "vram": 2148674788,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80122CF4",
+   "vram": 2148674804,
+   "size": 560,
+   "status": "open"
+  },
+  {
+   "name": "func_80122F24",
+   "vram": 2148675364,
+   "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "func_80122F84",
+   "vram": 2148675460,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "func_80122FA0",
+   "vram": 2148675488,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_80122FF4",
+   "vram": 2148675572,
+   "size": 32,
+   "status": "asm"
+  },
+  {
+   "name": "func_80123014",
+   "vram": 2148675604,
+   "size": 228,
+   "status": "open"
+  },
+  {
+   "name": "func_801230F8",
+   "vram": 2148675832,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "func_80123130",
+   "vram": 2148675888,
+   "size": 280,
+   "status": "open"
+  },
+  {
+   "name": "func_80123248",
+   "vram": 2148676168,
+   "size": 572,
+   "status": "open"
+  },
+  {
+   "name": "func_80123484",
+   "vram": 2148676740,
+   "size": 432,
+   "status": "open"
+  },
+  {
+   "name": "func_80123634",
+   "vram": 2148677172,
+   "size": 876,
+   "status": "open"
+  },
+  {
+   "name": "func_801239A0",
+   "vram": 2148678048,
+   "size": 672,
+   "status": "open"
+  },
+  {
+   "name": "func_80123C40",
+   "vram": 2148678720,
+   "size": 1068,
+   "status": "open"
+  },
+  {
+   "name": "func_8012406C",
+   "vram": 2148679788,
+   "size": 3492,
+   "status": "open"
+  },
+  {
    "name": "func_80124E10",
    "vram": 2148683280,
    "size": 240,
@@ -25789,14 +27654,20 @@
   {
    "name": "func_80124F00",
    "vram": 2148683520,
-   "size": 888,
+   "size": 892,
    "status": "open"
   },
   {
    "name": "func_80125278",
    "vram": 2148684408,
-   "size": 160,
-   "status": "asm"
+   "size": 4,
+   "status": "open"
+  },
+  {
+   "name": "func_8012527C",
+   "vram": 2148684412,
+   "size": 156,
+   "status": "open"
   },
   {
    "name": "func_80125318",
@@ -25807,7 +27678,13 @@
   {
    "name": "func_801253D4",
    "vram": 2148684756,
-   "size": 264,
+   "size": 116,
+   "status": "open"
+  },
+  {
+   "name": "func_80125448",
+   "vram": 2148684872,
+   "size": 148,
    "status": "open"
   },
   {
@@ -25825,7 +27702,31 @@
   {
    "name": "func_80125678",
    "vram": 2148685432,
-   "size": 4820,
+   "size": 2040,
+   "status": "open"
+  },
+  {
+   "name": "func_80125E70",
+   "vram": 2148687472,
+   "size": 128,
+   "status": "open"
+  },
+  {
+   "name": "func_80125EF0",
+   "vram": 2148687600,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_80125F18",
+   "vram": 2148687640,
+   "size": 824,
+   "status": "open"
+  },
+  {
+   "name": "func_80126250",
+   "vram": 2148688464,
+   "size": 1788,
    "status": "open"
   },
   {
@@ -25838,6 +27739,354 @@
    "name": "func_80126C58",
    "vram": 2148691032,
    "size": 848,
+   "status": "open"
+  },
+  {
+   "name": "func_80126FA8",
+   "vram": 2148691880,
+   "size": 248,
+   "status": "open"
+  },
+  {
+   "name": "func_801270A0",
+   "vram": 2148692128,
+   "size": 232,
+   "status": "open"
+  },
+  {
+   "name": "func_80127188",
+   "vram": 2148692360,
+   "size": 128,
+   "status": "open"
+  },
+  {
+   "name": "func_80127208",
+   "vram": 2148692488,
+   "size": 1764,
+   "status": "open"
+  },
+  {
+   "name": "func_801278EC",
+   "vram": 2148694252,
+   "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_80127944",
+   "vram": 2148694340,
+   "size": 32,
+   "status": "open"
+  },
+  {
+   "name": "func_80127A68",
+   "vram": 2148694632,
+   "size": 132,
+   "status": "open"
+  },
+  {
+   "name": "func_80127AEC",
+   "vram": 2148694764,
+   "size": 860,
+   "status": "open"
+  },
+  {
+   "name": "func_80127E48",
+   "vram": 2148695624,
+   "size": 84,
+   "status": "open"
+  },
+  {
+   "name": "func_80127E9C",
+   "vram": 2148695708,
+   "size": 620,
+   "status": "open"
+  },
+  {
+   "name": "func_80128108",
+   "vram": 2148696328,
+   "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "func_80128190",
+   "vram": 2148696464,
+   "size": 536,
+   "status": "open"
+  },
+  {
+   "name": "func_801283A8",
+   "vram": 2148697000,
+   "size": 156,
+   "status": "open"
+  },
+  {
+   "name": "func_80128444",
+   "vram": 2148697156,
+   "size": 156,
+   "status": "open"
+  },
+  {
+   "name": "func_801284E0",
+   "vram": 2148697312,
+   "size": 76,
+   "status": "open"
+  },
+  {
+   "name": "func_8012852C",
+   "vram": 2148697388,
+   "size": 2088,
+   "status": "open"
+  },
+  {
+   "name": "func_80128D54",
+   "vram": 2148699476,
+   "size": 612,
+   "status": "open"
+  },
+  {
+   "name": "func_80128FB8",
+   "vram": 2148700088,
+   "size": 1328,
+   "status": "open"
+  },
+  {
+   "name": "func_801294E8",
+   "vram": 2148701416,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_80129510",
+   "vram": 2148701456,
+   "size": 108,
+   "status": "open"
+  },
+  {
+   "name": "func_8012957C",
+   "vram": 2148701564,
+   "size": 36,
+   "status": "open"
+  },
+  {
+   "name": "func_801295A0",
+   "vram": 2148701600,
+   "size": 696,
+   "status": "open"
+  },
+  {
+   "name": "func_80129858",
+   "vram": 2148702296,
+   "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "func_80129908",
+   "vram": 2148702472,
+   "size": 224,
+   "status": "open"
+  },
+  {
+   "name": "func_801299E8",
+   "vram": 2148702696,
+   "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "func_80129A1C",
+   "vram": 2148702748,
+   "size": 276,
+   "status": "open"
+  },
+  {
+   "name": "func_80129B30",
+   "vram": 2148703024,
+   "size": 1236,
+   "status": "open"
+  },
+  {
+   "name": "func_8012A004",
+   "vram": 2148704260,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_8012A02C",
+   "vram": 2148704300,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "func_8012A064",
+   "vram": 2148704356,
+   "size": 188,
+   "status": "open"
+  },
+  {
+   "name": "func_8012A120",
+   "vram": 2148704544,
+   "size": 1176,
+   "status": "open"
+  },
+  {
+   "name": "func_8012A5B8",
+   "vram": 2148705720,
+   "size": 524,
+   "status": "open"
+  },
+  {
+   "name": "func_8012AE58",
+   "vram": 2148707928,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "func_8012AEC0",
+   "vram": 2148708032,
+   "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "func_8012AF00",
+   "vram": 2148708096,
+   "size": 8,
+   "status": "open"
+  },
+  {
+   "name": "func_8012AF08",
+   "vram": 2148708104,
+   "size": 280,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B020",
+   "vram": 2148708384,
+   "size": 216,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B0F8",
+   "vram": 2148708600,
+   "size": 252,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B1F4",
+   "vram": 2148708852,
+   "size": 300,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B320",
+   "vram": 2148709152,
+   "size": 256,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B420",
+   "vram": 2148709408,
+   "size": 272,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B530",
+   "vram": 2148709680,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B574",
+   "vram": 2148709748,
+   "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_8012B5BC",
+   "vram": 2148709820,
+   "size": 2004,
+   "status": "open"
+  },
+  {
+   "name": "func_8012BD90",
+   "vram": 2148711824,
+   "size": 1708,
+   "status": "open"
+  },
+  {
+   "name": "func_8012C43C",
+   "vram": 2148713532,
+   "size": 912,
+   "status": "open"
+  },
+  {
+   "name": "func_8012C7CC",
+   "vram": 2148714444,
+   "size": 3200,
+   "status": "open"
+  },
+  {
+   "name": "func_8012D44C",
+   "vram": 2148717644,
+   "size": 4876,
+   "status": "open"
+  },
+  {
+   "name": "func_8012E758",
+   "vram": 2148722520,
+   "size": 3860,
+   "status": "open"
+  },
+  {
+   "name": "func_8012F66C",
+   "vram": 2148726380,
+   "size": 1424,
+   "status": "open"
+  },
+  {
+   "name": "func_8012FBFC",
+   "vram": 2148727804,
+   "size": 336,
+   "status": "open"
+  },
+  {
+   "name": "func_8012FD4C",
+   "vram": 2148728140,
+   "size": 372,
+   "status": "open"
+  },
+  {
+   "name": "func_8012FEC0",
+   "vram": 2148728512,
+   "size": 888,
+   "status": "open"
+  },
+  {
+   "name": "func_80130238",
+   "vram": 2148729400,
+   "size": 348,
+   "status": "open"
+  },
+  {
+   "name": "func_80130394",
+   "vram": 2148729748,
+   "size": 756,
+   "status": "open"
+  },
+  {
+   "name": "func_80130688",
+   "vram": 2148730504,
+   "size": 268,
+   "status": "open"
+  },
+  {
+   "name": "func_80130794",
+   "vram": 2148730772,
+   "size": 8,
+   "status": "open"
+  },
+  {
+   "name": "func_8013079C",
+   "vram": 2148730780,
+   "size": 64,
    "status": "open"
   },
   {
@@ -26021,6 +28270,66 @@
    "status": "open"
   },
   {
+   "name": "func_80136A6C",
+   "vram": 2148756076,
+   "size": 208,
+   "status": "open"
+  },
+  {
+   "name": "func_80136B3C",
+   "vram": 2148756284,
+   "size": 908,
+   "status": "open"
+  },
+  {
+   "name": "func_80136EC8",
+   "vram": 2148757192,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "func_80136EE0",
+   "vram": 2148757216,
+   "size": 12,
+   "status": "open"
+  },
+  {
+   "name": "func_80136EEC",
+   "vram": 2148757228,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80136EFC",
+   "vram": 2148757244,
+   "size": 16,
+   "status": "open"
+  },
+  {
+   "name": "func_80136F0C",
+   "vram": 2148757260,
+   "size": 720,
+   "status": "open"
+  },
+  {
+   "name": "func_801371DC",
+   "vram": 2148757980,
+   "size": 1772,
+   "status": "open"
+  },
+  {
+   "name": "func_801378C8",
+   "vram": 2148759752,
+   "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_801378F0",
+   "vram": 2148759792,
+   "size": 80,
+   "status": "open"
+  },
+  {
    "name": "func_80138884",
    "vram": 2148763780,
    "size": 524,
@@ -26072,6 +28381,12 @@
    "name": "func_80139358",
    "vram": 2148766552,
    "size": 676,
+   "status": "open"
+  },
+  {
+   "name": "func_80139A80",
+   "vram": 2148768384,
+   "size": 572,
    "status": "open"
   },
   {
@@ -27155,6 +29470,30 @@
    "address": 2147833828,
    "size": 52,
    "kind": "func"
+  },
+  {
+   "name": ".L80112390",
+   "address": 2148606864,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": ".L801194C0",
+   "address": 2148635840,
+   "size": 432,
+   "kind": "bss"
+  },
+  {
+   "name": ".L8011BF50",
+   "address": 2148646736,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": ".L801255D8",
+   "address": 2148685272,
+   "size": 160,
+   "kind": "func"
   }
  ],
  "global_types": [
@@ -27255,7 +29594,7 @@
   },
   {
    "address": 2147853412,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -27634,13 +29973,28 @@
    "source": "match"
   },
   {
+   "address": 2147871084,
+   "type": "Slot[]",
+   "source": "match"
+  },
+  {
    "address": 2147871364,
    "type": "Sfx1DD24[]",
    "source": "match"
   },
   {
+   "address": 2147877260,
+   "type": "Entry[]",
+   "source": "match"
+  },
+  {
    "address": 2147878040,
    "type": "Bank1DF58[]",
+   "source": "match"
+  },
+  {
+   "address": 2147878048,
+   "type": "Entry2[10]",
    "source": "match"
   },
   {
@@ -27969,12 +30323,32 @@
    "source": "match"
   },
   {
+   "address": 2147892024,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147892032,
+   "type": "f64",
+   "source": "match"
+  },
+  {
    "address": 2147892040,
    "type": "f64",
    "source": "match"
   },
   {
    "address": 2147892048,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147892056,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147892064,
    "type": "f64",
    "source": "match"
   },
@@ -28091,6 +30465,36 @@
   {
    "address": 2147902376,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2147902412,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902440,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902452,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902484,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902528,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902572,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -29480,7 +31884,7 @@
   },
   {
    "address": 2148264128,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -29640,7 +32044,7 @@
   },
   {
    "address": 2148266572,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -29701,6 +32105,11 @@
   {
    "address": 2148269700,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148269744,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -30315,7 +32724,7 @@
   },
   {
    "address": 2148635832,
-   "type": "s32",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -30359,6 +32768,16 @@
    "source": "match"
   },
   {
+   "address": 2148645064,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148645072,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2148645076,
    "type": "u32",
    "source": "match"
@@ -30386,6 +32805,11 @@
   {
    "address": 2148645104,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148645108,
+   "type": "Entry *",
    "source": "match"
   },
   {
@@ -30795,7 +33219,7 @@
   },
   {
    "address": 2148661240,
-   "type": "u16",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -30891,6 +33315,11 @@
   {
    "address": 2148661600,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148661608,
+   "type": "u8",
    "source": "match"
   },
   {
@@ -31085,7 +33514,7 @@
     "alias_schema": 1,
     "fingerprint": "5efc135fcd2c9c37ba2e863c51249bc2e0f0d6199cc550fce511c405693c1e0b",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.60993
+    "at": 1796085647.88738
    }
   },
   {
@@ -31192,7 +33621,7 @@
     "alias_schema": 1,
     "fingerprint": "bed08a34bd217caaa7d738593a64691d3eac4e2bc73fd172a2937cdd7f4a8ce2",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.6850932
+    "at": 1796085647.963381
    }
   },
   {
@@ -31215,7 +33644,7 @@
     "alias_schema": 1,
     "fingerprint": "016ad5bd0825da9303c223cabd3a666782917fa947bf5d868b3ba4d97f39fed9",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.688274
+    "at": 1796085647.976434
    }
   },
   {
@@ -31238,7 +33667,7 @@
     "alias_schema": 1,
     "fingerprint": "82a4d0093e12baaa65a8df86b7212dcc54f00983ef4e717ef5bd1b20433d22d2",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.6956851
+    "at": 1796085647.986319
    }
   },
   {
@@ -31261,7 +33690,7 @@
     "alias_schema": 1,
     "fingerprint": "752243875925a57790eca4f0dce5c561b903c18defcb5dec754041605e9a5be9",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.69767
+    "at": 1796085648.000798
    }
   },
   {
@@ -31375,7 +33804,7 @@
     "alias_schema": 1,
     "fingerprint": "f0a8e71af589d1a5d3e35cd6be1637423883eff139880dbddd86d582b0a75f4c",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.781578
+    "at": 1796085648.081304
    },
    "asm_code": "Verified handwritten SDK assembly; no C matching required."
   },
@@ -31433,7 +33862,7 @@
     "alias_schema": 1,
     "fingerprint": "4f543b52784b3c12d855e88641a3fbcbf8109b1ce15d30832db5a80d24017395",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847961.79767
+    "at": 1796085648.099436
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -31457,7 +33886,7 @@
     "alias_schema": 1,
     "fingerprint": "36e9f8c34c64ed06a230ff9023a90d7e6ef79f5fd0d6be8e53c4355d1f26b1c2",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847961.8026261
+    "at": 1796085648.108664
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -31506,7 +33935,7 @@
     "alias_schema": 1,
     "fingerprint": "1449a596fd14e4aec9b35c0366b3d48a94cff80c96a236938262a861554953be",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847961.854847
+    "at": 1796085648.2018812
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -31677,7 +34106,7 @@
     "alias_schema": 1,
     "fingerprint": "83a36582fc38f58fd4545403913290a125bfafba08b3c04eefee42fcc44fc3fa",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847961.98854
+    "at": 1796085648.450437
    }
   },
   {
@@ -31700,7 +34129,7 @@
     "alias_schema": 1,
     "fingerprint": "d90bd6f6597405093b6464f9fb8ebfe76908af75fab306d23fc73d32471c4613",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.065093
+    "at": 1796085648.490386
    }
   },
   {
@@ -31723,7 +34152,7 @@
     "alias_schema": 1,
     "fingerprint": "eb61dab959ffc74d406e1b09215e72ec5e95e6927437a603b142d3fb8d233a6a",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.067762
+    "at": 1796085648.4992058
    }
   },
   {
@@ -31745,7 +34174,7 @@
     "alias_schema": 1,
     "fingerprint": "a46d646fd1203128bec06e962efa60fafd3865c515cd0b3ba51265d6d81c8510",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.072132
+    "at": 1796085648.510102
    },
    "asm_code": "Verified handwritten SDK assembly; no C matching required."
   },
@@ -31869,7 +34298,7 @@
     "alias_schema": 1,
     "fingerprint": "2c8ebc014118179f6783d415d7cc82e482a2d6534062d0b788a632fc9c9f3ab3",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847962.1160681
+    "at": 1796085648.551
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -32172,7 +34601,7 @@
     "alias_schema": 1,
     "fingerprint": "9d508138084533c020f34b9406fbee17f91ec43e2f264567c7309e5b262b2c31",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847962.190997
+    "at": 1796085648.6888871
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -32196,7 +34625,7 @@
     "alias_schema": 1,
     "fingerprint": "b7d7924f12c5c6d0a2b67f077cd6695ee1ea6847ea6f9a7b1b5110f6b655a652",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1795847962.1929832
+    "at": 1796085648.6973262
    },
    "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
   },
@@ -32285,7 +34714,7 @@
     "alias_schema": 1,
     "fingerprint": "47cd9ad10914bb752f19a593eaf6aec9f0ece3215227cd55671dc9d75e7243c0",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.243747
+    "at": 1796085648.8217971
    }
   },
   {
@@ -32307,7 +34736,7 @@
     "alias_schema": 1,
     "fingerprint": "4c1841c690838b3bdcbc09b443e87b81b2b632f6ccce694728314a99df0fdeed",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.246051
+    "at": 1796085648.976792
    },
    "asm_code": "Verified handwritten SDK assembly; no C matching required."
   },
@@ -32335,7 +34764,7 @@
     "alias_schema": 1,
     "fingerprint": "5305bfb7196c9cc4d36930fd825cdef8d4212ddbf90517cf15dc376e3a0b9066",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.274734
+    "at": 1796085649.095807
    },
    "asm_code": "Verified handwritten SDK assembly; no C matching required."
   },
@@ -32359,7 +34788,7 @@
     "alias_schema": 1,
     "fingerprint": "5a6dcf40aaa5816662d6ea25c11c9a6badb7d259054975e6b87d74b5893aa275",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.277035
+    "at": 1796085649.105528
    }
   },
   {
@@ -32382,7 +34811,7 @@
     "alias_schema": 1,
     "fingerprint": "501696d764c4a4156bdffda2cd0a92b1d7d328d913f1c659299597bc0f836cb5",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.280746
+    "at": 1796085649.118229
    }
   },
   {
@@ -32405,7 +34834,7 @@
     "alias_schema": 1,
     "fingerprint": "f9e6d65f70ff47a7f404af6a30b674ba8ad971fb3ad5262aacfd41ce248a36c3",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.282748
+    "at": 1796085649.125876
    }
   },
   {
@@ -32428,7 +34857,7 @@
     "alias_schema": 1,
     "fingerprint": "3b18638a121b039037040ca05623e66d6cceb0773011eaeb954b8a500fba0f26",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.284572
+    "at": 1796085649.13605
    }
   },
   {
@@ -32451,7 +34880,7 @@
     "alias_schema": 1,
     "fingerprint": "5f33f7664fe8a2ff2564885a04eb280c45bf24f88b98774527f0d18efd1ae74d",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.285799
+    "at": 1796085649.145895
    }
   },
   {
@@ -32474,7 +34903,7 @@
     "alias_schema": 1,
     "fingerprint": "75ff99f29aeb2b55de915e9dfa56400e231938ed5a360c18b71523767531c22a",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.286217
+    "at": 1796085649.1535912
    }
   },
   {
@@ -32497,7 +34926,7 @@
     "alias_schema": 1,
     "fingerprint": "ce8a1aadf1360df8f1ab35c5d2b726ce16fdffc0f5f14f720a41012c3e5655f9",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.288772
+    "at": 1796085649.165559
    }
   },
   {
@@ -32520,7 +34949,7 @@
     "alias_schema": 1,
     "fingerprint": "50479bf6b6077c31dfea556842085584b625800bea72c154a444f29539833619",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.289186
+    "at": 1796085649.172329
    }
   },
   {
@@ -32568,7 +34997,7 @@
     "alias_schema": 1,
     "fingerprint": "b634e4255bfa2508e40da2f02d111fa63a5018bea7aca2259a6000572822b9f5",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.3134809
+    "at": 1796085649.298517
    }
   },
   {
@@ -32591,7 +35020,7 @@
     "alias_schema": 1,
     "fingerprint": "2c79f938be041fe6b2c9cc051ef71a32f94b36fd1c343b71bf46517216202e7e",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1795847962.317872
+    "at": 1796085649.3102899
    }
   },
   {
@@ -32670,9 +35099,44 @@
    "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
   },
   {
-   "name": "func_80125278",
-   "vram": 2148684408,
+   "name": "func_801205E0",
+   "vram": 2148664800,
+   "asm_code": "reads v1 before setting it: compiled code gets its arguments in a0-a3"
+  },
+  {
+   "name": "func_8012107C",
+   "vram": 2148667516,
+   "asm_code": "reads v1 before setting it: compiled code gets its arguments in a0-a3"
+  },
+  {
+   "name": "func_80121434",
+   "vram": 2148668468,
+   "asm_code": "writes s0 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80121558",
+   "vram": 2148668760,
+   "asm_code": "writes s0 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80121964",
+   "vram": 2148669796,
+   "asm_code": "writes s0 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80121C24",
+   "vram": 2148670500,
    "asm_code": "writes s2 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80122A14",
+   "vram": 2148674068,
+   "asm_code": "writes s4 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80122FF4",
+   "vram": 2148675572,
+   "asm_code": "reads v0 before setting it: compiled code gets its arguments in a0-a3"
   }
  ]
 }
