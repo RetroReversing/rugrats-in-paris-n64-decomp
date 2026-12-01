@@ -24,6 +24,7 @@ void func_80125448(void *arg0) {
     void *temp_a0_3;
     void *temp_s2;
     void *var_s0;
+    s32 pad[2];
 
     temp_s2 = M2C_FIELD(arg0, M2C_UNK **, 0x24);
     var_s1 = 0;
