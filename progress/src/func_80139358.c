@@ -49,16 +49,19 @@ s32 __repair_phase_var_s1_2;
     D_801213EC = temp_v0;
     key = temp_v0;
     do {
-        temp_v1 = M2C_FIELD(*(s32 *)((M2C_FIELD(var_a0, s32 *, 0x3C) * 4) + key), s32 **, 4);
+        temp_s0 = *(void **)((M2C_FIELD(var_a0, s32 *, 0x3C) * 4) + key);
+        temp_v1 = M2C_FIELD(temp_s0, s32 **, 4);
         var_s1 += 1;
         *temp_v1 |= 0x04000000;
         var_a0 += 4;
     } while (var_s1 < 0xC);
     func_8000B428(0x3E8, 0, 0);
     func_800278F8(2);
-    func_800212D8(func_8002D4AC(M2C_FIELD(*(s32 *)((M2C_FIELD(D_80121430, s32 *, 0x6C) * 4) + D_801213EC), s32 *, 0xC), 0), 2560.0f, 1);
+    temp_s0 = *(void **)((M2C_FIELD(D_80121430, s32 *, 0x6C) * 4) + D_801213EC);
+    func_800212D8(func_8002D4AC(M2C_FIELD(temp_s0, s32 *, 0xC), 0), 2560.0f, 1);
     __repair_phase_var_s1_2 = 0;
-    func_800212D8(func_8002D4AC(M2C_FIELD(*(s32 *)((M2C_FIELD(D_80121430, s32 *, 0x70) * 4) + D_801213EC), s32 *, 0xC), 0), 2048.0f, 1);
+    temp_s0 = *(void **)((M2C_FIELD(D_80121430, s32 *, 0x70) * 4) + D_801213EC);
+    func_800212D8(func_8002D4AC(M2C_FIELD(temp_s0, s32 *, 0xC), 0), 2048.0f, 1);
     do {
         temp_s0 = *(s32 *)((M2C_FIELD(((__repair_phase_var_s1_2 * 4) + D_80121430), s32 *, 0xC) * 4) + D_801213EC);
         func_800212D8(func_8002D4AC(M2C_FIELD(temp_s0, s32 *, 0xC), 0), 512.0f, 1);
