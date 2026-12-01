@@ -66,7 +66,7 @@ void func_80015A80(void) {
         M2C_FIELD(temp_s0_2, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0_2, u16 *, 0x158) | 8);
     }
     temp_fv0 = (temp_fs0 + 4.0f) / 40.0f;
-    M2C_FIELD(temp_s0_2, u8 *, 0x150) = 0x205080;
+    M2C_FIELD(temp_s0_2, s32 *, 0x150) = 0x205080;
     M2C_FIELD(temp_s0_2, u8 *, 0x150) = 0xF8;
     M2C_FIELD(temp_s0_2, f32 *, 0x118) = 160.0f;
     M2C_FIELD(temp_s0_2, f32 *, 0x130) = 0.17453292f;
@@ -74,23 +74,17 @@ void func_80015A80(void) {
     M2C_FIELD(temp_s0_2, f32 *, 0x128) = temp_fv0;
     M2C_FIELD(temp_s0_2, f32 *, 0x124) = temp_fv0;
     func_80021BEC(temp_s0_2, 0xFF);
-    var_v1 = abs(temp_s4);
-    if (var_v1 != 2) {
-        if ((__repair_inline(var_v1, 3)) && (var_v1 == 1)) {
-          f32 var_fv0_1;
-          f32 var_fv1_1;
-            var_fv1_1 = 20.0f;
-            var_fv0_1 = sp18 / 2.0f;
-          var_fs0 = var_fv0_1 / var_fv1_1;
-        } else {
-          f32 var_fv0_2;
-          f32 var_fv1_2;
-            var_fv0_2 = sp18 / 2.0f;
-            var_fv1_2 = 80.0f;
-          var_fs0 = var_fv0_2 / var_fv1_2;
-        }
-    } else {
-        var_fs0 = (sp18 / 2.0f) / 40.0f;
+    switch (abs(temp_s4)) {
+        case 1:
+            var_fs0 = (sp18 / 2.0f) / 20.0f;
+            break;
+        case 2:
+            var_fs0 = (sp18 / 2.0f) / 40.0f;
+            break;
+        case 3:
+        default:
+            var_fs0 = (sp18 / 2.0f) / 80.0f;
+            break;
     }
     if (temp_s4 < 0) {
         var_fs0 = -var_fs0;
