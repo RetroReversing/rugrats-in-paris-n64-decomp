@@ -111302,11 +111302,11 @@
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
    "symbols_sha256": "d905becf646eb2ea33bc4c89ef3b35a9c2e95f9aea1b99bdad53479d818fc433",
-   "recorded_at": 1796085911.8424919,
-   "attempt_id": 1129576421820,
-   "source_sha256": "a1a2675982f4d2fd01e1870dae32897c110e319d243f6b9db9024508af5f956c",
+   "recorded_at": 1796249792.966112,
+   "attempt_id": 1129576424111,
+   "source_sha256": "cbcaecf216de7e27e9489612a92510945059fa77fdce2dd08bc6edb40e4ce1d5",
    "header_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
-   "context_version": 1,
+   "context_version": 632,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -111314,7 +111314,8 @@
      "-mips3",
      "-mgp32",
      "-mfp32",
-     "-O2"
+     "-O2",
+     "-g"
     ],
     "timeout": 20
    },
@@ -111338,7 +111339,8 @@
       "-mips3",
       "-mgp32",
       "-mfp32",
-      "-O2"
+      "-O2",
+      "-g"
      ],
      "timeout": 20
     },
@@ -111360,20 +111362,21 @@
      "-mgp32",
      "-mfp32",
      "-O2",
+     "-g",
      "-I{include}",
      "{src}",
      "-o",
      "{obj}"
     ],
     "language": "c",
-    "context_unit": "",
-    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_unit": "local_source_1129576400492",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
     "context_sha256": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89"
    },
    "target_sha256": "78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378",
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "vram": 2148664480,
-   "unit": "code_80117FA8_087134_087C6C",
+   "unit": "local_source_1129576400492",
    "mode": "rom"
   },
   "func_80122398": {
@@ -127496,7 +127499,8 @@
   "a828702534d0597e29efa58711558c654044685c1acb8ceb00e75eff884bfd10": "typedef struct { f32 x, y, z; } Vec3f;\n\ns32 func_80000460(void);\nvoid func_80005798(void *, f32, s32);\nvoid func_8000C0F8(void *, void *, s32, void *);\nvoid *func_8001EF34(s32 *, s32, s32, s32);\nvoid *func_8001FDBC(s32, s32, f32, f32, f32, s32);\ns32 func_80020540(s32);\nvoid *func_80026690(s32);\nf32 func_8004B770(f32);\nf32 func_8004C250(f32);\n\nextern void *D_8009E928[2];\nextern s32 D_80120A90;\nextern s32 D_80120AD8;\nextern s32 D_801259CC;\nextern Vec3f D_80127C28;\nextern f64 D_80127C38;\n\nvoid func_801111A4(u8 *arg0) {\n    f32 sp18[4][4];\n    Vec3f sp58;\n    f32 s, c;\n    u8 *obj;\n    u8 *obj2;\n    void **data;\n\n    sp58 = D_80127C28;\n    obj = func_8001FDBC(0x1FF, 0x3E, 0.0f, 0.0f, 0.0f, 4);\n    if (obj != NULL) {\n        *(void **)(obj + 0xA0) = &D_801259CC;\n        func_8000C0F8(arg0, sp18, 0x1C, &sp58);\n        *(f32 *)(obj + 0xA4) = sp18[3][0];\n        *(f32 *)(obj + 0xA8) = sp18[3][1];\n        *(f32 *)(obj + 0xAC) = sp18[3][2];\n        *(f32 *)(obj + 0xD4) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj + 0xD8) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj + 0xDC) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj + 0xE0) = *(f32 *)(obj + 0xE4) = 15.0f;\n        *(s32 *)(obj + 0x10C) = 0x80606060;\n        s = func_8004C250(*(f32 *)(arg0 + 0x78));\n        c = func_8004B770(*(f32 *)(arg0 + 0x78));\n        *(f32 *)(obj + 0xF4) = s * 128.0f;\n        *(f32 *)(obj + 0xF8) = -10.24f;\n        *(f32 *)(obj + 0xFC) = c * 128.0f;\n        *(f32 *)(obj + 0xEC) = (f32)((f64)func_80020540(0x14) * D_80127C38);\n        *(s16 *)(obj + 0x12A) = 0x12C;\n        *(f32 *)(obj + 0x100) = s * 25.6f;\n        *(f32 *)(obj + 0x108) = c * 25.6f;\n        func_80005798(obj + 0xA4, *(f32 *)(arg0 + 0x78), 8);\n        obj2 = (u8 *)func_80000460();\n        *(void **)(obj2 + 4) = func_8001EF34(NULL, 0, 0, 0);\n        *(f32 *)(obj2 + 0x68) = *(f32 *)(obj + 0xA4);\n        *(f32 *)(obj2 + 0x6C) = *(f32 *)(obj + 0xA8);\n        *(f32 *)(obj2 + 0x70) = *(f32 *)(obj + 0xAC);\n        *(f32 *)(obj2 + 0x1A8) = -179.2f;\n        *(f32 *)(obj2 + 0x1AC) = -179.2f;\n        *(f32 *)(obj2 + 0x1B0) = -179.2f;\n        *(f32 *)(obj2 + 0x1B4) = 179.2f;\n        *(f32 *)(obj2 + 0x1B8) = 179.2f;\n        *(f32 *)(obj2 + 0x1BC) = 179.2f;\n        *(s32 *)(obj2 + 0x194) = 4;\n        *(void **)(obj2 + 0x198) = func_80026690(0x30);\n        *(s32 *)(obj2 + 0x19C) = 0;\n        data = func_80026690(0xC);\n        *(void **)(obj + 0x94) = data;\n        *(s16 *)((u8 *)data + 8) = 0;\n        data[0] = obj2;\n        if (arg0 == D_8009E928[0]) {\n            data[1] = D_8009E928[1];\n        } else {\n            data[1] = D_8009E928[0];\n        }\n        *(void **)(obj + 0x90) = &D_80120AD8;\n        *(void **)(obj + 0x98) = &D_80120A90;\n    }\n}\n",
   "24265e130585bf4785f835524c1b9f904c92b8013846502ab03dbb3db46be070": "typedef struct { u32 w0, w1; } Gfx;\ntypedef struct {\n    void (*fn)(void *, s32 *, Gfx **, void *);\n    s32 size;\n} DrawEntry;\n\ntypedef struct {\n    u8 pad0[0x30];\n    u32 count;\n    u8 pad34[8];\n    s32 *cmds;\n} Model;\n\nu32 func_8002D800(void *, s32, s8 *, s32 **);\nu8 *func_8002D87C(s32 *, s32);\nu8 *func_8002D8D0(s32 *, s32);\nextern DrawEntry D_80060720[];\nextern s32 D_80066EDC;\n\nvoid func_8002D590(s32 arg0, Model *arg1, s8 *arg2, Gfx **arg3, s32 arg4, s32 arg5) {\n    s32 *sp10;\n    u32 i;\n    u32 start;\n    s32 type;\n    DrawEntry *ent;\n    u8 *mat;\n    u8 *tex;\n    u8 *curTex;\n    Gfx *g;\n\n    curTex = NULL;\n    if (!(arg0 & 2)) {\n        sp10 = arg1->cmds;\n        for (i = 0; i < arg1->count; i++) {\n            type = *sp10;\n            ent = &D_80060720[type & 7];\n            if ((type & 6) == arg0) {\n                ent->fn(arg1, sp10, arg3, NULL);\n                arg2[i] = 1;\n            }\n            sp10 = (s32 *)((u8 *)sp10 + ent->size);\n        }\n    } else {\n        while ((start = func_8002D800(arg1, arg0, arg2, &sp10)) != -1U) {\n            mat = func_8002D87C(sp10, arg4);\n            g = *arg3;\n            *arg3 = g + 1;\n            g->w0 = 0xDE000000;\n            g->w1 = *(u32 *)(mat + 0x10) - 0x80000000;\n            for (i = start; i < arg1->count; i++) {\n                type = *sp10;\n                ent = &D_80060720[type & 7];\n                if (((type & 6) == arg0) & (func_8002D87C(sp10, arg4) == mat)) {\n                    tex = func_8002D8D0(sp10, arg5);\n                    if (tex != curTex) {\n                        Gfx *g2 = *arg3;\n                        curTex = tex;\n                        *arg3 = g2 + 1;\n                        g2->w0 = 0xDE000000;\n                        g2->w1 = *(u32 *)(curTex + 0xC) - 0x80000000;\n                        if (**(u16 **)(curTex + 8) & 1) {\n                            D_80066EDC = 0;\n                        } else {\n                            D_80066EDC = 1;\n                        }\n                    }\n                    ent->fn(arg1, sp10, arg3, mat);\n                    arg2[i] = 1;\n                }\n                sp10 = (s32 *)((u8 *)sp10 + ent->size);\n            }\n        }\n    }\n}\n",
   "6a147a23441bf36f0902e370508cd28b0031b423c0e3ebdf98be6bc218895211": "typedef struct { f32 x, y, z; } Vec3f;\n\nvoid func_800055BC(void *, f32, f32, f32, u16);\nvoid func_8000C0F8(void *, void *, s32, void *);\nextern Vec3f D_80127C70;\nextern Vec3f D_80127C7C;\nextern Vec3f D_80127C28;\n\ns32 func_80111E5C(void *arg0) {\n    f32 sp18[4][4];\n    Vec3f sp58;\n    u32 pad64;\n    Vec3f sp68;\n    u32 pad74;\n    Vec3f sp78;\n\n    sp58 = D_80127C70;\n    sp68 = D_80127C7C;\n    sp78 = D_80127C28;\n    func_8000C0F8(arg0, sp18, 0x1C, &sp78);\n    func_800055BC(arg0, sp18[3][0], 0.0f, sp18[3][2], 0xA);\n    func_8000C0F8(arg0, sp18, 0x16, &sp58);\n    func_800055BC(arg0, sp18[3][0], 0.0f, sp18[3][2], 8);\n    func_8000C0F8(arg0, sp18, 0x19, &sp68);\n    func_800055BC(arg0, sp18[3][0], 0.0f, sp18[3][2], 8);\n    return 0;\n}\n",
-  "0c067ef54940b439fa6bea7f91d1bff422b6a5e422bc2917e2f091eea6c42f52": "void func_80021BEC(void *, s16);\nvoid *func_80021F10(s32, s32, f32, f32, s32);\nextern s32 *D_80120560[];\n\nvoid func_80139A80(s32 arg0) {\n    s32 i;\n    s32 id;\n    s32 x, y;\n\n    x = 0;\n    id = D_80120560[arg0][0];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][1];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][2];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][3];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n}\n"
+  "0c067ef54940b439fa6bea7f91d1bff422b6a5e422bc2917e2f091eea6c42f52": "void func_80021BEC(void *, s16);\nvoid *func_80021F10(s32, s32, f32, f32, s32);\nextern s32 *D_80120560[];\n\nvoid func_80139A80(s32 arg0) {\n    s32 i;\n    s32 id;\n    s32 x, y;\n\n    x = 0;\n    id = D_80120560[arg0][0];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][1];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][2];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n    x += 0x50;\n    id = D_80120560[arg0][3];\n    for (i = 0, y = -8; i < 4; i++, id += 4, y += 0x40) {\n        func_80021BEC(func_80021F10((arg0 - 0x4545) & 0xFFFF, id, (f32)x, (f32)y, 0), 0x190);\n    }\n}\n",
+  "cbcaecf216de7e27e9489612a92510945059fa77fdce2dd08bc6edb40e4ce1d5": "/* machine-generated by m2c: a starting point, not a match */\nvoid func_801204A0(void) {\n\n}"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
