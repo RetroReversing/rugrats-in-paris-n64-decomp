@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to pushSceneGroup in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F958 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #define WORD(p) (*(s32 *)(p))
@@ -69,6 +69,3 @@ inline static u16 *inline_fn(u16 *arg0)
   }
   return 0;
 }
-
-
-

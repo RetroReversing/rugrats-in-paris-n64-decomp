@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399083.h"
+
 s8 *func_8000D6D4(s8 *, s32, s32);
 
 s8 *func_8000D790(s8 *arg0, f32 arg1, s32 arg2, s32 arg3) {
@@ -24,4 +24,3 @@ s8 *func_8000D790(s8 *arg0, f32 arg1, s32 arg2, s32 arg3) {
     }
     return func_8000D6D4(p, whole, arg3);
 }
-

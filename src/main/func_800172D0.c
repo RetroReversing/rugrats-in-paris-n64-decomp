@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399234.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3f;
@@ -56,4 +56,3 @@ s32 func_800172D0(Vec3f *arg0, Mesh *arg1, Vec3f *arg2, s32 arg3) {
     }
     return 1;
 }
-

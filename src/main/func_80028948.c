@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399699.h"
+
 /* Partial candidate from function #1284195221538 in project #299; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,4 +24,3 @@ s32 osPfsDeleteFile();
 void func_80028948(s32 arg0, void *arg1) {
     osPfsDeleteFile(arg0, M2C_FIELD(arg1, u16 *, 8), M2C_FIELD(arg1, s32 *, 4), arg1 + 0xE, arg1 + 0xA);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398909.h"
+
 typedef struct { s32 unk0; u8 pad[0x14]; } Struct18;
 typedef struct { s32 unk0; u8 pad[0x30]; } Struct34;
 typedef struct { s32 unk0; u8 pad[0x24]; } Struct28;
@@ -115,4 +115,3 @@ void func_80001C30(void) {
         }
     }
 }
-

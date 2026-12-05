@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to computeVoiceGains in TWINE (matched), with its names changed by decompdecomp */
 extern f32 D_80060C40[], D_80060C44[], D_80060E44[];
 /* Converts volume, pan and reverb inputs into 16-bit mixer gains by interpolating

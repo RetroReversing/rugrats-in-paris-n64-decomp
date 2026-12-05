@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399702.h"
+
 /* Partial candidate from function #1284195221540 in project #299; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 osPfsFreeBlocks(void *, s32 *); /* matched callee */
@@ -23,4 +23,3 @@ void func_800289E8(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
         *arg3 = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80058348 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in roundDigitString in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Rounds the decimal digit string buf to len digits. The digit at buf[len] decides it: below
@@ -52,4 +52,3 @@ end:
   cutTail[1] = 0;
   return intPart + 1;
 }
-

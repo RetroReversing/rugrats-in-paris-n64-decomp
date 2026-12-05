@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398856.h"
+
 extern s32 (*D_80058530[])(void *, void *);
 
 void func_80000AAC(s8 *arg0) {
@@ -22,4 +22,3 @@ void func_80000AAC(s8 *arg0) {
         }
     }
 }
-

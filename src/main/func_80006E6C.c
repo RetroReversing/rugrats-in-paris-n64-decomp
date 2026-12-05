@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,4 +24,3 @@ void func_80006E6C(void *arg0) {
     __repair_rows: { func_80006C64(arg0 + 0xA4, M2C_FIELD(arg0, s32 *, 0x94) + 0x40, 12.8f, 3, M2C_FIELD(arg0, s32 *, 0x10C) & 0xFFFFFF); }
 if (0) goto __repair_rows;
 }
-

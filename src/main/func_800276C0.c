@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399659.h"
+
 typedef struct Node276C0 { struct Node276C0 *next; struct Task276C0 *task; } Node276C0;
 typedef struct Ctx276C0 { u8 data[0x60]; } Ctx276C0;
 typedef struct Task276C0 { Node276C0 *node; Ctx276C0 *ctx; u8 pad[0x20]; } Task276C0;
@@ -32,4 +32,3 @@ s32 func_800276C0(s32 arg0) {
     func_80027D20();
     return 0;
 }
-

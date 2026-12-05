@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398998.h"
+
 typedef struct Data0A948 { s32 a; s32 b; s32 c; } Data0A948;
 typedef struct Task0A948 { u8 pad[0x24]; Data0A948 *data; } Task0A948;
 extern Task0A948 *D_80117824;
@@ -35,4 +35,3 @@ void func_8000A948(void) {
         func_800278F8(1);
     }
 }
-

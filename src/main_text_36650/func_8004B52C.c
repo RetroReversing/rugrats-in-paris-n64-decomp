@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A229C in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80283368 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007E740 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -87,4 +87,3 @@ void func_8004B52C(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

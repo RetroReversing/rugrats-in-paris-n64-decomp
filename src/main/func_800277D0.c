@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399660.h"
+
 typedef struct Node277D0 { struct Node277D0 *next; struct Task277D0 *task; } Node277D0;
 typedef struct Task277D0 {
     Node277D0 *node;
@@ -43,4 +43,3 @@ Task277D0 *func_800277D0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     func_80026268(&D_80066EB8, sp18, 1, func_80027CA8, &sp1C);
     return task;
 }
-

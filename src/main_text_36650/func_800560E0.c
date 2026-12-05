@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576400338.h"
+
 /* identical to func_80059A80 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059F20 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -22,4 +22,3 @@ s32 func_800560E0(s32 arg0) {
     func_80056124();
     return arg0;
 }
-

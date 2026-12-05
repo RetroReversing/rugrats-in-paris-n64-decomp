@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399790.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -186,4 +186,3 @@ void func_8002DB7C(void *arg0, void * arg1_in, void ** arg2_in) {
     (((Rec_func_8002DB7C_temp_v1_10 *) temp_v1_10)->m0) = 0x06000204;
     (((Rec_func_8002DB7C_temp_v1_10 *) temp_v1_10)->m4) = 0x406;
 }
-

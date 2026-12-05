@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023CE2C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateSeqChannelsAlt in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CFFC in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ extern Seq010C *D_80072EAC;
         } while (!finished);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398850.h"
+
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Obj04A0 { u32 u0; u8 *mtx_obj; u8 pad[0x18C]; u32 count; Vec3 *verts; } Obj04A0;
 extern void func_80022B40(void *, Vec3 *, Vec3 *);
@@ -31,4 +31,3 @@ void func_800004A0(Obj04A0 *arg0) {
         dst++;
     }
 }
-

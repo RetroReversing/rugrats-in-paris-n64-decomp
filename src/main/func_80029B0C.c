@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399725.h"
+
 typedef struct S29B0C {
     u32 u0; u8 pad[0x28];
     u16 n1; u16 n2;
@@ -29,4 +29,3 @@ void func_80029B0C(S29B0C *arg0, s32 *arg1, s32 **arg2) {
     }
     arg0->u3C = 0;
 }
-

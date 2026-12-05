@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399397.h"
+
 typedef struct {
     f32 x, y, z, w;
 } Quat;
@@ -94,4 +94,3 @@ void func_8001FB30(State *arg0, u16 arg1, Anim *arg2, s32 arg3, u16 arg4) {
         arg0->rem = arg3 - prev;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399739.h"
+
 typedef struct {
     u32 *ptr;
     u32 size;
@@ -55,4 +55,3 @@ void func_8002A900(void) {
     D_800C0C64 = 1000000.0f / (f32)(((D_80085828 - D_8011BE88) * 64ULL) / 3000ULL);
     func_8002A8D4();
 }
-

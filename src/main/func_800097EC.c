@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,4 +33,3 @@ void func_800097EC(void *arg0, void *arg1, void *arg2, void *arg3) {
     D_800BFE70 += (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4)) / 24.0f;
     D_800BFE74 += (M2C_FIELD(arg3, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8)) / 24.0f;
 }
-

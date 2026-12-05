@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399193.h"
+
 typedef struct {
     s32 id;
     s32 x;
@@ -117,4 +117,3 @@ void func_80013E60(void) {
         D_800BEB18 = func_80013918;
     }
 }
-

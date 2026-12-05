@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399046.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern f32 D_8011BD84;
 
@@ -15,4 +15,3 @@ void func_8000C190(s32 arg0, void *arg1) {
         while (D_8011BD84 <= -3.1415925f) D_8011BD84 += 6.283185f;
     }
 }
-

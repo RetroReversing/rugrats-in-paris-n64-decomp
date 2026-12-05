@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399663.h"
+
 typedef struct Node2798C {
     struct Node2798C *next;
 } Node2798C;
@@ -41,4 +41,3 @@ void func_8002798C(void) {
     func_80026140(&D_80066EBC, cur, 1, &sp10);
     func_800285B0(D_80066E50);
 }
-

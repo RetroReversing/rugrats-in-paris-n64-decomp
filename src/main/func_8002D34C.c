@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,4 +23,3 @@ extern M2C_UNK D_80060724;
 void *func_8002D34C(s32 *arg0) {
     return (s8 *)arg0 + *((M2C_UNK *)((s8 *)&D_80060724 + ((*arg0 & 7) * 8)));
 }
-

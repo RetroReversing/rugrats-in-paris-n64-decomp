@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to startSceneGroupSound in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003FE8C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_80060E50;
@@ -51,4 +51,3 @@ if (skipLock) { result = func_8003C410(a, b, entry, param2, param3); } else { fu
   }
   return -1;
 }
-

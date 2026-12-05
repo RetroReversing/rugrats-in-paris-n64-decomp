@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023C840 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stepSequenceTracks in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8003A38C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -166,4 +166,3 @@ s32 func_8003CA10(void)
     }
     return anyActive;
 }
-

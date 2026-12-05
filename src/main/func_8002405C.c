@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8001CFE8 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800440A0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6E34 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ extern f32 m2c_fbits;
 f32 func_8002405C(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399393.h"
+
 typedef struct Bone1F2C4 {
     u16 u0; u16 u2; u32 u4;
     f32 q[4];
@@ -41,4 +41,3 @@ s32 func_8001F2C4(Obj1F2C4 *arg0) {
     func_8001FA94(sub->root, arg0->bones, sp10);
     return 1;
 }
-

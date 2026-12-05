@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399230.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -49,4 +49,3 @@ void func_80016E90(Vec3 *arg0, s32 arg1, Vec3 *arg2, Vec3 *arg3) {
     arg2[0].z = minz;
     arg2[1].z = maxz;
 }
-

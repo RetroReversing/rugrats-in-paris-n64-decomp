@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023A558 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8003D93C(s32);
@@ -531,5 +531,3 @@ extern s32 D_8011BF18;
   while (voiceIdx < 0x20);
   func_800396B8();
 }
-
-

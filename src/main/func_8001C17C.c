@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399310.h"
+
 typedef union { struct { u32 w0, w1; } words; u64 force_align; } Gfx;
 #define G(p, a, b) { Gfx *_g = (p); _g->words.w0 = (a); _g->words.w1 = (b); }
 typedef struct { s16 x, y, z; u8 pad[10]; } Vtx;
@@ -29,4 +29,3 @@ s32 func_8001C17C(void) {
     G(D_8011B8EC++, 0x06000402, 0x00000604);
     return 1;
 }
-

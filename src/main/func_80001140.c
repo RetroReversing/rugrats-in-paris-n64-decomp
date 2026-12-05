@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398896.h"
+
 typedef s32 (*Fn1140)(void *, s32 **, f32, f32, f32);
 s32 func_80001140(void *arg0, s32 **arg1) {
     s32 *p = *arg1;
@@ -18,4 +18,3 @@ s32 func_80001140(void *arg0, s32 **arg1) {
     fn = (*(Fn1140 **)((u8 *)arg0 + 0x14))[idx];
     return fn(arg0, arg1, f1, f2, f3);
 }
-

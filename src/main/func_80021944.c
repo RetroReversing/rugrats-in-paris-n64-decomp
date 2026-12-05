@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* draft from the matched look-alike func_8002191C (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,4 +28,3 @@ s32 func_80021944(void *arg0, void *arg1) {
     }
     return var_v0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80241658 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B998 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to invertAffineTransform in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -43,4 +43,3 @@ void func_800422C8(void *arg0, void *arg1) {
     dst[10] = ((-src[9] * dst[3]) - (src[10] * dst[4])) - (src[11] * dst[5]);
     dst[11] = ((-src[9] * dst[6]) - (src[10] * dst[7])) - (src[11] * dst[8]);
 }
-

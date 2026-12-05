@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399424.h"
+
 typedef struct { f32 r, g, b; } ColorF;
 typedef struct {
     u32 flags;
@@ -62,4 +62,3 @@ void func_80020958(void *arg0, u8 *arg1) {
     arg1[2] = (s32)(col.b * 255.0f);
     arg1[3] = 0xFF;
 }
-

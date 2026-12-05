@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399485.h"
+
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec4 { f32 v[4]; } Vec4;
 extern Mtx4 D_80085610;
@@ -24,4 +24,3 @@ void func_80022A48(Mtx4 *arg0, Vec4 *arg1, Vec4 *arg2) {
         *arg2 = *dst;
     }
 }
-

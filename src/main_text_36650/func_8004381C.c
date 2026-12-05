@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80083EB0 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8024294C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002CA9C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ void func_8004381C(s32 arg0, s32 arg1, s8 arg2) {
         D_80078C80[(u8)arg0] = arg2;
     }
 }
-

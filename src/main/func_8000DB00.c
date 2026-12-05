@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399088.h"
+
 u8 func_8000DA88(u8, s8 *);
 
 f32 func_8000DB00(u8 *arg0, s32 arg1) {
@@ -17,4 +17,3 @@ f32 func_8000DB00(u8 *arg0, s32 arg1) {
     }
     return (f32)p[1];
 }
-

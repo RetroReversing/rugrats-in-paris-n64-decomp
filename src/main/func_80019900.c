@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399256.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3;
@@ -118,4 +118,3 @@ void func_80019900(Entity *arg0, Query *arg1) {
         }
     }
 }
-

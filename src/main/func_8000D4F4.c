@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399078.h"
+
 void func_8000D4F4(u8 *arg0, s8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     if (*arg0 == arg2) {
         if (arg1 < 0) {
@@ -20,4 +20,3 @@ void func_8000D4F4(u8 *arg0, s8 arg1, u8 arg2, u8 arg3, s32 arg4) {
         }
     }
 }
-

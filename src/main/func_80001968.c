@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398904.h"
+
 typedef struct {
     f32 x, y, z;
     f32 rx, ry, rz;
@@ -45,4 +45,3 @@ void func_80001968(Mover *arg0) {
     }
     arg0->flags &= ~1;
 }
-

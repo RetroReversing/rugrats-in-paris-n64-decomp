@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399786.h"
+
 typedef struct {
     void *fn;
     s32 size;
@@ -28,4 +28,3 @@ u32 func_8002D800(Mesh *arg0, s32 arg1, u8 *arg2, u8 **arg3) {
     }
     return -1U;
 }
-

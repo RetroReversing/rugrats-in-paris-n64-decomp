@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80284838 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C440 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009CDA0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -69,4 +69,3 @@ s32 func_80051D70(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
     *lenReg = length - 1;
     return 0;
 }
-

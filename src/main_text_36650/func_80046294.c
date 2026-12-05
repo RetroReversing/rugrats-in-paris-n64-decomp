@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80243CD4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initVoiceAllocator in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s8 D_80085814; extern char D_800BEC22[]; extern u8 D_800C1E58[]; extern u16 D_80117724; extern s8 D_8011BE1C; extern s8 D_8011BF14; extern s8 D_8011F624; typedef struct { u8 prev; u8 next; u16 active; } Links;

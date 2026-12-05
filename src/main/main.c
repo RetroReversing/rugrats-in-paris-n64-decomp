@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_a9c510078a7258fe2561.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399726.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void func_80050FE8();
 void osStartThread(void *); /* matched callee */
@@ -25,4 +25,3 @@ void main(void) {
     osCreateThread(D_80119308, 1, &func_8002A628, 0, D_801176D0, 0);
     osStartThread(D_80119308);
 }
-

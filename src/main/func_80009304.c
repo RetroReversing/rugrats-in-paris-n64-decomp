@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398981.h"
+
 void func_800090FC(s32, u16, f32, f32);
 int abs(int);
 extern u16 D_8011F7F6;
@@ -41,4 +41,3 @@ s32 func_80009304(u16 *arg0, u16 *arg1, f32 arg2, f32 arg3) {
     }
     return ret;
 }
-

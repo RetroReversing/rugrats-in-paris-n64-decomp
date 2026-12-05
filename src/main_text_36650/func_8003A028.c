@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80239E58 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startSoundRegionVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 retargetMatchingVoices(s32, s32, s32);
@@ -165,6 +165,3 @@ do {
   }
   return var_v0;
 }
-
-
-

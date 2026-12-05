@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399639.h"
+
 typedef struct Node { struct Node *next; u32 addr; u32 size; } Node;
 Node *func_80027020(Node *arg0, u32 arg1) {
     struct { Node *best; u32 val; } s;
@@ -15,4 +15,3 @@ Node *func_80027020(Node *arg0, u32 arg1) {
     }
     return s.best;
 }
-

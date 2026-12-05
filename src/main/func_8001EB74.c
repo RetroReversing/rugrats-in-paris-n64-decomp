@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399377.h"
+
 typedef void (*Fn1EB74)(void *, s32 **, f32, f32);
 extern Fn1EB74 D_800585E0[];
 s32 func_8001EB74(void *arg0, s32 **arg1) {
@@ -14,4 +14,3 @@ s32 func_8001EB74(void *arg0, s32 **arg1) {
     fn(arg0, arg1, f1, f2);
     return 0;
 }
-

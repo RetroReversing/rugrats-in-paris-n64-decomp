@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023B3A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainParam14 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void func_80042970(u8, u8, u8, u8);
@@ -42,4 +42,3 @@ extern unsigned char D_8011BF6D[];
   }
   return status;
 }
-

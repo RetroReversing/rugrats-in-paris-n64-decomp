@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80240C34 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003AF74 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundGroupAddEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -87,4 +87,3 @@ loop_7:
     D_8007379C += 1;
     *((f32 *)((s8 *)D_80073620 + temp_v0_2)) = arg1;
 }
-

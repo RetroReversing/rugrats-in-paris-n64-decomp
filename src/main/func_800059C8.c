@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398945.h"
+
 void * func_8001FDBC(s32, s32, f32, f32, f32, s32);
 void func_80022B40(s32, f32 *, f32 *);
 void func_80053A40(f32 *, s32, s32);
@@ -50,4 +50,3 @@ void func_800059C8(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     *(f32 *)((s8 *)arg1 + 0x10) = sp18[1][1];
     *(f32 *)((s8 *)arg1 + 0x14) = sp18[1][2];
 }
-

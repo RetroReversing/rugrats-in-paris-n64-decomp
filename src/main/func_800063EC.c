@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398949.h"
+
 void *func_8001FDBC(s32, s32, f32, f32, f32, s32);
 s32 func_80020540(s32);
 s16 *func_80026690(s32);
@@ -48,4 +48,3 @@ void func_800063EC(f32 *arg0, f32 arg1, u16 arg2) {
         }
     }
 }
-

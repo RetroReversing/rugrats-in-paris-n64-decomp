@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399272.h"
+
 s32 func_8000A758();
 s32 func_8000A7B4();
 s32 func_8000A810();
@@ -50,4 +50,3 @@ void func_8001A7E0(void) {
         func_8001D8E8(D_8011F7F4[D_8011F6A0 + 9]);
     }
 }
-

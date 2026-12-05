@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399044.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -88,4 +88,3 @@ temp_v1 = (*held_D_8011F93A);
     }
     func_800277D0(&func_80001F34, 0, 0, 0xFF, 0x800, 0x80, 1);
 }
-

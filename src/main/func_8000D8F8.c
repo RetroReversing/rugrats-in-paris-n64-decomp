@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399085.h"
+
 typedef struct { s32 f00; s32 f04; u8 pad[0x10]; } EntryD8F8;
 extern EntryD8F8 D_8005B8EC[];
 f32 func_8000D8F8(void *arg0, f32 *arg1) {
@@ -9,4 +9,3 @@ f32 func_8000D8F8(void *arg0, f32 *arg1) {
     *arg1 = (f32)D_8005B8EC[idx].f00;
     return ret;
 }
-

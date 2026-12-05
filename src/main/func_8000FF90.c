@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399125.h"
+
 typedef struct { u32 unk0; u32 flags; u8 pad8[0x10]; } Item;
 typedef struct { u32 unk0, unk4, flags, unkC; void (*cb)(s32); s32 arg; Item items[1]; } Menu;
 typedef struct { u8 pad[0x158]; u16 flags; } Cursor;
@@ -102,4 +102,3 @@ s32 func_8000FF90(void) {
     func_800221C0();
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399194.h"
+
 typedef struct { u8 pad[8]; s32 flags; } Menu;
 typedef struct { u8 pad[0x118]; f32 x; f32 y; } Sprite;
 typedef struct { s32 f0; u8 pad[32]; } Slot_800C014C;
@@ -68,4 +68,3 @@ void func_80014288(void) {
         }
     }
 }
-

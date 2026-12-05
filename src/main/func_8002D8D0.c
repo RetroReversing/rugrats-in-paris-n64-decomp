@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399788.h"
+
 typedef struct {
     s32 flags;
     u8 pad04[0xC];
@@ -23,4 +23,3 @@ s32 func_8002D8D0(ObjD8D0 *arg0, s32 *arg1) {
         return arg1[arg0->s12];
     }
 }
-

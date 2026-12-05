@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to flushDmaRequestQueue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 a, b, c; } T9D100;
 s32 func_800607F0(s32, s32);
@@ -36,4 +36,3 @@ extern s32 D_801177A4;
         D_80083004 = 0;
     }
 }
-

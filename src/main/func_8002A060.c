@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399729.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { Gfx *ptr; u32 size; u8 flag; u8 pad[3]; } SlotA;
 void func_80026B0C(void);
@@ -58,4 +58,3 @@ s32 func_8002A060(void) {
     }
     return 1;
 }
-

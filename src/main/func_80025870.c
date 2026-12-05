@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399577.h"
+
 /* identical to func_80205DE0 in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #193273528543 in project #45; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -21,4 +21,3 @@ s32 func_800258DC();
 void func_80025870(s32 arg0) {
     func_800258DC(arg0, 1);
 }
-

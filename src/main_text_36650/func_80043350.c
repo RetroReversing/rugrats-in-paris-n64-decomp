@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80242480 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to getMidiControllerValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))

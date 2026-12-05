@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399252.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3;
@@ -95,4 +95,3 @@ void func_80018E20(Entity *arg0, s32 *arg1, Vec3 *arg2, Vec3 *arg3, Vec3 *arg4) 
     *arg2 = sp108;
     *arg4 = sp128;
 }
-

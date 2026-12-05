@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399533.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,4 +32,3 @@ f32 func_8002454C(void *arg0, void *arg1, void *arg2) {
     temp3 = M2C_FIELD(arg1, f32 *, 4) - temp_ft3;
     return ((temp2 - temp_ft2) * (M2C_FIELD(arg2, f32 *, 4) - temp_ft3)) - (temp3 * temp);
 }
-

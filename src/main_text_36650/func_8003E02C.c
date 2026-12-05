@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023DE5C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800298AC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundEntitySetParam in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -56,4 +56,3 @@ void func_8003E02C(s32 arg0, s16 arg1) {
         func_8003900C();
     }
 }
-

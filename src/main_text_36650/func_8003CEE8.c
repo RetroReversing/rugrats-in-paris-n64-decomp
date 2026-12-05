@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023CD18 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to seqUpdateNoteList in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CEE8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -66,4 +66,3 @@ start:
     } while (var_s0 != NULL);
     return 1;
 }
-

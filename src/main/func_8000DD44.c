@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,4 +41,3 @@ repair_exit:
     var_fv0_b = (f32) M2C_FIELD(arg0, s32 *, 8) - temp_fv0;
         return (f32) (s32) var_fv0_b;
 }
-

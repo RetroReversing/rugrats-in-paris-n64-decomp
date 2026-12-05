@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399804.h"
+
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x; u8 pad[14]; } Vtx10;
 void func_8002FBE4(s32 count, const Vec3 *src, Vtx10 *dst, const f32 m[4][4]) {
@@ -21,4 +21,3 @@ void func_8002FBE4(s32 count, const Vec3 *src, Vtx10 *dst, const f32 m[4][4]) {
         x = src->x;
     }
 }
-

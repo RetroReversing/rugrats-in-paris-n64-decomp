@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576400404.h"
+
 /* draft from the matched look-alike func_80022DD4 (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,4 +28,3 @@ void func_80022D98(s32 arg0) {
     func_8002266C(sp10);
     func_8002286C(arg0, sp10, arg0);
 }
-

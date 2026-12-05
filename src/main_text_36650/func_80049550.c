@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to setVoiceChainModulation in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80049550 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void func_80038FC4(void);
@@ -46,4 +46,3 @@ extern unsigned char D_8011BF6D[];
     }
     return result;
 }
-

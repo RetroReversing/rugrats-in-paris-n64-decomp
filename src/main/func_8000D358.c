@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern void *D_80117818;
 extern s32 D_8011781C;
@@ -15,4 +15,3 @@ void func_8000D358(void) {
         D_80117818 = (((Rec_func_8000D358_D_80117818 *) D_80117818)->m4);
     }
 }
-

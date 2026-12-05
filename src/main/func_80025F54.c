@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,4 +36,3 @@ s32 func_80025F54(void *arg0, void *arg1, void *arg2) {
     temp_v0 = M2C_FIELD(arg2, u32 *, 8);
     return (temp_v0 >= var_a0) & (var_a1 >= temp_v0);
 }
-

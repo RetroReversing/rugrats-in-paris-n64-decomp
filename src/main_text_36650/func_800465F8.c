@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80244038 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sndStopNode in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_800394CC();
@@ -106,4 +106,3 @@ no_head:
     }
     return result;
 }
-

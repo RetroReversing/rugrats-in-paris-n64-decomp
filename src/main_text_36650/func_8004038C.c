@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023F71C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039A5C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -74,4 +74,3 @@ extern s32 D_8011B8F0;
     }
     return -1;
 }
-

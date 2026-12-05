@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399454.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_800219B4(void *arg0, void **arg1) {
     void **var_a1 = arg1;
@@ -20,4 +20,3 @@ loop_1:
     *(void **)arg0 = var_v0;
     *var_a1 = arg0;
 }
-

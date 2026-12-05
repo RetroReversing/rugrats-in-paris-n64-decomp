@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399495.h"
+
 typedef struct {
     f32 x, y, z, w;
 } Quat;
@@ -42,4 +42,3 @@ void func_800231EC(f32 m[4][4], Quat *q) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80126B70_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071950 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B09D0 in MS. PAC-MAN MM (local match library) (matched), with its names changed by decompdecomp */
@@ -76,5 +76,3 @@ s32 func_80052140(void)
 {
   return inline_fn(0 - 1);
 }
-
-

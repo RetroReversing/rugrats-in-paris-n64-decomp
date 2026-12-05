@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399629.h"
+
 typedef struct Node26B9C {
     struct Node26B9C *next;
     s32 f04;
@@ -41,4 +41,3 @@ void func_80026B9C(void) {
     D_8011BE30 = NULL;
     D_800C1DC8 = NULL;
 }
-

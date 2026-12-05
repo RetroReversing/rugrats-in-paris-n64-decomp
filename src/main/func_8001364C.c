@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399189.h"
+
 typedef struct {
     u8 pad[0x118];
     f32 x;
@@ -27,4 +27,3 @@ void func_8001364C(s16 arg0) {
     D_8011F360[arg0]->y = y;
     D_8011F360[arg0]->flags |= 0x300;
 }
-

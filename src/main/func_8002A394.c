@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern volatile s32 D_800606D4;
 extern u8 D_8011F9C4[];
 s32 func_8002A394(void) {
@@ -16,4 +16,3 @@ s32 func_8002A394(void) {
     } while (done != 1);
     return 0;
 }
-

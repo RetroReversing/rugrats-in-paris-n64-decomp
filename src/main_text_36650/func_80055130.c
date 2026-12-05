@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in format_to_buffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_8007EA70[];
 #ifdef PORT
@@ -29,4 +29,3 @@ void func_80055130(char *dst, const char *fmt, ...) {
 #endif
     *dst=0;
 }
-

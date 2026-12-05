@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399309.h"
+
 typedef struct Vtx4 { s16 x, y, z; u16 flag; s16 s, t; u8 r, g, b, a; } Vtx4;
 extern Vtx4 D_80066D70[4];
 
@@ -29,4 +29,3 @@ void func_8001C06C(u8 *arg0, u8 *arg1, s32 arg2) {
     D_80066D70[2].a = 0xFF;
     D_80066D70[3].a = 0xFF;
 }
-

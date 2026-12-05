@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399734.h"
+
 typedef struct { s32 w[20]; } ViMode;
 void osStartThread(void *);
 void osViBlack(s32);
@@ -36,4 +36,3 @@ void func_8002A628(void) {
     osStartThread(D_801194C0);
     while (1) {}
 }
-

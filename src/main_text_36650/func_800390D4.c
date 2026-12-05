@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80238F04 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800364A4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceSetup in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -77,4 +77,3 @@ void func_800390D4(s32 voiceId, void *desc, s32 resetGain) {
         M2C_FIELD(voiceFlags, u16 *, 2) = (u16) (M2C_FIELD(voiceFlags, u16 *, 2) | 1);
     }
 }
-

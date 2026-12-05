@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399408.h"
+
 typedef struct Part202EC {
     struct Part202EC *next;
     u8 pad04[0xA0];
@@ -45,4 +45,3 @@ void func_800202EC(void) {
         }
     }
 }
-

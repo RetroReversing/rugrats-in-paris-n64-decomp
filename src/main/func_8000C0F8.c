@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399045.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,4 +44,3 @@ __repair_addr = (char *)((((Rec_func_8000C0F8_arg0 *) arg0)->m4));
     { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); func_8002286C(sp10, __fence_temp_s0, arg1); }
     func_8002286C(arg1, (((Rec_func_8000C0F8_arg0 *) arg0)->m4) + 0x14, arg1);
 }
-

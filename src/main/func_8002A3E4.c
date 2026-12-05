@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399731.h"
+
 extern volatile s32 D_800606B4;
 extern volatile s32 D_800606D8;
 extern volatile s32 D_800606E4;
@@ -16,4 +16,3 @@ s32 func_8002A3E4(void) {
     D_8011BEC0 = frames;
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399745.h"
+
 typedef struct {
     s32 ptr;
     u32 size;
@@ -24,4 +24,3 @@ s32 func_8002B1E0(void) {
     }
     return 0;
 }
-

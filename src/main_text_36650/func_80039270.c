@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802390A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036640 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C380 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ s32 __repair_operand;
         M2C_FIELD(temp_a0, u16 *, 0x48) = (u16) M2C_FIELD(temp_a0, u16 *, 0x28);
     }
 }
-

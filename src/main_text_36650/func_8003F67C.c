@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to registerChunksFromIdList in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002AEFC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009278C in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,4 +31,3 @@ void func_8003F67C(u16 *arg0, void *arg1) {
         arg0++;
     }
 }
-

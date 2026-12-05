@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80241B28 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to storeMidiControllerValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 D_80073840[][16][0x86];
@@ -22,4 +22,3 @@ inline static void St(u8 i, u8 r, u8 b, u8 v) {
         St(controller, channel, bank, value >> 7);
     }
 }
-

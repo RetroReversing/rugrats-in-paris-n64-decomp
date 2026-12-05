@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80243BE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002F424 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -55,4 +55,3 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
     }
     M2C_FIELD(voice, s32 *, 0x60) = -1;
 }
-

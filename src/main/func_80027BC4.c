@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399666.h"
+
 typedef struct Obj { s32 u0, u4, flags; } Obj;
 typedef struct Node { struct Node *next; Obj *obj; } Node;
 extern Node *D_80066EB8;
@@ -18,4 +18,3 @@ void func_80027BC4(u32 arg0, u32 arg1) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399253.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3f;
@@ -66,4 +66,3 @@ s32 func_800190D8(PolyObj *arg0, PolyObj *arg1, Vec3f *arg2, u32 *arg3, u32 *arg
     }
     return 0;
 }
-

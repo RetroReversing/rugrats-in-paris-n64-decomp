@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80244B3C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003037C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceApplyEnvelope in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -53,4 +53,3 @@ s32 func_800470FC(VoiceA20C *voice, EvA20C *envelope) {
 __shared_return_0:
     return 0;
 }
-

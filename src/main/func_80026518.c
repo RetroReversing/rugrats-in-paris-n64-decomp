@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node { struct Node *next; } Node;
 s32 func_80026518(Node **arg0, Node *arg1, s32 arg2, s32 *arg3) {
     Node *cur = *arg0;
@@ -16,4 +16,3 @@ s32 func_80026518(Node **arg0, Node *arg1, s32 arg2, s32 *arg3) {
     *arg3 = 2;
     return 0;
 }
-

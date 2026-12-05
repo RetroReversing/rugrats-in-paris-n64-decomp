@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80086FF8 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8017D618 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8024DEC8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -92,4 +92,3 @@ extern u8 D_8011772C, D_8011772D, D_8011772E, D_8011772F, D_80117730;
     MMIO32(0xA4500010) = 0x3FFF;
     MMIO32(0xA4500014) = 0xF;
 }
-

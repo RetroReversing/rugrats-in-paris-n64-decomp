@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_800075C8();
 s32 func_80007680();
@@ -24,4 +24,3 @@ void func_80007890(s32 arg0, s32 arg1) {
     func_800075C8(arg0, 0xF, 0xF, 0);
     func_80021D18(0x300);
 }
-

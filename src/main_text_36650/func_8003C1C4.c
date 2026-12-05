@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023BFF4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039594 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F2D4 in TWINE (matched), with its names changed by decompdecomp */
@@ -133,5 +133,3 @@ void func_8003C1C4(s32 arg0) {
     } while (i >= 0);
     func_80046B30();
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399060.h"
+
 typedef struct {
     u32 unk0;
     u32 flags;
@@ -72,4 +72,3 @@ void func_8000CF10(Menu *arg0, u16 arg1) {
     func_80021F90(0x1FE, func_8000B194);
     func_80021F90(0x1FD, func_8000B2B4);
 }
-

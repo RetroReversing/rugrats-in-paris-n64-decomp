@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399456.h"
+
 typedef struct Vtx21AB0 { u8 pad[0xC]; u8 r, g, b, a; } Vtx21AB0;
 typedef struct Spr21AB0 {
     struct Spr21AB0 *next;
@@ -54,4 +54,3 @@ Spr21AB0 *func_80021AB0(s16 arg0) {
     }
     return NULL;
 }
-

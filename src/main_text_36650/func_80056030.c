@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8005FB60 in Starshot (matched), with its names changed by decompdecomp */
 /* identical to func_8008DF70 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802522B0 in HYDRO THUNDER (matched), with its names changed by decompdecomp */
@@ -31,4 +31,3 @@ f64 func_80056030(f64 x, U *p) {
     }
     return x - p->d;
 }
-

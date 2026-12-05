@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80097D60_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023F4A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800397E0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -39,4 +39,3 @@ __repair_literal = 0;
         } while (var_v1 < (s32) D_8011FD44);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023BC38 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to getSequencePlayerFlagBit in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_800C0768;
@@ -35,5 +35,3 @@ extern s32 D_800C0774;
     return flags >> 31;
   }
 }
-
-

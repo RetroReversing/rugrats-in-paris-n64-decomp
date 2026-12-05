@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399785.h"
+
 typedef struct { u32 w0, w1; } Gfx;
 typedef struct {
     void (*fn)(void *, s32 *, Gfx **, void *);
@@ -74,4 +74,3 @@ void func_8002D590(s32 arg0, Model *arg1, s8 *arg2, Gfx **arg3, s32 arg4, s32 ar
         }
     }
 }
-

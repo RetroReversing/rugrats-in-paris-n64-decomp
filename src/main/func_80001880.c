@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398903.h"
+
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { Vec3f a; Vec3f b; } Sub;
 typedef struct {
@@ -27,4 +27,3 @@ void func_80001880(Obj *arg0) {
     arg0->avel.y = drot.y * inv;
     arg0->avel.z = drot.z * inv;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399471.h"
+
 extern s8 *D_8011BE80;
 
 void func_80022278(void) {
@@ -26,4 +26,3 @@ void func_80022278(void) {
         p = *(s8 **)p;
     }
 }
-

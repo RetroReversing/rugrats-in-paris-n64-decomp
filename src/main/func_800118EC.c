@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399160.h"
+
 extern char D_80064FBC[];
 
 void func_800118EC(u8 *arg0, s32 arg1, u8 *arg2) {
@@ -28,4 +28,3 @@ void func_800118EC(u8 *arg0, s32 arg1, u8 *arg2) {
     }
     arg2[out_idx] = 0;
 }
-

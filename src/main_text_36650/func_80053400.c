@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800BBA10 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to cordicAtanVectoring in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* CORDIC vectoring-mode arctangent: drives y toward zero and accumulates the angle in z. */
@@ -22,4 +22,3 @@ void func_80053400(s64 xin, s64 yin, f64 *out) {
     } while (i < 52);
     *out = func_80055CD0(z) / D_80066B80;
 }
-

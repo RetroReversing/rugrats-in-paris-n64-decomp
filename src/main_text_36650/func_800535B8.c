@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800BBBC8 in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to atan in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80053400(u64,u64,f64 *);

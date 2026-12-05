@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to findKeyRecord in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004524C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 rom; u32 pad4; u16 size; u16 padA; } Bank9835C;
@@ -35,4 +35,3 @@ s32 func_8004524C(s16 arg0, Out9835C *out) {
     }
     return -1;
 }
-

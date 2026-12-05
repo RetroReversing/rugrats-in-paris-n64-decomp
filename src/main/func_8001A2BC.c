@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399266.h"
+
 typedef struct {
     f32 x, y, z;
 } Vec3f;
@@ -59,4 +59,3 @@ void func_8001A2BC(Obj *arg0) {
         arg0->heading = arg0->cur.rot.y;
     }
 }
-

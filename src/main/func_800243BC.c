@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399527.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 f32 *func_800243BC(f32 *arg0) {
     char *var_a0;
@@ -26,4 +26,3 @@ f32 *func_800243BC(f32 *arg0) {
     } while (var_v1 < 3);
     return var_a1;
 }
-

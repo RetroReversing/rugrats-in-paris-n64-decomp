@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80244420 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to isVoiceHandleValid in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800BCB84[];
@@ -17,4 +17,3 @@ if (!inline_fn(stored, idByte)) goto __repair_compare_no;
 }
 return 1; __repair_compare_no:; } } return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399400.h"
+
 typedef struct Node { struct Node *next; u8 pad[0x90]; void *data; void (*dtor)(struct Node *); } Node;
 extern Node *D_800C0C68;
 extern void func_800269F4(void *);
@@ -27,4 +27,3 @@ s32 func_8001FE4C(Node *arg0) {
     }
     return 0;
 }
-

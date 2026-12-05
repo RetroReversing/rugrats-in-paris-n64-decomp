@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399826.h"
+
 void func_800313E0(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *src_base;
     u8 *dst_base;
@@ -18,4 +18,3 @@ void func_800313E0(u8 *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-

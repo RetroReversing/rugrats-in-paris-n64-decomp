@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399339.h"
+
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -41,4 +41,3 @@ void func_8001E38C(void) {
         }
     }
 }
-

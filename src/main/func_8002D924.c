@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399789.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -168,4 +168,3 @@ void func_8002D924(void *arg0, void *arg1, void **arg2_in) {
         (((Rec_func_8002D924_temp_v1_8 *) temp_v1_8)->m4) = 0;
     } while (0);
 }
-

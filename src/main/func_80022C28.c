@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80022A48 (matched), with its names changed by decompdecomp */
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec4 { f32 v[4]; } Vec4;
@@ -25,4 +25,3 @@ void func_80022C28(Mtx4 *arg0, Vec4 *arg1, Vec4 *arg2) {
         *arg2 = *dst;
     }
 }
-

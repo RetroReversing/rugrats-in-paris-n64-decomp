@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800336A4 in Battle for Naboo (local match library) (matched), with its names changed by decompdecomp */
 /* identical to validateSoundHandle in Indiana Jones (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80235880 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -31,4 +31,3 @@ __repair_guard_body: {
         return -1;
     }
 }
-

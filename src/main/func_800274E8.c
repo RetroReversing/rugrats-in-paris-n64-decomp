@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399654.h"
+
 typedef struct {
     u32 unk0;
     s32 *list4;
@@ -42,4 +42,3 @@ void func_800274E8(s32 *arg0) {
     func_8002854C(D_80066440, h->listC, n, sz);
     func_8002854C(D_8006646C, total_n, total_sz, total_sz + total_n * 0xC);
 }
-

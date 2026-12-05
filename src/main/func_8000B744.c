@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399037.h"
+
 typedef struct {
     u32 count;
     s32 *items;
@@ -32,4 +32,3 @@ s32 func_8000B744(Obj *arg0, s32 arg1) {
     }
     return 0;
 }
-

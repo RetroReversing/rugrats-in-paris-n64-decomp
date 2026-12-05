@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023FEC0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundVoiceStart in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8003B398();
@@ -43,4 +43,3 @@ cap:
   if (w >= 0x4000) r = w = 0x3FFF; else r = w;
   func_8003B570(h, r);
 }
-

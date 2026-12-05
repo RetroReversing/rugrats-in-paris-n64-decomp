@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802391B0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036750 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C490 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -13,4 +13,3 @@ extern s32 D_800695FC;
 void func_80039380(s32 arg0) {
     M2C_FIELD(((arg0 * 0x68) + D_800695FC), s8 *, 1) = 0;
 }
-

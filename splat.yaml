@@ -70,38 +70,505 @@ segments:
 - type: bin
   start: 424288
   follows_vram: main
-- name: code_8010C1B0
+- name: raw_slot_00
   type: code
-  start: 478800
-  vram: 2148581808
+  start: 479612
+  vram: 2148663500
   subsegments:
-  - - 478800
+  - - 479612
     - c
-    - code_8010C1B0
+    - raw_slot_00_00
+  - - 479788
+    - c
+    - raw_slot_00_00_07522C
+  - - 479868
+    - c
+    - raw_slot_00_00_07527C
+  - - 482300
+    - bin
+    - raw_slot_00_00_075BFC
+  - - 483212
+    - c
+    - raw_slot_00_01
+  - - 483528
+    - bin
+    - raw_slot_00_gap_2
+  - - 484108
+    - c
+    - raw_slot_00_02
+  - - 484244
+    - bin
+    - raw_slot_00_gap_3
+  - - 485456
+    - c
+    - raw_slot_00_03
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_00
+  symbol_name_format_no_rom: $VRAM_raw_slot_00
 - type: bin
-  start: 517488
-- name: code_80117FA8
+  start: 491612
+- name: raw_slot_01
   type: code
-  start: 527432
-  vram: 2148630440
+  start: 496676
+  vram: 2148664660
   subsegments:
-  - - 527432
+  - - 496676
     - c
-    - code_80117FA8
-- name: code_80124E10
+    - raw_slot_01_00
+  - - 496816
+    - c
+    - raw_slot_01_00_0794B0
+  - - 496940
+    - c
+    - raw_slot_01_01
+  - - 498088
+    - bin
+    - raw_slot_01_gap_2
+  - - 499268
+    - c
+    - raw_slot_01_02
+  - - 499936
+    - bin
+    - raw_slot_01_gap_3
+  - - 501136
+    - c
+    - raw_slot_01_02_07A590
+  - - 501876
+    - bin
+    - raw_slot_01_02_07A874
+  - - 501896
+    - c
+    - raw_slot_01_03
+  - - 502092
+    - bin
+    - raw_slot_01_gap_4
+  - - 502108
+    - c
+    - raw_slot_01_04
+  - - 502836
+    - bin
+    - raw_slot_01_gap_5
+  - - 502864
+    - c
+    - raw_slot_01_05
+  - - 508280
+    - bin
+    - raw_slot_01_gap_6
+  - - 509424
+    - c
+    - raw_slot_01_06
+  - - 509616
+    - bin
+    - raw_slot_01_gap_7
+  - - 510736
+    - c
+    - raw_slot_01_07
+  - - 513564
+    - bin
+    - raw_slot_01_gap_8
+  - - 516240
+    - c
+    - raw_slot_01_08
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_01
+  symbol_name_format_no_rom: $VRAM_raw_slot_01
+- type: bin
+  start: 517480
+- name: raw_slot_02
   type: code
-  start: 580272
-  vram: 2148683280
+  start: 529580
+  vram: 2148664844
   subsegments:
+  - - 529580
+    - c
+    - raw_slot_02_00
+  - - 530168
+    - bin
+    - raw_slot_02_gap_1
+  - - 532012
+    - c
+    - raw_slot_02_01
+  - - 532700
+    - c
+    - raw_slot_02_01_0820DC
+  - - 533116
+    - c
+    - raw_slot_02_02
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_02
+  symbol_name_format_no_rom: $VRAM_raw_slot_02
+- type: bin
+  start: 533292
+- name: raw_slot_03
+  type: code
+  start: 538576
+  vram: 2148664416
+  subsegments:
+  - - 538576
+    - c
+    - raw_slot_03_00
+  - - 538636
+    - bin
+    - raw_slot_03_gap_1
+  - - 538716
+    - c
+    - raw_slot_03_01
+  - - 538836
+    - bin
+    - raw_slot_03_gap_2
+  - - 539424
+    - c
+    - raw_slot_03_02
+  - - 539464
+    - bin
+    - raw_slot_03_gap_3
+  - - 541636
+    - c
+    - raw_slot_03_03
+  - - 541676
+    - bin
+    - raw_slot_03_gap_4
+  - - 543456
+    - c
+    - raw_slot_03_04
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_03
+  symbol_name_format_no_rom: $VRAM_raw_slot_03
+- type: bin
+  start: 544444
+- name: raw_slot_04
+  type: code
+  start: 545456
+  vram: 2148662688
+  subsegments:
+  - - 545456
+    - c
+    - raw_slot_04_00
+  - - 545628
+    - bin
+    - raw_slot_04_gap_1
+  - - 547812
+    - c
+    - raw_slot_04_01
+  - - 547856
+    - bin
+    - raw_slot_04_gap_2
+  - - 548108
+    - c
+    - raw_slot_04_02
+  - - 548800
+    - bin
+    - raw_slot_04_gap_3
+  - - 549152
+    - c
+    - raw_slot_04_03
+  - - 550940
+    - bin
+    - raw_slot_04_gap_4
+  - - 553196
+    - c
+    - raw_slot_04_04
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_04
+  symbol_name_format_no_rom: $VRAM_raw_slot_04
+- type: bin
+  start: 556140
+- name: raw_slot_05
+  type: code
+  start: 565352
+  vram: 2148668360
+  subsegments:
+  - - 565352
+    - c
+    - raw_slot_05_00
+  - - 566160
+    - c
+    - raw_slot_05_00_08A390
+  - - 566672
+    - c
+    - raw_slot_05_01
+  - - 567716
+    - c
+    - raw_slot_05_01_08A9A4
+  - - 567784
+    - c
+    - raw_slot_05_01_08A9E8_1
+  - - 568316
+    - c
+    - raw_slot_05_01_08ABFC_1
+  - - 569400
+    - c
+    - raw_slot_05_02
+  - - 575040
+    - c
+    - raw_slot_05_02_08C640
+  - - 576780
+    - c
+    - raw_slot_05_02_08CD0C_1
   - - 580272
     - c
-    - code_80124E10
-  - - 656864
-    - rodata
-    - code_80124E10_data_A05E0
-  - - 656944
+    - raw_slot_05_02_08DAB0
+  - - 581560
     - c
-    - code_80124E10_text_A0630
+    - raw_slot_05_03
+  - - 582424
+    - c
+    - raw_slot_05_03_08E318
+  - - 584464
+    - c
+    - raw_slot_05_04
+  - - 584632
+    - c
+    - raw_slot_05_04_08EBB8
+  - - 585456
+    - c
+    - raw_slot_05_04_08EEF0_1
+  - - 587244
+    - c
+    - raw_slot_05_05
+  - - 588024
+    - c
+    - raw_slot_05_05_08F8F8
+  - - 588872
+    - c
+    - raw_slot_05_06
+  - - 589120
+    - c
+    - raw_slot_05_06_08FD40
+  - - 589352
+    - c
+    - raw_slot_05_07
+  - - 589480
+    - c
+    - raw_slot_05_07_08FEA8
+  - - 591244
+    - c
+    - raw_slot_05_08
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_05
+  symbol_name_format_no_rom: $VRAM_raw_slot_05
 - type: bin
-  start: 675952
+  start: 591364
+- name: raw_slot_06
+  type: code
+  start: 591552
+  vram: 2148662688
+  subsegments:
+  - - 591552
+    - c
+    - raw_slot_06_00
+  - - 591624
+    - bin
+    - raw_slot_06_gap_1
+  - - 592616
+    - c
+    - raw_slot_06_01
+  - - 592700
+    - bin
+    - raw_slot_06_gap_2
+  - - 593992
+    - c
+    - raw_slot_06_02
+  - - 594380
+    - bin
+    - raw_slot_06_gap_3
+  - - 598408
+    - c
+    - raw_slot_06_03
+  - - 598448
+    - bin
+    - raw_slot_06_gap_4
+  - - 598556
+    - c
+    - raw_slot_06_04
+  - - 599288
+    - bin
+    - raw_slot_06_gap_5
+  - - 599464
+    - c
+    - raw_slot_06_05
+  - - 599688
+    - bin
+    - raw_slot_06_gap_6
+  - - 599756
+    - c
+    - raw_slot_06_06
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_06
+  symbol_name_format_no_rom: $VRAM_raw_slot_06
+- type: bin
+  start: 601348
+- name: raw_slot_07
+  type: code
+  start: 604920
+  vram: 2148662936
+  subsegments:
+  - - 604920
+    - c
+    - raw_slot_07_00
+  - - 605088
+    - bin
+    - raw_slot_07_gap_1
+  - - 605592
+    - c
+    - raw_slot_07_01
+  - - 606144
+    - bin
+    - raw_slot_07_gap_2
+  - - 606740
+    - c
+    - raw_slot_07_02
+  - - 606812
+    - bin
+    - raw_slot_07_gap_3
+  - - 611436
+    - c
+    - raw_slot_07_03
+  - - 614636
+    - bin
+    - raw_slot_07_gap_4
+  - - 623372
+    - c
+    - raw_slot_07_04
+  - - 624796
+    - bin
+    - raw_slot_07_gap_5
+  - - 625052
+    - c
+    - raw_slot_07_05
+  - - 625056
+    - c
+    - raw_slot_07_05_export_989A0
+  - - 625132
+    - c
+    - raw_slot_07_05_0989EC
+  - - 625504
+    - bin
+    - raw_slot_07_05_098B60
+  - - 626392
+    - c
+    - raw_slot_07_06
+  - - 627496
+    - bin
+    - raw_slot_07_gap_7
+  - - 627764
+    - c
+    - raw_slot_07_07
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_07
+  symbol_name_format_no_rom: $VRAM_raw_slot_07
+- type: bin
+  start: 627772
+- name: raw_slot_08
+  type: code
+  start: 631384
+  vram: 2148665656
+  subsegments:
+  - - 631384
+    - c
+    - raw_slot_08_00
+  - - 631500
+    - bin
+    - raw_slot_08_gap_1
+  - - 632704
+    - c
+    - raw_slot_08_01
+  - - 632744
+    - bin
+    - raw_slot_08_gap_2
+  - - 635548
+    - c
+    - raw_slot_08_02
+  - - 636020
+    - bin
+    - raw_slot_08_gap_3
+  - - 637300
+    - c
+    - raw_slot_08_03
+  - - 639040
+    - bin
+    - raw_slot_08_gap_4
+  - - 640200
+    - c
+    - raw_slot_08_04
+  - - 641440
+    - bin
+    - raw_slot_08_gap_5
+  - - 642336
+    - c
+    - raw_slot_08_05
+  - - 642748
+    - bin
+    - raw_slot_08_gap_6
+  - - 643668
+    - c
+    - raw_slot_08_06
+  - - 644048
+    - bin
+    - raw_slot_08_gap_7
+  - - 644848
+    - c
+    - raw_slot_08_07
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_08
+  symbol_name_format_no_rom: $VRAM_raw_slot_08
+- type: bin
+  start: 645240
+- name: raw_slot_09
+  type: code
+  start: 652820
+  vram: 2148664900
+  subsegments:
+  - - 652820
+    - c
+    - raw_slot_09_00
+  - - 653276
+    - bin
+    - raw_slot_09_gap_1
+  - - 656784
+    - c
+    - raw_slot_09_01
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_09
+  symbol_name_format_no_rom: $VRAM_raw_slot_09
+- type: bin
+  start: 656864
+- name: raw_slot_10
+  type: code
+  start: 661296
+  vram: 2148664304
+  subsegments:
+  - - 661296
+    - c
+    - raw_slot_10_00
+  - - 661360
+    - bin
+    - raw_slot_10_gap_1
+  - - 662008
+    - c
+    - raw_slot_10_01
+  - - 662852
+    - bin
+    - raw_slot_10_gap_2
+  - - 663544
+    - c
+    - raw_slot_10_02
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_10
+  symbol_name_format_no_rom: $VRAM_raw_slot_10
+- type: bin
+  start: 664220
+- name: raw_slot_11
+  type: code
+  start: 675904
+  vram: 2148671200
+  subsegments:
+  - - 675904
+    - c
+    - raw_slot_11_00
+  exclusive_ram_id: raw_slot_8011FDA0
+  symbol_name_format: $VRAM_raw_slot_11
+  symbol_name_format_no_rom: $VRAM_raw_slot_11
+- type: bin
+  start: 675944
 - - 16777216

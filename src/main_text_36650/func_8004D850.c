@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80078190 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800991B0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007ADF0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -43,4 +43,3 @@ extern s32 *D_80061920;
     __osRestoreInt(savedInterrupts);
     return counter;
 }
-

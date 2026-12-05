@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800B17D0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B7D0 in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053D50 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -38,4 +38,3 @@ s32 func_80052750(s32 arg0, s32 arg1) {
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
     return 0;
 }
-

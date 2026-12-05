@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to acquireResourceList in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002B11C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800929AC in TWINE (local match library) (matched), with its names changed by decompdecomp */

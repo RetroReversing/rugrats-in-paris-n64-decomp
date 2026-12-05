@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800925F4_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80239478 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036A18 in TARZAN (local match library) (matched), with its names changed by decompdecomp */

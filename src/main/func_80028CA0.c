@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399711.h"
+
 typedef struct {
     u16 button;
     s8 stick_x;
@@ -59,4 +59,3 @@ void func_80028CA0(Pad *arg0, Ctrl *arg1) {
     }
     arg1->stick_y = val;
 }
-

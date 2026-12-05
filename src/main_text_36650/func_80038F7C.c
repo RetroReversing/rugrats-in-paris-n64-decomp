@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80023510 in Battle for Naboo (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800218CC in Indiana Jones (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80238DAC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80073EFC in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802A0EE8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80149A60 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
@@ -26,4 +26,3 @@ extern M2C_UNK (*D_80085604)();
 void func_80042504(void) {
     D_80085604();
 }
-

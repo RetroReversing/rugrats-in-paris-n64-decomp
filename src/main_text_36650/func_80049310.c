@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80246D50 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_800390A0(s32);
@@ -106,6 +106,3 @@ bankHi = bankId << 0x10;
   }
   return -1;
 }
-
-
-

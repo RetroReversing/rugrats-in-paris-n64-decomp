@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399323.h"
+
 s32 func_8003FCC4(void);
 void func_80049C4C(void);
 void waitForAnyDataBankFlag(void);
@@ -66,4 +66,3 @@ void func_8001D99C(void) {
     D_800BFEB0 = -1;
     D_800C0C6C = -1;
 }
-

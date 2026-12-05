@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398991.h"
+
 s32 func_80009F14(s32, u16);
 extern s32 D_8005A564[];
 extern u8 D_8011F819[];
@@ -25,4 +25,3 @@ void func_8000A0BC(void) {
         }
     } while (*p != -1);
 }
-

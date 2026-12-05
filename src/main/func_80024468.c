@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003C810 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800398F0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to vec3f_cross_product in Knockout Kings 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -24,4 +24,3 @@ void func_80024468(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, f32 *, 4) = (f32) ((M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 0)) - (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 8)));
     M2C_FIELD(arg2, f32 *, 8) = (f32) ((M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 4)) - (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 0)));
 }
-

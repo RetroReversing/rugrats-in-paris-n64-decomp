@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80083D9C_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80241AA0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002BBF0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -14,4 +14,3 @@ void func_80042970(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
         D_80077B40[arg1][arg0] = arg3 & 0x7F;
     }
 }
-

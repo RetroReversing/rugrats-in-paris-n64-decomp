@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802749A8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076200 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096F40 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -3572,4 +3572,3 @@ int	bits, exponent;
 
 	return ( zero.f );
 }
-

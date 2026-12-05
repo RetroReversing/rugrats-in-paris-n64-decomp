@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399812.h"
+
 typedef struct {
     u8 pad0[0x10];
     s32 refcount;
@@ -35,4 +35,3 @@ void func_80030148(s32 arg0) {
         func_800269F4(sp18);
     }
 }
-

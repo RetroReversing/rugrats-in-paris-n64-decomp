@@ -1,0 +1,13 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed int s32;
+extern u16 D_80037758;
+extern u16 D_80037754;
+extern void func_80028B10(void);
+extern s32 func_8002C0B0(void);
+extern void func_80028260(void *, s32, void (*)(void *), void *, void *, s32);
+extern void func_80034C90(void *);
+extern s32 D_80000300;
+extern u8 D_80057BD0[];
+extern u8 D_80059D80[];
+void func_80001124(void *arg0) ;

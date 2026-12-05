@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8009E1E0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802859A8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077750 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -77,4 +77,3 @@ void func_8004ABD0(void) {
     osCreateMesgQueue(&D_801172B8, &D_80084200, 1);
     osSendMesg(&D_801172B8, 0, 0);
 }
-

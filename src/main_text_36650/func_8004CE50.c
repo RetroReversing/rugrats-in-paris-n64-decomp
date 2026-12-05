@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800A6000 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80285A68 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077810 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -61,4 +61,3 @@ extern M2C_UNK D_8011FD68;
 void func_8004CE50(void) {
     osSendMesg(&D_8011FD68, 0, 0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399740.h"
+
 typedef struct {
     void *buf;
     u8 flag;
@@ -45,4 +45,3 @@ void func_8002ABF0(void) {
     D_800606D4 = -1;
     func_8002A8D4();
 }
-

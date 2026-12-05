@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002428C (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,4 +33,3 @@ void func_80023ECC(f32 *arg0, f32 arg1, s32 arg2) {
         } while (var_v1 < arg2);
     }
 }
-

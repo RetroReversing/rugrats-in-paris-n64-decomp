@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576400106.h"
+
 /* adapted from similar verified C in func_8024503C in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* identical to updateVoiceLevelEnvelope in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -46,4 +46,3 @@ s32 func_8004535C();
     (*(u32 *)((char *)(voice) + 0x30)) = level;
     return 0;
 }
-

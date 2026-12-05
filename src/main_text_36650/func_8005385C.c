@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576400303.h"
+
 /* Partial candidate from function #687194769505 in project #160; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern char D_80061B30[];
@@ -33,4 +33,3 @@ s32 func_8005385C(u8 *arg0) {
     }
     return var_a2;
 }
-

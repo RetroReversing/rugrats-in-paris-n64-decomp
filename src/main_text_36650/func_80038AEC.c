@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023891C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80035EBC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BBFC in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@ s32 func_80038AEC(s32 *arg0, u16 arg1, u16 arg2, s32 arg3) {
     initAudioMixer(arg0, arg1, arg2, v);
     return 0;
 }
-

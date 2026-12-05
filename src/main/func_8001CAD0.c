@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399318.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 D_80066DF0;
 extern s32 D_80066DF4;
@@ -25,4 +25,3 @@ s32 func_8001CAD0(void) {
     gRawWords(D_8011B8EC++, 0xED000000 | ((s32) ((f32) D_80066DF0 * 4.0f) & 0xFFF) << 0xC | (s32) ((f32) D_80066DF4 * 4.0f) & 0xFFF, (((s32) ((f32) (D_80066DF0 + D_80066DF8) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (D_80066DF4 + D_80066DFC) * 4.0f) & 0xFFF));
     return 1;
 }
-

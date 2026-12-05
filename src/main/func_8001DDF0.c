@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399331.h"
+
 typedef struct {
     u16 type;
     s16 vol;
@@ -51,4 +51,3 @@ s32 func_8001DDF0(s32 arg0, s32 arg1) {
     }
     return -1;
 }
-

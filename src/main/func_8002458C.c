@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399534.h"
+
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 extern f32 func_800242EC(Vec3 *);
 extern f64 func_80053358(f64);
@@ -21,4 +21,3 @@ f32 func_8002458C(Vec3 *arg0, Vec3 *arg1) {
     }
     return angle;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399834.h"
+
 typedef struct {
     u8 pad0[8];
     s32 fmt;
@@ -18,4 +18,3 @@ s32 func_80032314(S32314 *arg0) {
     w = (w + 7) & 0x1F8;
     return (h * w) >= 0x801;
 }
-

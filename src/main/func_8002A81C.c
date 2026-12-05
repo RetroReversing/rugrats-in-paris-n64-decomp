@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399736.h"
+
 s32 osRecvMesg(void *, void *, s32);
 void func_8002A900(void);
 void func_8002ABF0(void);
@@ -32,4 +32,3 @@ void func_8002A81C(void) {
         }
     }
 }
-

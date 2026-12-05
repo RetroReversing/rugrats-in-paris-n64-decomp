@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to releaseEntryRef in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004500C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct 
@@ -98,4 +98,3 @@ extern TableEntry D_8007E980[];
 done: func_8003900C();
   return 0;
 }
-

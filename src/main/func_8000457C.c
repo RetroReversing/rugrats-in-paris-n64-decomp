@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398933.h"
+
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x68]; Vec3 pos; } Ent;
 s32 func_8000457C(Ent *a, Vec3 *b, f32 h, f32 w, f32 d) {
@@ -21,4 +21,3 @@ s32 func_8000457C(Ent *a, Vec3 *b, f32 h, f32 w, f32 d) {
     }
     return 0;
 }
-

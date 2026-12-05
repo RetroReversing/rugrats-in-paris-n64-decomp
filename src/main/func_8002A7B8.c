@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399735.h"
+
 s32 osRecvMesg(void *, void *, s32);
 extern s32 D_800606B8;
 extern volatile s32 D_800606E4;
@@ -11,4 +11,3 @@ void func_8002A7B8(void) {
         D_800606B8++;
     }
 }
-

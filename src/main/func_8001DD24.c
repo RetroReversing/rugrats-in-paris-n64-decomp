@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399330.h"
+
 typedef struct Sfx1DD24 { u16 type; u16 u2; u16 u4; u16 id; u32 u8; } Sfx1DD24;
 extern Sfx1DD24 D_8005EA84[];
 extern Sfx1DD24 *func_8001E564(Sfx1DD24 *);
@@ -31,4 +31,3 @@ s32 func_8001DD24(s32 arg0, s16 arg1) {
     }
     return ret;
 }
-

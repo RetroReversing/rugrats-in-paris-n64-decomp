@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399502.h"
+
 typedef struct Quat { f32 x, y, z, w; } Quat;
 extern u8 func_800230D0(Quat *);
 
@@ -29,4 +29,3 @@ void func_80023A58(Quat *arg0, Quat *arg1, f32 arg2, Quat *arg3) {
         arg3->w = t * arg0->w + arg2 * sp10.w;
     }
 }
-

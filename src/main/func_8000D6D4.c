@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399082.h"
+
 s8 *func_8000D6D4(s8 *arg0, s32 arg1, s32 arg2) {
     s32 tmp;
     s32 digits = 0;
@@ -29,4 +29,3 @@ s8 *func_8000D6D4(s8 *arg0, s32 arg1, s32 arg2) {
     } while (digits > 0);
     return end;
 }
-

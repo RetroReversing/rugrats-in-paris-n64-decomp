@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399026.h"
+
 /* Partial candidate from function #365072220527 in project #85; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80021BEC();
@@ -7,4 +7,3 @@ s32 func_80021BEC();
 void func_8000B330(s32 arg0) {
     func_80021BEC(arg0, 0x400);
 }
-

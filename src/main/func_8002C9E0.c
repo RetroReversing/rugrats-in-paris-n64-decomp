@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399772.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -69,4 +69,3 @@ if (var_s0 != temp_t0) goto __repair_rows;
     M2C_FIELD(temp_v0, u8 *, 0x3D) = 0xFF;
     return temp_v0;
 }
-

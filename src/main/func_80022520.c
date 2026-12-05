@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Partial candidate from function #940597838028 in project #219; rechecked locally. */
 /* adapted from similar verified C in func_80065E38 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* identical to func_8008F868 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ void func_80022520(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x28) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
 }
-

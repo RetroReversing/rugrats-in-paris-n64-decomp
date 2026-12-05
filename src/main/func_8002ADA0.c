@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399741.h"
+
 typedef struct { s32 fb; s8 ready; s8 pad[3]; } FbInfo;
 s32 func_8004D850(void);
 void func_80050F10(void);
@@ -44,4 +44,3 @@ void func_8002ADA0(void) {
         D_800606B8++;
     }
 }
-

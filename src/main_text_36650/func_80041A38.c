@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80240DC8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B108 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to soundQueueInsert in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -109,4 +109,3 @@ loop_11:
     *((f32 *)(&D_8007329C + nodeOffsetB)) = priority;
     return 1;
 }
-

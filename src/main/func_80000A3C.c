@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398855.h"
+
 void func_80000A3C(void *arg0, s16 arg1, s32 arg2) {
     s32 temp_a0;
 
@@ -12,4 +12,3 @@ void func_80000A3C(void *arg0, s16 arg1, s32 arg2) {
         (*(u16 *)((s8 *)arg0 + 0x1A)) &= 0xFFFA;
     }
 }
-

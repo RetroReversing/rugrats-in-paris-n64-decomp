@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399041.h"
+
 void func_8000D6D4(s8 *, s32, s32);
 void func_8000E370(void *, s32);
 void func_80021CB4(s32);
@@ -30,4 +30,3 @@ void func_8000BCEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_8000E370(&D_8005ACA0, id);
     func_80021F90(id, arg4);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576398901.h"
+
 float func_8004B770(float);
 float func_8004C250(float);
 
@@ -61,4 +61,3 @@ void func_800012D0(Cam *arg0, Obj *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     arg0->m8.y = arg1->pos.y + arg4;
     arg0->m8.x = arg2 * c + arg1->pos.x;
 }
-

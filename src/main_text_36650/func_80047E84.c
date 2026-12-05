@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802458C4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceTick in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void func_800392C8(s32 index, u16 *data);
@@ -975,12 +975,3 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     *((s32 *) (((char *) arg0) + 0x9C)) = 0U;
   }
 }
-
-
-
-
-
-
-
-
-

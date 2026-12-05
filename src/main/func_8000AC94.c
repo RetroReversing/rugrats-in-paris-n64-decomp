@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399001.h"
+
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Data0AC94 { s16 u0; u16 pad; f32 u4; } Data0AC94;
 typedef struct Obj0AC94 {
@@ -31,4 +31,3 @@ void func_8000AC94(Vec3 *arg0, f32 arg1, s16 arg2) {
         obj->fn = func_8000AC20;
     }
 }
-

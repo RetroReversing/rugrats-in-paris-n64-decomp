@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80272C08 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095840 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800750E0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -3545,4 +3545,3 @@ int	expBits;
 
 	return ( zero.f );
 }
-

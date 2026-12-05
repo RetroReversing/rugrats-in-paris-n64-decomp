@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to releaseSceneGroupRef in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D5C4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044344 in TWINE (local match library) (matched), with its names changed by decompdecomp */

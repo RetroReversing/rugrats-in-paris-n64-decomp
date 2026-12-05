@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_802339B8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002BA68 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800958F8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -56,4 +56,3 @@ s32 func_800427E8(s32 arg0, u8 arg1, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
     }
     return temp_v0;
 }
-

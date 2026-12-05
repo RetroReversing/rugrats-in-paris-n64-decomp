@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80235C60 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033200 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D090 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -25,4 +25,3 @@ void func_80049F80(void *arg0) {
     __base_D_80100164 = &D_800855E8;
     M2C_FIELD(__base_D_80100164, __repair_words8 *, 0x0) = *(__repair_words8 *) ((s8 *) arg0 + 0x0);
 }
-

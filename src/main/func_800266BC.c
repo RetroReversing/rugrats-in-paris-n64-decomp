@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399621.h"
+
 typedef struct Node266BC { struct Node266BC *next; } Node266BC;
 extern Node266BC *D_8011BE30;
 extern Node266BC *D_800C1DC8;
@@ -24,4 +24,3 @@ void func_800266BC(void) {
         }
     }
 }
-

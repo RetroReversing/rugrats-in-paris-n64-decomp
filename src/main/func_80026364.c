@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399610.h"
+
 typedef struct Node {
     struct Node *next;
 } Node;
@@ -45,4 +45,3 @@ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s
     }
     return 0;
 }
-

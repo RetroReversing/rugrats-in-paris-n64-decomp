@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0, w1; } Gfx;
 extern s32 D_80066ED0;
 extern u8 D_80066ED4;
@@ -22,4 +22,3 @@ void func_8002F734(Gfx **arg0, u32 arg1, u32 arg2) {
         }
     }
 }
-

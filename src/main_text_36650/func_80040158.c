@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8023F4E8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039828 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateVoiceRingBuffers in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -43,4 +43,3 @@ void func_80040158(void) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800B31F0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F790 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800561F0 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@ void func_80053A40(void *dst, s32 value, s32 size);
 
 /* Fill size bytes at dst with the low byte of value. */
 void func_80053AE0(void *dst, s32 size, s32 value) { func_80053A40(dst, value, size); }
-

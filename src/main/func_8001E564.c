@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399342.h"
+
 typedef struct { s16 u0; s16 u2; s32 count; s32 u8; } Item;
 extern u8 func_800205BC(s16);
 extern s32 func_80020578(s32, s32);
@@ -13,4 +13,3 @@ Item *func_8001E564(Item *arg0) {
     }
     return ret;
 }
-

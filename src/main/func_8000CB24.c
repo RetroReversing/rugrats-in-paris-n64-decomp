@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
-#line 1 "func.c"
+#include "common_local_source_1129576399054.h"
+
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Data0CB24 { s32 sfx; Vec3 pos; u32 u10; f32 f14; f32 f18; } Data0CB24;
 typedef struct Task0CB24 { u8 pad[0x24]; Data0CB24 *data; } Task0CB24;
@@ -19,4 +19,3 @@ Task0CB24 *func_8000CB24(s32 arg0, Vec3 *arg1, f32 arg2, f32 arg3) {
     d->f18 = arg3;
     return task;
 }
-
