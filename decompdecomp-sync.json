@@ -1443,11 +1443,13 @@
   "src/main_text_36650/func_80053B10.c": "9ec1ade4fcdcbc575264f5eee9affdac1a5c0b3d03f310d5a5356d4be2c7ccee",
   "src/main_text_36650/func_800555A0.c": "3d915108ab0e36ce5a2ca993bdbf05b127ba3ed51775e6efcb9a33b1a0bb986c",
   "src/raw_slot_00_00_07522C/func_8010C58C.c": "ae007c4988464bf61518ee11fd75f3ab3ed98065f21dd37a7fcd3f1eebdc8912",
-  "src/raw_slot_06_00/func_8011FDA0_raw_slot_06.c": "1b2864293c4300581a645c655f4d83e3ed3d93e1adf0fd0c8405dd15782d030d"
+  "src/raw_slot_06_00/func_8011FDA0_raw_slot_06.c": "1b2864293c4300581a645c655f4d83e3ed3d93e1adf0fd0c8405dd15782d030d",
+  "src/main/func_80025AD0.c": "0533179f374e8dbffe09c74184d431cec0f86fa2a8c7053fc5a8a9eee52cb28c"
  },
  "accepted": [
   "func_800204C0",
   "func_80024AC0",
+  "func_80025AD0",
   "func_800476F4",
   "func_80053B10",
   "func_800555A0",
@@ -1456,5 +1458,5 @@
  ],
  "skipped": [],
  "verified_build": true,
- "matched_app": 1443
+ "matched_app": 1444
 }

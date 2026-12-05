@@ -1376,6 +1376,7 @@
   "src/main/func_800259CC.c",
   "src/main/func_80025A34.c",
   "src/main/func_80025A90.c",
+  "src/main/func_80025AD0.c",
   "src/main/func_80025B64.c",
   "src/main/func_80025C34.c",
   "src/main/func_80025C68.c",
@@ -2115,13 +2116,13 @@
   "symbol_addrs.txt"
  ],
  "hashes": {
-  ".github/workflows/progress.yml": "cbbb6654ec2452dce84c10cd2be1e96fe5f4d35460eeabf1b1b6b8da766a2aa6",
+  ".github/workflows/progress.yml": "af4742a4629f9c2ececd78ad872ce7661def5d635bbe703ed84e4c78c580f4b5",
   ".gitignore": "79013c6d801de7b4b34bb9112cc50eec28b1169b15df84648356e89924883285",
   "AGENTS.md": "7f39c7462d73eb76e45b89cfbe54658dcc0ecfc2057bb4761b1d6611fa8de714",
   "README.md": "f915a0d47c93e8a813e1f9b417b04a98b6f46922358d24b174033099bc7fc779",
-  "build.json": "c9c7ea3ad5a6b29fae4ba17a59dd9738c1db74c3b42c3096407ff31f34d05b58",
+  "build.json": "4d94c61aa7af5b772436a6fae4c5531d3ad63be0b2fb35e9f1e6caf775061e62",
   "build.py": "a9a5d470752f77f2c9b2849cf238d3e318a0c1d6da42dc2277810918c334b227",
-  "decompdecomp-sync.json": "c90041457d70fee5ab1479d4f20549f69e6cd9bcde1994594d7c8d0505d54a46",
+  "decompdecomp-sync.json": "cc4e4e1e625c35545f69a215798856bd4bb88745c3590a19c232b3554e445f92",
   "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817",
   "include/common.h": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
   "include/common_exact_header_3b018c606fcc802d.h": "3b018c606fcc802d60e6d29d289d015f7c84cec8c79963bd39aea5d8e34ab5c6",
@@ -2769,7 +2770,7 @@
   "include/include_asm.h": "b07191b5b52fe5a0cc20e2114349a7ccfb537bba948ba277f375d9de2559a16e",
   "include/labels.inc": "fad2e9326e1ecf11718f4fc9e42424ca444fd830ecb5e9367fba066809883dcf",
   "include/macro.inc": "2e7bfb76784497ba386933c61b4e5466736a5fb0b61b7b422df2ce8084486021",
-  "objdiff.json": "8ae282cdbcf38a76d9c1fd3490175c85c68917d90607b2b5f3e304d696ec1c58",
+  "objdiff.json": "aa359c2d577dd27013ea50a333838fb63772f8765915b28e6666806eed981bb4",
   "reloc_addrs.txt": "e729e68edf19ec622712f345195b5d1581a8a39ca833bc9d8e04a7ec37d7c33b",
   "requirements.txt": "4d96b111147d4126d956caa110e20415ebad3aa72b095d32c651f280cfb8cf1b",
   "splat.yaml": "4467aaa5c8d491d32a238daee87bebc7d880051fac482bbb41d4991adbfb999e",
@@ -4217,7 +4218,8 @@
   "src/main_text_36650/func_80053B10.c": "9ec1ade4fcdcbc575264f5eee9affdac1a5c0b3d03f310d5a5356d4be2c7ccee",
   "include/decompdecomp_sync_b59054884619d3e95e3b.h": "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89",
   "src/raw_slot_06_00/func_8011FDA0_raw_slot_06.c": "1b2864293c4300581a645c655f4d83e3ed3d93e1adf0fd0c8405dd15782d030d",
-  "src/main_text_36650/func_800555A0.c": "3d915108ab0e36ce5a2ca993bdbf05b127ba3ed51775e6efcb9a33b1a0bb986c"
+  "src/main_text_36650/func_800555A0.c": "3d915108ab0e36ce5a2ca993bdbf05b127ba3ed51775e6efcb9a33b1a0bb986c",
+  "src/main/func_80025AD0.c": "0533179f374e8dbffe09c74184d431cec0f86fa2a8c7053fc5a8a9eee52cb28c"
  },
  "retired": []
 }

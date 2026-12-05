@@ -11644,6 +11644,20 @@
    "timeout": 20,
    "vram": 2147776244,
    "function": "func_800476F4"
+  },
+  "157392:2147637968": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147637968,
+   "function": "func_80025AD0"
   }
  },
  "gp": 0,
@@ -18773,7 +18787,9 @@
    "seg": "main",
    "vram": 2147637968,
    "rom": 157392,
-   "asm": "asm/nonmatchings/main/func_80025AD0.s"
+   "asm": "asm/nonmatchings/main/func_80025AD0.s",
+   "c": "src/main/func_80025AD0.c",
+   "own": {}
   },
   {
    "name": "func_80025B64",
