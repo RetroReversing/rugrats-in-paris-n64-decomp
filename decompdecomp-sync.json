@@ -1361,7 +1361,8 @@
     "src/main/func_80018020.c": "615995da617fe94d487734f102907792d5a4829c9a403e04fb12ecdf7f4542b8",
     "src/code_80124E10_text_A0630/func_801390A4.c": "2372608be26d4ad7d6a81620f018949d9e9915f35b2156b6620f7064000ba293",
     "src/main/func_800063EC.c": "8050cc08825505ab0b8534a898cd914726746485d045997762b3ac12a723769d",
-    "src/main/func_8002D590.c": "5bdd91a86193a2752fc2e92e1220a47d5fdf6bb31518373c018d0d809e188a28"
+    "src/main/func_8002D590.c": "5bdd91a86193a2752fc2e92e1220a47d5fdf6bb31518373c018d0d809e188a28",
+    "src/main/func_8000C358.c": "50a359efad1da22d1ce0397ef2725fe79e03e908712d35981251cfa95efeeed0"
   },
   "accepted": [
     "__osCheckId",
@@ -1599,6 +1600,7 @@
     "func_8000BF64",
     "func_8000C0F8",
     "func_8000C190",
+    "func_8000C358",
     "func_8000C730",
     "func_8000C838",
     "func_8000C88C",
@@ -2728,27 +2730,39 @@
   ],
   "skipped": [
     {
-      "function": "func_8010D66C",
+      "function": "func_8011C610",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010DBB0",
+      "function": "func_8011C664",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010DFB8",
+      "function": "func_8012AE58",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010DFEC",
+      "function": "func_8012AEC0",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010EE24",
+      "function": "func_8010C4DC",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801106D0",
+      "function": "func_8010C53C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80127E48",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011AB30",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011ABBC",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2756,7 +2770,51 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012B574",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80110810",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8012065C_raw_slot_01",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_801108B4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80138D58",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801206D4_raw_slot_04",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801283A8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80136A6C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011AE80",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80128444",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801284E0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80138F60",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2780,7 +2838,35 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80139358",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80131AE0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_801111A4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011B724",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8010D66C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801195DC",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80119634",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801378F0",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2788,7 +2874,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80111BD4",
+      "function": "func_8010DBB0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801294E8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011C034",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801325FC",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2800,10 +2898,6 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80111CAC",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
       "function": "func_80111CBC",
       "reason": "No corresponding repository function boundary."
     },
@@ -2812,7 +2906,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8011C1E0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80111D6C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80121B6C_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8010DFB8",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2820,15 +2926,27 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8010DFEC",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011E44C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80111E5C",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80111F94",
+      "function": "func_80129908",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80111FA4",
+      "function": "func_8013C3A0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80132CD4",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2837,6 +2955,18 @@
     },
     {
       "function": "func_80112588",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8012A004",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122398",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8012A02C",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2868,71 +2998,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80113154",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80113224",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80113478",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80118AC0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801195DC",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80119634",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011AB30",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011AB6C",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011AC90",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011AE80",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011B724",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011B74C",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011C034",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011C1E0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011C610",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011C664",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8011E44C",
+      "function": "func_801332FC",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2940,11 +3006,31 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801204A0",
+      "function": "func_8010EE24",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122398",
+      "function": "func_80113154",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80133BF4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122F84_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80133C1C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801131D0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80113224",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2952,7 +3038,55 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80113478",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134080",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134110",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801345B4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134628",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134A50",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134AF8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134B30",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134B68",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80134BA0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8012FD4C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80125448",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80130794",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -2980,114 +3114,22 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80127A68",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80127E48",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80128108",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801283A8",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80128444",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801284E0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801294E8",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80129510",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80129908",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801299E8",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012A004",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012A02C",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012A064",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012AEC0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012AF00",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_8012B574",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
       "function": "func_80130238",
-      "reason": "No corresponding repository function boundary."
+      "reason": "func_80125278: not identical yet"
     },
     {
-      "function": "func_80130794",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80136A6C",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80136EC8",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80136EE0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80136EEC",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80136EFC",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_801378F0",
-      "reason": "No corresponding repository function boundary."
-    },
-    {
-      "function": "func_80139A80",
-      "reason": "No corresponding repository function boundary."
+      "function": "func_80125318",
+      "reason": "func_80125318: not identical yet"
     },
     {
       "function": "func_80126FA8",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g1g1ep9r/build.py\", line 1480, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g1g1ep9r/build.py\", line 1374, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-mibotx7i/build.py\", line 1780, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-mibotx7i/build.py\", line 1669, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 114, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1450,
+  "matched_app": 1436,
   "build_tools": {
-    "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
-    "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
+    "build.py": "a9a5d470752f77f2c9b2849cf238d3e318a0c1d6da42dc2277810918c334b227",
+    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }
