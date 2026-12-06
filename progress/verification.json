@@ -106166,6 +106166,91 @@
    "vram": 2148668592,
    "unit": "local_source_1129576400514",
    "mode": "rom"
+  },
+  "func_800536D0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796586984.722081,
+   "attempt_id": 1129576434580,
+   "source_sha256": "ab6c77b59a8a36b307c87cdb5efe6f77190355790a16b8d1e8e85fea2ea04d8a",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 753,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400301",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "bdcea2676bdbad7222330babab1fdfcc0122ce16ba0b74bea9ebb51f758e3837",
+   "relocations_sha256": "ad63190d3a65f9aa4a85e159782eb0350625d0fa014b5c8f34ee771638712314",
+   "vram": 2147825360,
+   "unit": "local_source_1129576400301",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -107651,7 +107736,8 @@
   "64963b98a43a06bd3ed5022d5c24205e9610fe47ec72fe35a5319efdf27920c8": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid * getTableItem();\ns32 initTrackSet();\nu32 randomIndex();\nvoid * createEffectTask();\nvoid updatePeakValue(f32); /* matched callee */\nextern s32 D_80123BEC;\nextern void *D_80123BF0;\nextern s32 spawnEffectSequenceTask;\n\nvoid func_80120EDC_raw_slot_00(void *arg0, s32 *arg1) {\n    s32 temp_v0;\n    void *temp_v1;\n\n    temp_v0 = D_80123BEC - 1;\n    D_80123BEC = temp_v0;\n    if (temp_v0 == 0) {\n        initTrackSet(getTableItem(D_80123BF0, 0x10002U), M2C_FIELD(M2C_FIELD(arg0, s32 **, 4), s32 **, 0x10), 0);\n        temp_v1 = M2C_FIELD(createEffectTask(&spawnEffectSequenceTask, 0, 0, 0xFA, 0x800, 0, 0), s32 **, 0x24);\n        M2C_FIELD(temp_v1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x68);\n        M2C_FIELD(temp_v1, f32 *, 4) = 140.8f;\n        M2C_FIELD(temp_v1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0x70);\n        M2C_FIELD(temp_v1, s32 *, 0x18) = 0x20;\n        M2C_FIELD(temp_v1, s32 *, 0x1C) = 3;\n        M2C_FIELD(temp_v1, s32 *, 0x20) = 5;\n        M2C_FIELD(temp_v1, s32 *, 0x14) = 0;\n        M2C_FIELD(temp_v1, s32 *, 0x24) = 0x303080;\n        M2C_FIELD(temp_v1, f32 *, 0xC) = 384.0f;\n        M2C_FIELD(temp_v1, f32 *, 0x10) = 12.8f;\n        *arg1 = 0x14;\n        updatePeakValue(51.2f);\n        D_80123BEC = randomIndex(0x64) + 0x5A;\n    }\n}\n",
   "ccb038f5f11c7bb2bc1ca1fe1ee573743fbe812a2cfd6d6075adaa15ab31b4f2": "s32 compareMemory(u8 *a, u8 *b, u32 n) {\n    s32 diff;\n    u32 rem;\n\n    if (n == 0) {\n        return 0;\n    }\n\n    if (((u32)a - (u32)b) & 3) {\n        while (n-- != 0) {\n            diff = *a++ - *b++;\n            if (diff != 0) {\n                return diff;\n            }\n        }\n        return 0;\n    }\n\n    if ((u32)a & 1) {\n        diff = *a++ - *b++;\n        if (diff != 0) {\n            return diff;\n        }\n        n -= 1;\n    }\n\n    if (n >= 2 && ((u32)a & 2)) {\n        diff = *(u16 *)a - *(u16 *)b;\n        b += 2;\n        a += 2;\n        if (diff != 0) {\n            return diff;\n        }\n        n -= 2;\n    }\n\n    rem = n;\n    n = rem >> 2;\n    while (n-- != 0) {\n        diff = *(u32 *)a - *(u32 *)b;\n        b += 4;\n        a += 4;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (rem & 2) {\n        diff = *(u16 *)a - *(u16 *)b;\n        b += 2;\n        a += 2;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (rem & 1) {\n        diff = *a - *b;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    return 0;\n}\n",
   "49fa1c76ff0e537843224dbaf56fc953804c8f90d0dfb5daed0cead06fad95cf": "typedef struct {\n    u8 pad0[2];\n    s16 unk2;\n    u8 pad4[0x16];\n    u16 unk1A;\n} Actor;\n\nvoid setActorAnimation(void *, s16, s32); /* matched callee */\nextern Actor *gLinkedPair[1];\n\ns32 func_801108E8(Actor *arg0) {\n    gLinkedPair[0]->unk1A |= 8;\n    switch (arg0->unk2) {\n        case 0x2500:\n            setActorAnimation(gLinkedPair[0], 0xA00, 1);\n            break;\n        case 0x2600:\n            setActorAnimation(gLinkedPair[0], 0xB00, 1);\n            break;\n        case 0x2700:\n            setActorAnimation(gLinkedPair[0], 0xC00, 1);\n            break;\n        case 0x2200:\n            setActorAnimation(gLinkedPair[0], 0x1300, 1);\n            break;\n        case 0x2300:\n            setActorAnimation(gLinkedPair[0], 0, 1);\n            break;\n    }\n    return 0;\n}\n",
-  "27fbad6fe292b4447d02ecf52b68ce00a22d8aa56f31c63dc34ea35251f6ff89": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid waitSpriteFrames(void *, s32, u32, s32); /* matched callee */\nvoid spawnSpriteGroup(s32, s32, s32 *); /* matched callee */\nvoid recordMenuChoice(void); /* matched callee */\ns32 playSfxFromBank(s32, s32); /* matched callee */\nvoid freeSpritesByGroup(s32); /* matched callee */\nvoid waitFrames(s32); /* matched callee */\nvoid endCurrentTask(void); /* matched callee */\nM2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */\nextern M2C_UNK D_80058CAC;\nextern M2C_UNK D_80058CE0;\nextern s32 gTimeStepFrames;\nextern void *gLinkedPair[4];\nextern M2C_UNK gControllers;\nextern s32 D_8011BD40;\nextern f32 turnAngle;\nextern s32 gSpriteSequenceFlags[];\nextern s32 setSpriteTintDefault;\nextern s32 setSpriteTintGreen;\n\nvoid func_801214B0(void) {\n    f32 sp10[3];\n    s32 temp_v1;\n    s32 i;\n    s32 j;\n    s32 best_val;\n    void *temp_s1;\n    void *var_s2;\n\n    var_s2 = gLinkedPair[0];\n    best_val = -1;\n    gSpriteSequenceFlags[0] |= 0x100;\n    for (i = 0; i < 4; i++) {\n        temp_s1 = gLinkedPair[i];\n        temp_v1 = M2C_FIELD(temp_s1, s32 *, 0x1E8);\n        if (temp_v1 >= best_val) {\n            best_val = temp_v1;\n            var_s2 = temp_s1;\n        }\n    }\n    temp_s1 = gLinkedPair[0];\n    for (j = 29; j != -1; j--) {\n        turnAngle -= 0.10471975f;\n        M2C_FIELD(temp_s1, f32 *, 0x78) += 0.10471975f;\n        waitFrames(1);\n    }\n    while (D_8011BD40 & 1) {\n        waitFrames(1);\n    }\n    if (var_s2 == gLinkedPair[0]) {\n        temp_s1 = M2C_FIELD(var_s2, M2C_UNK **, 0x1EC);\n        spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n        freeSpritesByGroup(0x300);\n        sp10[0] = M2C_FIELD(var_s2, f32 *, 0x68);\n        sp10[1] = M2C_FIELD(var_s2, f32 *, 0x6C) + 256.0f;\n        sp10[2] = M2C_FIELD(var_s2, f32 *, 0x70);\n        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x1C);\n        func_800082C8(&gControllers, sp10, 6, 0);\n    } else {\n        temp_s1 = M2C_FIELD(gLinkedPair[0], M2C_UNK **, 0x1EC);\n        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x18);\n        spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n    }\n    waitFrames(0x3C / (s32) gTimeStepFrames);\n    recordMenuChoice();\n    endCurrentTask();\n}\n"
+  "27fbad6fe292b4447d02ecf52b68ce00a22d8aa56f31c63dc34ea35251f6ff89": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid waitSpriteFrames(void *, s32, u32, s32); /* matched callee */\nvoid spawnSpriteGroup(s32, s32, s32 *); /* matched callee */\nvoid recordMenuChoice(void); /* matched callee */\ns32 playSfxFromBank(s32, s32); /* matched callee */\nvoid freeSpritesByGroup(s32); /* matched callee */\nvoid waitFrames(s32); /* matched callee */\nvoid endCurrentTask(void); /* matched callee */\nM2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */\nextern M2C_UNK D_80058CAC;\nextern M2C_UNK D_80058CE0;\nextern s32 gTimeStepFrames;\nextern void *gLinkedPair[4];\nextern M2C_UNK gControllers;\nextern s32 D_8011BD40;\nextern f32 turnAngle;\nextern s32 gSpriteSequenceFlags[];\nextern s32 setSpriteTintDefault;\nextern s32 setSpriteTintGreen;\n\nvoid func_801214B0(void) {\n    f32 sp10[3];\n    s32 temp_v1;\n    s32 i;\n    s32 j;\n    s32 best_val;\n    void *temp_s1;\n    void *var_s2;\n\n    var_s2 = gLinkedPair[0];\n    best_val = -1;\n    gSpriteSequenceFlags[0] |= 0x100;\n    for (i = 0; i < 4; i++) {\n        temp_s1 = gLinkedPair[i];\n        temp_v1 = M2C_FIELD(temp_s1, s32 *, 0x1E8);\n        if (temp_v1 >= best_val) {\n            best_val = temp_v1;\n            var_s2 = temp_s1;\n        }\n    }\n    temp_s1 = gLinkedPair[0];\n    for (j = 29; j != -1; j--) {\n        turnAngle -= 0.10471975f;\n        M2C_FIELD(temp_s1, f32 *, 0x78) += 0.10471975f;\n        waitFrames(1);\n    }\n    while (D_8011BD40 & 1) {\n        waitFrames(1);\n    }\n    if (var_s2 == gLinkedPair[0]) {\n        temp_s1 = M2C_FIELD(var_s2, M2C_UNK **, 0x1EC);\n        spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n        freeSpritesByGroup(0x300);\n        sp10[0] = M2C_FIELD(var_s2, f32 *, 0x68);\n        sp10[1] = M2C_FIELD(var_s2, f32 *, 0x6C) + 256.0f;\n        sp10[2] = M2C_FIELD(var_s2, f32 *, 0x70);\n        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x1C);\n        func_800082C8(&gControllers, sp10, 6, 0);\n    } else {\n        temp_s1 = M2C_FIELD(gLinkedPair[0], M2C_UNK **, 0x1EC);\n        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x18);\n        spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n    }\n    waitFrames(0x3C / (s32) gTimeStepFrames);\n    recordMenuChoice();\n    endCurrentTask();\n}\n",
+  "ab6c77b59a8a36b307c87cdb5efe6f77190355790a16b8d1e8e85fea2ea04d8a": "f64 mathAtan(f64);\nf64 libmMathError(s32, char *, f64, f64, f64);\n\nf64 func_800536D0(f64 y, f64 x) {\n    f64 v;\n\n    if ((x == 0.0) & (y == 0.0)) {\n        return libmMathError(1, \"atan2\", x, y, 0.0);\n    }\n    if (x == 0.0) {\n        return (y > 0.0) ? 1.5707963267948966 : -1.5707963267948966;\n    }\n    v = mathAtan(y / x);\n    if (x > 0.0) {\n        return v;\n    }\n    if (y == 0.0) {\n        return 3.141592653589793;\n    }\n    if (y > 0.0) {\n        return v + 3.141592653589793;\n    }\n    return v - 3.141592653589793;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
