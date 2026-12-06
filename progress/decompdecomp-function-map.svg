@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
-<title id="title">1,530 / 1,578 functions matched (97.0%)</title>
+<title id="title">1,530 / 1,575 functions matched (97.1%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="390" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,530 / 1,578 functions matched (97.0%)</text>
+<text x="20" y="59" font-size="16">1,530 / 1,575 functions matched (97.1%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="775.665" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="777.143" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
 <text x="36" y="118" font-size="13">Matched: 1,530</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 45</text>
+<text x="236" y="118" font-size="13">Attempt: 42</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 3</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
-<text x="636" y="118" font-size="13">Aside: 87</text>
+<text x="636" y="118" font-size="13">Aside: 90</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
 <g><title>allocZeroedChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -1721,8 +1721,8 @@
 <g><title>rollPercent: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>moduloU32: {&#x27;attempt&#x27;: 1}</title>
-<rect x="100.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>moduloU32: {&#x27;aside&#x27;: 1}</title>
+<rect x="100.000" y="230" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>initLightList: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -2543,14 +2543,14 @@
 <g><title>dmaReadRom: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800284C4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="440.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800284C4: {&#x27;aside&#x27;: 1}</title>
+<rect x="440.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>debugPrintf: {&#x27;aside&#x27;: 1}</title>
 <rect x="450.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>saveCpuContext: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>saveCpuContext: {&#x27;aside&#x27;: 1}</title>
+<rect x="460.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>func_800285B0: {&#x27;aside&#x27;: 1}</title>
 <rect x="470.000" y="260" width="8.000" height="8" fill="#b54747"/>

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796597263.724181,
- "revision": 4860,
+ "saved_at": 1796597905.822452,
+ "revision": 4863,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -29081,7 +29081,7 @@
    "name": "moduloU32",
    "vram": 2147616240,
    "size": 56,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "initLightList",
@@ -30725,7 +30725,7 @@
    "name": "func_800284C4",
    "vram": 2147648708,
    "size": 136,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "debugPrintf",
@@ -30737,7 +30737,7 @@
    "name": "saveCpuContext",
    "vram": 2147648864,
    "size": 80,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_800285B0",
@@ -53850,6 +53850,50 @@
  ],
  "set_aside": [
   {
+   "name": "moduloU32",
+   "vram": 2147616240,
+   "not_c": {
+    "manual-cfaab91957344560": {
+     "model": "manual-cfaab91957344560",
+     "why": "sonnet-rug-18: hand-written asm: two leading nops (randomIndex jals into the first nop), then 2-operand divu macro whose dead mflo $a0 precedes mfhi $v0, explicit nops before jr. Judged a % b under the function profile: 710 (7 insns vs 14); 510 under -g per earlier probe. gcc 2.7.2 emits remu without the mflo and no entry nops.",
+     "t": 1796588943.564203
+    },
+    "manual-6cd9341694484e7d": {
+     "model": "manual-6cd9341694484e7d",
+     "why": "opus-rip-3 agrees: hand-written (entry nops called into by randomIndex, 2-operand divu macro with dead mflo); no C compiler emits it.",
+     "t": 1796591388.860273
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-cfaab91957344560), approved by you: 14 insns: nop; nop; divu $a0,$a1 (2-operand macro, leaves a dead mflo $a0); mfhi $v0; nops; jr $ra; nop. randomIndex calls the entry nops directly. a % b judges 710 (510 under -g) at best; no compiler emits the entry nops or the dead mflo; earlier agent assembled these exact bytes with KMC as.",
+     "t": 1796597895.75337
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-cfaab91957344560), approved by you: 14 insns: nop; nop; divu $a0,$a1 (2-operand macro, leaves a dead mflo $a0); mfhi $v0; nops; jr $ra; nop. randomIndex calls the entry nops directly. a % b judges 710 (510 under -g) at best; no compiler emits the entry nops or the dead mflo; earlier agent assembled these exact bytes with KMC as."
+  },
+  {
+   "name": "func_800284C4",
+   "vram": 2147648708,
+   "not_c": {
+    "manual-f4b5a6a439f2459c": {
+     "model": "manual-f4b5a6a439f2459c",
+     "why": "Hand-written MIPS assembly varargs-forwarding wrapper (adjacent to debugPrintf at 0x8002854C, status=asm). Saves/reloads $ra via .text-resident .word 0 at D_800284C0 around jal startFormattedText and manually shifts $sp by -0x28 / +0x2C / -0x4 to drop arg0 and forward varargs to startFormattedText. No C compiler emits .text $ra spill slots or asymmetric $sp shifts across jal.",
+     "t": 1796585739.693077
+    },
+    "manual-16ddfd4eb56f4dac": {
+     "model": "manual-16ddfd4eb56f4dac",
+     "why": "Tried: reading target; it stores $ra into a .text word and shifts $sp asymmetrically around jal (hand-written varargs forwarder). Agrees with three earlier agents; set_aside proposed.",
+     "t": 1796590738.084961
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-cfaab91957344560, manual-16ddfd4eb56f4dac), approved by you: 37 insns, adjacent to debugPrintf (already asm). Saves $ra to a word in .text (lui $at; sw $ra,%lo(D_800284C0)($at); lui/lw reload) around jal startFormattedText; $sp moves -0x28, +0x2C (beqz delay slot) and -4 so the callee gets the caller varargs shifted one word; loads $fp unused; explicit nops in jal delay slots; no direct callers. C reconstruction judges 1281 at best; no compiler produces these frame moves or a text-resident spill slot. / sw $ra, %lo(D_800284C0)($at) before jal startFormattedText; lw $ra, %lo(D_800284C0)($ra) after; addiu $sp,$sp,0x2C in beqz slot then addiu $sp,$sp,-0x4 at the shared exit; lw $fp,0x14($sp) restored though never saved by C",
+     "t": 1796597889.960326
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-cfaab91957344560, manual-16ddfd4eb56f4dac), approved by you: 37 insns, adjacent to debugPrintf (already asm). Saves $ra to a word in .text (lui $at; sw $ra,%lo(D_800284C0)($at); lui/lw reload) around jal startFormattedText; $sp moves -0x28, +0x2C (beqz delay slot) and -4 so the callee gets the caller varargs shifted one word; loads $fp unused; explicit nops in jal delay slots; no direct callers. C reconstruction judges 1281 at best; no compiler produces these frame moves or a text-resident spill slot. / sw $ra, %lo(D_800284C0)($at) before jal startFormattedText; lw $ra, %lo(D_800284C0)($ra) after; addiu $sp,$sp,0x2C in beqz slot then addiu $sp,$sp,-0x4 at the shared exit; lw $fp,0x14($sp) restored though never saved by C"
+  },
+  {
    "name": "debugPrintf",
    "vram": 2147648844,
    "not_c": {
@@ -53870,6 +53914,28 @@
     }
    },
    "asm_code": "3 agents (manual-31f5f1f9703742db, manual-f08cd8bdf7ba41ab, manual-fa421832cc9d471a) found no C makes it: Tried C call (700, frame+jal), goto self (150), inline asm (refused by judge). Target j debugPrintNoop; nop is a hand-written asm stub no compiler here emits; set_aside proposed."
+  },
+  {
+   "name": "saveCpuContext",
+   "vram": 2147648864,
+   "not_c": {
+    "manual-5595e622f2ba4db5": {
+     "model": "manual-5595e622f2ba4db5",
+     "why": "setjmp-style context save: stores s0-s7, fp, gp, sp and f20-f30 from registers the function never writes. Hand-written SDK/runtime assembly (like debugPortSend/moduloU32); no C produces reads of callee-saved registers at entry. Set aside rather than matched.",
+     "t": 1796589047.633802
+    },
+    "manual-16ddfd4eb56f4dac": {
+     "model": "manual-16ddfd4eb56f4dac",
+     "why": "Tried: reading target; setjmp-style save of ra/sp/fp/gp/s0-s7/f20-f30 never written by the function. Hand-written; set_aside proposed.",
+     "t": 1796590738.8110888
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-16ddfd4eb56f4dac), approved by you: sw $ra,0($a0); sw $sp,4($a0); sw $fp,8($a0); sw $gp,0xC($a0); sw $s0..$s7; sdc1 $fs0..$fs5,0x30..0x58($a0); jr $ra",
+     "t": 1796597885.672339
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-16ddfd4eb56f4dac), approved by you: sw $ra,0($a0); sw $sp,4($a0); sw $fp,8($a0); sw $gp,0xC($a0); sw $s0..$s7; sdc1 $fs0..$fs5,0x30..0x58($a0); jr $ra"
   },
   {
    "name": "func_800285B0",
