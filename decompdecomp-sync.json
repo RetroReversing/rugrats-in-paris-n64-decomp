@@ -256,7 +256,7 @@
     "src/main/func_8001B368.c": "93a8d1e5c27eb3ffaff597332de70a1905271c2678339bb2ba1fca005e3e17d6",
     "src/main_text_36650/func_80049FCC.c": "2e8aea094435d1b09da466414ddb4cd16e882821cdbf6cdd0bf48a1fe664976e",
     "src/main_text_36650/func_8004C250.c": "cfb6c15c698af92d1f882f40ae541df74b32d4e2c62e303f45521a557295957d",
-    "src/main/func_8001A5A0.c": "d2b89478cffa292983779db4fe3e055f51723332a4802dd0be99571802c6b8f0",
+    "src/main/func_8001A5A0.c": "1c4c9dfbf1f35631a63318830b7048586d0973b0c9a293b5bb14c1aa12edcdca",
     "src/main/func_8001F210.c": "373a263ddba73f4198e8601fcf0a2c06ea8468847cbe11084483f7605bbbbdbb",
     "src/main/func_80024C8C.c": "89caea85a9401d90298d48a525607acf8252fc98ca5d28e68493b80fff8abeaf",
     "src/main/func_80015044.c": "ca1ca14904985770dbf18943bc545a9bc15f7ab0a20d7a16a0910ff47b2c72cf",
@@ -271,7 +271,7 @@
     "src/main_text_36650/func_800498E8.c": "68c12bbdfa61e921f28473fbc8757a858142606334c3ed28f48995679d61257a",
     "src/main_text_36650/func_800424E0.c": "7bcb879c279786b3becba03efefa4bbeadc389a07832a5e108292e664a008fdf",
     "src/main/func_80024964.c": "04aa9c0398a0265f3e8ed2981a74f911f53ece4d473aae95120df92396e0dff1",
-    "src/main/func_80003138.c": "0675f4ac0cf1aaa2a5efd6333ad88f8ff912d97312f59a4260deff812427bf1b",
+    "src/main/func_80003138.c": "16b003f794af877d14d24f8a9c815028c02dd7b7f03f85168ce7c4dde4b5b551",
     "src/main/func_80022D20.c": "fdcb31d8b4b1175fbf23f0b272f441143823aee5d93e7da05f23eba691fb2456",
     "src/main_text_36650/func_8004B110.c": "210a3289b87f8a3465c3ad4b3368d23faec320fa2e78f881f0925ab292639b1c",
     "src/main/func_80024920.c": "c1ae223dd409847ad64d871c5f796ed3104bca85ac78dcd5125dc9f0d63ca342",
@@ -429,7 +429,7 @@
     "src/main_text_36650/func_80049884.c": "13a857bb8b534df63f3b8330ce47706ad0653bb40e9371bf4ebaf7624866ae80",
     "src/main_text_36650/func_80042164.c": "b0c3a07c425dc88ef111c73c8c9ac63a354c209bff331fd59884247c150044af",
     "src/main/func_80023ECC.c": "6e8b5a0624387b9f4afba49ef48767cf033e52fb255b54a0280cfa5cf258b814",
-    "src/main_text_36650/func_80053280.c": "8aa2864a06e3040f8a0c41a22c2b53f11892869002b1671db815ae22aaa49750",
+    "src/main_text_36650/func_80053280.c": "67f0a5593d3c62f26b81ed78d253034d0614ec06a21190b1f5db0fa89dba4947",
     "src/main/func_8001F86C.c": "3eb67d04f3ab56344b463dbd5054e3b17cfb7f4c85232029b9802b5918806332",
     "src/main/func_800280A0.c": "1c6893682b83ee3da860e380b1cacf147d0e592e1f3dbfaccc4754a16d6f780a",
     "src/main_text_36650/func_800396B0.c": "7417fc4df3a7a7beef1e892085f4fe3bf218d8b6030109b59e689851b0553600",
@@ -463,7 +463,7 @@
     "src/main_text_36650/func_80052A20.c": "7578057e59b034362316d8158c39fa5921d8751329c0ce3a44957746c0717d76",
     "src/main/func_8001EAC0.c": "db576b08c58cf57e8428b3bc94f103b80b6847decc0134198d2725563480eacf",
     "src/main/func_80011230.c": "65468f77ddf2e1c3e62bdf9dd11e932a1715d2a8898071244988999092b0b0d4",
-    "src/main/func_8001A2BC.c": "eb227dc116bdaddf00ba2d1053f81ab621b633ca00d86edd17b067ef4040c7c8",
+    "src/main/func_8001A2BC.c": "888cc1d40ce6780826f33081b3306c2a3f397c8ee997a0885f956975a3765524",
     "src/main_text_36650/func_800413FC.c": "b2b94020fb6cb438ebc59e0baad5151782ee7955ff04ede7fbeece5c015614e9",
     "src/main/func_80033D80.c": "365f8cd1a252056ca7a79f8dc5d4c144e96f820cbc61437be4736cb16ba61012",
     "src/main/func_80030008.c": "d6b6e039be872c7c1570afbf52e8941678d65ad253375450b707cee43ff42fa4",
@@ -1362,7 +1362,7 @@
     "src/code_80124E10_text_A0630/func_801390A4.c": "2372608be26d4ad7d6a81620f018949d9e9915f35b2156b6620f7064000ba293",
     "src/main/func_800063EC.c": "9facdc6fa193084f4eceaaefb041375b03ce8a638a43da467cb47c5091d6d3ef",
     "src/main/func_8002D590.c": "c0cf65b3e5b0dadfe87c2e31c6aae3c7c040844af15e75f4101dd58491a533ed",
-    "src/main/func_8000C358.c": "83e76a9ea98cb59ce978ca29ce62882ebe104bce18d3e2ae0f553faee2c0ad19",
+    "src/main/func_8000C358.c": "e66cd43b77f15daccafac4e24b787ed908c59bc4b5e31553e4bc6de3416cb77a",
     "src/main/func_80025AD0.c": "2ec5c984fd97b226b88e39bac027236dbaa61041b5804794a59bcb5f0cc7b5f2",
     "src/main_text_36650/func_800555A0.c": "655e1500ac4880b7f6e2ef43483fe9f20aa6b7e5ca9abed9d304f42a83d3de9d",
     "src/main/func_80024AC0.c": "96e3f6020c6563d8535a19e8ce5efefb4dc10768eb227d413e346b4fbb9d8572",
@@ -1386,7 +1386,26 @@
     "src/main/func_8000EAA0.c": "d44407323ceffc223041a58e4097dd1e6bfcfdab205afbcec5851c04a252d694",
     "src/main_text_36650/func_80053D6C.c": "b07628dc3d3114d60920910e5544b74e7eb9df001503975d97a329c886a39889",
     "src/main/func_800167B8.c": "98bf81cfb8273d78bd9a332e64f8cf34328bca859704c3ee07d9f186ff5f9c05",
-    "src/main/func_80020210.c": "d1d936974a58e4ad22696141494adc136d98167126e4a60e9c7d0b2001e12bc2"
+    "src/main/func_80020210.c": "d1d936974a58e4ad22696141494adc136d98167126e4a60e9c7d0b2001e12bc2",
+    "src/main_text_36650/func_80053900.c": "74434f48b1ecdc600837fbcdd00a49119e44f3f14deb5f5a3770ccf44807294f",
+    "src/main_text_36650/func_80053ECC.c": "a8b33da707353cd64069fb1d71ea7ea2b9f6c28ae858a83f6158c5dbc2c2488b",
+    "src/main/func_800119AC.c": "bb5acd4031c435dbe61bd19e945eb1019a2d7d06730583293ec0a0401bab635d",
+    "src/main/func_8001290C.c": "38efc57cbc2d81dfd6fd3df15853e6de45937cf442cb6ec5ddd3e39d60f30f59",
+    "src/main/func_8000D940.c": "f149da077ab0c9f40bb6c30560228cfe2a2b060045f11a96c59e1d1a36a40509",
+    "src/main/func_8002DE48.c": "3a1f78f8a63c6319d367b94a7081e48cbb7f4b6b7a2aa2dae8d7ee46fd434a7d",
+    "src/main/func_800238E8.c": "2d3d11ffaaa054ec00e8684e2d11489bc5e46d2dc4a6d0a41c9c6aef877eb34c",
+    "src/code_80124E10/func_8012694C.c": "70ca4295866ac1e6fce32bd798f3ea72cf7c9ba0378f756d5381a1c04ba0a67e",
+    "src/main_text_36650/func_800536D0.c": "3aa7517de93457154a19cb6e579065804f4c66961a66c176be9c9f7cd9a9c122",
+    "src/main_text_36650/func_80054290.c": "885e6dc96691a85c0da424931aa611463e6b50c776f6b4d621107cee641da8a9",
+    "src/main/func_80012AEC.c": "616b6a51f45af761ba334b4562365dee91c68302df8bac09c19ffe06376b64d2",
+    "src/main/func_800178AC.c": "525a3c2e7bf8252cddcce25375e9f09100b9a03b7b5850ca103452231b75b78e",
+    "src/main/func_8002EDF0.c": "b959743004cb038657370f9824c086a8aecbcdfed8f4cc123bdf8bc24c1e8012",
+    "src/main/func_8000DBC8.c": "7caad7742c591f08e8ae23f493ff3ad8b47deec469e4ff3954159f6171347299",
+    "src/main_text_36650/func_800552B0.c": "a8df7a39a39bc9ffa4f9b3ab76af6e725b1ae398861f04f9b1749e2001e4bf57",
+    "src/main/func_8001F3C8.c": "16d175ece0a85c5423375e4715df66412e7ce754ffd9e6827b52704a9fa9535d",
+    "src/main/func_8000DDFC.c": "c1475b0a75d5e37a77d0490346438c48132cd93d1d80f1d79dbe070ba5803a02",
+    "src/main/func_800195C0.c": "ac5e9bd4ddc0c8878337a1255e42e57d29df2b0dcda1708c7ddea4e348c36e54",
+    "src/main/func_8002286C.c": "5fc6a618d3b36b91eb03af333314a0c46d69b5ccf9a90afb5687cd094608eebb"
   },
   "accepted": [
     "__osCheckId",
@@ -1484,6 +1503,7 @@
     "applyTrackFrameCommand",
     "approxXZDistance",
     "assignDataBankSerial",
+    "atan2",
     "audioApplyVoiceConfig",
     "audioClearVoiceClips",
     "audioCmdNoteOn",
@@ -1570,6 +1590,7 @@
     "collectEntityMeshHits",
     "collectOverlapSlots",
     "compareEntryKey",
+    "compareMemory",
     "compareSceneGroupKey",
     "compareSoundRecordId",
     "compareSoundRecordKey",
@@ -1588,6 +1609,7 @@
     "computeVoicePitchKey",
     "consumeChunkBytes",
     "consumeSfxChunk",
+    "convertNumberToDigits",
     "copyAudioConfig",
     "copyBaseParamsToSlot",
     "copyMidiController",
@@ -1946,9 +1968,12 @@
     "func_8000D790",
     "func_8000D8D8",
     "func_8000D8F8",
+    "func_8000D940",
     "func_8000DA88",
     "func_8000DB00",
+    "func_8000DBC8",
     "func_8000DD44",
+    "func_8000DDFC",
     "func_8000E0FC",
     "func_8000E1D4",
     "func_8000E25C",
@@ -2018,6 +2043,7 @@
     "func_80011544",
     "func_8001157C",
     "func_800118EC",
+    "func_800119AC",
     "func_80011AC0",
     "func_80011BB8",
     "func_80011C88",
@@ -2034,6 +2060,8 @@
     "func_800125A4",
     "func_800125CC",
     "func_800126E8",
+    "func_8001290C",
+    "func_80012AEC",
     "func_80012CC4",
     "func_80012F68",
     "func_800135EC",
@@ -2102,6 +2130,7 @@
     "func_80018E20",
     "func_800190D8",
     "func_800192B0",
+    "func_800195C0",
     "func_80019900",
     "func_80019BF0",
     "func_80019CC4",
@@ -2238,6 +2267,7 @@
     "func_8001F1DC",
     "func_8001F210",
     "func_8001F2C4",
+    "func_8001F3C8",
     "func_8001F86C",
     "func_8001FA94",
     "func_8001FB30",
@@ -2342,6 +2372,7 @@
     "func_800237B0",
     "func_80023840",
     "func_80023894",
+    "func_800238E8",
     "func_80023A58",
     "func_80023BE8",
     "func_80023DF0",
@@ -2620,7 +2651,9 @@
     "func_8002D8D0",
     "func_8002D924",
     "func_8002DB7C",
+    "func_8002DE48",
     "func_8002E10C",
+    "func_8002EDF0",
     "func_8002F734",
     "func_8002F7C0",
     "func_8002F874",
@@ -2951,6 +2984,7 @@
     "func_80053CE8",
     "func_80053D6C",
     "func_800541E4",
+    "func_80054290",
     "func_80055130",
     "func_80055188",
     "func_800551FC",
@@ -2971,6 +3005,7 @@
     "func_8010C53C",
     "func_801254DC",
     "func_801255D8",
+    "func_8012694C",
     "func_80131594",
     "func_80131AE0",
     "func_801325FC",
@@ -3224,6 +3259,7 @@
     "mixAudioBuffer",
     "moveMenuCursorToItem",
     "mtxTranspose",
+    "multiplyMtx4",
     "newModelInstance",
     "nextRandom",
     "nextSequenceStep",
@@ -3593,6 +3629,7 @@
     "seekStreamEntry",
     "seekToTableEntry",
     "segmentHitsEntity",
+    "segmentHitsMesh",
     "segmentIntersectXZ",
     "selectHeapBackend",
     "sendDebugPortFE01",
@@ -3779,6 +3816,7 @@
     "spawnTrailSegment",
     "spheresOverlap",
     "sprintfToBuffer",
+    "sqrt",
     "sqrtFloat",
     "startAudioStream",
     "startAudioStreamFromSetup",
@@ -4060,6 +4098,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012B1F4",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80138A90",
       "reason": "No corresponding repository function boundary."
     },
@@ -4084,6 +4126,14 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012060C_raw_slot_02",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80120644_raw_slot_09",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "getMenuItemWidth",
       "reason": "No corresponding repository function boundary."
     },
@@ -4096,7 +4146,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_801108E8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "copySpawnPosition",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80138DBC",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4108,11 +4166,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012078C_raw_slot_01",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "freeOwnerDebris",
       "reason": "No corresponding repository function boundary."
     },
     {
       "function": "retractObjectPair",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801207FC_raw_slot_04",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4129,6 +4195,10 @@
     },
     {
       "function": "findNearestWaypoint",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80120938_raw_slot_08",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4152,7 +4222,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80120EDC_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "spawnRacerPairEffect",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80120F8C_raw_slot_02",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4160,7 +4238,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012123C_raw_slot_02",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "releaseDebrisOwner",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801213C8",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4172,11 +4258,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_801214B0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "freeAllDebrisSlots",
       "reason": "No corresponding repository function boundary."
     },
     {
       "function": "spawnLinkedEffect",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801216F0",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4192,7 +4286,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_801218F0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_8012957C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801295A0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8010DD48",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4217,6 +4323,10 @@
     },
     {
       "function": "spawnStrongWobbleEffect",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80121B00",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4256,7 +4366,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8010E048",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "tiltObjectDown",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80121D48_raw_slot_04",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4264,7 +4382,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80121F5C_raw_slot_04",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "freePlayerDebris",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80132CFC",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4292,11 +4418,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_801223C0",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "spawnEffectTaskWithParamC",
       "reason": "No corresponding repository function boundary."
     },
     {
       "function": "playSfxIfIdle",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80133114",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4320,11 +4454,35 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80112924",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "spawnIdleDebrisEffect",
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80122838",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "updateObjTransform",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122A68_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122C7C_raw_slot_01",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122CE4_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80122CF4",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4364,6 +4522,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80123130",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "initDebrisModel",
       "reason": "No corresponding repository function boundary."
     },
@@ -4372,7 +4534,15 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80123484",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "spawnDebrisAtFixedPos",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80123634",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4408,6 +4578,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8012F66C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80124D40_raw_slot_07",
       "reason": "No corresponding repository function boundary."
     },
@@ -4429,6 +4603,10 @@
     },
     {
       "function": "freeOwnerDebrisC",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80125F18",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4456,12 +4634,16 @@
       "reason": "func_80125318: not identical yet"
     },
     {
+      "function": "func_80130394",
+      "reason": "func_801253D4: not identical yet"
+    },
+    {
       "function": "runTripleSpriteSequence",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-l5e_8uf6/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-l5e_8uf6/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-m0q57fg7/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-m0q57fg7/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1471,
+  "matched_app": 1526,
   "build_tools": {
     "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

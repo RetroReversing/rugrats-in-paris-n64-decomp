@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK setIdentityMtx(s32);                         /* extern */
 M2C_UNK buildEulerMatrixReversed(s32, f32 *);                  /* extern */
 f32 vec3Length(f32 *);                           /* extern */
-f64 func_800536D0(f64, f64);                        /* extern */
+f64 atan2(f64, f64);                        /* extern */
 extern f32 gEffectOriginX;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
@@ -40,8 +40,8 @@ extern f32 gEffectTargetZ;
     delta[2] = gEffectTargetZ - gEffectOriginZ;
     {    horizDist = (f64) vec3Length(delta);
     delta[1] = (gEffectTargetY - gEffectOriginY);
-    angles[0] = -(f32) func_800536D0((f64) (gEffectTargetY - gEffectOriginY), horizDist);
-    angles[1] = (f32) func_800536D0((f64) delta[0], (f64) delta[2]);
+    angles[0] = -(f32) atan2((f64) (gEffectTargetY - gEffectOriginY), horizDist);
+    angles[1] = (f32) atan2((f64) delta[0], (f64) delta[2]);
     angles[2] = 0;
     setIdentityMtx(mtx);
     buildEulerMatrixReversed(mtx, angles); }

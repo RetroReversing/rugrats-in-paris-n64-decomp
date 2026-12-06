@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to libmAsin in TWINE (local match library) (matched), with its names changed by decompdecomp */
 double sqrt(double);
-double func_800536D0(double, double);
+double atan2(double, double);
 double libmMathError(int, char *, double, double, double);
 extern double D_80066B48, D_80066B50, D_80066B58;
 extern char D_80066B40[];
@@ -11,5 +11,5 @@ extern char D_80066B40[];
     int belowMinusOne = value < D_80066B50;
     if (aboveOne | belowMinusOne)
         return libmMathError(1, D_80066B40, value, 0.0, 0.0);
-    return func_800536D0(value, sqrt(D_80066B58 - value * value));
+    return atan2(value, sqrt(D_80066B58 - value * value));
 }

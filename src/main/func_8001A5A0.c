@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void wrapAngle();
 f32 vec3Length();
 s32 vec3Normalize();
-f64 func_800536D0(f64, f64);                        /* extern */
+f64 atan2(f64, f64);                        /* extern */
 
 /* Updates an object's speed and heading from its velocity vector, clamping speed and per-axis velocity limits. */ void func_8001A5A0(void *obj) {
     f32 dir[3];
@@ -35,7 +35,7 @@ f64 func_800536D0(f64, f64);                        /* extern */
     speed = vec3Length(obj + 0xA0);
     M2C_FIELD(obj, f32 *, 0x180) = speed;
     if (speed > 0.0f) {
-        M2C_FIELD(obj, f32 *, 0x184) = (f32) func_800536D0((f64) M2C_FIELD(obj, f32 *, 0xA0), (f64) M2C_FIELD(obj, f32 *, 0xA8));
+        M2C_FIELD(obj, f32 *, 0x184) = (f32) atan2((f64) M2C_FIELD(obj, f32 *, 0xA0), (f64) M2C_FIELD(obj, f32 *, 0xA8));
         wrapAngle(obj + 0x184);
     } else {
         M2C_FIELD(obj, f32 *, 0x184) = (f32) M2C_FIELD(obj, f32 *, 0x78);
