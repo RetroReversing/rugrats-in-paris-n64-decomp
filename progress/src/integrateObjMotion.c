@@ -22,7 +22,7 @@ typedef struct {
 void updateObjSpeedAndHeading(Obj *);
 void wrapAngle(f32 *);
 f32 vec3Length(Vec3f *);
-f64 func_800536D0(f64, f64);
+f64 atan2(f64, f64);
 extern f32 gTimeStep;
 
 /* Integrates an object's velocity and angular velocity into its position and rotation for one frame, then derives its speed and heading. */ void integrateObjMotion(Obj *arg0) {
@@ -51,7 +51,7 @@ extern f32 gTimeStep;
     wrapAngle(&arg0->cur.rot.z);
     arg0->speed = vec3Length(&arg0->vel);
     if (arg0->speed > 0.0f) {
-        arg0->heading = func_800536D0(arg0->vel.x, arg0->vel.z);
+        arg0->heading = atan2(arg0->vel.x, arg0->vel.z);
         wrapAngle(&arg0->heading);
     } else {
         arg0->heading = arg0->cur.rot.y;

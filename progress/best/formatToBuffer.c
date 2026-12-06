@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 u8 * formatUnsignedBackward(u32, u32); /* matched callee */
-M2C_UNK func_80053D6C(s32, s32, s32, u8 *); /* extern */
+M2C_UNK format_exponent_digits(s32, s32, s32, u8 *); /* extern */
 M2C_UNK memcpy(u8 *, s32, s32);              /* extern */
 M2C_UNK beginTextBuffer(s8);                          /* extern */
 u8 *func_80053C18(s32, s32, u32);                   /* extern */
@@ -529,7 +529,7 @@ block_91:
                         strcpy(&D_801171B1, temp_a1);
                     } else {
                         D_80061C56 = var_s0;
-                        func_80053D6C(temp_a1, var_s5, sp20 - 1, &D_801171B1);
+                        format_exponent_digits(temp_a1, var_s5, sp20 - 1, &D_801171B1);
 block_99:
                         D_80061C56 = 0x65;
                     }

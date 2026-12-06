@@ -23,7 +23,7 @@ float sinRad(float);
 float cosRad(float);
 f64 libmAcos(f64);
 M2C_UNK multiplyMtx4(f32 *, s32, s32);
-f64 func_800536D0(f64, f64);
+f64 atan2(f64, f64);
 extern void *gLinkedPair[2];
 
 void func_80122C7C_raw_slot_01(void *arg0) {
@@ -84,7 +84,7 @@ void func_80122C7C_raw_slot_01(void *arg0) {
         sp38[1] = 0.0f;
         sp38[2] = M2C_FIELD(arg0, f32 *, 0x70) - M2C_FIELD(var_s0, f32 *, 0x70);
         temp_fs0 = vec3Length(sp38);
-        temp_fs1 = (f32) func_800536D0((f64) sp38[0], (f64) sp38[2]);
+        temp_fs1 = (f32) atan2((f64) sp38[0], (f64) sp38[2]);
         if (temp_fs0 < 1228.8f) {
             M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(var_s0, f32 *, 0x68) + (cosRad(temp_fs1) * 1241.6f);
             M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(var_s0, f32 *, 0x70) + (sinRad(temp_fs1) * 1241.6f);

@@ -33,7 +33,7 @@ M2C_UNK func_801222E4();                               /* extern */
 M2C_UNK func_8012232C();                               /* extern */
 M2C_UNK func_80004FB0(s32, f32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK setSfxVolumeByDistance(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
-f64 func_800536D0(f64, f64);                        /* extern */
+f64 atan2(f64, f64);                        /* extern */
 s32 func_80121D9C(s32, f32);                        /* extern */
 M2C_UNK func_801223AC(s32);                         /* extern */
 extern void *func_801230E0;
@@ -121,7 +121,7 @@ loop_4:
             temp_s0_3 = temp_s1 + 0x68;
             M2C_FIELD(temp_s1, f32 *, 0xA8) = (f32) (sp68[2] * 7680.0f);
 loop_11:
-            temp_fs0 = (f32) func_800536D0((f64) M2C_FIELD(temp_s1, f32 *, 0xA0), (f64) M2C_FIELD(temp_s1, f32 *, 0xA8));
+            temp_fs0 = (f32) atan2((f64) M2C_FIELD(temp_s1, f32 *, 0xA0), (f64) M2C_FIELD(temp_s1, f32 *, 0xA8));
             func_801223AC(temp_s1);
             M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(temp_s1, f32 *, 0x68);
             M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(temp_s1, f32 *, 0x6C);

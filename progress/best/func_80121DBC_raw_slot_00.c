@@ -36,7 +36,7 @@ s32 resetSkeletonPose(void *); /* matched callee */
 float sinRad(float); /* matched callee */
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 func_8001F3C8(u16 *);                           /* extern */
-f64 func_800536D0(f64, f64, s32);                   /* extern */
+f64 atan2(f64, f64, s32);                   /* extern */
 M2C_UNK func_80121938_raw_slot_00(s32, u16);        /* extern */
 s32 func_80121BA8_raw_slot_00(s32);                 /* extern */
 M2C_UNK func_80122A14_raw_slot_00(s32);             /* extern */
@@ -241,7 +241,7 @@ loop_8:
         sp58 = temp_fa0;
         temp_fa1 = sp50 - M2C_FIELD(temp_v0_3, f32 *, 0x70);
         sp60 = temp_fa1;
-        var_fs0 = (f32) func_800536D0((f64) temp_fa0, (f64) temp_fa1, temp_v0_3);
+        var_fs0 = (f32) atan2((f64) temp_fa0, (f64) temp_fa1, temp_v0_3);
         if (var_fs0 >= 6.283185f) {
             do {
                 var_fs0 -= 6.283185f;

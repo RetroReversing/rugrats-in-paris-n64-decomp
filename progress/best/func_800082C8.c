@@ -29,7 +29,7 @@ void spawnSpriteGroup(s32, s32, s32 *); /* matched callee */
 void transformPointByMtx(void *, void *, void *); /* matched callee */
 f32 vec3Length(void *, void *); /* matched callee */
 void waitFrames(s32); /* matched callee */
-f64 func_800536D0(f64, f64);                        /* extern */
+f64 atan2(f64, f64);                        /* extern */
 extern M2C_UNK D_80058758;
 extern M2C_UNK D_8005877C;
 extern M2C_UNK D_800587A0;
@@ -127,7 +127,7 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
             if ((u32) (var_fp & 0xFFFF) >= 2U) {
                 var_a0 = &D_80058758;
             } else {
-                goto block_15;
+                var_a0 = &D_8005877C;
             }
         } else {
             var_fp = 1;
@@ -137,11 +137,10 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
         }
     } else {
         sp186 = 0;
-        if ((u32) (var_fp & 0xFFFF) >= 2U) {
-            var_a0 = &D_80058758;
-        } else {
-block_15:
+        if ((u32) (var_fp & 0xFFFF) < 2U) {
             var_a0 = &D_8005877C;
+        } else {
+            var_a0 = &D_80058758;
         }
     }
     spawnSpriteGroup((s32) var_a0, 0x301, &setSpriteTintGreen);
@@ -299,7 +298,7 @@ block_15:
                 sp120[2] = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(*temp_s0_2, f32 *, 0xAC);
                 temp_fs2 = vec3Length(sp120, unset_a1);
                 temp_fs0 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(*temp_s0_2, f32 *, 0xA8);
-                temp_fs1_2 = (f32) func_800536D0((f64) sp120[0], (f64) sp120[2]);
+                temp_fs1_2 = (f32) atan2((f64) sp120[0], (f64) sp120[2]);
                 M2C_FIELD(*temp_s0_2, M2C_UNK **, 0xA0) = &gSparkFrameList;
                 allocChunkData(0x28);
                 M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x94) = (void *) unset_v0;

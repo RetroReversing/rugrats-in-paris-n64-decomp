@@ -172,11 +172,11 @@ block_20:
                 return;
             }
             *M2C_FIELD(createEffectTask(&pulseSelectedItems, 0, -0x0BCCDDEF, 0xC3, 0x800, 0x80, 0), u32 **, 0x24) = var_s1;
-            var_v1 = var_s2 << 0x10;
+            var_v1 = (s16) var_s2;
             goto block_27;
         }
 block_27:
-        if ((var_v1 >> 0x10) != (s16) temp_s7) {
+        if ((var_v1) != (s16) temp_s7) {
             playSfx(var_s0);
             *(u16 *)var_s6 = var_s2;
             placePlayerCursor((s16) (var_s3 >> 0x10));

@@ -1,7 +1,7 @@
 f64 mathAtan(f64);
 f64 libmMathError(s32, char *, f64, f64, f64);
 
-f64 func_800536D0(f64 y, f64 x) {
+f64 atan2(f64 y, f64 x) {
     f64 v;
 
     if ((x == 0.0) & (y == 0.0)) {

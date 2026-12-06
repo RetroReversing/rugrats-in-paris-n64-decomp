@@ -154,12 +154,14 @@ void func_80014724(void) {
             var_s0 = &D_8011BE90;
             do {
                 temp_s1 = spawnSpritePos((var_s3_2 + 0xFE15) & 0xFFFF, *((*var_s0 * 4) + &D_8005A228), 0.0f, 0.0f, 0);
-                if ((u32) ((u16) *var_s0 - 4) < 2U) {
-                    var_a1 = 0x191;
-                } else {
-                    var_a1 = 0x190;
+                if ((u32) ((u16) *var_s0 - 4) < 2U)
+                {
+                    setSpriteLayer(temp_s1, 0x191);
                 }
-                setSpriteLayer(temp_s1, var_a1);
+                else
+                {
+                    setSpriteLayer(temp_s1, 0x190);
+                }
                 var_fv1 = (f64) var_s2;
                 if (var_s2 < 0) {
                     var_fv1 += D_80065F18;

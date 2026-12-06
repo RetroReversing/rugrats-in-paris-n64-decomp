@@ -130,6 +130,9 @@ block_30:
                             M2C_FIELD(temp_v0_2, s32 *, 8) = 0x4299999A;
                             M2C_FIELD(temp_v0, s8 *, 0x10C) = 0x40;
                         }
+                        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0);
+                        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 4);
+                        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(arg0, f32 *, 8);
                     } else {
                         if (!(rollPercent(0x3C) & 0xFF)) goto else_out_1;
                         var_v0 = 0x80505080;
@@ -151,10 +154,10 @@ block_30:
                             var_v0 = 0x80808080;
                             goto else_back_1;
                         }
+                        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0);
+                        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 4);
+                        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(arg0, f32 *, 8);
                     }
-                    M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0);
-                    M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 4);
-                    M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(arg0, f32 *, 8);
                     temp_fs0 = sp1C + var_fs0;
                     M2C_FIELD(temp_v0, f32 *, 0xD4) = (f32) M2C_FIELD(temp_v0, f32 *, 0xA4);
                     M2C_FIELD(temp_v0, f32 *, 0xD8) = (f32) M2C_FIELD(temp_v0, f32 *, 0xA8);

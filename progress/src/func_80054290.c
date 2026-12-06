@@ -3,7 +3,7 @@ extern u8 D_8007EA70[];
 extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
 extern s32 strcpy(u8 *, u8 *);
 extern s32 memcpy(u8 *, u8 *, s32);
-extern void func_80053D6C(u8 *, s32, s32, u8 *);
+extern void format_exponent_digits(u8 *, s32, s32, u8 *);
 
 /* Formats a floating-point value into outBuf in %g style: numDigits significant digits, with
  * a leading '-' for negatives, trailing zeros removed unless the flag at D_8007EA70+0x6b24
@@ -52,7 +52,7 @@ stripZeros:
         else { outPtr[decPos] = '.'; (outPtr + decPos)[1] = 0; }
     } else {
 expFormat:
-        func_80053D6C(digitStr, numDigits, decPos - 1, outPtr);
+        format_exponent_digits(digitStr, numDigits, decPos - 1, outPtr);
     }
     return outBuf;
 }

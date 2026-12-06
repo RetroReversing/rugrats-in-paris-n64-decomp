@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 vec3Magnitude(f32 *);                           /* extern */
-f64 func_800536D0(f64, f64);                        /* extern */
+f64 atan2(f64, f64);                        /* extern */
 extern void *gWobbleObj;
 
 /* Turns a stick input (stickX, stickY) into a steering length and heading, relative to the object's own heading when useHeading is set; headings are wrapped into [-pi, pi]. */
@@ -29,7 +29,7 @@ void computeSteerHeading(void *obj, f32 stickX, f32 stickY, f32 *outLength, f32 
     f32 resultAngle;
     f32 targetAngleWrap;
 
-    stickAngle = (f32) func_800536D0((f64) -stickX, (f64) stickY);
+    stickAngle = (f32) atan2((f64) -stickX, (f64) stickY);
     if (stickAngle > 3.1415925f) {
         do {
             do { do { stickAngle -= 6.283185f; } while (0); } while (0);
@@ -44,7 +44,7 @@ void computeSteerHeading(void *obj, f32 stickX, f32 stickY, f32 *outLength, f32 
     stickVec[1] = stickY;
     stickVec[2] = 0;
     stickLength = vec3Magnitude(stickVec);
-    targetAngleRaw = (f32) func_800536D0((f64) (M2C_FIELD(obj, f32 *, 0x68) - M2C_FIELD(gWobbleObj, f32 *, 0)), (f64) (M2C_FIELD(obj, f32 *, 0x70) - M2C_FIELD(gWobbleObj, f32 *, 8)));
+    targetAngleRaw = (f32) atan2((f64) (M2C_FIELD(obj, f32 *, 0x68) - M2C_FIELD(gWobbleObj, f32 *, 0)), (f64) (M2C_FIELD(obj, f32 *, 0x70) - M2C_FIELD(gWobbleObj, f32 *, 8)));
     if (useHeading != 0) {
         headingDelta = M2C_FIELD(obj, f32 *, 0x78) - targetAngleRaw;
         if (headingDelta > 3.1415925f) {

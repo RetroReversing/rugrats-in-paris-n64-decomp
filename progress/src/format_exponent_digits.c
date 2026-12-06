@@ -2,7 +2,7 @@ extern void memcpy(void *, void *, s32);
 extern u8 D_80061C56;
 extern s8 D_80085594;
 
-void func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)
+void format_exponent_digits(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)
 {
     s32 fracLen;
     s32 expAbs;

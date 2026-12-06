@@ -162,7 +162,7 @@ if (var_s3 < 2U) goto __repair_rows;
             temp_v0 = M2C_FIELD(temp_s0_4, u32 **, 8);
             temp_s3 = *temp_v0;
             do { var_s1_2 = 0; } while (0);
-            var_s2 = temp_v0 + 4;
+            var_s2 = (s8 *) temp_v0 + 4;
             if (temp_s3 != 0) {
                 do {
                     temp_a0_5 = M2C_FIELD(*var_s2, s32 *, 0xC);
@@ -170,7 +170,7 @@ if (var_s3 < 2U) goto __repair_rows;
                     if (temp_a0_5 != 0) {
                         heapFreeThunk(temp_a0_5);
                     }
-                    do { var_s2 += 4; } while (0);
+                    do { var_s2 += 1; } while (0);
                 } while (var_s1_2 < temp_s3);
             }
             releaseChainHead(&D_800C0D80 - 4, M2C_FIELD(temp_s0_4, u32 **, 8));
@@ -182,12 +182,12 @@ if (var_s3 < 2U) goto __repair_rows;
             temp_v0_2 = M2C_FIELD(temp_s0_5, u32 **, 8);
             temp_s3_2 = *temp_v0_2;
             do { var_s1_3 = 0; } while (0);
-            var_s2_2 = temp_v0_2 + 4;
+            var_s2_2 = (s8 *) temp_v0_2 + 4;
             if (temp_s3_2 != 0) {
                 do {
                     temp_a0_6 = *var_s2_2;
                     do { var_s1_3 += 1; } while (0);
-                    do { var_s2_2 += 4; } while (0);
+                    do { var_s2_2 += 1; } while (0);
                     freeSubObjectBuffers(temp_a0_6);
                 } while (var_s1_3 < temp_s3_2);
             }
@@ -234,14 +234,14 @@ if (var_s3 < 2U) goto __repair_rows;
     do {
         *var_a0 = 0;
         do { var_v1 += 1; } while (0);
-        do { var_a0 += 4; } while (0);
+        do { var_a0 += 1; } while (0);
     } while (var_v1 < 2U);
     do { var_v1_2 = 0; } while (0);
     var_a0_2 = &gPlayerActor;
     do {
         *var_a0_2 = 0;
         do { var_v1_2 += 1; } while (0);
-        do { var_a0_2 += 4; } while (0);
+        do { var_a0_2 += 1; } while (0);
     } while (var_v1_2 < 0xAU);
     waitFrames(2);
 }

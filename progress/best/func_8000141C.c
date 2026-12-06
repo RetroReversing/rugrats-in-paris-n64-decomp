@@ -105,7 +105,7 @@ block_6:
     spAC[1] = temp_fv0_2;
     sp70[2] = temp_fs1_3;
     spAC[2] = temp_fs1_3;
-    if (sp80[0] < sp70[0]) {
+    if (sp70[0] > sp80[0]) {
         spD0[3] = sp70[0];
         spD0[0] = sp80[0];
     } else {
@@ -114,7 +114,7 @@ block_6:
     }
     spD0[4] = spA0[1];
     spD0[1] = spAC[1];
-    if (spA0[2] < spAC[2]) {
+    if (spAC[2] > spA0[2]) {
         spD0[5] = spAC[2];
         spD0[2] = spA0[2];
     } else {

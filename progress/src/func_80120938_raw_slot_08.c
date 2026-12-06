@@ -12,13 +12,10 @@ extern void *gPlayerActor;
 extern M2C_UNK func_801254DC;
 
 s32 func_80120938_raw_slot_08(void *arg0) {
-    f32 unset_f0;
-    f32 unset_f2;
-    f32 x = unset_f2 + unset_f0;
-    f32 y = M2C_FIELD(arg0, f32 *, 0x78) + 1.5707963f;
-    void *player = gPlayerActor;
+    f32 b; f32 a; f32 x; f32 k; f32 t;
+    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;
     M2C_FIELD(&func_801254DC, s8 *, 7) = 0;
-    addOwnerSlotEntry(player, x, y, 1);
+    addOwnerSlotEntry(gPlayerActor, x, b, 1);
     M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;
     M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;
     return 0;
