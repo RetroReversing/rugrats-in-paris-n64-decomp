@@ -25,9 +25,8 @@ extern f32 gTimeStep;
 extern s32 gSpriteSequenceFlags;
 
 void func_80120F8C_raw_slot_02(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    f32 temp_fs0;
-    f32 temp_ft0;
     f32 var_fs0;
+    f32 temp_ft0;
     f32 var_fs1;
     f32 var_fs2;
     f32 var_fv1;
@@ -40,7 +39,8 @@ void func_80120F8C_raw_slot_02(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (!(gSpriteSequenceFlags & 0x100)) {
         if (M2C_FIELD(arg1, s32 *, 0) & 0x10000) {
             var_fv1 = M2C_FIELD(arg1, f32 *, 0x14);
-            var_fs1 = -(var_fv1 * 1.5707963f);
+            var_fs1 = var_fv1 * 1.5707963f;
+            var_fs1 = -var_fs1;
         }
         if (var_fs1 == 0.0f) {
             temp_v1 = M2C_FIELD(arg1, s32 *, 4);
@@ -48,26 +48,26 @@ void func_80120F8C_raw_slot_02(void *arg0, void *arg1, s32 arg2, s32 arg3) {
                 var_fv1 = 1.0f;
                 var_fs1 = -1.5707963f;
             } else if (temp_v1 & 0x40) {
-                var_fs1 = 1.5707963f;
                 var_fv1 = -1.0f;
+                var_fs1 = 1.5707963f;
             }
         }
         func_8012123C_raw_slot_02(arg0, var_fv1);
         if (var_fs1 != 0.0f) {
             spawnObjSlotAlt(arg0, var_fs1, 1);
-            var_fs0 = (var_fs1 * gTimeStep);
-            var_fs0 /= 2.0f;
+            var_fs1 = var_fs1 * gTimeStep;
+            var_fs0 = var_fs1 / 2.0f;
             var_fs1 = var_fs0;
             if (var_fs0 < 0.0f) {
                 var_fs0 = -var_fs0;
             }
             temp_ft0 = M2C_FIELD(arg0, f32 *, 0x180) * cosRad(var_fs0);
-            temp_fs0 = 3.1415925f;
-            temp_fs0 -= ((1.5707963f - var_fs0));
+            var_fs0 = 1.5707963f - var_fs0;
+            var_fs0 = 3.1415925f - var_fs0;
             if (var_fs1 < 0.0f) {
-                var_fs0 = M2C_FIELD(arg0, f32 *, 0x78) - temp_fs0;
+                var_fs0 = M2C_FIELD(arg0, f32 *, 0x78) - var_fs0;
             } else {
-                var_fs0 = temp_fs0 + M2C_FIELD(arg0, f32 *, 0x78);
+                var_fs0 = var_fs0 + M2C_FIELD(arg0, f32 *, 0x78);
             }
             addOwnerSlotEntry(arg0, 2.0f * temp_ft0, var_fs0, 1);
         }

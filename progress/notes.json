@@ -8607,14 +8607,6 @@
   "score_after": 2491
  },
  {
-  "function": "func_80120F8C_raw_slot_02",
-  "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480450.266593,
-  "score_before": 2495,
-  "score_after": 630
- },
- {
   "function": "func_8002DE48",
   "text": "Profile probe: this saved C scores 1100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9571,5 +9563,13 @@
   "score_before": 6099,
   "score_after": 5249,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:54004fed87804063dcc37b6d8b2bf1c6d05e0a71e92b62b11773847a7d7c750d"
+ },
+ {
+  "function": "func_80120F8C_raw_slot_02",
+  "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480450.266593,
+  "score_before": 2495,
+  "score_after": 630
  }
 ]
