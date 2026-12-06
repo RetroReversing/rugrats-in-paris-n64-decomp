@@ -45,10 +45,10 @@ temp_s4 = M2C_FIELD ( temp_s1 , M2C_UNK * * , 0x1EC ) ;
 for ( ;
 ;
 ) {
-turnAngle -= ( __repair_pin_0 = 0.10471975f ) ;
-var_s0 -= 1 ;
+do { turnAngle -= ( __repair_pin_0 = 0.10471975f ) ;
 M2C_FIELD ( temp_s1 , f32 * , 0x78 ) = ( f32 ) ( M2C_FIELD ( temp_s1 , f32 * , 0x78 ) + ( __repair_pin_0 = 0.10471975f ) ) ;
 waitFrames ( 1 ) ;
+var_s0 -= 1 ; } while (0);
 if ( var_s0 != - 1 ) {
 continue ;
 }
@@ -76,3 +76,4 @@ waitFrames ( 0x3C / ( s32 ) gTimeStepFrames ) ;
 recordMenuChoice ( ) ;
 endCurrentTask ( ) ;
 }
+
