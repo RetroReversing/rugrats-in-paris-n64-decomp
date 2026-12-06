@@ -9781,15 +9781,6 @@
   "score_after": 2410
  },
  {
-  "function": "func_80121D48_raw_slot_04",
-  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796590897.281423,
-  "score_before": 7157,
-  "score_after": 6502,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
- },
- {
   "function": "func_80121DAC_raw_slot_06",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-3: boundary verdict (start cut 16 bytes late). get_boundary_evidence: func_80129B30 calls `jal func_80121D9C` (0x80121D9C), and the 4 words 0x80121D9C..0x80121DAB (lui $at,0x41CC; ori 0xCCCD; mtc1 $at,$f2; nop = 25.6f into $f2) are in no function; the slice here then stores that $f2 to 0x1A8/0x1AC as if uninitialised. No agent boundary action extends a start backwards into unmapped words (join_previous needs an adjacent row; trim_start/adjust only cut), so the user must move the entry to 0x80121D9C in Review function boundaries. Profile evidence: needs -g (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Under -g the plain C (statements in field order, last add `pos.z += hit[2]` without the `zero = hit[2]` reuse) is 425 vs the 165 scaffolded best: the only remaining rows are the uninit stores' schedule (priority 1 vs the target's 3, which comes from the real 25.6f set) and f2/f4/f6 allocation, i.e. exactly the cut-off constant. Statement-order grids (720 perms), do-while fences, volatile pins and struct/union spellings all fail to reproduce it faithfully; once the start is fixed, write `box[0].x = box[0].y = 25.6f` and it should match.",
   "by": "manual-6cd9341694484e7d",
@@ -9836,5 +9827,14 @@
   "created_at": 1796592001.467203,
   "score_before": 945,
   "score_after": 945
+ },
+ {
+  "function": "func_80121D48_raw_slot_04",
+  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796590897.281423,
+  "score_before": 7157,
+  "score_after": 6502,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
  }
 ]
