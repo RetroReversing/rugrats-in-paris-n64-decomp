@@ -107829,6 +107829,94 @@
    "vram": 2148669752,
    "unit": "local_source_1129576400410",
    "mode": "rom"
+  },
+  "func_8012694C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796588924.622962,
+   "attempt_id": 1129576434686,
+   "source_sha256": "c1fbf0701b27f26c9b30a48dc9dc32bf225a5b1b2ef1508a33905fb8167e2f55",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 772,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400357",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "6f1a28a629c25ee264b4ec321eaa154210b4e724fe7bcadd4b8119a9c2b213b7",
+   "relocations_sha256": "4786f9ba3d446d311651d6b5959dedbfd1b77ddcb669e73c65909a6982f10fe1",
+   "vram": 2148690252,
+   "unit": "local_source_1129576400357",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -109333,7 +109421,8 @@
   "765f5d24379ddce3588b7d6014042ce659a476bf4abbd002f1d4d6e18de374c7": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK ;\ntypedef s8 M2C_UNK8 ;\ntypedef s16 M2C_UNK16 ;\ntypedef s32 M2C_UNK32 ;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits ;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits ;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\nvoid waitSpriteFrames ( void * , s32 , u32 , s32 ) ;\nvoid spawnSpriteGroup ( s32 , s32 , s32 * ) ;\nvoid recordMenuChoice ( void ) ;\ns32 playSfxFromBank ( s32 , s32 ) ;\nvoid freeSpritesByGroup ( s32 ) ;\nvoid waitFrames ( s32 ) ;\nvoid endCurrentTask ( void ) ;\nM2C_UNK func_800082C8 ( M2C_UNK * , f32 * , M2C_UNK , M2C_UNK ) ;\nextern M2C_UNK D_80058E9C ;\nextern M2C_UNK D_80058ED0 ;\nextern s32 gTimeStepFrames ;\nextern void * gLinkedPair ;\nextern M2C_UNK gControllers ;\nextern s32 D_8011BD40 ;\nextern f32 turnAngle ;\nextern s32 gSpriteSequenceFlags [ ] ;\nextern s32 setSpriteTintDefault ;\nextern s32 setSpriteTintGreen ;\nvoid func_801216F0 ( s32 arg0 ) {\nf32 __repair_pin_0 ;\nf32 sp10 [ 3 ] ;\ns32 var_s0 ;\nvoid * temp_s1 ;\nvoid * temp_s4 ;\nvar_s0 = 0x1D ;\ntemp_s1 = gLinkedPair ;\ngSpriteSequenceFlags [ 0 ] |= 0x100 ;\ntemp_s4 = M2C_FIELD ( temp_s1 , M2C_UNK * * , 0x1EC ) ;\nfor ( ;\n;\n) {\ndo { turnAngle -= ( __repair_pin_0 = 0.10471975f ) ;\nM2C_FIELD ( temp_s1 , f32 * , 0x78 ) = ( f32 ) ( M2C_FIELD ( temp_s1 , f32 * , 0x78 ) + ( __repair_pin_0 = 0.10471975f ) ) ;\nwaitFrames ( 1 ) ;\nvar_s0 -= 1 ; } while (0);\nif ( var_s0 != - 1 ) {\ncontinue ;\n}\nbreak ;\n}\nwhile ( D_8011BD40 & 1 ) {\nwaitFrames ( 1 ) ;\n}\nsp10 [ 0 ] = M2C_FIELD ( temp_s1 , f32 * , 0x68 ) ;\nsp10 [ 1 ] = M2C_FIELD ( temp_s1 , f32 * , 0x6C ) + 256.0f ;\nsp10 [ 2 ] = M2C_FIELD ( temp_s1 , f32 * , 0x70 ) ;\nif ( arg0 == 3 ) {\nspawnSpriteGroup ( ( s32 ) & D_80058E9C , 0x301 , & setSpriteTintGreen ) ;\nwaitSpriteFrames ( & gControllers , 0x64 , 8U , 0 ) ;\nfreeSpritesByGroup ( 0x300 ) ;\nplaySfxFromBank ( M2C_FIELD ( temp_s4 , s32 * , 8 ) , 0x1C ) ;\nfunc_800082C8 ( & gControllers , sp10 , 6 , 2 ) ;\n}\nelse {\nplaySfxFromBank ( 6 , 0x1C ) ;\nspawnSpriteGroup ( ( s32 ) & D_80058ED0 , 0x301 , & setSpriteTintDefault ) ;\nwaitSpriteFrames ( & gControllers , 0x64 , 8U , 0 ) ;\n}\nwaitFrames ( 0x3C / ( s32 ) gTimeStepFrames ) ;\nrecordMenuChoice ( ) ;\nendCurrentTask ( ) ;\n}\n\n",
   "e06bdd8c8a834aefddfdf63134f7c691d14995fc6341342353791d9a4121a7ca": "typedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n} Vec3f;\n\nvoid offsetPointFromOrigin();\nvoid clearLinkTagBit();\nvoid setFlagWordBit0();\ns32 isFlagBit0Set();\ns32 checkPointAgainstFacePlanes();\ns32 nextRandom();\ns32 randomSymmetric();\ns32 rollPercent();\nvoid *getDebrisHandle();\nextern s32 D_801254F8;\nextern s32 D_80125500;\nextern void *D_80125510;\n\ns32 func_80133114(void *arg0) {\n    Vec3f sp10;\n    Vec3f sp20;\n    char *var_s2;\n    s32 temp_v0_2;\n    void *temp_s0;\n    void *temp_v0;\n    s32 i;\n    f32 mult;\n\n    temp_v0 = getDebrisHandle((*(s32 *)((s8 *)(*(s32 **)((s8 *)arg0 + 4)) + 0xC)), 0);\n    if (isFlagBit0Set(temp_v0) & 0xFF) {\n        temp_v0_2 = (*(s32 *)((s8 *)arg0 + 0x1E8)) - 1;\n        (*(s32 *)((s8 *)arg0 + 0x1E8)) = temp_v0_2;\n        if (temp_v0_2 == 0) {\n            D_801254F8 = 2;\n            clearLinkTagBit(temp_v0);\n            var_s2 = (*(char **)((s8 *)arg0 + 0x1EC));\n            (*(Vec3f *)((s8 *)arg0 + 0x68)) = (*(Vec3f *)((s8 *)var_s2 + 4));\n            randomSymmetric(0x4000);\n            nextRandom();\n            if (rollPercent(0x3C) & 0xFF) {\n                mult = 1.0f;\n            } else if (rollPercent(0x32) & 0xFF) {\n                mult = 0.2f;\n            } else {\n                mult = -0.2f;\n            }\n            (*(f32 *)((s8 *)arg0 + 0xA0)) = (*(f32 *)((s8 *)var_s2 + 0x10));\n            (*(f32 *)((s8 *)arg0 + 0xA4)) = (*(f32 *)((s8 *)var_s2 + 0x14));\n            (*(f32 *)((s8 *)arg0 + 0xA8)) = (*(f32 *)((s8 *)var_s2 + 0x18)) * mult;\n            return 0;\n        }\n        return 1;\n    }\n    var_s2 = (*(char **)((s8 *)D_80125510 + 0x78));\n    for (i = 0; i < (*(s32 *)((s8 *)D_80125510 + 0x68)); i++, var_s2 += 0x1C) {\n        temp_s0 = *(void **)((*(s32 *)var_s2 * 4) + D_80125500);\n        offsetPointFromOrigin((s8 *)arg0 + 0x68, (s8 *)temp_s0 + 0x14, &sp10);\n        if (checkPointAgainstFacePlanes(&sp10, (*(s32 *)((s8 *)temp_s0 + 4)), &sp20, 1) & 0xFF) {\n            setFlagWordBit0(temp_v0);\n            (*(s32 *)((s8 *)arg0 + 0x1E8)) = 0x2D;\n            (*(char **)((s8 *)arg0 + 0x1EC)) = var_s2;\n            D_801254F8 = 3;\n            return 1;\n        }\n    }\n    return 0;\n}\n",
   "ae7636f85e8d831804205ef684370e83c8aac7e04bcb4411bbe310e28320c854": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { f32 x, y, z; } Vec3;\n\nf32 approxXZDistance(void *, void *); /* matched callee */\nvoid * findTaskByMaskedId(s32, s32, void **); /* matched callee */\nvoid predictActorXZ(void *, f32, void *); /* matched callee */\nf32 vec3DistanceBetween(void *, void *); /* matched callee */\ns32 func_80122F84(void *);                          /* extern */\nextern f32 gTimeStep;\nextern M2C_UNK D_80127208;\n\nvoid func_80122CF4(void *arg0, void *arg1) {\n    f32 unset_f0;\n    Vec3 sp10;\n    f32 temp_fv0;\n    f32 var_fs0;\n    f32 var_fv0;\n    s32 var_s5;\n    s32 var_s6;\n    u32 var_s3;\n    void **var_s0;\n    void *temp_s1;\n    void *temp_v0;\n    void *temp_v1;\n    void *temp_v1_2;\n    void *var_s7;\n\n    var_s7 = NULL;\n    var_s3 = -1U;\n    var_s6 = 0;\n    var_s5 = 0;\n    if (M2C_FIELD(arg0, s32 *, 0x1E8) == 0) {\n        M2C_FIELD(arg1, u32 *, 0x14) = 3U;\n    }\n    if (M2C_FIELD(arg1, u32 *, 0x14) != 3) {\n        if (M2C_FIELD(arg1, u32 *, 0x10) == -1U) {\n            var_fs0 = 0.0f;\n        } else if (!(func_80122F84(arg1) & 0xFF)) {\n            var_fs0 = 0.0f;\n            M2C_FIELD(arg1, u32 *, 0x10) = -1U;\n        } else {\n            var_fs0 = M2C_FIELD(arg1, f32 *, 0x5C) * 1.5f;\n        }\n        var_s0 = findTaskByMaskedId(0x40000, -0x10000, NULL);\n        if (var_s0 != NULL) {\n            do {\n                temp_v1 = M2C_FIELD(var_s0, M2C_UNK **, 4);\n                if (*M2C_FIELD(temp_v1, s32 **, 4) != &D_80127208) {\n                    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x24);\n                    temp_v1_2 = M2C_FIELD(temp_v0, M2C_UNK **, 8);\n                    temp_s1 = M2C_FIELD(temp_v0, M2C_UNK **, 4);\n                    if ((temp_v1_2 != NULL) && !(M2C_FIELD(temp_v1_2, u16 *, 0x124) & 0x20)) {\n                        var_fv0 = approxXZDistance(arg0 + 0x68, temp_s1 + 0x68);\n                        if (var_fv0 < 1.0f) {\n                            var_fv0 = 1.0f;\n                        }\n                        temp_fv0 = 250.0f / var_fv0;\n                        if (var_fs0 < temp_fv0) {\n                            var_fs0 = temp_fv0;\n                            var_s3 = 3;\n                            sp10 = M2C_FIELD(temp_s1, Vec3 *, 0x68);\n                            var_s7 = temp_s1;\n                            var_s6 = 0;\n                            var_s5 = M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 4), s32 *, 8);\n                        }\n                        var_s0 = findTaskByMaskedId(0x40000, -0x10000, var_s0);\n                    }\n                } else {\n                    var_s0 = findTaskByMaskedId(0x40000, -0x10000, var_s0);\n                }\n            } while (var_s0 != NULL);\n        }\n        if (var_s3 != -1U) {\n            M2C_FIELD(arg1, f32 *, 0x5C) = var_fs0;\n            M2C_FIELD(arg1, u32 *, 0x10) = var_s3;\n            M2C_FIELD(arg1, f32 *, 0x2C) = sp10.x;\n            M2C_FIELD(arg1, f32 *, 0x34) = sp10.z;\n            M2C_FIELD(arg1, u32 *, 0x14) = 0U;\n            M2C_FIELD(arg1, M2C_UNK **, 0x28) = var_s7;\n            M2C_FIELD(arg1, s32 *, 0x18) = var_s5;\n            M2C_FIELD(arg1, s32 *, 0x1C) = var_s6;\n            return;\n        }\n        if ((u32) M2C_FIELD(arg1, u32 *, 0x10) < 2U) {\n            predictActorXZ(M2C_FIELD(arg1, M2C_UNK **, 0x28), 1.0f, arg1 + 0x2C);\n        }\n        if (M2C_FIELD(arg1, u32 *, 0x10) != var_s3) {\n            unset_f0 = vec3DistanceBetween(arg0 + 0x68, arg1 + 0x2C);\n            if (unset_f0 <= (gTimeStep * 1280.0f)) {\n                M2C_FIELD(arg1, u32 *, 0x10) = var_s3;\n                goto block_27;\n            }\n        } else {\nblock_27:\n            M2C_FIELD(arg1, u32 *, 0x14) = var_s3;\n        }\n    }\n}\n",
-  "bd9f271717b61107ea3e618f6d0e08abd5c71f5bb63f1b577a9c6ca5b2723c24": "/* candidate 1 for func_8010DD48 */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nu32 randomIndex(s32); /* matched callee */\ns32 randomRange(s32, s32); /* matched callee */\ns32 randomSymmetric(s32); /* matched callee */\nvoid * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */\nextern s32 D_801235B0[];\nextern M2C_UNK func_801217A0_raw_slot_00;\n\nvoid func_8010DD48(void *arg0, u16 arg1) {\n    s32 sp18[4];\n    u16 i;\n    u16 j;\n    u8 dup;\n    s32 base;\n    void *obj;\n\n    base = D_801235B0[arg1] + 1;\n    for (i = 0; i < randomRange(2, 4); i++) {\n        do {\n            dup = 0;\n            sp18[i] = base + randomIndex(4);\n            if (i != 0) {\n                for (j = 0; j < i; j++) {\n                    if (sp18[j] == sp18[i]) {\n                        dup = 1;\n                        break;\n                    }\n                }\n            }\n        } while (dup != 0);\n        obj = spawnEffectObject(0x100, sp18[i], 0.0f, 0.0f, 0.0f, 0);\n        if (obj != NULL) {\n            M2C_FIELD(obj, M2C_UNK **, 0x90) = &func_801217A0_raw_slot_00;\n            M2C_FIELD(obj, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0x68);\n            M2C_FIELD(obj, f32 *, 0xA8) = M2C_FIELD(arg0, f32 *, 0x6C);\n            M2C_FIELD(obj, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0x70);\n            M2C_FIELD(obj, f32 *, 0xE4) = 11.0f;\n            M2C_FIELD(obj, f32 *, 0xE0) = 11.0f;\n            M2C_FIELD(obj, f32 *, 0xF4) = (f32) randomSymmetric(5);\n            M2C_FIELD(obj, f32 *, 0xF8) = (f32) randomRange(0x80, 0x100);\n            M2C_FIELD(obj, f32 *, 0xFC) = (f32) randomSymmetric(5);\n            M2C_FIELD(obj, f32 *, 0xEC) = (f32) randomSymmetric(0);\n            M2C_FIELD(obj, f32 *, 0x100) = (f32) randomSymmetric(1);\n            M2C_FIELD(obj, f32 *, 0x104) = -17.92f;\n            M2C_FIELD(obj, f32 *, 0x108) = (f32) randomSymmetric(1);\n            M2C_FIELD(obj, f32 *, 0xF0) = 0.0f;\n        }\n    }\n}\n"
+  "bd9f271717b61107ea3e618f6d0e08abd5c71f5bb63f1b577a9c6ca5b2723c24": "/* candidate 1 for func_8010DD48 */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nu32 randomIndex(s32); /* matched callee */\ns32 randomRange(s32, s32); /* matched callee */\ns32 randomSymmetric(s32); /* matched callee */\nvoid * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */\nextern s32 D_801235B0[];\nextern M2C_UNK func_801217A0_raw_slot_00;\n\nvoid func_8010DD48(void *arg0, u16 arg1) {\n    s32 sp18[4];\n    u16 i;\n    u16 j;\n    u8 dup;\n    s32 base;\n    void *obj;\n\n    base = D_801235B0[arg1] + 1;\n    for (i = 0; i < randomRange(2, 4); i++) {\n        do {\n            dup = 0;\n            sp18[i] = base + randomIndex(4);\n            if (i != 0) {\n                for (j = 0; j < i; j++) {\n                    if (sp18[j] == sp18[i]) {\n                        dup = 1;\n                        break;\n                    }\n                }\n            }\n        } while (dup != 0);\n        obj = spawnEffectObject(0x100, sp18[i], 0.0f, 0.0f, 0.0f, 0);\n        if (obj != NULL) {\n            M2C_FIELD(obj, M2C_UNK **, 0x90) = &func_801217A0_raw_slot_00;\n            M2C_FIELD(obj, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0x68);\n            M2C_FIELD(obj, f32 *, 0xA8) = M2C_FIELD(arg0, f32 *, 0x6C);\n            M2C_FIELD(obj, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0x70);\n            M2C_FIELD(obj, f32 *, 0xE4) = 11.0f;\n            M2C_FIELD(obj, f32 *, 0xE0) = 11.0f;\n            M2C_FIELD(obj, f32 *, 0xF4) = (f32) randomSymmetric(5);\n            M2C_FIELD(obj, f32 *, 0xF8) = (f32) randomRange(0x80, 0x100);\n            M2C_FIELD(obj, f32 *, 0xFC) = (f32) randomSymmetric(5);\n            M2C_FIELD(obj, f32 *, 0xEC) = (f32) randomSymmetric(0);\n            M2C_FIELD(obj, f32 *, 0x100) = (f32) randomSymmetric(1);\n            M2C_FIELD(obj, f32 *, 0x104) = -17.92f;\n            M2C_FIELD(obj, f32 *, 0x108) = (f32) randomSymmetric(1);\n            M2C_FIELD(obj, f32 *, 0xF0) = 0.0f;\n        }\n    }\n}\n",
+  "c1fbf0701b27f26c9b30a48dc9dc32bf225a5b1b2ef1508a33905fb8167e2f55": "typedef struct { f32 m[16]; } Mtx64;\ntypedef struct { f32 x, y, z; } V3;\nextern Mtx64 D_801279D8;\nvoid clearTrackUnk14();\nvoid scaleObjectAxes();\nf64 libmAcos(f64);\nvoid transformAabbCorners();\nvoid collectOverlapSlots();\ns32 setSfxVolumeByDistance(s32, void *, f32, f32);\nvoid transformBoxAabb();\nvoid segmentHitsEntity();\nvoid addOwnerSlotEntry(void *, f32, f32, s32);\nvoid applyEntityTracks();\nvoid integrateObjMotion();\nvoid copyOrBuildMtx();\nvoid multiplyMtx4();\n\nvoid func_8012694C(u8 *arg0, s32 *arg1, s32 arg2) {\n    V3 a;\n    V3 b;\n    char box[0x60];\n    V3 hit;\n    Mtx64 m1;\n    Mtx64 m2;\n    s32 hitFlag;\n    f32 dot, cross, c, ang, f;\n\n    hitFlag = 0;\n    m1 = D_801279D8;\n    applyEntityTracks(arg0);\n    integrateObjMotion(arg0);\n    scaleObjectAxes(arg0);\n    clearTrackUnk14(arg0);\n    copyOrBuildMtx(0, arg0 + 0x68, *(s32 *)(arg0 + 4) + 0x14);\n    if (arg2 == 1) {\n        m2 = *(Mtx64 *)(*(s32 *)(arg0 + 4) + 0x14);\n        multiplyMtx4(&m1, &m2, *(s32 *)(arg0 + 4) + 0x14);\n    }\n    transformAabbCorners(arg0, 0);\n    transformBoxAabb(arg0 + 0x1A8, *(s32 *)(arg0 + 4) + 0x14, arg0 + 0x1C0, box);\n    collectOverlapSlots(arg0, 0);\n    segmentHitsEntity(arg0, &hitFlag, &a, &hit, &b);\n    if (hitFlag != 0) {\n        setSfxVolumeByDistance(0x2E, arg0 + 0x68, 256.0f, 5120.0f);\n        dot = *(f32 *)(arg0 + 0xA0) * hit.x + *(f32 *)(arg0 + 0xA8) * hit.z;\n        if (dot < 0.0f) {\n            f = *(f32 *)(arg0 + 0x180);\n            dot = dot / f;\n            ang = -dot * f;\n            ang = ang * 1.75f;\n            f = (f32) libmAcos((f64) dot);\n            cross = *(f32 *)(arg0 + 0xA0) * hit.z - hit.x * *(f32 *)(arg0 + 0xA8);\n            if (cross < 0.0f) {\n                f = f + *(f32 *)(arg0 + 0x184);\n            } else {\n                f = *(f32 *)(arg0 + 0x184) - f;\n            }\n            addOwnerSlotEntry(arg0, ang, f, 1);\n            *(f32 *)(arg0 + 0x68) += b.x;\n            *(f32 *)(arg0 + 0x6C) += b.y;\n            *(f32 *)(arg0 + 0x70) += b.z;\n            copyOrBuildMtx(0, arg0 + 0x68, *(s32 *)(arg0 + 4) + 0x14);\n            if (arg2 == 1) {\n                m2 = *(Mtx64 *)(*(s32 *)(arg0 + 4) + 0x14);\n                multiplyMtx4(&m1, &m2, *(s32 *)(arg0 + 4) + 0x14);\n            }\n            transformAabbCorners(arg0, 0);\n            transformBoxAabb(arg0 + 0x1A8, *(s32 *)(arg0 + 4) + 0x14, arg0 + 0x1C0, box);\n            arg1[3] = 0x13;\n        }\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
