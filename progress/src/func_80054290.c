@@ -1,8 +1,9 @@
 /* adapted from similar verified C in formatFloatG in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern u8 D_8007EA70[];
-extern u8 *ecvt_digits(s32, s32, s32, s32 *, s32 *);
-extern s32 strcpy(u8 *);
+extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
+extern s32 strcpy(u8 *, u8 *);
 extern s32 memcpy(u8 *, u8 *, s32);
+extern void func_80053D6C(u8 *, s32, s32, u8 *);
 
 /* Formats a floating-point value into outBuf in %g style: numDigits significant digits, with
  * a leading '-' for negatives, trailing zeros removed unless the flag at D_8007EA70+0x6b24
@@ -12,10 +13,10 @@ u8 *func_80054290(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)
     s32 decPos, isNeg;
     u8 *digitStr, *outPtr, *zeroPtr;
 
-    digitStr = ecvt_digits(valueHi, valueLo, numDigits, &decPos, &isNeg);
+    digitStr = convertNumberToDigits(valueHi, valueLo, numDigits, &decPos, &isNeg);
     outPtr = outBuf;
     if (isNeg) { *outBuf = '-'; outPtr = outBuf + 1; }
-    if (decPos == 0x7fffffff) { strcpy(outPtr); return outBuf; }
+    if (decPos == 0x7fffffff) { strcpy(outPtr, digitStr); return outBuf; }
     if (decPos <= 0) {
         if (decPos >= -3) {
             *outPtr++ = '0';
@@ -51,7 +52,7 @@ stripZeros:
         else { outPtr[decPos] = '.'; (outPtr + decPos)[1] = 0; }
     } else {
 expFormat:
-        formatFloatExp(digitStr, numDigits, decPos - 1, outPtr);
+        func_80053D6C(digitStr, numDigits, decPos - 1, outPtr);
     }
     return outBuf;
 }
