@@ -8924,14 +8924,6 @@
   "score_after": 1070
  },
  {
-  "function": "spawnPanelSprites",
-  "text": "Profile probe: this saved C scores 8492 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 11106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480536.387862,
-  "score_before": 11106,
-  "score_after": 8492
- },
- {
   "function": "func_8002EDF0",
   "text": "Profile probe: this saved C scores 5155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 6480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9836,5 +9828,21 @@
   "created_at": 1796485257.377814,
   "score_before": 6765,
   "score_after": 5695
+ },
+ {
+  "function": "spawnPanelSprites",
+  "text": "Profile probe: this saved C scores 8492 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 11106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480536.387862,
+  "score_before": 11106,
+  "score_after": 8492
+ },
+ {
+  "function": "spawnPanelSprites",
+  "text": "Candidate c0bc3ae9 scores 7635 under own profile, 4965 under try_compiler gcc-2.7.2-kmc -O2 -g (profile -g likely closer). Remaining: target frame 0x78 saves $f28 too (more live float temps across calls); mtc1 $a3 reg order. Next step: keep h-1/32+1 float and arg w/h as separate floats live across calls; test with -g profile via suggest. Can't get closer by further tuning this session.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593856.379053,
+  "score_before": 7635,
+  "score_after": 7635
  }
 ]
