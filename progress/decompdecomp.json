@@ -12051,6 +12051,19 @@
     "-O1"
    ],
    "timeout": 20
+  },
+  "497032:2148665016": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_801108E8",
+   "vram": 2148665016
   }
  },
  "instructions": "",
@@ -12741,7 +12754,8 @@
   "local_source_1129576399089": "common_local_source_1129576399089.h",
   "local_source_1129576400547": "common_local_source_1129576400547.h",
   "local_source_1129576400635": "common_local_source_1129576400635.h",
-  "local_source_1129576400304": "common_local_source_1129576400304.h"
+  "local_source_1129576400304": "common_local_source_1129576400304.h",
+  "raw_slot_01_01": "common_raw_slot_01_01.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -20006,8 +20020,8 @@
   },
   "func_801108E8": {
    "vram": 2148665016,
-   "best_score": 1990,
-   "best_by": ""
+   "matched_by": "manual-4b267716951541ae",
+   "readable": false
   },
   "copySpawnPosition": {
    "vram": 2148665044,
