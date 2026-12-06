@@ -8683,14 +8683,6 @@
   "score_after": 150
  },
  {
-  "function": "func_801214B0",
-  "text": "Profile probe: this saved C scores 3208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3668 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480446.8928761,
-  "score_before": 3668,
-  "score_after": 3208
- },
- {
   "function": "func_8012060C_raw_slot_02",
   "text": "Profile probe: this saved C scores 3085 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 5440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9025,14 +9017,6 @@
   "created_at": 1796483763.1442199,
   "score_before": 2599,
   "score_after": 2099
- },
- {
-  "function": "func_801214B0",
-  "text": "Profile probe: this saved C scores 2682 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3242 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796483943.458677,
-  "score_before": 3242,
-  "score_after": 2682
  },
  {
   "function": "func_8000141C",
@@ -9562,5 +9546,21 @@
   "created_at": 1796480419.151551,
   "score_before": 5920,
   "score_after": 1900
+ },
+ {
+  "function": "func_801214B0",
+  "text": "Profile probe: this saved C scores 3208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3668 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480446.8928761,
+  "score_before": 3668,
+  "score_after": 3208
+ },
+ {
+  "function": "func_801214B0",
+  "text": "Profile probe: this saved C scores 2682 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3242 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796483943.458677,
+  "score_before": 3242,
+  "score_after": 2682
  }
 ]

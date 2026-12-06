@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,69 +26,56 @@ M2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80058CAC;
 extern M2C_UNK D_80058CE0;
 extern s32 gTimeStepFrames;
-extern void *gLinkedPair;
+extern void *gLinkedPair[4];
 extern M2C_UNK gControllers;
 extern s32 D_8011BD40;
 extern f32 turnAngle;
-extern s32 gSpriteSequenceFlags;
+extern s32 gSpriteSequenceFlags[];
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 
 void func_801214B0(void) {
-    f32 __repair_pin_0;
     f32 sp10[3];
     s32 temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_s0;
-    void **var_a0;
+    s32 i;
+    s32 j;
+    s32 best_val;
     void *temp_s1;
-    void *temp_s1_2;
-    void *temp_s1_3;
     void *var_s2;
 
-    var_a0 = &gLinkedPair;
-    var_s2 = *var_a0;
-    var_a2 = -1;
-    var_a1 = 0;
-    gSpriteSequenceFlags |= 0x100;
-    do {
-        temp_s1 = *var_a0;
+    var_s2 = gLinkedPair[0];
+    best_val = -1;
+    gSpriteSequenceFlags[0] |= 0x100;
+    for (i = 0; i < 4; i++) {
+        temp_s1 = gLinkedPair[i];
         temp_v1 = M2C_FIELD(temp_s1, s32 *, 0x1E8);
-        var_a1 += 1;
-        if (temp_v1 >= var_a2) {
+        if (temp_v1 >= best_val) {
+            best_val = temp_v1;
             var_s2 = temp_s1;
-            var_a2 = temp_v1;
         }
-        var_a0 += 4;
-    } while (var_a1 < 4);
-    temp_s1_2 = gLinkedPair;
-    var_s0 = 0x1D;
-for (;;)
-{
-    turnAngle -= (__repair_pin_0 = 0.10471975f);
-    var_s0 -= 1;
-    M2C_FIELD(temp_s1_2, f32 *, 0x78) = (f32) (M2C_FIELD(temp_s1_2, f32 *, 0x78) + (__repair_pin_0 = 0.10471975f));
-    waitFrames(1);
-    if (var_s0 != -1) {
-        continue;
     }
-break;
-}
-loop_8:
-    if (!(D_8011BD40 & 1)) {
-    if (var_s2 == gLinkedPair) {
-        temp_s1_3 = M2C_FIELD(var_s2, M2C_UNK **, 0x1EC);
+    temp_s1 = gLinkedPair[0];
+    for (j = 29; j != -1; j--) {
+        turnAngle -= 0.10471975f;
+        M2C_FIELD(temp_s1, f32 *, 0x78) += 0.10471975f;
+        waitFrames(1);
+    }
+    while (D_8011BD40 & 1) {
+        waitFrames(1);
+    }
+    if (var_s2 == gLinkedPair[0]) {
+        temp_s1 = M2C_FIELD(var_s2, M2C_UNK **, 0x1EC);
         spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);
         freeSpritesByGroup(0x300);
         sp10[0] = M2C_FIELD(var_s2, f32 *, 0x68);
         sp10[1] = M2C_FIELD(var_s2, f32 *, 0x6C) + 256.0f;
         sp10[2] = M2C_FIELD(var_s2, f32 *, 0x70);
-        playSfxFromBank(M2C_FIELD(temp_s1_3, s32 *, 8), 0x1C);
+        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x1C);
         func_800082C8(&gControllers, sp10, 6, 0);
     } else {
-        playSfxFromBank(M2C_FIELD(M2C_FIELD(gLinkedPair, M2C_UNK **, 0x1EC), s32 *, 8), 0x18);
+        temp_s1 = M2C_FIELD(gLinkedPair[0], M2C_UNK **, 0x1EC);
+        playSfxFromBank(M2C_FIELD(temp_s1, s32 *, 8), 0x18);
         spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);
     }
@@ -97,7 +83,3 @@ loop_8:
     recordMenuChoice();
     endCurrentTask();
 }
-    else {
-        waitFrames(1);
-        goto loop_8;
-    }}
