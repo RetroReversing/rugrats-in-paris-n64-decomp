@@ -12299,6 +12299,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "638388:2148672660": {
+   "vram": 2148672660,
+   "function": "func_80133114",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -13006,7 +13020,8 @@
   "local_source_1129576400662": "common_local_source_1129576400662.h",
   "local_source_1129576400650": "common_local_source_1129576400650.h",
   "local_source_1129576400393": "common_local_source_1129576400393.h",
-  "local_source_1129576400517": "common_local_source_1129576400517.h"
+  "local_source_1129576400517": "common_local_source_1129576400517.h",
+  "local_source_1129576400370": "common_local_source_1129576400370.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -20676,8 +20691,8 @@
   },
   "func_80133114": {
    "vram": 2148672660,
-   "best_score": 3640,
-   "best_by": ""
+   "matched_by": "manual-f4540448d16a4ae9",
+   "readable": false
   },
   "stopObjectSfxVoice": {
    "vram": 2148672712,
