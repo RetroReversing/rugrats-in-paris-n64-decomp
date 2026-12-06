@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -28,9 +27,6 @@ void func_8011BE40(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 var_fv1;
-    u16 temp_v0;
-    u16 temp_v0_2;
-    u32 temp_v0_3;
     void *temp_s1;
     void *temp_v0_4;
 
@@ -44,18 +40,15 @@ void func_8011BE40(void *arg0) {
         spawnSparkBurst(0xCU, sp18);
         goto block_4;
     }
-    temp_v0 = M2C_FIELD(temp_s1, u16 *, 4);
-    temp_v0_2 = temp_v0 - 1;
-    if (temp_v0 != 0) {
-        M2C_FIELD(temp_s1, u16 *, 4) = temp_v0_2;
-        temp_v0_3 = temp_v0_2 & 0xFFFF;
-        if (temp_v0_3 == 0) {
+    if (M2C_FIELD(temp_s1, u16 *, 4) != 0) {
+        M2C_FIELD(temp_s1, u16 *, 4)--;
+        if (M2C_FIELD(temp_s1, u16 *, 4) == 0) {
 block_4:
             freeEffectObject(M2C_FIELD(temp_s1, M2C_UNK **, 0));
             freeEffectObject(arg0);
             return;
         }
-        if (temp_v0_3 < 0xAU) {
+        if (M2C_FIELD(temp_s1, u16 *, 4) < 0xAU) {
             temp_fv0 = M2C_FIELD(arg0, f32 *, 0xE0) - 0.2f;
             M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv0;
             M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv0;
