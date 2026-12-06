@@ -104940,6 +104940,94 @@
    "vram": 2148669296,
    "unit": "local_source_1129576400633",
    "mode": "rom"
+  },
+  "func_800215D4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796585322.70449,
+   "attempt_id": 1129576434523,
+   "source_sha256": "9e766ee05e755e8ea34904fb811bf8fa1b5e66e5400c3fee22a52254699833ce",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 740,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399448",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "21ec7ac5b6b491ffbf60c2b1e6aed890938b0db059a4d74cf08b744d200b26dd",
+   "relocations_sha256": "c424ccb89ad32c4386c16e966ddc563f63e4fa2ffd9e66ebf56dd2b1fdc806b9",
+   "vram": 2147620308,
+   "unit": "local_source_1129576399448",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -106411,7 +106499,8 @@
   "96b9f955a85bf3fc663863a5ed92a634e4e41e85c9103c8cff8d36ff4a8c7f1b": "extern void **D_80121370[];\nvoid *func_80138A90(void *arg0) {\n    void ***p;\n    p = D_80121370;\n    while (*p != 0) {\n        void **e = *p;\n        if (*e == arg0) {\n            return e;\n        }\n        p++;\n    }\n    return 0;\n}\n",
   "86604d0694ca4f321da5668f9f4b1652aacc165dd9353609c52e2deb7af85498": "extern void memcpy(void *, void *, s32);\nextern u8 D_80061C56;\nextern s8 D_80085594;\n\nvoid func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)\n{\n    s32 fracLen;\n    s32 expAbs;\n    s8 *cursor;\n    u8 *srcDigits;\n    u8 first;\n\n    srcDigits = digits;\n    expAbs = exponent;\n    cursor = dst;\n    first = *srcDigits;\n    *cursor++ = first;\n    *cursor++ = '.';\n    srcDigits++;\n    fracLen = digitCount - 1;\n    memcpy(cursor, srcDigits, fracLen);\n    cursor += fracLen;\n    if (D_80085594 == 0) {\n        if (cursor[-1] == '0') {\n            do {\n                cursor--;\n            } while (cursor[-1] == '0');\n        }\n        if (cursor[-1] == '.') {\n            cursor--;\n        }\n    }\n    *cursor++ = D_80061C56;\n    if (expAbs < 0) {\n        expAbs = -expAbs;\n        *cursor++ = '-';\n    } else {\n        *cursor++ = '+';\n    }\n    if (expAbs >= 100) {\n        *cursor++ = expAbs / 100 + '0';\n        expAbs %= 100;\n    }\n    *cursor++ = expAbs / 10 + '0';\n    expAbs %= 10;\n    cursor[0] = expAbs + '0';\n    cursor[1] = 0;\n}\n",
   "a5c61c6a5bb47214d41975c0f141792ddb67cb3f3c98e83de67646a23ffa82c1": "extern char *gDigitChars;\nextern u8 gFreeListHead;\n\nu8 *func_80053C18(u64 value, s32 base) {\n    u8 *cursor = &gFreeListHead;\n    volatile u32 digit;\n    do {\n        digit = value % base;\n        *--cursor = gDigitChars[digit];\n        value /= base;\n    } while (value != 0);\n    return cursor;\n}\n",
-  "2b5eeb92d06e0f76e82e14a29908f3a1539372bef03ab1bc7bfa58268ffde8fe": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 freeEffectObject(void *); /* matched callee */\nvoid addPlayerCounter(s32, s32); /* matched callee */\ns32 boxesOverlap(void *, void *, f32, f32, f32); /* matched callee */\nvoid spawnSparkBurst(u16, f32 *); /* matched callee */\ns32 playSfx(s32); /* matched callee */\nextern M2C_UNK gLinkedPair;\n\nvoid func_8011BE40(void *arg0) {\n    f32 sp18[3];\n    f32 temp_fv0;\n    f32 temp_fv0_2;\n    f32 var_fv1;\n    void *temp_s1;\n    void *temp_v0_4;\n\n    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x94);\n    if (boxesOverlap(M2C_FIELD(&gLinkedPair, M2C_UNK **, 4), arg0 + 0xA4, 89.6f, 25.6f, 25.6f) & 0xFF) {\n        playSfx(0x1B);\n        addPlayerCounter(1, 0);\n        sp18[0] = M2C_FIELD(arg0, f32 *, 0xA4);\n        sp18[1] = M2C_FIELD(arg0, f32 *, 0xA8) + 51.2f;\n        sp18[2] = M2C_FIELD(arg0, f32 *, 0xAC);\n        spawnSparkBurst(0xCU, sp18);\n        goto block_4;\n    }\n    if (M2C_FIELD(temp_s1, u16 *, 4) != 0) {\n        M2C_FIELD(temp_s1, u16 *, 4)--;\n        if (M2C_FIELD(temp_s1, u16 *, 4) == 0) {\nblock_4:\n            freeEffectObject(M2C_FIELD(temp_s1, M2C_UNK **, 0));\n            freeEffectObject(arg0);\n            return;\n        }\n        if (M2C_FIELD(temp_s1, u16 *, 4) < 0xAU) {\n            temp_fv0 = M2C_FIELD(arg0, f32 *, 0xE0) - 0.2f;\n            M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv0;\n            M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv0;\n        }\n    } else {\n        if (M2C_FIELD(arg0, f32 *, 0xA8) < 261.12f) {\n            temp_fv0_2 = -(M2C_FIELD(arg0, f32 *, 0xF8) / 3.0f);\n            M2C_FIELD(arg0, f32 *, 0xA8) = 261.12f;\n            M2C_FIELD(arg0, f32 *, 0xF8) = temp_fv0_2;\n            if (temp_fv0_2 < 5.12f) {\n                M2C_FIELD(arg0, s32 *, 0x104) = 0;\n                M2C_FIELD(arg0, f32 *, 0xF8) = 0.0f;\n                M2C_FIELD(temp_s1, u16 *, 4) = 0x78U;\n            }\n        }\n        var_fv1 = (1536.0f - M2C_FIELD(arg0, f32 *, 0xA8)) / 950.0f;\n        if (var_fv1 < 0.001f) {\n            var_fv1 = 0.001f;\n        }\n        temp_v0_4 = M2C_FIELD(temp_s1, M2C_UNK **, 0);\n        M2C_FIELD(temp_v0_4, f32 *, 0xE4) = var_fv1;\n        M2C_FIELD(temp_v0_4, f32 *, 0xE0) = var_fv1;\n    }\n}\n"
+  "2b5eeb92d06e0f76e82e14a29908f3a1539372bef03ab1bc7bfa58268ffde8fe": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 freeEffectObject(void *); /* matched callee */\nvoid addPlayerCounter(s32, s32); /* matched callee */\ns32 boxesOverlap(void *, void *, f32, f32, f32); /* matched callee */\nvoid spawnSparkBurst(u16, f32 *); /* matched callee */\ns32 playSfx(s32); /* matched callee */\nextern M2C_UNK gLinkedPair;\n\nvoid func_8011BE40(void *arg0) {\n    f32 sp18[3];\n    f32 temp_fv0;\n    f32 temp_fv0_2;\n    f32 var_fv1;\n    void *temp_s1;\n    void *temp_v0_4;\n\n    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x94);\n    if (boxesOverlap(M2C_FIELD(&gLinkedPair, M2C_UNK **, 4), arg0 + 0xA4, 89.6f, 25.6f, 25.6f) & 0xFF) {\n        playSfx(0x1B);\n        addPlayerCounter(1, 0);\n        sp18[0] = M2C_FIELD(arg0, f32 *, 0xA4);\n        sp18[1] = M2C_FIELD(arg0, f32 *, 0xA8) + 51.2f;\n        sp18[2] = M2C_FIELD(arg0, f32 *, 0xAC);\n        spawnSparkBurst(0xCU, sp18);\n        goto block_4;\n    }\n    if (M2C_FIELD(temp_s1, u16 *, 4) != 0) {\n        M2C_FIELD(temp_s1, u16 *, 4)--;\n        if (M2C_FIELD(temp_s1, u16 *, 4) == 0) {\nblock_4:\n            freeEffectObject(M2C_FIELD(temp_s1, M2C_UNK **, 0));\n            freeEffectObject(arg0);\n            return;\n        }\n        if (M2C_FIELD(temp_s1, u16 *, 4) < 0xAU) {\n            temp_fv0 = M2C_FIELD(arg0, f32 *, 0xE0) - 0.2f;\n            M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv0;\n            M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv0;\n        }\n    } else {\n        if (M2C_FIELD(arg0, f32 *, 0xA8) < 261.12f) {\n            temp_fv0_2 = -(M2C_FIELD(arg0, f32 *, 0xF8) / 3.0f);\n            M2C_FIELD(arg0, f32 *, 0xA8) = 261.12f;\n            M2C_FIELD(arg0, f32 *, 0xF8) = temp_fv0_2;\n            if (temp_fv0_2 < 5.12f) {\n                M2C_FIELD(arg0, s32 *, 0x104) = 0;\n                M2C_FIELD(arg0, f32 *, 0xF8) = 0.0f;\n                M2C_FIELD(temp_s1, u16 *, 4) = 0x78U;\n            }\n        }\n        var_fv1 = (1536.0f - M2C_FIELD(arg0, f32 *, 0xA8)) / 950.0f;\n        if (var_fv1 < 0.001f) {\n            var_fv1 = 0.001f;\n        }\n        temp_v0_4 = M2C_FIELD(temp_s1, M2C_UNK **, 0);\n        M2C_FIELD(temp_v0_4, f32 *, 0xE4) = var_fv1;\n        M2C_FIELD(temp_v0_4, f32 *, 0xE0) = var_fv1;\n    }\n}\n",
+  "9e766ee05e755e8ea34904fb811bf8fa1b5e66e5400c3fee22a52254699833ce": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\ns32 boxVisibleWithDepth(void *, void *, s32, void *);\nvoid updateMirroredCoord(void *, void *);\nextern s32 gSkippedObjCount;\nextern s32 D_8011788C;\n\nvoid func_800215D4(s32 **arg0, s32 **arg1) {\n    s32 *temp_s1;\n    s32 **var_s2;\n    s32 temp_s0_2;\n    void *temp_s0;\n\n    var_s2 = arg0;\n    if (*var_s2 != NULL) {\n        do {\n            temp_s1 = *var_s2;\n            temp_s0 = M2C_FIELD(temp_s1, void **, 0x58);\n            if ((temp_s0 == NULL) || (M2C_FIELD(temp_s1, s32 *, 4) & 1) || (M2C_FIELD(temp_s0, s32 *, 0) & 0x80000000)) {\n                M2C_FIELD(temp_s1, s32 *, 4) &= 0xFFFEFFFF;\n                *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);\n                M2C_FIELD(temp_s1, s32 **, 0) = *arg1;\n                *arg1 = temp_s1;\n                D_8011788C += 1;\n                continue;\n            }\n            temp_s0_2 = boxVisibleWithDepth((s8 *)temp_s0 + 0x14, (s8 *)temp_s1 + 0x10, M2C_FIELD(temp_s0, s32 *, 0x2C) + 0x14, (s8 *)temp_s1 + 0x18);\n            updateMirroredCoord(temp_s1, temp_s0);\n            if (!(temp_s0_2 & 0xFF)) {\n                M2C_FIELD(temp_s1, s32 *, 4) &= 0xFFFEFFFF;\n                *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);\n                M2C_FIELD(temp_s1, s32 **, 0) = *arg1;\n                *arg1 = temp_s1;\n                D_8011788C += 1;\n                continue;\n            }\n            M2C_FIELD(temp_s1, s32 *, 4) |= 0x10000;\n            var_s2 = (s32 **)temp_s1;\n        } while (*var_s2 != NULL);\n    }\n    gSkippedObjCount = D_8011788C;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
