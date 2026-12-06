@@ -9044,14 +9044,6 @@
   "score_after": 10546
  },
  {
-  "function": "func_80123C40_raw_slot_01",
-  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480677.81682,
-  "score_before": 9207,
-  "score_after": 7214
- },
- {
   "function": "func_8012406C",
   "text": "Profile probe: this saved C scores 10641 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 22771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9186,14 +9178,6 @@
   "created_at": 1796485275.605234,
   "score_before": 30062,
   "score_after": 12105
- },
- {
-  "function": "func_80123C40_raw_slot_01",
-  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796486018.2363038,
-  "score_before": 8248,
-  "score_after": 6510
  },
  {
   "function": "nextRandom",
@@ -10341,5 +10325,21 @@
   "created_at": 1796596025.571606,
   "score_before": 6164,
   "score_after": 6164
+ },
+ {
+  "function": "func_80123C40_raw_slot_01",
+  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480677.81682,
+  "score_before": 9207,
+  "score_after": 7214
+ },
+ {
+  "function": "func_80123C40_raw_slot_01",
+  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796486018.2363038,
+  "score_before": 8248,
+  "score_after": 6510
  }
 ]
