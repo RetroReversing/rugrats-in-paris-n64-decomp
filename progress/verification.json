@@ -103717,6 +103717,94 @@
    "vram": 2147575736,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_8000EAA0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796581668.201171,
+   "attempt_id": 1129576434489,
+   "source_sha256": "155b47d29ae4a3a03ed165a838f636ca4034c4f117bbddca7da5182f4511b5bc",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 727,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399104",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "3214e535caf2f414bf039fb5168b7833e57d007e98eb6a6748354370d5bacda0",
+   "relocations_sha256": "ca4b9bcb80c85dd6544647fe1cdfbf168efbc706828c015bd3e2c9af3f6674db",
+   "vram": 2147543712,
+   "unit": "local_source_1129576399104",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -105174,7 +105262,8 @@
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
   "d32f53f96eb8974fa786d0c992913a3a4d5ddb41e40a910521d82f20b0e7e2d0": "void *findTaskByMaskedId(s32, s32, void **);\n\ns32 func_80122F84(void *arg0) {\n    void *node;\n    void *unk24;\n    void *unk8;\n\n    if (*(u32 *)((s8 *)arg0 + 0x10) < 2U) {\n        return 1;\n    }\n    node = findTaskByMaskedId(*(s32 *)((s8 *)arg0 + 0x18), -1, NULL);\n    if (node == NULL) {\n        return 0;\n    }\n    if (*(u32 *)((s8 *)arg0 + 0x10) == 3) {\n        unk24 = *(void **)((s8 *)(*(void **)((s8 *)node + 4)) + 0x24);\n        if (*(s32 *)((s8 *)unk24 + 4) == 0) {\n            return 0;\n        }\n        unk8 = *(void **)((s8 *)unk24 + 8);\n        if (unk8 == NULL) {\n            return 0;\n        }\n        if ((*(u16 *)((s8 *)unk8 + 0x124) & 0x20) != 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
   "972545a4f3c472b671670e7ed669b691adf11b941a7d337a5abcd5a7711291c8": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\ns32 hasSpriteWithId(s32);\nvoid waitFrames(s32);\ns32 hasFlaggedSprite();\nvoid *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);\nextern M2C_UNK slideSpritesMatchingTask;\n\nvoid func_80015FAC(void) {\n    s16 i;\n    s32 *ptr;\n\n    if (hasSpriteWithId(0x1FE) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&slideSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FE;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FD) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&slideSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FD;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FF) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&slideSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FF;\n        waitFrames(6);\n    }\n    for (i = 0x101; i < 0x1FE; i++) {\n        if (hasSpriteWithId((u16)i) & 0xFF) {\n            ptr = M2C_FIELD(createEffectTask(&slideSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n            *ptr = i;\n            waitFrames(6);\n        }\n    }\n    while (hasFlaggedSprite() & 0xFF) {\n        waitFrames(1);\n    }\n}\n",
-  "ce67c338cff7c4df2d522ad1deb60e2bc21089ac8b20d1bfbe2dae037ccabcc2": "/* identical to func_80015FAC (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\ns32 hasSpriteWithId(s32);\nvoid waitFrames(s32);\ns32 scanSpriteListForBackdrop();\nvoid *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);\nextern M2C_UNK settleSpritesMatchingTask;\n\nvoid func_800167B8(void) {\n    s16 i;\n    s32 *ptr;\n\n    if (hasSpriteWithId(0x1FE) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FE;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FD) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FD;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FF) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FF;\n        waitFrames(6);\n    }\n    for (i = 0x101; i < 0x1FE; i++) {\n        if (hasSpriteWithId((u16)i) & 0xFF) {\n            ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n            *ptr = i;\n            waitFrames(6);\n        }\n    }\n    while (scanSpriteListForBackdrop() & 0xFF) {\n        waitFrames(1);\n    }\n}\n"
+  "ce67c338cff7c4df2d522ad1deb60e2bc21089ac8b20d1bfbe2dae037ccabcc2": "/* identical to func_80015FAC (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\ns32 hasSpriteWithId(s32);\nvoid waitFrames(s32);\ns32 scanSpriteListForBackdrop();\nvoid *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);\nextern M2C_UNK settleSpritesMatchingTask;\n\nvoid func_800167B8(void) {\n    s16 i;\n    s32 *ptr;\n\n    if (hasSpriteWithId(0x1FE) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FE;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FD) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FD;\n        waitFrames(6);\n    }\n    if (hasSpriteWithId(0x1FF) & 0xFF) {\n        ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n        *ptr = 0x1FF;\n        waitFrames(6);\n    }\n    for (i = 0x101; i < 0x1FE; i++) {\n        if (hasSpriteWithId((u16)i) & 0xFF) {\n            ptr = M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24);\n            *ptr = i;\n            waitFrames(6);\n        }\n    }\n    while (scanSpriteListForBackdrop() & 0xFF) {\n        waitFrames(1);\n    }\n}\n",
+  "155b47d29ae4a3a03ed165a838f636ca4034c4f117bbddca7da5182f4511b5bc": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nM2C_UNK freeSprite(s32);\nM2C_UNK freeObjectsById(M2C_UNK);\nM2C_UNK forEachSprite(M2C_UNK *);\nvoid *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);\ns32 findTaskByMaskedId(M2C_UNK, M2C_UNK, M2C_UNK);\nextern s32 gMenuCursor;\nextern s8 gTitleRestart;\nextern M2C_UNK runTitleScreen;\nextern M2C_UNK setSpriteLayerOffsetDown;\ntypedef struct { s32 a; s32 b; s32 c; } S_AM; extern S_AM *gActiveMenu;\ntypedef struct { s8 v; } S_SFX; extern S_SFX gSfxVariant;\nextern s8 D_8011FD45;\nextern s8 gMenuState;\ntypedef struct { s32 v; } S_BH; extern S_BH gButtonsHeld;\ntypedef struct { s32 v; } S_BP; extern S_BP gButtonsPressed;\n\nvoid func_8000EAA0(void) {\n    freeSprite(gMenuCursor);\n    freeObjectsById(0xFE02);\n    forEachSprite(&setSpriteLayerOffsetDown);\n    gActiveMenu->c = 0;\n    D_8011FD45 = 0;\n    gMenuState = 2;\n    gButtonsHeld.v = 0;\n    gButtonsPressed.v = 0;\n    if (((gSfxVariant.v != 0x11) & (gSfxVariant.v != 7)) && ((u32) ((unsigned char)(gSfxVariant.v - 0x23)) >= 2U)) {\n        if (findTaskByMaskedId(0x11C5E1, -1, 0) == 0) {\n            *M2C_FIELD(createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;\n            return;\n        }\n        gTitleRestart = 1;\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
