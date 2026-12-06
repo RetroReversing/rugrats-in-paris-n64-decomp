@@ -4602,14 +4602,6 @@
   "score_after": 1128
  },
  {
-  "function": "func_801254DC",
-  "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1848 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795974654.203539,
-  "score_before": 1848,
-  "score_after": 774
- },
- {
   "function": "spawnTimedEffectAt",
   "text": "Profile probe: this saved C scores 451 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5128,14 +5120,6 @@
   "created_at": 1795981443.823174,
   "score_before": 750,
   "score_after": 565
- },
- {
-  "function": "func_801254DC",
-  "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795981561.727413,
-  "score_before": 1221,
-  "score_after": 774
  },
  {
   "function": "resolveIndexTables",
@@ -6736,14 +6720,6 @@
   "created_at": 1795994755.106914,
   "score_before": 4155,
   "score_after": 1285
- },
- {
-  "function": "func_801254DC",
-  "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795994901.787194,
-  "score_before": 1221,
-  "score_after": 1061
  },
  {
   "function": "resolveIndexTables",
@@ -8378,14 +8354,6 @@
   "score_after": 1572
  },
  {
-  "function": "func_801254DC",
-  "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480412.7605,
-  "score_before": 1221,
-  "score_after": 1061
- },
- {
   "function": "func_8012B0F8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9472,5 +9440,37 @@
   "created_at": 1796480416.90673,
   "score_before": 980,
   "score_after": 820
+ },
+ {
+  "function": "func_801254DC",
+  "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1848 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795974654.203539,
+  "score_before": 1848,
+  "score_after": 774
+ },
+ {
+  "function": "func_801254DC",
+  "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795981561.727413,
+  "score_before": 1221,
+  "score_after": 774
+ },
+ {
+  "function": "func_801254DC",
+  "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795994901.787194,
+  "score_before": 1221,
+  "score_after": 1061
+ },
+ {
+  "function": "func_801254DC",
+  "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480412.7605,
+  "score_before": 1221,
+  "score_after": 1061
  }
 ]

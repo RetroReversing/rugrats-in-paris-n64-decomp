@@ -11933,6 +11933,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "582012:2148685020": {
+   "vram": 2148685020,
+   "function": "func_801254DC",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -12614,7 +12628,8 @@
   "local_source_1129576400311": "common_local_source_1129576400311.h",
   "local_source_1129576400309": "common_local_source_1129576400309.h",
   "local_source_1129576400633": "common_local_source_1129576400633.h",
-  "local_source_1129576399448": "common_local_source_1129576399448.h"
+  "local_source_1129576399448": "common_local_source_1129576399448.h",
+  "local_source_1129576400354": "common_local_source_1129576400354.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -20539,8 +20554,8 @@
   },
   "func_801254DC": {
    "vram": 2148685020,
-   "best_score": 1214,
-   "best_by": ""
+   "matched_by": "manual-4049d5910de246db",
+   "readable": false
   },
   "spawnPositionedEffect": {
    "vram": 2148685272,
