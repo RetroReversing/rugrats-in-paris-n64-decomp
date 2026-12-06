@@ -104682,6 +104682,91 @@
    "vram": 2148664304,
    "unit": "raw_slot_10_00",
    "mode": "rom"
+  },
+  "func_80053D6C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796584591.846679,
+   "attempt_id": 1129576434513,
+   "source_sha256": "86604d0694ca4f321da5668f9f4b1652aacc165dd9353609c52e2deb7af85498",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 737,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400311",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "4bf131d8be422d7d958f1924e2d66e757af3cbf06a98eec5a9999ec90aaadedb",
+   "relocations_sha256": "5f89fc689824ce48365d0428305c871997f9ae058181f7f13dc867b2522d6e9c",
+   "vram": 2147827052,
+   "unit": "local_source_1129576400311",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -106150,7 +106235,8 @@
   "ae1988a78fe183bb7100447624fc230385b4a294d6b99df68d886763c64c781b": "s32 isFlagBit0Set(void *);\nvoid *findTaskByMaskedId(s32, s32, void **);\ns32 getDebrisHandle(s32, s32);\n\ns32 func_80123014(void *arg0) {\n    void *node;\n    u32 mode;\n    void *unk;\n    void *unk24;\n\n    if (*(u32 *)((s8 *)arg0 + 0x10) < 2U) {\n        return 1;\n    }\n    node = findTaskByMaskedId(*(s32 *)((s8 *)arg0 + 0x18), -1, NULL);\n    if (node == NULL) {\n        return 0;\n    }\n    mode = *(u32 *)((s8 *)arg0 + 0x10);\n    if (mode == 2) {\n        unk = *(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)node + 4)) + 0x24)) + (*(s32 *)((s8 *)arg0 + 0x1C) * 4));\n        if (unk == NULL) {\n            return 0;\n        }\n        if ((isFlagBit0Set((void *)getDebrisHandle(*(s32 *)((s8 *)(*(void **)((s8 *)unk + 4)) + 0xC), 0)) & 0xFF) != 0) {\n            return 0;\n        }\n    } else if (mode == 3) {\n        unk24 = (void *)((*(s32 *)((s8 *)arg0 + 0x1C) * 4) + *(s32 *)((s8 *)(*(void **)((s8 *)node + 4)) + 0x24));\n        unk = *(void **)((s8 *)unk24 + 0x14);\n        if (unk == NULL) {\n            return 0;\n        }\n        unk = *(void **)((s8 *)unk24 + 0x3C);\n        if (unk == NULL) {\n            return 0;\n        }\n        if ((*(u16 *)((s8 *)unk + 0x124) & 0x20) != 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
   "c07bd5be9704f7d86b4a0e51a4a5e4c155aa944fb2db27bccb8f077adc460f65": "typedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 w;\n} Quat;\n\nvoid debugPrintf(char *, ...);\nf64 sqrt(f64);\nextern char D_800662F0[];\nextern f64 D_80066308;\nextern f64 D_80066310;\n\ns32 func_800230D0(Quat *quat) {\n    f32 x, z, w, y;\n    f32 ww;\n    f32 len;\n\n    w = quat->w;\n    y = quat->y;\n    z = quat->z;\n    x = quat->x;\n    ww = w * w;\n    len = (y * y + z * z) + (ww + x * x);\n    len = sqrt(len);\n    if (len < D_80066308 && len > D_80066310) {\n        debugPrintf(D_800662F0);\n        return 0;\n    }\n    quat->w = w / len;\n    quat->x = x / len;\n    quat->y = y / len;\n    quat->z = z / len;\n    return 1;\n}\n",
   "c6ebaf7af7a9868fbe2486a8b02668d636ed754698780eccff171a74768732d4": "typedef struct { s32 id; f32 x; f32 y; f32 w; f32 h; } Rec;\ntypedef struct { s32 a, b, c, d, e; } Pop;\nextern Pop D_80063C40;\ns32 spawnSpriteGroup();\ns32 rebuildCounterSprite();\ns8 *writeDecimalInt();\nf32 getItemHeight();\nf32 func_8000DBC8();\ns32 applyToObjectsById();\ns32 hasSpriteWithId();\ns32 transformPointByMtx();\nf32 getFrustumNear();\ns32 strcpy();\nextern s32 D_8005882C;\nextern s32 gViewMatrix;\nextern s32 D_800BCB80;\nextern u16 D_800BCB82;\nextern s32 D_800BEB50;\nextern s32 D_800BEB54;\nextern s32 D_800BEB58;\nextern s32 D_800BEB5C;\nextern s32 D_80117828;\nextern Rec D_8011FB8C[];\nextern Rec D_8011FBA0[];\nextern s32 delaySpriteLayer;\nextern s32 setSpriteTintDefault;\nextern s32 setSpriteTintGreen;\nextern s32 setSpriteTintSpecial;\nextern s32 setSpriteTintTeal;\n\nvoid func_80008CCC(s32 arg0, u32 arg1) {\n    Pop sp10;\n    f32 sp28[3];\n    s32 sp38;\n    Rec *rec;\n    s32 i;\n    s32 *p;\n    f32 sx, sy, sw, sh;\n    f32 x, y;\n    s8 *s;\n    f32 *q, t2, t1, t0, ry;\n\n    s32 sz;\n    sp10 = D_80063C40;\n    sz = 0x12;\n    D_80117828 += arg1;\n    rebuildCounterSprite();\n    transformPointByMtx(gViewMatrix, arg0, sp28);\n    sw = getFrustumNear() / sp28[2];\n    x = sp28[0] * sw;\n    y = sp28[1] * sw;\n    s = writeDecimalInt(sp10.a, arg1, 1);\n    *s = 0x20;\n    s++;\n    strcpy(s, D_8005882C);\n    x = x + 160.0f;\n    y = 120.0f - y;\n    sw = func_8000DBC8(s, sz);\n    sh = getItemHeight(&sp10, &sp38);\n    if (x < sw / 2.0f + 30.0f) {\n        x = sw / 2.0f + 30.0f;\n    }\n    if (290.0f - sw / 2.0f < x) {\n        x = 290.0f - sw / 2.0f;\n    }\n    sp10.c = (s32)x;\n    sp10.d = (s32)y;\n    sp10.b = sz;\n    D_800BCB80 += 2;\n    for (rec = D_8011FBA0, i = 0; i < 10; rec++, i++) {\n        if ((hasSpriteWithId((u16)rec->id) & 0xFF) && !((x - sw / 2.0f) > (rec->x + rec->w / 2.0f)) && !((x + sw / 2.0f) < (rec->x - rec->w / 2.0f))) {\n            if (!((rec->y + sh) < y)) {\n                if (!((y + sh) < rec->y)) {\n                    y = (rec->y - sh) - 1.0f;\n                    rec = D_8011FB8C;\n                    i = -1;\n                    sp10.d = (s32)y;\n                }\n            }\n        }\n    }\n    switch (arg1) {\n    case 0x19:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintTeal);\n        p = &D_800BEB5C;\n        break;\n    case 0x32:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintSpecial);\n        p = &D_800BEB58;\n        break;\n    case 0x4b:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintGreen);\n        p = &D_800BEB54;\n        break;\n    default:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintDefault);\n        p = &D_800BEB50;\n        break;\n    }\n    { s32 v; v = *p + 1; do { } while (0); *p = v; }\n    applyToObjectsById(D_800BCB82, &delaySpriteLayer);\n    applyToObjectsById((D_800BCB80 + 1) & 0xFFFF, &delaySpriteLayer);\n    rec = D_8011FBA0;\n    for (i = 0; i < 10; rec++, i++) {\n        if (!(hasSpriteWithId((u16)rec->id) & 0xFF)) {\n            rec->w = sw;\n            rec->h = sh;\n            rec->x = x;\n            rec->y = y;\n            rec->id = D_800BCB80;\n            return;\n        }\n    }\n}\n",
-  "96b9f955a85bf3fc663863a5ed92a634e4e41e85c9103c8cff8d36ff4a8c7f1b": "extern void **D_80121370[];\nvoid *func_80138A90(void *arg0) {\n    void ***p;\n    p = D_80121370;\n    while (*p != 0) {\n        void **e = *p;\n        if (*e == arg0) {\n            return e;\n        }\n        p++;\n    }\n    return 0;\n}\n"
+  "96b9f955a85bf3fc663863a5ed92a634e4e41e85c9103c8cff8d36ff4a8c7f1b": "extern void **D_80121370[];\nvoid *func_80138A90(void *arg0) {\n    void ***p;\n    p = D_80121370;\n    while (*p != 0) {\n        void **e = *p;\n        if (*e == arg0) {\n            return e;\n        }\n        p++;\n    }\n    return 0;\n}\n",
+  "86604d0694ca4f321da5668f9f4b1652aacc165dd9353609c52e2deb7af85498": "extern void memcpy(void *, void *, s32);\nextern u8 D_80061C56;\nextern s8 D_80085594;\n\nvoid func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)\n{\n    s32 fracLen;\n    s32 expAbs;\n    s8 *cursor;\n    u8 *srcDigits;\n    u8 first;\n\n    srcDigits = digits;\n    expAbs = exponent;\n    cursor = dst;\n    first = *srcDigits;\n    *cursor++ = first;\n    *cursor++ = '.';\n    srcDigits++;\n    fracLen = digitCount - 1;\n    memcpy(cursor, srcDigits, fracLen);\n    cursor += fracLen;\n    if (D_80085594 == 0) {\n        if (cursor[-1] == '0') {\n            do {\n                cursor--;\n            } while (cursor[-1] == '0');\n        }\n        if (cursor[-1] == '.') {\n            cursor--;\n        }\n    }\n    *cursor++ = D_80061C56;\n    if (expAbs < 0) {\n        expAbs = -expAbs;\n        *cursor++ = '-';\n    } else {\n        *cursor++ = '+';\n    }\n    if (expAbs >= 100) {\n        *cursor++ = expAbs / 100 + '0';\n        expAbs %= 100;\n    }\n    *cursor++ = expAbs / 10 + '0';\n    expAbs %= 10;\n    cursor[0] = expAbs + '0';\n    cursor[1] = 0;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
