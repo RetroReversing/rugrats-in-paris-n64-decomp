@@ -1372,7 +1372,21 @@
     "src/main/func_80021064.c": "ac3aa32278c12a0d19bbe44aa553d06c664ab6789b2b9734d8c9b280926c2397",
     "src/main_text_36650/func_800476F4.c": "152354c450e921a03e92675fe202e160987fe509e7a8328bca56e96ae10a6ebb",
     "src/main/func_8002B8B4.c": "26df61887eafcf6432103bd93f2e9966d5ffb6c29a8502ee8860e36248d98396",
-    "src/main/func_800298F0.c": "ba2ad909c2a3ceef0ca45c3b3b7949040fd4aff5d0f41066a15512da8cc271c2"
+    "src/main/func_800298F0.c": "ba2ad909c2a3ceef0ca45c3b3b7949040fd4aff5d0f41066a15512da8cc271c2",
+    "src/main/func_8002897C.c": "f00e9f41c398013c905f5fba8a33c73723703311d29319d7a4ac92690c626adb",
+    "src/main/func_80008CCC.c": "6b5392ed44e5428efff4ae63c3e3e2b8653b0addf881f3f1bdac7bbaa1f099c0",
+    "src/main/func_800215D4.c": "e61c6c52bbe49a3df0758f3c66fa980b608c7cfc80cef2d2b1da51ba88e4b5f7",
+    "src/main/func_800230D0.c": "c3d5ce61d48f3f0c20e86ec9d71908b2d3be88b2358d427e0fce9b564664bb57",
+    "src/main/func_80015FAC.c": "b6a266856d79cdcc7abfa171ace703d9d42f7f7784e3c2e09370570c64c63aab",
+    "src/main_text_36650/func_80053C18.c": "a37137753dbf28c186a995f2056dd9a64e12f158cf270c50f90b33d3de83710d",
+    "src/code_80124E10/func_801254DC.c": "520b6fdbf4b0679ee2d12457da10c278db697d7c1d1a22058dbbb0ca51b011e0",
+    "src/main/func_80029800.c": "e1db3635ddd0df6daa3dd2d9e2b851ea382b68e10f3a5960e43676b8506d923b",
+    "src/main/func_8003064C.c": "c92fb2acf66810d4b1cfb55c16f7de9e33a0c00226d3258d19556f58413d8fa7",
+    "src/main/func_80029460.c": "a22660fd4278f3250eec342645a453f482abfe92eb2feb06c678e7c25e0d5274",
+    "src/main/func_8000EAA0.c": "d44407323ceffc223041a58e4097dd1e6bfcfdab205afbcec5851c04a252d694",
+    "src/main_text_36650/func_80053D6C.c": "b07628dc3d3114d60920910e5544b74e7eb9df001503975d97a329c886a39889",
+    "src/main/func_800167B8.c": "98bf81cfb8273d78bd9a332e64f8cf34328bca859704c3ee07d9f186ff5f9c05",
+    "src/main/func_80020210.c": "d1d936974a58e4ad22696141494adc136d98167126e4a60e9c7d0b2001e12bc2"
   },
   "accepted": [
     "__osCheckId",
@@ -1823,6 +1837,7 @@
     "func_80008BE4",
     "func_80008C50",
     "func_80008C80",
+    "func_80008CCC",
     "func_800090FC",
     "func_800091D4",
     "func_80009220",
@@ -1946,6 +1961,7 @@
     "func_8000E800",
     "func_8000EA50",
     "func_8000EA78",
+    "func_8000EAA0",
     "func_8000EBA4",
     "func_8000EC08",
     "func_8000ED64",
@@ -2057,10 +2073,12 @@
     "func_80015E24",
     "func_80015E80",
     "func_80015F24",
+    "func_80015FAC",
     "func_8001662C",
     "func_80016684",
     "func_800166DC",
     "func_80016730",
+    "func_800167B8",
     "func_80016E90",
     "func_800170C8",
     "func_8001719C",
@@ -2232,6 +2250,7 @@
     "func_8001FFF8",
     "func_80020078",
     "func_800200FC",
+    "func_80020210",
     "func_800202EC",
     "func_800203E0",
     "func_8002043C",
@@ -2271,6 +2290,7 @@
     "func_8002144C",
     "func_80021554",
     "func_800215B0",
+    "func_800215D4",
     "func_80021700",
     "func_80021840",
     "func_8002191C",
@@ -2315,6 +2335,7 @@
     "func_80022E10",
     "func_80022EB0",
     "func_80023060",
+    "func_800230D0",
     "func_800231EC",
     "func_800234FC",
     "func_80023664",
@@ -2526,11 +2547,13 @@
     "func_80028CA0",
     "func_80028E60",
     "func_80028EC0",
+    "func_80029460",
     "func_80029534",
     "func_80029580",
     "func_8002966C",
     "func_8002973C",
     "func_80029774",
+    "func_80029800",
     "func_800298F0",
     "func_800299DC",
     "func_80029AD0",
@@ -2924,7 +2947,9 @@
     "func_80053AE0",
     "func_80053B10",
     "func_80053BD4",
+    "func_80053C18",
     "func_80053CE8",
+    "func_80053D6C",
     "func_800541E4",
     "func_80055130",
     "func_80055188",
@@ -2944,6 +2969,7 @@
     "func_8010C428",
     "func_8010C4DC",
     "func_8010C53C",
+    "func_801254DC",
     "func_801255D8",
     "func_80131594",
     "func_80131AE0",
@@ -3130,6 +3156,7 @@
     "isMemCardPlugged",
     "isMotorPakReady",
     "isObjectBoxVisible",
+    "isPakPlugged",
     "isSceneTransitionBusy",
     "isSequenceActive",
     "isSlotActiveById",
@@ -3155,6 +3182,7 @@
     "listInsertNode",
     "loadDataBank",
     "loadDefaultSfx",
+    "loadResourceEntry",
     "loadResourceObject",
     "loadResourceSet",
     "loadResourceTable",
@@ -4032,6 +4060,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80138A90",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "clearFirstType3TaskFlag",
       "reason": "No corresponding repository function boundary."
     },
@@ -4148,6 +4180,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8011BE40",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "spawnSplashAndFree",
       "reason": "No corresponding repository function boundary."
     },
@@ -4209,6 +4245,10 @@
     },
     {
       "function": "updateObjFrame",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8011E494",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4316,6 +4356,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80123014",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "predictActorXZ",
       "reason": "No corresponding repository function boundary."
     },
@@ -4413,11 +4457,11 @@
     },
     {
       "function": "runTripleSpriteSequence",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-vpm2sr6r/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-vpm2sr6r/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-l5e_8uf6/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-l5e_8uf6/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1455,
+  "matched_app": 1471,
   "build_tools": {
     "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
