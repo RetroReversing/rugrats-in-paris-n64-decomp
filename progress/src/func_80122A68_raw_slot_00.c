@@ -31,11 +31,8 @@ void func_80122A68_raw_slot_00(void) {
     s32 wait;
     s32 i;
     Dst *d;
-    s32 *fl;
-#define gSpriteSequenceFlags (*fl)
 
     tbl = D_80123B6C;
-    fl = &gSpriteSequenceFlags;
     D_8008582C_4 = 0;
     D_80123BCC = 1;
     D_80123BCD = 0;
@@ -44,13 +41,13 @@ void func_80122A68_raw_slot_00(void) {
         if (D_8008582C_4 != 0) {
             runSpriteSequence(gControllers, D_80123B20[D_8008582C_4]);
         }
-        gSpriteSequenceFlags &= ~0x100;
+        {s32 *f1 = &gSpriteSequenceFlags; *f1 &= ~0x100;}
         for (i = 0; (u32)i < 6; i++) {
             D_80123BCE[i] = 0;
         }
         D_80123BDA = 0;
         e = D_80123B10[D_8008582C_4];
-        wait = tbl.v[(gMenuActiveSlots * 5 + D_8008582C_4)];
+        wait = tbl.v[(gMenuActiveSlots * 4 + D_8008582C_4)];
         for (;;) {
             while (D_80123BDA >= 4) {
                 waitFrames(1);
@@ -68,7 +65,7 @@ void func_80122A68_raw_slot_00(void) {
             waitFrames(1);
         } while (D_80123BDA != 0);
         waitFrames(0x14);
-        gSpriteSequenceFlags |= 0x100;
+        {s32 *f2 = &gSpriteSequenceFlags; *f2 |= 0x100;}
         if (!(func_801201CC_raw_slot_00(gControllers) & 0xFF)) break;
         D_8008582C_4++;
     } while ((D_8008582C_4 & 0xFFFF) < 4);

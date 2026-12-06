@@ -12589,6 +12589,20 @@
    "timeout": 20,
    "function": "func_80122838",
    "vram": 2148673592
+  },
+  "490264:2148674152": {
+   "vram": 2148674152,
+   "function": "func_80122A68_raw_slot_00",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -13320,7 +13334,8 @@
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
   "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "local_source_1129576400534": "common_local_source_1129576400534.h"
+  "local_source_1129576400534": "common_local_source_1129576400534.h",
+  "local_source_1129576400638": "common_local_source_1129576400638.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21040,8 +21055,8 @@
   },
   "func_80122A68_raw_slot_00": {
    "vram": 2148674152,
-   "best_score": 945,
-   "best_by": "claude-sonnet-10"
+   "matched_by": "manual-9928613640e44d4a",
+   "readable": false
   },
   "func_80133828": {
    "vram": 2148674472,

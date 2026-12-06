@@ -9828,5 +9828,13 @@
   "created_at": 1796480572.1538172,
   "score_before": 6937,
   "score_after": 6202
+ },
+ {
+  "function": "func_80122A68_raw_slot_00",
+  "text": "Best 945 unchanged. Target frame saves $ra at 0x90, ours 0x94 and extra $fp saved. Next step: restore saved best, drop fl pointer macro, keep only zp.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796592001.467203,
+  "score_before": 945,
+  "score_after": 945
  }
 ]
