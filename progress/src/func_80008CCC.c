@@ -97,7 +97,7 @@ void func_80008CCC(s32 arg0, u32 arg1) {
         p = &D_800BEB50;
         break;
     }
-    *p += 1;
+    { s32 v; v = *p + 1; do { } while (0); *p = v; }
     applyToObjectsById(D_800BCB82, &delaySpriteLayer);
     applyToObjectsById((D_800BCB80 + 1) & 0xFFFF, &delaySpriteLayer);
     rec = D_8011FBA0;

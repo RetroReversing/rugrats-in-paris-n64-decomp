@@ -104509,6 +104509,94 @@
    "vram": 2147627216,
    "unit": "local_source_1129576399494",
    "mode": "rom"
+  },
+  "func_80008CCC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796584048.370067,
+   "attempt_id": 1129576434511,
+   "source_sha256": "c6ebaf7af7a9868fbe2486a8b02668d636ed754698780eccff171a74768732d4",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 736,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576398975",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "299d345cc9f377fd2b410f4448dd8aaa2464daf9b30e06e7943ac2d18b4d62b2",
+   "relocations_sha256": "f24ae346d1f2b74a155aed1e732d75c309325af77f5e830882fe5a60c6675987",
+   "vram": 2147519692,
+   "unit": "local_source_1129576398975",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -105975,7 +106063,8 @@
   "63665f33a0450f67135fe67ad71079ab57e7352f1f5098a0e0723406d4c2ad83": "void addResourceRequest(void *, s32, u32 *);\ns32 *getChainLinkValue(void *, s32);\nvoid stepTransformIndex(void *, s32 *);\ns32 parseDecimalInt(void *);\nextern s32 D_800C0D7C;\nextern s32 gSpawnRequestList;\n\ns32 func_80029800(u32 *block, void *desc, u32 **outBlock) {\n    u32 count = *block;\n    void **offsets = (void **)((s8 *)block + 4);\n    u32 i;\n    s32 id = 0;\n    s32 *table;\n    void *object;\n\n    if (*(u8 *)((s8 *)desc + 8) != 0) {\n        id = parseDecimalInt((s8 *)desc + 8);\n        addResourceRequest(&D_800C0D7C, id, block);\n    }\n    table = getChainLinkValue(&gSpawnRequestList, id);\n    table++;\n    for (i = 0; i < count; i++) {\n        object = (void *)((s32)offsets[i] + (s32)block);\n        offsets[i] = object;\n        stepTransformIndex(object, table);\n    }\n    *(u16 *)((s8 *)desc + 2) &= ~1;\n    *outBlock = block;\n    return 1;\n}\n",
   "92d7d5cddaaca542469d72edd0a49b712bd267930ca527a441b5bdd40016ac13": "typedef struct { s32 a; s32 off; s32 csize; s32 size; u8 b[4]; } ResInfo;\ntypedef struct { s32 pad0; s32 index; s32 a; u8 *data; u8 *ptr; u8 b[4]; s32 zero; } ResNode;\n\nextern s32 listInsertNode(void *, void *, s32, s32 *);\nextern void *allocChunkData(s32);\nextern s32 heapFree(void *);\nextern s32 romReadChunk(s32, void *, s32, void *, void *);\nextern void lzssDecompress(void *, void *, s32);\nextern void func_800309F4(void *, void *, void *);\nextern u8 D_A52D0[];\nextern s32 gCachedResourceList;\nextern u8 gResourceCacheMsgQueue[];\nextern u8 D_8011FD28[];\n\nResNode *loadResourceEntry(s32 idx) {\n    ResInfo info;\n    s32 failed;\n    ResNode *node;\n    void *tmp;\n    s32 n;\n\n    romReadChunk((s32)(D_A52D0 + idx * 0x14), &info, 0x14, gResourceCacheMsgQueue, D_8011FD28);\n    n = (info.size + 1) & ~1;\n    node = allocChunkData(n + 0x98);\n    node->ptr = (u8 *)node + 0x20;\n    node->index = idx;\n    node->data = (u8 *)node + 0x98;\n    node->b[0] = info.b[0];\n    node->b[1] = info.b[1];\n    node->b[2] = info.b[2];\n    node->b[3] = info.b[3];\n    node->a = info.a;\n    node->zero = 0;\n    if (info.size != info.csize) {\n        n = (info.csize + 1) & ~1;\n        tmp = allocChunkData(n);\n        romReadChunk((s32)(D_A52D0 + info.off), tmp, n, gResourceCacheMsgQueue, D_8011FD28);\n        lzssDecompress(tmp, node->data, info.csize);\n        heapFree(tmp);\n    } else {\n        n = (info.csize + 1) & ~1;\n        romReadChunk((s32)(D_A52D0 + info.off), node->data, n, gResourceCacheMsgQueue, D_8011FD28);\n    }\n    func_800309F4(&info, node->data, node->ptr);\n    listInsertNode(&gCachedResourceList, node, 1, &failed);\n    return node;\n}\n",
   "ae1988a78fe183bb7100447624fc230385b4a294d6b99df68d886763c64c781b": "s32 isFlagBit0Set(void *);\nvoid *findTaskByMaskedId(s32, s32, void **);\ns32 getDebrisHandle(s32, s32);\n\ns32 func_80123014(void *arg0) {\n    void *node;\n    u32 mode;\n    void *unk;\n    void *unk24;\n\n    if (*(u32 *)((s8 *)arg0 + 0x10) < 2U) {\n        return 1;\n    }\n    node = findTaskByMaskedId(*(s32 *)((s8 *)arg0 + 0x18), -1, NULL);\n    if (node == NULL) {\n        return 0;\n    }\n    mode = *(u32 *)((s8 *)arg0 + 0x10);\n    if (mode == 2) {\n        unk = *(void **)((s8 *)(*(void **)((s8 *)(*(void **)((s8 *)node + 4)) + 0x24)) + (*(s32 *)((s8 *)arg0 + 0x1C) * 4));\n        if (unk == NULL) {\n            return 0;\n        }\n        if ((isFlagBit0Set((void *)getDebrisHandle(*(s32 *)((s8 *)(*(void **)((s8 *)unk + 4)) + 0xC), 0)) & 0xFF) != 0) {\n            return 0;\n        }\n    } else if (mode == 3) {\n        unk24 = (void *)((*(s32 *)((s8 *)arg0 + 0x1C) * 4) + *(s32 *)((s8 *)(*(void **)((s8 *)node + 4)) + 0x24));\n        unk = *(void **)((s8 *)unk24 + 0x14);\n        if (unk == NULL) {\n            return 0;\n        }\n        unk = *(void **)((s8 *)unk24 + 0x3C);\n        if (unk == NULL) {\n            return 0;\n        }\n        if ((*(u16 *)((s8 *)unk + 0x124) & 0x20) != 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
-  "c07bd5be9704f7d86b4a0e51a4a5e4c155aa944fb2db27bccb8f077adc460f65": "typedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 w;\n} Quat;\n\nvoid debugPrintf(char *, ...);\nf64 sqrt(f64);\nextern char D_800662F0[];\nextern f64 D_80066308;\nextern f64 D_80066310;\n\ns32 func_800230D0(Quat *quat) {\n    f32 x, z, w, y;\n    f32 ww;\n    f32 len;\n\n    w = quat->w;\n    y = quat->y;\n    z = quat->z;\n    x = quat->x;\n    ww = w * w;\n    len = (y * y + z * z) + (ww + x * x);\n    len = sqrt(len);\n    if (len < D_80066308 && len > D_80066310) {\n        debugPrintf(D_800662F0);\n        return 0;\n    }\n    quat->w = w / len;\n    quat->x = x / len;\n    quat->y = y / len;\n    quat->z = z / len;\n    return 1;\n}\n"
+  "c07bd5be9704f7d86b4a0e51a4a5e4c155aa944fb2db27bccb8f077adc460f65": "typedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 w;\n} Quat;\n\nvoid debugPrintf(char *, ...);\nf64 sqrt(f64);\nextern char D_800662F0[];\nextern f64 D_80066308;\nextern f64 D_80066310;\n\ns32 func_800230D0(Quat *quat) {\n    f32 x, z, w, y;\n    f32 ww;\n    f32 len;\n\n    w = quat->w;\n    y = quat->y;\n    z = quat->z;\n    x = quat->x;\n    ww = w * w;\n    len = (y * y + z * z) + (ww + x * x);\n    len = sqrt(len);\n    if (len < D_80066308 && len > D_80066310) {\n        debugPrintf(D_800662F0);\n        return 0;\n    }\n    quat->w = w / len;\n    quat->x = x / len;\n    quat->y = y / len;\n    quat->z = z / len;\n    return 1;\n}\n",
+  "c6ebaf7af7a9868fbe2486a8b02668d636ed754698780eccff171a74768732d4": "typedef struct { s32 id; f32 x; f32 y; f32 w; f32 h; } Rec;\ntypedef struct { s32 a, b, c, d, e; } Pop;\nextern Pop D_80063C40;\ns32 spawnSpriteGroup();\ns32 rebuildCounterSprite();\ns8 *writeDecimalInt();\nf32 getItemHeight();\nf32 func_8000DBC8();\ns32 applyToObjectsById();\ns32 hasSpriteWithId();\ns32 transformPointByMtx();\nf32 getFrustumNear();\ns32 strcpy();\nextern s32 D_8005882C;\nextern s32 gViewMatrix;\nextern s32 D_800BCB80;\nextern u16 D_800BCB82;\nextern s32 D_800BEB50;\nextern s32 D_800BEB54;\nextern s32 D_800BEB58;\nextern s32 D_800BEB5C;\nextern s32 D_80117828;\nextern Rec D_8011FB8C[];\nextern Rec D_8011FBA0[];\nextern s32 delaySpriteLayer;\nextern s32 setSpriteTintDefault;\nextern s32 setSpriteTintGreen;\nextern s32 setSpriteTintSpecial;\nextern s32 setSpriteTintTeal;\n\nvoid func_80008CCC(s32 arg0, u32 arg1) {\n    Pop sp10;\n    f32 sp28[3];\n    s32 sp38;\n    Rec *rec;\n    s32 i;\n    s32 *p;\n    f32 sx, sy, sw, sh;\n    f32 x, y;\n    s8 *s;\n    f32 *q, t2, t1, t0, ry;\n\n    s32 sz;\n    sp10 = D_80063C40;\n    sz = 0x12;\n    D_80117828 += arg1;\n    rebuildCounterSprite();\n    transformPointByMtx(gViewMatrix, arg0, sp28);\n    sw = getFrustumNear() / sp28[2];\n    x = sp28[0] * sw;\n    y = sp28[1] * sw;\n    s = writeDecimalInt(sp10.a, arg1, 1);\n    *s = 0x20;\n    s++;\n    strcpy(s, D_8005882C);\n    x = x + 160.0f;\n    y = 120.0f - y;\n    sw = func_8000DBC8(s, sz);\n    sh = getItemHeight(&sp10, &sp38);\n    if (x < sw / 2.0f + 30.0f) {\n        x = sw / 2.0f + 30.0f;\n    }\n    if (290.0f - sw / 2.0f < x) {\n        x = 290.0f - sw / 2.0f;\n    }\n    sp10.c = (s32)x;\n    sp10.d = (s32)y;\n    sp10.b = sz;\n    D_800BCB80 += 2;\n    for (rec = D_8011FBA0, i = 0; i < 10; rec++, i++) {\n        if ((hasSpriteWithId((u16)rec->id) & 0xFF) && !((x - sw / 2.0f) > (rec->x + rec->w / 2.0f)) && !((x + sw / 2.0f) < (rec->x - rec->w / 2.0f))) {\n            if (!((rec->y + sh) < y)) {\n                if (!((y + sh) < rec->y)) {\n                    y = (rec->y - sh) - 1.0f;\n                    rec = D_8011FB8C;\n                    i = -1;\n                    sp10.d = (s32)y;\n                }\n            }\n        }\n    }\n    switch (arg1) {\n    case 0x19:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintTeal);\n        p = &D_800BEB5C;\n        break;\n    case 0x32:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintSpecial);\n        p = &D_800BEB58;\n        break;\n    case 0x4b:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintGreen);\n        p = &D_800BEB54;\n        break;\n    default:\n        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintDefault);\n        p = &D_800BEB50;\n        break;\n    }\n    { s32 v; v = *p + 1; do { } while (0); *p = v; }\n    applyToObjectsById(D_800BCB82, &delaySpriteLayer);\n    applyToObjectsById((D_800BCB80 + 1) & 0xFFFF, &delaySpriteLayer);\n    rec = D_8011FBA0;\n    for (i = 0; i < 10; rec++, i++) {\n        if (!(hasSpriteWithId((u16)rec->id) & 0xFF)) {\n            rec->w = sw;\n            rec->h = sh;\n            rec->x = x;\n            rec->y = y;\n            rec->id = D_800BCB80;\n            return;\n        }\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
