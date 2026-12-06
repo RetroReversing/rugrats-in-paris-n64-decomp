@@ -11740,6 +11740,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "134672:2147615248": {
+   "vram": 2147615248,
+   "function": "func_80020210",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -12407,7 +12421,8 @@
   "local_source_1129576400540": "common_local_source_1129576400540.h",
   "local_source_1129576399222": "common_local_source_1129576399222.h",
   "main": "common_main.h",
-  "local_source_1129576399104": "common_local_source_1129576399104.h"
+  "local_source_1129576399104": "common_local_source_1129576399104.h",
+  "local_source_1129576399407": "common_local_source_1129576399407.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -15202,8 +15217,8 @@
   },
   "func_80020210": {
    "vram": 2147615248,
-   "best_score": 320,
-   "best_by": ""
+   "matched_by": "manual-ed9abfc915a7493c",
+   "readable": false
   },
   "updateEffectList": {
    "vram": 2147615468,

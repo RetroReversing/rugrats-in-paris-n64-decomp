@@ -29,9 +29,10 @@ void func_80020210(void) {
     u8 *var_a2;
     u8 *var_t0;
     u8 temp_a0;
-    u8 temp_a1;
-    s8 temp_v0;
+    s32 temp_a1;
+    u8 temp_v0;
     u8 var_a0;
+    s32 mask;
     void *var_t1;
 
     var_t1 = gScriptNodeList;
@@ -43,9 +44,9 @@ void func_80020210(void) {
                 if (temp_v1 & 0x80) {
                     var_t4 = 4;
                 }
-                if (repair_nonzero(var_t4)) {
-      /*__repair_loop_weight*/do {do {do { var_t2 = 0; } while (0);} while (0);} while (0);
-                    var_t3 = 0x10C;
+      do { var_t2 = 0; } while (0);
+                if (var_t4 != 0) {
+      var_t3 = 0x10C;
                     do {
                         var_a2 = var_t1 + var_t3;
                         var_t0 = var_t1 + 0x11C;
@@ -55,17 +56,17 @@ for (;;)
                         var_a0 = *var_a2;
                         temp_a0 = var_a0;
                         temp_v0 = *var_t0;
-                        temp_a1 = temp_a0 + temp_v0;
+                        temp_a1 = temp_v0 + temp_a0;
                         var_a0 = temp_a1;
-                        var_a3 += 1;
-                        if (temp_v0 < 0) {
-                            var_a0 = temp_a1 & -((u32) (temp_a0 & 0xFF) >= (u32) (var_a0 & 0xFF));
-                        } else if ((u32) (var_a0 & 0xFF) < (u32) (temp_a0 & 0xFF)) {
+                        if ((s8) temp_v0 < 0) {
+                            mask = -((u32) (temp_a0 & 0xFF) >= (u32) (var_a0 & 0xFF)); var_a0 = temp_a1 & mask;
+                        } else if ((u32) (temp_a0 & 0xFF) > (u32) (var_a0 & 0xFF)) {
                             var_a0 = 0xFF;
                         }
                         *var_a2 = var_a0;
                         var_a2 += 1;
                         var_t0 += 1;
+                        var_a3 += 1;
                         if (var_a3 < 4) {
                             continue;
                         }
@@ -75,10 +76,7 @@ break;
                         var_t3 += 4;
                     } while (var_t2 < var_t4);
                 }
-                __repair_rows: {
-                    M2C_FIELD(var_t1, u16 *, 0x124) = (u16) (M2C_FIELD(var_t1, u16 *, 0x124) | 0x300);
-                }
-if (0) goto __repair_rows;
+                M2C_FIELD(var_t1, u16 *, 0x124) = (u16) (M2C_FIELD(var_t1, u16 *, 0x124) | 0x300);
             }
             var_t1 = M2C_FIELD(var_t1, M2C_UNK **, 0);
         } while (var_t1 != NULL);
