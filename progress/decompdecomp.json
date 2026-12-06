@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796601357.9630852,
- "revision": 4879,
+ "saved_at": 1796601373.357078,
+ "revision": 4880,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16218,76 +16218,6 @@
     "-O2",
     "-g"
    ]
-  },
-  "510736:2148678720": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80123C40_raw_slot_01",
-   "vram": 2148678720
-  },
-  "512640:2148680624": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_801243B0_raw_slot_01",
-   "vram": 2148680624
-  },
-  "8220:2147488796": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8000141C",
-   "vram": 2147488796
-  },
-  "95580:2147576156": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8001695C",
-   "vram": 2147576156
-  },
-  "192516:2147673092": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8002E404",
-   "vram": 2147673092
   }
  },
  "instructions": "",
@@ -17024,9 +16954,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_01_07": "common_raw_slot_01_07.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21751,8 +21679,8 @@
   },
   "func_8002E8C0": {
    "vram": 2147674304,
-   "best_score": 6240,
-   "best_by": "permuter"
+   "best_score": 205,
+   "best_by": "manual-3d762fc02f144205"
   },
   "func_8002EDF0": {
    "vram": 2147675632,
@@ -51886,7 +51814,7 @@
   },
   {
    "address": 2148133160,
-   "type": "u8 *[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -51971,7 +51899,7 @@
   },
   {
    "address": 2148256872,
-   "type": "M2C_UNK",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -53851,7 +53779,7 @@
   },
   {
    "address": 2148662664,
-   "type": "M2C_UNK",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -53871,7 +53799,7 @@
   },
   {
    "address": 2148685912,
-   "type": "Vec3[]",
+   "type": "f32[][3]",
    "source": "match"
   },
   {
@@ -54057,7 +53985,7 @@
   {
    "name": "__osRestoreInt",
    "vram": 2147787888,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osRestoreInt",
     "names": [
@@ -54072,9 +54000,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "5efc135fcd2c9c37ba2e863c51249bc2e0f0d6199cc550fce511c405693c1e0b",
+    "fingerprint": "c5efd4a9f5ac65ee0ecb50a0b4a03edd9c450c5910d07884b00a394e4085d204",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.664182
+    "at": 1796600830.075966
    }
   },
   {
@@ -54164,7 +54092,7 @@
   {
    "name": "osInvalDCache",
    "vram": 2147790640,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osInvalDCache",
     "names": [
@@ -54179,15 +54107,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "bed08a34bd217caaa7d738593a64691d3eac4e2bc73fd172a2937cdd7f4a8ce2",
+    "fingerprint": "b1d170fdc2b43d6e439c4886d7a8b387ffea8b5439e3a42aed322a69e52f7f6a",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.6838021
+    "at": 1796600830.084569
    }
   },
   {
    "name": "osInvalICache",
    "vram": 2147790816,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osInvalICache",
     "names": [
@@ -54202,15 +54130,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "016ad5bd0825da9303c223cabd3a666782917fa947bf5d868b3ba4d97f39fed9",
+    "fingerprint": "962c4836151261ca78c04bd2265ca5a9fa7ba1398742e6d2259117523ad02902",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.689805
+    "at": 1796600830.0916219
    }
   },
   {
    "name": "osWritebackDCache",
    "vram": 2147790944,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osWritebackDCache",
     "names": [
@@ -54225,15 +54153,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "82a4d0093e12baaa65a8df86b7212dcc54f00983ef4e717ef5bd1b20433d22d2",
+    "fingerprint": "2062d78a4910c8f409798178e85bbbfce6f1b1f3b2d9b543c5b918616cf800a0",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.695244
+    "at": 1796600830.199991
    }
   },
   {
    "name": "osWritebackDCacheAll",
    "vram": 2147791072,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osWritebackDCacheAll",
     "names": [
@@ -54248,9 +54176,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "752243875925a57790eca4f0dce5c561b903c18defcb5dec754041605e9a5be9",
+    "fingerprint": "118685b953c66e8c0a5fee413d47813a9067d1a7742fdde21c0d4ec714bdfbcf",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.701715
+    "at": 1796600830.27239
    }
   },
   {
@@ -54362,11 +54290,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "f0a8e71af589d1a5d3e35cd6be1637423883eff139880dbddd86d582b0a75f4c",
+    "fingerprint": "15f33cd170612f47e6ecc18c833bad79acba1062b5ac77d3cf54b4a437bc14d0",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.718581
+    "at": 1796600830.296422
    },
-   "asm_code": "Verified handwritten SDK assembly; no C matching required."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "strchr",
@@ -54420,11 +54348,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "4f543b52784b3c12d855e88641a3fbcbf8109b1ce15d30832db5a80d24017395",
+    "fingerprint": "2a053f679acea9fd3db5f00f2c2f1d0bb7525077a56ef827296f8d2aa99163d5",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.728906
+    "at": 1796600830.4027479
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "memcpy",
@@ -54444,11 +54372,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "36e9f8c34c64ed06a230ff9023a90d7e6ef79f5fd0d6be8e53c4355d1f26b1c2",
+    "fingerprint": "78cd8363cf15944b134a38c78bcc44a961acab7d5205324745083a47bdbbcc2d",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.733841
+    "at": 1796600830.450746
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "osSetEventMesg",
@@ -54493,11 +54421,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "1449a596fd14e4aec9b35c0366b3d48a94cff80c96a236938262a861554953be",
+    "fingerprint": "c85ebf18c93fbb4f35c89a3e06f226b3ce0005ec45a56ce0c01ba9fcbedd5d4a",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.7483819
+    "at": 1796600830.6651032
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "osStopThread",
@@ -54649,7 +54577,7 @@
   {
    "name": "__osProbeTLB",
    "vram": 2147800976,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osProbeTLB",
     "names": [
@@ -54664,15 +54592,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "83a36582fc38f58fd4545403913290a125bfafba08b3c04eefee42fcc44fc3fa",
+    "fingerprint": "07982d9aeebdde560ce7ce3534f8149980c1717a63c26069dbcaf211af9187e5",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.784779
+    "at": 1796600830.778232
    }
   },
   {
    "name": "guMtxIdent",
    "vram": 2147803584,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "guMtxIdent",
     "names": [
@@ -54687,15 +54615,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "d90bd6f6597405093b6464f9fb8ebfe76908af75fab306d23fc73d32471c4613",
+    "fingerprint": "ef4b8dd5d5d53c54b2ca9d14d2814442af28d32dc7c22cf041ae0f9fa1604e55",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.7945359
+    "at": 1796600830.7905102
    }
   },
   {
    "name": "guMtxIdentF",
    "vram": 2147803680,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "guMtxIdentF",
     "names": [
@@ -54710,9 +54638,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "eb61dab959ffc74d406e1b09215e72ec5e95e6927437a603b142d3fb8d233a6a",
+    "fingerprint": "119b5f0920f4c0820b371c3ac7e3d1ac9335bc58f1d7d8febe22946a4fface63",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.800315
+    "at": 1796600830.799693
    }
   },
   {
@@ -54732,11 +54660,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "a46d646fd1203128bec06e962efa60fafd3865c515cd0b3ba51265d6d81c8510",
+    "fingerprint": "e6cfffe7337d29631aed5ba11e46d3bd96e084a76d6a52f2805f123c820d6ff7",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.80675
+    "at": 1796600830.8146932
    },
-   "asm_code": "Verified handwritten SDK assembly; no C matching required."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "osGbpakInit",
@@ -54856,11 +54784,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "2c8ebc014118179f6783d415d7cc82e482a2d6534062d0b788a632fc9c9f3ab3",
+    "fingerprint": "92fd5bceb759790be845e42ad1b93b14fa2baf528e2b8228d0e3b3b458015e07",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.820965
+    "at": 1796600830.8219268
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "osPfsReadWriteFile",
@@ -55159,11 +55087,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "9d508138084533c020f34b9406fbee17f91ec43e2f264567c7309e5b262b2c31",
+    "fingerprint": "23bb718a9a08caa0e8c35417d745ad46b6fa9d15b36bd021133930d17322e142",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.8697119
+    "at": 1796600830.863808
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osIdCheckSum",
@@ -55183,11 +55111,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "b7d7924f12c5c6d0a2b67f077cd6695ee1ea6847ea6f9a7b1b5110f6b655a652",
+    "fingerprint": "16a9db1415724983053e95764eb055a0972895e43d28d43e0e82ade117c134a8",
     "evidence": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting.",
-    "at": 1796479464.875337
+    "at": 1796600830.882318
    },
-   "asm_code": "Exact complete bytes of SDK library C code with no relocations, from the SDK's own libultra builds; excluded from C matching by the library setting."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osContRamRead",
@@ -55257,7 +55185,7 @@
   {
    "name": "__osEnqueueThread",
    "vram": 2147818068,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osEnqueueThread",
     "names": [
@@ -55272,9 +55200,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "47cd9ad10914bb752f19a593eaf6aec9f0ece3215227cd55671dc9d75e7243c0",
+    "fingerprint": "fbcc09291606fa2223a8d7e3073cdb7388f1149947a3ec14fd6544222d3e7abc",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.898174
+    "at": 1796600830.893547
    }
   },
   {
@@ -55294,11 +55222,11 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "4c1841c690838b3bdcbc09b443e87b81b2b632f6ccce694728314a99df0fdeed",
+    "fingerprint": "1404a3a628af60505d0ad989c524ebe9e2baf5cc3b5598967aea1a498d2e185d",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.904551
+    "at": 1796600830.904452
    },
-   "asm_code": "Verified handwritten SDK assembly; no C matching required."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "__osDispatchThread",
@@ -55322,16 +55250,16 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "5305bfb7196c9cc4d36930fd825cdef8d4212ddbf90517cf15dc376e3a0b9066",
+    "fingerprint": "42aadb16445391e0051c4279c3ebb294dbce5c82398a1def4317e7186462290a",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.914173
+    "at": 1796600830.941395
    },
-   "asm_code": "Verified handwritten SDK assembly; no C matching required."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "bcopy",
    "vram": 2147820144,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "bcopy",
     "names": [
@@ -55346,15 +55274,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "5a6dcf40aaa5816662d6ea25c11c9a6badb7d259054975e6b87d74b5893aa275",
+    "fingerprint": "486dab760bb55bbe23e63b00f24c21513e8f99971cffc3515990bb464e08fec6",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.920545
+    "at": 1796600830.971092
    }
   },
   {
    "name": "__osGetCause",
    "vram": 2147820944,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osGetCause",
     "names": [
@@ -55369,15 +55297,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "501696d764c4a4156bdffda2cd0a92b1d7d328d913f1c659299597bc0f836cb5",
+    "fingerprint": "0295bbb1586c24d887ec2ef1a054add5cf285bdef2f94c15ad2271110628dfed",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.927825
+    "at": 1796600831.0462
    }
   },
   {
    "name": "osGetCount",
    "vram": 2147820960,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osGetCount",
     "names": [
@@ -55392,15 +55320,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "f9e6d65f70ff47a7f404af6a30b674ba8ad971fb3ad5262aacfd41ce248a36c3",
+    "fingerprint": "223eaf3def944f7ca346863429edb9b1b7e689a12584f18ad9c6d8da8022a5a9",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.9354181
+    "at": 1796600831.14864
    }
   },
   {
    "name": "__osGetSR",
    "vram": 2147820976,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osGetSR",
     "names": [
@@ -55415,15 +55343,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "3b18638a121b039037040ca05623e66d6cceb0773011eaeb954b8a500fba0f26",
+    "fingerprint": "166d3f26697145d5b2ccac22abd0c2faac067f3c0728894099c547f9059b5ae8",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.9599218
+    "at": 1796600831.172172
    }
   },
   {
    "name": "__osSetCompare",
    "vram": 2147820992,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osSetCompare",
     "names": [
@@ -55438,15 +55366,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "5f33f7664fe8a2ff2564885a04eb280c45bf24f88b98774527f0d18efd1ae74d",
+    "fingerprint": "d4b3c1133a9de6f439016e53726f2d38f2db088ef48e61bdc2dd1444b591c841",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.984438
+    "at": 1796600831.179929
    }
   },
   {
    "name": "__osSetFpcCsr",
    "vram": 2147821008,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osSetFpcCsr",
     "names": [
@@ -55461,15 +55389,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "75ff99f29aeb2b55de915e9dfa56400e231938ed5a360c18b71523767531c22a",
+    "fingerprint": "d48dbe88c91b6aabe8a5e129d7e908f8e0091388a70471d17064b167b400c1d5",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.9917812
+    "at": 1796600831.198385
    }
   },
   {
    "name": "__osSetSR",
    "vram": 2147821024,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osSetSR",
     "names": [
@@ -55484,15 +55412,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "ce8a1aadf1360df8f1ab35c5d2b726ce16fdffc0f5f14f720a41012c3e5655f9",
+    "fingerprint": "71f16b5fd22bf63b69ac0343473c76907d5224e7905d50fd6d07b5fefe3bcb32",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479464.99741
+    "at": 1796600831.246911
    }
   },
   {
    "name": "__osSetWatchLo",
    "vram": 2147821040,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "__osSetWatchLo",
     "names": [
@@ -55507,9 +55435,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "50479bf6b6077c31dfea556842085584b625800bea72c154a444f29539833619",
+    "fingerprint": "1141266dbb182604d8962bdfbde15b556dbdfb15d7ac7c1bb6029db0e1fe8500",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479465.006696
+    "at": 1796600831.256574
    }
   },
   {
@@ -55540,7 +55468,7 @@
   {
    "name": "osMapTLBRdb",
    "vram": 2147821936,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osMapTLBRdb",
     "names": [
@@ -55555,15 +55483,15 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "b634e4255bfa2508e40da2f02d111fa63a5018bea7aca2259a6000572822b9f5",
+    "fingerprint": "36417fac74473c48e9ecff3ad3515d19efbb5f265f4259e2d88b10951595762f",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479465.0510569
+    "at": 1796600831.26877
    }
   },
   {
    "name": "osUnmapTLBAll",
    "vram": 2147822032,
-   "asm_code": "Verified handwritten SDK assembly; no C matching required.",
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
    "verified_assembly": {
     "name": "osUnmapTLBAll",
     "names": [
@@ -55578,9 +55506,9 @@
     "kind": "sdk",
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
-    "fingerprint": "2c79f938be041fe6b2c9cc051ef71a32f94b36fd1c343b71bf46517216202e7e",
+    "fingerprint": "801c925d2d2f492607199af69a3b4689c2c8a217bfeaea5c9e420de1aea959c2",
     "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
-    "at": 1796479465.062776
+    "at": 1796600831.281284
    }
   },
   {

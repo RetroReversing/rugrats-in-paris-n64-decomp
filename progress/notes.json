@@ -8908,6 +8908,14 @@
   "score_after": 8081
  },
  {
+  "function": "func_8000141C",
+  "text": "Profile probe: this saved C scores 5256 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 6854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480528.567117,
+  "score_before": 6854,
+  "score_after": 5256
+ },
+ {
   "function": "func_801223C0",
   "text": "Profile probe: this saved C scores 1070 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8938,6 +8946,14 @@
   "created_at": 1796480543.512224,
   "score_before": 15715,
   "score_after": 10373
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480561.4710982,
+  "score_before": 7035,
+  "score_after": 5380
  },
  {
   "function": "func_80122838",
@@ -9026,6 +9042,14 @@
   "created_at": 1796480671.8904479,
   "score_before": 13531,
   "score_after": 10546
+ },
+ {
+  "function": "func_80123C40_raw_slot_01",
+  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480677.81682,
+  "score_before": 9207,
+  "score_after": 7214
  },
  {
   "function": "func_8012406C",
@@ -9132,6 +9156,14 @@
   "score_after": 2682
  },
  {
+  "function": "func_8000141C",
+  "text": "Profile probe: this saved C scores 4976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (843 functions of this project were built with it), 6714 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796484845.624691,
+  "score_before": 6714,
+  "score_after": 4976
+ },
+ {
   "function": "func_801251C0_raw_slot_01",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 17966 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9154,6 +9186,14 @@
   "created_at": 1796485275.605234,
   "score_before": 30062,
   "score_after": 12105
+ },
+ {
+  "function": "func_80123C40_raw_slot_01",
+  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796486018.2363038,
+  "score_before": 8248,
+  "score_after": 6510
  },
  {
   "function": "nextRandom",
@@ -9824,6 +9864,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
  },
  {
+  "function": "func_801243B0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593233.8545,
+  "score_before": 9721,
+  "score_after": 9721
+ },
+ {
   "function": "func_80133828",
   "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
   "by": "claude-sonnet-10",
@@ -9867,6 +9915,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
  },
  {
+  "function": "func_8002E404",
+  "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594210.260004,
+  "score_before": 5825,
+  "score_after": 5825,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+ },
+ {
   "function": "func_80129B30",
   "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
   "by": "claude-sonnet-10",
@@ -9901,6 +9958,15 @@
   "score_before": 7485,
   "score_after": 7485,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:c02bb6022a51a30a76336b31fcda03f633b458bfd880fd347c2b39f05c262624"
+ },
+ {
+  "function": "func_8001695C",
+  "text": "Can't get closer in this session. Structured rewrite scored 9695 vs saved best 6164 (m2c goto form). Target is 331 insns vs my 273: target duplicates call sequences per switch arm (9x applyToSpritesInGroup, each arm has its own loop). Next step: restore saved_best and write each m&0xF00 arm as its own full do-while loop (no shared fn pointer) in target branch order.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594334.154199,
+  "score_before": 9362,
+  "score_after": 9362,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9e33fa3b0af9cb90a3db3d924168d1d20d96c9a1dfba58966c22138696285ba5"
  },
  {
   "function": "func_8002E8C0",
@@ -10204,6 +10270,14 @@
   "score_after": 20946
  },
  {
+  "function": "func_801243B0_raw_slot_01",
+  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595899.683198,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
   "function": "func_80133828",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
   "by": "claude-sonnet-10",
@@ -10261,63 +10335,6 @@
   "score_after": 7485
  },
  {
-  "function": "func_80123C40_raw_slot_01",
-  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480677.81682,
-  "score_before": 9207,
-  "score_after": 7214
- },
- {
-  "function": "func_80123C40_raw_slot_01",
-  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796486018.2363038,
-  "score_before": 8248,
-  "score_after": 6510
- },
- {
-  "function": "func_801243B0_raw_slot_01",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593233.8545,
-  "score_before": 9721,
-  "score_after": 9721
- },
- {
-  "function": "func_801243B0_raw_slot_01",
-  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595899.683198,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
-  "function": "func_8000141C",
-  "text": "Profile probe: this saved C scores 5256 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 6854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480528.567117,
-  "score_before": 6854,
-  "score_after": 5256
- },
- {
-  "function": "func_8000141C",
-  "text": "Profile probe: this saved C scores 4976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (843 functions of this project were built with it), 6714 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796484845.624691,
-  "score_before": 6714,
-  "score_after": 4976
- },
- {
-  "function": "func_8001695C",
-  "text": "Can't get closer in this session. Structured rewrite scored 9695 vs saved best 6164 (m2c goto form). Target is 331 insns vs my 273: target duplicates call sequences per switch arm (9x applyToSpritesInGroup, each arm has its own loop). Next step: restore saved_best and write each m&0xF00 arm as its own full do-while loop (no shared fn pointer) in target branch order.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594334.154199,
-  "score_before": 9362,
-  "score_after": 9362,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9e33fa3b0af9cb90a3db3d924168d1d20d96c9a1dfba58966c22138696285ba5"
- },
- {
   "function": "func_8001695C",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. Best stays 6164 (saved_best). Next step: write each m8&0xF00 arm as its own full do-while loop, with no shared function pointer, in target branch order.",
   "by": "claude-sonnet-10",
@@ -10326,21 +10343,12 @@
   "score_after": 6164
  },
  {
-  "function": "func_8002E404",
-  "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480561.4710982,
-  "score_before": 7035,
-  "score_after": 5380
- },
- {
-  "function": "func_8002E404",
-  "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594210.260004,
-  "score_before": 5825,
-  "score_after": 5825,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-6: boundary (start 16 bytes late; real entry 0x80121D9C sets 25.6f in $f2). Confirmed from sched1 dump: the uninit stores have priority 1 vs the targets 3, which only the cut-off mtc1 gives. 6! store-order grid all 145; volatile worse. Skipped.",
+  "by": "manual-51e4291c7b984d1b",
+  "created_at": 1796598431.873396,
+  "score_before": 165,
+  "score_after": 165
  },
  {
   "function": "func_8002E404",
@@ -10349,6 +10357,15 @@
   "created_at": 1796600699.000293,
   "score_before": 1020,
   "score_after": 20,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Matched 20->0 (opus-rip-10): sv hoisted to function scope shared by both loops (global pseudo, untied from andi output -> mfc1 $a1) plus su <<= 16 in place (both trunc insns non-birthing in sched1 adjust_priority, so u chain stays first). Either edit alone: 1530 / 810.",
+  "by": "manual-769af0d5b0444a52",
+  "created_at": 1796601363.526778,
+  "score_before": 20,
+  "score_after": 0,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  }
 ]
