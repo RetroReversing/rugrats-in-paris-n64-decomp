@@ -11810,6 +11810,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "201292:2147681868": {
+   "vram": 2147681868,
+   "function": "loadResourceEntry",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -12482,7 +12496,8 @@
   "local_source_1129576400480": "common_local_source_1129576400480.h",
   "local_source_1129576399715": "common_local_source_1129576399715.h",
   "local_source_1129576399700": "common_local_source_1129576399700.h",
-  "local_source_1129576399721": "common_local_source_1129576399721.h"
+  "local_source_1129576399721": "common_local_source_1129576399721.h",
+  "local_source_1129576399821": "common_local_source_1129576399821.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -17342,8 +17357,8 @@
   },
   "loadResourceEntry": {
    "vram": 2147681868,
-   "best_score": 737,
-   "best_by": ""
+   "matched_by": "manual-8ba1e1d4fe424461",
+   "readable": false
   },
   "loadSecondaryResourceEntry": {
    "vram": 2147682272,
