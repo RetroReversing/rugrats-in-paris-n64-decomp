@@ -8940,14 +8940,6 @@
   "score_after": 10373
  },
  {
-  "function": "func_8002E404",
-  "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480561.4710982,
-  "score_before": 7035,
-  "score_after": 5380
- },
- {
   "function": "func_80122838",
   "text": "Profile probe: this saved C scores 6202 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9875,15 +9867,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
  },
  {
-  "function": "func_8002E404",
-  "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594210.260004,
-  "score_before": 5825,
-  "score_after": 5825,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
- },
- {
   "function": "func_80129B30",
   "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
   "by": "claude-sonnet-10",
@@ -10341,5 +10324,31 @@
   "created_at": 1796596025.571606,
   "score_before": 6164,
   "score_after": 6164
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480561.4710982,
+  "score_before": 7035,
+  "score_after": 5380
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594210.260004,
+  "score_before": 5825,
+  "score_after": 5825,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Hand-off of func_8002E404: best 20 (4 differing rows) in /tmp/dd-opus-rip-6/best20.c.\n\nRemaining rows (marker | target | candidate):\n  r | mfc1 $a1, $f0 | mfc1 $v0, $f0\n  r | andi $v0, $a1, 0xffff | andi $v0, $v0, 0xffff\n  r | mfc1 $a1, $f0 | mfc1 $v0, $f0\n  r | andi $v0, $a1, 0xffff | andi $v0, $v0, 0xffff\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a1 (4 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - su <<= 16 folded into (su << 16) at the read: 810->90\n  - dropped Obj *obj = objIn (param renamed): 90->20\n  - sv as s16/u16/u32, (u16)sv, sv & 0xFFFF in assignment, sv &= 0xFFFF: 20 or 1570-2205\n  - grid over all loop-body statement orders (both permutations): 20\n  - sv at function scope (shared by both loops): gets a1 but u/v float regs swap: 1530\n  - pure expression ((s32)u<<16)|((s32)v&0xFFFF): 740; w temp, if(sv){}, float locals at function scope: 20/160\n  - profiles: -O2 no -g 1080, -fno-expensive-optimizations 160, mips2 1300\n\nFindings:\nOnly rows left: in both loops target mfc1 $a1 for (s32)v, andi $v0,$a1; ours ties sv to the andi output (local-alloc combine_regs needs sv block-local with reg_n_deaths==1). Making sv non-local by a second set breaks sched1 birthing_insn_p (reg_n_sets==1) and swaps the u/v float registers. Need a shape where sv is untied but set once. Families compound_op_into_use and param_init_copy_drop (decomp-repair#2703) reproduce 810->20.",
+  "by": "manual-51e4291c7b984d1b",
+  "created_at": 1796600699.000293,
+  "score_before": 1020,
+  "score_after": 20,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  }
 ]
