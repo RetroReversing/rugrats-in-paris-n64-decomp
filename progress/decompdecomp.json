@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796585963.0970838,
- "revision": 4720,
+ "saved_at": 1796586086.259142,
+ "revision": 4721,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -11696,8 +11696,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "93100:2147573676": {
    "vram": 2147573676,
@@ -11710,8 +11709,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "95160:2147575736": {
    "function": "func_800167B8",
@@ -11724,8 +11722,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "63136:2147543712": {
    "vram": 2147543712,
@@ -11738,8 +11735,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "134672:2147615248": {
    "vram": 2147615248,
@@ -11752,8 +11748,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "553268:2148670500": {
    "vram": 2148670500,
@@ -11766,8 +11761,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "172128:2147652704": {
    "vram": 2147652704,
@@ -11780,8 +11774,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "169340:2147649916": {
    "vram": 2147649916,
@@ -11794,8 +11787,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "173056:2147653632": {
    "vram": 2147653632,
@@ -11808,8 +11800,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "201292:2147681868": {
    "vram": 2147681868,
@@ -11822,8 +11813,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "572596:2148675604": {
    "vram": 2148675604,
@@ -11836,8 +11826,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "146640:2147627216": {
    "vram": 2147627216,
@@ -11850,8 +11839,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "39116:2147519692": {
    "vram": 2147519692,
@@ -11864,21 +11852,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
-  },
-  "661296:2148664304": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "func_80138A90",
-   "vram": 2148664304
+   ]
   },
   "346476:2147827052": {
    "vram": 2147827052,
@@ -11890,8 +11864,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "346136:2147826712": {
    "vram": 2147826712,
@@ -11903,8 +11876,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "543456:2148669296": {
    "vram": 2148669296,
@@ -11917,8 +11889,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "139732:2147620308": {
    "vram": 2147620308,
@@ -11931,8 +11902,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "582012:2148685020": {
    "vram": 2148685020,
@@ -11945,8 +11915,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "148712:2147629288": {
    "vram": 2147629288,
@@ -11959,8 +11928,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "79596:2147560172": {
    "vram": 2147560172,
@@ -11973,8 +11941,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "144492:2147625068": {
    "vram": 2147625068,
@@ -11987,8 +11954,7 @@
     "-mfp32",
     "-O2",
     "-Wa,-mips1"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -12055,6 +12021,7 @@
   "local_source_1129576398972": "common_local_source_1129576398972.h",
   "local_source_1129576398973": "common_local_source_1129576398973.h",
   "local_source_1129576398974": "common_local_source_1129576398974.h",
+  "local_source_1129576398975": "common_local_source_1129576398975.h",
   "local_source_1129576398976": "common_local_source_1129576398976.h",
   "local_source_1129576398981": "common_local_source_1129576398981.h",
   "local_source_1129576398982": "common_local_source_1129576398982.h",
@@ -12119,6 +12086,7 @@
   "local_source_1129576399101": "common_local_source_1129576399101.h",
   "local_source_1129576399102": "common_local_source_1129576399102.h",
   "local_source_1129576399103": "common_local_source_1129576399103.h",
+  "local_source_1129576399104": "common_local_source_1129576399104.h",
   "local_source_1129576399105": "common_local_source_1129576399105.h",
   "local_source_1129576399106": "common_local_source_1129576399106.h",
   "local_source_1129576399108": "common_local_source_1129576399108.h",
@@ -12162,6 +12130,7 @@
   "local_source_1129576399175": "common_local_source_1129576399175.h",
   "local_source_1129576399176": "common_local_source_1129576399176.h",
   "local_source_1129576399177": "common_local_source_1129576399177.h",
+  "local_source_1129576399179": "common_local_source_1129576399179.h",
   "local_source_1129576399180": "common_local_source_1129576399180.h",
   "local_source_1129576399181": "common_local_source_1129576399181.h",
   "local_source_1129576399189": "common_local_source_1129576399189.h",
@@ -12183,6 +12152,7 @@
   "local_source_1129576399219": "common_local_source_1129576399219.h",
   "local_source_1129576399220": "common_local_source_1129576399220.h",
   "local_source_1129576399221": "common_local_source_1129576399221.h",
+  "local_source_1129576399222": "common_local_source_1129576399222.h",
   "local_source_1129576399226": "common_local_source_1129576399226.h",
   "local_source_1129576399227": "common_local_source_1129576399227.h",
   "local_source_1129576399230": "common_local_source_1129576399230.h",
@@ -12284,6 +12254,7 @@
   "local_source_1129576399404": "common_local_source_1129576399404.h",
   "local_source_1129576399405": "common_local_source_1129576399405.h",
   "local_source_1129576399406": "common_local_source_1129576399406.h",
+  "local_source_1129576399407": "common_local_source_1129576399407.h",
   "local_source_1129576399408": "common_local_source_1129576399408.h",
   "local_source_1129576399409": "common_local_source_1129576399409.h",
   "local_source_1129576399410": "common_local_source_1129576399410.h",
@@ -12306,6 +12277,7 @@
   "local_source_1129576399435": "common_local_source_1129576399435.h",
   "local_source_1129576399436": "common_local_source_1129576399436.h",
   "local_source_1129576399446": "common_local_source_1129576399446.h",
+  "local_source_1129576399448": "common_local_source_1129576399448.h",
   "local_source_1129576399449": "common_local_source_1129576399449.h",
   "local_source_1129576399453": "common_local_source_1129576399453.h",
   "local_source_1129576399454": "common_local_source_1129576399454.h",
@@ -12327,6 +12299,7 @@
   "local_source_1129576399480": "common_local_source_1129576399480.h",
   "local_source_1129576399481": "common_local_source_1129576399481.h",
   "local_source_1129576399482": "common_local_source_1129576399482.h",
+  "local_source_1129576399483": "common_local_source_1129576399483.h",
   "local_source_1129576399484": "common_local_source_1129576399484.h",
   "local_source_1129576399485": "common_local_source_1129576399485.h",
   "local_source_1129576399486": "common_local_source_1129576399486.h",
@@ -12336,11 +12309,13 @@
   "local_source_1129576399491": "common_local_source_1129576399491.h",
   "local_source_1129576399492": "common_local_source_1129576399492.h",
   "local_source_1129576399493": "common_local_source_1129576399493.h",
+  "local_source_1129576399494": "common_local_source_1129576399494.h",
   "local_source_1129576399495": "common_local_source_1129576399495.h",
   "local_source_1129576399496": "common_local_source_1129576399496.h",
   "local_source_1129576399497": "common_local_source_1129576399497.h",
   "local_source_1129576399499": "common_local_source_1129576399499.h",
   "local_source_1129576399500": "common_local_source_1129576399500.h",
+  "local_source_1129576399501": "common_local_source_1129576399501.h",
   "local_source_1129576399502": "common_local_source_1129576399502.h",
   "local_source_1129576399503": "common_local_source_1129576399503.h",
   "local_source_1129576399505": "common_local_source_1129576399505.h",
@@ -12449,6 +12424,7 @@
   "local_source_1129576399696": "common_local_source_1129576399696.h",
   "local_source_1129576399697": "common_local_source_1129576399697.h",
   "local_source_1129576399699": "common_local_source_1129576399699.h",
+  "local_source_1129576399700": "common_local_source_1129576399700.h",
   "local_source_1129576399701": "common_local_source_1129576399701.h",
   "local_source_1129576399702": "common_local_source_1129576399702.h",
   "local_source_1129576399703": "common_local_source_1129576399703.h",
@@ -12461,8 +12437,10 @@
   "local_source_1129576399711": "common_local_source_1129576399711.h",
   "local_source_1129576399712": "common_local_source_1129576399712.h",
   "local_source_1129576399713": "common_local_source_1129576399713.h",
+  "local_source_1129576399715": "common_local_source_1129576399715.h",
   "local_source_1129576399718": "common_local_source_1129576399718.h",
   "local_source_1129576399720": "common_local_source_1129576399720.h",
+  "local_source_1129576399721": "common_local_source_1129576399721.h",
   "local_source_1129576399722": "common_local_source_1129576399722.h",
   "local_source_1129576399723": "common_local_source_1129576399723.h",
   "local_source_1129576399724": "common_local_source_1129576399724.h",
@@ -12531,6 +12509,7 @@
   "local_source_1129576399813": "common_local_source_1129576399813.h",
   "local_source_1129576399815": "common_local_source_1129576399815.h",
   "local_source_1129576399816": "common_local_source_1129576399816.h",
+  "local_source_1129576399821": "common_local_source_1129576399821.h",
   "local_source_1129576399823": "common_local_source_1129576399823.h",
   "local_source_1129576399825": "common_local_source_1129576399825.h",
   "local_source_1129576399826": "common_local_source_1129576399826.h",
@@ -12549,6 +12528,8 @@
   "local_source_1129576400167": "common_local_source_1129576400167.h",
   "local_source_1129576400303": "common_local_source_1129576400303.h",
   "local_source_1129576400307": "common_local_source_1129576400307.h",
+  "local_source_1129576400309": "common_local_source_1129576400309.h",
+  "local_source_1129576400311": "common_local_source_1129576400311.h",
   "local_source_1129576400320": "common_local_source_1129576400320.h",
   "local_source_1129576400321": "common_local_source_1129576400321.h",
   "local_source_1129576400322": "common_local_source_1129576400322.h",
@@ -12557,6 +12538,7 @@
   "local_source_1129576400346": "common_local_source_1129576400346.h",
   "local_source_1129576400348": "common_local_source_1129576400348.h",
   "local_source_1129576400352": "common_local_source_1129576400352.h",
+  "local_source_1129576400354": "common_local_source_1129576400354.h",
   "local_source_1129576400355": "common_local_source_1129576400355.h",
   "local_source_1129576400359": "common_local_source_1129576400359.h",
   "local_source_1129576400362": "common_local_source_1129576400362.h",
@@ -12623,7 +12605,10 @@
   "local_source_1129576400474": "common_local_source_1129576400474.h",
   "local_source_1129576400475": "common_local_source_1129576400475.h",
   "local_source_1129576400479": "common_local_source_1129576400479.h",
+  "local_source_1129576400480": "common_local_source_1129576400480.h",
   "local_source_1129576400492": "common_local_source_1129576400492.h",
+  "local_source_1129576400540": "common_local_source_1129576400540.h",
+  "local_source_1129576400543": "common_local_source_1129576400543.h",
   "local_source_1129576400544": "common_local_source_1129576400544.h",
   "local_source_1129576400553": "common_local_source_1129576400553.h",
   "local_source_1129576400554": "common_local_source_1129576400554.h",
@@ -12649,32 +12634,11 @@
   "local_source_1129576400616": "common_local_source_1129576400616.h",
   "local_source_1129576400625": "common_local_source_1129576400625.h",
   "local_source_1129576400626": "common_local_source_1129576400626.h",
+  "local_source_1129576400633": "common_local_source_1129576400633.h",
   "local_source_1129576400641": "common_local_source_1129576400641.h",
   "local_source_1129576400644": "common_local_source_1129576400644.h",
   "local_source_1129576400651": "common_local_source_1129576400651.h",
-  "local_source_1129576400660": "common_local_source_1129576400660.h",
-  "local_source_1129576400540": "common_local_source_1129576400540.h",
-  "local_source_1129576399222": "common_local_source_1129576399222.h",
-  "main": "common_main.h",
-  "local_source_1129576399104": "common_local_source_1129576399104.h",
-  "local_source_1129576399407": "common_local_source_1129576399407.h",
-  "local_source_1129576400480": "common_local_source_1129576400480.h",
-  "local_source_1129576399715": "common_local_source_1129576399715.h",
-  "local_source_1129576399700": "common_local_source_1129576399700.h",
-  "local_source_1129576399721": "common_local_source_1129576399721.h",
-  "local_source_1129576399821": "common_local_source_1129576399821.h",
-  "local_source_1129576400543": "common_local_source_1129576400543.h",
-  "local_source_1129576399494": "common_local_source_1129576399494.h",
-  "local_source_1129576398975": "common_local_source_1129576398975.h",
-  "raw_slot_10_00": "common_raw_slot_10_00.h",
-  "local_source_1129576400311": "common_local_source_1129576400311.h",
-  "local_source_1129576400309": "common_local_source_1129576400309.h",
-  "local_source_1129576400633": "common_local_source_1129576400633.h",
-  "local_source_1129576399448": "common_local_source_1129576399448.h",
-  "local_source_1129576400354": "common_local_source_1129576400354.h",
-  "local_source_1129576399501": "common_local_source_1129576399501.h",
-  "local_source_1129576399179": "common_local_source_1129576399179.h",
-  "local_source_1129576399483": "common_local_source_1129576399483.h"
+  "local_source_1129576400660": "common_local_source_1129576400660.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -20004,8 +19968,8 @@
   },
   "func_80120938_raw_slot_08": {
    "vram": 2148665656,
-   "best_score": 635,
-   "best_by": "autopilot"
+   "best_score": 225,
+   "best_by": "manual-c36f87c2027445f9"
   },
   "checkWaypointProximity": {
    "vram": 2148665788,
@@ -20074,8 +20038,8 @@
   },
   "func_801213C8": {
    "vram": 2148668360,
-   "best_score": 1660,
-   "best_by": "autopilot"
+   "best_score": 1170,
+   "best_by": "manual-b5ea02807450443c"
   },
   "setRotationXMtx": {
    "vram": 2148668380,
@@ -20730,6 +20694,7 @@
   "rebuildCounterSprite": "local_source_1129576398972",
   "delaySpriteLayer": "local_source_1129576398973",
   "resetWorkBuffers": "local_source_1129576398974",
+  "func_80008CCC": "local_source_1129576398975",
   "spawnTitleMeter": "local_source_1129576398976",
   "stepTitleMeters": "local_source_1129576398981",
   "runTitleScreen": "local_source_1129576398982",
@@ -20794,6 +20759,7 @@
   "runMenuLoop": "local_source_1129576399101",
   "setSpriteLayerFromStored": "local_source_1129576399102",
   "setSpriteLayerOffsetDown": "local_source_1129576399103",
+  "func_8000EAA0": "local_source_1129576399104",
   "returnToMainMenu": "local_source_1129576399105",
   "runMenuIntro": "local_source_1129576399106",
   "updatePagedMenu": "local_source_1129576399108",
@@ -20837,6 +20803,7 @@
   "setRootMenu": "local_source_1129576399175",
   "updateMenuSpriteSelection": "local_source_1129576399176",
   "refreshReadyPanels": "local_source_1129576399177",
+  "func_80012AEC": "local_source_1129576399179",
   "initMenuWidgets": "local_source_1129576399180",
   "refreshMenuSlots": "local_source_1129576399181",
   "placePlayerCursor": "local_source_1129576399189",
@@ -20858,6 +20825,7 @@
   "hasFlaggedSprite": "local_source_1129576399219",
   "updateMenuItemSlide": "local_source_1129576399220",
   "slideSpritesMatchingTask": "local_source_1129576399221",
+  "func_80015FAC": "local_source_1129576399222",
   "settleSpriteFall": "local_source_1129576399226",
   "settleSpritesMatchingTask": "local_source_1129576399227",
   "transformBoxAabb": "local_source_1129576399230",
@@ -20959,6 +20927,7 @@
   "applyToScriptNodesById": "local_source_1129576399404",
   "applyToScriptNodesInGroup": "local_source_1129576399405",
   "stepScriptNodes": "local_source_1129576399406",
+  "func_80020210": "local_source_1129576399407",
   "updateEffectList": "local_source_1129576399408",
   "runScriptNodeCallbacks": "local_source_1129576399409",
   "runScriptFrameLoop": "local_source_1129576399410",
@@ -20981,6 +20950,7 @@
   "updateEntryVisibility": "local_source_1129576399435",
   "releaseSlotHandle": "local_source_1129576399436",
   "drawObjectList": "local_source_1129576399446",
+  "func_800215D4": "local_source_1129576399448",
   "drainPendingObjects": "local_source_1129576399449",
   "insertSortedByKey": "local_source_1129576399453",
   "insertNodeByKey": "local_source_1129576399454",
@@ -21002,6 +20972,7 @@
   "setRollMtx": "local_source_1129576399480",
   "buildEulerMatrix": "local_source_1129576399481",
   "buildEulerMatrixReversed": "local_source_1129576399482",
+  "multiplyMtx4": "local_source_1129576399483",
   "transformVec3ByMtx": "local_source_1129576399484",
   "transformVec4ByMatrix": "local_source_1129576399485",
   "transformPointByMtx": "local_source_1129576399486",
@@ -21012,11 +20983,13 @@
   "mtxTranspose": "local_source_1129576399491",
   "invertRigidMtxF": "local_source_1129576399492",
   "buildLookAtMatrix": "local_source_1129576399493",
+  "func_800230D0": "local_source_1129576399494",
   "matrixToQuaternion": "local_source_1129576399495",
   "quatToMatrix": "local_source_1129576399496",
   "eulerToQuat": "local_source_1129576399497",
   "addVec4": "local_source_1129576399499",
   "subVec4": "local_source_1129576399500",
+  "func_800238E8": "local_source_1129576399501",
   "quatLerpShortPath": "local_source_1129576399502",
   "quatSlerp": "local_source_1129576399503",
   "addToFloatArray": "local_source_1129576399505",
@@ -21125,6 +21098,7 @@
   "startPadReadData": "local_source_1129576399696",
   "readControllerInput": "local_source_1129576399697",
   "deleteMemCardFile": "local_source_1129576399699",
+  "isPakPlugged": "local_source_1129576399700",
   "findMemCardFile": "local_source_1129576399701",
   "pfsGetFileStates": "local_source_1129576399702",
   "initMemCardPak": "local_source_1129576399703",
@@ -21137,8 +21111,10 @@
   "updateStickInput": "local_source_1129576399711",
   "handleDecimalResourceEntry": "local_source_1129576399712",
   "queueTextureRequestEntry": "local_source_1129576399713",
+  "func_80029460": "local_source_1129576399715",
   "loadResourceSet": "local_source_1129576399718",
   "relocateNodeTree": "local_source_1129576399720",
+  "func_80029800": "local_source_1129576399721",
   "func_800298F0": "local_source_1129576399722",
   "loadResourceTable": "local_source_1129576399723",
   "stepTransformIndex": "local_source_1129576399724",
@@ -21207,6 +21183,7 @@
   "queuePendingFree": "local_source_1129576399813",
   "acquireHeaderResources": "local_source_1129576399815",
   "acquireSecondaryResources": "local_source_1129576399816",
+  "loadResourceEntry": "local_source_1129576399821",
   "lzssDecompress": "local_source_1129576399823",
   "buildChunkDisplayList": "local_source_1129576399825",
   "pack4bppInPlace": "local_source_1129576399826",
@@ -21223,6 +21200,8 @@
   "sqrtFloat": "local_source_1129576400167",
   "parseDecimalInt": "local_source_1129576400303",
   "beginTextBuffer": "local_source_1129576400307",
+  "func_80053C18": "local_source_1129576400309",
+  "func_80053D6C": "local_source_1129576400311",
   "sqrt": "local_source_1129576400320",
   "strcpy": "local_source_1129576400321",
   "strncmp": "local_source_1129576400322",
@@ -21259,6 +21238,7 @@
   "setRotationYMtx": "local_source_1129576400460",
   "freeAllDebrisSlots": "local_source_1129576400625",
   "spawnLinkedEffect": "local_source_1129576400428",
+  "func_8011BE40": "local_source_1129576400633",
   "spawnSplashAndFree": "local_source_1129576400409",
   "freeAttachedDebris": "local_source_1129576400576",
   "spawnSparkDropEffect": "local_source_1129576400472",
@@ -21273,6 +21253,7 @@
   "spawnSparksAtJoint17": "local_source_1129576400436",
   "refreshCounterDisplay": "local_source_1129576400412",
   "updateObjFrame": "local_source_1129576400479",
+  "func_8011E494": "local_source_1129576400480",
   "spawnJointSparkVolleys": "local_source_1129576400437",
   "tiltObjectDown": "local_source_1129576400581",
   "freeObjectDebris": "local_source_1129576400403",
@@ -21291,9 +21272,11 @@
   "updateObjTransform": "local_source_1129576400414",
   "updateCounterSprite": "local_source_1129576400451",
   "resetCdSpriteGroup": "local_source_1129576400374",
+  "func_80122F84": "local_source_1129576400540",
   "initDebrisOwner": "local_source_1129576400375",
   "setMenuCounterFromSlots": "local_source_1129576400452",
   "initMenuSprites": "local_source_1129576400453",
+  "func_80123014": "local_source_1129576400543",
   "predictActorXZ": "local_source_1129576400544",
   "initDebrisModel": "local_source_1129576400454",
   "bounceActorInBox": "local_source_1129576400377",
@@ -21307,6 +21290,7 @@
   "spawnProjectile": "local_source_1129576400611",
   "spawnDebrisPiece": "local_source_1129576400352",
   "freeActorDebris": "local_source_1129576400553",
+  "func_801254DC": "local_source_1129576400354",
   "spawnPositionedEffect": "local_source_1129576400355",
   "noopCallback130794": "local_source_1129576400614",
   "freeEffectItems": "local_source_1129576400554",
@@ -44853,6 +44837,11 @@
    "source": "match"
   },
   {
+   "address": 2147846188,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147846216,
    "type": "s32",
    "source": "match"
@@ -45808,6 +45797,11 @@
    "source": "match"
   },
   {
+   "address": 2147884118,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147884272,
    "type": "u8[]",
    "source": "match"
@@ -45908,6 +45902,11 @@
    "source": "match"
   },
   {
+   "address": 2147892288,
+   "type": "Pop",
+   "source": "match"
+  },
+  {
    "address": 2147892316,
    "type": "TitleMeter",
    "source": "match"
@@ -45954,6 +45953,21 @@
   },
   {
    "address": 2147902144,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147902192,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147902216,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147902224,
    "type": "f64",
    "source": "match"
   },
@@ -47239,7 +47253,12 @@
   },
   {
    "address": 2148029840,
-   "type": "s32",
+   "type": "char *",
+   "source": "match"
+  },
+  {
+   "address": 2148029844,
+   "type": "s8",
    "source": "match"
   },
   {
@@ -47349,7 +47368,7 @@
   },
   {
    "address": 2148133160,
-   "type": "s32",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -47394,7 +47413,7 @@
   },
   {
    "address": 2148256632,
-   "type": "M2C_UNK *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -47405,6 +47424,11 @@
   {
    "address": 2148256640,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148256642,
+   "type": "u16",
    "source": "match"
   },
   {
@@ -47604,7 +47628,22 @@
   },
   {
    "address": 2148264784,
-   "type": "M2C_UNK",
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148264788,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148264792,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148264796,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -48089,7 +48128,7 @@
   },
   {
    "address": 2148273532,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -48199,7 +48238,7 @@
   },
   {
    "address": 2148277824,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -48609,7 +48648,7 @@
   },
   {
    "address": 2148646184,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -48784,7 +48823,7 @@
   },
   {
    "address": 2148646664,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -49099,7 +49138,7 @@
   },
   {
    "address": 2148661272,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -49149,7 +49188,7 @@
   },
   {
    "address": 2148661608,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -49183,8 +49222,13 @@
    "source": "match"
   },
   {
+   "address": 2148662156,
+   "type": "Rec[]",
+   "source": "match"
+  },
+  {
    "address": 2148662176,
-   "type": "M2C_UNK",
+   "type": "Rec[]",
    "source": "match"
   },
   {
@@ -49239,7 +49283,7 @@
   },
   {
    "address": 2148662568,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -49254,12 +49298,12 @@
   },
   {
    "address": 2148662597,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
    "address": 2148662600,
-   "type": "M2C_UNK",
+   "type": "u32",
    "source": "match"
   },
   {
