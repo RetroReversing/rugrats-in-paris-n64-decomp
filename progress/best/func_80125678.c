@@ -110,8 +110,8 @@ void func_80125678(void) {
             M2C_FIELD(temp_s1, s32 *, 0x194) = 4;
             M2C_FIELD(temp_s1, M2C_UNK **, 0x198) = var_s2;
             M2C_FIELD(temp_s1, s32 *, 0x19C) = 0;
-            M2C_FIELD(temp_s1, f32 *, 0x6C) = 128.0f;
             M2C_FIELD(temp_s1, f32 *, 0x68) = (f32) M2C_FIELD(temp_s7, f32 *, 8);
+    M2C_FIELD(temp_s1, f32 *, 0x6C) = 128.0f;
             M2C_FIELD(temp_s1, f32 *, 0x1AC) = 0.0f;
             M2C_FIELD(temp_s1, f32 *, 0x1B4) = 25.6f;
             M2C_FIELD(temp_s1, f32 *, 0x1B8) = 102.4f;
@@ -125,8 +125,8 @@ void func_80125678(void) {
             M2C_FIELD(temp_s1, f32 *, 0xA4) = (f32) randomRange(0x500, 0x800);
             M2C_FIELD(temp_s1, f32 *, 0xA8) = (f32) randomSymmetric(0x500);
             M2C_FIELD(temp_s1, s32 *, 0x1E8) = 1;
-            M2C_FIELD(temp_v0_2, f32 *, 0xA8) = 7.68f;
             M2C_FIELD(temp_v0_2, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x68) + 32.0f + (M2C_FIELD(temp_s1, f32 *, 0x6C) / 3.0f));
+    M2C_FIELD(temp_v0_2, f32 *, 0xA8) = 7.68f;
             temp_t0 = sp2AC + 1;
             sp2AC = temp_t0;
             M2C_FIELD(temp_v0_2, f32 *, 0xAC) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x70) + 32.0f + (M2C_FIELD(temp_s1, f32 *, 0x6C) / 3.0f));
@@ -226,8 +226,8 @@ block_25:
                     M2C_FIELD(temp_s4, s8 *, 0x10E) = (s8) ((s32) (MULT_HI(temp_lo_2, sp2B4) + temp_lo_2) >> 7);
                     temp_lo_3 = M2C_FIELD(temp_s4, u8 *, 0x113) * sp29A;
                     M2C_FIELD(temp_s4, s8 *, 0x10F) = (s8) ((s32) (MULT_HI(temp_lo_3, sp2B4) + temp_lo_3) >> 7);
-                    M2C_FIELD(temp_s6, f32 *, 0xA8) = 7.68f;
                     M2C_FIELD(temp_s6, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s1_2, f32 *, 0x68) + 32.0f + (M2C_FIELD(temp_s1_2, f32 *, 0x6C) / 3.0f));
+    M2C_FIELD(temp_s6, f32 *, 0xA8) = 7.68f;
                     M2C_FIELD(temp_s6, f32 *, 0xAC) = (f32) (M2C_FIELD(temp_s1_2, f32 *, 0x70) + 32.0f + (M2C_FIELD(temp_s1_2, f32 *, 0x6C) / 3.0f));
                     M2C_FIELD(temp_s6, s8 *, 0x10C) = sampleLightLevel((s32) (temp_s6 + 0xA4), 0, 0x40);
                 }

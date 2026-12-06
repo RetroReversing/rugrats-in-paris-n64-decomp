@@ -99,6 +99,7 @@ void func_80111FB0(void) {
     *M2C_FIELD(gCurrentTask, s32 **, 0x24) = temp_s1;
     M2C_FIELD(temp_s1, s32 *, 0x194) = 4;
     M2C_FIELD(temp_s1, M2C_UNK **, 0x198) = &sp88;
+    M2C_FIELD(temp_s1, f32 *, 0x78) = (f32) M2C_FIELD(temp_s3, f32 *, 0x78);
     M2C_FIELD(temp_s1, s32 *, 0x19C) = 0;
     M2C_FIELD(temp_s1, f32 *, 0x68) = (f32) M2C_FIELD(temp_s3, f32 *, 0x68);
     M2C_FIELD(temp_s1, f32 *, 0x6C) = (f32) M2C_FIELD(temp_s3, f32 *, 0x6C);
@@ -109,7 +110,6 @@ void func_80111FB0(void) {
     M2C_FIELD(temp_s1, f32 *, 0x1B4) = 256.0f;
     M2C_FIELD(temp_s1, f32 *, 0x1B8) = 2816.0f;
     M2C_FIELD(temp_s1, f32 *, 0x1BC) = 1152.0f;
-    M2C_FIELD(temp_s1, f32 *, 0x78) = (f32) M2C_FIELD(temp_s3, f32 *, 0x78);
     copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14);
     var_s0 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
     var_fs1 = 0.0f;

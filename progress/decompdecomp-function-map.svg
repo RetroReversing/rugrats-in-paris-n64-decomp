@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
-<title id="title">1,523 / 1,578 functions matched (96.5%)</title>
+<title id="title">1,530 / 1,578 functions matched (97.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="390" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,523 / 1,578 functions matched (96.5%)</text>
+<text x="20" y="59" font-size="16">1,530 / 1,578 functions matched (97.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="772.117" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="775.665" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,523</text>
+<text x="36" y="118" font-size="13">Matched: 1,530</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 52</text>
+<text x="236" y="118" font-size="13">Attempt: 45</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 3</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -449,8 +449,8 @@
 <g><title>runPickupRespawnLoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>spawnPanelSprites: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnPanelSprites: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startSfxCueFromTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -1139,8 +1139,8 @@
 <g><title>func_80015FAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016150: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80016150: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSpriteGroupStepTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -2861,8 +2861,8 @@
 <g><title>func_8002EDF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002F278: {&#x27;attempt&#x27;: 1}</title>
-<rect x="700.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8002F278: {&#x27;matched&#x27;: 1}</title>
+<rect x="700.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gfxSetRenderMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -4754,8 +4754,8 @@
 <g><title>func_80121D04: {&#x27;attempt&#x27;: 1}</title>
 <rect x="600.000" y="350" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80121D48_raw_slot_04: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80121D48_raw_slot_04: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80111FB0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="620.000" y="350" width="8.000" height="8" fill="#bf8700"/>
@@ -4835,14 +4835,14 @@
 <g><title>spawnIdleDebrisEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80122838: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80122838: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateObjTransform: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80122A68_raw_slot_00: {&#x27;attempt&#x27;: 1}</title>
-<rect x="100.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80122A68_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
+<rect x="100.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80133828: {&#x27;attempt&#x27;: 1}</title>
 <rect x="110.000" y="360" width="8.000" height="8" fill="#bf8700"/>
@@ -4991,8 +4991,8 @@
 <g><title>func_8012694C: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80126C58: {&#x27;attempt&#x27;: 1}</title>
-<rect x="600.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80126C58: {&#x27;matched&#x27;: 1}</title>
+<rect x="600.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runTripleSpriteSequence: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="360" width="8.000" height="8" fill="#238636"/>

@@ -1,3 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,54 +15,50 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 allocZeroedChunk();
-void transformAabbCorners();
-void collectOverlapSlots();
-void spawnGroundPuffs(void *, f32, u16, u16); /* matched callee */
-s32 aabbOverlaps();
-void initTrackTiming();
-void spawnObjSlotAlt3(void *, f32, s32); /* matched callee */
-void integrateObjMotion();
-void scaleObjectAxes();
-void copyOrBuildMtx();
-void * newModelInstance();
+s32 aabbOverlaps(void *, void *); /* matched callee */
+s32 allocZeroedChunk(void); /* matched callee */
+void applyEntityTracks(void *); /* matched callee */
+void collectOverlapSlots(void *, s32); /* matched callee */
+void computePointLighting(void *, u8 *); /* matched callee */
+void copyOrBuildMtx(s32, void *, void *); /* matched callee */
+void endCurrentTask(void); /* matched callee */
+void initTrackTiming(void *, s32, s32, s32, s32, s32); /* matched callee */
+void integrateObjMotion(void *); /* matched callee */
+void * newModelInstance(s32 *, s32, s32, s32); /* matched callee */
+u32 randomIndex(s32); /* matched callee */
+s32 randomRange(s32, s32); /* matched callee */
+s32 randomSymmetric(s32); /* matched callee */
+s32 sampleLightLevel(s32, s32, s32); /* matched callee */
+void scaleObjectAxes(void *); /* matched callee */
+void segmentHitsEntity(void *, s32 *, void *, s32, s32); /* matched callee */
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
-void randomIndex();
-s32 randomSymmetric();
-s32 randomRange();
-s32 sampleLightLevel();
-void waitFrames();
-void endCurrentTask();
-s32 setSfxVolumeByDistance();
-s32 transformBoxAabb();
-s32 segmentHitsEntity();
-s32 applyEntityTracks();
-s32 computePointLighting();
-extern void *gLinkedPair;
-extern void *gCurrentTask;
-extern char D_80127970[];
+void spawnGroundPuffs(void *, f32, u16, u16); /* matched callee */
+void spawnObjSlotAlt3(void *, f32, s32); /* matched callee */
+void transformAabbCorners(void *, u8); /* matched callee */
+void transformBoxAabb(void *, s32, void *, void *); /* matched callee */
+void waitFrames(s32); /* matched callee */
+M2C_UNK setSfxVolumeByDistance(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
 
 void runGroundPuff(void) {
-    s32 unset_v0;
     s32 sp90;
     s32 spE9;
     s32 spEA;
-    s32 sp18;
-    s32 sp78;
+    M2C_UNK sp18;
+    M2C_UNK sp78;
     f32 sp88;
-    s32 sp98;
-    
+    M2C_UNK sp98;
+    f32 spC8[3];
     f32 spD8[3];
     u8 spE8;
     s32 spF0;
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f4;
+    f32 temp_f6;
     s32 temp_s1;
+    s32 var_s2;
     s32 var_v0;
     void **var_s3;
     void *temp_s0;
@@ -72,13 +69,12 @@ void runGroundPuff(void) {
     void *temp_v1;
 
     temp_s1 = allocZeroedChunk();
-    M2C_FIELD(temp_s1, s32 **, 4) = newModelInstance(NULL, 0, 0, 0);
-    randomIndex(3);
-    M2C_FIELD(temp_s1, s32 *, 0x1E8) = (s32) unset_v0;
+    M2C_FIELD(temp_s1, M2C_UNK **, 4) = newModelInstance(NULL, 0, 0, 0);
+    M2C_FIELD(temp_s1, u32 *, 0x1E8) = randomIndex(3);
     temp_v0 = spawnEffectObject(0xFEED, 0x1F000003, 0.0f, 1152.0f, 0.0f, 0);
     M2C_FIELD(temp_v0, f32 *, 0xE0) = 3.0f;
     M2C_FIELD(temp_v0, f32 *, 0xE4) = 5.0f;
-    M2C_FIELD(temp_v0, s32 *, 0x110) = (s32) (*(D_80127970 + (M2C_FIELD(temp_s1, s32 *, 0x1E8) * 4)) | 0x80000000);
+    M2C_FIELD(temp_v0, s32 *, 0x110) = (s32) (M2C_FIELD(((M2C_FIELD(temp_s1, u32 *, 0x1E8) * 4) + 0x80120000), s32 *, 0x7970) | 0x80000000);
     temp_v0_2 = spawnEffectObject(0xFEED, 0x1F000009, 32.0f, 0.0f, 32.0f, 0x404);
     M2C_FIELD(temp_v0_2, s8 *, 0x10D) = 0xF;
     M2C_FIELD(temp_v0_2, s8 *, 0x10E) = 0xF;
@@ -88,7 +84,7 @@ void runGroundPuff(void) {
     M2C_FIELD(temp_v0_2, f32 *, 0xE4) = 2.0f;
     M2C_FIELD(temp_v0_2, f32 *, 0xE8) = 0.7853981f;
     M2C_FIELD(temp_s1, s32 *, 0x194) = 4;
-    M2C_FIELD(temp_s1, s32 **, 0x198) = &sp98;
+    M2C_FIELD(temp_s1, M2C_UNK **, 0x198) = &sp98;
     M2C_FIELD(temp_s1, s32 *, 0x19C) = 0;
     M2C_FIELD(temp_s1, f32 *, 0x68) = (f32) randomSymmetric(0x300);
     M2C_FIELD(temp_s1, f32 *, 0x6C) = 1664.0f;
@@ -99,8 +95,8 @@ void runGroundPuff(void) {
     M2C_FIELD(temp_s1, f32 *, 0x1B4) = 25.6f;
     M2C_FIELD(temp_s1, f32 *, 0x1B8) = 102.4f;
     M2C_FIELD(temp_s1, f32 *, 0x1BC) = 25.6f;
-    copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, s32 **, 4) + 0x14);
-    transformBoxAabb(temp_s1 + 0x1A8, M2C_FIELD(temp_s1, s32 **, 4) + 0x14, temp_s1 + 0x1C0, &sp18);
+    copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14);
+    transformBoxAabb(temp_s1 + 0x1A8, (s32) (M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14), temp_s1 + 0x1C0, &sp18);
     M2C_FIELD(temp_s1, f32 *, 0xA0) = (f32) randomSymmetric(0x200);
     M2C_FIELD(temp_s1, f32 *, 0xA4) = (f32) randomRange(0x100, 0x400);
     M2C_FIELD(temp_s1, f32 *, 0xA8) = (f32) randomSymmetric(0x300);
@@ -108,77 +104,76 @@ void runGroundPuff(void) {
     M2C_FIELD(temp_v0_2, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x68) + 32.0f + (M2C_FIELD(temp_s1, f32 *, 0x6C) / 3.0f));
     M2C_FIELD(temp_v0_2, f32 *, 0xAC) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x70) + 32.0f + (M2C_FIELD(temp_s1, f32 *, 0x6C) / 3.0f));
     initTrackTiming((void *) temp_s1, 0x46C80000, 0x40C90FDA, 0x3C, 0, 0);
-    temp_s7 = M2C_FIELD(gCurrentTask, s32 **, 0x24);
+    temp_s7 = M2C_FIELD(*(void **)0x80117824, M2C_UNK **, 0x24);
     temp_s6 = temp_v0 + 0xA4;
     M2C_FIELD(temp_s7, s32 *, 4) = temp_s1;
-    M2C_FIELD(temp_s7, s32 **, 8) = temp_v0;
-    M2C_FIELD(temp_s7, s32 **, 0xC) = temp_v0_2;
+    M2C_FIELD(temp_s7, M2C_UNK **, 8) = temp_v0;
+    M2C_FIELD(temp_s7, M2C_UNK **, 0xC) = temp_v0_2;
 loop_1:
     waitFrames(1);
     spawnObjSlotAlt3((void *) temp_s1, -1254.4f, 0);
-    applyEntityTracks(temp_s1);
+    applyEntityTracks((void *) temp_s1);
     integrateObjMotion((void *) temp_s1);
     scaleObjectAxes((void *) temp_s1);
     if (M2C_FIELD(temp_s1, f32 *, 0x6C) <= 0.0f) {
         M2C_FIELD(temp_s1, f32 *, 0x6C) = 0.0f;
         M2C_FIELD(temp_s1, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA4) * -0.5f);
     }
-    copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, s32 **, 4) + 0x14);
-    transformBoxAabb(temp_s1 + 0x1A8, M2C_FIELD(temp_s1, s32 **, 4) + 0x14, temp_s1 + 0x1C0, &sp18);
+    copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14);
+    transformBoxAabb(temp_s1 + 0x1A8, (s32) (M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14), temp_s1 + 0x1C0, &sp18);
     transformAabbCorners((void *) temp_s1, 0U);
     collectOverlapSlots((void *) temp_s1, 0);
     spF0 = 0;
-    segmentHitsEntity(temp_s1, &spF0, &sp78, spD8, &sp88);
+    segmentHitsEntity((void *) temp_s1, &spF0, &sp78, (s32) spD8, (s32) &sp88);
     if (spF0 != 0) {
-        M2C_FIELD(temp_s1, f32 *, 0x68) += sp88;
-        temp_ft1 = M2C_FIELD(temp_s1, f32 *, 0xA0);
-        M2C_FIELD(temp_s1, f32 *, 0x70) += sp90;
-        if (((temp_ft1 * spD8[0]) + (M2C_FIELD(temp_s1, f32 *, 0xA4) * spD8[1]) + (M2C_FIELD(temp_s1, f32 *, 0xA8) * spD8[2])) < 0.0f) {
-      f32 spC8[3];
-            temp_fv0 = -temp_ft1;
-            spC8[0] = temp_fv0;
-            temp_fv0_2 = -M2C_FIELD(temp_s1, f32 *, 0xA4);
-            spC8[1] = temp_fv0_2;
-            temp_fv0_3 = -M2C_FIELD(temp_s1, f32 *, 0xA8);
-            temp_ft0 = 2.0f * ((temp_fv0 * spD8[0]) + (temp_fv0_2 * spD8[1]) + (temp_fv0_3 * spD8[2]));
-            spC8[2] = temp_fv0_3;
-            M2C_FIELD(temp_s1, f32 *, 0xA0) += (temp_ft0 * spD8[0]);
-            M2C_FIELD(temp_s1, f32 *, 0xA4) += (temp_ft0 * spD8[1]);
-            M2C_FIELD(temp_s1, f32 *, 0xA8) += (temp_ft0 * spD8[2]);
+        M2C_FIELD(temp_s1, f32 *, 0x68) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x68) + sp88);
+        temp_f6 = M2C_FIELD(temp_s1, f32 *, 0xA0);
+        M2C_FIELD(temp_s1, f32 *, 0x70) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x70) + sp90);
+        if (((temp_f6 * spD8[0]) + (M2C_FIELD(temp_s1, f32 *, 0xA4) * spD8[1]) + (M2C_FIELD(temp_s1, f32 *, 0xA8) * spD8[2])) < 0.0f) {
+            temp_f0 = -temp_f6;
+            spC8[0] = temp_f0;
+            temp_f0_2 = -M2C_FIELD(temp_s1, f32 *, 0xA4);
+            spC8[1] = temp_f0_2;
+            temp_f0_3 = -M2C_FIELD(temp_s1, f32 *, 0xA8);
+            temp_f4 = 2.0f * ((temp_f0 * spD8[0]) + (temp_f0_2 * spD8[1]) + (temp_f0_3 * spD8[2]));
+            spC8[2] = temp_f0_3;
+            M2C_FIELD(temp_s1, f32 *, 0xA0) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA0) + (temp_f4 * spD8[0]));
+            M2C_FIELD(temp_s1, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA4) + (temp_f4 * spD8[1]));
+            M2C_FIELD(temp_s1, f32 *, 0xA8) = (f32) (M2C_FIELD(temp_s1, f32 *, 0xA8) + (temp_f4 * spD8[2]));
         }
     }
     computePointLighting(temp_s1 + 0x68, &spE8);
-    sp90 = 0;
-    var_s3 = &gLinkedPair;
+    var_s2 = 0;
+    var_s3 = (void **)0x8009E928;
     do {
         temp_s0 = *var_s3;
         if (temp_s0 == NULL) {
-            sp90 += 1;
+            var_s2 += 1;
         } else if (!(aabbOverlaps(temp_s1 + 0x1C0, temp_s0 + 0x1C0) & 0xFF)) {
-            sp90 += 1;
+            var_s2 += 1;
         } else {
-            M2C_FIELD(temp_v0, u16 *, 0x124) |= 0x20;
-            M2C_FIELD(temp_v0_2, u16 *, 0x124) |= 0x20;
-            temp_v1 = M2C_FIELD(temp_s7, s32 **, 0);
-            M2C_FIELD(temp_v1, s32 *, 4) -= 1;
-            if (sp90 == 0) {
+            M2C_FIELD(temp_v0, u16 *, 0x124) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x124) | 0x20);
+            M2C_FIELD(temp_v0_2, u16 *, 0x124) = (u16) (M2C_FIELD(temp_v0_2, u16 *, 0x124) | 0x20);
+            temp_v1 = M2C_FIELD(temp_s7, M2C_UNK **, 0);
+            M2C_FIELD(temp_v1, s32 *, 4) = (s32) (M2C_FIELD(temp_v1, s32 *, 4) - 1);
+            if (var_s2 == 0) {
                 var_v0 = M2C_FIELD(temp_s0, s32 *, 0x1E8) < 5;
                 goto block_17;
             }
-            if (sp90 == M2C_FIELD(temp_s1, s32 *, 0x1E8)) {
+            if (var_s2 == M2C_FIELD(temp_s1, u32 *, 0x1E8)) {
                 var_v0 = (u32) (M2C_FIELD(temp_s0, s32 *, 0x1E8) - 1) < 2U;
 block_17:
                 if (var_v0 != 0) {
-                    M2C_FIELD(temp_s0, s32 *, 0x1E8) += 1;
+                    M2C_FIELD(temp_s0, s32 *, 0x1E8) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x1E8) + 1);
                 }
             }
             setSfxVolumeByDistance(0x31, temp_s6, 0x43800000, 0x45A00000);
             spawnGroundPuffs(temp_s6, 0.0f, randomRange(0xA, 0xF) & 0xFFFF, 0U);
-            sp90 += 1;
+            var_s2 += 1;
             endCurrentTask();
         }
         var_s3 += 4;
-    } while (sp90 < 4);
+    } while (var_s2 < 4);
     M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(temp_s1, f32 *, 0x68);
     M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(temp_s1, f32 *, 0x6C);
     M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(temp_s1, f32 *, 0x70);

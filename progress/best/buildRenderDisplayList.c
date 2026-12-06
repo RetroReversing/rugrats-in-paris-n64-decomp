@@ -154,7 +154,6 @@ void buildRenderDisplayList(void *arg0, s32 arg1, s32 arg2) {
     s8 *temp_s2;
     s8 *temp_s5;
     s8 *var_a1_2;
-    s8 *var_v1;
     u32 temp_a0;
     u32 temp_v0_3;
     u32 temp_v1;
@@ -233,17 +232,13 @@ block_21:
         temp_v1_3 = (((Rec_func_8002CAE4_arg0 *) arg0)->m30);
         temp_s2 = unset_v0;
         temp_s5 = temp_s2 + temp_v1_3;
-        if (temp_v1_3 != 0) {
-            var_a1_2 = temp_s5;
-            var_v1 = temp_s2;
-            do {
-                *var_v1 = 0;
+        var_a1_2 = temp_s5;
+for (var_a0 = 0; var_a0 < (u32) (((Rec_func_8002CAE4_arg0 *) arg0)->m30); var_a0 += 1) {
+
+                temp_s2[var_a0] = 0;
                 *var_a1_2 = 0;
                 var_a1_2 += 1;
-                var_a0 += 1;
-                var_v1 += 1;
-            } while (var_a0 < (u32) (((Rec_func_8002CAE4_arg0 *) arg0)->m30));
-        }
+}
         temp_a0_2 = sp18;
         (((Rec_func_8002CAE4_temp_a0_2 *) temp_a0_2)->m0) = 0xE7000000;
         (((Rec_func_8002CAE4_temp_a0_2 *) temp_a0_2)->m4) = 0;

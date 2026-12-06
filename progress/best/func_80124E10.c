@@ -29,7 +29,7 @@ extern s32 D_80127A28;
 void func_80124E10(void) {
     volatile u64 scratch[3];
     
-    s32 var_s7;
+    u32 var_s7;
     void *temp_s6;
     void *var_v1;
     void *var_v1_1;
@@ -47,13 +47,13 @@ void func_80124E10(void) {
                             var_s7 = 0 ;
     (*(s32 *)((s8 *)temp_s6 + 0x3C)) = 0;
     var_v1 = temp_s6;
-    do {
+    loop_0: {
         (*(s32 *)((s8 *)var_v1 + 0)) = 0;
         (*(s32 *)((s8 *)var_v1 + 0x14)) = 0;
         (*(s32 *)((s8 *)var_v1 + 0x28)) = 0;
         do { var_s7 += 1; } while (0);
         do { var_v1 += 4; } while (0);
-    } while (var_s7 < 5);
+    } if (var_s7 < 5) { goto loop_0; }
     while (gSpriteSequenceFlags & 0x100) {
         waitFrames(1);
     }

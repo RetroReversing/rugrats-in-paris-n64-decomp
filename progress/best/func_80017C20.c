@@ -20,6 +20,7 @@ s32 intersectSegmentPlane(void *, void *, void *, void *, void *); /* matched ca
 s32 pointInPolygon(void *, void *, void *, void *); /* matched callee */
 f32 vec3Length(void *, void *); /* matched callee */
 void * getRecordByKind(s32 *); /* matched callee */
+typedef struct { s32 w[2]; } __repair_words2;
 s32 func_80017C20(void *arg0) {
     f32 temp_load;
     s32 sp1C ; s32 unset_a1 ;
@@ -145,8 +146,7 @@ block_11:
                             temp_load = M2C_FIELD(var_s4, f32 *, 0);
                             M2C_FIELD(arg0, u32 *, 0x1C) = var_s7;
                             M2C_FIELD(arg0, f32 *, 0x44) = (f32) temp_load;
-                            M2C_FIELD(arg0, s32 *, 0x48) = (s32) M2C_FIELD(var_s4, s32 *, 4);
-                            M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(var_s4, s32 *, 8);
+                            M2C_FIELD(arg0, __repair_words2 *, 0x48) = *(__repair_words2 *) ((s8 *) var_s4 + 0x4);
                             M2C_FIELD(arg0, s32 *, 0x38) = sp18;
                             M2C_FIELD(arg0, s32 *, 0x3C) = sp1C;
                             M2C_FIELD(arg0, s32 *, 0x40) = sp20;

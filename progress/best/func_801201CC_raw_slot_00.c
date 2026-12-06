@@ -64,8 +64,9 @@ extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintSpecial;
 
 s32 func_801201CC_raw_slot_00(void *arg0) {
-    s32 unksp7E;
-    s32 unksp76;
+    s32 unksp7E = 0;
+    s32 unksp76 = 0;
+    s32 unkpad[2];
     f32 sp28;
     f32 sp2C;
     s32 sp30;
@@ -109,8 +110,8 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
         var_a0 = &D_800587C4;
         M2C_FIELD(temp_s2, s8 *, 8) = 0x20;
     }
-    var_fp = 0;
     spawnSpriteGroup((s32) var_a0, 0x301, &setSpriteTintSpecial);
+    var_fp = 0;
     playSfx(8);
     waitSpriteFrames(arg0, 8, 4U, 1);
     setSpriteSlot((s32) &D_80058C24, 0, 4, 0x302, 0U, 1U);
@@ -228,7 +229,7 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
     if (sp3E < (u32) (func_8012012C_raw_slot_00() & 0xFFFF)) {
         D_80123BCC = 0;
     }
-    if (sp3E >= (u16) *(D_80123B30 + (D_80085830 * 2))) {
+    if (sp3E >= (u16) *(u16 *)(D_80123B30 + (D_80085830 * 2))) {
         sp30 = 0;
         sp28 = -307.2f;
         sp2C = 2432.0f;

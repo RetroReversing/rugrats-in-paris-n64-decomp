@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796595227.032059,
- "revision": 4825,
+ "saved_at": 1796597263.724181,
+ "revision": 4860,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15,11 +15,3577 @@
    "-mips3",
    "-mgp32",
    "-mfp32",
-   "-O2"
+   "-O2",
+   "-g"
   ],
   "timeout": 20
  },
- "compiler_ranges": [],
+ "compiler_ranges": [
+  {
+   "start": 2147630856,
+   "end": 2147630892,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147631816,
+   "end": 2147631852,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147692288,
+   "end": 2147692512,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147692512,
+   "end": 2147693168,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147693168,
+   "end": 2147693420,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147693420,
+   "end": 2147693564,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147693720,
+   "end": 2147694044,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147694044,
+   "end": 2147694796,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147694796,
+   "end": 2147695200,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147695200,
+   "end": 2147695600,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147696000,
+   "end": 2147696260,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147696260,
+   "end": 2147696396,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147696396,
+   "end": 2147696460,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147704480,
+   "end": 2147704984,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147704984,
+   "end": 2147705460,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147705460,
+   "end": 2147706088,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147706088,
+   "end": 2147706688,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147706688,
+   "end": 2147706752,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147706752,
+   "end": 2147707156,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147707156,
+   "end": 2147707648,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147707648,
+   "end": 2147707920,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147707920,
+   "end": 2147708244,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147708244,
+   "end": 2147708524,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147708524,
+   "end": 2147709980,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147709980,
+   "end": 2147712444,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147712444,
+   "end": 2147713200,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147713356,
+   "end": 2147714836,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147714836,
+   "end": 2147715464,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147715464,
+   "end": 2147715820,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147715820,
+   "end": 2147716000,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147716000,
+   "end": 2147716532,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147716532,
+   "end": 2147716988,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147716988,
+   "end": 2147717060,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717060,
+   "end": 2147717132,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717132,
+   "end": 2147717200,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717200,
+   "end": 2147717240,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717240,
+   "end": 2147717280,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717332,
+   "end": 2147717744,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147717932,
+   "end": 2147718016,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718164,
+   "end": 2147718272,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718492,
+   "end": 2147718520,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718520,
+   "end": 2147718588,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718588,
+   "end": 2147718628,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718628,
+   "end": 2147718656,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718656,
+   "end": 2147718728,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718848,
+   "end": 2147718864,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718864,
+   "end": 2147718996,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147718996,
+   "end": 2147719008,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147719008,
+   "end": 2147719872,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147719872,
+   "end": 2147719976,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147719976,
+   "end": 2147720260,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147720260,
+   "end": 2147720356,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147720368,
+   "end": 2147720444,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147720444,
+   "end": 2147720488,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147720488,
+   "end": 2147720608,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147721136,
+   "end": 2147721256,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147721256,
+   "end": 2147722124,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147722124,
+   "end": 2147723048,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147723048,
+   "end": 2147725924,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147725924,
+   "end": 2147726044,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147726044,
+   "end": 2147726232,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147726232,
+   "end": 2147726468,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147726468,
+   "end": 2147726704,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147726704,
+   "end": 2147727016,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727016,
+   "end": 2147727328,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727328,
+   "end": 2147727452,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727452,
+   "end": 2147727688,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727688,
+   "end": 2147727856,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727856,
+   "end": 2147727984,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147727984,
+   "end": 2147728904,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147728988,
+   "end": 2147729812,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147729860,
+   "end": 2147730448,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147730448,
+   "end": 2147731984,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147731984,
+   "end": 2147733104,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147733224,
+   "end": 2147733500,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147733500,
+   "end": 2147733924,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147733924,
+   "end": 2147734356,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147734356,
+   "end": 2147735232,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147735232,
+   "end": 2147735580,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147735580,
+   "end": 2147735740,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147735868,
+   "end": 2147736448,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147736448,
+   "end": 2147736516,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147736516,
+   "end": 2147737108,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147737108,
+   "end": 2147737176,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147737176,
+   "end": 2147737256,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147737428,
+   "end": 2147737644,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147737644,
+   "end": 2147737924,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147737924,
+   "end": 2147738132,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147738132,
+   "end": 2147738392,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147738392,
+   "end": 2147738632,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147738632,
+   "end": 2147738948,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147738948,
+   "end": 2147739476,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147739476,
+   "end": 2147739592,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147739592,
+   "end": 2147739744,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147739744,
+   "end": 2147739924,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147739924,
+   "end": 2147742276,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147742276,
+   "end": 2147742364,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147742400,
+   "end": 2147743192,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743192,
+   "end": 2147743336,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743344,
+   "end": 2147743356,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743356,
+   "end": 2147743536,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743536,
+   "end": 2147743716,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743716,
+   "end": 2147743900,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147743900,
+   "end": 2147744024,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147744024,
+   "end": 2147744060,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147744060,
+   "end": 2147744088,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147744088,
+   "end": 2147744964,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147744964,
+   "end": 2147745412,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147745420,
+   "end": 2147745764,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147745764,
+   "end": 2147746060,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147746136,
+   "end": 2147746560,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147746560,
+   "end": 2147746700,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147746700,
+   "end": 2147747224,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147747236,
+   "end": 2147747400,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147747400,
+   "end": 2147747516,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147748656,
+   "end": 2147749344,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147749344,
+   "end": 2147749560,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147749592,
+   "end": 2147750120,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147750120,
+   "end": 2147750648,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147750648,
+   "end": 2147750808,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147750808,
+   "end": 2147750908,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147750908,
+   "end": 2147751092,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147751092,
+   "end": 2147751484,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147751484,
+   "end": 2147751972,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147751972,
+   "end": 2147752100,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147752100,
+   "end": 2147752504,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147752504,
+   "end": 2147753004,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147753004,
+   "end": 2147753472,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147753472,
+   "end": 2147754320,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147754320,
+   "end": 2147754340,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147754696,
+   "end": 2147755224,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755232,
+   "end": 2147755268,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755268,
+   "end": 2147755304,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755304,
+   "end": 2147755348,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755348,
+   "end": 2147755472,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755472,
+   "end": 2147755672,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755688,
+   "end": 2147755784,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147755792,
+   "end": 2147756008,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147756008,
+   "end": 2147756224,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147756224,
+   "end": 2147756280,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147756280,
+   "end": 2147756336,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147756336,
+   "end": 2147756348,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147757492,
+   "end": 2147758928,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147760088,
+   "end": 2147760156,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147760224,
+   "end": 2147760292,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147760480,
+   "end": 2147761132,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147761716,
+   "end": 2147761928,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147761936,
+   "end": 2147762308,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147762308,
+   "end": 2147762580,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147762580,
+   "end": 2147763012,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147763012,
+   "end": 2147763308,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147763308,
+   "end": 2147763700,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147763700,
+   "end": 2147763972,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147764284,
+   "end": 2147764528,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147764748,
+   "end": 2147765244,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147765244,
+   "end": 2147765508,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147765508,
+   "end": 2147765736,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147765736,
+   "end": 2147766284,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147766284,
+   "end": 2147766692,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147766692,
+   "end": 2147766860,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147766860,
+   "end": 2147767132,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147767132,
+   "end": 2147767228,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147767228,
+   "end": 2147767324,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147767324,
+   "end": 2147767448,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147767604,
+   "end": 2147767724,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147767900,
+   "end": 2147768264,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147768264,
+   "end": 2147768488,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147768584,
+   "end": 2147768836,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147768836,
+   "end": 2147769352,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147770788,
+   "end": 2147771028,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147771028,
+   "end": 2147771300,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147771300,
+   "end": 2147771532,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147771532,
+   "end": 2147771896,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147771896,
+   "end": 2147772428,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147772428,
+   "end": 2147772892,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147772896,
+   "end": 2147773012,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147773012,
+   "end": 2147773104,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147773104,
+   "end": 2147773232,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147773336,
+   "end": 2147773744,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147773744,
+   "end": 2147774064,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147774420,
+   "end": 2147774716,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147774716,
+   "end": 2147775116,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147775116,
+   "end": 2147775444,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147775444,
+   "end": 2147775996,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147775996,
+   "end": 2147776244,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147776244,
+   "end": 2147776640,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147776640,
+   "end": 2147777220,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147777220,
+   "end": 2147777812,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147777812,
+   "end": 2147778180,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147778180,
+   "end": 2147783440,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147783440,
+   "end": 2147784008,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784016,
+   "end": 2147784372,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784372,
+   "end": 2147784652,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784652,
+   "end": 2147784736,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784736,
+   "end": 2147784836,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784836,
+   "end": 2147784936,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147784936,
+   "end": 2147785036,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785036,
+   "end": 2147785136,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785136,
+   "end": 2147785236,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785236,
+   "end": 2147785516,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785516,
+   "end": 2147785632,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785632,
+   "end": 2147785688,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785688,
+   "end": 2147785712,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785712,
+   "end": 2147785804,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785804,
+   "end": 2147785876,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147785876,
+   "end": 2147786020,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786020,
+   "end": 2147786148,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786148,
+   "end": 2147786248,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786248,
+   "end": 2147786356,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786356,
+   "end": 2147786516,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786516,
+   "end": 2147786528,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786528,
+   "end": 2147786568,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786568,
+   "end": 2147786624,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786624,
+   "end": 2147786700,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786700,
+   "end": 2147786728,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147786736,
+   "end": 2147787032,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147787032,
+   "end": 2147787112,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147787112,
+   "end": 2147787124,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147787124,
+   "end": 2147787468,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147787468,
+   "end": 2147787768,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147788816,
+   "end": 2147789768,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147789776,
+   "end": 2147789860,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147789968,
+   "end": 2147790008,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147790016,
+   "end": 2147790184,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147790480,
+   "end": 2147790628,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147791120,
+   "end": 2147791248,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147791248,
+   "end": 2147791280,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147791280,
+   "end": 2147791416,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147791572,
+   "end": 2147791756,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147792172,
+   "end": 2147792352,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147792352,
+   "end": 2147792540,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147792640,
+   "end": 2147792724,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147792752,
+   "end": 2147793088,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147793088,
+   "end": 2147793392,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147793392,
+   "end": 2147793724,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147793728,
+   "end": 2147794624,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147795536,
+   "end": 2147795952,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147796264,
+   "end": 2147796284,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147796284,
+   "end": 2147796304,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147796352,
+   "end": 2147796660,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147796672,
+   "end": 2147796964,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147796976,
+   "end": 2147797280,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147797456,
+   "end": 2147797472,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147797552,
+   "end": 2147798076,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798076,
+   "end": 2147798120,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798128,
+   "end": 2147798156,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798160,
+   "end": 2147798236,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798240,
+   "end": 2147798404,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798416,
+   "end": 2147798500,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798608,
+   "end": 2147798648,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798656,
+   "end": 2147798864,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798864,
+   "end": 2147798888,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147798896,
+   "end": 2147799096,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147799104,
+   "end": 2147799384,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147799648,
+   "end": 2147799720,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147800260,
+   "end": 2147800576,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147800704,
+   "end": 2147800968,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147801168,
+   "end": 2147801224,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147801232,
+   "end": 2147801648,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147801648,
+   "end": 2147802056,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147802064,
+   "end": 2147802152,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147802160,
+   "end": 2147802236,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147802240,
+   "end": 2147802596,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147802608,
+   "end": 2147802676,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147802688,
+   "end": 2147803464,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147803472,
+   "end": 2147803564,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147804416,
+   "end": 2147804740,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147804740,
+   "end": 2147805324,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147809440,
+   "end": 2147809620,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147811108,
+   "end": 2147811236,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147811248,
+   "end": 2147811348,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147811480,
+   "end": 2147812228,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147812228,
+   "end": 2147812584,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147812584,
+   "end": 2147813044,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147813044,
+   "end": 2147813228,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147813228,
+   "end": 2147814052,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147815184,
+   "end": 2147815212,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147815216,
+   "end": 2147815400,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147815400,
+   "end": 2147816128,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147818720,
+   "end": 2147818784,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147818784,
+   "end": 2147818856,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147818864,
+   "end": 2147819072,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147821088,
+   "end": 2147821104,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147821104,
+   "end": 2147821120,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147821168,
+   "end": 2147821308,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147821312,
+   "end": 2147821388,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147821392,
+   "end": 2147821464,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147822112,
+   "end": 2147822372,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147822384,
+   "end": 2147822396,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147822400,
+   "end": 2147823520,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147823864,
+   "end": 2147824224,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147825728,
+   "end": 2147825756,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147826400,
+   "end": 2147826436,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147826644,
+   "end": 2147826712,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147836196,
+   "end": 2147836232,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147836232,
+   "end": 2147836260,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  },
+  {
+   "start": 2147836260,
+   "end": 2147836292,
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
+  }
+ ],
  "function_compilers": {
   "293488:2147774064": {
    "function": "audioCmdNoteOn",
@@ -12391,8 +15957,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "106944:2147587520": {
    "vram": 2147587520,
@@ -12576,20 +16141,6 @@
     "-g"
    ]
   },
-  "570584:2148673592": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80122838",
-   "vram": 2148673592
-  },
   "490264:2148674152": {
    "vram": 2148674152,
    "function": "func_80122A68_raw_slot_00",
@@ -12601,8 +16152,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "553560:2148670792": {
    "vram": 2148670792,
@@ -12615,8 +16165,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "93520:2147574096": {
    "vram": 2147574096,
@@ -12629,8 +16178,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "44760:2147525336": {
    "vram": 2147525336,
@@ -12643,8 +16191,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "196216:2147676792": {
    "vram": 2147676792,
@@ -12657,8 +16204,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "588024:2148691032": {
    "vram": 2148691032,
@@ -12671,8 +16217,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -12750,6 +16295,7 @@
   "local_source_1129576398990": "common_local_source_1129576398990.h",
   "local_source_1129576398991": "common_local_source_1129576398991.h",
   "local_source_1129576398992": "common_local_source_1129576398992.h",
+  "local_source_1129576398993": "common_local_source_1129576398993.h",
   "local_source_1129576398994": "common_local_source_1129576398994.h",
   "local_source_1129576398995": "common_local_source_1129576398995.h",
   "local_source_1129576398997": "common_local_source_1129576398997.h",
@@ -12876,6 +16422,7 @@
   "local_source_1129576399220": "common_local_source_1129576399220.h",
   "local_source_1129576399221": "common_local_source_1129576399221.h",
   "local_source_1129576399222": "common_local_source_1129576399222.h",
+  "local_source_1129576399223": "common_local_source_1129576399223.h",
   "local_source_1129576399226": "common_local_source_1129576399226.h",
   "local_source_1129576399227": "common_local_source_1129576399227.h",
   "local_source_1129576399230": "common_local_source_1129576399230.h",
@@ -13220,6 +16767,7 @@
   "local_source_1129576399791": "common_local_source_1129576399791.h",
   "local_source_1129576399792": "common_local_source_1129576399792.h",
   "local_source_1129576399795": "common_local_source_1129576399795.h",
+  "local_source_1129576399796": "common_local_source_1129576399796.h",
   "local_source_1129576399798": "common_local_source_1129576399798.h",
   "local_source_1129576399799": "common_local_source_1129576399799.h",
   "local_source_1129576399800": "common_local_source_1129576399800.h",
@@ -13273,6 +16821,7 @@
   "local_source_1129576400354": "common_local_source_1129576400354.h",
   "local_source_1129576400355": "common_local_source_1129576400355.h",
   "local_source_1129576400357": "common_local_source_1129576400357.h",
+  "local_source_1129576400358": "common_local_source_1129576400358.h",
   "local_source_1129576400359": "common_local_source_1129576400359.h",
   "local_source_1129576400362": "common_local_source_1129576400362.h",
   "local_source_1129576400365": "common_local_source_1129576400365.h",
@@ -13390,6 +16939,7 @@
   "local_source_1129576400626": "common_local_source_1129576400626.h",
   "local_source_1129576400633": "common_local_source_1129576400633.h",
   "local_source_1129576400635": "common_local_source_1129576400635.h",
+  "local_source_1129576400638": "common_local_source_1129576400638.h",
   "local_source_1129576400639": "common_local_source_1129576400639.h",
   "local_source_1129576400641": "common_local_source_1129576400641.h",
   "local_source_1129576400642": "common_local_source_1129576400642.h",
@@ -13400,17 +16950,11 @@
   "local_source_1129576400650": "common_local_source_1129576400650.h",
   "local_source_1129576400651": "common_local_source_1129576400651.h",
   "local_source_1129576400652": "common_local_source_1129576400652.h",
+  "local_source_1129576400654": "common_local_source_1129576400654.h",
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "local_source_1129576400534": "common_local_source_1129576400534.h",
-  "local_source_1129576400638": "common_local_source_1129576400638.h",
-  "local_source_1129576400654": "common_local_source_1129576400654.h",
-  "local_source_1129576399223": "common_local_source_1129576399223.h",
-  "local_source_1129576398993": "common_local_source_1129576398993.h",
-  "local_source_1129576399796": "common_local_source_1129576399796.h",
-  "local_source_1129576400358": "common_local_source_1129576400358.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -13680,7 +17224,7 @@
   },
   "func_8000141C": {
    "vram": 2147488796,
-   "best_score": 6267,
+   "best_score": 4515,
    "best_by": "permuter"
   },
   "computeTweenVelocity": {
@@ -13720,8 +17264,8 @@
   },
   "func_80001F34": {
    "vram": 2147491636,
-   "best_score": 84200,
-   "best_by": "autopilot"
+   "best_score": 84005,
+   "best_by": "claude-sonnet-10"
   },
   "queueMainMenu": {
    "vram": 2147495004,
@@ -13880,7 +17424,7 @@
   },
   "func_80004FB0": {
    "vram": 2147504048,
-   "best_score": 14833,
+   "best_score": 14433,
    "best_by": "permuter"
   },
   "spawnSparkVolley": {
@@ -14015,8 +17559,8 @@
   },
   "func_800082C8": {
    "vram": 2147517128,
-   "best_score": 16218,
-   "best_by": "permuter"
+   "best_score": 14827,
+   "best_by": "claude-sonnet-10"
   },
   "setCounterDisplay": {
    "vram": 2147519228,
@@ -14360,7 +17904,7 @@
   },
   "func_8000B7C8": {
    "vram": 2147530696,
-   "best_score": 9844,
+   "best_score": 8109,
    "best_by": "permuter"
   },
   "setCountdownTime": {
@@ -15080,8 +18624,8 @@
   },
   "func_800130D0": {
    "vram": 2147561680,
-   "best_score": 44881,
-   "best_by": "autopilot"
+   "best_score": 7465,
+   "best_by": "claude-sonnet-10"
   },
   "setSpriteDrawCommand": {
    "vram": 2147562988,
@@ -15130,8 +18674,8 @@
   },
   "func_80013918": {
    "vram": 2147563800,
-   "best_score": 7269,
-   "best_by": "permuter"
+   "best_score": 6479,
+   "best_by": "claude-sonnet-10"
   },
   "spawnSceneObjects": {
    "vram": 2147565152,
@@ -15150,7 +18694,7 @@
   },
   "func_80014724": {
    "vram": 2147567396,
-   "best_score": 17946,
+   "best_score": 16546,
    "best_by": "permuter"
   },
   "adjustMenuItemValue": {
@@ -15315,8 +18859,8 @@
   },
   "func_8001695C": {
    "vram": 2147576156,
-   "best_score": 6684,
-   "best_by": ""
+   "best_score": 6004,
+   "best_by": "permuter"
   },
   "transformBoxAabb": {
    "vram": 2147577488,
@@ -15360,8 +18904,8 @@
   },
   "func_80017C20": {
    "vram": 2147580960,
-   "best_score": 8488,
-   "best_by": ""
+   "best_score": 7954,
+   "best_by": "permuter"
   },
   "probeWallCollision": {
    "vram": 2147581984,
@@ -15765,8 +19309,8 @@
   },
   "func_8001CBC0": {
    "vram": 2147601344,
-   "best_score": 38097,
-   "best_by": ""
+   "best_score": 37702,
+   "best_by": "permuter"
   },
   "initSoundAndSceneState": {
    "vram": 2147604144,
@@ -16255,7 +19799,7 @@
   },
   "moduloU32": {
    "vram": 2147616240,
-   "best_score": 710,
+   "best_score": 510,
    "best_by": "autopilot"
   },
   "initLightList": {
@@ -17625,7 +21169,7 @@
   },
   "func_800284C4": {
    "vram": 2147648708,
-   "best_score": 1441,
+   "best_score": 1281,
    "best_by": "manual-590819f089c144fa"
   },
   "debugPrintf": {
@@ -17635,7 +21179,7 @@
   },
   "saveCpuContext": {
    "vram": 2147648864,
-   "best_score": 2410,
+   "best_score": 2450,
    "best_by": ""
   },
   "initPads": {
@@ -17735,8 +21279,8 @@
   },
   "func_80028F04": {
    "vram": 2147651332,
-   "best_score": 22740,
-   "best_by": ""
+   "best_score": 22010,
+   "best_by": "permuter"
   },
   "func_80029460": {
    "vram": 2147652704,
@@ -18000,7 +21544,7 @@
   },
   "drawBackdropTask": {
    "vram": 2147662468,
-   "best_score": 51120,
+   "best_score": 48825,
    "best_by": "autopilot"
   },
   "emitModelDrawList": {
@@ -18035,8 +21579,8 @@
   },
   "buildRenderDisplayList": {
    "vram": 2147666660,
-   "best_score": 8195,
-   "best_by": ""
+   "best_score": 6945,
+   "best_by": "permuter"
   },
   "freeSubObjectBuffers": {
    "vram": 2147668620,
@@ -18130,13 +21674,13 @@
   },
   "func_8002E404": {
    "vram": 2147673092,
-   "best_score": 5830,
-   "best_by": ""
+   "best_score": 1020,
+   "best_by": "manual-02483c25b6ef4534"
   },
   "func_8002E8C0": {
    "vram": 2147674304,
-   "best_score": 7415,
-   "best_by": ""
+   "best_score": 6240,
+   "best_by": "permuter"
   },
   "func_8002EDF0": {
    "vram": 2147675632,
@@ -18285,7 +21829,7 @@
   },
   "func_800309F4": {
    "vram": 2147682804,
-   "best_score": 40950,
+   "best_score": 40010,
    "best_by": "autopilot"
   },
   "buildChunkDisplayList": {
@@ -18330,7 +21874,7 @@
   },
   "func_800315F8": {
    "vram": 2147685880,
-   "best_score": 40209,
+   "best_score": 37319,
    "best_by": "autopilot"
   },
   "isImageOverTileLimit": {
@@ -18340,7 +21884,7 @@
   },
   "func_80032364": {
    "vram": 2147689316,
-   "best_score": 54618,
+   "best_score": 36846,
    "best_by": "autopilot"
   },
   "assignDataBankSerial": {
@@ -18455,8 +21999,8 @@
   },
   "readAudioFrame": {
    "vram": 2147699104,
-   "best_score": 77619,
-   "best_by": "autopilot"
+   "best_score": 71899,
+   "best_by": "claude-sonnet-10"
   },
   "audioSilenceThread": {
    "vram": 2147704480,
@@ -19560,7 +23104,7 @@
   },
   "allocVoiceSlot": {
    "vram": 2147769352,
-   "best_score": 6350,
+   "best_score": 6530,
    "best_by": ""
   },
   "releaseAudioVoice": {
@@ -20470,7 +24014,7 @@
   },
   "formatToBuffer": {
    "vram": 2147828880,
-   "best_score": 74595,
+   "best_score": 75305,
    "best_by": "autopilot"
   },
   "sprintfToBuffer": {
@@ -20610,8 +24154,8 @@
   },
   "func_801201CC_raw_slot_00": {
    "vram": 2148663756,
-   "best_score": 11468,
-   "best_by": "autopilot"
+   "best_score": 8605,
+   "best_by": "claude-sonnet-10"
   },
   "func_8012B1F4": {
    "vram": 2148663860,
@@ -20760,7 +24304,7 @@
   },
   "func_8011D480": {
    "vram": 2148666384,
-   "best_score": 20100,
+   "best_score": 20642,
    "best_by": "autopilot"
   },
   "setupMenuItemLayout": {
@@ -20780,8 +24324,8 @@
   },
   "func_80120F34_raw_slot_04": {
    "vram": 2148667188,
-   "best_score": 10574,
-   "best_by": "autopilot"
+   "best_score": 7469,
+   "best_by": "claude-sonnet-10"
   },
   "spawnRacerPairEffect": {
    "vram": 2148667252,
@@ -20855,7 +24399,7 @@
   },
   "func_8012C7CC": {
    "vram": 2148669452,
-   "best_score": 38939,
+   "best_score": 39584,
    "best_by": "autopilot"
   },
   "freeAttachedDebris": {
@@ -20975,8 +24519,8 @@
   },
   "func_80121D04": {
    "vram": 2148670724,
-   "best_score": 17083,
-   "best_by": "autopilot"
+   "best_score": 7880,
+   "best_by": "claude-sonnet-10"
   },
   "func_80121D48_raw_slot_04": {
    "vram": 2148670792,
@@ -20985,22 +24529,22 @@
   },
   "func_80111FB0": {
    "vram": 2148670848,
-   "best_score": 10623,
-   "best_by": ""
+   "best_score": 8415,
+   "best_by": "permuter"
   },
   "func_80121DAC_raw_slot_06": {
    "vram": 2148670892,
-   "best_score": 525,
+   "best_score": 165,
    "best_by": "manual-c258bf1b56ec4650"
   },
   "func_80121DBC_raw_slot_00": {
    "vram": 2148670908,
-   "best_score": 36578,
+   "best_score": 35014,
    "best_by": "autopilot"
   },
   "func_80129B30": {
    "vram": 2148671152,
-   "best_score": 14119,
+   "best_score": 13230,
    "best_by": "autopilot"
   },
   "freeObjectDebris": {
@@ -21010,7 +24554,7 @@
   },
   "func_80121F5C": {
    "vram": 2148671324,
-   "best_score": 8326,
+   "best_score": 7346,
    "best_by": ""
   },
   "func_80121F5C_raw_slot_04": {
@@ -21030,7 +24574,7 @@
   },
   "func_8012218C_raw_slot_04": {
    "vram": 2148671884,
-   "best_score": 9294,
+   "best_score": 8188,
    "best_by": "autopilot"
   },
   "spawnEffectTaskWithParam": {
@@ -21135,7 +24679,7 @@
   },
   "func_80133828": {
    "vram": 2148674472,
-   "best_score": 9666,
+   "best_score": 8403,
    "best_by": "permuter"
   },
   "func_80122C7C_raw_slot_01": {
@@ -21240,8 +24784,8 @@
   },
   "gCounterDisplay": {
    "vram": 2148678048,
-   "best_score": 18618,
-   "best_by": ""
+   "best_score": 12504,
+   "best_by": "claude-sonnet-10"
   },
   "spawnDebrisEmitter": {
    "vram": 2148678056,
@@ -21250,7 +24794,7 @@
   },
   "func_80123C40_raw_slot_01": {
    "vram": 2148678720,
-   "best_score": 7258,
+   "best_score": 5880,
    "best_by": ""
   },
   "bounceOffBarrier": {
@@ -21280,13 +24824,13 @@
   },
   "func_8012406C": {
    "vram": 2148679788,
-   "best_score": 13231,
+   "best_score": 11771,
    "best_by": ""
   },
   "func_801243B0_raw_slot_01": {
    "vram": 2148680624,
-   "best_score": 9721,
-   "best_by": "autopilot"
+   "best_score": 1290,
+   "best_by": "claude-sonnet-10"
   },
   "func_8012F66C": {
    "vram": 2148681388,
@@ -21305,12 +24849,12 @@
   },
   "func_80124E10": {
    "vram": 2148683280,
-   "best_score": 30062,
-   "best_by": ""
+   "best_score": 27998,
+   "best_by": "permuter"
   },
   "func_801251C0_raw_slot_01": {
    "vram": 2148684224,
-   "best_score": 11198,
+   "best_score": 9668,
    "best_by": ""
   },
   "spawnProjectile": {
@@ -21345,8 +24889,8 @@
   },
   "func_80125678": {
    "vram": 2148685432,
-   "best_score": 19623,
-   "best_by": "autopilot"
+   "best_score": 14762,
+   "best_by": "permuter"
   },
   "noopCallback130794": {
    "vram": 2148685780,
@@ -21370,7 +24914,7 @@
   },
   "func_80126250": {
    "vram": 2148688464,
-   "best_score": 14760,
+   "best_score": 16106,
    "best_by": "autopilot"
   },
   "func_8012694C": {
@@ -21400,8 +24944,8 @@
   },
   "runGroundPuff": {
    "vram": 2148692488,
-   "best_score": 11886,
-   "best_by": ""
+   "best_score": 9836,
+   "best_by": "autopilot"
   },
   "freeGroundPuff": {
    "vram": 2148694252,
@@ -21477,6 +25021,7 @@
   "spawnBouncePickupEffect": "local_source_1129576398990",
   "respawnVariantPickups": "local_source_1129576398991",
   "runPickupRespawnLoop": "local_source_1129576398992",
+  "spawnPanelSprites": "local_source_1129576398993",
   "startSfxCueFromTable": "local_source_1129576398994",
   "startSfxCueFromSecondTable": "local_source_1129576398995",
   "startCharBlink": "local_source_1129576398997",
@@ -21603,6 +25148,7 @@
   "updateMenuItemSlide": "local_source_1129576399220",
   "slideSpritesMatchingTask": "local_source_1129576399221",
   "func_80015FAC": "local_source_1129576399222",
+  "func_80016150": "local_source_1129576399223",
   "settleSpriteFall": "local_source_1129576399226",
   "settleSpritesMatchingTask": "local_source_1129576399227",
   "transformBoxAabb": "local_source_1129576399230",
@@ -21948,6 +25494,7 @@
   "func_8002DE48": "local_source_1129576399791",
   "buildQuadDisplayList": "local_source_1129576399792",
   "func_8002EDF0": "local_source_1129576399795",
+  "func_8002F278": "local_source_1129576399796",
   "projectToBackdrop": "local_source_1129576399798",
   "transformVec3sByMatrix": "local_source_1129576399799",
   "transformVtxByMatrix": "local_source_1129576399800",
@@ -22060,6 +25607,7 @@
   "spawnJointSparkVolleys": "local_source_1129576400437",
   "func_8010E048": "local_source_1129576400413",
   "tiltObjectDown": "local_source_1129576400581",
+  "func_80121D48_raw_slot_04": "local_source_1129576400654",
   "freeObjectDebris": "local_source_1129576400403",
   "func_80121F5C_raw_slot_04": "local_source_1129576400655",
   "freePlayerDebris": "local_source_1129576400368",
@@ -22079,6 +25627,7 @@
   "checkPortalTrigger": "local_source_1129576400371",
   "func_80112924": "local_source_1129576400450",
   "updateObjTransform": "local_source_1129576400414",
+  "func_80122A68_raw_slot_00": "local_source_1129576400638",
   "func_80122C7C_raw_slot_01": "local_source_1129576400643",
   "func_80122CE4_raw_slot_00": "local_source_1129576400639",
   "func_80122CF4": "local_source_1129576400538",
@@ -22113,6 +25662,7 @@
   "freeEffectItems": "local_source_1129576400554",
   "func_80125F18": "local_source_1129576400556",
   "func_8012694C": "local_source_1129576400357",
+  "func_80126C58": "local_source_1129576400358",
   "runTripleSpriteSequence": "local_source_1129576400558",
   "groundPuffSpawnTask": "local_source_1129576400559",
   "freeGroundPuff": "local_source_1129576400562",
@@ -48239,7 +51789,7 @@
   },
   {
    "address": 2148030508,
-   "type": "M2C_UNK",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -48264,7 +51814,7 @@
   },
   {
    "address": 2148133160,
-   "type": "ObjChunk *[]",
+   "type": "u8 *[]",
    "source": "match"
   },
   {
@@ -48824,7 +52374,7 @@
   },
   {
    "address": 2148270400,
-   "type": "M2C_UNK",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -49334,7 +52884,7 @@
   },
   {
    "address": 2148628516,
-   "type": "s8 *",
+   "type": "u8 *",
    "source": "match"
   },
   {
@@ -49469,7 +53019,7 @@
   },
   {
    "address": 2148645058,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -50029,7 +53579,7 @@
   },
   {
    "address": 2148661271,
-   "type": "u8[]",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -50134,7 +53684,7 @@
   },
   {
    "address": 2148662380,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {

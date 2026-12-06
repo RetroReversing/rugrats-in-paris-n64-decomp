@@ -125,7 +125,8 @@ void func_80028F04(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
             var_t5 = var_s0;
             var_s0 = *(u32 *)var_t8;
             var_t8 += 4;
-            var_v1 = 4 - var_t6;
+            var_v1 = 4;
+            var_v1 -= var_t6;
             var_t6 = 0x20;
         }
         temp_a1 = var_a1 | (var_t5 >> (0x20 - var_v1));

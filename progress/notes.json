@@ -1757,6 +1757,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:957f9c939805d2dbc41f906688545347ab78494da7404fc6a09500d0ee131b0f"
  },
  {
+  "function": "func_80126C58",
+  "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953498.702925,
+  "score_before": 10608,
+  "score_after": 8548,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:572fc115f4fc58cf72dd2a19892b27bf84dd83eced396e463db7e82e595d0d47"
+ },
+ {
   "function": "gameMain",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7469 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8594 under its own settings (the saved C: 6439); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8915,6 +8924,14 @@
   "score_after": 1070
  },
  {
+  "function": "spawnPanelSprites",
+  "text": "Profile probe: this saved C scores 8492 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 11106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480536.387862,
+  "score_before": 11106,
+  "score_after": 8492
+ },
+ {
   "function": "func_8002EDF0",
   "text": "Profile probe: this saved C scores 5155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 6480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8939,12 +8956,36 @@
   "score_after": 5380
  },
  {
+  "function": "func_80122838",
+  "text": "Profile probe: this saved C scores 6202 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480572.1538172,
+  "score_before": 6937,
+  "score_after": 6202
+ },
+ {
+  "function": "func_8002F278",
+  "text": "Profile probe: this saved C scores 5055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480586.17419,
+  "score_before": 6380,
+  "score_after": 5055
+ },
+ {
   "function": "func_801251C0_raw_slot_01",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 18296 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480591.094649,
   "score_before": 18296,
   "score_after": 12003
+ },
+ {
+  "function": "func_80016150",
+  "text": "Profile probe: this saved C scores 6190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480595.09479,
+  "score_before": 7270,
+  "score_after": 6190
  },
  {
   "function": "func_80124E10",
@@ -9129,6 +9170,14 @@
   "created_at": 1796485063.507724,
   "score_before": 17966,
   "score_after": 12003
+ },
+ {
+  "function": "func_80016150",
+  "text": "Profile probe: this saved C scores 5695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796485257.377814,
+  "score_before": 6765,
+  "score_after": 5695
  },
  {
   "function": "func_80124E10",
@@ -9740,6 +9789,15 @@
   "score_after": 2410
  },
  {
+  "function": "func_80121D48_raw_slot_04",
+  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796590897.281423,
+  "score_before": 7157,
+  "score_after": 6502,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
+ },
+ {
   "function": "func_80121DAC_raw_slot_06",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-3: boundary verdict (start cut 16 bytes late). get_boundary_evidence: func_80129B30 calls `jal func_80121D9C` (0x80121D9C), and the 4 words 0x80121D9C..0x80121DAB (lui $at,0x41CC; ori 0xCCCD; mtc1 $at,$f2; nop = 25.6f into $f2) are in no function; the slice here then stores that $f2 to 0x1A8/0x1AC as if uninitialised. No agent boundary action extends a start backwards into unmapped words (join_previous needs an adjacent row; trim_start/adjust only cut), so the user must move the entry to 0x80121D9C in Review function boundaries. Profile evidence: needs -g (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Under -g the plain C (statements in field order, last add `pos.z += hit[2]` without the `zero = hit[2]` reuse) is 425 vs the 165 scaffolded best: the only remaining rows are the uninit stores' schedule (priority 1 vs the target's 3, which comes from the real 25.6f set) and f2/f4/f6 allocation, i.e. exactly the cut-off constant. Statement-order grids (720 perms), do-while fences, volatile pins and struct/union spellings all fail to reproduce it faithfully; once the start is fixed, write `box[0].x = box[0].y = 25.6f` and it should match.",
   "by": "manual-6cd9341694484e7d",
@@ -9772,14 +9830,6 @@
   "score_after": 950
  },
  {
-  "function": "func_80122838",
-  "text": "Profile probe: this saved C scores 6202 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480572.1538172,
-  "score_before": 6937,
-  "score_after": 6202
- },
- {
   "function": "func_80122A68_raw_slot_00",
   "text": "Best 945 unchanged. Target frame saves $ra at 0x90, ours 0x94 and extra $fp saved. Next step: restore saved best, drop fl pointer macro, keep only zp.",
   "by": "claude-sonnet-10",
@@ -9788,37 +9838,64 @@
   "score_after": 945
  },
  {
-  "function": "func_80121D48_raw_slot_04",
-  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
+  "function": "func_80017C20",
+  "text": "Best score is 8488 after 92+ attempts. The draft is far from the target: the target has 256 instructions and the draft has 236. The target frame is 0xd0 and the draft frame is 0xc0. The target keeps arg0 in s3 and saves 8 registers. Next step: rewrite as structured C with a while loop over records and an inner for loop over the segment rows, then compare the frame size.",
   "by": "claude-sonnet-10",
-  "created_at": 1796590897.281423,
-  "score_before": 7157,
-  "score_after": 6502,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
+  "created_at": 1796593024.978201,
+  "score_before": 10566,
+  "score_after": 8488,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:afbe363da0f0c1bbd9c4577e0ddbfcc89614ff19a519a789e420836ced1394b4"
  },
  {
-  "function": "func_80016150",
-  "text": "Profile probe: this saved C scores 6190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480595.09479,
-  "score_before": 7270,
-  "score_after": 6190
+  "function": "func_8011D480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. m2c draft is truncated: jump table at func_80123484+0x6C (12 entries) isn't in the project, so the switch cases are undrafted (draft is ~20000 off). Needs the table bytes imported (report_data_region / read_data) and a rewrite from the assembly. Next step: read_data at 0x801233F0 to get the case targets, then write the switch by hand.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593048.865525,
+  "score_before": 20946,
+  "score_after": 20946
  },
  {
-  "function": "func_80016150",
-  "text": "Profile probe: this saved C scores 5695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796485257.377814,
-  "score_before": 6765,
-  "score_after": 5695
+  "function": "func_80126C58",
+  "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593229.047835,
+  "score_before": 11386,
+  "score_after": 6724,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
  },
  {
-  "function": "spawnPanelSprites",
-  "text": "Profile probe: this saved C scores 8492 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 11106 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480536.387862,
-  "score_before": 11106,
-  "score_after": 8492
+  "function": "func_801243B0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593233.8545,
+  "score_before": 9721,
+  "score_after": 9721
+ },
+ {
+  "function": "func_80133828",
+  "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593411.448821,
+  "score_before": 16687,
+  "score_after": 11495,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:325619333865e6d09d9e77e2e595ed8da63e1afae092440ed23f07b64b5fb3c4"
+ },
+ {
+  "function": "func_800284C4",
+  "text": "Hand-off of func_800284C4: best 1441 (30 differing rows) in /tmp/dd-sonnet-rug-23/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | sw $ra, 0x10($sp) | sw $ra, 0x20($sp)\n  < | sw $fp, 0x14($sp) | \n  < | move $fp, $sp | \n  s | sw $a0, 0x18($sp) | sw $a0, 0x10($sp)\n  s | sw $a1, 0x1c($sp) | sw $a1, 0x14($sp)\n  s | sw $a2, 0x20($sp) | sw $a2, 0x18($sp)\n  s | sw $a3, 0x24($sp) | sw $a3, 0x1c($sp)\n  r | srl $v0, $a0, 7 | srl $a0, $a0, 7\n  r | lui $v1, %hi(gStatusByte) | lui $v0, %hi(gStatusByte)\n  r | lbu $v1, %lo(gStatusByte)($v1) | lbu $v0, %lo(gStatusByte)($v0)\n  o | nop | \n  r | sltu $v0, $v1, $v0 | sltu $v0, $v0, $a0\n  i | bnez $v0, 0x7c | bnez $v0, 0x60\n  | | addiu $v0, $zero, 0 | move $v0, $zero\n  o |  | nop\n  > |  | beqz $v0, 0x60\n  i | lw $ra, 0x10($sp) | lw $a0, 0x14($sp)\n  i | lw $fp, 0x14($sp) | lw $a1, 0x18($sp)\n  r | lw $a0, 0x1c($sp) | lw $a2, 0x1c($sp)\n  i | lw $a1, 0x20($sp) | lw $a3, 0x38($sp)\n  < | lw $a2, 0x24($sp) | \n  < | lw $a3, 0x38($sp) | \n  < | beqz $v0, 0x7c | \n  < | addiu $sp, $sp, 0x2c | \n  < | lui $ra, %hi(D_800284C0) | \n  i | lw $ra, %lo(D_800284C0)($ra) | lw $ra, 0x20($sp)\n  o |  | jr $ra\n  s | addiu $sp, $sp, -4 | addiu $sp, $sp, 0x28\n  o | jr $ra | \n  o | nop | \n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (3 rows):\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-result copy: insn 68 takes a copy of the result ($v0) of the call to isSlotFlagSet (insn 66), C line 24.\n  cause: call-result copy: insn 92 takes a copy of the result ($v0) of the call to startFormattedText (insn 90), C line 27.\n  cause: return-value copy: insn 97 puts a copy of pseudo 78 into $v0 (the function's result), C 24: var_v0 = isSlotFlagSet();.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (2.00), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (2.00), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 68 takes a copy of the result ($v0) of the call to isSlotFlagSet (insn 66), C line 24.\n  cause: call-result copy: insn 92 takes a copy of the result ($v0) of the call to startFormattedText (insn 90), C line 27.\n  cause: return-value copy: insn 97 puts a copy of pseudo 78 into $v0 (the function's result), C 24: var_v0 = isSlotFlagSet();.\n  $a2 where the target has $a0 (1 row):\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - none: skip-list function claimed by setup\n\nFindings:\nOn the user's skip list; released at once, no work done.",
+  "by": "manual-d353fc59e50d46b5",
+  "created_at": 1796593729.820171,
+  "score_before": 1441,
+  "score_after": 1441
+ },
+ {
+  "function": "func_80120F34_raw_slot_04",
+  "text": "Structured rewrite reached 8039 (from 10574), revision 34b522dbdc8bbf7fc697. Layout: 0x34-byte task-args struct at sp18 (kind@0, idx@4, fx@0x28), copied from *(gCurrentTask+0x24); object o has model@4, pos xyz@0x68; vec at sp50 and sp60. Model arg is (*(s32***)(spawnDebrisAtFixedPos+0xA0))[kind]; bounce table read is u16 (lhu). Remaining: frame 0x88 vs mine 0x80, target keeps &args in s0 (lw 4($s0)) and o in s1, fx in s2, &o->x in s3; target uses literal 0x80120AB0 for D_80120AB0 (no reloc); my dead vec stores likely dropped. Next step: copy args via a pointer local (TaskArgs *t = &a) and make sp50/sp60 vectors non-dead.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593734.572517,
+  "score_before": 10574,
+  "score_after": 8039,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
  },
  {
   "function": "spawnPanelSprites",
@@ -9829,29 +9906,440 @@
   "score_after": 7635
  },
  {
-  "function": "func_8002F278",
-  "text": "Profile probe: this saved C scores 5055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480586.17419,
-  "score_before": 6380,
-  "score_after": 5055
- },
- {
-  "function": "func_80126C58",
-  "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953498.702925,
-  "score_before": 10608,
-  "score_after": 8548,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:572fc115f4fc58cf72dd2a19892b27bf84dd83eced396e463db7e82e595d0d47"
- },
- {
-  "function": "func_80126C58",
-  "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
+  "function": "func_8000B7C8",
+  "text": "Saved best 9844 (src 76c7a7e0de35) still best. This session: do-while with separate o18/o34/o28 offset vars scored 23278 (worse; compiler hoists table bases into fp/s regs, 0x48 frame vs target 0x40). Earlier for-loop with i*stride 21228. Target uses s0-s6 only, no fp. Next step: restore saved_best and try the pointer-walking form (char *p18 = gDebrisOwner; p18 += 0x18) instead of base+offset so bases aren't hoisted.",
   "by": "claude-sonnet-10",
-  "created_at": 1796593229.047835,
-  "score_before": 11386,
-  "score_after": 6724,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
+  "created_at": 1796594181.104702,
+  "score_before": 9844,
+  "score_after": 9844,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
+ },
+ {
+  "function": "func_8002E404",
+  "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594210.260004,
+  "score_before": 5825,
+  "score_after": 5825,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+ },
+ {
+  "function": "func_80129B30",
+  "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594226.963643,
+  "score_before": 14119,
+  "score_after": 14119,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "Not worked this session (310 insns, saved best 11198, jump-table switch in a script interpreter). Restore get_candidate(base=\"saved_best\"). Next step: rewrite the m2c switch with a typed script cursor (u32 *pc) and case bodies sharing a common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594235.989358,
+  "score_before": 18611,
+  "score_after": 18611,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594255.543964,
+  "score_before": 6560,
+  "score_after": 6560,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
+ },
+ {
+  "function": "func_800130D0",
+  "text": "Can't get closer within this session's budget. Best 7485 (saved_best): local struct copies T{s16 v[12]} of D_80065D80..E28 into T t[8]; switch(arg1) picks t[k].v[cur*2] (case0->t[2],1->t[3],2->t[0],3->t[1],4->t[4],5->t[5],6->t[6],default->t[7]); loop i<2 with conflict scan over gNumPlayers. char*/u16* pointer-math variant scored 9351 (worse). Target precomputes 7 base pointers in s0,s1,t5-t9, does the arg1<7 check inside loop, reloads gNumPlayers per iteration (mine hoists). Next step: try an explicit u8 stack buffer with base = buf + cur*4 and per-case pointer locals.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594307.207758,
+  "score_before": 7485,
+  "score_after": 7485,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:c02bb6022a51a30a76336b31fcda03f633b458bfd880fd347c2b39f05c262624"
+ },
+ {
+  "function": "func_8001695C",
+  "text": "Can't get closer in this session. Structured rewrite scored 9695 vs saved best 6164 (m2c goto form). Target is 331 insns vs my 273: target duplicates call sequences per switch arm (9x applyToSpritesInGroup, each arm has its own loop). Next step: restore saved_best and write each m&0xF00 arm as its own full do-while loop (no shared fn pointer) in target branch order.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594334.154199,
+  "score_before": 9362,
+  "score_after": 9362,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9e33fa3b0af9cb90a3db3d924168d1d20d96c9a1dfba58966c22138696285ba5"
+ },
+ {
+  "function": "func_8002E8C0",
+  "text": "Large 1328-byte display-list builder; saved best 7215 unchanged. Local repairs (global wrap, param copy elim, signedness, decl order) gave no gain (\u22657215). Target keeps arg2 in s1 and arg0 in t0; candidate swaps these, suggesting arg1/arg2 roles differ (a1=arg1 in s-reg in candidate). Next step: rewrite from scratch with a Gfx cursor local (Gfx *p = *arg2) per branch, writing back *arg2 = p at the end, and typed structs for arg1 (u16 idx[4]; u8 rgb) and arg3 (f32-scale u8 at 0x14/0x15).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594370.898323,
+  "score_before": 8570,
+  "score_after": 7215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
+ },
+ {
+  "function": "func_80013918",
+  "text": "Local repairs: randomIndex returns value (temp_a1 = randomIndex(0xA)) -> 6959. Frame is 0x148 vs target 0x78: the sp[256] local is wrong (target frame is tiny); the sp+idx*2 +0x20 read is likely a real array (e.g. a global/stack u16[]). Gotty m2c draft; needs structured rewrite (per-player loop, button struct stride 0x24).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594421.408345,
+  "score_before": 7269,
+  "score_after": 6959,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
+ },
+ {
+  "function": "func_80028F04",
+  "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594522.767972,
+  "score_before": 23595,
+  "score_after": 22735,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
+ },
+ {
+  "function": "func_80124E10",
+  "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594552.174232,
+  "score_before": 30062,
+  "score_after": 29367,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
+ },
+ {
+  "function": "func_80111FB0",
+  "text": "Two clean rewrites scored 12352 (shared tail) and 14144 (switch w/ TAIL macro per case), both worse than saved 10623. Target frame 0x180: locals at sp18 (hit buffer, ~0x70), sp88 (box, 0x30), spB8 (pos[3]), spC8 (mtx 0x40), sp108..sp140 (4 V3 offsets at 0x108/0x118/0x128/0x138), sp148/14C (h0,h1). My locals shrank the frame to 0x140/0x178; declare hitbuf[0x70]/box[0x30] sizes to fit. Target tail reloads gCurrentTask 4x.\nclean struct rewrite with shared tail (12352) and with per-case duplicated tail (14144)\nboth worse than 10623; frame size mismatched (0x178 / 0x140 vs 0x180)",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594607.3151739,
+  "score_before": 12352,
+  "score_after": 12352,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
+ },
+ {
+  "function": "func_8012218C_raw_slot_04",
+  "text": "Not worked beyond review (stub compile only; saved best 9294 kept). try_local_repairs fails here: 'multiple ROM overlays cover 0x80123534'. m2c draft has pointer/int mixups; needs struct typing for the effect object (+0xA4..AC, +0xE0..E8) and actor (+0x68..70, +0x1E8), then a while-loop restructure of the loop_1 section. Target frame 0x170.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594626.318829,
+  "score_before": 34713,
+  "score_after": 34713,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:8b98876a91a8353dd86acacebb7a5e7737a4340df49066e1b1948767c962d0a8"
+ },
+ {
+  "function": "func_80004FB0",
+  "text": "Tried a hand rewrite (kind==3 / 2 / 4 / default branches, f32 *(obj+off) stores, doubles reloaded from D_80063B70/78 each time): scored 23986, worse than saved 14833. Target frame is 0x78 and keeps the doubles in $f28/$f30 across calls (mfc1 $a2,$f28 x8; mtc1 $at,$f30). Mine used frame 0x60 and reloaded the constants 14 times. Target keeps s4=arg0, s6=arg2, s5=arg3 in saved registers.\nfull rewrite with per-kind branches and global doubles reloaded inline\nscore 23986, worse; frame 0x60 vs target 0x78",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594689.679959,
+  "score_before": 17739,
+  "score_after": 17739,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
+ },
+ {
+  "function": "func_80121D04",
+  "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594806.510175,
+  "score_before": 17083,
+  "score_after": 10900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:82f0d1f911c3eff7788c0ead639751363e73cbe1d3552aa58a3520bb88fba02a"
+ },
+ {
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-5: boundary (start 16 bytes late, real entry 0x80121D9C), already documented by earlier notes; skipped without compiling.",
+  "by": "manual-67fbb2541a1c4d46",
+  "created_at": 1796594901.545089,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "gCounterDisplay",
+  "text": "Best 12584 (revision 4460c8b7197a44e8c67d; was 18618). Clean loops over gLinkedPair[4], u8 flags[4][4], f32 vel[4][3], f32 c[3] (cx=c[0], cz=c[2]) in memory, box[0x60]. Frame now 0x168 vs target 0x160. Target saves only f20,f22: f22 = hoisted 12.8f (lui 0x414c), f20 probably 1.0f (the two reciprocals), so inv/inv2 are NOT callee-saved floats in the target: compute 1.0f/n inline at use (inv at the vel *= loop, inv2 at centroid). Also target puts the local pointer sp18 at 0x11c, &e0 at 0x10c (extra spills for 'sp11C/sp10C' pointers: keep buf/e0 pointers as locals u8 *pb=buf; u32 *pe=&e1 and pass them). Next step: replace inv/inv2 float locals by inline divisions and add pointer locals for buf and &e1.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594963.7410371,
+  "score_before": 14438,
+  "score_after": 12584,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:0d2055cb827f4288b0eb7e56dd1cd06ab25be35626413c637d0a5c0616a38de4"
+ },
+ {
+  "function": "runGroundPuff",
+  "text": "Not seriously worked (441-insn target; saved C is the raw m2c draft, best 11886). Target frame is 0x150 and it saves fp/s7..s0 plus $f20-$f24. Types are wrong: temp_s1 should be an object struct pointer (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1C0 aabb, 0x1E8 kind), sp90 is reused as both loop counter and a float temp, and spC8 is unused. Restore with get_candidate(base=\"saved_best\"). Next step: rewrite with a struct pointer and a for(i<4) loop over gLinkedPair[], and drop the goto block_17.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594990.324333,
+  "score_before": 12821,
+  "score_after": 12821,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f77a4da1f729fca27d39af2d5319901c0233aa36c4cf9f535409800325f20ed3"
+ },
+ {
+  "function": "func_80126250",
+  "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595009.088927,
+  "score_before": 15428,
+  "score_after": 15428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
+ },
+ {
+  "function": "buildRenderDisplayList",
+  "text": "Only a stub was compiled this session; saved best 7845 (m2c draft) unchanged. 490-insn target with repeated display-list emit blocks. Next step: restore saved_best and rewrite using a Gfx* cursor (u32 w0,w1; *gp++ pattern) held in a local, passing &gp to drawModelPass.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595030.601215,
+  "score_before": 48800,
+  "score_after": 48800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:99aa39ce6e8d2229a53110d97445f3e599ad48bebf7a75bf820ef11405736ed0"
+ },
+ {
+  "function": "func_80125678",
+  "text": "Can't get closer this session: 510-insn target, only a stub compiled; saved best 19623 unchanged. Next step: restore saved_best, type the object struct (0x68 pos, 0xA0 vel, 0x1A8 aabb, 0x1E8 flag) and split init/update loops using the gLinkedPair 4-entry scan.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595040.961089,
+  "score_before": 50800,
+  "score_after": 50800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e5e90f4aefea1037d97ffdcc57d1995078303432f867ce63552522c6468ab3db"
+ },
+ {
+  "function": "func_800082C8",
+  "text": "Only fixed vec3Length prototype (16218->16118). Target frame is 0x208 vs ours 0x100: target has much larger locals (likely several 0x40 matrices/arrays on stack, e.g. per-object arrays sized for up to ~? entries at 0x20/0x60/0x130/0x170). Target also keeps arg2 in s7 and arg3 in s0 early. Draft still has allocChunkData return mismatch (unset_v0) and pointer-type warnings. Lots of work remains; it's a full rewrite.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595077.04962,
+  "score_before": 16218,
+  "score_after": 16118,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4245560223d0709f50550228321026fc368795b147c5a7168067dd859917cadb"
+ },
+ {
+  "function": "func_80014724",
+  "text": "Huge (2336 bytes, 584 insns); raw m2c draft only, saved best 17946. Not worked this session. Next step: restore saved_best, replace M2C_FIELD with typed arrays/structs, make sp28 a u16[4]/s16[4] array, and convert goto loop to for loops; compile and diff against the 0x100 frame.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595098.123986,
+  "score_before": 19371,
+  "score_after": 19371,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e177c506bbc23d8c6cff31c53853fde8a6cf198383733fec8beffbaf0a95960c"
+ },
+ {
+  "function": "func_800309F4",
+  "text": "592-insn N64 gfx display-list builder (G_TEXTURE/loadblock/settile words by bpp: low 2 bits of arg0[0] = 1/2/else; 0x70 mask = format). Only raw m2c draft exists (40950, 505 insns vs 592). Target uses a stack-saved s0 and a8-style moves; a rewrite should use a Gfx* cursor (u32 pairs, ++ per command) with the three size branches (4/8/16bpp) as separate blocks, helper loops for log2 of width/height. Not attempted beyond one reorder (no change).\nswapped var_t0/var_t1 init order\nscore unchanged 40950",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595152.031438,
+  "score_before": 40950,
+  "score_after": 40950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:3c99e4933a8687c890ca094aa8dc6abc1a534ae4d7635ea3865104c20bec7dd4"
+ },
+ {
+  "function": "func_801201CC_raw_slot_00",
+  "text": "Best is 9879 (revision a1e4121f866b8b34fb9a). It came from initialising unksp7E and unksp76 to 0 and adding `s32 unkpad[2]`. Frame is -0xb0 against the target's -0xc0. `unkpad[4]` scored 9905 and gave -0xb8, so the padding adds the wrong amount. Real locals are still needed (sprite handles and per-row ids). The target has 608 instructions against our 573, so a lot of code is missing.\nunkpad[4] instead of unkpad[2]\nFrame -0xb8, score 9905 (worse than 9879)",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595355.832729,
+  "score_before": 10623,
+  "score_after": 9879,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
+ },
+ {
+  "function": "func_8001CBC0",
+  "text": "Not attempted in depth (2788 bytes, 697 insns; saved best 37692 from m2c draft). Iris-wipe display-list builder: four near-identical quad blocks (getPendingFreeEntry 0x1E000130..133), each with Gfx-style word writes (0xDE/0xE4/0xE1/0xF1), clamp x&~(x>>31) and s16 mul>>7 helpers. Next step: restore saved_best, write one block as a macro for gSPDisplayList-style writes (gDlWritePtr++ per word), expand 4 times.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595382.084125,
+  "score_before": 69710,
+  "score_after": 69710,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:74f203d816b35a9011629ba2693321b4d922435d1250c725488d92c708f0b0cc"
+ },
+ {
+  "function": "func_80032364",
+  "text": "Can't get closer in this session: 740-insn display-list builder, only m2c draft (saved best 54618) with ~100 temps; session budget insufficient for a rewrite. Texture-load builder (chunks of <=0x800 bytes TMEM, loop emitting 0xE6/F4/E7/F2/E4/E1/F1 words, flip flags 8/0x10 in arg0+0x158). Next step: restore saved_best, define word-emit macro (*p++ = x) and clamp-to-zero helper, match loop body first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595425.289056,
+  "score_before": 73800,
+  "score_after": 73800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
+ },
+ {
+  "function": "formatToBuffer",
+  "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595446.32465,
+  "score_before": 74595,
+  "score_after": 74595,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
+ },
+ {
+  "function": "drawBackdropTask",
+  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595458.242981,
+  "score_before": 51120,
+  "score_after": 51120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
+ },
+ {
+  "function": "func_80121DBC_raw_slot_00",
+  "text": "3160-byte, 790-insn task function. I can't get closer within this session's budget. Only a stub was compiled (78800); saved best 36578. Next step: start from the saved best, then fix the float-constant and spawnDebrisAtFixedPos table indexing. Wrap the angle normalise loops (>=2pi, <0) in a helper macro.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595474.619538,
+  "score_before": 36578,
+  "score_after": 36578,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cc63cf96a6e8cc9831bdd900712501655461f6b657b313f6612e57628c036ff7"
+ },
+ {
+  "function": "func_800315F8",
+  "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595500.883185,
+  "score_before": 41019,
+  "score_after": 41019,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
+ },
+ {
+  "function": "func_80001F34",
+  "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595517.953996,
+  "score_before": 84005,
+  "score_after": 84005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cf9720b607258fcefb46d8aee04f9e0c16002b6efa83bf130d858d40b2e5d639"
+ },
+ {
+  "function": "func_8012406C",
+  "text": "Cannot get closer within session budget: 3492 bytes, score 13231, 317 differing rows. Local repairs (6 families) gave no gain. Candidate frame is smaller than target (target sp 0x60, s2 saved at 0x40 vs our 0x38), so extra stack locals are missing. Angle-wrap loops repeat ~20x; likely an original macro. Next step: rewrite with typed struct fields and one wrap-angle macro, fixing frame size before registers.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595553.917888,
+  "score_before": 23667,
+  "score_after": 13231,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:2591b6356261c8eac5fc6d7489a42392ec6764d9106224186c169aba90368b30"
+ },
+ {
+  "function": "func_800284C4",
+  "text": "Boundary problem: first word 0x800284C4 allocates 0x28 frame never restored (epilogue restores 0x2c); hand-written varargs forwarder. No C matches this extent; needs boundary review (suggested start +4). Not tuned; compiled only a stub to release.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595572.537921,
+  "score_before": 1721,
+  "score_after": 1721,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:1b256cedc3787be8651184f572a9429d7cb1a9ffd5654ba929670def26bfcc5e"
+ },
+ {
+  "function": "func_80035D68",
+  "text": "Hand-written asm: uses $at as GPR, saves $ra in $t5 across 8 jalr $t3 calls with no stack frame, custom register convention. Matches earlier note.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595576.458865,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_800358A0",
+  "text": "Hand-written asm: bltzal $zero PC-relative inline table, $at as scratch; sibling of asm func_80035994.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595579.9766479,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8012C7CC",
+  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595590.487665,
+  "score_before": 79805,
+  "score_after": 79805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
+ },
+ {
+  "function": "readAudioFrame",
+  "text": "u32 array-index fetch made no change (still 71859, frame 0x130 vs target 0xf8; target 960 insns vs 858). Target uses sra/andi 0x3ff/sll 2 per fetch and a 'b' per read, so the RD macro is probably a real inline function or loop rather than if/else. Next step: write RD as a static helper taking a bit-reader state struct on the stack.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595704.016576,
+  "score_before": 71859,
+  "score_after": 71859,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:063d8e7c057bd51dc4884e770063cea7ea4ad850bd80c68e3ec418a5b41562ad"
+ },
+ {
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "Boundary problem: the real entry is 0x80121D9C (lui/ori/mtc1 of 25.6f into $f2 sit in the 16 bytes before the claimed start). Already documented. No C can match this extent. Needs a boundary decision.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595711.167147,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ace370e5f30532f4ed73a6ee460739f0c0ba30bcc38cb153118914da95c6a177"
+ },
+ {
+  "function": "func_80017C20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new attempts this session. 92+ attempts already, best score 8488. Next step: rewrite as a structured while loop over records with an inner for loop over the segment rows, then compare frame size (target 0xd0).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595727.445602,
+  "score_before": 8043,
+  "score_after": 8043
+ },
+ {
+  "function": "func_8011D480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The 12-entry jump table at func_80123484+0x6C is not in the project, so the switch cases can't be drafted. Next step: read_data at 0x801233F0 for the case targets, then write the switch from the assembly.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595731.610628,
+  "score_before": 20946,
+  "score_after": 20946
+ },
+ {
+  "function": "func_801243B0_raw_slot_01",
+  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595899.683198,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
+  "function": "func_80133828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595904.889527,
+  "score_before": 9666,
+  "score_after": 9666
+ },
+ {
+  "function": "func_80120F34_raw_slot_04",
+  "text": "Best 8039 (rev 34b522dbdc8bbf7fc697). An extra Vec3x local grew the frame to 0x90 (target 0x88) with no gain. Target is 246 insns vs my 218 and saves s0-s3. It keeps &args in s0 and reloads fields with lw 4($s0), so idx is not cached. Next step: read a.idx only through a pointer to args and recompute the func_80123014 table address (lui/addu) at each use.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595933.902757,
+  "score_before": 8039,
+  "score_after": 8039,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
+ },
+ {
+  "function": "func_8000B7C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. History: do-while with offset vars 23278, for-loop 21228, best saved 9844 (8109 under -O2 -g via try_compiler, not applied). Target uses s0-s6 only, no fp, frame 0x40. Next step: pointer-walking (p += 0x18) in the row loop so table bases aren't hoisted into fp.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595952.84237,
+  "score_before": 9844,
+  "score_after": 9844
+ },
+ {
+  "function": "func_80129B30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (309 insns, saved best 14119). Next step: replace M2C_FIELD with a task-object struct (0x68 pos, 0xA0 vel, 0x28 state) and write the goto loops as while/for loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595957.074712,
+  "score_before": 14119,
+  "score_after": 14119
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; 310-insn script interpreter switch, saved best ~11198. Next step: rewrite with typed cursor (s32 *pc) local, case bodies sharing common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595983.427132,
+  "score_before": 11198,
+  "score_after": 11198
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595988.569945,
+  "score_before": 6350,
+  "score_after": 6350
+ },
+ {
+  "function": "func_800130D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Best stays 7485. Next step: the target precomputes 7 base pointers (s0, s1, t5-t9) before the arg1<7 check. Try an up-front pointer table.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796596020.749579,
+  "score_before": 7485,
+  "score_after": 7485
+ },
+ {
+  "function": "func_8001695C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. Best stays 6164 (saved_best). Next step: write each m8&0xF00 arm as its own full do-while loop, with no shared function pointer, in target branch order.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796596025.571606,
+  "score_before": 6164,
+  "score_after": 6164
  }
 ]

@@ -276,7 +276,7 @@ s32 func_8001CBC0(void) {
             var_v0 = (s32) (temp_a3 * (s16) temp_lo) >> 7;
             var_v1 = -(var_v0 < 1);
         }
-        var_a0 = (var_v0 & var_v1) * -0x10000;
+        var_a0 = (-(var_v0 & var_v1)) * 0x10000;
     } else {
         var_a0 = 0;
     }

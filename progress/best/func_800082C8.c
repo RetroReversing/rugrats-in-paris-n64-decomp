@@ -27,7 +27,7 @@ s32 rollPercent(s32); /* matched callee */
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 void spawnSpriteGroup(s32, s32, s32 *); /* matched callee */
 void transformPointByMtx(void *, void *, void *); /* matched callee */
-f32 vec3Length(void *, void *); /* matched callee */
+f32 vec3Length(void *); /* matched callee */
 void waitFrames(s32); /* matched callee */
 f64 atan2(f64, f64);                        /* extern */
 extern M2C_UNK D_80058758;
@@ -296,7 +296,7 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
                 sp120[1] = 0;
                 sp120[0] = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(*temp_s0_2, f32 *, 0xA4);
                 sp120[2] = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(*temp_s0_2, f32 *, 0xAC);
-                temp_fs2 = vec3Length(sp120, unset_a1);
+                temp_fs2 = vec3Length(sp120);
                 temp_fs0 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(*temp_s0_2, f32 *, 0xA8);
                 temp_fs1_2 = (f32) atan2((f64) sp120[0], (f64) sp120[2]);
                 M2C_FIELD(*temp_s0_2, M2C_UNK **, 0xA0) = &gSparkFrameList;

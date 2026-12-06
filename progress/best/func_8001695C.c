@@ -113,13 +113,15 @@ void func_8001695C(void *arg0, s32 arg1, s32 *arg2) {
         if (temp_v1_2 != 0x500) {
             if (temp_v1_2 == 0x600) {
                 var_a1 = &resetSpriteState;
+              applyToSpritesInGroup(0x100, var_a1);
             } else if (temp_v1_2 != 0x400) {
                 var_a1 = &resetSpriteLayer;
+              applyToSpritesInGroup(0x100, var_a1);
             } else {
                 applyToSpritesInGroup(0x100, &resetSpriteState);
                 var_a1 = &orSpriteFlags5;
+              applyToSpritesInGroup(0x100, var_a1);
             }
-            applyToSpritesInGroup(0x100, var_a1);
         }
         applyToObjectsById(0x1FF, &setSpriteTintBlue);
         (((Rec_func_8001695C_arg0 *) arg0)->m8) = (s32) ((((Rec_func_8001695C_arg0 *) arg0)->m8) | 4);

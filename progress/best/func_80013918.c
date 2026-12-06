@@ -20,7 +20,7 @@ void menuSetRoot();
 void menuGoBack();
 void placePlayerCursor();
 s32 playSfx();
-void randomIndex();
+s32 *randomIndex();
 void * createEffectTask();
 void * findTaskByMaskedId();
 u16 func_800130D0();
@@ -230,8 +230,7 @@ block_38:
         var_s0_2 = &D_80085658;
         do {
 loop_44:
-            randomIndex(0xA);
-            temp_a1 = unset_v0;
+            temp_a1 = randomIndex(0xA);
             var_a2 = 0;
             if (var_s1_3 != 0) {
                 var_s1_2 = 0;

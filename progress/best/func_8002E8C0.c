@@ -226,13 +226,14 @@ if (var_a3 < 4U) goto __repair_rows;
         var_a1_3 = (((Rec_func_8002E8C0_D_80066ED8 *) gRenderModeTable)->m10);
         var_a2_2 = (((Rec_func_8002E8C0_D_80066ED8 *) gRenderModeTable)->m14);
         var_s0_2 = temp_s0_2 | 0x7F;
+      gfxSetRenderMode(arg2, var_a2, var_a2_2, var_a3_2);
     } else {
         temp_v0_4 = (gRenderModeIndex * 8) + gRenderModeTable;
         var_a2 = (((Rec_func_8002E8C0_temp_v0_4 *) temp_v0_4)->m0);
         var_a2_2 = (((Rec_func_8002E8C0_temp_v0_4 *) temp_v0_4)->m4);
         var_s0_2 = temp_s0_2 | 0xFF;
+      gfxSetRenderMode(arg2, var_a2, var_a2_2, var_a3_2);
     }
-    gfxSetRenderMode(arg2, var_a2, var_a2_2, var_a3_2);
     temp_v1_6 = *arg2;
     *arg2 = temp_v1_6 + 8;
     (((Rec_func_8002E8C0_temp_v1_6 *) temp_v1_6)->m0) = 0x02100000;

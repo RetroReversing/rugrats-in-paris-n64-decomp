@@ -21,7 +21,7 @@ M2C_UNK func_80122EC8(s32, M2C_UNK *);                 /* extern */
 M2C_UNK writeDecimalInt(s32, u16, M2C_UNK);           /* extern */
 M2C_UNK spawnSpriteList(s32 *, s32);                  /* extern */
 M2C_UNK setSpriteLayer(s32, M2C_UNK);                /* extern */
-s32 spawnSpritePos(M2C_UNK, s32, f32, M2C_UNK, s32); /* extern */
+s32 spawnSpritePos(M2C_UNK, s32, f32, f32, s32); /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 s32 getPendingEntryByte14(M2C_UNK);                         /* extern */
 extern s32 func_801254C0;
@@ -61,9 +61,9 @@ void func_80133828(void) {
     var_s4 = 0;
     M2C_FIELD(&func_801254DC, s8 *, 5) = 1;
     M2C_FIELD(&func_801253D4, s32 *, 0xF0) = 0;
-    temp_s0 = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 0x42200000, 0);
-    var_s4 = spawnSpritePos(0xCD00, 0x11000015, (f32) ((getPendingEntryByte14(0x11000014) & 0xFFFF) + 0x19), 0x42200000, 0);
-    temp_s0_2 = spawnSpritePos(0xCD00, *(&D_8005A228 + (gSelectedSfxSlot * 4)), 61.0f, 0x43110000, 0);
+    temp_s0 = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
+    var_s4 = spawnSpritePos(0xCD00, 0x11000015, (f32) ((getPendingEntryByte14(0x11000014) & 0xFFFF) + 0x19), 40.0f, 0);
+    temp_s0_2 = spawnSpritePos(0xCD00, *(&D_8005A228 + (gSelectedSfxSlot * 4)), 61.0f, 145.0f, 0);
     setSpriteLayer(temp_s0, 0x12C);
     setSpriteLayer(var_s4, 0x12C);
     setSpriteLayer(temp_s0_2, 0x12B);
