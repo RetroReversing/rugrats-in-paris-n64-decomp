@@ -1460,15 +1460,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:6b2d1b603d6a59d959071f470c79bcc151ad7017e87a18a7d659f2a3b889790b"
  },
  {
-  "function": "multiplyMtx4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 4120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953416.619622,
-  "score_before": 4120,
-  "score_after": 2890,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:6f4f4f901f308731d817c7fa6dd04d8d38abcaf0185f26fef2337fd8dd8ad403"
- },
- {
   "function": "loadSpriteSet",
   "text": "Profile probe: this saved C scores 1575 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4506,14 +4497,6 @@
   "score_after": 130
  },
  {
-  "function": "multiplyMtx4",
-  "text": "Profile probe: this saved C scores 2500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 5095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795973808.8443341,
-  "score_before": 5095,
-  "score_after": 2500
- },
- {
   "function": "updateSpriteList",
   "text": "Profile probe: this saved C scores 490 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5552,14 +5535,6 @@
   "created_at": 1795984313.98994,
   "score_before": 750,
   "score_after": 320
- },
- {
-  "function": "multiplyMtx4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5095 under its own settings (the saved C: 1255); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984314.9294488,
-  "score_before": 1255,
-  "score_after": 2890
  },
  {
   "function": "transformMeshVerticesS16",
@@ -6632,14 +6607,6 @@
   "created_at": 1795994150.683018,
   "score_before": 580,
   "score_after": 180
- },
- {
-  "function": "multiplyMtx4",
-  "text": "Profile probe: this saved C scores 1255 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795994211.0954912,
-  "score_before": 5095,
-  "score_after": 1255
  },
  {
   "function": "stepSpriteScripts",
@@ -9472,5 +9439,38 @@
   "created_at": 1795986752.349809,
   "score_before": 1115,
   "score_after": 555
+ },
+ {
+  "function": "multiplyMtx4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 4120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953416.619622,
+  "score_before": 4120,
+  "score_after": 2890,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:6f4f4f901f308731d817c7fa6dd04d8d38abcaf0185f26fef2337fd8dd8ad403"
+ },
+ {
+  "function": "multiplyMtx4",
+  "text": "Profile probe: this saved C scores 2500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 5095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795973808.8443341,
+  "score_before": 5095,
+  "score_after": 2500
+ },
+ {
+  "function": "multiplyMtx4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5095 under its own settings (the saved C: 1255); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984314.9294488,
+  "score_before": 1255,
+  "score_after": 2890
+ },
+ {
+  "function": "multiplyMtx4",
+  "text": "Profile probe: this saved C scores 1255 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795994211.0954912,
+  "score_before": 5095,
+  "score_after": 1255
  }
 ]
