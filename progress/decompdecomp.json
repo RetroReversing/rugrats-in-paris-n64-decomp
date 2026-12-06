@@ -11996,6 +11996,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "59336:2147539912": {
+   "vram": 2147539912,
+   "function": "func_8000DBC8",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -12682,7 +12696,8 @@
   "local_source_1129576400651": "common_local_source_1129576400651.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400596": "common_local_source_1129576400596.h",
-  "local_source_1129576399161": "common_local_source_1129576399161.h"
+  "local_source_1129576399161": "common_local_source_1129576399161.h",
+  "local_source_1129576399089": "common_local_source_1129576399089.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -13887,8 +13902,8 @@
   },
   "func_8000DBC8": {
    "vram": 2147539912,
-   "best_score": 1238,
-   "best_by": "permuter"
+   "matched_by": "manual-c6764a6a3e054a6e",
+   "readable": false
   },
   "getAlignedTextX": {
    "vram": 2147540292,
