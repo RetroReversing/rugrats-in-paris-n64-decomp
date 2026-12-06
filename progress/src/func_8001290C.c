@@ -34,28 +34,25 @@ extern M2C_UNK advanceSpriteLayer;
 
 void func_8001290C(void) {
     u8 **__base_D_80058854;
-    u16 held_65049 = 65049;
-    u16 held_65045 = 65045;
-    u16 held_65047 = 65047;
-    u16 held_65048 = 65048;
+    u16 id = 0xFE15;
     f32 sp28;
     f32 temp_fv0;
-    s32 var_s0;
+    u16 i;
 
-    do { var_s0 = 0xFE15;
-    do {
-        freeObjectsById(var_s0 & 0xFFFF);
-        var_s0 += 1;
-    } while ((var_s0 & 0xFFFF) < 0xFE1F);
+    for (i = 0xFE15; i < id + 10; i++) {
+        freeObjectsById(i);
+    }
     __base_D_80058854 = &D_80058854;
     strcpyToEnd((*__base_D_80058854), *(&D_8005BAE8 + gNumPlayers));
     D_8005885C = 0xA0;
     D_80058860 = 0x6E;
-    spawnSpriteGroup((s32) __base_D_80058854, held_65045, &setSpriteTintBlue); } while (0);
+    spawnSpriteGroup((s32) __base_D_80058854, id, &setSpriteTintBlue);
+    id += 2;
     temp_fv0 = getAlignedTextX(__base_D_80058854, &sp28);
-    spawnSpriteFull(held_65047, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0U, 0U, 0U);
-    applyToObjectsById(held_65047, &advanceSpriteLayer);
-    spawnSpriteFull(held_65048, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
-    setSpriteLayer(spawnSpriteFull(held_65049, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
+    spawnSpriteFull(id, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0U, 0U, 0U);
+    applyToObjectsById(id, &advanceSpriteLayer);
+    spawnSpriteFull((u16)(id + 1), temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
+    id += 2;
+    setSpriteLayer(spawnSpriteFull(id, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
     refreshReadyPanels();
 }
