@@ -8558,14 +8558,6 @@
   "score_after": 1130
  },
  {
-  "function": "func_801218F0",
-  "text": "Profile probe: this saved C scores 3818 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480441.788998,
-  "score_before": 4278,
-  "score_after": 3818
- },
- {
   "function": "func_8012060C_raw_slot_02",
   "text": "Profile probe: this saved C scores 3085 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 5440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -8860,14 +8852,6 @@
   "created_at": 1796482878.474487,
   "score_before": 4122,
   "score_after": 2942
- },
- {
-  "function": "func_801218F0",
-  "text": "Profile probe: this saved C scores 2099 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2599 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796483763.1442199,
-  "score_before": 2599,
-  "score_after": 2099
  },
  {
   "function": "func_8000141C",
@@ -9571,5 +9555,30 @@
   "created_at": 1795999408.890937,
   "score_before": 2550,
   "score_after": 1790
+ },
+ {
+  "function": "func_801218F0",
+  "text": "Profile probe: this saved C scores 3818 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480441.788998,
+  "score_before": 4278,
+  "score_after": 3818
+ },
+ {
+  "function": "func_801218F0",
+  "text": "Profile probe: this saved C scores 2099 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2599 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796483763.1442199,
+  "score_before": 2599,
+  "score_after": 2099
+ },
+ {
+  "function": "func_801218F0",
+  "text": "Matched under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (same profile as all 11 nearest matched neighbours). Note: match uses cross-block reuse of loop counter i to hold (s32)&gControllers in the if-branch (where target already keeps &gControllers in $s0) so global-alloc gives i 10 refs instead of 7 (crossing floor_log2(8)=3) and allocates i to $s0 and temp_s1 to $s1.",
+  "by": "manual-3f110896be1c45b2",
+  "created_at": 1796587804.999963,
+  "score_before": 1247,
+  "score_after": 640,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4552163f9362658d8c78eff0ebfeea2ec7bcc86d9300489e25542804cd140b46"
  }
 ]

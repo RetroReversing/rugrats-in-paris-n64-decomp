@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -36,43 +35,41 @@ extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 
 void func_801218F0(void) {
-    f32 __repair_pin_0;
     f32 sp10[3];
-    s32 var_s0;
+    s32 i;
     void *temp_s1;
     void *temp_s3;
     void *temp_s4;
 
     temp_s3 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
-    var_s0 = 0x1D;
     temp_s1 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
-{
-s32 *held_D_8011F7DC = &gSpriteSequenceFlags;
-(*held_D_8011F7DC) |= 0x100;
-}
-    temp_s4 = M2C_FIELD(temp_s1, M2C_UNK **, 0x1EC);
-for (;;)
-{
-    turnAngle -= (__repair_pin_0 = 0.10471975f);
-    var_s0 -= 1;
-    M2C_FIELD(temp_s1, f32 *, 0x78) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x78) + (__repair_pin_0 = 0.10471975f));
-    waitFrames(1);
-    if (var_s0 != -1) {
-        continue;
+    {
+        s32 *flags = &gSpriteSequenceFlags;
+        *flags |= 0x100;
     }
-break;
-}
-loop_4:
-    if (!(D_8011BD40 & 1)) {
-    sp10[1] = M2C_FIELD(temp_s1, f32 *, 0x6C) + 256.0f;
+    temp_s4 = M2C_FIELD(temp_s1, M2C_UNK **, 0x1EC);
+
+    for (i = 29; i != -1; i--) {
+        turnAngle -= 0.10471975f;
+        M2C_FIELD(temp_s1, f32 *, 0x78) += 0.10471975f;
+        waitFrames(1);
+    }
+
+    while (D_8011BD40 & 1) {
+        waitFrames(1);
+    }
+
     sp10[0] = M2C_FIELD(temp_s1, f32 *, 0x68);
+    sp10[1] = M2C_FIELD(temp_s1, f32 *, 0x6C) + 256.0f;
     sp10[2] = M2C_FIELD(temp_s1, f32 *, 0x70);
-    if (M2C_FIELD(temp_s3, s32 *, 0x1E8) < M2C_FIELD(temp_s1, s32 *, 0x1E8)) {
+
+    if (M2C_FIELD(temp_s1, s32 *, 0x1E8) > M2C_FIELD(temp_s3, s32 *, 0x1E8)) {
         spawnSpriteGroup((s32) &D_80058D9C, 0x301, &setSpriteTintGreen);
-        waitSpriteFrames(&gControllers, 0x64, 8U, 0);
+        i = (s32)&gControllers;
+        waitSpriteFrames((void *)i, 0x64, 8U, 0);
         freeSpritesByGroup(0x300);
         playSfxFromBank(M2C_FIELD(temp_s4, s32 *, 8), 0x1C);
-        func_800082C8(&gControllers, sp10, 6, 1);
+        func_800082C8((M2C_UNK *)i, sp10, 6, 1);
     } else {
         playSfxFromBank(6, 0x1C);
         spawnSpriteGroup((s32) &D_80058DD0, 0x301, &setSpriteTintDefault);
@@ -82,7 +79,3 @@ loop_4:
     recordMenuChoice();
     endCurrentTask();
 }
-    else {
-        waitFrames(1);
-        goto loop_4;
-    }}
