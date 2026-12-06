@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +17,7 @@ extern f32 m2c_fbits;
 
 void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
 M2C_UNK refreshReadyPanels();                            /* extern */
-M2C_UNK func_8001290C(s32);                         /* extern */
+M2C_UNK func_8001290C(void);                         /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern void *gActiveMenu;
 extern u8 gNumPlayers;
@@ -29,32 +28,31 @@ extern M2C_UNK clearSpriteDimmed;
 void func_80012AEC(void) {
     M2C_UNK *var_a1;
     s32 temp_a0;
-    s32 var_a0;
     s32 var_a0_2;
-    s32 var_s0;
-    s32 var_s0_2;
+    u16 var_s0;
+    u16 var_s0_2;
     s32 var_s0_3;
 
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
         spawnSpritePos(0xFE02, 0x1D00002E, 31.0f, 29.0f, 0);
-        var_s0 = 0;
         spawnSpritePos(0xFE0B, 0x1D00002F, 127.0f, 41.0f, 0);
         spawnSpritePos(0xFE0C, 0x1D000030, 166.0f, 41.0f, 0);
         spawnSpritePos(0xFE0D, 0x1D000031, 214.0f, 41.0f, 0);
         spawnSpritePos(0xFE0E, 0x1D000032, 256.0f, 42.0f, 0);
         applyToObjectsById(0xFE02, &resetSpriteState);
-        var_a0 = 0xFE0B;
-        do {
-            applyToObjectsById(var_a0 & 0xFFFF, &resetSpriteState);
-            var_s0 += 1;
-            var_a0 = var_s0 + 0xFE0B;
-        } while ((u32) (var_s0 & 0xFFFF) < 4U);
-        func_8001290C(var_a0);
-        var_s0_2 = 0xFE15;
-        do {
-            applyToObjectsById(var_s0_2 & 0xFFFF, &resetSpriteState);
-            var_s0_2 += 1;
-        } while ((var_s0_2 & 0xFFFF) < 0xFE1F);
+        for (var_s0 = 0; var_s0 < 4; var_s0++) {
+            applyToObjectsById((u16)(var_s0 + 0xFE0B), &resetSpriteState);
+        }
+        func_8001290C();
+        {
+            s32 end;
+            var_s0_2 = 0xFE15;
+            end = 0xFE1F;
+            while ((s32)var_s0_2 < end) {
+                applyToObjectsById(var_s0_2, &resetSpriteState);
+                var_s0_2++;
+            }
+        }
         applyToObjectsById(0xFE1F, &resetSpriteState);
     }
     var_s0_3 = 0;
