@@ -19058,6 +19058,62 @@
    "timeout": 20,
    "vram": 2148690252,
    "function": "func_8012694C"
+  },
+  "44760:2147525336": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147525336,
+   "function": "func_8000A2D8"
+  },
+  "93520:2147574096": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147574096,
+   "function": "func_80016150"
+  },
+  "196216:2147676792": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147676792,
+   "function": "func_8002F278"
+  },
+  "588024:2148691032": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2148691032,
+   "function": "func_80126C58"
   }
  },
  "gp": 0,
@@ -20607,7 +20663,9 @@
    "seg": "main",
    "vram": 2147525336,
    "rom": 44760,
-   "asm": "asm/nonmatchings/main/func_8000A2D8.s"
+   "asm": "asm/nonmatchings/main/func_8000A2D8.s",
+   "c": "src/main/func_8000A2D8.c",
+   "own": {}
   },
   {
    "name": "func_8000A758",
@@ -22679,7 +22737,9 @@
    "seg": "main",
    "vram": 2147574096,
    "rom": 93520,
-   "asm": "asm/nonmatchings/main/func_80016150.s"
+   "asm": "asm/nonmatchings/main/func_80016150.s",
+   "c": "src/main/func_80016150.c",
+   "own": {}
   },
   {
    "name": "func_8001662C",
@@ -27860,7 +27920,9 @@
    "seg": "main",
    "vram": 2147676792,
    "rom": 196216,
-   "asm": "asm/nonmatchings/main/func_8002F278.s"
+   "asm": "asm/nonmatchings/main/func_8002F278.s",
+   "c": "src/main/func_8002F278.c",
+   "own": {}
   },
   {
    "name": "func_8002F734",
@@ -32787,7 +32849,10 @@
    "seg": "code_80124E10",
    "vram": 2148691032,
    "rom": 588024,
-   "asm": "asm/nonmatchings/code_80124E10/func_80126C58.s"
+   "asm": "asm/nonmatchings/code_80124E10/func_80126C58.s",
+   "c": "src/code_80124E10/func_80126C58.c",
+   "own": {},
+   "entry_only": true
   },
   {
    "name": "func_80126FA8",
