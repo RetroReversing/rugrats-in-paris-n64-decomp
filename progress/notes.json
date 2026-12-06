@@ -8588,14 +8588,6 @@
   "score_after": 1281
  },
  {
-  "function": "func_80122F84",
-  "text": "Profile probe: this saved C scores 587 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 733 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480397.405888,
-  "score_before": 733,
-  "score_after": 587
- },
- {
   "function": "bounceOffBarrier",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), the saved C scores 620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9076,14 +9068,6 @@
   "score_after": 212
  },
  {
-  "function": "func_80122F84",
-  "text": "Profile probe: this saved C scores 325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796481101.0234911,
-  "score_before": 485,
-  "score_after": 325
- },
- {
   "function": "func_80123720_raw_slot_01",
   "text": "Profile probe: this saved C scores 940 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9472,5 +9456,21 @@
   "created_at": 1796580015.626641,
   "score_before": 305,
   "score_after": 305
+ },
+ {
+  "function": "func_80122F84",
+  "text": "Profile probe: this saved C scores 587 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 733 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480397.405888,
+  "score_before": 733,
+  "score_after": 587
+ },
+ {
+  "function": "func_80122F84",
+  "text": "Profile probe: this saved C scores 325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796481101.0234911,
+  "score_before": 485,
+  "score_after": 325
  }
 ]
