@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000352C(void *, f32, s32, u16);       /* extern */
-s32 func_8000457C(void *, void *, f32, f32, f32); /* extern */
+M2C_UNK spawnGroundPuffs(void *, f32, s32, u16);       /* extern */
+s32 boxesOverlap(void *, void *, f32, f32, f32); /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-s32 func_80020578(M2C_UNK, M2C_UNK);                /* extern */
-extern void *D_8009E928;
+M2C_UNK freeEffectObject(void *);                      /* extern */
+s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
+extern void *gLinkedPair;
 
-void func_800046C0(void *arg0) {
-    f32 temp_ft0;
-    f32 temp_fv1;
-    void *temp_s0;
-    void *temp_s2;
-    void *temp_s3;
-    M2C_UNK *temp;
+/* Bounces a spark off the landing surface, and when it touches the linked partner it adds a hit, plays the sound, spawns ground puffs and frees itself. */ void func_800046C0(void *spark) {
+    f32 groundY;
+    f32 sparkY;
+    void *partner;
+    void *landingData;
+    void *sparkBox;
+    M2C_UNK *landing;
 
-    temp = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-    { M2C_UNK *__fence_temp; __repair_rows: { __fence_temp = temp; }
-if (0) goto __repair_rows; temp_s2 = __fence_temp; }
-    temp_ft0 = M2C_FIELD(temp_s2, f32 *, 4);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0xA8);
-    if (((temp_ft0 + 51.2f) < temp_fv1) || (temp_fv1 < (temp_ft0 - 51.2f))) {
-        M2C_FIELD(arg0, f32 *, 0xF8) = (f32) -M2C_FIELD(arg0, f32 *, 0xF8);
+    landing = M2C_FIELD(spark, M2C_UNK **, 0x94);
+    { M2C_UNK *__fence_temp; __repair_rows: { __fence_temp = landing; }
+if (0) goto __repair_rows; landingData = __fence_temp; }
+    groundY = M2C_FIELD(landingData, f32 *, 4);
+    sparkY = M2C_FIELD(spark, f32 *, 0xA8);
+    if (((groundY + 51.2f) < sparkY) || (sparkY < (groundY - 51.2f))) {
+        M2C_FIELD(spark, f32 *, 0xF8) = (f32) -M2C_FIELD(spark, f32 *, 0xF8);
     }
-    temp_s0 = D_8009E928;
-    if (temp_s0 != NULL) {
-        temp_s3 = arg0 + 0xA4;
-        if (func_8000457C(temp_s0, temp_s3, 204.8f, 76.8f, 76.8f) & 0xFF) {
-            M2C_FIELD(temp_s0, s32 *, 0x1E8) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x1E8) + 1);
+    partner = gLinkedPair;
+    if (partner != NULL) {
+        sparkBox = spark + 0xA4;
+        if (boxesOverlap(partner, sparkBox, 204.8f, 76.8f, 76.8f) & 0xFF) {
+            M2C_FIELD(partner, s32 *, 0x1E8) = (s32) (M2C_FIELD(partner, s32 *, 0x1E8) + 1);
             playSfx(0x5E);
-            func_8000352C(temp_s3, M2C_FIELD(temp_s2, f32 *, 4), func_80020578(0xA, 0xF) & 0xFFFF, M2C_FIELD(temp_s2, u16 *, 8));
-            func_8001FE4C(arg0);
+            spawnGroundPuffs(sparkBox, M2C_FIELD(landingData, f32 *, 4), randomRange(0xA, 0xF) & 0xFFFF, M2C_FIELD(landingData, u16 *, 8));
+            freeEffectObject(spark);
         }
     }
 }

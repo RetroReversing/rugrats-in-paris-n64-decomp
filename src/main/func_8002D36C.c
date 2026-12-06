@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026690();
+s32 allocChunkData();
 
-void func_8002D36C(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v1;
-    u32 var_a1;
-    void *temp_a2;
-    void *temp_s1;
+/* Stores rec in the instance's slot, then allocates two colour buffers (one per vertex count) for the model and fills every entry with opaque white. */ void func_8002D36C(void *inst, void *rec, s32 slot) {
+    s32 colorBuf;
+    s32 byteOff;
+    u32 i;
+    void *slotPtr;
+    void *model;
 
-    temp_a2 = arg0 + arg2;
-    M2C_FIELD(((arg2 * 4) + arg0), s32 **, 0x30) = arg1;
-    M2C_FIELD(temp_a2, s8 *, 0x38) = 0;
-    temp_s1 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x2C), s32 **, 4);
-    temp_v0 = func_80026690(M2C_FIELD(temp_s1, u32 *, 0x2C) << 5);
-    M2C_FIELD(arg1, s32 *, 0x5C) = temp_v0;
-    M2C_FIELD(arg1, s32 *, 0x60) = (s32) (temp_v0 + (M2C_FIELD(temp_s1, u32 *, 0x2C) * 0x10));
+    slotPtr = inst + slot;
+    M2C_FIELD(((slot * 4) + inst), s32 **, 0x30) = rec;
+    M2C_FIELD(slotPtr, s8 *, 0x38) = 0;
+    model = M2C_FIELD(M2C_FIELD(inst, s32 **, 0x2C), s32 **, 4);
+    colorBuf = allocChunkData(M2C_FIELD(model, u32 *, 0x2C) << 5);
+    M2C_FIELD(rec, s32 *, 0x5C) = colorBuf;
+    M2C_FIELD(rec, s32 *, 0x60) = (s32) (colorBuf + (M2C_FIELD(model, u32 *, 0x2C) * 0x10));
     
-    for (var_a1 = 0; var_a1 < (u32) M2C_FIELD(temp_s1, u32 *, 0x2C); var_a1 += 1) {
+    for (i = 0; i < (u32) M2C_FIELD(model, u32 *, 0x2C); i += 1) {
 
-            temp_v1 = var_a1 * 0x10;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x5C)), u8 *, 0xC) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x5C)), u8 *, 0xD) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x5C)), u8 *, 0xE) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x5C)), u8 *, 0xF) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 0xC) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 0xD) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 0xE) = 0xFF;
-            M2C_FIELD((temp_v1 + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 0xF) = 0xFF;
+            byteOff = i * 0x10;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x5C)), u8 *, 0xC) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x5C)), u8 *, 0xD) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x5C)), u8 *, 0xE) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x5C)), u8 *, 0xF) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x60)), u8 *, 0xC) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x60)), u8 *, 0xD) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x60)), u8 *, 0xE) = 0xFF;
+            M2C_FIELD((byteOff + M2C_FIELD(rec, s32 *, 0x60)), u8 *, 0xF) = 0xFF;
 }
 }
 

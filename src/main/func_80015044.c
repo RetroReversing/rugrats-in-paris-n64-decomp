@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D608(s32, s32);                    /* extern */
-M2C_UNK func_8000E1D4(void *);                      /* extern */
-extern void *D_80117818;
-extern s32 D_8011781C;
+M2C_UNK advanceRangeValue(s32, s32);                    /* extern */
+M2C_UNK refreshMenuSelection(void *);                      /* extern */
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
 
-void func_80015044(s32 arg0) {
-    func_8000D608(M2C_FIELD(((D_8011781C * 0x18) + D_80117818), s32 *, 0x2C), arg0);
-    M2C_FIELD(D_80117818, M2C_UNK (**)(s32), 0x10)(M2C_FIELD(D_80117818, s32 *, 0x14));
-    func_8000E1D4(D_80117818);
+/* Adds delta to the selected menu item's range value, then calls the menu's change callback and refreshes the selection. */ void func_80015044(s32 delta) {
+    advanceRangeValue(M2C_FIELD(((gMenuSelected * 0x18) + gActiveMenu), s32 *, 0x2C), delta);
+    M2C_FIELD(gActiveMenu, M2C_UNK (**)(s32), 0x10)(M2C_FIELD(gActiveMenu, s32 *, 0x14));
+    refreshMenuSelection(gActiveMenu);
 }

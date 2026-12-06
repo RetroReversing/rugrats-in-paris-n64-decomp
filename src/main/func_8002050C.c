@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800204C0();                                /* extern */
-M2C_UNK func_800205F0(s32, s32);                    /* extern */
+s32 nextRandom();                                /* extern */
+M2C_UNK moduloU32(s32, s32);                    /* extern */
 
-void func_8002050C(s32 arg0) {
-    func_800205F0(func_800204C0(), arg0 + 1);
+/* Returns a random value in 0..maxIndex. */
+u32 func_8002050C(s32 maxIndex) {
+    return moduloU32(nextRandom(), maxIndex + 1);
 }

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800C0D18[];
+extern char gTaskContextTemplate[];
 
 typedef struct { s32 data[0x18]; } __repair_block60w;
-void func_80027D48(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+/* Resets a task context from gTaskContextTemplate, sets its initial data pointer, and points its stack pointer at the top of the task block. */ void func_80027D48(void *ctx, s32 initData, s32 blockBase, s32 stackBytes, s32 dataBytes) {
 
-    *(__repair_block60w *)(arg0) = *(__repair_block60w *)(D_800C0D18);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (((arg2 + arg3 + arg4) - 8) & ~7);
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    *(__repair_block60w *)(ctx) = *(__repair_block60w *)(gTaskContextTemplate);
+    M2C_FIELD(ctx, s32 *, 4) = (s32) (((blockBase + stackBytes + dataBytes) - 8) & ~7);
+    M2C_FIELD(ctx, s32 *, 0) = initData;
 }
 

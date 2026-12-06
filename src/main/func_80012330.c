@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 * func_8000D8D8(u8 *, u8 *); /* matched callee */
-M2C_UNK func_8001DB94(M2C_UNK);                     /* extern */
-extern M2C_UNK D_8005B994;
-extern M2C_UNK D_8005BA7C;
-extern void *D_80117818;
-extern u16 D_8011F7F4;
+u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
+M2C_UNK startLoopSoundEntry(M2C_UNK);                     /* extern */
+extern M2C_UNK gSfxVariantLabels;
+extern M2C_UNK gSfxSlotLabelTable;
+extern void *gActiveMenu;
+extern u16 gSelectedSfxSlot;
 extern s8 gSfxVariant;
 
-void func_80012330(void) {
-    void *temp_s0;
+/* Writes the current sound variant and slot labels into the active menu's text, after a menu-open sound when flag 4 is clear. */ void func_80012330(void) {
+    void *menu;
 
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8001DB94(0xA);
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        startLoopSoundEntry(0xA);
     }
-    temp_s0 = D_80117818;
-    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x18) + 7, *(&D_8005B994 + gSfxVariant));
-    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x30) + 8, *(&D_8005BA7C + D_8011F7F4));
+    menu = gActiveMenu;
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x18) + 7, *(&gSfxVariantLabels + gSfxVariant));
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 8, *(&gSfxSlotLabelTable + gSelectedSfxSlot));
 }
 

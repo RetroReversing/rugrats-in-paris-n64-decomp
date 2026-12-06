@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026D18();
-void *func_800271E4();
-s32 func_80027270();
-s32 func_800272B8();
-s32 func_80027430();
-s32 func_80027468();
+s32 heapRegionAlloc();
+void *heapFindUsedBlock();
+s32 unlinkNode();
+s32 heapInsertFreeBlock();
+s32 heapSealBlock();
+s32 checkHeapBlockGuards();
 s32 memcpy();
 
-s32 func_80026DA4(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0_2;
-    u32 temp_v1;
-    u32 var_a2;
-    void *temp_v0;
+/* Moves a heap block to a new block of newSize: allocates the new block, copies the smaller of the two sizes, frees the old block and returns the new one sealed, or 0 if allocation fails. */ s32 func_80026DA4(void *heap, void *oldBlock, s32 newSize) {
+    s32 newHandle;
+    u32 oldSize;
+    u32 copySize;
+    void *newBlock;
 
-    temp_v0_2 = func_80026D18(arg0, arg2);
-    if (temp_v0_2 == 0) {
+    newHandle = heapRegionAlloc(heap, newSize);
+    if (newHandle == 0) {
         return 0;
     }
-    temp_v0 = func_800271E4(M2C_FIELD(arg0, s32 *, 0xC), temp_v0_2);
-    var_a2 = M2C_FIELD(temp_v0, u32 *, 8);
-    temp_v1 = M2C_FIELD(arg1, u32 *, 8);
-    if (temp_v1 < var_a2) {
-        var_a2 = temp_v1;
+    newBlock = heapFindUsedBlock(M2C_FIELD(heap, s32 *, 0xC), newHandle);
+    copySize = M2C_FIELD(newBlock, u32 *, 8);
+    oldSize = M2C_FIELD(oldBlock, u32 *, 8);
+    if (oldSize < copySize) {
+        copySize = oldSize;
     }
-    memcpy(M2C_FIELD(temp_v0, s32 *, 4), M2C_FIELD(arg1, s32 *, 4), var_a2);
-    func_80027468(arg1);
-    func_80027270(arg0 + 0xC, arg1);
-    func_800272B8(arg0, arg1);
-    return func_80027430(temp_v0);
+    memcpy(M2C_FIELD(newBlock, s32 *, 4), M2C_FIELD(oldBlock, s32 *, 4), copySize);
+    checkHeapBlockGuards(oldBlock);
+    unlinkNode(heap + 0xC, oldBlock);
+    heapInsertFreeBlock(heap, oldBlock);
+    return heapSealBlock(newBlock);
 }
 

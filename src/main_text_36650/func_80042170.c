@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80099C50_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80241500 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80042170(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8)) + M2C_FIELD(arg0, f32 *, 0x24));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((M2C_FIELD(arg0, f32 *, 0xC) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 0x14) * M2C_FIELD(arg1, f32 *, 8)) + M2C_FIELD(arg0, f32 *, 0x28));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((M2C_FIELD(arg0, f32 *, 0x18) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 0x1C) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg1, f32 *, 8)) + M2C_FIELD(arg0, f32 *, 0x2C));
+/* Transforms the vec3 at src by the 3x4 affine matrix mtx (3x3 rotation/scale plus translation) and writes the result to dst. */ void func_80042170(void *mtx, void *src, void *dst) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 8) * M2C_FIELD(src, f32 *, 8)) + M2C_FIELD(mtx, f32 *, 0x24));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((M2C_FIELD(mtx, f32 *, 0xC) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(src, f32 *, 8)) + M2C_FIELD(mtx, f32 *, 0x28));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((M2C_FIELD(mtx, f32 *, 0x18) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 0x1C) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 0x20) * M2C_FIELD(src, f32 *, 8)) + M2C_FIELD(mtx, f32 *, 0x2C));
 }

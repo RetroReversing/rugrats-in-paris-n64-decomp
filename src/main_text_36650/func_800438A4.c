@@ -1,8 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_802429D4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002CB24 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800969B4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s8 active;
     u8 pad;
@@ -10,15 +7,17 @@ typedef struct {
     u8 bank;
     u16 volume;
     u8 rest[12];
-} Channel969B4;
+} SoundChannel;
+
 typedef struct {
     u8 pad[0xC2];
-    Channel969B4 channel[10];
-} Player969B4;
+    SoundChannel channel[10];
+} SoundPlayer;
 
-void func_800438A4(Player969B4 *player)
+/* Sets the default code, bank and volume for the ten sound player channels. Channels 1-9 start active; channel 0 is the only one that is not. */
+void func_800438A4(SoundPlayer *player)
 {
-    Channel969B4 *channel = player->channel;
+    SoundChannel *channel = player->channel;
     u8 firstCode = 7;
     u16 defaultVolume = 0x100;
     u8 enabled = 1;

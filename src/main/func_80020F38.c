@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800215B0();                              /* extern */
-M2C_UNK func_8002D36C(s32, void *, s32);            /* extern */
+void *allocChunkPoolNode();                              /* extern */
+M2C_UNK initEntryColorBuffers(s32, void *, s32);            /* extern */
 
-s32 func_80020F38(void *arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Allocates an entry record, fills in its id and parent, sets up its color buffers, and pushes it onto the parent's child list. */ s32 func_80020F38(void *parent, s32 id, s32 colorCount) {
+    void *entry;
 
-    temp_v0 = func_800215B0();
-    M2C_FIELD(temp_v0, s32 *, 8) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0xC) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x58) = arg2;
-    func_8002D36C(arg2, temp_v0, M2C_FIELD(arg0, s32 *, 0x10));
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0;
-    return (s32) temp_v0;
+    entry = allocChunkPoolNode();
+    M2C_FIELD(entry, s32 *, 8) = id;
+    M2C_FIELD(entry, s32 *, 4) = 0;
+    M2C_FIELD(entry, M2C_UNK **, 0xC) = parent;
+    M2C_FIELD(entry, s32 *, 0x58) = colorCount;
+    initEntryColorBuffers(colorCount, entry, M2C_FIELD(parent, s32 *, 0x10));
+    M2C_FIELD(entry, M2C_UNK **, 0) = (void *) M2C_FIELD(parent, M2C_UNK **, 4);
+    M2C_FIELD(parent, M2C_UNK **, 4) = entry;
+    return (s32) entry;
 }
 

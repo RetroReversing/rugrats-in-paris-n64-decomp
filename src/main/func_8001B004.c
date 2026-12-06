@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(s32);                         /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-extern u16 D_8011F7F4;
+M2C_UNK startSfxCueDiscard(s32);                         /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+extern u16 gSelectedSfxSlot;
 extern s32 D_80120568;
 extern s32 D_8012056C;
 
-void func_8001B004(void) {
-    func_8000B528(0xC0);
-    func_8000B528(D_80120568);
-    func_8000B528(D_8012056C);
-    func_8001D8E8(D_8011F7F4);
+/* Starts the fixed SFX cue 0xC0 and the two cue IDs held in the globals, then loads the SFX bank named by gSelectedSfxSlot. */ void func_8001B004(void) {
+    startSfxCueDiscard(0xC0);
+    startSfxCueDiscard(D_80120568);
+    startSfxCueDiscard(D_8012056C);
+    loadSfxBank(gSelectedSfxSlot);
 }

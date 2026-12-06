@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,26 +21,26 @@ extern f32 m2c_fbits;
 void osContGetQuery(void *); /* matched callee */
 s32 osContStartQuery(s32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern M2C_UNK D_800BCB68;
+extern M2C_UNK gContBitPattern;
 extern u8 D_800BCB6B[];
-extern M2C_UNK D_8011FD48;
+extern M2C_UNK gPadMesgQueue;
 
-s32 func_800288B0(void) {
+/* Queries the controller subsystem and returns a 4-bit mask with bit N set when pad channel N reports no error. */ s32 func_800288B0(void) {
     s32 var_a0;
-    s32 var_s1;
-    s32 var_v1;
+    s32 connectedMask;
+    s32 channel;
 
-    var_s1 = 0;
-    osContStartQuery((s32) &D_8011FD48);
-    osRecvMesg(&D_8011FD48, NULL, 1);
-    osContGetQuery(&D_800BCB68);
-    var_v1 = 0;
+    connectedMask = 0;
+    osContStartQuery((s32) &gPadMesgQueue);
+    osRecvMesg(&gPadMesgQueue, NULL, 1);
+    osContGetQuery(&gContBitPattern);
+    channel = 0;
     do {
-        if (*(D_800BCB6B + (var_v1 << 2)) == 0) {
-            var_s1 |= 1 << var_v1;
+        if (*(D_800BCB6B + (channel << 2)) == 0) {
+            connectedMask |= 1 << channel;
         }
-        var_v1 += 1;
-    } while (var_v1 < 4);
-    return var_s1;
+        channel += 1;
+    } while (channel < 4);
+    return connectedMask;
 }
 

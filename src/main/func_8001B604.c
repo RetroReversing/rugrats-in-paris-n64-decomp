@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002897C(M2C_UNK *);                       /* extern */
-M2C_UNK func_80053A40(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+s32 isPakPlugged(M2C_UNK *);                       /* extern */
+M2C_UNK fillBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_8001B604(void) {
-    u8 sp10[0x68];
+/* Returns nonzero when a memory card is plugged in, using a zeroed 0x68-byte pfs buffer for the check. */ s32 func_8001B604(void) {
+    u8 pfsBuffer[0x68];
 
-    func_80053A40(sp10, 0, 0x68);
-    return (func_8002897C(sp10) & 0xFF) != 0;
+    fillBytes(pfsBuffer, 0, 0x68);
+    return (isPakPlugged(pfsBuffer) & 0xFF) != 0;
 }
 

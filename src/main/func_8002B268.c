@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-extern M2C_UNK (*D_800606F0)();
-extern M2C_UNK D_80117830;
+extern M2C_UNK (*gFrameCallback)();
+extern M2C_UNK gFrameMsgQueue;
 
-void func_8002B268(void) {
-    M2C_UNK sp10;
+/* Thread loop: waits for a message on gFrameMsgQueue and calls gFrameCallback for it whenever one is set. */ void func_8002B268(void) {
+    M2C_UNK msg;
 
 loop_1:
-    osRecvMesg(&D_80117830, &sp10, 1);
-    if (D_800606F0 == NULL) {
+    osRecvMesg(&gFrameMsgQueue, &msg, 1);
+    if (gFrameCallback == NULL) {
         goto loop_1;
     }
-    D_800606F0();
+    gFrameCallback();
     goto loop_1;
 }

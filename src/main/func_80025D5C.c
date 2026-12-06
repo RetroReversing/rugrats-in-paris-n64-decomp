@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80025D44(void *); /* matched callee */
-void func_80025D5C(void *arg0) {
-    void *temp_a0;
-    void *temp_a0_2;
-    void *var_s0;
+void pushFreeEntry(void *); /* matched callee */
+/* Walks a chain of entries (next at offset 0, child chain at offset 4), recursively frees each child chain, and returns each node to the free pool. */ void func_80025D5C(void *head) {
+    void *child;
+    void *current;
+    void *node;
 
-    var_s0 = arg0;
-    if (var_s0 != NULL) {
+    node = head;
+    if (node != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_s0, M2C_UNK **, 4);
-            if (temp_a0 != NULL) {
-                func_80025D5C(temp_a0);
+            child = M2C_FIELD(node, M2C_UNK **, 4);
+            if (child != NULL) {
+                func_80025D5C(child);
             }
-            temp_a0_2 = var_s0;
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-            func_80025D44(temp_a0_2);
-        } while (var_s0 != NULL);
+            current = node;
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+            pushFreeEntry(current);
+        } while (node != NULL);
     }
 }

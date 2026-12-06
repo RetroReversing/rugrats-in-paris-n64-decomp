@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,36 +17,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001E670(void *, void *, s32, void *);     /* extern */
-M2C_UNK func_8002D4C0(M2C_UNK *, void *);           /* extern */
-extern s32 D_800C0D78;
-extern s32 D_800C1E18;
+s32 boxVisibleWithDepth(void *, void *, s32, void *);     /* extern */
+M2C_UNK updateMirroredCoord(M2C_UNK *, void *);           /* extern */
+extern s32 gSkippedObjCount;
+extern s32 gDrainedObjCount;
 
-M2C_UNK *func_80021700(M2C_UNK *arg0, M2C_UNK arg1, M2C_UNK (*arg2)(M2C_UNK *, M2C_UNK)) {
-    M2C_UNK *temp_s1;
-    M2C_UNK *var_s2;
-    s32 temp_s0_2;
-    void *temp_s0;
+/* Walks a pending-object list: each object that passes the checks is unlinked, marked 0x10000, passed to onDrained and counted in gDrainedObjCount; the others are counted in gSkippedObjCount. Returns the last link. */
+M2C_UNK *func_80021700(M2C_UNK *pendingHead, M2C_UNK callbackArg, M2C_UNK (*onDrained)(M2C_UNK *, M2C_UNK)) {
+    M2C_UNK *link;
+    M2C_UNK *obj;
+    s32 checkResult;
+    void *owner;
 
-    var_s2 = arg0;
-    if (*var_s2 != NULL) {
+    link = pendingHead;
+    if (*link != NULL) {
         do {
-            temp_s1 = *var_s2;
-            temp_s0 = M2C_FIELD(temp_s1, M2C_UNK **, 0x58);
-            if (!(M2C_FIELD(temp_s1, s32 *, 4) & 1) && !(M2C_FIELD(temp_s0, s32 *, 0) & 0x80000000) && (temp_s0_2 = func_8001E670(temp_s0 + 0x14, (s8 *) temp_s1 + 0x10, M2C_FIELD(temp_s0, s32 *, 0x2C) + 0x14, (s8 *) temp_s1 + 0x18), func_8002D4C0(temp_s1, temp_s0), ((temp_s0_2 & 0xFF) != 0))) {
-                M2C_FIELD(temp_s1, s32 *, 4) |= 0x10000;
-                *var_s2 = M2C_FIELD(temp_s1, M2C_UNK **, 0);
-                arg2(temp_s1, arg1);
-                D_800C1E18 += 1;
+            obj = *link;
+            owner = M2C_FIELD(obj, M2C_UNK **, 0x58);
+            if (!(M2C_FIELD(obj, s32 *, 4) & 1) && !(M2C_FIELD(owner, s32 *, 0) & 0x80000000) && (checkResult = boxVisibleWithDepth(owner + 0x14, (s8 *) obj + 0x10, M2C_FIELD(owner, s32 *, 0x2C) + 0x14, (s8 *) obj + 0x18), updateMirroredCoord(obj, owner), ((checkResult & 0xFF) != 0))) {
+                M2C_FIELD(obj, s32 *, 4) |= 0x10000;
+                *link = M2C_FIELD(obj, M2C_UNK **, 0);
+                onDrained(obj, callbackArg);
+                gDrainedObjCount += 1;
             } else {
-                s32 cnt = D_800C0D78 + 1;
-                s32 fl = M2C_FIELD(temp_s1, s32 *, 4) & 0xFFFEFFFF;
-                var_s2 = temp_s1;
-                D_800C0D78 = cnt;
-                M2C_FIELD(var_s2, s32 *, 4) = fl;
+                s32 skipped = gSkippedObjCount + 1;
+                s32 newFlags = M2C_FIELD(obj, s32 *, 4) & 0xFFFEFFFF;
+                link = obj;
+                gSkippedObjCount = skipped;
+                M2C_FIELD(link, s32 *, 4) = newFlags;
             }
-        } while (*var_s2 != NULL);
+        } while (*link != NULL);
     }
-    return var_s2;
+    return link;
 }
-

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,19 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct {
-    char pad0[0x4];
-    void *m4;
-    s32 m8;
-} Rec_func_80027430_arg0;
-
-s32 func_80027430(void *arg0) {
+/* Stamps DEADDEAD guard words at both ends of a heap block and returns the offset of its 8-byte aligned end. */
+s32 func_80027430(HeapBlock *block) {
     s32 *temp;
     s32 *temp2;
-    temp2 = ((Rec_func_80027430_arg0 *) arg0)->m4;
+    temp2 = (s32 *)block->addr;
     *temp2 = 0xDEADDEAD;
-    temp = (void *)((((Rec_func_80027430_arg0 *) arg0)->m4)); temp = (void *)((char *)temp + (s32)((((Rec_func_80027430_arg0 *) arg0)->m8)));
+    temp = (void *)block->addr;
+    temp = (void *)((char *)temp + (s32)block->size);
     (*(s32 *)((s8 *)temp + (-4))) = 0xDEADDEAD;
-    return ((s32) ((((Rec_func_80027430_arg0 *) arg0)->m4) + 7) & ~7) + 8;
+    return ((s32)(block->addr + 7) & ~7) + 8;
 }
-

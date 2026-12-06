@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,25 +16,24 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+void setSpriteSlot(s32, s32, s32, s32, u16, u16);
+M2C_UNK applyToObjectsById(s32, M2C_UNK *);
+extern M2C_UNK advanceSpriteLayer;
+extern M2C_UNK setSpriteLayerHigh;
 
-void func_8000E0FC(s32, s32, s32, s32, u16, u16); /* matched callee */
-M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
-extern M2C_UNK func_8000B2C0;
-extern M2C_UNK func_8000B330;
+/* Spawns two consecutive sprite ids, spriteId and spriteId + 1, in the table and runs their setup callbacks. onSecond, if set, also runs on the second sprite. */
+void func_80007680(s32 spriteTable, s32 spriteId, M2C_UNK *onSecond) {
+    s32 firstId;
+    s32 secondId;
 
-void func_80007680(s32 arg0, s32 arg1, M2C_UNK *arg2) {
-    s32 temp_s0;
-    s32 temp_s1;
-
-    temp_s0 = arg1 & 0xFFFF;
-    func_8000E0FC(arg0, 0, 4, temp_s0, 0U, 1U);
-    func_80021F90(temp_s0, &func_8000B330);
-    func_80021F90(temp_s0, &func_8000B2C0);
-    temp_s1 = (arg1 + 1) & 0xFFFF;
-    func_8000E0FC(arg0, 0, 4, temp_s1, 0U, 1U);
-    func_80021F90(temp_s1, &func_8000B330);
-    if (arg2 != NULL) {
-        func_80021F90(temp_s1, arg2);
+    firstId = spriteId & 0xFFFF;
+    setSpriteSlot(spriteTable, 0, 4, firstId, 0U, 1U);
+    applyToObjectsById(firstId, &setSpriteLayerHigh);
+    applyToObjectsById(firstId, &advanceSpriteLayer);
+    secondId = (spriteId + 1) & 0xFFFF;
+    setSpriteSlot(spriteTable, 0, 4, secondId, 0U, 1U);
+    applyToObjectsById(secondId, &setSpriteLayerHigh);
+    if (onSecond != NULL) {
+        applyToObjectsById(secondId, onSecond);
     }
 }
-

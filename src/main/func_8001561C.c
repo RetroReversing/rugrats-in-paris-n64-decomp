@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021BEC(void *, s32);                         /* extern */
+s32 setSpriteLayer(void *, s32);                         /* extern */
 
-void func_8001561C(void *arg0) {
-    f32 temp_fv1;
-    s32 var_a1;
-    f32 temp;
+/* Slides a menu item 24 units per frame toward the right edge (clamped at 1024), slowing its speed and updating its sprite layer. */ void func_8001561C(void *item) {
+    f32 curPos;
+    s32 layer;
+    f32 newPos;
 
-    temp = (f32) ((*(f32 *)((s8 *)arg0 + 0x120)) + 24.0f);
-    (*(f32 *)((s8 *)arg0 + 0x120)) = temp;
-    (*(u16 *)((s8 *)arg0 + 0x158)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x158)) | 5);
-    (*(u8 *)((s8 *)arg0 + 0x150)) = (u8) ((*(u8 *)((s8 *)arg0 + 0x150)) - 4);
-    (*(f32 *)((s8 *)arg0 + 0x12C)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x12C)) - 0.1919862f);
-    if ((*(f32 *)((s8 *)arg0 + 0x120)) >= 1024.0f) {
-        (*(f32 *)((s8 *)arg0 + 0x120)) = 1024.0f;
-        (*(u8 *)((s8 *)arg0 + 0x150)) = 0U;
+    newPos = (f32) ((*(f32 *)((s8 *)item + 0x120)) + 24.0f);
+    (*(f32 *)((s8 *)item + 0x120)) = newPos;
+    (*(u16 *)((s8 *)item + 0x158)) = (u16) ((*(u16 *)((s8 *)item + 0x158)) | 5);
+    (*(u8 *)((s8 *)item + 0x150)) = (u8) ((*(u8 *)((s8 *)item + 0x150)) - 4);
+    (*(f32 *)((s8 *)item + 0x12C)) = (f32) ((*(f32 *)((s8 *)item + 0x12C)) - 0.1919862f);
+    if ((*(f32 *)((s8 *)item + 0x120)) >= 1024.0f) {
+        (*(f32 *)((s8 *)item + 0x120)) = 1024.0f;
+        (*(u8 *)((s8 *)item + 0x150)) = 0U;
     }
-    temp_fv1 = (*(f32 *)((s8 *)arg0 + 0x120));
-    var_a1 = (u32) temp_fv1;
-    func_80021BEC(arg0, var_a1 & 0xFFFF);
+    curPos = (*(f32 *)((s8 *)item + 0x120));
+    layer = (u32) curPos;
+    setSpriteLayer(item, layer & 0xFFFF);
 }
 

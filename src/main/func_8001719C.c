@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001719C(void *arg0, void *arg1) {
-    s32 var_v0;
-    f32 temp;
+/* Returns 1 when two axis-aligned boxes overlap on all three axes, otherwise 0. Each box is min and max floats per axis. */ s32 func_8001719C(void *boxA, void *boxB) {
+    s32 result;
+    f32 aMinX;
 
-    var_v0 = 0;
-    temp = M2C_FIELD(arg0, f32 *, 0);
-    if (!(M2C_FIELD(arg1, f32 *, 0xC) < temp) && !(M2C_FIELD(arg0, f32 *, 0xC) < M2C_FIELD(arg1, f32 *, 0)) && !(M2C_FIELD(arg0, f32 *, 8) > M2C_FIELD(arg1, f32 *, 0x14)) && !(M2C_FIELD(arg0, f32 *, 0x14) < M2C_FIELD(arg1, f32 *, 8)) && !(M2C_FIELD(arg0, f32 *, 4) > M2C_FIELD(arg1, f32 *, 0x10)) && !(M2C_FIELD(arg0, f32 *, 0x10) < M2C_FIELD(arg1, f32 *, 4))) {
-        var_v0 = 1;
+    result = 0;
+    aMinX = M2C_FIELD(boxA, f32 *, 0);
+    if (!(M2C_FIELD(boxB, f32 *, 0xC) < aMinX) && !(M2C_FIELD(boxA, f32 *, 0xC) < M2C_FIELD(boxB, f32 *, 0)) && !(M2C_FIELD(boxA, f32 *, 8) > M2C_FIELD(boxB, f32 *, 0x14)) && !(M2C_FIELD(boxA, f32 *, 0x14) < M2C_FIELD(boxB, f32 *, 8)) && !(M2C_FIELD(boxA, f32 *, 4) > M2C_FIELD(boxB, f32 *, 0x10)) && !(M2C_FIELD(boxA, f32 *, 0x10) < M2C_FIELD(boxB, f32 *, 4))) {
+        result = 1;
     }
-    return var_v0;
+    return result;
 }
 

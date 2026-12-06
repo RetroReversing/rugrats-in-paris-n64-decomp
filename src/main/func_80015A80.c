@@ -19,87 +19,87 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80021BEC(void *, s16); /* matched callee */
-void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
-f32 func_8000D8F8(s32, M2C_UNK *);                  /* extern */
+void setSpriteLayer(void *, s16); /* matched callee */
+void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
+f32 getItemHeight(s32, M2C_UNK *);                  /* extern */
 f32 func_8000D940(s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8000DD44(s32, f32 *);                  /* extern */
-M2C_UNK func_80021C0C(void *);                      /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C();                            /* extern */
-extern void *D_80117824;
+M2C_UNK getAlignedTextX(s32, f32 *);                  /* extern */
+M2C_UNK freeSprite(void *);                      /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask();                            /* extern */
+extern void *gCurrentTask;
 
 int abs(int);
-void func_80015A80(void) {
-    s32 term;
-    f32 sp18;
+/* Task body: spawns a banner effect sized to the current entry and slides it across the screen over 20 frames, then ends the task. */ void func_80015A80(void) {
+    s32 entryOffset;
+    f32 size;
     M2C_UNK sp1C;
-    f32 temp_fs0;
-    f32 temp_fs2;
-    f32 temp_fv0;
-    f32 var_fs0;
+    f32 extent;
+    f32 startX;
+    f32 scale;
+    f32 stepX;
     f32 var_fv0;
     f32 var_fv1;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s2;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 var_s1;
+    s32 entryPtr;
+    s32 cellW;
+    s32 entryCount;
+    s32 entryBase;
+    s32 dirIndex;
+    s32 frame;
     s32 var_v1;
-    void *temp_s0_2;
-    void *temp_v1;
-    M2C_UNK *temp;
+    void *banner;
+    void *dataPtr;
+    M2C_UNK *taskData;
 
-    temp = M2C_FIELD(D_80117824, M2C_UNK **, 0x24);
-    temp_v1 = temp;
-    temp_s2 = M2C_FIELD(temp_v1, s32 *, 4);
-    temp_s3 = M2C_FIELD(temp_v1, s32 *, 0);
-    temp_s1 = M2C_FIELD(temp_v1, s32 *, 8);
-    temp_s4 = M2C_FIELD(temp_v1, s32 *, 0xC) - 3;
-    temp_s4 += ((u32) ~temp_s4 >> 0x1F);
-    term = (temp_s2 * 0x18) + 0x18;
-    temp_s0 = temp_s3 + term;
-    func_8000DD44(temp_s0, &sp18);
-    temp_fs2 = func_8000D940(temp_s3, 6, 6, temp_s2 & 0xFFFF, temp_s1 & 0xFFFF);
-    temp_fs0 = func_8000D8F8(temp_s0, &sp1C);
-    temp_s0_2 = func_80021F10(0xFF7, 0x1E000126, 0.0f, 0.0f, 0x405);
-    if (temp_s4 < 0) {
-        M2C_FIELD(temp_s0_2, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0_2, u16 *, 0x158) | 8);
+    taskData = M2C_FIELD(gCurrentTask, M2C_UNK **, 0x24);
+    dataPtr = taskData;
+    entryCount = M2C_FIELD(dataPtr, s32 *, 4);
+    entryBase = M2C_FIELD(dataPtr, s32 *, 0);
+    cellW = M2C_FIELD(dataPtr, s32 *, 8);
+    dirIndex = M2C_FIELD(dataPtr, s32 *, 0xC) - 3;
+    dirIndex += ((u32) ~dirIndex >> 0x1F);
+    entryOffset = (entryCount * 0x18) + 0x18;
+    entryPtr = entryBase + entryOffset;
+    getAlignedTextX(entryPtr, &size);
+    startX = func_8000D940(entryBase, 6, 6, entryCount & 0xFFFF, cellW & 0xFFFF);
+    extent = getItemHeight(entryPtr, &sp1C);
+    banner = spawnSpritePos(0xFF7, 0x1E000126, 0.0f, 0.0f, 0x405);
+    if (dirIndex < 0) {
+        M2C_FIELD(banner, u16 *, 0x158) = (u16) (M2C_FIELD(banner, u16 *, 0x158) | 8);
     }
-    temp_fv0 = (temp_fs0 + 4.0f) / 40.0f;
-    M2C_FIELD(temp_s0_2, s32 *, 0x150) = 0x205080;
-    M2C_FIELD(temp_s0_2, u8 *, 0x150) = 0xF8;
-    M2C_FIELD(temp_s0_2, f32 *, 0x118) = 160.0f;
-    M2C_FIELD(temp_s0_2, f32 *, 0x130) = 0.17453292f;
-    M2C_FIELD(temp_s0_2, f32 *, 0x11C) = (f32) (temp_fs2 + (temp_fs0 / 2.0f));
-    M2C_FIELD(temp_s0_2, f32 *, 0x128) = temp_fv0;
-    M2C_FIELD(temp_s0_2, f32 *, 0x124) = temp_fv0;
-    func_80021BEC(temp_s0_2, 0xFF);
-    switch (abs(temp_s4)) {
+    scale = (extent + 4.0f) / 40.0f;
+    M2C_FIELD(banner, s32 *, 0x150) = 0x205080;
+    M2C_FIELD(banner, u8 *, 0x150) = 0xF8;
+    M2C_FIELD(banner, f32 *, 0x118) = 160.0f;
+    M2C_FIELD(banner, f32 *, 0x130) = 0.17453292f;
+    M2C_FIELD(banner, f32 *, 0x11C) = (f32) (startX + (extent / 2.0f));
+    M2C_FIELD(banner, f32 *, 0x128) = scale;
+    M2C_FIELD(banner, f32 *, 0x124) = scale;
+    setSpriteLayer(banner, 0xFF);
+    switch (abs(dirIndex)) {
         case 1:
-            var_fs0 = (sp18 / 2.0f) / 20.0f;
+            stepX = (size / 2.0f) / 20.0f;
             break;
         case 2:
-            var_fs0 = (sp18 / 2.0f) / 40.0f;
+            stepX = (size / 2.0f) / 40.0f;
             break;
         case 3:
         default:
-            var_fs0 = (sp18 / 2.0f) / 80.0f;
+            stepX = (size / 2.0f) / 80.0f;
             break;
     }
-    if (temp_s4 < 0) {
-        var_fs0 = -var_fs0;
+    if (dirIndex < 0) {
+        stepX = -stepX;
     }
-    var_s1 = 0;
+    frame = 0;
     do {
-        func_800278F8(1);
-        var_s1 += 1;
-        M2C_FIELD(temp_s0_2, u8 *, 0x150) = (s8) ((u8) M2C_FIELD(temp_s0_2, u8 *, 0x150) - 0xC);
-        M2C_FIELD(temp_s0_2, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0_2, u16 *, 0x158) | 0x300);
-        M2C_FIELD(temp_s0_2, f32 *, 0x118) = (f32) (M2C_FIELD(temp_s0_2, f32 *, 0x118) + var_fs0);
-    } while (var_s1 < 0x14);
-    func_80021C0C(temp_s0_2);
-    func_8002798C();
+        waitFrames(1);
+        frame += 1;
+        M2C_FIELD(banner, u8 *, 0x150) = (s8) ((u8) M2C_FIELD(banner, u8 *, 0x150) - 0xC);
+        M2C_FIELD(banner, u16 *, 0x158) = (u16) (M2C_FIELD(banner, u16 *, 0x158) | 0x300);
+        M2C_FIELD(banner, f32 *, 0x118) = (f32) (M2C_FIELD(banner, f32 *, 0x118) + stepX);
+    } while (frame < 0x14);
+    freeSprite(banner);
+    endCurrentTask();
 }
 

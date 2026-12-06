@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800249A8(s32); /* matched callee */
-M2C_UNK func_80024964(s32, void *);                 /* extern */
-void *func_800249E0();                              /* extern */
+s32 getRequestPoolIndex(s32); /* matched callee */
+M2C_UNK insertPoolNodeSorted(s32, void *);                 /* extern */
+void *allocChainPoolNode();                              /* extern */
 
-void func_800247D0(void *arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Allocates a request record holding resource and resourceArg, adds it to the queue, bumps the queue's count, and passes the record to getRequestPoolIndex. */ void func_800247D0(void *queue, s32 resource, s32 resourceArg) {
+    void *request;
 
-    temp_v0 = func_800249E0();
-    M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg2;
-    func_80024964(arg0 + 4, temp_v0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) + 1);
-    func_800249A8((s32) temp_v0);
+    request = allocChainPoolNode();
+    M2C_FIELD(request, s32 *, 4) = resource;
+    M2C_FIELD(request, s32 *, 8) = resourceArg;
+    insertPoolNodeSorted(queue + 4, request);
+    M2C_FIELD(queue, s32 *, 8) = (s32) (M2C_FIELD(queue, s32 *, 8) + 1);
+    getRequestPoolIndex((s32) request);
 }

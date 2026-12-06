@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8005B3F0;
+extern s32 gByteClassSets;
 
-s32 func_8000DA88(s32 arg0, u8 *arg1) {
-    u8 *var_a1;
-    u8 temp_v1;
-    u8 var_v1;
+/* Returns 1 if byte ch matches a pattern element: a literal byte (>= 0x20), or a class code whose string set in gByteClassSets contains ch. */ s32 func_8000DA88(s32 ch, u8 *pattern) {
+    u8 *setStr;
+    u8 patByte;
+    u8 setChar;
 
-    temp_v1 = *arg1;
-    if (temp_v1 >= 0x20U) {
-        return temp_v1 == (arg0 & 0xFF);
+    patByte = *pattern;
+    if (patByte >= 0x20U) {
+        return patByte == (ch & 0xFF);
     }
-    if (temp_v1 >= 0xAU) {
+    if (patByte >= 0xAU) {
 for (;;)
 {
         continue;
 break;
 }
     }
-    var_a1 = *(&D_8005B3F0 + (*arg1));
-    var_v1 = *var_a1;
-    if (var_v1 != 0) {
+    setStr = *(&gByteClassSets + (*pattern));
+    setChar = *setStr;
+    if (setChar != 0) {
         for (;;) {
-            var_a1 += 1;
-            if (var_v1 == (arg0 & 0xFF)) {
+            setStr += 1;
+            if (setChar == (ch & 0xFF)) {
                 return 1;
             }
-            var_v1 = *var_a1;
-                            do { if (var_v1 == 0) {
+            setChar = *setStr;
+                            do { if (setChar == 0) {
                                 {
             return 0;
             }

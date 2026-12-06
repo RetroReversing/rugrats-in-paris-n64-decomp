@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B610 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038BB0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043648(M2C_UNK, s32, M2C_UNK);       /* extern */
+M2C_UNK copyMidiController(M2C_UNK, s32, M2C_UNK);       /* extern */
 
-void func_8003B7E0(s32 arg0, M2C_UNK arg1) {
-    func_80043648(7, arg0, arg1);
-    func_80043648(0xA, arg0, arg1);
-    func_80043648(0x5B, arg0, arg1);
-    func_80043648(0x80, arg0, arg1);
-    func_80043648(0x84, arg0, arg1);
+/* Copies the controllers a new note inherits (volume, pan, reverb and the two pair controllers) from the source player to the destination. */ void func_8003B7E0(s32 dstPlayer, M2C_UNK srcPlayer) {
+    copyMidiController(7, dstPlayer, srcPlayer);
+    copyMidiController(0xA, dstPlayer, srcPlayer);
+    copyMidiController(0x5B, dstPlayer, srcPlayer);
+    copyMidiController(0x80, dstPlayer, srcPlayer);
+    copyMidiController(0x84, dstPlayer, srcPlayer);
 }

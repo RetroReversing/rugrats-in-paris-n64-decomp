@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023F4E8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039828 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -12,34 +12,34 @@ typedef struct {
     u32 pos;
     u32 arg;
 } AudioRingVoice;
-extern AudioRingVoice D_80112398[];
-extern u8 D_8011FD44;
-s32 func_800395BC(s32);
-void func_800395E4(s32, s32);
+extern AudioRingVoice audioRingVoices[];
+extern u8 gVoiceCount;
+s32 getAudioVoiceLoopEnd(s32);
+void writebackDCacheHalfwords(s32, s32);
 
 /* For each active voice, feed the samples written since its last read position to its callback, handling ring wrap-around. */
-void func_80040158(void) {
-    s32 i;
+/* For each active voice, feeds the samples written since its last read position to its callback, handling ring wrap-around. */ void func_80040158(void) {
+    s32 voiceIdx;
     u32 writePos, prevPos, bufBase;
 
-    for (i = 0; i < D_8011FD44; i++) {
-        if (D_80112398[i].active == 1) {
-            writePos = func_800395BC(i);
-            prevPos = D_80112398[i].pos;
+    for (voiceIdx = 0; voiceIdx < gVoiceCount; voiceIdx++) {
+        if (audioRingVoices[voiceIdx].active == 1) {
+            writePos = getAudioVoiceLoopEnd(voiceIdx);
+            prevPos = audioRingVoices[voiceIdx].pos;
             if (prevPos != writePos) {
                 if (prevPos < writePos) {
-                    if (D_80112398[i].fn(D_80112398[i].buf + prevPos * 2, writePos - prevPos, 0, 0, D_80112398[i].arg)) {
-                        func_800395E4(D_80112398[i].buf + D_80112398[i].pos * 2, writePos - D_80112398[i].pos);
+                    if (audioRingVoices[voiceIdx].fn(audioRingVoices[voiceIdx].buf + prevPos * 2, writePos - prevPos, 0, 0, audioRingVoices[voiceIdx].arg)) {
+                        writebackDCacheHalfwords(audioRingVoices[voiceIdx].buf + audioRingVoices[voiceIdx].pos * 2, writePos - audioRingVoices[voiceIdx].pos);
                     }
                 } else {
-                    bufBase = D_80112398[i].buf;
-                    if (D_80112398[i].fn(bufBase + prevPos * 2, D_80112398[i].size - prevPos, bufBase, writePos, D_80112398[i].arg)) {
-                        func_800395E4(D_80112398[i].buf + D_80112398[i].pos * 2, D_80112398[i].size - D_80112398[i].pos);
-                        func_800395E4(D_80112398[i].buf, writePos);
+                    bufBase = audioRingVoices[voiceIdx].buf;
+                    if (audioRingVoices[voiceIdx].fn(bufBase + prevPos * 2, audioRingVoices[voiceIdx].size - prevPos, bufBase, writePos, audioRingVoices[voiceIdx].arg)) {
+                        writebackDCacheHalfwords(audioRingVoices[voiceIdx].buf + audioRingVoices[voiceIdx].pos * 2, audioRingVoices[voiceIdx].size - audioRingVoices[voiceIdx].pos);
+                        writebackDCacheHalfwords(audioRingVoices[voiceIdx].buf, writePos);
                     }
                 }
             }
-            D_80112398[i].pos = writePos;
+            audioRingVoices[voiceIdx].pos = writePos;
         }
     }
 }

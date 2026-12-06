@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A64F0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80285678 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -23,26 +23,26 @@
 /* identical to func_8001F790 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800712D0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osYieldThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_8005194C();
-s32 func_8004A400();
+s32 __osEnqueueAndYield();
+s32 __osDisableInt();
 s32 __osRestoreInt();
-extern char D_80061718[];
-extern void *D_80061720;
+extern char __osRunQueue[];
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_80061720) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
 /* Marks the current thread as yielding (state 2 at the thread's +0x10 field) and
- * hands the run queue at D_80061718 to func_8005194C, with interrupts masked. */
-void func_8004D260(void)
+ * hands the run queue at __osRunQueue to __osEnqueueAndYield, with interrupts masked. */
+/* Marks the current thread as yielding and hands the run queue to __osEnqueueAndYield with interrupts masked. */ void func_8004D260(void)
 {
-  int new_var;
-  s32 saved;
-  saved = func_8004A400();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_8005194C(&D_80061718, 2);
-  __osRestoreInt(saved);
+  int yieldState;
+  s32 savedInt;
+  savedInt = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
+  __osEnqueueAndYield(&__osRunQueue, 2);
+  __osRestoreInt(savedInt);
 }
 

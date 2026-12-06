@@ -1,40 +1,41 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-typedef struct Node26268 {
-    struct Node26268 *next;
-} Node26268;
+typedef struct ListNode {
+    struct ListNode *next;
+} ListNode;
 
-u8 func_80026268(Node26268 **arg0, Node26268 *arg1, s32 arg2, u8 (*arg3)(Node26268 *, Node26268 *, Node26268 *), s32 *arg4) {
-    Node26268 *prev;
-    Node26268 *cur;
+/* Inserts node into the singly linked list at *listHead, before the first node where cmp(prev, cur, node) returns 1, or at the end if none does. Returns 1 on success; otherwise stores 4 in *errCode and returns 0. */
+u8 func_80026268(ListNode **listHead, ListNode *node, s32 unused, u8 (*cmp)(ListNode *, ListNode *, ListNode *), s32 *errCode) {
+    ListNode *prev;
+    ListNode *cur;
 
-    if (*arg0 == NULL) {
-        *arg0 = arg1;
-        arg1->next = NULL;
+    if (*listHead == NULL) {
+        *listHead = node;
+        node->next = NULL;
         return 1;
     }
     prev = NULL;
-    cur = *arg0;
+    cur = *listHead;
     while (cur != NULL) {
-        if (arg3(prev, cur, arg1) == 1) {
+        if (cmp(prev, cur, node) == 1) {
             if (prev == NULL) {
-                arg1->next = cur;
-                *arg0 = arg1;
+                node->next = cur;
+                *listHead = node;
             } else {
-                prev->next = arg1;
-                arg1->next = cur;
+                prev->next = node;
+                node->next = cur;
             }
             return 1;
         }
         prev = cur;
         cur = cur->next;
     }
-    if (arg3(prev, NULL, arg1) == 1) {
-        prev->next = arg1;
-        arg1->next = NULL;
+    if (cmp(prev, NULL, node) == 1) {
+        prev->next = node;
+        node->next = NULL;
         return 1;
     }
-    *arg4 = 4;
+    *errCode = 4;
     return 0;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80117818;
+extern void *gActiveMenu;
 
-void func_8000FF78(void) {
-    M2C_FIELD(D_80117818, s32 *, 8) = (s32) (M2C_FIELD(D_80117818, s32 *, 8) | 0x10);
+/* Sets bit 0x10 in the active menu's flags word at offset 8 to mark it dirty. */ void func_8000FF78(void) {
+    M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, s32 *, 8) | 0x10);
 }
 

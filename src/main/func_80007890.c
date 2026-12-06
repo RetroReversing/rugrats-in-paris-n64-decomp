@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800075C8();
-s32 func_80007680();
-s32 func_80007758();
-s32 func_80021D18();
-extern char D_800585F0[];
-extern s32 func_8000B194;
-extern s32 func_8000B1B4;
-extern s32 func_8000B1F4;
+s32 waitSpriteFrames();
+s32 spawnSpritePair();
+s32 spawnSpriteGroup();
+s32 freeSpritesByGroup();
+extern char gSpriteSequenceData[];
+extern s32 setSpriteTintDefault;
+extern s32 setSpriteTintGreen;
+extern s32 setSpriteTintBlue;
 
-void func_80007890(s32 arg0, s32 arg1) {
-    func_80007758(arg1, 0x301, &func_8000B1B4);
-    func_800075C8(arg0, -1, 8, 0);
-    func_80021D18(0x300);
-    func_80007680(D_800585F0, 0x301, &func_8000B1F4);
-    func_800075C8(arg0, 0x14, 0x14, 0);
-    func_80021D18(0x300);
-    func_80007680(D_800585F0 + 0x10, 0x301, &func_8000B1F4);
-    func_800075C8(arg0, 0x12, 0x12, 0);
-    func_80021D18(0x300);
-    func_80007680(D_800585F0 + 0x20, 0x301, &func_8000B194);
-    func_800075C8(arg0, 0xF, 0xF, 0);
-    func_80021D18(0x300);
+/* Runs a fixed sequence of sprite spawns, each followed by a wait and a free of that sprite group. */ void func_80007890(s32 owner, s32 groupId) {
+    spawnSpriteGroup(groupId, 0x301, &setSpriteTintGreen);
+    waitSpriteFrames(owner, -1, 8, 0);
+    freeSpritesByGroup(0x300);
+    spawnSpritePair(gSpriteSequenceData, 0x301, &setSpriteTintBlue);
+    waitSpriteFrames(owner, 0x14, 0x14, 0);
+    freeSpritesByGroup(0x300);
+    spawnSpritePair(gSpriteSequenceData + 0x10, 0x301, &setSpriteTintBlue);
+    waitSpriteFrames(owner, 0x12, 0x12, 0);
+    freeSpritesByGroup(0x300);
+    spawnSpritePair(gSpriteSequenceData + 0x20, 0x301, &setSpriteTintDefault);
+    waitSpriteFrames(owner, 0xF, 0xF, 0);
+    freeSpritesByGroup(0x300);
 }
 

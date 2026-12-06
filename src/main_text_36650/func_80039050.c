@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_801A1E0C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8006968C;
+extern M2C_UNK gAudioSyncQueue;
 
-void func_80039050(void) {
-    osRecvMesg(&D_8006968C, 0, 1);
+/* Blocks until the audio thread posts a sync message on gAudioSyncQueue. */ void func_80039050(void) {
+    osRecvMesg(&gAudioSyncQueue, 0, 1);
 }
 

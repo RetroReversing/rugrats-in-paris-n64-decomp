@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800269F4(s32);                         /* extern */
-M2C_UNK func_80026A80(s32);                         /* extern */
+M2C_UNK heapFree(s32);                         /* extern */
+M2C_UNK heapReleaseBlock(s32);                         /* extern */
 
-void func_8002D28C(void *arg0_in) {
+/* Frees the object's heap blocks: the block at 0x44 is released, and the block at 0x4C is freed too when flag 0x10000000 is set. */ void func_8002D28C(void *obj) {
   void * arg0;
-    s32 temp_a0;
-    s32 temp_a0_2;
-  arg0 = arg0_in;
+    s32 block;
+    s32 heapBlock;
+  arg0 = obj;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
-    if (temp_a0 != 0) {
-        func_80026A80(temp_a0);
+    block = M2C_FIELD(arg0, s32 *, 0x44);
+    if (block != 0) {
+        heapReleaseBlock(block);
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0) & 0x10000000) {
-        temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x4C);
-        if (temp_a0_2 != 0) {
-            func_800269F4(temp_a0_2);
+        heapBlock = M2C_FIELD(arg0, s32 *, 0x4C);
+        if (heapBlock != 0) {
+            heapFree(heapBlock);
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
     }

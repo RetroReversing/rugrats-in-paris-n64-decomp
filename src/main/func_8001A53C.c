@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800227DC(M2C_UNK, s32);                /* extern */
+M2C_UNK buildEulerMatrixReversed(M2C_UNK, s32);                /* extern */
 
-void func_8001A53C(s32 arg0, M2C_UNK arg1) {
-    func_800227DC(arg1, arg0);
+/* Builds the entity's Euler rotation matrix by passing its rotation and matrix to buildEulerMatrixReversed. */ void func_8001A53C(s32 rotation, M2C_UNK matrix) {
+    buildEulerMatrixReversed(matrix, rotation);
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A3BE0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetNextBuffer in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -31,26 +31,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80052140();                                /* extern */
+s32 aiDeviceBusy();                                /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
-extern u8 D_800616D0;
+extern u8 gAiBufferToggle;
 extern s32 D_A4500000;
 
-s32 func_8004AE90(s32 arg0, s32 arg1) {
-    s32 var_a0;
+/* Queues a sample buffer on the AI DMA engine, alternating between two halves via gAiBufferToggle, and returns -1 when the AI is busy. */ s32 func_8004AE90(s32 buf, s32 size) {
+    s32 addr;
 
-    if (func_80052140() == 0) {
-        var_a0 = arg0;
-        if (D_800616D0 != 0) {
-            var_a0 -= 0x2000;
+    if (aiDeviceBusy() == 0) {
+        addr = buf;
+        if (gAiBufferToggle != 0) {
+            addr -= 0x2000;
         }
-        if (!((arg0 + arg1) & 0x1FFF)) {
-            D_800616D0 = 1;
+        if (!((buf + size) & 0x1FFF)) {
+            gAiBufferToggle = 1;
         } else {
-            D_800616D0 = 0;
+            gAiBufferToggle = 0;
         }
-        *(volatile s32 *)0xA4500000 = osVirtualToPhysical(var_a0);
-        *(volatile s32 *)0xA4500004 = arg1;
+        *(volatile s32 *)0xA4500000 = osVirtualToPhysical(addr);
+        *(volatile s32 *)0xA4500004 = size;
         return 0;
     }
     return -1;

@@ -18,54 +18,55 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001DB94(M2C_UNK);                     /* extern */
+M2C_UNK startLoopSoundEntry(M2C_UNK);                     /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
-extern void *D_800BEC1C;
-extern s32 D_800C014C;
-extern void *D_80117818;
-extern s32 D_8011781C;
-extern u16 D_8011BE34;
-extern M2C_UNK func_8000B350;
-extern M2C_UNK func_8000B360;
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
+extern void *gMenuCursor;
+extern s32 gButtonsPressed;
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
+extern u16 gMenuIdleTimer;
+extern M2C_UNK setSpriteDimmed;
+extern M2C_UNK clearSpriteDimmed;
 
 typedef struct {
     char pad0[0x8];
     s32 m8;
-} Rec_func_800120FC_D_80117818;
+} Rec_updateMenuCursorBlink_D_80117818;
 typedef struct {
     char pad0[0x158];
     u16 m158;
-} Rec_func_800120FC_D_800BEC1C;
+} Rec_updateMenuCursorBlink_D_800BEC1C;
 
-void func_800120FC(void) {
-    s32 temp_v1;
-    u16 temp_v0;
+/* Menu cursor blink: while the menu is active, the cursor's highlight flag toggles every 0x29 frames, and A/Start activates the selected entry. */
+/* Menu cursor blink: while the menu is active, the cursor highlight toggles every 0x29 frames; pressing buttons 0x401 activates the selected entry. */ void func_800120FC(void) {
+    s32 menuFlags;
+    u16 blinkTimer;
 
-    temp_v1 = (((Rec_func_800120FC_D_80117818 *) D_80117818)->m8);
-    if (!(temp_v1 & 4)) {
-        func_8001DB94(0xA);
-        D_8011BE34 = 0;
+    menuFlags = (((Rec_updateMenuCursorBlink_D_80117818 *) gActiveMenu)->m8);
+    if (!(menuFlags & 4)) {
+        startLoopSoundEntry(0xA);
+        gMenuIdleTimer = 0;
         return;
     }
-    if (temp_v1 & 1) {
-        temp_v0 = D_8011BE34 + 1;
-        D_8011BE34 = temp_v0;
-        if ((s16) temp_v0 >= 0x1F) {
-            func_80021F90(0x101, &func_8000B350);
-            (((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) | 0x20);
-            if ((s16) D_8011BE34 >= 0x29) {
-                D_8011BE34 = 0;
+    if (menuFlags & 1) {
+        blinkTimer = gMenuIdleTimer + 1;
+        gMenuIdleTimer = blinkTimer;
+        if ((s16) blinkTimer >= 0x1F) {
+            applyToObjectsById(0x101, &setSpriteDimmed);
+            (((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) = (u16) ((((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) | 0x20);
+            if ((s16) gMenuIdleTimer >= 0x29) {
+                gMenuIdleTimer = 0;
             }
         } else {
-            func_80021F90(0x101, &func_8000B360);
-            (((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF);
+            applyToObjectsById(0x101, &clearSpriteDimmed);
+            (((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) = (u16) ((((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) & 0xFFDF);
         }
-        if (D_800C014C & 0x401) {
+        if (gButtonsPressed & 0x401) {
             playSfx(2);
-            func_80021F90(0x101, &func_8000B360);
-            (((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF);
-            M2C_FIELD(((D_8011781C * 0x18) + D_80117818), M2C_UNK (**)(s32), 0x28)(D_8011781C);
+            applyToObjectsById(0x101, &clearSpriteDimmed);
+            (((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) = (u16) ((((Rec_updateMenuCursorBlink_D_800BEC1C *) gMenuCursor)->m158) & 0xFFDF);
+            M2C_FIELD(((gMenuSelected * 0x18) + gActiveMenu), M2C_UNK (**)(s32), 0x28)(gMenuSelected);
         }
     }
 }

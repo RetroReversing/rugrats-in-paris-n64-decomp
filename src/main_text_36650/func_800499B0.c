@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80235690 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032C30 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-s32 func_8003B398(s32, s32);                        /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+s32 audioVoiceSetPan(s32, s32);                        /* extern */
+extern u8 gAudioReady;
 
-s32 func_800499B0(s32 arg0, u8 arg1) {
-    s32 var_s0;
+/* Sets a voice's pan under the worker lock if audio is ready; returns -1 otherwise. */ s32 func_800499B0(s32 voice, u8 pan) {
+    s32 result;
 
-    var_s0 = -1;
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        var_s0 = func_8003B398(arg0, arg1 & 0xFF);
-        func_8003900C();
+    result = -1;
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        result = audioVoiceSetPan(voice, pan & 0xFF);
+        workerLockRelease();
     }
-    return var_s0;
+    return result;
 }
 

@@ -14,17 +14,17 @@ typedef struct {
     s32 unkC;
     s32 unk10;
 } Entry;
-extern s16 D_8011B8C8[];
-extern Obj *D_8011F360[];
-extern Entry D_8005C0C4[];
+extern s16 gPlayerCursorIds[];
+extern Obj *gPlayerCursorObjs[];
+extern Entry gCursorPosTable[];
 
-void func_8001364C(s16 arg0) {
+/* Moves a player's cursor object to its home position from gCursorPosTable (offset by 3 units) and sets its 0x300 display flags. */ void func_8001364C(s16 player) {
     u8 pad[8];
-    s32 idx = D_8011B8C8[arg0];
-    f32 x = (f32)D_8005C0C4[idx].unk0 + 3.0f;
-    f32 y = (f32)D_8005C0C4[idx].unk4 + 3.0f;
-    D_8011F360[arg0]->x = x;
-    D_8011F360[arg0]->y = y;
-    D_8011F360[arg0]->flags |= 0x300;
+    s32 posIndex = gPlayerCursorIds[player];
+    f32 x = (f32)gCursorPosTable[posIndex].unk0 + 3.0f;
+    f32 y = (f32)gCursorPosTable[posIndex].unk4 + 3.0f;
+    gPlayerCursorObjs[player]->x = x;
+    gPlayerCursorObjs[player]->y = y;
+    gPlayerCursorObjs[player]->flags |= 0x300;
 }
 

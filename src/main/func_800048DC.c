@@ -1,52 +1,52 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void *func_8001FDBC(s32, s32, f32, f32, f32, s32);
-s32 func_8002050C(s32);
-void *func_80026690(s32);
-extern s32 D_8005A310[];
-extern s32 D_8005A464;
-extern s32 D_8011F7D8;
-extern s32 func_800046C0;
-extern s32 func_800047D0;
+void *spawnEffectObject(s32, s32, f32, f32, f32, s32);
+s32 randomIndex(s32);
+void *allocChunkData(s32);
+extern s32 gSparkColors[];
+extern s32 gSparkFrameList;
+extern s32 gMenuStateBlock;
+extern s32 updateSparkLanding;
+extern s32 updateSparkHitBurst;
 
 typedef struct { f32 x, y, z; } Vec3;
 
-void func_800048DC(Vec3 *arg0, u16 arg1) {
-    void *p;
-    void *extra;
+/* Spawns a spark effect at each point in a zero-terminated Vec3 list; kind 2 uses the hit-burst variant. */ void func_800048DC(Vec3 *points, u16 kind) {
+    void *spark;
+    void *sparkState;
 
     do {
-        if (D_8011F7D8 & 4) {
-            if (arg1 == 2) {
-                p = func_8001FDBC(0x1FF, 0x1F000028, 0.0f, 0.0f, 0.0f, 0);
+        if (gMenuStateBlock & 4) {
+            if (kind == 2) {
+                spark = spawnEffectObject(0x1FF, 0x1F000028, 0.0f, 0.0f, 0.0f, 0);
             } else {
-                p = func_8001FDBC(0x1FF, 0x1F000003, 0.0f, 0.0f, 0.0f, 0);
+                spark = spawnEffectObject(0x1FF, 0x1F000003, 0.0f, 0.0f, 0.0f, 0);
             }
-            if (p != NULL) {
-                *(f32 *)((s8 *)p + 0xA4) = arg0->x;
-                *(f32 *)((s8 *)p + 0xA8) = arg0->y + 128.0f;
-                *(f32 *)((s8 *)p + 0xAC) = arg0->z;
-                *(f32 *)((s8 *)p + 0xF8) = 2.56f;
-                extra = func_80026690(0xC);
-                *(void **)((s8 *)p + 0x94) = extra;
-                *(s32 *)((s8 *)extra + 0) = 0;
-                *(f32 *)((s8 *)extra + 4) = *(f32 *)((s8 *)p + 0xA8);
-                *(u16 *)((s8 *)extra + 8) = arg1;
-                if (arg1 == 2) {
-                    *(f32 *)((s8 *)p + 0xE4) = 3.0f;
-                    *(f32 *)((s8 *)p + 0xE0) = 3.0f;
-                    *(void **)((s8 *)p + 0x90) = &func_800047D0;
-                    *(s32 *)((s8 *)p + 0x120) = 0x1F000036;
-                    *(void **)((s8 *)p + 0xA0) = &D_8005A464;
+            if (spark != NULL) {
+                *(f32 *)((s8 *)spark + 0xA4) = points->x;
+                *(f32 *)((s8 *)spark + 0xA8) = points->y + 128.0f;
+                *(f32 *)((s8 *)spark + 0xAC) = points->z;
+                *(f32 *)((s8 *)spark + 0xF8) = 2.56f;
+                sparkState = allocChunkData(0xC);
+                *(void **)((s8 *)spark + 0x94) = sparkState;
+                *(s32 *)((s8 *)sparkState + 0) = 0;
+                *(f32 *)((s8 *)sparkState + 4) = *(f32 *)((s8 *)spark + 0xA8);
+                *(u16 *)((s8 *)sparkState + 8) = kind;
+                if (kind == 2) {
+                    *(f32 *)((s8 *)spark + 0xE4) = 3.0f;
+                    *(f32 *)((s8 *)spark + 0xE0) = 3.0f;
+                    *(void **)((s8 *)spark + 0x90) = &updateSparkHitBurst;
+                    *(s32 *)((s8 *)spark + 0x120) = 0x1F000036;
+                    *(void **)((s8 *)spark + 0xA0) = &gSparkFrameList;
                 } else {
-                    *(f32 *)((s8 *)p + 0xE0) = 3.0f;
-                    *(f32 *)((s8 *)p + 0xE4) = 5.0f;
-                    *(s32 *)((s8 *)p + 0x10C) = D_8005A310[func_8002050C(7)] | 0x80000000;
-                    *(void **)((s8 *)p + 0x90) = &func_800046C0;
+                    *(f32 *)((s8 *)spark + 0xE0) = 3.0f;
+                    *(f32 *)((s8 *)spark + 0xE4) = 5.0f;
+                    *(s32 *)((s8 *)spark + 0x10C) = gSparkColors[randomIndex(7)] | 0x80000000;
+                    *(void **)((s8 *)spark + 0x90) = &updateSparkLanding;
                 }
             }
         }
-        arg0++;
-    } while (arg0->x != 0.0f || arg0->y != 0.0f || arg0->z != 0.0f);
+        points++;
+    } while (points->x != 0.0f || points->y != 0.0f || points->z != 0.0f);
 }
 

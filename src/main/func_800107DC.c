@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D2D4(void *); /* matched callee */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
-extern s32 D_80000300;
+void menuSetRoot(void *); /* matched callee */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
+extern s32 osTvType;
 extern M2C_UNK D_8005CAA8;
-extern void *D_80117818;
-extern M2C_UNK func_8000B234;
+extern void *gActiveMenu;
+extern M2C_UNK initCursorSprite;
 
-void func_800107DC(void) {
-    if ((u32) (D_80000300 - 1) >= 2U) {
-        if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-            func_8000E370(&D_8005CAA8, 0x180);
-            func_80021F90(0x180, &func_8000B234);
+/* On PAL-style TV types (osTvType not NTSC or MPAL), sets up the cursor sprite list when the menu lacks flag 4; otherwise, when flag 1 is set, re-roots the menu. */ void func_800107DC(void) {
+    if ((u32) (osTvType - 1) >= 2U) {
+        if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+            spawnSpriteList(&D_8005CAA8, 0x180);
+            applyToObjectsById(0x180, &initCursorSprite);
         }
-    } else if (M2C_FIELD(D_80117818, s32 *, 8) & 1) {
-        func_8000D2D4(M2C_FIELD(D_80117818, M2C_UNK **, 0x14));
+    } else if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {
+        menuSetRoot(M2C_FIELD(gActiveMenu, M2C_UNK **, 0x14));
     }
 }

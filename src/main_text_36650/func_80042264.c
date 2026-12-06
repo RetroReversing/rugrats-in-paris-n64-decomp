@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80099D68_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6E84 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F100 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065828 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001EC50 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
+/* identical to copyOrBuildMtx in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075388 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802415F4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007A8C4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -27,8 +27,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80042264(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) ((M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 8)) - (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 4)));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) ((M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 0)) - (M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 8)));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 4)) - (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 0)));
+/* Computes the cross product lhs x rhs of two 3-float vectors into dst. */ void func_80042264(void *dst, void *lhs, void *rhs) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((M2C_FIELD(lhs, f32 *, 4) * M2C_FIELD(rhs, f32 *, 8)) - (M2C_FIELD(lhs, f32 *, 8) * M2C_FIELD(rhs, f32 *, 4)));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((M2C_FIELD(lhs, f32 *, 8) * M2C_FIELD(rhs, f32 *, 0)) - (M2C_FIELD(lhs, f32 *, 0) * M2C_FIELD(rhs, f32 *, 8)));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((M2C_FIELD(lhs, f32 *, 0) * M2C_FIELD(rhs, f32 *, 4)) - (M2C_FIELD(lhs, f32 *, 4) * M2C_FIELD(rhs, f32 *, 0)));
 }

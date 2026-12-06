@@ -1,29 +1,29 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80023E8C(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3) {
-    char *var_a0;
-    char *var_a1;
-    char *var_a2;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 var_v1;
+/* Subtracts b from a element-wise for count floats, storing the results in out. */ void func_80023E8C(f32 *a, f32 *b, f32 *out, s32 count) {
+    char *aPtr;
+    char *bPtr;
+    char *outPtr;
+    f32 diff;
+    f32 bVal;
+    s32 i;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_v1 = 0;
-    if (var_v1 < arg3) {
+    aPtr = a;
+    bPtr = b;
+    outPtr = out;
+    i = 0;
+    if (i < count) {
         do {
-            temp_fv1 = *(f32 *)var_a1;
-            var_a1 += 4;
-            temp_fv0 = *(f32 *)var_a0;
-            temp_fv0 -= temp_fv1;
-            var_a0 += 4;
-            var_v1 += 1;
-            *(f32 *)var_a2 = temp_fv0;
-            var_a2 += 4;
-        } while (var_v1 < arg3);
+            bVal = *(f32 *)bPtr;
+            bPtr += 4;
+            diff = *(f32 *)aPtr;
+            diff -= bVal;
+            aPtr += 4;
+            i += 1;
+            *(f32 *)outPtr = diff;
+            outPtr += 4;
+        } while (i < count);
     }
 }
 

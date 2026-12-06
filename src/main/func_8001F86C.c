@@ -18,111 +18,110 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FA94(s32, void *, M2C_UNK *);      /* extern */
-M2C_UNK func_80022520(M2C_UNK *);                   /* extern */
-M2C_UNK func_800234FC(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_80023A58(void *, void *, f32, M2C_UNK *); /* extern */
+M2C_UNK updateBoneWorldMtx(s32, void *, M2C_UNK *);      /* extern */
+M2C_UNK setIdentityMtx(M2C_UNK *);                   /* extern */
+M2C_UNK quatToMatrix(M2C_UNK *, void *);           /* extern */
+M2C_UNK quatLerpShortPath(void *, void *, f32, M2C_UNK *); /* extern */
 
-s32 func_8001F86C(void *arg0) {
-  
-  void *sp34_arg;
-    
-    f32 sp10[8];
-    struct { s32 pad; char b[0x10]; f32 v[3]; } sp30;
-    char sp50[0x50];
-    M2C_UNK *var_s0;
-    f32 temp_fs0;
-    f32 temp_fs1;
-    s32 var_a0;
-    s32 var_s3;
-    s32 var_s5;
-    s32 var_v0;
-    u16 *var_a1;
-    s32 temp_v0 ;
-    s32 temp_v0_2 ;
-    void *temp_fp;
-    void *temp_s1;
-    void *temp_s2;
-    void *temp_s7;
-    void *var_v1;
+/* Advances an animation blend: steps the frame counter and, for each bone, blends its transform between the two bracketing keyframes. */
+s32 func_8001F86C(void *anim) {
+    void *blendOut;
+    f32 identityPose[8];
+    struct { s32 pad; char b[0x10]; f32 v[3]; } blended;
+    char outBuf[0x50];
+    M2C_UNK *targetKey;
+    f32 t;
+    f32 oneMinusT;
+    s32 searchIdx;
+    s32 boneIdx;
+    s32 boneOffset;
+    u16 *matchKey;
+    s32 result;
+    s32 count;
+    s32 keyCount;
+    s32 frame;
+    void *poseData;
+    void *boneA;
+    void *bone;
+    void *frameData;
+    void *cursor;
 
-    temp_s7 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    var_v0 = 0;
-    if (temp_s7 != NULL)
+    frameData = M2C_FIELD(anim, M2C_UNK **, 0x10);
+    result = 0;
+    if (frameData != NULL)
     {
-        s32 temp;
-        func_80022520(sp50);
-        sp10[1] = 0;
-        sp10[2] = 0;
-        sp10[3] = 0;
-        sp10[5] = 0;
-        sp10[6] = 0;
-        sp10[7] = 0;
-        sp10[4] = 1.0f;
-        temp_fp = M2C_FIELD(arg0, M2C_UNK **, 8);
-        temp_v0 = M2C_FIELD(arg0, u16 *, 4) + 1;
-        M2C_FIELD(arg0, u16 *, 4) = temp_v0;
-        if ((s16) temp_v0 == M2C_FIELD(arg0, u16 *, 2))
+        s32 n;
+        setIdentityMtx(outBuf);
+        identityPose[1] = 0;
+        identityPose[2] = 0;
+        identityPose[3] = 0;
+        identityPose[5] = 0;
+        identityPose[6] = 0;
+        identityPose[7] = 0;
+        identityPose[4] = 1.0f;
+        poseData = M2C_FIELD(anim, M2C_UNK **, 8);
+        frame = M2C_FIELD(anim, u16 *, 4) + 1;
+        M2C_FIELD(anim, u16 *, 4) = frame;
+        if ((s16) frame == M2C_FIELD(anim, u16 *, 2))
         {
-            M2C_FIELD(arg0, u16 *, 0) = (u16) (M2C_FIELD(arg0, u16 *, 0) & 0xFFFD);
+            M2C_FIELD(anim, u16 *, 0) = (u16) (M2C_FIELD(anim, u16 *, 0) & 0xFFFD);
         }
-        /*__repair_loop_weight*/do {do {do { var_s3 = 0; } while (0);} while (0);} while (0);
-        temp = (s32) M2C_FIELD(temp_fp, u16 *, 2);
-        if (temp > 0)
+        /*__repair_loop_weight*/do {do {do { boneIdx = 0; } while (0);} while (0);} while (0);
+        count = (s32) M2C_FIELD(poseData, u16 *, 2);
+        if (count > 0)
         {
-            
-            sp34_arg = sp30.b;
-            var_s5 = 0x14;
+            blendOut = blended.b;
+            boneOffset = 0x14;
             do
             {
-                var_a0 = 0;
-                var_a1 = NULL;
-                temp_v0_2 = M2C_FIELD(temp_s7, u16 *, 2);
-                temp_s2 = arg0 + var_s5;
-                temp_s1 = temp_s2 + 4;
-                if ((s32) temp_v0_2 > 0)
-                { s32 cnt = temp_v0_2;
-                    
-                    var_v1 = temp_s7;
+                searchIdx = 0;
+                matchKey = NULL;
+                keyCount = M2C_FIELD(frameData, u16 *, 2);
+                bone = anim + boneOffset;
+                boneA = bone + 4;
+                if ((s32) keyCount > 0)
+                { s32 n2 = keyCount;
+
+                    cursor = frameData;
 loop_7:
-                    var_a1 = M2C_FIELD(var_v1, u16 **, 4);
-                    if (*var_a1 != var_s3)
+                    matchKey = M2C_FIELD(cursor, u16 **, 4);
+                    if (*matchKey != boneIdx)
                     {
-                        var_a1 = NULL;
-                        var_a0 += 1;
-                        var_v1 += 4;
-                        if (var_a0 < cnt)
+                        matchKey = NULL;
+                        searchIdx += 1;
+                        cursor += 4;
+                        if (searchIdx < n2)
                         {
                             goto loop_7;
                         }
                     }
                 }
-                if (var_a1 == NULL)
+                if (matchKey == NULL)
                 {
-                    var_s0 = sp10;
+                    targetKey = identityPose;
                 }
                 else
                 {
-                  var_s0 = var_a1 + 2;
+                    targetKey = matchKey + 2;
                 }
-                temp_fs0 = (f32) (s16) M2C_FIELD(arg0, u16 *, 4) / (f32) (M2C_FIELD(arg0, u16 *, 2) + 1);
-                temp_fs1 = 1.0f - temp_fs0;
-                func_80023A58(temp_s1 + 4, var_s0 + 1, temp_fs0, sp34_arg);
-                sp30.v[0] = (M2C_FIELD(temp_s1, f32 *, 0x14) * temp_fs1) + (M2C_FIELD(var_s0, f32 *, 0x14) * temp_fs0);
-                sp30.v[1] = (M2C_FIELD(temp_s1, f32 *, 0x18) * temp_fs1) + (M2C_FIELD(var_s0, f32 *, 0x18) * temp_fs0);
-                sp30.v[2] = (M2C_FIELD(temp_s1, f32 *, 0x1C) * temp_fs1) + (M2C_FIELD(var_s0, f32 *, 0x1C) * temp_fs0);
-                func_800234FC(sp34_arg, temp_s2 + 0x24);
-                M2C_FIELD(temp_s2, f32 *, 0x54) = sp30.v[0];
-                M2C_FIELD(temp_s2, f32 *, 0x58) = sp30.v[1];
-                M2C_FIELD(temp_s2, f32 *, 0x5C) = sp30.v[2];
-                /*__repair_update_run*/__repair_rows: { var_s3 += 1;
-                var_s5 += 0xA4; }
+                t = (f32) (s16) M2C_FIELD(anim, u16 *, 4) / (f32) (M2C_FIELD(anim, u16 *, 2) + 1);
+                oneMinusT = 1.0f - t;
+                quatLerpShortPath(boneA + 4, targetKey + 1, t, blendOut);
+                blended.v[0] = (M2C_FIELD(boneA, f32 *, 0x14) * oneMinusT) + (M2C_FIELD(targetKey, f32 *, 0x14) * t);
+                blended.v[1] = (M2C_FIELD(boneA, f32 *, 0x18) * oneMinusT) + (M2C_FIELD(targetKey, f32 *, 0x18) * t);
+                blended.v[2] = (M2C_FIELD(boneA, f32 *, 0x1C) * oneMinusT) + (M2C_FIELD(targetKey, f32 *, 0x1C) * t);
+                quatToMatrix(blendOut, bone + 0x24);
+                M2C_FIELD(bone, f32 *, 0x54) = blended.v[0];
+                M2C_FIELD(bone, f32 *, 0x58) = blended.v[1];
+                M2C_FIELD(bone, f32 *, 0x5C) = blended.v[2];
+                /*__repair_update_run*/__repair_rows: { boneIdx += 1;
+                boneOffset += 0xA4; }
 if (0) goto __repair_rows;
-            } while (var_s3 < (s32) M2C_FIELD(temp_fp, u16 *, 2));
+            } while (boneIdx < (s32) M2C_FIELD(poseData, u16 *, 2));
         }
-        func_8001FA94(M2C_FIELD(temp_fp, s32 *, 4), arg0 + 0x14, sp50);
-        var_v0 = 1;
+        updateBoneWorldMtx(M2C_FIELD(poseData, s32 *, 4), anim + 0x14, outBuf);
+        result = 1;
     }
-    return var_v0;
+    return result;
 }
 

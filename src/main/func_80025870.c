@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800258DC();
+s32 updateSlotFlag();
 
-void func_80025870(s32 arg0) {
-    func_800258DC(arg0, 1);
+/* Clears the gSlotFlags bit for slotIndex (updateSlotFlag with op 1). */ void func_80025870(s32 slotIndex) {
+    updateSlotFlag(slotIndex, 1);
 }
 

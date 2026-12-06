@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8022B504 in Turok: Rage Wars (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80019CC4(s32 arg0) {
-    s32 var_v0;
-    void *var_a0;
+/* Zeroes the 0xBC field of the eight 0x18-byte entries in a track's unk14 table (walking backwards from 0xA8). */ void func_80019CC4(s32 track) {
+    s32 index;
+    void *entry;
 
-    var_v0 = 7;
-    var_a0 = arg0 + 0xA8;
+    index = 7;
+    entry = track + 0xA8;
     do {
-        M2C_FIELD(var_a0, s32 *, 0xBC) = 0;
-        var_v0 -= 1;
-        var_a0 -= 0x18;
-    } while (var_v0 >= 0);
+        M2C_FIELD(entry, s32 *, 0xBC) = 0;
+        index -= 1;
+        entry -= 0x18;
+    } while (index >= 0);
 }
 

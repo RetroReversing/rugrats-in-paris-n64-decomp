@@ -18,8 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8002050C(M2C_UNK);                         /* extern */
+u32 randomIndex(M2C_UNK);                         /* extern */
 
-s32 func_800205BC(s32 arg0) {
-    return func_8002050C(0x3200) < (u32) (arg0 << 7);
+/* Returns 1 with a chance of percent out of 100: a random value in 0..0x3200 is compared with percent * 128. */
+s32 func_800205BC(s32 percent) {
+    return randomIndex(0x3200) < (u32) (percent << 7);
 }

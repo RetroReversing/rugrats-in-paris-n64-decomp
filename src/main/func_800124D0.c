@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 * func_8000D8D8(u8 *, u8 *); /* matched callee */
-extern M2C_UNK D_8005BAD0;
-extern M2C_UNK D_8005BAE4;
-extern void *D_80117818;
-extern u32 D_8011F7D8;
-extern u8 D_8011F817;
+u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
+extern M2C_UNK gMenuSlotLabels;
+extern M2C_UNK gMenuStateLabels;
+extern void *gActiveMenu;
+extern u32 gMenuStateBlock;
+extern u8 gMenuActiveSlots;
 
-void func_800124D0(void) {
-    void *temp_s0;
+/* Writes the slot label (chosen by gMenuActiveSlots) and the state label (chosen by gMenuStateBlock) into the active menu's text fields. */ void func_800124D0(void) {
+    void *menu;
 
-    temp_s0 = D_80117818;
-    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x18) + 0xC, *((M2C_UNK *)((s8 *)&D_8005BAD0 + (D_8011F817 * 4))));
-    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x30) + 0xE, *((M2C_UNK *)((s8 *)&D_8005BAE4 + (((u32) D_8011F7D8 >> 3) & 4))));
+    menu = gActiveMenu;
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x18) + 0xC, *((M2C_UNK *)((s8 *)&gMenuSlotLabels + (gMenuActiveSlots * 4))));
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 0xE, *((M2C_UNK *)((s8 *)&gMenuStateLabels + (((u32) gMenuStateBlock >> 3) & 4))));
 }
 

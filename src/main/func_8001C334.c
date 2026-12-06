@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C6F8();                            /* extern */
+M2C_UNK runIrisTransition();                            /* extern */
 
-void func_8001C334(s32 arg0) {
-    if (arg0 == 1) {
-        func_8001C6F8();
+/* Runs the iris transition only when the requested mode is 1. */ void func_8001C334(s32 mode) {
+    if (mode == 1) {
+        runIrisTransition();
     }
 }

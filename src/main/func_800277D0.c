@@ -13,34 +13,34 @@ typedef struct Task277D0 {
     s32 u20;
     void *data;
 } Task277D0;
-extern Node277D0 *D_80066EB8;
-extern Node277D0 *D_80066EBC;
-extern void func_80027CA8(void);
-extern void func_800261E0(Node277D0 **, s32, Node277D0 **, s32 *);
-extern void *func_80026690(s32);
-extern void func_80027D48(void *, void *, void *, s32, s32);
-extern void func_80026268(Node277D0 **, Node277D0 *, s32, void (*)(void), s32 *);
+extern Node277D0 *gActiveTaskNodes;
+extern Node277D0 *gFreeTaskNodes;
+extern void isTaskPriorityBetween(void);
+extern void takeListNode(Node277D0 **, s32, Node277D0 **, s32 *);
+extern void *allocChunkData(s32);
+extern void initTaskContext(void *, void *, void *, s32, s32);
+extern void insertSortedNode(Node277D0 **, Node277D0 *, s32, void (*)(void), s32 *);
 
-Task277D0 *func_800277D0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    Node277D0 *sp18;
-    s32 sp1C;
+/* Takes a node from the free list, fills in a new effect task, copies its initial data and links it into the active list. */ Task277D0 *func_800277D0(void *initData, s32 taskKind, s32 taskId, s32 taskPriority, s32 stackBytes, s32 dataBytes, s32 taskFlags) {
+    Node277D0 *freeNode;
+    s32 poolIndex;
     Task277D0 *task;
-    if (arg3 < 0) {
-        arg3 = 0;
+    if (taskPriority < 0) {
+        taskPriority = 0;
     }
-    func_800261E0(&D_80066EBC, 1, &sp18, &sp1C);
-    task = sp18->task;
-    task->node = sp18;
-    task->id = arg2;
-    task->prio = arg3;
+    takeListNode(&gFreeTaskNodes, 1, &freeNode, &poolIndex);
+    task = freeNode->task;
+    task->node = freeNode;
+    task->id = taskId;
+    task->prio = taskPriority;
     task->u10 = 0;
-    task->stack_sz = (arg4 + 7) & ~7;
-    task->u20 = arg1;
-    task->data_sz = (arg5 + 7) & ~7;
-    task->u1C = arg6;
-    task->data = func_80026690(arg4 + arg5);
-    func_80027D48(task->ctx, arg0, task->data, arg4, arg5);
-    func_80026268(&D_80066EB8, sp18, 1, func_80027CA8, &sp1C);
+    task->stack_sz = (stackBytes + 7) & ~7;
+    task->u20 = taskKind;
+    task->data_sz = (dataBytes + 7) & ~7;
+    task->u1C = taskFlags;
+    task->data = allocChunkData(stackBytes + dataBytes);
+    initTaskContext(task->ctx, initData, task->data, stackBytes, dataBytes);
+    insertSortedNode(&gActiveTaskNodes, freeNode, 1, isTaskPriorityBetween, &poolIndex);
     return task;
 }
 

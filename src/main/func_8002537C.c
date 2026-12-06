@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025540(s32);                         /* extern */
-M2C_UNK func_80025680(s32);                         /* extern */
-extern u16 D_800855C2;
-extern s32 D_800855C4;
-extern s32 D_800BECA8;
+M2C_UNK consumeChunkBytes(s32);                         /* extern */
+M2C_UNK skipChunkBytes(s32);                         /* extern */
+extern u16 gChunkFlags;
+extern s32 gChunkSize;
+extern s32 gStreamFlags;
 
-s32 func_8002537C(void) {
-    if (!(D_800BECA8 & 1)) {
-        if (D_800855C2 & 1) {
-            func_80025540(D_800855C4);
+/* Advances the SFX stream past the current chunk unless the stream is paused (flag 1); reads it through consumeChunkBytes when gChunkFlags bit 0 is set, else skips it. */ s32 func_8002537C(void) {
+    if (!(gStreamFlags & 1)) {
+        if (gChunkFlags & 1) {
+            consumeChunkBytes(gChunkSize);
         } else {
-            func_80025680(D_800855C4);
+            skipChunkBytes(gChunkSize);
         }
     }
     return 1;

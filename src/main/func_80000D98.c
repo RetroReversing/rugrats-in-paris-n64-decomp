@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80000D98(void *arg0, s32 **arg1) {
-    s32 *temp_v0;
-    s32 temp_a2;
-    s32 temp_v1;
+/* Reads a command word from the stream and points the owner's entry at the table slot selected by bits 8-15 of that word; the low half is stored in the owner's u2 field and two fields are cleared. */ s32 func_80000D98(void *owner, s32 **cursor) {
+    s32 *cmd;
+    s32 word;
+    s32 table;
 
-    temp_v0 = *arg1;
-    temp_a2 = *temp_v0;
-    *arg1 = (s32 *) ((s8 *) temp_v0 + 4);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (temp_v1 + (*(s32 *)(((u32) (temp_a2 & 0xFF00) >> 6) + temp_v1) * 4));
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s16 *, 2) = (s16) temp_a2;
-    M2C_FIELD(arg0, s16 *, 0x1A) = 0;
+    cmd = *cursor;
+    word = *cmd;
+    *cursor = (s32 *) ((s8 *) cmd + 4);
+    table = M2C_FIELD(owner, s32 *, 0x10);
+    M2C_FIELD(owner, s32 *, 0xC) = (s32) (table + (*(s32 *)(((u32) (word & 0xFF00) >> 6) + table) * 4));
+    M2C_FIELD(owner, s16 *, 0x18) = 0;
+    M2C_FIELD(owner, s16 *, 2) = (s16) word;
+    M2C_FIELD(owner, s16 *, 0x1A) = 0;
     return 0;
 }
 

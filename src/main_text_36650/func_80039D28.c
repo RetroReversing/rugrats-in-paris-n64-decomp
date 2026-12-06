@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80239B58 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800370F8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,23 +17,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004381C(u8, u8, M2C_UNK);             /* extern */
+M2C_UNK setSlotBindEntry(u8, u8, M2C_UNK);             /* extern */
 
-void func_80039D28(void *arg0) {
-    s32 temp_a1;
-    u8 temp_v1;
+/* Updates a voice's volume and envelope fields from its flags, and releases its slot via setSlotBindEntry when one is bound. */ void func_80039D28(void *voice) {
+    s32 flags;
+    u8 slot;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x24);
-    if (!(temp_a1 & 0x80000)) {
-        if ((M2C_FIELD(arg0, u8 *, 0x98) == 1) && !(temp_a1 & 0x2000)) {
-            M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    flags = M2C_FIELD(voice, s32 *, 0x24);
+    if (!(flags & 0x80000)) {
+        if ((M2C_FIELD(voice, u8 *, 0x98) == 1) && !(flags & 0x2000)) {
+            M2C_FIELD(voice, s32 *, 0x8C) = 0;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x8C) = (s32) M2C_FIELD(arg0, s32 *, 0x90);
+            M2C_FIELD(voice, s32 *, 0x8C) = (s32) M2C_FIELD(voice, s32 *, 0x90);
         }
-        M2C_FIELD(arg0, s32 *, 0x94) = (s32) (M2C_FIELD(arg0, u8 *, 0xC1) << 0x10);
+        M2C_FIELD(voice, s32 *, 0x94) = (s32) (M2C_FIELD(voice, u8 *, 0xC1) << 0x10);
     }
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x4A);
-    if (temp_v1 != 0xFF) {
-        func_8004381C(temp_v1, M2C_FIELD(arg0, u8 *, 0x4B), 1);
+    slot = M2C_FIELD(voice, u8 *, 0x4A);
+    if (slot != 0xFF) {
+        setSlotBindEntry(slot, M2C_FIELD(voice, u8 *, 0x4B), 1);
     }
 }

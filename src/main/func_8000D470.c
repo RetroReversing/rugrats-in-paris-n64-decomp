@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D408();                            /* extern */
-extern void *D_80117818;
+M2C_UNK spawnTintedMenuSprites();                            /* extern */
+extern void *gActiveMenu;
 
-void func_8000D470(void) {
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000D408();
+/* Spawns the tinted menu sprites unless the active menu already has flag 0x4 set. */ void func_8000D470(void) {
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnTintedMenuSprites();
     }
 }

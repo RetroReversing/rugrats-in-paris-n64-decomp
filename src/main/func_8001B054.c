@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(s32);                         /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-M2C_UNK func_80024C8C(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK startSfxCueDiscard(s32);                         /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+M2C_UNK startSfxCue(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 void *func_801203F0(s8);                            /* extern */
-extern u16 D_8011F7F4;
+extern u16 gSelectedSfxSlot;
 extern s8 gSfxVariant;
-extern void *D_80121430;
+extern void *gMenuItemTable;
 
 typedef struct {
     char pad0[0x8];
@@ -35,15 +35,15 @@ typedef struct {
     s32 m4;
 } Rec_func_8001B054_D_80121430;
 
-void func_8001B054(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
-    void *temp_v0;
+/* Looks up the table for gSfxVariant, starts its sfx cue, and loads the sfx bank for gSelectedSfxSlot. */ void func_8001B054(void) {
+    M2C_UNK cueId;
+    M2C_UNK cueInfo;
+    void *variantTable;
 
-    temp_v0 = func_801203F0(gSfxVariant);
-    D_80121430 = temp_v0;
-    func_8000B528((((Rec_func_8001B054_temp_v0 *) temp_v0)->m8));
-    func_80024C8C((((Rec_func_8001B054_D_80121430 *) D_80121430)->m4), &sp10, &sp14);
-    func_8001D8E8(D_8011F7F4);
+    variantTable = func_801203F0(gSfxVariant);
+    gMenuItemTable = variantTable;
+    startSfxCueDiscard((((Rec_func_8001B054_temp_v0 *) variantTable)->m8));
+    startSfxCue((((Rec_func_8001B054_D_80121430 *) gMenuItemTable)->m4), &cueId, &cueInfo);
+    loadSfxBank(gSelectedSfxSlot);
 }
 

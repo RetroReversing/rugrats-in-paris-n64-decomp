@@ -1,30 +1,30 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s32 func_80021F90(s32, void *);
-s32 func_800278F8(s32);
-s32 func_8002798C(void);
-extern u8 D_800C1DB9[];
-extern void *D_80117824;
-extern char D_8011B8C8[];
-extern s32 func_8000B0D8;
-extern s32 func_8000B2B4;
+s32 applyToObjectsById(s32, void *);
+s32 waitFrames(s32);
+s32 endCurrentTask(void);
+extern u8 gPlayerInputLock[];
+extern void *gCurrentTask;
+extern char gPlayerCursorIds[];
+extern s32 setObjectPulseLow;
+extern s32 setObjectPulseHigh;
 
-void func_800137F0(void) {
-    u16 i;
-    u16 a = *M2C_FIELD(D_80117824, s32 **, 0x24);
-    u16 b = *(u16 *)(D_8011B8C8 + a * 2);
-    for (i = 0; i < 5; i++) {
-        func_80021F90((u16)(b - 0x1FE), &func_8000B0D8);
-        func_80021F90((u16)(b - 0x1F5), &func_8000B0D8);
-        func_80021F90((u16)(a - 0x1EB), &func_8000B0D8);
-        func_800278F8(3);
-        func_80021F90((u16)(b - 0x1FE), &func_8000B2B4);
-        func_80021F90((u16)(b - 0x1F5), &func_8000B2B4);
-        func_80021F90((u16)(a - 0x1EB), &func_8000B2B4);
-        func_800278F8(3);
+/* Effect task: pulses the selected menu items of one player five times, then unlocks that player's input and ends. */ void func_800137F0(void) {
+    u16 pulseStep;
+    u16 playerIndex = *M2C_FIELD(gCurrentTask, s32 **, 0x24);
+    u16 cursorId = *(u16 *)(gPlayerCursorIds + playerIndex * 2);
+    for (pulseStep = 0; pulseStep < 5; pulseStep++) {
+        applyToObjectsById((u16)(cursorId - 0x1FE), &setObjectPulseLow);
+        applyToObjectsById((u16)(cursorId - 0x1F5), &setObjectPulseLow);
+        applyToObjectsById((u16)(playerIndex - 0x1EB), &setObjectPulseLow);
+        waitFrames(3);
+        applyToObjectsById((u16)(cursorId - 0x1FE), &setObjectPulseHigh);
+        applyToObjectsById((u16)(cursorId - 0x1F5), &setObjectPulseHigh);
+        applyToObjectsById((u16)(playerIndex - 0x1EB), &setObjectPulseHigh);
+        waitFrames(3);
     }
-    D_800C1DB9[a] = 0;
-    func_8002798C();
+    gPlayerInputLock[playerIndex] = 0;
+    endCurrentTask();
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A7060 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802807B8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -18,7 +18,7 @@
 /* identical to osViSwapBuffer in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D670 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046C00 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80024BB0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to processStreamChunk in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006AD20 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802BA7F0 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020440 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
@@ -39,16 +39,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A400();                                /* extern */
+s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern void *D_80061924;
+extern void *gViPendingContext;
 
-/* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void func_8004DDF0(s32 framebuffer) {
+/* Points the pending VI context at a new framebuffer and sets its flag bit 0x10, with interrupts masked. */ /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void func_8004DDF0(s32 framebuffer) {
     s32 int_state;
 
-    int_state = func_8004A400();
-    M2C_FIELD(D_80061924, s32 *, 4) = framebuffer;
-    M2C_FIELD(D_80061924, u16 *, 0) = (u16) (M2C_FIELD(D_80061924, u16 *, 0) | 0x10);
+    int_state = __osDisableInt();
+    M2C_FIELD(gViPendingContext, s32 *, 4) = framebuffer;
+    M2C_FIELD(gViPendingContext, u16 *, 0) = (u16) (M2C_FIELD(gViPendingContext, u16 *, 0) | 0x10);
     __osRestoreInt(int_state);
 }
 

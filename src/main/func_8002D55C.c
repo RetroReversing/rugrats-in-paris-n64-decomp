@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002D55C(s32 *arg0, s32 arg1, s32 arg2, f32 arg3) {
+/* Stores value at slot in state's table (+0x40) and -amount as a float beside it (+0x44), then sets that slot's flag bit (0x100000 << slot) in the state word. */ void func_8002D55C(s32 *state, s32 value, s32 slot, f32 amount) {
 
-    M2C_FIELD(((arg2 * 4) + (s8 *)arg0), f32 *, 0x44) = (f32) -arg3;
-    M2C_FIELD(((arg2 * 4) + (s8 *)arg0), s32 *, 0x40) = arg1;
-    *arg0 |= 0x100000 << arg2;
+    M2C_FIELD(((slot * 4) + (s8 *)state), f32 *, 0x44) = (f32) -amount;
+    M2C_FIELD(((slot * 4) + (s8 *)state), s32 *, 0x40) = value;
+    *state |= 0x100000 << slot;
 }
 

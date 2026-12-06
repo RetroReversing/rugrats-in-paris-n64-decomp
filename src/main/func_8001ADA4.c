@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,33 +18,33 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000A758(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000A7B4(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000A810(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-M2C_UNK func_80024C8C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_80024E0C(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK startSfxCueFromTable(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startSfxCueFromSecondTable(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK playSfxTableCue(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK startSfxCueAlt(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 extern M2C_UNK D_8005DAAC;
-extern u16 D_8011F7F4[];
+extern u16 gSelectedSfxSlot[];
 
-void func_8001ADA4(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Starts the menu sound cues, using the sound slot's table entry for the alternate cue. */ void func_8001ADA4(void) {
+    M2C_UNK cueParamA;
+    M2C_UNK cueParamB;
 
-    func_8000B528(0x89);
-    func_8000B528(0x8B);
-    func_8000A810(D_8011F7F4[0], 0, 1);
-    func_8000B528(0xBA);
-    func_8000B528(0x7B);
-    func_8000A758(D_8011F7F4[0], 0, 1);
-    func_80024C8C(0x88, &sp10, &sp14);
-    func_80024C8C(0x8A, &sp10, &sp14);
-    func_80024C8C(0xB9, &sp10, &sp14);
-    func_80024E0C(0x7A, &sp10, &sp14);
-    func_80024E0C(*(s32 *)((u8 *)&D_8005DAAC + (D_8011F7F4[0] * 4)), &sp10, &sp14);
-    func_8000A7B4(D_8011F7F4[0], 0, 1);
-    func_8001D8E8(D_8011F7F4[0]);
-    func_8001D8E8(7U);
+    startSfxCueDiscard(0x89);
+    startSfxCueDiscard(0x8B);
+    playSfxTableCue(gSelectedSfxSlot[0], 0, 1);
+    startSfxCueDiscard(0xBA);
+    startSfxCueDiscard(0x7B);
+    startSfxCueFromTable(gSelectedSfxSlot[0], 0, 1);
+    startSfxCue(0x88, &cueParamA, &cueParamB);
+    startSfxCue(0x8A, &cueParamA, &cueParamB);
+    startSfxCue(0xB9, &cueParamA, &cueParamB);
+    startSfxCueAlt(0x7A, &cueParamA, &cueParamB);
+    startSfxCueAlt(*(s32 *)((u8 *)&D_8005DAAC + (gSelectedSfxSlot[0] * 4)), &cueParamA, &cueParamB);
+    startSfxCueFromSecondTable(gSelectedSfxSlot[0], 0, 1);
+    loadSfxBank(gSelectedSfxSlot[0]);
+    loadSfxBank(7U);
 }
 

@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026570(s32, s32, M2C_UNK);           /* extern */
-s32 func_80026690(s32);                             /* extern */
-extern s32 D_800BF250;
-extern s32 D_8011BE18;
-extern s32 D_8011BE50;
+M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
+s32 allocChunkData(s32);                             /* extern */
+extern s32 gChunkPoolFree;
+extern s32 gChunkPoolBase;
+extern s32 gChunkPoolCount;
 
-void func_80020E50(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a pool of count 0x64-byte chunks, links them into a free list, and records the base and count. */ void func_80020E50(s32 count) {
+    s32 pool;
 
-    temp_v0 = func_80026690(arg0 * 0x64);
-    D_8011BE18 = temp_v0;
-    D_800BF250 = temp_v0;
-    func_80026570(temp_v0, arg0, 0x64);
-    D_8011BE50 = arg0;
+    pool = allocChunkData(count * 0x64);
+    gChunkPoolBase = pool;
+    gChunkPoolFree = pool;
+    linkStridedChain(pool, count, 0x64);
+    gChunkPoolCount = count;
 }

@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800260D0(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_8002675C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-M2C_UNK func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK D_80085920;
-extern s16 D_800BEB1C;
-extern s32 D_800C1E30;
-extern s32 D_8011BE80;
-extern M2C_UNK func_800224C0;
+M2C_UNK queueCallbackEvent(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+s32 pushHeapRegion(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
+M2C_UNK createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern M2C_UNK gSpriteHeapBuffer;
+extern s16 gMenuFlags;
+extern s32 gSpriteHeap;
+extern s32 gSpriteList;
+extern M2C_UNK runSpriteFrameLoop;
 extern M2C_UNK func_800315F8;
 
-void func_80031460(s32 arg0) {
-    D_800BEB1C = 0;
-    D_8011BE80 = 0;
-    func_800260D0(0x60000, &func_800315F8, 0);
-    func_800277D0(&func_800224C0, 0, 0, 1, 0x800, 0, 3);
-    D_800C1E30 = func_8002675C(&D_80085920, 0x19000, 0, "SPRITE", (arg0 & 0xFFFF) * 2, 1);
+/* Resets the sprite list and menu flags, starts the sprite update and effect tasks, and creates the sprite heap region sized for spriteCount entries. */ void func_80031460(s32 spriteCount) {
+    gMenuFlags = 0;
+    gSpriteList = 0;
+    queueCallbackEvent(0x60000, &func_800315F8, 0);
+    createEffectTask(&runSpriteFrameLoop, 0, 0, 1, 0x800, 0, 3);
+    gSpriteHeap = pushHeapRegion(&gSpriteHeapBuffer, 0x19000, 0, "SPRITE", (spriteCount & 0xFFFF) * 2, 1);
 }

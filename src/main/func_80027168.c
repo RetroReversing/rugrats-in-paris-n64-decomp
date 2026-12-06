@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800271A4();
-s32 func_800271E4();
+void *heapFindRegion();
+s32 heapFindUsedBlock();
 
-s32 func_80027168(s32 arg0, s32 arg1) {
-    void *temp_v0;
+/* Finds the heap region containing addr and returns the used block at addr inside it, or 0 if no region contains it. */ s32 func_80027168(s32 blocks, s32 addr) {
+    void *region;
 
-    temp_v0 = func_800271A4();
-    if (temp_v0 == NULL) {
+    region = heapFindRegion();
+    if (region == NULL) {
         return 0;
     }
-    return func_800271E4(M2C_FIELD(temp_v0, s32 *, 0xC), arg1);
+    return heapFindUsedBlock(M2C_FIELD(region, s32 *, 0xC), addr);
 }
 

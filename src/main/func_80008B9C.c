@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80007680(s32 *, M2C_UNK, M2C_UNK *);   /* extern */
+M2C_UNK spawnSpritePair(s32 *, M2C_UNK, M2C_UNK *);   /* extern */
 extern s32 D_80058848;
 extern s32 D_8005884C;
-extern M2C_UNK func_8000B1B4;
+extern M2C_UNK setSpriteTintGreen;
 
-void func_80008B9C(void) {
-    s32 *__base_D_80058848;
+/* Sets the two sprite parameter globals and spawns sprite pair 0xA004/0xA005 with the callback setSpriteTintGreen. Called through a table, not directly. */ void func_80008B9C(void) {
+    s32 *spriteTable;
     __repair_rows: {
-        __base_D_80058848 = &D_80058848;
-        (*__base_D_80058848) = 0x46;
+        spriteTable = &D_80058848;
+        (*spriteTable) = 0x46;
         D_8005884C = 0xAF;
-        func_80007680((s32 *) ((s8 *) __base_D_80058848 - 8), 0xA004, &func_8000B1B4);
+        spawnSpritePair((s32 *) ((s8 *) spriteTable - 8), 0xA004, &setSpriteTintGreen);
     }
 if (0) goto __repair_rows;
 }

@@ -18,43 +18,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3f_xy_dist(s32, void *);                     /* extern */
-extern void *D_801176D0;
+f32 vec3DistanceBetween(s32, void *);                     /* extern */
+extern void *gLightList;
 
-s32 func_80020C18(s32 arg0, s32 arg1_in, s32 arg2) {
-  s32 arg1;
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    s32 temp_s4;
-    s32 var_s2;
-    void *temp_s0;
-    void *var_s1;
-  arg1 = arg1_in;
+/* Walks gLightList; for each enabled light (flag 2) within its radius, blends the returned level from outerLevel (outside) down to innerLevel (inside the inner radius). */ s32 func_80020C18(s32 pos, s32 innerLevel, s32 outerLevel) {
+  s32 level;
+    f32 innerRadius;
+    f32 outerRadius;
+    f32 dist;
+    s32 levelRange;
+    s32 result;
+    void *light;
+    void *node;
+  level = innerLevel;
 
-    var_s1 = D_801176D0;
-    var_s2 = arg2;
-    if (var_s1 != NULL) {
-        temp_s4 = (var_s2 & 0xFF) - (arg1 & 0xFF);
+    node = gLightList;
+    result = outerLevel;
+    if (node != NULL) {
+        levelRange = (result & 0xFF) - (level & 0xFF);
         do {
-            temp_s0 = M2C_FIELD(var_s1, M2C_UNK **, 4);
-            if (M2C_FIELD(temp_s0, s32 *, 0) & 2) {
-                temp_fv0 = vec3f_xy_dist(arg0, temp_s0 + 4);
-                temp_ft1 = M2C_FIELD(temp_s0, f32 *, 0x10);
-                if (!(temp_ft1 < temp_fv0)) {
-                    temp_ft0 = M2C_FIELD(temp_s0, f32 *, 0x14);
-                    var_s2 = arg1;
-                    if (!(temp_fv0 <= temp_ft0)) {
+            light = M2C_FIELD(node, M2C_UNK **, 4);
+            if (M2C_FIELD(light, s32 *, 0) & 2) {
+                dist = vec3DistanceBetween(pos, light + 4);
+                outerRadius = M2C_FIELD(light, f32 *, 0x10);
+                if (!(outerRadius < dist)) {
+                    innerRadius = M2C_FIELD(light, f32 *, 0x14);
+                    result = level;
+                    if (!(dist <= innerRadius)) {
                         { s32 decomp_conversion;
- decomp_conversion = (s32) (((temp_fv0 - temp_ft0) / (temp_ft1 - temp_ft0)) * (f32) temp_s4);
- var_s2 = decomp_conversion;
+ decomp_conversion = (s32) (((dist - innerRadius) / (outerRadius - innerRadius)) * (f32) levelRange);
+ result = decomp_conversion;
  }
                     }
                 }
             }
-            var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-        } while (var_s1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+        } while (node != NULL);
     }
-    return var_s2 & 0xFF;
+    return result & 0xFF;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern u8 D_8011F810;
 
-void func_80010338(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x15E) = (s16) ((s32) (D_8011F810 * 0x96) / 128);
+/* Stores the global byte D_8011F810 scaled by 150/128 into the sprite's 0x15E field. */ void func_80010338(void *sprite) {
+    M2C_FIELD(sprite, s16 *, 0x15E) = (s16) ((s32) (D_8011F810 * 0x96) / 128);
 }
 

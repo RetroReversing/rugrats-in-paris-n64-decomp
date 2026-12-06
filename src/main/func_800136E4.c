@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,28 +17,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C(void);                         /* extern */
-extern void *D_80117824;
-extern u8 D_8011B8C8[];
-extern M2C_UNK func_8000B0D8;
-extern M2C_UNK func_8000B2B4;
+M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask(void);                         /* extern */
+extern void *gCurrentTask;
+extern u8 gPlayerCursorIds[];
+extern M2C_UNK setObjectPulseLow;
+extern M2C_UNK setObjectPulseHigh;
 
-void func_800136E4(void) {
-    u16 i;
-    u16 a = *M2C_FIELD(D_80117824, s32 **, 0x24);
-    u16 b = *(u16 *)(D_8011B8C8 + a * 2);
-    for (i = 0; i < 5; i++) {
-        func_80021F90((u16)(b - 0x1FE), &func_8000B2B4);
-        func_80021F90((u16)(b - 0x1F5), &func_8000B2B4);
-        func_80021F90((u16)(a - 0x1EB), &func_8000B2B4);
-        func_800278F8(3);
-        func_80021F90((u16)(b - 0x1FE), &func_8000B0D8);
-        func_80021F90((u16)(b - 0x1F5), &func_8000B0D8);
-        func_80021F90((u16)(a - 0x1EB), &func_8000B0D8);
-        func_800278F8(3);
+/* Pulses the two cursor objects of the current player five times, alternating high and low, then ends the task. */
+/* Pulses the current player's three cursor objects five times, alternating high and low, then ends the task. */ void func_800136E4(void) {
+    u16 pulseIndex;
+    u16 playerSlot = *M2C_FIELD(gCurrentTask, s32 **, 0x24);
+    u16 cursorId = *(u16 *)(gPlayerCursorIds + playerSlot * 2);
+    for (pulseIndex = 0; pulseIndex < 5; pulseIndex++) {
+        applyToObjectsById((u16)(cursorId - 0x1FE), &setObjectPulseHigh);
+        applyToObjectsById((u16)(cursorId - 0x1F5), &setObjectPulseHigh);
+        applyToObjectsById((u16)(playerSlot - 0x1EB), &setObjectPulseHigh);
+        waitFrames(3);
+        applyToObjectsById((u16)(cursorId - 0x1FE), &setObjectPulseLow);
+        applyToObjectsById((u16)(cursorId - 0x1F5), &setObjectPulseLow);
+        applyToObjectsById((u16)(playerSlot - 0x1EB), &setObjectPulseLow);
+        waitFrames(3);
     }
-    func_8002798C();
+    endCurrentTask();
 }
-

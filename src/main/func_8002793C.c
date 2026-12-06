@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80027D48(void *, s32, s32, s32, s32); /* matched callee */
-void func_8002793C(void *arg0, s32 arg1) {
-    void *temp_v0;
+void initTaskContext(void *, s32, s32, s32, s32); /* matched callee */
+/* Resets the task stored in owner's +4 slot with initData and marks it ready by setting its state field to 1. */ void func_8002793C(void *owner, s32 initData) {
+    void *task;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    func_80027D48(M2C_FIELD(temp_v0, M2C_UNK **, 4), arg1, M2C_FIELD(temp_v0, s32 *, 0x24), M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18));
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s32 *, 0x10) = 1;
+    task = M2C_FIELD(owner, M2C_UNK **, 4);
+    initTaskContext(M2C_FIELD(task, M2C_UNK **, 4), initData, M2C_FIELD(task, s32 *, 0x24), M2C_FIELD(task, s32 *, 0x14), M2C_FIELD(task, s32 *, 0x18));
+    M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 4), s32 *, 0x10) = 1;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802393EC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003698C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800695FC;
+extern s32 gAudioVoices;
 
-s32 func_800395BC(s32 arg0) {
-    return M2C_FIELD(((arg0 * 0x68) + D_800695FC), s32 *, 0x14);
+/* Returns the loopEnd field (+0x14) of one 0x68-byte voice record in gAudioVoices. */ /* Returns the first word of the voice record at +0 from gAudioVoices, one 0x68-byte record per voice. */ s32 func_800395BC(s32 voiceIdx) {
+    return M2C_FIELD(((voiceIdx * 0x68) + gAudioVoices), s32 *, 0x14);
 }

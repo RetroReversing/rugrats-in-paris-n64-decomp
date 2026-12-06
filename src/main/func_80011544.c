@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_800BF244;
+extern s32 gMenuItemCount;
 
-s32 func_80011544(s32 arg0, s32 arg1) {
-    s32 var_v0;
+/* Returns index if it is still on the menu after a step in direction (-1 up, 1 down), or -1 if the step leaves it. */ s32 func_80011544(s32 index, s32 direction) {
+    s32 result;
 
-    if (arg1 == -1) {
-        var_v0 = arg0;
-        if (arg0 < 0) {
+    if (direction == -1) {
+        result = index;
+        if (index < 0) {
             return -1;
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
-        return var_v0;
+        return result;
     }
-    arg1 = -1;
-    if (arg0 == D_800BF244) {
-        return arg1;
+    direction = -1;
+    if (index == gMenuItemCount) {
+        return direction;
     }
     
-    return (arg0);
+    return (index);
 }
 

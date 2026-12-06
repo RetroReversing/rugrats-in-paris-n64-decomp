@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000BED0();
+s32 freeDebris();
 
-void func_80009AB0(void *arg0) {
-    char *var_s0;
-    s32 temp_a0;
+/* Frees each debris entry in the zero-terminated list stored at the owner's offset 0x24. */ void func_80009AB0(void *owner) {
+    char *cursor;
+    s32 debrisId;
 
-    var_s0 = M2C_FIELD(arg0, s32 **, 0x24);
+    cursor = M2C_FIELD(owner, s32 **, 0x24);
     do {
-        temp_a0 = *(s32 *)var_s0;
-        var_s0 += 4;
-        func_8000BED0(temp_a0);
-    } while (*(s32 *)var_s0 != 0);
+        debrisId = *(s32 *)cursor;
+        cursor += 4;
+        freeDebris(debrisId);
+    } while (*(s32 *)cursor != 0);
 }
 

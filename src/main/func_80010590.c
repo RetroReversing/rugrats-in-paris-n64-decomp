@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D2D4(void *); /* matched callee */
-extern s32 D_800C014C;
-extern void *D_80117818;
-extern s16 D_8011BE34;
+void menuSetRoot(void *); /* matched callee */
+extern s32 gButtonsPressed;
+extern void *gActiveMenu;
+extern s16 gMenuIdleTimer;
 
-void func_80010590(void) {
-    s16 temp_v0;
-    s32 temp_v1;
+/* Counts down the idle timer while the active menu is open. After 200 frames, or on a button press once the timer is under 181, it returns to the menu's root. The timer resets while the menu's flag bit 4 is clear. */ void func_80010590(void) {
+    s16 nextTimer;
+    s32 menuFlags;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        D_8011BE34 = 0xC8;
+    menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlags & 4)) {
+        gMenuIdleTimer = 0xC8;
         return;
     }
-    if ((temp_v1 & 1) && (D_8011BE34 > 0) && ((temp_v0 = D_8011BE34 - 1, D_8011BE34 = temp_v0, (temp_v0 == 0)) || ((temp_v0 < 0xB5) && (D_800C014C & 0x401)))) {
-        func_8000D2D4(M2C_FIELD(D_80117818, M2C_UNK **, 0x14));
+    if ((menuFlags & 1) && (gMenuIdleTimer > 0) && ((nextTimer = gMenuIdleTimer - 1, gMenuIdleTimer = nextTimer, (nextTimer == 0)) || ((nextTimer < 0xB5) && (gButtonsPressed & 0x401)))) {
+        menuSetRoot(M2C_FIELD(gActiveMenu, M2C_UNK **, 0x14));
     }
 }

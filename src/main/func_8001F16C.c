@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001F114(s32);                             /* extern */
-M2C_UNK func_8001F1A8(s32, u32);                    /* extern */
+s32 getAssetSubTable(s32);                             /* extern */
+M2C_UNK getTableItem(s32, u32);                    /* extern */
 
-void func_8001F16C(u32 arg0) {
-    func_8001F1A8(func_8001F114((arg0 >> 0x10) & 0xFF), arg0);
+/* Unpacks the sub-table index from bits 16-23 of a packed word and fetches the entry given by the low 16 bits. */ void func_8001F16C(u32 packed) {
+    getTableItem(getAssetSubTable((packed >> 0x10) & 0xFF), packed);
 }
 

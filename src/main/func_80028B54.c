@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osMotorInit(void *, void *, int); /* matched callee */
-extern M2C_UNK D_8011FD48;
+extern M2C_UNK gPadMesgQueue;
 
-void func_80028B54(void *arg0) {
-    osMotorInit(&D_8011FD48, arg0, 0);
+/* Initialises the rumble (motor) pak on controller channel 0 using the pad message queue. */ void func_80028B54(void *pfs) {
+    osMotorInit(&gPadMesgQueue, pfs, 0);
 }

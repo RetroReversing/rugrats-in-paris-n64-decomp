@@ -1,8 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023DE5C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800298AC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to soundEntitySetParam in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 id;            /* 0x000 */
     u8 pad4[0xFBC];
@@ -17,43 +14,45 @@ typedef struct {
     u8 padFEF[9];
 } EntSnd;
 
-extern EntSnd D_8006AEE4[];
+extern EntSnd gSequencePlayers[];
 
-static inline s32 find_snd(s32 id) {
+/* Returns the index of the idle entry whose id matches, keeping the high bit of the id in the result; -1 if none. */
+static inline s32 findSoundEntry(s32 id) {
     u32 i = 0;
     s32 key = id & 0x7FFFFFFF;
     s32 off = 0;
 
     for (; i < 8; i++, off += sizeof(EntSnd)) {
-        if (*((u8 *)&D_8006AEE4[0].busy + off) == 0 && *(s32 *)((u8 *)&D_8006AEE4[0].id + off) == key) {
+        if (*((u8 *)&gSequencePlayers[0].busy + off) == 0 && *(s32 *)((u8 *)&gSequencePlayers[0].id + off) == key) {
             return i | (id & 0x80000000);
         }
     }
     return -1;
 }
 
-void func_80038FC4(void);
-void func_8003900C(void);
-extern u8 D_80060E50;
+void workerLockAcquire(void);
+void workerLockRelease(void);
+extern u8 gAudioReady;
 
-static inline void set_snd_9113C(s32 arg0, s16 arg1) {
-    arg0 = find_snd(arg0);
-    if (arg0 != -1) {
-        if (arg0 >= 0) {
-            D_8006AEE4[arg0].hFC2 = arg1;
+/* Writes a 16-bit parameter to the entry found for this id: field hFC2 for a normal entry, or hFEC plus flag 0x20 when the id has its high bit set. */
+static inline void setSoundEntryParam(s32 entry, s16 value) {
+    entry = findSoundEntry(entry);
+    if (entry != -1) {
+        if (entry >= 0) {
+            gSequencePlayers[entry].hFC2 = value;
         } else {
-            arg0 &= 0x7FFFFFFF;
-            D_8006AEE4[arg0].hFEC = arg1;
-            D_8006AEE4[arg0].flags |= 0x20;
+            entry &= 0x7FFFFFFF;
+            gSequencePlayers[entry].hFEC = value;
+            gSequencePlayers[entry].flags |= 0x20;
         }
     }
 }
 
-void func_8003E02C(s32 arg0, s16 arg1) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        set_snd_9113C(arg0, arg1);
-        func_8003900C();
+/* Sets a sound entry's parameter while holding the audio worker lock, but only once audio is ready. */
+void func_8003E02C(s32 soundId, s16 value) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        setSoundEntryParam(soundId, value);
+        workerLockRelease();
     }
 }
-

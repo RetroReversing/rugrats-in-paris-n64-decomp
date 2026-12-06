@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001DADC(s16); /* matched callee */
-void func_8001DB38(s16); /* matched callee */
-void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
-s32 func_80021F90(s32, s32 *);              /* extern */
-s32 func_800220A4(s32, s32 *);          /* extern */
+void setVolumeClamped(s16); /* matched callee */
+void setSfxMasterVolume(s16); /* matched callee */
+void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
+s32 applyToObjectsById(s32, s32 *);              /* extern */
+s32 applyToSpritesInGroup(s32, s32 *);          /* extern */
 typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[20]; } S5CB8; extern S5CB8 D_80065CB8;
-extern void *D_80117818;
-extern s32 D_8011781C;
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
 extern u8 D_8011F810;
-extern u8 D_8011F811;
-extern u8 D_8011F812;
-extern u8 D_8011F813;
-extern s32 func_8000B0D0;
-extern s32 func_8000B350;
-extern s32 func_8000B360;
+extern u8 gSpriteValueSource;
+extern u8 gMenuRowCountA;
+extern u8 gMenuRowCountB;
+extern s32 resetSpriteState;
+extern s32 setSpriteDimmed;
+extern s32 clearSpriteDimmed;
 
-void func_80012CC4(void) {
+/* On first entry to a menu (flag 4 clear) creates the menu's widgets from the D_80065CB8 position table; then sets each widget's highlight from the selection and row counts, and updates the two cached row values. */ void func_80012CC4(void) {
     S5CB8 sp18 = D_80065CB8;
     s32 *var_a1;
     s32 *var_a1_2;
@@ -57,61 +57,61 @@ void func_80012CC4(void) {
     void *temp_v0;
 
     var_s0 = 0;
-    if (!((*(const s32 *)((s8 *)D_80117818 + 8)) & 4)) {
-        func_80021F10(0xFE02, 0x1D00000F, 30.0f, 29.0f, 0);
-        func_80021F10(0xFE03, 0x1D000010, 49.0f, 84.0f, 0);
-        func_80021F10(0xFE04, 0x1D000011, 34.0f, 146.0f, 0);
+    if (!((*(const s32 *)((s8 *)gActiveMenu + 8)) & 4)) {
+        spawnSpritePos(0xFE02, 0x1D00000F, 30.0f, 29.0f, 0);
+        spawnSpritePos(0xFE03, 0x1D000010, 49.0f, 84.0f, 0);
+        spawnSpritePos(0xFE04, 0x1D000011, 34.0f, 146.0f, 0);
         for (var_s0 = 0; (u16)var_s0 < 20; var_s0++) {
-            func_80021F10((var_s0 + 0xFE0B) & 0xFFFF, (u16)var_s0 + 0x1D000012, ((u16)var_s0)[sp18.p].x, ((u16)var_s0)[sp18.p].y, 0);
+            spawnSpritePos((var_s0 + 0xFE0B) & 0xFFFF, (u16)var_s0 + 0x1D000012, ((u16)var_s0)[sp18.p].x, ((u16)var_s0)[sp18.p].y, 0);
         }
-        func_800220A4(0xFE00, &func_8000B0D0);
+        applyToSpritesInGroup(0xFE00, &resetSpriteState);
         var_s0 = 0;
     }
     do {
         temp_a0 = var_s0 + 0xFE02;
-        if (D_8011781C == (var_s0 & 0xFFFF)) {
-            var_a1 = &func_8000B360;
+        if (gMenuSelected == (var_s0 & 0xFFFF)) {
+            var_a1 = &clearSpriteDimmed;
             var_a0_2 = temp_a0 & 0xFFFF;
         } else {
             var_a0_2 = temp_a0 & 0xFFFF;
-            var_a1 = &func_8000B350;
+            var_a1 = &setSpriteDimmed;
         }
         var_s0 += 1;
-        func_80021F90(var_a0_2, var_a1);
+        applyToObjectsById(var_a0_2, var_a1);
     } while ((u32) (var_s0 & 0xFFFF) < 3U);
     var_s0_2 = 0;
     do {
         temp_a0_2 = var_s0_2 + 0xFE0B;
-        if ((u32) (var_s0_2 & 0xFFFF) < (u8) D_8011F812) {
-            var_a1_2 = &func_8000B360;
+        if ((u32) (var_s0_2 & 0xFFFF) < (u8) gMenuRowCountA) {
+            var_a1_2 = &clearSpriteDimmed;
             var_a0_3 = temp_a0_2 & 0xFFFF;
         } else {
             var_a0_3 = temp_a0_2 & 0xFFFF;
-            var_a1_2 = &func_8000B350;
+            var_a1_2 = &setSpriteDimmed;
         }
         var_s0_2 += 1;
-        func_80021F90(var_a0_3, var_a1_2);
+        applyToObjectsById(var_a0_3, var_a1_2);
     } while ((u32) (var_s0_2 & 0xFFFF) < 0xAU);
     var_s0_3 = 0;
     do {
         temp_a0_3 = var_s0_3 + 0xFE15;
-        if ((u32) (var_s0_3 & 0xFFFF) < (u8) D_8011F813) {
-            var_a1_3 = &func_8000B360;
+        if ((u32) (var_s0_3 & 0xFFFF) < (u8) gMenuRowCountB) {
+            var_a1_3 = &clearSpriteDimmed;
             var_a0_4 = temp_a0_3 & 0xFFFF;
         } else {
             var_a0_4 = temp_a0_3 & 0xFFFF;
-            var_a1_3 = &func_8000B350;
+            var_a1_3 = &setSpriteDimmed;
         }
         var_s0_3 += 1;
-        func_80021F90(var_a0_4, var_a1_3);
+        applyToObjectsById(var_a0_4, var_a1_3);
     } while ((u32) (var_s0_3 & 0xFFFF) < 0xAU);
-    if ((D_8011F812 * 0xD) != D_8011F810) {
-        D_8011F810 = (D_8011F812 * 0xD);
-        func_8001DB38((D_8011F812 * 0xD) & 0xFF);
+    if ((gMenuRowCountA * 0xD) != D_8011F810) {
+        D_8011F810 = (gMenuRowCountA * 0xD);
+        setSfxMasterVolume((gMenuRowCountA * 0xD) & 0xFF);
     }
-    if ((D_8011F813 * 0xD) != D_8011F811) {
-        D_8011F811 = (D_8011F813 * 0xD);
-        func_8001DADC((D_8011F813 * 0xD) & 0xFF);
+    if ((gMenuRowCountB * 0xD) != gSpriteValueSource) {
+        gSpriteValueSource = (gMenuRowCountB * 0xD);
+        setVolumeClamped((gMenuRowCountB * 0xD) & 0xFF);
     }
 }
 

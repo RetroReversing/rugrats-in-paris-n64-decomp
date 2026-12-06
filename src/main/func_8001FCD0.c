@@ -18,51 +18,51 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026690(s32); /* matched callee */
-extern s32 D_800C0C68;
+s32 allocChunkData(s32); /* matched callee */
+extern s32 gScriptNodeList;
 
-s32 func_8001FCD0(s16 arg0) {
-    s32 unset_v0;
-    f32 temp_fv0;
-    s32 temp_a0;
+/* Allocates a 0x250-byte effect object of the given kind, initialises its fields and pushes it onto the front of gScriptNodeList; returns NULL if the allocation fails. */ s32 func_8001FCD0(s16 kind) {
+    s32 effect;
+    f32 zero;
+    s32 prevHead;
 
-    unset_v0 = func_80026690(0x250);
-    if (unset_v0 != 0) {
-    temp_a0 = D_800C0C68;
-    M2C_FIELD(unset_v0, s32 *, 0xAC) = 0;
-    temp_fv0 = M2C_FIELD(unset_v0, f32 *, 0xAC);
-    M2C_FIELD(unset_v0, s32 *, 0x10C) = 0x80808080;
-    M2C_FIELD(unset_v0, s32 *, 0x110) = 0x80808080;
-    M2C_FIELD(unset_v0, s32 *, 0x114) = 0x80808080;
-    M2C_FIELD(unset_v0, s32 *, 0x118) = 0x80808080;
-    M2C_FIELD(unset_v0, s32 *, 0x120) = -1;
-    M2C_FIELD(unset_v0, s16 *, 0x124) = 0x300;
-    M2C_FIELD(unset_v0, s32 *, 4) = (s32) (unset_v0 + 0x130);
-    D_800C0C68 = unset_v0;
-    M2C_FIELD(unset_v0, s16 *, 0x126) = arg0;
-    M2C_FIELD(unset_v0, s32 *, 0x11C) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0xA4) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0xA8) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0xA0) = 0;
-    M2C_FIELD(unset_v0, s16 *, 0x128) = 0;
-    M2C_FIELD(unset_v0, s16 *, 0x12A) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0x90) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0x94) = 0;
-    M2C_FIELD(unset_v0, s32 *, 0x98) = 0;
-    *(s32 *)unset_v0 = temp_a0;
-    M2C_FIELD(unset_v0, f32 *, 0xFC) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xF8) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xF4) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0x108) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0x104) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0x100) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xF0) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xEC) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xE8) = temp_fv0;
-    M2C_FIELD(unset_v0, f32 *, 0xE0) = 1.0f;
-    M2C_FIELD(unset_v0, f32 *, 0xE4) = 1.0f;
-    M2C_FIELD(unset_v0, s32 *, 8) = (s32) (unset_v0 + 0x1C0);
-    return unset_v0;
+    effect = allocChunkData(0x250);
+    if (effect != 0) {
+    prevHead = gScriptNodeList;
+    M2C_FIELD(effect, s32 *, 0xAC) = 0;
+    zero = M2C_FIELD(effect, f32 *, 0xAC);
+    M2C_FIELD(effect, s32 *, 0x10C) = 0x80808080;
+    M2C_FIELD(effect, s32 *, 0x110) = 0x80808080;
+    M2C_FIELD(effect, s32 *, 0x114) = 0x80808080;
+    M2C_FIELD(effect, s32 *, 0x118) = 0x80808080;
+    M2C_FIELD(effect, s32 *, 0x120) = -1;
+    M2C_FIELD(effect, s16 *, 0x124) = 0x300;
+    M2C_FIELD(effect, s32 *, 4) = (s32) (effect + 0x130);
+    gScriptNodeList = effect;
+    M2C_FIELD(effect, s16 *, 0x126) = kind;
+    M2C_FIELD(effect, s32 *, 0x11C) = 0;
+    M2C_FIELD(effect, s32 *, 0xA4) = 0;
+    M2C_FIELD(effect, s32 *, 0xA8) = 0;
+    M2C_FIELD(effect, s32 *, 0xA0) = 0;
+    M2C_FIELD(effect, s16 *, 0x128) = 0;
+    M2C_FIELD(effect, s16 *, 0x12A) = 0;
+    M2C_FIELD(effect, s32 *, 0x90) = 0;
+    M2C_FIELD(effect, s32 *, 0x94) = 0;
+    M2C_FIELD(effect, s32 *, 0x98) = 0;
+    *(s32 *)effect = prevHead;
+    M2C_FIELD(effect, f32 *, 0xFC) = zero;
+    M2C_FIELD(effect, f32 *, 0xF8) = zero;
+    M2C_FIELD(effect, f32 *, 0xF4) = zero;
+    M2C_FIELD(effect, f32 *, 0x108) = zero;
+    M2C_FIELD(effect, f32 *, 0x104) = zero;
+    M2C_FIELD(effect, f32 *, 0x100) = zero;
+    M2C_FIELD(effect, f32 *, 0xF0) = zero;
+    M2C_FIELD(effect, f32 *, 0xEC) = zero;
+    M2C_FIELD(effect, f32 *, 0xE8) = zero;
+    M2C_FIELD(effect, f32 *, 0xE0) = 1.0f;
+    M2C_FIELD(effect, f32 *, 0xE4) = 1.0f;
+    M2C_FIELD(effect, s32 *, 8) = (s32) (effect + 0x1C0);
+    return effect;
     }
     return 0;
 }

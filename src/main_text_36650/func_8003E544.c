@@ -1,98 +1,100 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023E374 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80029DC4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80091654 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-void func_8003BA70(u8, u16, u8, u8, s32);
-extern unsigned char D_8006AEE4[];
+void setChannelRamp(u8, u16, u8, u8, s32);
+extern unsigned char gSequencePlayers[];
 extern unsigned char D_8006B40C[];
-extern unsigned char D_8006BEA5[];
+extern unsigned char gSequenceDone[];
 extern unsigned char D_8006BEA8[];
 extern unsigned char D_8006BEC4[];
 extern unsigned char D_8006BED2[];
 extern unsigned char D_8006BED4[];
-void func_8003E544(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+
+/* Finds the sequence player with the given id (low 31 bits) among the 8 player slots, skipping
+ * finished ones. A non-negative id ramps that player's channels with setChannelRamp. A negative
+ * id (bit 31 set) applies the mode in the low nibble of arg3 to the player's slot: 0 sets the
+ * channel word, 1 clears the flags word, 2 and 3 set bit 3 or bit 7 of the flag byte. */
+void func_8003E544(s32 channel, s32 rampTime, s32 playerId, s32 mode)
 {
   s32 temp_a2_2;
   s32 __repair_phase_temp_a2_2;
   s32 __repair_phase_temp_a3;
-  s32 originalKey = arg2;
-  s32 var_v0;
+  s32 originalKey = playerId;
+  s32 playerOffset;
   s32 __repair_phase_var_v0;
-  s8 var_v1_2;
-  u32 var_s0;
-  u8 temp_a2;
-  void *temp_s2;
+  s8 flagByte;
+  u32 playerIndex;
+  u8 rampChannel;
+  void *cursorEnd;
   s32 scanOffset;
-  var_s0 = 0;
-  temp_a2_2 = arg2 & 0x7FFFFFFF;
+  playerIndex = 0;
+  temp_a2_2 = playerId & 0x7FFFFFFF;
   scanOffset = 0;
   do
   {
-    if ((D_8006BEA5[scanOffset] == 0) && ((*((s32 *) (D_8006AEE4 + scanOffset))) == temp_a2_2))
+    if ((gSequenceDone[scanOffset] == 0) && ((*((s32 *) (gSequencePlayers + scanOffset))) == temp_a2_2))
     {
-      arg2 = var_s0 | (arg2 & 0x80000000);
+      playerId = playerIndex | (playerId & 0x80000000);
       goto found;
     }
-    var_s0++;
+    playerIndex++;
     scanOffset += 0xFF8;
   }
-  while (var_s0 < 8U);
-  arg2 = -1;
+  while (playerIndex < 8U);
+  playerId = -1;
   found:
-  if (arg2 != (-1))
+  if (playerId != (-1))
   {
-    u32 firstSound = arg0 & 0xFF;
-    if (arg2 >= 0)
+    u32 firstSound = channel & 0xFF;
+    if (playerId >= 0)
     {
       unsigned char *cursor;
-      var_s0 = (u32)arg2 << 9;
-      var_s0 -= arg2;
-      var_s0 <<= 3;
-      func_8003BA70(firstSound, arg1 & 0xFFFF, *(D_8006BEA8 + var_s0), arg3 & 0xFF, originalKey);
+      playerIndex = (u32)playerId << 9;
+      playerIndex -= playerId;
+      playerIndex <<= 3;
+      setChannelRamp(firstSound, rampTime & 0xFFFF, *(D_8006BEA8 + playerIndex), mode & 0xFF, originalKey);
       do
       {
- do { __repair_phase_temp_a2_2 = var_s0; cursor = D_8006B40C + __repair_phase_temp_a2_2; } while (0);
-        temp_s2 = (void *) (cursor + 0x40);
+ do { __repair_phase_temp_a2_2 = playerIndex; cursor = D_8006B40C + __repair_phase_temp_a2_2; } while (0);
+        cursorEnd = (void *) (cursor + 0x40);
       }
       while (0);
       do
       {
-        temp_a2 = *cursor;
-        if (temp_a2 != (*(D_8006BEA8 + __repair_phase_temp_a2_2)))
+        rampChannel = *cursor;
+        if (rampChannel != (*(D_8006BEA8 + __repair_phase_temp_a2_2)))
         {
-          func_8003BA70(arg0 & 0xFF, arg1 & 0xFFFF, temp_a2, 0, 0);
+          setChannelRamp(channel & 0xFF, rampTime & 0xFFFF, rampChannel, 0, 0);
         }
         cursor += 1;
       }
-      while (((u32) cursor) < ((u32) temp_s2));
+      while (((u32) cursor) < ((u32) cursorEnd));
     }
     else
     {
-      arg2 = arg2 & 0x7FFFFFFF;
-      __repair_phase_temp_a3 = arg3 & 0xF;
+      playerId = playerId & 0x7FFFFFFF;
+      __repair_phase_temp_a3 = mode & 0xF;
       switch (__repair_phase_temp_a3)
       {
         case 0:
-          *(D_8006BEC4 + (arg2 * 0xFF8)) = arg0;
+          *(D_8006BEC4 + (playerId * 0xFF8)) = channel;
           return;
 
         case 1:
-          *((s32 *) (D_8006BED4 + (arg2 * 0xFF8))) = 0;
+          *((s32 *) (D_8006BED4 + (playerId * 0xFF8))) = 0;
           return;
 
         case 2:
-          var_v0 = arg2 * 0xFF8;
-          *(D_8006BEC4 + var_v0) = arg0;
-          var_v1_2 = (*(D_8006BED2 + var_v0)) | 8;
-          *(D_8006BED2 + var_v0) = var_v1_2;
+          playerOffset = playerId * 0xFF8;
+          *(D_8006BEC4 + playerOffset) = channel;
+          flagByte = (*(D_8006BED2 + playerOffset)) | 8;
+          *(D_8006BED2 + playerOffset) = flagByte;
           break;
 
         case 3:
-          __repair_phase_var_v0 = arg2 * 0xFF8;
-          *(D_8006BEC4 + __repair_phase_var_v0) = arg0;
-          var_v1_2 = (*(D_8006BED2 + __repair_phase_var_v0)) | 0x80;
-          *(D_8006BED2 + __repair_phase_var_v0) = var_v1_2;
+          __repair_phase_var_v0 = playerId * 0xFF8;
+          *(D_8006BEC4 + __repair_phase_var_v0) = channel;
+          flagByte = (*(D_8006BED2 + __repair_phase_var_v0)) | 0x80;
+          *(D_8006BED2 + __repair_phase_var_v0) = flagByte;
           break;
 
       }
@@ -101,7 +103,3 @@ void func_8003E544(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   }
 
 }
-
-
-
-

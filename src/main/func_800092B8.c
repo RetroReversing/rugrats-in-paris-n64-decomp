@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BF248;
+extern s32 gTransitionSpeed;
 
-void func_800092B8(void *arg0) {
-    f32 temp_fv1;
+/* Moves the title transition's progress (offset 0x11C) back by twice the transition speed, floored at -78. */ void func_800092B8(void *transition) {
+    f32 progress;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x11C) - (f32) (D_800BF248 * 2);
-    M2C_FIELD(arg0, f32 *, 0x11C) = temp_fv1;
-    if (temp_fv1 < -78.0f) {
-        M2C_FIELD(arg0, f32 *, 0x11C) = -78.0f;
+    progress = M2C_FIELD(transition, f32 *, 0x11C) - (f32) (gTransitionSpeed * 2);
+    M2C_FIELD(transition, f32 *, 0x11C) = progress;
+    if (progress < -78.0f) {
+        M2C_FIELD(transition, f32 *, 0x11C) = -78.0f;
     }
 }
 

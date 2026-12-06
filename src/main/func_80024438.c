@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8001CFE8 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800440A0 in Supercross (local match library) (matched), with its names changed by decompdecomp */
@@ -30,7 +30,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80024438(void *arg0, void *arg1) {
-    return (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 8));
+/* Returns the dot product of the first three floats of two 4-float quaternion-like vectors. */ f32 func_80024438(void *lhs, void *rhs) {
+    return (M2C_FIELD(lhs, f32 *, 0) * M2C_FIELD(rhs, f32 *, 0)) + (M2C_FIELD(lhs, f32 *, 4) * M2C_FIELD(rhs, f32 *, 4)) + (M2C_FIELD(lhs, f32 *, 8) * M2C_FIELD(rhs, f32 *, 8));
 }
 

@@ -19,31 +19,31 @@ extern f32 m2c_fbits;
 #endif
 
 s32 dataBankUpdateSlot(s32, s8, s8, s8, u8); /* matched callee */
-s32 func_80049820(s32, u8); /* matched callee */
-M2C_UNK func_8001E500();                            /* extern */
-M2C_UNK func_8003E754(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-extern s32 D_80085840;
-extern s32 D_800C01D0;
-extern s32 D_800C0C6C;
+s32 setSoundSlotVolume(s32, u8); /* matched callee */
+M2C_UNK releaseSoundSlots();                            /* extern */
+M2C_UNK setSoundChannelMode(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
+extern s32 gSoundSlotIds;
+extern s32 gLoopSoundPlayerId;
+extern s32 gSfxVoiceId;
 
-void func_8001E2E4(void) {
-    s32 temp_a0;
-    s32 var_s1;
+/* Stops the looping and SFX voices, releases the sound slots, and sets the volume of each active slot to zero. */ void func_8001E2E4(void) {
+    s32 slotId;
+    s32 slot;
 
-    if (D_800C01D0 != -1) {
-        func_8003E754(0, 0xFA, D_800C01D0, 2);
+    if (gLoopSoundPlayerId != -1) {
+        setSoundChannelMode(0, 0xFA, gLoopSoundPlayerId, 2);
     }
-    if (D_800C0C6C != -1) {
-        dataBankUpdateSlot(D_800C0C6C, 0, 0x40, 0x40, 0U);
+    if (gSfxVoiceId != -1) {
+        dataBankUpdateSlot(gSfxVoiceId, 0, 0x40, 0x40, 0U);
     }
-    var_s1 = 0;
-    func_8001E500();
+    slot = 0;
+    releaseSoundSlots();
     do {
-        temp_a0 = *(&D_80085840 + var_s1);
-        if (temp_a0 != -1) {
-            func_80049820(temp_a0, 0U);
+        slotId = *(&gSoundSlotIds + slot);
+        if (slotId != -1) {
+            setSoundSlotVolume(slotId, 0U);
         }
-        var_s1 += 1;
-    } while (var_s1 < 0xC);
+        slot += 1;
+    } while (slot < 0xC);
 }
 

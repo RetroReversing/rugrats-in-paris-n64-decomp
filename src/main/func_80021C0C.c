@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800269F4(s32);                         /* extern */
-M2C_UNK func_80026A80(M2C_UNK *);                   /* extern */
-extern M2C_UNK *D_8011BE80;
+M2C_UNK heapFree(s32);                         /* extern */
+M2C_UNK heapReleaseBlock(M2C_UNK *);                   /* extern */
+extern M2C_UNK *gSpriteList;
 
-s32 func_80021C0C(void *arg0) {
-    M2C_UNK *temp_a0_2;
-    M2C_UNK *temp_s0;
-    M2C_UNK *var_s1;
-    s32 temp_a0;
+/* Frees a sprite: releases its data block and any extra block, unlinks it from gSpriteList, and frees its node. Returns 1 if the sprite was found in the list. */ s32 func_80021C0C(void *sprite) {
+    M2C_UNK *extraBlock;
+    M2C_UNK *node;
+    M2C_UNK *link;
+    s32 dataBlock;
 
-    if (arg0 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x10C);
-        if (temp_a0 != 0) {
-            func_800269F4(temp_a0);
+    if (sprite != NULL) {
+        dataBlock = M2C_FIELD(sprite, s32 *, 0x10C);
+        if (dataBlock != 0) {
+            heapFree(dataBlock);
         }
-        var_s1 = &D_8011BE80; do { } while (0);
-        if (*var_s1 != NULL) {
+        link = &gSpriteList; do { } while (0);
+        if (*link != NULL) {
 loop_4:
-            temp_s0 = *var_s1;
-            if (arg0 == temp_s0) {
-            temp_a0_2 = M2C_FIELD(temp_s0, M2C_UNK **, 4);
-            if (temp_a0_2 != NULL) {
-                func_80026A80(temp_a0_2);
+            node = *link;
+            if (sprite == node) {
+            extraBlock = M2C_FIELD(node, M2C_UNK **, 4);
+            if (extraBlock != NULL) {
+                heapReleaseBlock(extraBlock);
             }
-            *var_s1 = M2C_FIELD(temp_s0, M2C_UNK **, 0);
-            func_80026A80(temp_s0);
+            *link = M2C_FIELD(node, M2C_UNK **, 0);
+            heapReleaseBlock(node);
             return 1;
         }
             else {
-                var_s1 = temp_s0;
-                if (M2C_FIELD(var_s1, M2C_UNK **, 0) == NULL) {
+                link = node;
+                if (M2C_FIELD(link, M2C_UNK **, 0) == NULL) {
                     goto block_11;
                 }
                 goto loop_4;

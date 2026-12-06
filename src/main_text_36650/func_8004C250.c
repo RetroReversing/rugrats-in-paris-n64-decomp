@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802749A8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076200 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -22,7 +22,7 @@
 /* identical to func_80167740 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80175EE0 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002AC90 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800157C0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
+/* identical to fadeSpriteAlphaStep in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005E470 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001BF50 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80190560 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
@@ -47,9 +47,9 @@
 /* identical to func_80030E50 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004C250 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004C250 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004C250 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to cosRad in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRad in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRad in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3490,85 +3490,62 @@ static const fu	zero = {0x00000000};
 /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
 func_8004C250 ( float angle )
 {
-double	r, rSq, poly;
-double	quotient;
-int	quadrant;
-double	sinValue;
-int	bits, exponent;
+	double	reduced, reducedSq, sinPoly;
+	double	scaled;
+	int	quadrant;
+	double	sinResult;
+	int	angleBits, biasedExp;
 
+	angleBits = *(int *)&angle;
+	biasedExp = (angleBits >> 22);
+	biasedExp &= 0x1ff;
 
-	bits = *(int *)&angle;
-	exponent = (bits >> 22);
-	exponent &= 0x1ff;
-
-	 
-
-	if ( exponent < 0xff )
+	if ( biasedExp < 0xff )
 	{
-		 
+		reduced = angle;
 
-		r = angle;
-
-		if ( exponent >= 0xe6 )
+		if ( biasedExp >= 0xe6 )
 		{
-			 
+			reducedSq = reduced*reduced;
 
-			 
+			sinPoly = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-			rSq = r*r;
+			sinResult = reduced + (reduced*reducedSq)*sinPoly;
 
-			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
-
-			sinValue = r + (r*rSq)*poly;
-
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 		}
 
 		return ( angle );
 	}
 
-	if ( exponent < 0x136 )
+	if ( biasedExp < 0x136 )
 	{
-		 
+		reduced = angle;
 
-		r = angle;
+		scaled = reduced*rpi.d;
 
-		 
+		quadrant = (int)((( scaled ) >= 0.0) ? (( scaled ) + 0.5) : (( scaled ) - 0.5)) ;
+		scaled = quadrant;
 
-		quotient = r*rpi.d;
+		reduced = reduced - scaled*pihi.d;
+		reduced = reduced - scaled*pilo.d;
 
-		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
-		quotient = quadrant;
+		reducedSq = reduced*reduced;
 
-		r = r - quotient*pihi.d;
-		r = r - quotient*pilo.d;	 
+		sinPoly = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
 
-		 
-
-
-		rSq = r*r;
-
-		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
-
-		sinValue = r + (r*rSq)*poly;
-
+		sinResult = reduced + (reduced*reducedSq)*sinPoly;
 
 		if ( (quadrant & 1) == 0 )
-			return ( (float)sinValue );
+			return ( (float)sinResult );
 
-		return ( -(float)sinValue );
+		return ( -(float)sinResult );
 	}
 
 	if ( angle != angle )
 	{
-		 
-
-
-
 		return ( D_80066B30 );
 	}
-
-	 
 
 	return ( zero.f );
 }

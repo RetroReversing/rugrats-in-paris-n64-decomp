@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Handles one frame of menu navigation over itemCount entries of 0x18 bytes: moves the selection with up/down, runs the selected item's callback on confirm, and plays the matching sound. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,130 +18,130 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D358(void); /* matched callee */
+void menuGoBack(void); /* matched callee */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-extern M2C_UNK (*D_800BEB18)(s32, s32, s32);
-extern s32 D_800C0144;
-extern s32 D_800C014C;
-extern s32 D_8011781C;
-extern s8 D_8011B8C2;
+extern M2C_UNK (*gMenuNextHandler)(s32, s32, s32);
+extern s32 gButtonsHeld;
+extern s32 gButtonsPressed;
+extern s32 gMenuSelected;
+extern s8 gMenuRunState;
 
-s32 func_8000E578(void *arg0, s32 arg1) {
-    void (*temp_v1)(void);
-    M2C_UNK var_a0;
-    s32 temp_a2;
-    s32 temp_a3;
-    void *temp_t0;
-    void *temp_v0_3;
+s32 func_8000E578(void *items, s32 itemCount) {
+    void (*callback)(void);
+    M2C_UNK sfxId;
+    s32 selected;
+    s32 itemFlags;
+    void *item;
+    void *candidate;
 
-    if (arg1 != 0) {
-        temp_a3 = D_8011781C;
+    if (itemCount != 0) {
+        selected = gMenuSelected;
         { void *__fence_temp; loop_goto_1:
         {
- __fence_temp = ((void *) ((temp_a3 * 0x18) + (s32) arg0));
+ __fence_temp = ((void *) ((selected * 0x18) + (s32) items));
         }
         if (0)
         {
             goto loop_goto_1;
         }
- temp_t0 = __fence_temp; }
+ item = __fence_temp; }
         do
         {
-          temp_a2 = M2C_FIELD(temp_t0, s32 *, 0x1C);
+          itemFlags = M2C_FIELD(item, s32 *, 0x1C);
         }
         while (0);
-        if (temp_a2 & 0x400) {
-            ((void (*)(void))D_800BEB18)();
+        if (itemFlags & 0x400) {
+            ((void (*)(void))gMenuNextHandler)();
             return 1;
         }
-        if (D_800C014C & 0x10) {
-            if (arg1 >= 2) {
-                D_8011781C = (temp_a3 - 1);
-                if ((temp_a3 - 1) < 0) {
-                    D_8011781C = arg1 - 1;
+        if (gButtonsPressed & 0x10) {
+            if (itemCount >= 2) {
+                gMenuSelected = (selected - 1);
+                if ((selected - 1) < 0) {
+                    gMenuSelected = itemCount - 1;
                 }
-                var_a0 = 0x1A;
-                if (M2C_FIELD(((D_8011781C * 0x18) + arg0), s32 *, 0x1C) & 0x400) {
-                    ((void (*)(void))D_800BEB18)();
-                    var_a0 = 0x1A;
+                sfxId = 0x1A;
+                if (M2C_FIELD(((gMenuSelected * 0x18) + items), s32 *, 0x1C) & 0x400) {
+                    ((void (*)(void))gMenuNextHandler)();
+                    sfxId = 0x1A;
                 }
                 {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
             }
             goto block_28;
         }
-        if (D_800C014C & 0x20) {
-            if (arg1 >= 2) {
-                D_8011781C = (temp_a3 + 1);
-                if ((temp_a3 + 1) >= arg1) {
-                    D_8011781C = 0;
+        if (gButtonsPressed & 0x20) {
+            if (itemCount >= 2) {
+                gMenuSelected = (selected + 1);
+                if ((selected + 1) >= itemCount) {
+                    gMenuSelected = 0;
                 }
-                var_a0 = 0x17;
-                if (M2C_FIELD(((D_8011781C * 0x18) + arg0), s32 *, 0x1C) & 0x400) {
-                    ((void (*)(void))D_800BEB18)();
-                    var_a0 = 0x17;
+                sfxId = 0x17;
+                if (M2C_FIELD(((gMenuSelected * 0x18) + items), s32 *, 0x1C) & 0x400) {
+                    ((void (*)(void))gMenuNextHandler)();
+                    sfxId = 0x17;
                 }
                 {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
             }
             goto block_27;
         }
-        if (D_800C014C & 0x40) {
-            if (temp_a2 & 0x180) {
-                M2C_FIELD(temp_t0, void (**)(s32), 0x28)(-1);
-                var_a0 = 0x18;
+        if (gButtonsPressed & 0x40) {
+            if (itemFlags & 0x180) {
+                M2C_FIELD(item, void (**)(s32), 0x28)(-1);
+                sfxId = 0x18;
                 {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
             }
             goto block_27;
         }
-        if (D_800C014C & 0x80) {
-            if (temp_a2 & 0x180) {
-                M2C_FIELD(temp_t0, void (**)(s32), 0x28)(1);
-                var_a0 = 0x19;
+        if (gButtonsPressed & 0x80) {
+            if (itemFlags & 0x180) {
+                M2C_FIELD(item, void (**)(s32), 0x28)(1);
+                sfxId = 0x19;
                 {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
             }
             goto block_27;
         }
-        if (D_800C0144 & 0x40) {
-            if (temp_a2 & 0x200) {
-                M2C_FIELD(temp_t0, void (**)(s32), 0x28)(-1);
-                var_a0 = 0x18;
+        if (gButtonsHeld & 0x40) {
+            if (itemFlags & 0x200) {
+                M2C_FIELD(item, void (**)(s32), 0x28)(-1);
+                sfxId = 0x18;
                 {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
             }
             goto block_27;
         }
-        if ((D_800C0144 & 0x80) && (temp_a2 & 0x200)) {
-            M2C_FIELD(temp_t0, void (**)(s32), 0x28)(1);
-            var_a0 = 0x19;
+        if ((gButtonsHeld & 0x80) && (itemFlags & 0x200)) {
+            M2C_FIELD(item, void (**)(s32), 0x28)(1);
+            sfxId = 0x19;
             {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
         }
 block_27:
 block_28:
-        if ((D_800C014C & 0x400) != 0) {
-            { s32 __repair_sum; __repair_sum = (D_8011781C * 0x18) + (s32) arg0; temp_v0_3 = (void *) __repair_sum; }
-            temp_v1 = M2C_FIELD(temp_v0_3, void (**)(void), 0x28);
-            if (temp_v1 != NULL) {
-                if (!(M2C_FIELD(temp_v0_3, s32 *, 0x1C) & 0x880)) {
-                    temp_v1();
-                    var_a0 = 2;
+        if ((gButtonsPressed & 0x400) != 0) {
+            { s32 __repair_sum; __repair_sum = (gMenuSelected * 0x18) + (s32) items; candidate = (void *) __repair_sum; }
+            callback = M2C_FIELD(candidate, void (**)(void), 0x28);
+            if (callback != NULL) {
+                if (!(M2C_FIELD(candidate, s32 *, 0x1C) & 0x880)) {
+                    callback();
+                    sfxId = 2;
                     {
-playSfx(var_a0);
+playSfx(sfxId);
 return 1;
 }
                 }
@@ -152,12 +152,12 @@ return 1;
 return 0;
 }
         }
-        if ((D_800C014C & 0x800) && !(M2C_FIELD(arg0, s32 *, 8) & 0x200000)) {
-            func_8000D358();
-            D_8011B8C2 = 1;
-            var_a0 = 1;
+        if ((gButtonsPressed & 0x800) && !(M2C_FIELD(items, s32 *, 8) & 0x200000)) {
+            menuGoBack();
+            gMenuRunState = 1;
+            sfxId = 1;
 
-            playSfx(var_a0);
+            playSfx(sfxId);
             return 1;
         }
         {
@@ -167,4 +167,3 @@ return 0;
 
     return 0;
 }
-

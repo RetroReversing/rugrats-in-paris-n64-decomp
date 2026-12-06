@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8000FB28 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in openMenuWithSnapshot in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,20 +30,20 @@ extern int D_800BE92C;
 extern int D_800BE930;
 extern int D_800BE934;
 extern int D_800BE938;
-void func_8000D18C();
-void func_8000D38C();
-s32 func_8001B604();
-s32 func_8001BC8C(void *);
-s32 func_8000D1DC();
-s32 func_8001B984();
-extern char D_8005B000[];
+void menuOpenWindow();
+void popMenuToNode();
+s32 isMemCardPlugged();
+s32 computeSaveChecksum(void *);
+s32 pushMenuState();
+s32 memCardSave();
+extern char gMemCardMenu[];
 extern char D_8005B070[];
 extern char D_8005B0BC[];
 extern char D_8005B108[];
 extern char D_8005B13C[];
 extern char D_8005B1A4[];
 extern char D_8005B2A4[];
-extern void *D_8009E928;
+extern void *gLinkedPair;
 extern s32 D_800BE918;
 extern s32 D_800BE920;
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
@@ -62,99 +62,99 @@ extern u8 D_800BE96E;
 extern char D_800BE96F[];
 extern u8 D_800BEA8D;
 extern s8 D_800BEA8E;
-extern void *D_80117818;
+extern void *gActiveMenu;
 typedef struct { s32 unk0; u8 pad[0x20]; u16 unk24[5]; u16 unk2E[5]; } SaveF7D8;
-extern SaveF7D8 D_8011F7D8;
+extern SaveF7D8 gMenuStateBlock;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
 extern s32 D_8011F7F0;
-extern u16 D_8011F7F4;
-extern u16 D_8011F7F6;
+extern u16 gSelectedSfxSlot;
+extern u16 gMenuChoice;
 extern u16 D_8011F7F8;
 extern u16 D_8011F7FA;
 extern u8 D_8011F810;
-extern u8 D_8011F811;
-extern u8 D_8011F817;
-extern char D_8011F819[];
+extern u8 gSpriteValueSource;
+extern u8 gMenuActiveSlots;
+extern char gPickupTimers[];
 extern u8 gSfxVariant;
 
-void func_8000F848(void) {
+/* When the active menu has flag 4 set, snapshots the save and menu state into the D_800BE9xx block, then picks the menu asset for the current id and draws it. */ void func_8000F848(void) {
 
-    s32 *var_a0;
+    s32 *menuAsset;
     s32 *var_s3;
     s32 *var_s4;
-    s32 temp_v0_3;
-    s32 var_t8;
+    s32 menuId;
+    s32 i;
     
     char *var_s2;
     char *var_t9;
     u16 temp_v0;
     u16 temp_v0_2;
 
-    if (M2C_FIELD(D_80117818, const s32 *, 8) & 4) {
-        if (!(func_8001B604() & 0xFF)) {
-            func_8000D38C((s32) &D_8005B000);
+    if (M2C_FIELD(gActiveMenu, const s32 *, 8) & 4) {
+        if (!(isMemCardPlugged() & 0xFF)) {
+            popMenuToNode((s32) &gMemCardMenu);
         }
         
         D_800BEA8E = -3;
-        D_800BE93C.unk0 = D_8011F7D8.unk0;
+        D_800BE93C.unk0 = gMenuStateBlock.unk0;
         D_800BE96C = D_8011F810;
-        D_800BE96D = D_8011F811;
-        D_800BE96E = D_8011F817;
+        D_800BE96D = gSpriteValueSource;
+        D_800BE96E = gMenuActiveSlots;
         D_800BE956 = D_8011F7FA;
-        D_800BE950 = D_8011F7F4;
+        D_800BE950 = gSelectedSfxSlot;
         D_800BEA8D = gSfxVariant;
         D_800BE952 = D_8011F7F8;
         D_800BE940 = D_8011F7E0;
         D_800BE944 = D_8011F7E4;
-        D_800BE954 = D_8011F7F6;
-        D_800BE924 = *(Hdr24_F848 *)((u8 *)D_8009E928 + 0x68);
+        D_800BE954 = gMenuChoice;
+        D_800BE924 = *(Hdr24_F848 *)((u8 *)gLinkedPair + 0x68);
 
 
         D_800BE948 = D_8011F7EC;
 
 
         D_800BE94C = D_8011F7F0;
-        for (var_t8 = 0; var_t8 < 5; var_t8++) {
-            D_800BE93C.unk26[var_t8] = D_8011F7D8.unk2E[var_t8];
-            D_800BE93C.unk1C[var_t8] = D_8011F7D8.unk24[var_t8];
+        for (i = 0; i < 5; i++) {
+            D_800BE93C.unk26[i] = gMenuStateBlock.unk2E[i];
+            D_800BE93C.unk1C[i] = gMenuStateBlock.unk24[i];
         }
-        var_t8 = 0;
+        i = 0;
         do {
-            *(D_800BE96F + var_t8) = *(D_8011F819 + var_t8);
-            var_t8 += 1;
-        } while (var_t8 < 0x11E);
-        D_800BE920 = func_8001BC8C(&D_800BE918);
-        temp_v0_3 = func_8001B984(&D_800BE918);
-        switch (temp_v0_3) {
+            *(D_800BE96F + i) = *(gPickupTimers + i);
+            i += 1;
+        } while (i < 0x11E);
+        D_800BE920 = computeSaveChecksum(&D_800BE918);
+        menuId = memCardSave(&D_800BE918);
+        switch (menuId) {
         case 3:
-            var_a0 = D_8005B070;
+            menuAsset = D_8005B070;
             break;
         case 2:
-            var_a0 = D_8005B0BC;
+            menuAsset = D_8005B0BC;
             break;
         case 10:
-            var_a0 = D_8005B108;
+            menuAsset = D_8005B108;
             break;
         case 11:
-            var_a0 = D_8005B13C;
+            menuAsset = D_8005B13C;
             break;
         case 7:
-            var_a0 = D_8005B1A4;
+            menuAsset = D_8005B1A4;
             break;
         case 5:
-            var_a0 = D_8005B2A4;
+            menuAsset = D_8005B2A4;
             break;
         case 4:
-            var_a0 = D_8005B2F0;
+            menuAsset = D_8005B2F0;
             break;
         default:
-            var_a0 = D_8005B288;
+            menuAsset = D_8005B288;
             break;
         }
-        func_8000D1DC(var_a0);
-        func_8000D18C(D_80117818, 0);
+        pushMenuState(menuAsset);
+        menuOpenWindow(gActiveMenu, 0);
     }
 }
 

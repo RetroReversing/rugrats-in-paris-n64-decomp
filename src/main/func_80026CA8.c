@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,29 +16,26 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80026CA8(s32 *arg0, s32 arg1) {
-    char *var_a3;
-    s32 var_a2;
-    u32 temp_t0;
-    u32 var_v1;
-    s32 temp;
+/* Links count 12-byte nodes starting at head: each node's first word points at the next node, and the last node's first word is NULL. */
+void func_80026CA8(s32 *head, s32 count) {
+    char *node;
+    s32 nextOffset;
+    u32 i;
+    u32 last;
 
-    temp = arg1 - 1;
-    temp_t0 = temp;
-    /*__repair_loop_weight*/do { var_v1 = 0; } while (0);
-    if (var_v1 < temp_t0) {
-        var_a3 = arg0;
-        do { var_a2 = 0xC; } while (0);
-        __repair_rows: {
-            *(s32 *)var_a3 = (s8 *)arg0 + var_a2;
-            var_a3 += 0xC;
-            do { var_v1 += 1; } while (0);
-            do { var_a2 += 0xC; } while (0);
-        }
-if (var_v1 < temp_t0) goto __repair_rows;
+    last = count - 1;
+    i = 0;
+    if (i < last) {
+        node = (char *)head;
+        nextOffset = 0xC;
+        do {
+            *(void **)node = (s8 *)head + nextOffset;
+            node += 0xC;
+            i += 1;
+            nextOffset += 0xC;
+        } while (i < last);
     }
-    M2C_FIELD(((arg1 * 0xC) + (s8 *)arg0), s32 *, -0xC) = 0;
+    M2C_FIELD((count * 0xC) + (s8 *)head, s32 *, -0xC) = 0;
 }
 

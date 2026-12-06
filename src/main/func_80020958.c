@@ -12,28 +12,28 @@ typedef struct LightNode {
     Light *light;
 } LightNode;
 
-extern ColorF D_8011FCF8;
-extern LightNode *D_801176D0;
-f32 vec3f_xy_dist(void *, void *);
+extern ColorF gAmbientColor;
+extern LightNode *gLightList;
+f32 vec3DistanceBetween(void *, void *);
 
-void func_80020958(void *arg0, u8 *arg1) {
-    ColorF col = D_8011FCF8;
+/* Accumulates every light in gLightList at pos (ambient first, then each light's color with a distance falloff) and writes the result to outRgba as RGBA bytes. */ /* Accumulates every light in gLightList at pos (ambient first, then each light's color with a distance falloff) and writes the result to outRgba as RGBA bytes. */ /* Accumulates every light in gLightList at arg0 (ambient first, then each light's color with a distance falloff) and writes the result to arg1 as RGBA bytes. */ void func_80020958(void *pos, u8 *outRgba) {
+    ColorF accum = gAmbientColor;
     ColorF tmp;
-    LightNode *node = D_801176D0;
+    LightNode *lightNode = gLightList;
 
-    while (node != NULL) {
-        Light *l = node->light;
-        f32 dist = vec3f_xy_dist(arg0, &l->x);
+    while (lightNode != NULL) {
+        Light *l = lightNode->light;
+        f32 dist = vec3DistanceBetween(pos, &l->x);
         if (!(dist > l->r0)) {
             if (dist <= l->r1) {
                 if (l->flags & 2) {
-                    col.r *= l->color.r;
-                    col.g *= l->color.g;
-                    col.b *= l->color.b;
+                    accum.r *= l->color.r;
+                    accum.g *= l->color.g;
+                    accum.b *= l->color.b;
                 } else {
-                    col.r = (l->color.r > col.r) ? l->color.r : col.r;
-                    col.g = (l->color.g > col.g) ? l->color.g : col.g;
-                    col.b = (l->color.b > col.b) ? l->color.b : col.b;
+                    accum.r = (l->color.r > accum.r) ? l->color.r : accum.r;
+                    accum.g = (l->color.g > accum.g) ? l->color.g : accum.g;
+                    accum.b = (l->color.b > accum.b) ? l->color.b : accum.b;
                 }
             } else {
                 f32 t = (dist - l->r1) / (l->r0 - l->r1);
@@ -41,25 +41,25 @@ void func_80020958(void *arg0, u8 *arg1) {
                     tmp.r = l->color.r + t * (1.0f - l->color.r);
                     tmp.g = l->color.g + t * (1.0f - l->color.g);
                     tmp.b = l->color.b + t * (1.0f - l->color.b);
-                    col.r *= tmp.r;
-                    col.g *= tmp.g;
-                    col.b *= tmp.b;
+                    accum.r *= tmp.r;
+                    accum.g *= tmp.g;
+                    accum.b *= tmp.b;
                 } else {
                     f32 s = 1.0f - t;
                     tmp.r = l->color.r * s;
                     tmp.g = l->color.g * s;
                     tmp.b = l->color.b * s;
-                    col.r = (col.r < tmp.r) ? tmp.r : col.r;
-                    col.g = (col.g < tmp.g) ? tmp.g : col.g;
-                    col.b = (col.b < tmp.b) ? tmp.b : col.b;
+                    accum.r = (accum.r < tmp.r) ? tmp.r : accum.r;
+                    accum.g = (accum.g < tmp.g) ? tmp.g : accum.g;
+                    accum.b = (accum.b < tmp.b) ? tmp.b : accum.b;
                 }
             }
         }
-        node = node->next;
+        lightNode = lightNode->next;
     }
-    arg1[0] = (s32)(col.r * 255.0f);
-    arg1[1] = (s32)(col.g * 255.0f);
-    arg1[2] = (s32)(col.b * 255.0f);
-    arg1[3] = 0xFF;
+    outRgba[0] = (s32)(accum.r * 255.0f);
+    outRgba[1] = (s32)(accum.g * 255.0f);
+    outRgba[2] = (s32)(accum.b * 255.0f);
+    outRgba[3] = 0xFF;
 }
 

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002432C();                            /* extern */
+M2C_UNK vec3Normalize();                            /* extern */
 
-void func_80024418(void) {
-    func_8002432C();
+/* Forwards to vec3Normalize; src and dst are whatever the caller left in $a0 and $a1. */ void func_80024418(void) {
+    vec3Normalize();
 }

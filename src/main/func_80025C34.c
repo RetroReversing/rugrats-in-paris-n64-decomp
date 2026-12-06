@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025EF8(s32); /* matched callee */
-void func_80025C34(s32 arg0, s32 arg1) {
-    void *temp_v0;
+s32 getEntry(s32); /* matched callee */
+/* ORs the low 16 bits of flags into the flag word at +0xC of entry index in gEntryTable. */ void func_80025C34(s32 index, s32 flags) {
+    void *entry;
 
-    arg1 &= 0xFFFF;
-    do { temp_v0 = func_80025EF8(arg0); } while (0);
-    M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) (M2C_FIELD(temp_v0, s32 *, 0xC) | arg1);
+    flags &= 0xFFFF;
+    do { entry = getEntry(index); } while (0);
+    M2C_FIELD(entry, s32 *, 0xC) = (s32) (M2C_FIELD(entry, s32 *, 0xC) | flags);
 }
 

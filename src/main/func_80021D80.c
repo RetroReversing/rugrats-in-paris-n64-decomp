@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021C0C(void *);                      /* extern */
-extern void *D_8011BE80;
+M2C_UNK freeSprite(void *);                      /* extern */
+extern void *gSpriteList;
 
-void func_80021D80(s32 arg0, s32 arg1) {
-    u16 temp_v1;
-    void *temp_a0;
-    void *var_s0;
+/* Walks the global sprite list and frees every sprite in the given group except the one with id keepId. */ void func_80021D80(s32 group, s32 keepId) {
+    u16 spriteId;
+    void *doomed;
+    void *sprite;
 
-    var_s0 = D_8011BE80;
-    if (var_s0 != NULL) {
+    sprite = gSpriteList;
+    if (sprite != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_s0, u16 *, 0x15A);
-            if (((temp_v1 & 0xFF00) == (arg0 & 0xFFFF)) && (temp_a0 = var_s0, (temp_v1 != (arg1 & 0xFFFF)))) {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-                func_80021C0C(temp_a0);
+            spriteId = M2C_FIELD(sprite, u16 *, 0x15A);
+            if (((spriteId & 0xFF00) == (group & 0xFFFF)) && (doomed = sprite, (spriteId != (keepId & 0xFFFF)))) {
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
+                freeSprite(doomed);
             } else {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
             }
-        } while (var_s0 != NULL);
+        } while (sprite != NULL);
     }
 }

@@ -1,38 +1,35 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023F408 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002AE58 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800926E8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct N9 { struct N9 *next; struct N9 *prev; s32 pad[4]; } N9;
 typedef struct S9 { u8 a; u8 b; u8 pad[0xFF6]; } S9;
-extern N9 D_800696E0[];
-extern N9 *D_8006AEE0;
-extern S9 D_8006BEA4[];
+extern N9 gAudioNodePool[];
+extern N9 *gFreeNodeList;
+extern S9 gSequencePlaying[];
 extern s32 D_80072EB0;
 
+/* Resets the eight playing-sequence slots, then links the 256 audio nodes into the free list. */
 void func_8003F5D8(void) {
-    u32 i;
-    s32 j;
+    u32 seqIndex;
+    s32 nodeIndex;
     N9 *prev;
-    N9 *cur;
+    N9 *node;
 
-    for (i = 0; i < 8; i++) {
-        D_8006BEA4[i].a = 0;
-        D_8006BEA4[i].b = 1;
+    for (seqIndex = 0; seqIndex < 8; seqIndex++) {
+        gSequencePlaying[seqIndex].a = 0;
+        gSequencePlaying[seqIndex].b = 1;
     }
     prev = NULL;
-    D_8006AEE0 = D_800696E0;
-    j = 0;
-    cur = D_800696E0;
-    for (; j < 0x100; j++) {
-        D_800696E0[j].prev = prev;
+    gFreeNodeList = gAudioNodePool;
+    nodeIndex = 0;
+    node = gAudioNodePool;
+    for (; nodeIndex < 0x100; nodeIndex++) {
+        gAudioNodePool[nodeIndex].prev = prev;
         if (prev != NULL) {
-            prev->next = cur;
+            prev->next = node;
         }
-        prev = cur;
-        cur++;
+        prev = node;
+        node++;
     }
     prev->next = NULL;
     D_80072EB0 = 0;
 }
-

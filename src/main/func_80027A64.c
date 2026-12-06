@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80027DB0(s32, M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK saveTaskContext(s32, M2C_UNK *, M2C_UNK);     /* extern */
 extern M2C_UNK D_80066E50;
-extern void *D_80066EB8;
-extern void *D_800BF254;
-extern void *D_80117824;
+extern void *gActiveTaskNodes;
+extern void *gTaskIterPrev;
+extern void *gCurrentTask;
 
 typedef struct {
     void *m0;
@@ -37,29 +37,29 @@ typedef struct {
     s32 m1C;
 } Rec_func_80027A64_temp_v1;
 
-void func_80027A64(s32 arg0) {
-    s32 temp_v0_2;
-    void *temp_v0;
-    void *temp_v1;
+/* Walks the active task list and counts down each task's timer. When a timer runs out it calls the task's timeout handler. With bit 0 of filter set, only tasks whose flag bit 0 is also set are ticked. */ void func_80027A64(s32 filter) {
+    s32 remaining;
+    void *nextNode;
+    void *task;
 
-    D_800BF254 = D_80066EB8;
-    if (D_80066EB8 != NULL) {
+    gTaskIterPrev = gActiveTaskNodes;
+    if (gActiveTaskNodes != NULL) {
         do {
-            temp_v1 = (((Rec_func_80027A64_D_800BF254 *) D_800BF254)->m4);
-            D_80117824 = temp_v1;
-            if (((((Rec_func_80027A64_temp_v1 *) temp_v1)->m1C) & 1) || !(arg0 & 1)) {
-                temp_v0_2 = (((Rec_func_80027A64_temp_v1 *) temp_v1)->m10) - 1;
-                (((Rec_func_80027A64_temp_v1 *) temp_v1)->m10) = temp_v0_2;
-                if (temp_v0_2 <= 0) {
-                    (((Rec_func_80027A64_temp_v1 *) temp_v1)->m10) = 0;
-                    func_80027DB0((((Rec_func_80027A64_temp_v1 *) temp_v1)->m4), &D_80066E50, 2);
+            task = (((Rec_func_80027A64_D_800BF254 *) gTaskIterPrev)->m4);
+            gCurrentTask = task;
+            if (((((Rec_func_80027A64_temp_v1 *) task)->m1C) & 1) || !(filter & 1)) {
+                remaining = (((Rec_func_80027A64_temp_v1 *) task)->m10) - 1;
+                (((Rec_func_80027A64_temp_v1 *) task)->m10) = remaining;
+                if (remaining <= 0) {
+                    (((Rec_func_80027A64_temp_v1 *) task)->m10) = 0;
+                    saveTaskContext((((Rec_func_80027A64_temp_v1 *) task)->m4), &D_80066E50, 2);
                 }
             }
-            temp_v0 = (((Rec_func_80027A64_D_800BF254 *) D_800BF254)->m0);
-            D_800BF254 = temp_v0;
-        } while (temp_v0 != NULL);
+            nextNode = (((Rec_func_80027A64_D_800BF254 *) gTaskIterPrev)->m0);
+            gTaskIterPrev = nextNode;
+        } while (nextNode != NULL);
     }
-    D_800BF254 = NULL;
-    D_80117824 = NULL;
+    gTaskIterPrev = NULL;
+    gCurrentTask = NULL;
 }
 

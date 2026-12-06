@@ -1,24 +1,25 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-s32 func_8001E5DC(s32);
-extern s32 D_8005E960;
-extern s32 D_80085840[12];
-extern s32 D_800BF24C;
-extern s32 D_800C01D0;
-extern s32 D_800C0C6C;
-extern s32 D_800C0C74;
-extern s32 D_801194B8;
+s32 loadStreamToNewChunk(s32);
+extern s32 gScenePushCount;
+extern s32 gSoundSlotIds[12];
+extern s32 gStreamBufferCF;
+extern s32 gLoopSoundPlayerId;
+extern s32 gSfxVoiceId;
+extern s32 gStreamBufferD1;
+extern s32 gStreamBufferD0;
 
+/* Loads the three startup streams (0xCF, 0xD0, 0xD1) and resets the sound slots and scene push count. */
 void func_8001D6B0(void) {
     s32 i;
-    D_800BF24C = func_8001E5DC(0xCF);
-    D_801194B8 = func_8001E5DC(0xD0);
-    D_800C0C74 = func_8001E5DC(0xD1);
-    D_800C01D0 = -1;
-    D_800C0C6C = -1;
+    gStreamBufferCF = loadStreamToNewChunk(0xCF);
+    gStreamBufferD0 = loadStreamToNewChunk(0xD0);
+    gStreamBufferD1 = loadStreamToNewChunk(0xD1);
+    gLoopSoundPlayerId = -1;
+    gSfxVoiceId = -1;
     for (i = 0; i < 12; i++) {
-        D_80085840[i] = -1;
+        gSoundSlotIds[i] = -1;
     }
-    D_8005E960 = 0;
+    gScenePushCount = 0;
 }
 

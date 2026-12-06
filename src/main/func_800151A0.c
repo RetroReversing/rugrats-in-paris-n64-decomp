@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80010578(void); /* matched callee */
-M2C_UNK func_80015044();                            /* extern */
-extern s32 D_800C0144;
+void markActiveMenuDirty(void); /* matched callee */
+M2C_UNK adjustMenuItemValue();                            /* extern */
+extern s32 gButtonsHeld;
 
-void func_800151A0(void) {
-    if (D_800C0144 & 0x400) {
-        func_80010578();
+/* While button 0x400 is held, only marks the active menu dirty; otherwise adjusts the selected menu item's value. */ void func_800151A0(void) {
+    if (gButtonsHeld & 0x400) {
+        markActiveMenuDirty();
         return;
     }
-    func_80015044();
+    adjustMenuItemValue();
 }

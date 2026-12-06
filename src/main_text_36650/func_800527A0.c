@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80081F60 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1820 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,20 +34,20 @@
 /* identical to __osContAddressCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* 5-bit CRC of the 16-bit controller pak address (polynomial 0x15), as used by the
  * controller pak address header. Returns the CRC in the low 5 bits. */
-s32 func_800527A0(s32 addr)
+/* 5-bit CRC of the 16-bit controller pak address (polynomial 0x15), stored in the address header. */ s32 func_800527A0(s32 addr)
 {
   s32 crc;
   u32 bit;
-  s32 addr_bits;
+  s32 addrWord;
 
   crc = 0;
   bit = 0x400;
-  addr_bits = addr & 0xFFFF;
+  addrWord = addr & 0xFFFF;
   do
   {
-    s32 t = addr_bits & bit;
+    s32 addrBit = addrWord & bit;
     crc <<= 1;
-    if (t != 0)
+    if (addrBit != 0)
     {
       if (crc & 0x20)
       {

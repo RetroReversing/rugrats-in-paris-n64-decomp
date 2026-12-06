@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80117818;
-extern s16 D_8011B8DA;
+extern void *gActiveMenu;
+extern s16 gMenuSlot;
 extern s8 D_8011F93A;
 
-void func_8000FF44(void) {
-    D_8011B8DA = -1;
-    M2C_FIELD(D_80117818, s32 *, 8) = (s32) (M2C_FIELD(D_80117818, const s32 *, 8) | 0x10);
+/* Clears the menu slot and D_8011F93A, and sets flag 0x10 in the active menu's word at +8. */ void func_8000FF44(void) {
+    gMenuSlot = -1;
+    M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, const s32 *, 8) | 0x10);
     D_8011F93A = -1;
 }
 

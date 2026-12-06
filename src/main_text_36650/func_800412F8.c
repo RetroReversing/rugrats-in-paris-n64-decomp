@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80240688 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A9C8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,35 +17,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003B948(s32);                         /* extern */
-extern u8 D_80060E50;
-extern void *D_8011FD60;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK markVoicesByHandle(s32);                         /* extern */
+extern u8 gAudioReady;
+extern void *gSlotListHead;
 
-s32 func_800412F8(void *arg0) {
-    s32 temp_a0;
-    void **temp_v1_2;
-    void *temp_v1;
+/* Unlinks node from the doubly linked slot list (next at 0, prev link at 4) under the worker lock,
+ * then marks the voices of its handle at 0x34 unless it is -1. Returns 1 if audio is ready, else 0. */
+s32 func_800412F8(void *node) {
+    s32 voiceHandle;
+    void **prevLink;
+    void *nextNode;
 
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        temp_v1 = M2C_FIELD(arg0, void **, 0);
-        if (temp_v1 != NULL) {
-            M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        nextNode = M2C_FIELD(node, void **, 0);
+        if (nextNode != NULL) {
+            M2C_FIELD(nextNode, void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
         }
-        temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-        if (temp_v1_2 != NULL) {
-            *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+        prevLink = M2C_FIELD(node, void ***, 4);
+        if (prevLink != NULL) {
+            *prevLink = M2C_FIELD(node, void **, 0);
         } else {
-            D_8011FD60 = M2C_FIELD(arg0, void **, 0);
+            gSlotListHead = M2C_FIELD(node, void **, 0);
         }
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x34);
-        M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg0, u16 *, 0xA);
-        if (temp_a0 != -1) {
-            func_8003B948(temp_a0);
+        voiceHandle = M2C_FIELD(node, s32 *, 0x34);
+        M2C_FIELD(node, s32 *, 8) = (s32) M2C_FIELD(node, u16 *, 0xA);
+        if (voiceHandle != -1) {
+            markVoicesByHandle(voiceHandle);
         }
-        func_8003900C();
+        workerLockRelease();
         return 1;
     }
     return 0;

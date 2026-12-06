@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8024424C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -16,65 +16,65 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800394CC();
-s32 func_8004565C();
-s32 func_80045908();
-extern u8 D_80085814;
+s32 audioReleaseVoice();
+s32 voiceListRemove();
+s32 unlinkVoiceFromGroup();
+extern u8 gVoiceFreeHead;
 extern u8 D_8011BE1C;
 extern u8 D_8011BF14;
-extern char D_8011BF18[];
-extern s32 D_8011BF3C;
+extern char gVoicePool[];
+extern s32 gVoiceFlags;
 extern u8 D_8011BF64[];
-extern u8 D_8011F624;
-extern char D_8011FC78[];
+extern u8 gVoiceLastIndex;
+extern char gVoiceLinks[];
 extern struct { char value; char pad[3]; } D_8011FC79[];
-extern u8 D_8011FD44;
+extern u8 gVoiceCount;
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
-/* Stops active voices (all, or only those not flagged in D_8011BF64) and returns their slots to the pool. */ void func_8004680C(s32 keepFlagged) {
+/* Stops active voices (all, or only those not flagged in D_8011BF64 when keepFlagged is set) and returns their slots to the free pool. */ /* Stops active voices (all, or only those not flagged in D_8011BF64) and returns their slots to the pool. */ void func_8004680C(s32 keepFlagged) {
 int slotId;
 
-    char *activeMaskPtr;
-    char *voiceActivePtr;
+    char *activeMaskCursor;
+    char *activeFlagCursor;
     s32 voiceIndex;
-    s32 voiceOffset;
+    s32 voiceByteOffset;
     u8 unusedByte;
-    void *slotRecord;
+    void *slotEntry;
     void *voice;
 
     voiceIndex = 0;
 slotId = 0;
 
-    if ((s32) D_8011FD44 > slotId) {
-        int lowBitsMask = -4;
-        int noSlot = 255;
-        activeMaskPtr = &D_8011BF3C;
-        voiceActivePtr = (char *)&D_8011BF3C - 0x24;
-        voiceOffset = 0;
+    if ((s32) gVoiceCount > slotId) {
+        int clearLowBitsMask = -4;
+        int kNoSlot = 255;
+        activeMaskCursor = &gVoiceFlags;
+        activeFlagCursor = (char *)&gVoiceFlags - 0x24;
+        voiceByteOffset = 0;
         do {
-            if (*(s32 *)voiceActivePtr != 0) {
-                if (!(keepFlagged & 0xff) || (*(D_8011BF64 + voiceOffset) == 0)) {
-                    voice = voiceOffset + D_8011BF18;
-                    func_8004565C(voice);
+            if (*(s32 *)activeFlagCursor != 0) {
+                if (!(keepFlagged & 0xff) || (*(D_8011BF64 + voiceByteOffset) == 0)) {
+                    voice = voiceByteOffset + gVoicePool;
+                    voiceListRemove(voice);
                     M2C_FIELD(voice, s32 *, 0x28) = 0;
-                    M2C_FIELD(voice, s32 *, 0x24) &= lowBitsMask;
-                    func_80045908(voice);
+                    M2C_FIELD(voice, s32 *, 0x24) &= clearLowBitsMask;
+                    unlinkVoiceFromGroup(voice);
                     slotId = (u8)(M2C_FIELD(voice, u8 *, 0x63));
                     M2C_FIELD(voice, s32 *, 0) = 0;
                     M2C_FIELD(voice, s8 *, 0x2E) = 0;
-                    slotRecord = (slotId * 4) + D_8011FC78;
-                    if (((__repair_record_temp_a0*)slotRecord)->field_2 == 0) {
-                        ((__repair_record_temp_a0*)slotRecord)->field_2 = 1U;
-                        if (D_80085814 != noSlot) {
-                            ((__repair_record_temp_a0*)slotRecord)->field_1 = noSlot;
-                            ((__repair_record_temp_a0*)slotRecord)->field_0 = (u8) D_8011F624;
-                            D_8011FC79[D_8011F624].value = slotId;
+                    slotEntry = (slotId * 4) + gVoiceLinks;
+                    if (((__repair_record_temp_a0*)slotEntry)->field_2 == 0) {
+                        ((__repair_record_temp_a0*)slotEntry)->field_2 = 1U;
+                        if (gVoiceFreeHead != kNoSlot) {
+                            ((__repair_record_temp_a0*)slotEntry)->field_1 = kNoSlot;
+                            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) gVoiceLastIndex;
+                            D_8011FC79[gVoiceLastIndex].value = slotId;
                         } else {
-                            ((__repair_record_temp_a0*)slotRecord)->field_1 = noSlot;
-                            ((__repair_record_temp_a0*)slotRecord)->field_0 = noSlot;
-                            D_80085814 = slotId;
+                            ((__repair_record_temp_a0*)slotEntry)->field_1 = kNoSlot;
+                            ((__repair_record_temp_a0*)slotEntry)->field_0 = kNoSlot;
+                            gVoiceFreeHead = slotId;
                         }
-                        D_8011F624 = slotId;
+                        gVoiceLastIndex = slotId;
                         if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
                             D_8011BE1C -= 1;
                         } else {
@@ -82,19 +82,19 @@ slotId = 0;
                         }
                     }
                     M2C_FIELD(voice, s32 *, 0x60) = -1;
-                    *(s32 *)voiceActivePtr = 0;
-                    *(s32 *)activeMaskPtr &= lowBitsMask;
+                    *(s32 *)activeFlagCursor = 0;
+                    *(s32 *)activeMaskCursor &= clearLowBitsMask;
                     goto block_13;
                 }
             } else {
 block_13:
-                func_800394CC(voiceIndex);
+                audioReleaseVoice(voiceIndex);
             }
-            activeMaskPtr += 0x1A0;
-            voiceActivePtr += 0x1A0;
+            activeMaskCursor += 0x1A0;
+            activeFlagCursor += 0x1A0;
             voiceIndex += 1;
-            voiceOffset += 0x1A0;
-        } while (voiceIndex < (s32) D_8011FD44);
+            voiceByteOffset += 0x1A0;
+        } while (voiceIndex < (s32) gVoiceCount);
     }
 }
 

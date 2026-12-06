@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,31 +18,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D408(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800119AC(s32, void *, M2C_UNK);        /* extern */
-M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
-extern M2C_UNK D_8005B000;
-extern M2C_UNK D_8005CB24;
-extern M2C_UNK D_8005CBB0;
-extern s32 D_800C1E38;
-extern void *D_80117818;
-extern u8 D_801188B0[];
-extern M2C_UNK D_801192C8;
-extern M2C_UNK func_8000B1F4;
+M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
+extern M2C_UNK gMemCardMenu;
+extern M2C_UNK gMenuPanelSpriteDefs;
+extern M2C_UNK gMenuItemSpriteDefs;
+extern s32 gMenuItemIndex;
+extern void *gActiveMenu;
+extern u8 gMenuItemRecords[];
+extern M2C_UNK gMenuItemSlotMap;
+extern M2C_UNK setSpriteTintBlue;
 
-void func_8000ED64(void) {
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000E370(&D_8005CB24, 0x180);
-        func_800119AC(D_800C1E38, &D_801188B0[*(&D_801192C8 + D_800C1E38) << 5], 0x32);
-        func_8000D408(&D_8005CBB0);
+/* Per-frame update for the menu item panel: spawns the panel sprites and loads the selected item's record while the menu is in its first state, otherwise refreshes the item objects and the panel slot. */ void func_8000ED64(void) {
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnSpriteList(&gMenuPanelSpriteDefs, 0x180);
+        func_800119AC(gMenuItemIndex, &gMenuItemRecords[*(&gMenuItemSlotMap + gMenuItemIndex) << 5], 0x32);
+        spawnTintedMenuSprites(&gMenuItemSpriteDefs);
         return;
     }
-    func_80021F90((D_800C1E38 + 0x104) & 0xFFFF, &func_8000B1F4);
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintBlue);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
 }
 

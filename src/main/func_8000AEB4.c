@@ -1,63 +1,65 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void func_80007758(void *, u16, void (*)(void));
-void func_8000BF64(void);
-void func_80021CB4(u16);
-void func_80021F90(u16, void (*)(void));
-void func_800278F8(s32);
-void func_8002798C(void);
+void spawnSpriteGroup(void *, u16, void (*)(void));
+void recordMenuChoice(void);
+void freeObjectsById(u16);
+void applyToObjectsById(u16, void (*)(void));
+void waitFrames(s32);
+void endCurrentTask(void);
 
 extern u8 D_800588EC[];
-extern s32 D_800C014C;
-extern s16 D_8011B8DA;
-extern u8 D_8011F35C;
-extern struct { s32 value; } D_8011F7DC;
+extern s32 gButtonsPressed;
+extern s16 gMenuSlot;
+extern u8 gStartPressed;
+extern struct { s32 value; } gSpriteSequenceFlags;
 extern s8 gSfxVariant;
 extern s8 D_8011F93A;
-extern void func_8000B234(void);
-extern void func_8000B350(void);
-extern void func_8000B360(void);
+extern void initCursorSprite(void);
+extern void setSpriteDimmed(void);
+extern void clearSpriteDimmed(void);
 
+/* Title screen idle loop: blinks the two press-start objects (ids 0x7717 and 0x7718) for
+ * about 12 then 5 frames each, until START is pressed (gStartPressed) or the SFX variant
+ * changes. Then it clears the menu selection and ends the task. */
 void func_8000AEB4(void) {
-    D_8011F35C = 0;
+    gStartPressed = 0;
     do {
         u16 prev = gSfxVariant;
         do {
-            func_800278F8(1);
-        } while (D_8011F7DC.value & 0x100);
-        func_80021CB4(0x7717);
-        func_80021CB4(0x7718);
-        func_80007758(D_800588EC, 0x7717, func_8000B234);
+            waitFrames(1);
+        } while (gSpriteSequenceFlags.value & 0x100);
+        freeObjectsById(0x7717);
+        freeObjectsById(0x7718);
+        spawnSpriteGroup(D_800588EC, 0x7717, initCursorSprite);
         do {
             u16 i;
-            func_80021F90(0x7717, func_8000B360);
-            func_80021F90(0x7718, func_8000B360);
+            applyToObjectsById(0x7717, clearSpriteDimmed);
+            applyToObjectsById(0x7718, clearSpriteDimmed);
             i = 0;
             do {
-                func_800278F8(1);
-                if ((D_800C014C & 1) && !(D_8011F7DC.value & 0x100)) {
-                    D_8011F35C = 1;
+                waitFrames(1);
+                if ((gButtonsPressed & 1) && !(gSpriteSequenceFlags.value & 0x100)) {
+                    gStartPressed = 1;
                 }
                 i++;
-            } while ((D_8011F35C == 0) & (i < 12));
-            if (D_8011F35C != 0) break;
-            func_80021F90(0x7717, func_8000B350);
-            func_80021F90(0x7718, func_8000B350);
+            } while ((gStartPressed == 0) & (i < 12));
+            if (gStartPressed != 0) break;
+            applyToObjectsById(0x7717, setSpriteDimmed);
+            applyToObjectsById(0x7718, setSpriteDimmed);
             i = 0;
             do {
-                func_800278F8(1);
-                if ((D_800C014C & 1) && !(D_8011F7DC.value & 0x100)) {
-                    D_8011F35C = 1;
+                waitFrames(1);
+                if ((gButtonsPressed & 1) && !(gSpriteSequenceFlags.value & 0x100)) {
+                    gStartPressed = 1;
                 }
                 i++;
-            } while ((D_8011F35C == 0) & (i < 5));
-            if (D_8011F35C != 0) break;
+            } while ((gStartPressed == 0) & (i < 5));
+            if (gStartPressed != 0) break;
         } while (!(prev != gSfxVariant && gSfxVariant != 0x25));
-    } while (D_8011F35C == 0);
-    D_8011B8DA = -1;
+    } while (gStartPressed == 0);
+    gMenuSlot = -1;
     D_8011F93A = -1;
-    D_8011F7DC.value &= ~0x800;
-    func_8000BF64();
-    func_8002798C();
+    gSpriteSequenceFlags.value &= ~0x800;
+    recordMenuChoice();
+    endCurrentTask();
 }
-

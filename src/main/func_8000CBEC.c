@@ -19,22 +19,22 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSfx(s32);                             /* extern */
-M2C_UNK func_8001E0FC(s32, M2C_UNK);                /* extern */
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK func_8000CE44;
+M2C_UNK setSfxSlotVolume(s32, M2C_UNK);                /* extern */
+void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern M2C_UNK updateDistanceSfxVolume;
 
-void *func_8000CBEC(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 temp_v0;
-    void *temp_s0;
-    void *temp_s1;
+/* Plays a sound effect and starts an updateDistanceSfxVolume task that fades it by distance from pos, between nearRadius and farRadius. Returns the task. */ void *func_8000CBEC(s32 sfxNum, s32 pos, f32 nearRadius, f32 farRadius) {
+    s32 sfxId;
+    void *sfx;
+    void *task;
 
-    temp_s1 = func_800277D0(&func_8000CE44, 0, 0, 0xC8, 0x800, 0, 0);
-    temp_s0 = M2C_FIELD(temp_s1, M2C_UNK **, 0x24);
-    temp_v0 = playSfx(arg0);
-    M2C_FIELD(temp_s0, s32 *, 0) = temp_v0;
-    func_8001E0FC(temp_v0, 0);
-    M2C_FIELD(temp_s0, s32 *, 0x10) = arg1;
-    M2C_FIELD(temp_s0, f32 *, 0x14) = arg2;
-    M2C_FIELD(temp_s0, f32 *, 0x18) = arg3;
-    return temp_s1;
+    task = createEffectTask(&updateDistanceSfxVolume, 0, 0, 0xC8, 0x800, 0, 0);
+    sfx = M2C_FIELD(task, M2C_UNK **, 0x24);
+    sfxId = playSfx(sfxNum);
+    M2C_FIELD(sfx, s32 *, 0) = sfxId;
+    setSfxSlotVolume(sfxId, 0);
+    M2C_FIELD(sfx, s32 *, 0x10) = pos;
+    M2C_FIELD(sfx, f32 *, 0x14) = nearRadius;
+    M2C_FIELD(sfx, f32 *, 0x18) = farRadius;
+    return task;
 }

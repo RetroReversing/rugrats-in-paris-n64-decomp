@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern struct { f32 value; } D_800BFE60;
-extern f32 D_800BFE64;
-extern f32 D_800BFE68;
-extern f32 D_800BFE6C;
-extern f32 D_800BFE70;
-extern f32 D_800BFE74;
+extern struct { f32 value; } gEffectOriginX;
+extern f32 gEffectOriginY;
+extern f32 gEffectOriginZ;
+extern f32 gEffectTargetX;
+extern f32 gEffectTargetY;
+extern f32 gEffectTargetZ;
 
-void func_800097EC(void *arg0, void *arg1, void *arg2, void *arg3) {
-    D_800BFE60.value += (M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0)) / 24.0f;
-    D_800BFE64 += (M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(arg0, f32 *, 4)) / 24.0f;
-    D_800BFE68 += (M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg0, f32 *, 8)) / 24.0f;
-    D_800BFE6C += (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0)) / 24.0f;
-    D_800BFE70 += (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4)) / 24.0f;
-    D_800BFE74 += (M2C_FIELD(arg3, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8)) / 24.0f;
+/* Moves the effect origin and its shift each frame by a 1/24th step toward the new positions. */ void func_800097EC(void *prevPos, void *pos, void *prevShift, void *shift) {
+    gEffectOriginX.value += (M2C_FIELD(pos, f32 *, 0) - M2C_FIELD(prevPos, f32 *, 0)) / 24.0f;
+    gEffectOriginY += (M2C_FIELD(pos, f32 *, 4) - M2C_FIELD(prevPos, f32 *, 4)) / 24.0f;
+    gEffectOriginZ += (M2C_FIELD(pos, f32 *, 8) - M2C_FIELD(prevPos, f32 *, 8)) / 24.0f;
+    gEffectTargetX += (M2C_FIELD(shift, f32 *, 0) - M2C_FIELD(prevShift, f32 *, 0)) / 24.0f;
+    gEffectTargetY += (M2C_FIELD(shift, f32 *, 4) - M2C_FIELD(prevShift, f32 *, 4)) / 24.0f;
+    gEffectTargetZ += (M2C_FIELD(shift, f32 *, 8) - M2C_FIELD(prevShift, f32 *, 8)) / 24.0f;
 }
 

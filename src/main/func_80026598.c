@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,26 +17,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026598(M2C_UNK *arg0, s32 arg1) {
-    M2C_UNK *temp_v1;
-    M2C_UNK *var_a0;
+/* Removes entry from the chain whose first link is head; returns 1 if it was found and unlinked, 0 otherwise. */
+s32 func_80026598(void **head, void *entry) {
+    void **link;
+    void *node;
 
-    var_a0 = arg0;
-    if (*var_a0 != NULL) {
+    link = head;
+    if (*link != NULL) {
 loop_1:
-        temp_v1 = *var_a0;
-        if (temp_v1 == arg1) {
-        *var_a0 = *temp_v1;
-        return 1;
-    }
-        else {
-            var_a0 = temp_v1;
-            if (*var_a0 == NULL) {
-                /* Duplicate return node #6. Try simplifying control flow for better match */
+        node = *link;
+        if (node == entry) {
+            *link = *(void **)node;
+            return 1;
+        } else {
+            link = (void **)node;
+            if (*link == NULL) {
                 return 0;
             }
             goto loop_1;
-        }}
+        }
+    }
     return 0;
 }
 

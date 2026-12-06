@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021C0C(M2C_UNK *);                   /* extern */
-extern M2C_UNK *D_8011BE80;
+M2C_UNK freeSprite(M2C_UNK *);                   /* extern */
+extern M2C_UNK *gSpriteList;
 
-void func_80021DFC(void) {
-    M2C_UNK *var_a0;
-    M2C_UNK *var_s0;
+/* Frees every sprite in gSpriteList, reading each sprite's link before the sprite is freed. */ void func_80021DFC(void) {
+    M2C_UNK *sprite;
+    M2C_UNK *next;
 
-    var_s0 = D_8011BE80;
-    if (var_s0 != NULL) {
-        var_a0 = var_s0;
+    next = gSpriteList;
+    if (next != NULL) {
+        sprite = next;
         do {
-            var_s0 = *var_s0;
-            func_80021C0C(var_a0);
-            var_a0 = var_s0;
-        } while (var_s0 != NULL);
+            next = *next;
+            freeSprite(sprite);
+            sprite = next;
+        } while (next != NULL);
     }
 }

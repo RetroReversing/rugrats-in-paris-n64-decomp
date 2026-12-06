@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
 extern f64 D_80066360;
 
-void func_800237B0(void *arg0, f32 arg1, void *arg2) {
-    f32 temp_load;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv0;
+/* Divides the first three words of inVec by cos(angle/2) into outVec, storing sin(angle/2) in outVec's fourth word. */ void func_800237B0(void *inVec, f32 angle, void *outVec) {
+    f32 inZ;
+    f32 halfAngle;
+    f32 cosHalf;
+    f32 sinHalf;
 
-    temp_fs0 = (f32) ((f64) arg1 / D_80066360);
-    temp_fs0_2 = func_8004C250(temp_fs0);
-    temp_fv0 = func_8004B770(temp_fs0);
-    M2C_FIELD(arg2, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) / temp_fs0_2);
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) / temp_fs0_2);
-    temp_load = M2C_FIELD(arg0, f32 *, 8);
-    M2C_FIELD(arg2, f32 *, 0xC) = temp_fv0;
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (temp_load / temp_fs0_2);
+    halfAngle = (f32) ((f64) angle / D_80066360);
+    cosHalf = cosRad(halfAngle);
+    sinHalf = sinRad(halfAngle);
+    M2C_FIELD(outVec, f32 *, 0) = (f32) (M2C_FIELD(inVec, f32 *, 0) / cosHalf);
+    M2C_FIELD(outVec, f32 *, 4) = (f32) (M2C_FIELD(inVec, f32 *, 4) / cosHalf);
+    inZ = M2C_FIELD(inVec, f32 *, 8);
+    M2C_FIELD(outVec, f32 *, 0xC) = sinHalf;
+    M2C_FIELD(outVec, f32 *, 8) = (f32) (inZ / cosHalf);
 }
 

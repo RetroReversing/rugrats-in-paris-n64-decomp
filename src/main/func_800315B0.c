@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FFA4(u32, s32 **);                 /* extern */
+M2C_UNK popPendingFreeById(u32, s32 **);                 /* extern */
 
-s32 func_800315B0(u32 arg0) {
-    s32 *sp10;
-    s32 *temp_v0;
+/* Decodes a handle whose top byte selects a pending-free table (via popPendingFreeById) and whose low 16 bits index it, and returns that entry. */ s32 func_800315B0(u32 handle) {
+    s32 *table;
+    s32 *entry;
 
-    func_8002FFA4(arg0 >> 0x18, &sp10);
-    temp_v0 = &sp10[arg0 & 0xFFFF];
-    sp10 = temp_v0;
-    return *temp_v0;
+    popPendingFreeById(handle >> 0x18, &table);
+    entry = &table[handle & 0xFFFF];
+    table = entry;
+    return *entry;
 }

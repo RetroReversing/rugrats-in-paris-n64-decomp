@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,38 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000A758(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000A810(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000A868(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D8E8(M2C_UNK);                     /* extern */
-M2C_UNK func_80024E0C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK startSfxCueFromTable(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK playSfxTableCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK startCharBlink(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK loadSfxBank(M2C_UNK);                     /* extern */
+M2C_UNK startSfxCueAlt(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 
-void func_8001B1FC(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Restarts the fixed set of sfx cue groups (channels 0-5 plus a few extra cues) and refreshes sfx bank 9. */ /* Resets the sound-effect channel groups to their default state by stopping and restarting the fixed set of sfx cues, and clears the sfx bank slot for the last group. */ void func_8001B1FC(void) {
+    M2C_UNK cueResultA;
+    M2C_UNK cueResultB;
 
-    func_8000A810(0, 0, 0);
-    func_8000A810(1, 0, 0);
-    func_8000A810(2, 0, 0);
-    func_8000A810(3, 0, 0);
-    func_8000A810(4, 0, 0);
-    func_8000A810(5, 0, 0);
-    func_8000B528(0xB3);
-    func_8000B528(0xB6);
-    func_8000A758(0, 0, 0);
-    func_8000A758(1, 0, 0);
-    func_8000A758(2, 0, 0);
-    func_8000A758(3, 0, 0);
-    func_8000A758(4, 0, 0);
-    func_8000A758(5, 0, 0);
-    func_80024E0C(0xB2, &sp10, &sp14);
-    func_80024E0C(0xB4, &sp10, &sp14);
-    func_8001D8E8(9);
-    func_8000A868(0, 0, 0);
-    func_8000A868(1, 0, 0);
-    func_8000A868(2, 0, 0);
-    func_8000A868(4, 0, 0);
-    func_8000A868(5, 0, 0);
+    playSfxTableCue(0, 0, 0);
+    playSfxTableCue(1, 0, 0);
+    playSfxTableCue(2, 0, 0);
+    playSfxTableCue(3, 0, 0);
+    playSfxTableCue(4, 0, 0);
+    playSfxTableCue(5, 0, 0);
+    startSfxCueDiscard(0xB3);
+    startSfxCueDiscard(0xB6);
+    startSfxCueFromTable(0, 0, 0);
+    startSfxCueFromTable(1, 0, 0);
+    startSfxCueFromTable(2, 0, 0);
+    startSfxCueFromTable(3, 0, 0);
+    startSfxCueFromTable(4, 0, 0);
+    startSfxCueFromTable(5, 0, 0);
+    startSfxCueAlt(0xB2, &cueResultA, &cueResultB);
+    startSfxCueAlt(0xB4, &cueResultA, &cueResultB);
+    loadSfxBank(9);
+    startCharBlink(0, 0, 0);
+    startCharBlink(1, 0, 0);
+    startCharBlink(2, 0, 0);
+    startCharBlink(4, 0, 0);
+    startCharBlink(5, 0, 0);
 }
 

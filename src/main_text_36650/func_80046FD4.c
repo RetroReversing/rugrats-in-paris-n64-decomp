@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80244A14 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to adjustVoiceLevelAndRefreshClip in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80043794();
-s32 func_80046B98();
-extern char D_800BCB84[];
-extern u8 D_800BEBF0[];
-/* Adds the event's signed delta to the voice level (clamped 0..127), then refreshes the clip selection. */ s32 func_80046FD4(void *voice, u32 *event)
+s32 setSlotLookupEntry();
+s32 audioUpdateClipSelection();
+extern char gVoiceChannelClips[];
+extern u8 gVoiceDirectClips[];
+
+/* Adds the event's signed delta to the voice level (clamped 0..127), then refreshes the clip selection. */
+s32 func_80046FD4(void *voice, u32 *event)
 {
   volatile s32 stack_pad[4];
-  char *base;
-  s32 temp_v0;
+  char *slotBase;
+  s32 levelReadback;
   s32 clipId;
-  s32 signed_v;
+  s32 unusedSigned;
   s16 level;
-  u32 packed;
-  u8 temp_a1;
-  u8 temp_v0_2;
-  s32 lookedUp;
-  packed = *event;
-  if ((packed >> 24) == 0)
+  u32 eventWord;
+  u8 voiceFlag;
+  u8 slotIndex;
+  s32 slotClip;
+  eventWord = *event;
+  if ((eventWord >> 24) == 0)
   {
     level = *((u16 *) (((char *) voice) + 0x50));
   }
@@ -27,21 +27,21 @@ extern u8 D_800BEBF0[];
   {
     level = *((u16 *) (((char *) voice) + 0x4E));
   }
-  if (temp_a1)
+  if (voiceFlag)
   {
-    level += ((s32) (packed << 16)) >> 24;
+    level += ((s32) (eventWord << 16)) >> 24;
     *((volatile s16 *) (((char *) voice) + 0x50)) = level;
-    temp_v0 = *((s16 *) (((char *) voice) + 0x50));
+    levelReadback = *((s16 *) (((char *) voice) + 0x50));
   }
   else
   {
-    level += ((s32) (packed << 16)) >> 24;
+    level += ((s32) (eventWord << 16)) >> 24;
     *((volatile s16 *) (((char *) voice) + 0x50)) = level;
-    temp_v0 = *((s16 *) (((char *) voice) + 0x50));
+    levelReadback = *((s16 *) (((char *) voice) + 0x50));
   }
-  if (temp_v0 >= 0)
+  if (levelReadback >= 0)
   {
-    level = temp_v0;
+    level = levelReadback;
     if (((u32) level) >= 0x80U)
     {
       level = 0x7F;
@@ -62,44 +62,41 @@ extern u8 D_800BEBF0[];
   {
     do
     {
-      temp_a1 = *((u8 *) (((char *) voice) + 0x4A)); temp_v0 = 0;
+      voiceFlag = *((u8 *) (((char *) voice) + 0x4A)); levelReadback = 0;
     }
     while (0);
-    if (temp_a1 != 0xFF)
+    if (voiceFlag != 0xFF)
     {
-      temp_v0_2 = *((u8 *) (((char *) voice) + 0x4B));
+      slotIndex = *((u8 *) (((char *) voice) + 0x4B));
       {
         u8 clip = clipId;
-        if (temp_v0_2 == 0xFF)
+        if (slotIndex == 0xFF)
         {
-          lookedUp = clip; temp_v0 = D_800BEBF0[clip];
+          slotClip = clip; levelReadback = gVoiceDirectClips[clip];
         }
         else
         {
-          base = D_800BCB84; lookedUp = (u8) *(((temp_v0_2 * 0x10) + base) + temp_a1); temp_v0 = clip;
+          slotBase = gVoiceChannelClips; slotClip = (u8) *(((slotIndex * 0x10) + slotBase) + voiceFlag); levelReadback = clip;
         }
       }
-      if (lookedUp == temp_v0)
+      if (slotClip == levelReadback)
       {
-        temp_v0 = 1;
+        levelReadback = 1;
       }
       else
       {
-        temp_v0 = 0;
+        levelReadback = 0;
       }
     }
   }
   else
   {
-    temp_v0 = 0;
+    levelReadback = 0;
   }
-  if (temp_v0 & 0xFF)
+  if (levelReadback & 0xFF)
   {
-    func_80043794(*((u8 *) (((char *) voice) + 0x4A)), *((u8 *) (((char *) voice) + 0x4B)), *((u8 *) (((char *) voice) + 0x51)));
+    setSlotLookupEntry(*((u8 *) (((char *) voice) + 0x4A)), *((u8 *) (((char *) voice) + 0x4B)), *((u8 *) (((char *) voice) + 0x51)));
   }
   *event = 4;
-  return func_80046B98(voice, event) & 0xFF;
+  return audioUpdateClipSelection(voice, event) & 0xFF;
 }
-
-
-

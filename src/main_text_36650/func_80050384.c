@@ -1,35 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80081414 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800AECF4 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006C4B4 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800510E4 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007EE14 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80072C34 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074C94 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800230A4 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003C4B4 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80027464 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80024324 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80076984 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800791A4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80056044 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Checksums a 14-word block: sum of the words and sum of their complements. */
 static inline static static static void checksum(u16 *p, u16 *sum, u16 *inv)
 {
@@ -53,7 +23,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
    banks[]; the first copy whose checksum matches the stored words at buf[14]/buf[15] is
    the good one, and it is then written back over the other copies. Returns 0 on success,
    10 if no copy is valid, or the error from a failed read or write. */
-/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 func_80050384(void *pfs, u16 *buf)
+s32 func_80050384(void *pfs, u16 *packIdBuf)
 {
   u16 banks[4];
   u16 sum;
@@ -80,19 +50,19 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
     banks[2] = 4;
     banks[3] = lastPage;
     loop_3:
-    ret = __osContRamRead(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *page, buf);
+    ret = __osContRamRead(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *page, packIdBuf);
 
     if (ret == 0)
     {
       do
       {
-        checksum(buf, &sum, &inv);
+        checksum(packIdBuf, &sum, &inv);
         sumCopy = sum;
       }
       while (0);
       invCopy = inv;
       noValidCopy = 10;
-      if (((*((u16 *) (((s8 *) buf) + 0x1c))) != (sumCopy & 0xffff)) || ((*((u16 *) (((s8 *) buf) + 0x1e))) != (invCopy & 0xffff)))
+      if (((*((u16 *) (((s8 *) packIdBuf) + 0x1c))) != (sumCopy & 0xffff)) || ((*((u16 *) (((s8 *) packIdBuf) + 0x1e))) != (invCopy & 0xffff)))
       {
         do
         {
@@ -119,7 +89,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
       {
         if (i != badCopy)
         {
-          err = __osContRamWrite(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *writePage, buf, writeFlag);
+          err = __osContRamWrite(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *writePage, packIdBuf, writeFlag);
           if (err != 0)
           {
             return err;
@@ -133,4 +103,3 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
   }
   return ret;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,39 +18,39 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800278F8(s32);                         /* extern */
+M2C_UNK waitFrames(s32);                         /* extern */
 
-void func_800075C8(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
-    s32 var_s0;
-    s32 var_v0;
-    u32 temp;
+/* Waits for frames frames, returning early once the sprite's 0x401 flag bits are set. A negative count waits until that flag is set. The first wait is in chunk-frame steps. Frames are checked one at a time after the first chunk. */ void func_800075C8(void *sprite, s32 frames, u32 chunk, s32 useAltFlagWord) {
+    s32 remaining;
+    s32 flags;
+    u32 unsignedFrames;
 
-    var_s0 = arg1;
-    if (var_s0 >= 0) {
-        temp = (u32) var_s0;
-        if (temp < arg2) {
-            func_800278F8(var_s0);
+    remaining = frames;
+    if (remaining >= 0) {
+        unsignedFrames = (u32) remaining;
+        if (unsignedFrames < chunk) {
+            waitFrames(remaining);
             return;
         }
-        func_800278F8((s32) arg2);
-        var_s0 -= arg2;
-        if (var_s0 != 0) {
+        waitFrames((s32) chunk);
+        remaining -= chunk;
+        if (remaining != 0) {
             goto block_4;
         }
     } else {
 block_4:
 do {
-        func_800278F8(1);
-        if (!(arg3 & 0xFFFF)) {
-            var_v0 = M2C_FIELD(arg0, s32 *, 0xC) & 0x401;
+        waitFrames(1);
+        if (!(useAltFlagWord & 0xFFFF)) {
+            flags = M2C_FIELD(sprite, s32 *, 0xC) & 0x401;
         } else {
-            var_v0 = M2C_FIELD(arg0, s32 *, 4) & 0x401;
+            flags = M2C_FIELD(sprite, s32 *, 4) & 0x401;
         }
-        if (!(var_v0 == 0))
+        if (!(flags == 0))
       break;
 
-            var_s0 -= var_s0 > 0;
-            } while (var_s0 != 0);
+            remaining -= remaining > 0;
+            } while (remaining != 0);
     }
 }
 

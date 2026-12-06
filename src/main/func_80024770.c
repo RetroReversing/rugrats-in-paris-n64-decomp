@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026570(s32, s32, M2C_UNK);           /* extern */
-s32 func_80026690(s32);                             /* extern */
-extern s32 D_80085654;
-extern s32 D_801192C0;
+M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
+s32 allocChunkData(s32);                             /* extern */
+extern s32 gChainPoolHead;
+extern s32 gChainPoolFree;
 
-void func_80024770(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a pool of nodeCount 12-byte nodes, links them into a chain, and stores the pool in gChainPoolHead and gChainPoolFree. */ void func_80024770(s32 nodeCount) {
+    s32 pool;
 
-    temp_v0 = func_80026690(arg0 * 0xC);
-    D_80085654 = temp_v0;
-    D_801192C0 = temp_v0;
-    func_80026570(temp_v0, arg0, 0xC);
+    pool = allocChunkData(nodeCount * 0xC);
+    gChainPoolHead = pool;
+    gChainPoolFree = pool;
+    linkStridedChain(pool, nodeCount, 0xC);
 }

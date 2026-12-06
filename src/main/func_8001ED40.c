@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800227DC(M2C_UNK, s32);                /* extern */
-M2C_UNK func_80022D20(M2C_UNK, s32, s32, s32);      /* extern */
+M2C_UNK buildEulerMatrixReversed(M2C_UNK, s32);                /* extern */
+M2C_UNK translateMtx(M2C_UNK, s32, s32, s32);      /* extern */
 
-void func_8001ED40(void *arg0, M2C_UNK arg1) {
-    func_800227DC(arg1, arg0 + 0xC);
-    func_80022D20(arg1, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+/* Builds the object's matrix: Euler rotation from the struct's angles at +0xC, then translation by its position at 0, 4 and 8. */ void func_8001ED40(void *xform, M2C_UNK outMtx) {
+    buildEulerMatrixReversed(outMtx, xform + 0xC);
+    translateMtx(outMtx, M2C_FIELD(xform, s32 *, 0), M2C_FIELD(xform, s32 *, 4), M2C_FIELD(xform, s32 *, 8));
 }

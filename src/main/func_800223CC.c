@@ -20,28 +20,28 @@ typedef struct Sprite223CC {
     u16 timer;
 } Sprite223CC;
 
-void func_80021C0C(Sprite223CC *);
-extern Sprite223CC *D_8011BE80;
+void freeSprite(Sprite223CC *);
+extern Sprite223CC *gSpriteList;
 
-void func_800223CC(void) {
-    Sprite223CC *cur;
-    Sprite223CC *tmp;
+/* Advances each sprite in gSpriteList by its velocity and acceleration, and frees it when its timer runs out. */ void func_800223CC(void) {
+    Sprite223CC *sprite;
+    Sprite223CC *expired;
 
-    for (cur = D_8011BE80; cur != NULL; ) {
-        cur->x += cur->vx;
-        cur->y += cur->vy;
-        cur->z += cur->vz;
-        cur->f12C += cur->f130;
-        cur->vx += cur->ax;
-        cur->vy += cur->ay;
-        cur->vz += cur->az;
-        cur->f130 += cur->f134;
-        if (cur->timer != 0 && --cur->timer == 0) {
-            tmp = cur;
-            cur = cur->next;
-            func_80021C0C(tmp);
+    for (sprite = gSpriteList; sprite != NULL; ) {
+        sprite->x += sprite->vx;
+        sprite->y += sprite->vy;
+        sprite->z += sprite->vz;
+        sprite->f12C += sprite->f130;
+        sprite->vx += sprite->ax;
+        sprite->vy += sprite->ay;
+        sprite->vz += sprite->az;
+        sprite->f130 += sprite->f134;
+        if (sprite->timer != 0 && --sprite->timer == 0) {
+            expired = sprite;
+            sprite = sprite->next;
+            freeSprite(expired);
         } else {
-            cur = cur->next;
+            sprite = sprite->next;
         }
     }
 }

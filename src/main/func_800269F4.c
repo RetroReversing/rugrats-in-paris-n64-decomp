@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800271A4(s32, s32);                        /* extern */
-s32 func_8002722C(s32, s32);                        /* extern */
-M2C_UNK func_800272B8(s32, s32);                    /* extern */
-M2C_UNK func_80027468(s32);                         /* extern */
-M2C_UNK func_80027CF0(M2C_UNK *);                   /* extern */
-extern s32 D_8011BE30;
+s32 heapFindRegion(s32, s32);                        /* extern */
+s32 unlinkHeapBlock(s32, s32);                        /* extern */
+M2C_UNK heapInsertFreeBlock(s32, s32);                    /* extern */
+M2C_UNK checkHeapBlockGuards(s32);                         /* extern */
+M2C_UNK reportFatalDebugMessage(M2C_UNK *);                   /* extern */
+extern s32 gHeapRegions;
 
-s32 func_800269F4(s32 arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v0;
+/* Frees a heap block at ptr by returning it to its region's free list; halts on an address outside every region, returns 1 if freed. */ s32 func_800269F4(s32 ptr) {
+    s32 region;
+    s32 block;
+    s32 freed;
 
-    temp_v0 = func_800271A4(D_8011BE30, arg0);
-    if (temp_v0 == 0) {
-        func_80027CF0("Address OOR");
+    region = heapFindRegion(gHeapRegions, ptr);
+    if (region == 0) {
+        reportFatalDebugMessage("Address OOR");
 loop_2:
         goto loop_2;
     }
-    temp_v0_2 = func_8002722C(temp_v0 + 0xC, arg0);
-    if (temp_v0_2 != 0) {
-        func_80027468(temp_v0_2);
-        func_800272B8(temp_v0, temp_v0_2);
-        var_v0 = 1;
+    block = unlinkHeapBlock(region + 0xC, ptr);
+    if (block != 0) {
+        checkHeapBlockGuards(block);
+        heapInsertFreeBlock(region, block);
+        freed = 1;
     } else {
-        var_v0 = 0;
+        freed = 0;
     }
-    return var_v0;
+    return freed;
 }
 

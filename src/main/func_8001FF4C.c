@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-extern void *D_800C0C68;
+M2C_UNK freeEffectObject(void *);                      /* extern */
+extern void *gScriptNodeList;
 
-void func_8001FF4C(s32 arg0) {
-    void *temp_a0;
-    void *var_s0;
+/* Frees every effect node in gScriptNodeList whose group byte (high byte of the u16 at 0x126) matches group. */ void func_8001FF4C(s32 group) {
+    void *curNode;
+    void *node;
 
-    var_s0 = D_800C0C68;
-    if (var_s0 != NULL) {
+    node = gScriptNodeList;
+    if (node != NULL) {
         do {
-            temp_a0 = var_s0;
-            if ((M2C_FIELD(var_s0, u16 *, 0x126) & 0xFF00) == (arg0 & 0xFFFF)) {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-                func_8001FE4C(temp_a0);
+            curNode = node;
+            if ((M2C_FIELD(node, u16 *, 0x126) & 0xFF00) == (group & 0xFFFF)) {
+                node = M2C_FIELD(node, M2C_UNK **, 0);
+                freeEffectObject(curNode);
             } else {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
             }
-        } while (var_s0 != NULL);
+        } while (node != NULL);
     }
 }

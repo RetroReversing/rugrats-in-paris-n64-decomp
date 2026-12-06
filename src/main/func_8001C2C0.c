@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C364();                            /* extern */
-M2C_UNK func_8001C4F4();                            /* extern */
-M2C_UNK func_8001DC10();                            /* extern */
+M2C_UNK fadeInBackdrop();                            /* extern */
+M2C_UNK runIrisCloseTransition();                            /* extern */
+M2C_UNK stopLoopSound();                            /* extern */
 
-void func_8001C2C0(s32 arg0) {
-    switch (arg0) {
+/* Runs a scene transition: 0 stops the loop sound and fades in the backdrop, 1 stops the loop sound and closes the iris, 2 closes the iris only; other values do nothing. */ void func_8001C2C0(s32 transition) {
+    switch (transition) {
     case 0:
-        func_8001DC10();
-        func_8001C364();
+        stopLoopSound();
+        fadeInBackdrop();
         return;
     case 1:
-        func_8001DC10();
+        stopLoopSound();
         break;
     case 2:
         break;
     default:
         return;
     }
-    func_8001C4F4();
+    runIrisCloseTransition();
 }
 

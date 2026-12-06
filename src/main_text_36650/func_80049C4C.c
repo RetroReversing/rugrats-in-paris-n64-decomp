@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023592C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032ECC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003DE58();                            /* extern */
-M2C_UNK func_800413FC();                            /* extern */
-M2C_UNK func_8004680C(M2C_UNK);                     /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK stopAllSequencePlayers();                            /* extern */
+M2C_UNK releaseSlotList();                            /* extern */
+M2C_UNK releaseVoices(M2C_UNK);                     /* extern */
+extern u8 gAudioReady;
 
-void func_80049C4C(void) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        func_8003DE58();
-        func_800413FC();
-        func_8004680C(0);
-        func_8003900C();
+/* Stops sequence players, slots and voices under the worker lock, but only if audio was initialised. */ void func_80049C4C(void) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        stopAllSequencePlayers();
+        releaseSlotList();
+        releaseVoices(0);
+        workerLockRelease();
     }
 }

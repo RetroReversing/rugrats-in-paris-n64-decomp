@@ -7,24 +7,24 @@ typedef struct {
     u8 pad[0x24]; f32 time;
 } Obj;
 
-void func_80001880(Obj *arg0) {
-    Vec3f drot;
-    Vec3f dpos;
-    f32 inv;
+/* Sets a tween's linear velocity (vel) and angular velocity (avel) so it covers the distance from its start pose (sub->a, sub->b) to its current pos/rot in tween->time frames. */ void func_80001880(Obj *tween) {
+    Vec3f rotDelta;
+    Vec3f posDelta;
+    f32 invTime;
 
-    inv = 1.0 / arg0->time;
-    drot.x = arg0->rot.x - arg0->sub->b.x;
-    drot.y = arg0->rot.y - arg0->sub->b.y;
-    drot.z = arg0->rot.z - arg0->sub->b.z;
-    dpos.x = arg0->pos.x - arg0->sub->a.x;
-    dpos.y = arg0->pos.y - arg0->sub->a.y;
-    dpos.z = arg0->pos.z - arg0->sub->a.z;
+    invTime = 1.0 / tween->time;
+    rotDelta.x = tween->rot.x - tween->sub->b.x;
+    rotDelta.y = tween->rot.y - tween->sub->b.y;
+    rotDelta.z = tween->rot.z - tween->sub->b.z;
+    posDelta.x = tween->pos.x - tween->sub->a.x;
+    posDelta.y = tween->pos.y - tween->sub->a.y;
+    posDelta.z = tween->pos.z - tween->sub->a.z;
 
-    arg0->vel.x = dpos.x * inv;
-    arg0->vel.y = dpos.y * inv;
-    arg0->vel.z = dpos.z * inv;
-    arg0->avel.x = drot.x * inv;
-    arg0->avel.y = drot.y * inv;
-    arg0->avel.z = drot.z * inv;
+    tween->vel.x = posDelta.x * invTime;
+    tween->vel.y = posDelta.y * invTime;
+    tween->vel.z = posDelta.z * invTime;
+    tween->avel.x = rotDelta.x * invTime;
+    tween->avel.y = rotDelta.y * invTime;
+    tween->avel.z = rotDelta.z * invTime;
 }
 

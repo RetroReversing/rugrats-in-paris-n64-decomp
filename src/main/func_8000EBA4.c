@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-M2C_UNK func_8000A2D8(M2C_UNK, f32, f32, f32, f32); /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-extern M2C_UNK D_8005AF9C;
+void popMenuToNode(s32); /* matched callee */
+M2C_UNK spawnPanelSprites(M2C_UNK, f32, f32, f32, f32); /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+extern M2C_UNK gMainMenu;
 
-void func_8000EBA4(void) {
-    func_80021CB4(0xFE01);
-    func_8000A2D8(0xFE01, 160.0f, 120.0f, 160.0f, 96.0f);
-    func_8000D38C((s32) &D_8005AF9C);
+/* Clears the menu panel sprites, spawns the centred 160x96 panel, and pops back to the main menu. */ void func_8000EBA4(void) {
+    freeObjectsById(0xFE01);
+    spawnPanelSprites(0xFE01, 160.0f, 120.0f, 160.0f, 96.0f);
+    popMenuToNode((s32) &gMainMenu);
 }
 

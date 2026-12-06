@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80000D70(void *arg0, s32 **arg1) {
-    s32 key_copy;
-    s32 __cursor_val;
-    s32 key;
-    s32 *temp_v0;
+/* Reads an index at the cursor, advances the cursor past it, and points the cursor at table base + index * 4. */ s32 func_80000D70(void *table, s32 **cursor) {
+    s32 base;
+    s32 index;
+    s32 newCursor;
+    s32 *slot;
 
-    do { temp_v0 = *arg1;
-    __cursor_val = *temp_v0;
-    *arg1 = (s8 *) temp_v0 + 4; key_copy = M2C_FIELD(arg0, s32 *, 0x10); } while (0);
+    do { slot = *cursor;
+    index = *slot;
+    *cursor = (s8 *) slot + 4; base = M2C_FIELD(table, s32 *, 0x10); } while (0);
   do {
-    *arg1 = (key = key_copy) + (__cursor_val * 4);
+    *cursor = (newCursor = base) + (index * 4);
     } while (0);
     return 0;
 }

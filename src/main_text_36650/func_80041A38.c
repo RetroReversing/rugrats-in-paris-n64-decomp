@@ -1,8 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80240DC8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003B108 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to soundQueueInsert in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Adds a sound slot to its group's priority-ordered queue (groups are keyed by slot id).
  * Returns 1 on success, 0 if the group table or node pool is full. */
 #ifndef M2C_DEFINES
@@ -31,7 +28,7 @@ extern s8 D_800732AC;
 extern s8 D_800732B0;
 extern u8 D_80073618;
 
-s32 func_80041A38(void *slot, f32 priority, f32 param2, f32 param3, f32 param4, f32 param5) {
+s32 func_80041A38(void *sound, f32 priority, f32 param2, f32 param3, f32 param4, f32 param5) {
     M2C_UNK *queueLink;
     s32 groupOffset;
     s32 nodeOffset;
@@ -46,7 +43,7 @@ s32 func_80041A38(void *slot, f32 priority, f32 param2, f32 param3, f32 param4, 
     zeroValue = 0;
 
     if ((s32) D_80073294 > zeroValue) {
-        s32 slotKey = M2C_FIELD(slot, s32 *, 0x38);
+        s32 slotKey = M2C_FIELD(sound, s32 *, 0x38);
         s32 groupTotal = D_80073294;
         keyOffset = 0;
         for (;;) {
@@ -66,7 +63,7 @@ s32 func_80041A38(void *slot, f32 priority, f32 param2, f32 param3, f32 param4, 
             *((M2C_UNK * *)(&D_80073118 + groupOffset)) = 0;
             *((s32 *)(&D_8007311C + groupOffset)) = 0;
             {
-                s32 slotKey = M2C_FIELD(slot, s32 *, 0x38);
+                s32 slotKey = M2C_FIELD(sound, s32 *, 0x38);
                 D_80073294 += 1;
                 *((s32 *)(&D_80073114 + groupOffset)) = slotKey;
             }
@@ -100,7 +97,7 @@ loop_11:
         *((M2C_UNK * *)(&D_80073118 + nodeOffset)) = (M2C_UNK *)(&D_80073298 + nodeOffsetD);
     }
     nodeOffsetB = D_80073618 * 0x1C;
-    *((s32 *)(&D_800732B0 + nodeOffsetB)) = (s32)slot;
+    *((s32 *)(&D_800732B0 + nodeOffsetB)) = (s32)sound;
     *((f32 *)(&D_800732AC + nodeOffsetB)) = param5;
     *((f32 *)(&D_800732A0 + nodeOffsetB)) = param2;
     *((f32 *)(&D_800732A4 + nodeOffsetB)) = param3;

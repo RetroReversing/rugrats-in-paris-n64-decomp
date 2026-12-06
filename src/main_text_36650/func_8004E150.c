@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80280B18 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80078AE0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -54,25 +54,25 @@
 /* identical to func_800B2E90 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8004A400(s32 a0);
+s32 __osDisableInt(s32 a0);
 void __osRestoreInt(s32 a0);
-extern u16 *D_80061924;
+extern u16 *gViPendingContext;
 
-/* Turns the VI blank bit (0x20 in the VI control word at D_80061924) on when
+/* Turns the VI blank bit (0x20 in the VI control word at gViPendingContext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void func_8004E150(s32 active)
+/* Sets or clears the VI blank bit (0x20) in the pending VI control word, with interrupts disabled around the update. */ void func_8004E150(s32 active)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedInt;
+    u16 *viControl;
 
-    saved_int = func_8004A400(active);
+    savedInt = __osDisableInt(active);
     if (active & 0xFF) {
-        ctrl = D_80061924;
-        *ctrl = *ctrl | 0x20;
+        viControl = gViPendingContext;
+        *viControl = *viControl | 0x20;
     } else {
-        ctrl = D_80061924;
-        *ctrl = *ctrl & 0xFFDF;
+        viControl = gViPendingContext;
+        *viControl = *viControl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(savedInt);
 }
 

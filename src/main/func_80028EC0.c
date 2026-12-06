@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800247D0(M2C_UNK *, s32, s32);         /* extern */
-s32 func_8005385C(s32);                             /* extern */
-extern M2C_UNK D_8011B8DC;
+M2C_UNK addResourceRequest(M2C_UNK *, s32, s32);         /* extern */
+s32 parseDecimalInt(s32);                             /* extern */
+extern M2C_UNK gTextureTable;
 
-s32 func_80028EC0(s32 arg0, s32 arg1) {
-    func_800247D0(&D_8011B8DC, func_8005385C(arg1 + 8), arg0);
+/* Parses the decimal texture id stored at offset 8 of the resource entry and queues it on gTextureTable; always returns 1. */ s32 func_80028EC0(s32 requestKind, s32 entry) {
+    addResourceRequest(&gTextureTable, parseDecimalInt(entry + 8), requestKind);
     return 1;
 }

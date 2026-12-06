@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80006C64(void *, s32, f32, M2C_UNK, s32); /* extern */
+M2C_UNK spawnTrailSegment(void *, s32, f32, M2C_UNK, s32); /* extern */
 
-void func_80006E6C(void *arg0) {
-    __repair_rows: { func_80006C64(arg0 + 0xA4, M2C_FIELD(arg0, s32 *, 0x94) + 0x40, 12.8f, 3, M2C_FIELD(arg0, s32 *, 0x10C) & 0xFFFFFF); }
+/* Spawns a three-step spark trail for an object, using its color field, across the object's height. */ void func_80006E6C(void *object) {
+    __repair_rows: { spawnTrailSegment(object + 0xA4, M2C_FIELD(object, s32 *, 0x94) + 0x40, 12.8f, 3, M2C_FIELD(object, s32 *, 0x10C) & 0xFFFFFF); }
 if (0) goto __repair_rows;
 }
 

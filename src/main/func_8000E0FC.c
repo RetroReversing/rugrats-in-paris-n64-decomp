@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8000D940(s32, s32, s32, u16, s32);         /* extern */
-f32 func_8000DD44(s32, M2C_UNK *);                  /* extern */
+f32 getAlignedTextX(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_8000DDFC(s32, s32, f32, f32);          /* extern */
 
-void func_8000E0FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5) {
-    M2C_UNK sp18;
-    f32 temp_fs0;
-    s32 temp_s0;
-    s32 temp_s2;
-    s32 temp_s4;
+/* Sets one cell of a sprite grid (gridWidth cells per row): measures the cell's extent, then writes slotValue and the layout into it via func_8000DDFC. */ void func_8000E0FC(s32 gridBase, s32 col, s32 row, s32 slotValue, u16 gridWidth, u16 flags) {
+    M2C_UNK cellSize;
+    f32 cellExtent;
+    s32 cell;
+    s32 colIdx;
+    s32 rowIdx;
 
-    temp_s4 = arg2 & 0xFFFF;
-    temp_s2 = arg1 & 0xFFFF;
-    temp_s0 = arg0 + (temp_s2 * 4) + (arg4 * temp_s4 * 4);
-    temp_fs0 = func_8000DD44(temp_s0, &sp18);
-    func_8000DDFC(temp_s0, arg3 & 0xFFFF, temp_fs0, func_8000D940(arg0, temp_s2, temp_s4, arg4, (s32) arg5));
+    rowIdx = row & 0xFFFF;
+    colIdx = col & 0xFFFF;
+    cell = gridBase + (colIdx * 4) + (gridWidth * rowIdx * 4);
+    cellExtent = getAlignedTextX(cell, &cellSize);
+    func_8000DDFC(cell, slotValue & 0xFFFF, cellExtent, func_8000D940(gridBase, colIdx, rowIdx, gridWidth, (s32) flags));
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8006E02C in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80235C00 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -19,11 +19,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003955C();                            /* extern */
-extern u8 D_80060E50;
+M2C_UNK startAudioStreamFromSetup();                            /* extern */
+extern u8 gAudioReady;
 
-void func_80049F20(void) {
-    if (D_80060E50 != 0) {
-        func_8003955C();
+/* Sets up the audio stream once gAudioReady is set. */ void func_80049F20(void) {
+    if (gAudioReady != 0) {
+        startAudioStreamFromSetup();
     }
 }

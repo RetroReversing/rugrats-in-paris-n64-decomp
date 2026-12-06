@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000E370(s32, M2C_UNK);                /* extern */
-extern M2C_UNK D_8005AD9C;
+M2C_UNK spawnSpriteList(s32, M2C_UNK);                /* extern */
+extern M2C_UNK gMenuItemSpriteLists;
 
-void func_8000E4D8(void *arg0, s32 arg1) {
-    u32 temp_v1;
-    u32 var_v1;
+/* Respawns the sprite list for a menu item's slot, offset by 8 when the menu's flag is set; does nothing for empty slots. */ void func_8000E4D8(void *menu, s32 itemIndex) {
+    u32 slotWord;
+    u32 slotIndex;
 
-    temp_v1 = M2C_FIELD((((arg1 & 0xFFFF) * 0x18) + arg0), s32 *, 0x1C) & 0xF0000000;
-    if (temp_v1 != 0xF0000000) {
-        var_v1 = temp_v1 >> 0x1C;
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            var_v1 += 8;
+    slotWord = M2C_FIELD((((itemIndex & 0xFFFF) * 0x18) + menu), s32 *, 0x1C) & 0xF0000000;
+    if (slotWord != 0xF0000000) {
+        slotIndex = slotWord >> 0x1C;
+        if (M2C_FIELD(menu, s32 *, 4) != 0) {
+            slotIndex += 8;
         }
-        func_8000E370(*(&D_8005AD9C + var_v1), 0x1FE);
+        spawnSpriteList(*(&gMenuItemSpriteLists + slotIndex), 0x1FE);
     }
 }
 

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80060600;
-extern s32 D_80060614;
+extern M2C_UNK gHeapFindFreeFnTable;
+extern s32 gHeapFindFreeFn;
 
-void func_80026650(s32 arg0) {
-    D_80060614 = *(&D_80060600 + arg0);
+/* Sets gHeapFindFreeFn to the entry at index in gHeapFindFreeFnTable. */ void func_80026650(s32 index) {
+    gHeapFindFreeFn = *(&gHeapFindFreeFnTable + index);
 }
 

@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-M2C_UNK func_80024C8C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern u16 D_8011F7F4;
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+extern u16 gSelectedSfxSlot;
 
-void func_8001B0B8(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Clears sfx slots 0xB8 and 0xBA, starts the default cues 0xB7 and 0xB9, then loads the sfx bank for gSelectedSfxSlot. */ void func_8001B0B8(void) {
+    M2C_UNK cueId;
+    M2C_UNK cueInfo;
 
-    func_8000B528(0xB8);
-    func_8000B528(0xBA);
-    func_80024C8C(0xB7, &sp10, &sp14);
-    func_80024C8C(0xB9, &sp10, &sp14);
-    func_8001D8E8(D_8011F7F4);
+    startSfxCueDiscard(0xB8);
+    startSfxCueDiscard(0xBA);
+    startSfxCue(0xB7, &cueId, &cueInfo);
+    startSfxCue(0xB9, &cueId, &cueInfo);
+    loadSfxBank(gSelectedSfxSlot);
 }

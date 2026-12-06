@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026570(s32, s32, M2C_UNK);           /* extern */
-s32 func_80026690(s32);                             /* extern */
-extern s32 D_800BCCA4;
+M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
+s32 allocChunkData(s32);                             /* extern */
+extern s32 gUpdateHandlerList;
 extern s32 D_800BDCB0;
-extern s32 D_800C011C;
-extern s32 D_8011B8E8;
-extern s32 D_8011F358;
-extern s32 D_8011F620;
+extern s32 gCallbackSlotList;
+extern s32 gEntryTable;
+extern s32 gFreeEntryList;
+extern s32 gActiveEntryList;
 
-void func_80025950(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a pool of count 0x1C-byte entries, chains them into the free list, and clears the active and callback lists. */ void func_80025950(s32 count) {
+    s32 pool;
 
-    temp_v0 = func_80026690(arg0 * 0x1C);
-    D_8011B8E8 = temp_v0;
-    func_80026570(temp_v0, arg0, 0x1C);
-    D_8011F620 = 0;
-    D_800C011C = 0;
-    D_800BCCA4 = 0;
-    D_800BDCB0 = arg0;
-    D_8011F358 = D_8011B8E8;
+    pool = allocChunkData(count * 0x1C);
+    gEntryTable = pool;
+    linkStridedChain(pool, count, 0x1C);
+    gActiveEntryList = 0;
+    gCallbackSlotList = 0;
+    gUpdateHandlerList = 0;
+    D_800BDCB0 = count;
+    gFreeEntryList = gEntryTable;
 }

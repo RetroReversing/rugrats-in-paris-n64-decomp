@@ -1,7 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_800183D4 (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,13 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-void func_80018460(f32 arg0, s16 arg1, void *arg2, void *arg3) {
-    f32 temp_fs0;
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
 
-    temp_fs0 = (f32) arg1;
-    M2C_FIELD(arg3, f32 *, 0) = (f32) (M2C_FIELD(arg2, f32 *, 0) + (temp_fs0 * func_8004C250(arg0)));
-    M2C_FIELD(arg3, f32 *, 8) = (f32) (M2C_FIELD(arg2, f32 *, 8) + (temp_fs0 * func_8004B770(arg0)));
+/* Same as addPolarOffsetXZ: moves the XZ position src by distance along angle into dst. */
+void func_80018460(f32 angle, s16 distance, void *src, void *dst) {
+    f32 dist;
+
+    dist = (f32) distance;
+    M2C_FIELD(dst, f32 *, 0) = (f32) (M2C_FIELD(src, f32 *, 0) + (dist * cosRad(angle)));
+    M2C_FIELD(dst, f32 *, 8) = (f32) (M2C_FIELD(src, f32 *, 8) + (dist * sinRad(angle)));
 }
-

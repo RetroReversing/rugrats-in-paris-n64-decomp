@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void func_8000D4F4(u8 *arg0, s8 arg1, u8 arg2, u8 arg3, s32 arg4) {
-    if (*arg0 == arg2) {
-        if (arg1 < 0) {
-            if (arg4 != 0) {
-                *arg0 = arg2;
+/* Adds delta to a byte kept between minVal and maxVal. Out-of-range results clamp to the bound when clamp is set, otherwise wrap to the opposite bound. */ void func_8000D4F4(u8 *value, s8 delta, u8 minVal, u8 maxVal, s32 clamp) {
+    if (*value == minVal) {
+        if (delta < 0) {
+            if (clamp != 0) {
+                *value = minVal;
             } else {
-                *arg0 = arg3;
+                *value = maxVal;
             }
             return;
         }
     }
-    *arg0 += arg1;
-    if (*arg0 > arg3) {
-        if (arg4 != 0) {
-            *arg0 = arg3;
+    *value += delta;
+    if (*value > maxVal) {
+        if (clamp != 0) {
+            *value = maxVal;
         } else {
-            *arg0 = arg2;
+            *value = minVal;
         }
     }
 }

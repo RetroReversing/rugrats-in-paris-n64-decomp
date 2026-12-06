@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,163 +17,127 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F734(void **, s32, s32);           /* extern */
-extern void *D_80066ED8;
-extern s32 D_80066EDC;
+M2C_UNK gfxSetRenderMode(void **, s32, s32);           /* extern */
+extern void *gRenderModeTable;
+extern s32 gRenderModeIndex;
 
 typedef struct {
-    s32 m0;
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+typedef struct {
+    u32 flags;
     char pad4[0x28];
-    u32 m2C;
-} Rec_func_8002E10C_arg0;
+    u32 vtxCount;
+} DrawObj;
+
 typedef struct {
-    char pad0[0xC];
-    u8 mC;
-    u8 mD;
-    u8 mE;
-} Rec_func_8002E10C_var_s3;
-typedef struct {
-    s32 m0;
-    u16 m4;
-    u16 m6;
-    u16 m8;
-    u16 mA;
-} Rec_func_8002E10C_arg1;
+    u32 flags;
+    u16 idx[4];
+    u8 rgb[4][4];
+} QuadData;
+
 typedef struct {
     char pad0[0x10];
-    s32 m10;
-    s32 m14;
-} Rec_func_8002E10C_D_80066ED8;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_v0;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_v1;
-typedef struct {
-    char pad0[0x4];
-    u16 m4;
-} Rec_func_8002E10C_var_s5;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_a1;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_v1_2;
-typedef struct {
-    char pad0[0xC];
-    u8 mC;
-    u8 mD;
-    u8 mE;
-} Rec_func_8002E10C_var_s3_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_v0_3;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_a0_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8002E10C_temp_v1_4;
+    s32 tileHi;
+    s32 tileLo;
+} TileTable;
 
-void func_8002E10C(void *arg0, void *arg1_in, void **arg2) {
-  void * arg1;
-    s32 temp_v1_3;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s0;
-    u16 temp_v0_2;
-    u32 temp_a0;
-    u32 var_s1;
-    void *temp_a0_2;
-    void *temp_a1;
-    void *temp_v0;
-    void *temp_v0_3;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_4;
-    void *var_s3;
-    void *var_s3_2;
-    void *var_s5;
-  arg1 = arg1_in;
-  arg1_in = 0;
+typedef struct {
+    s32 w0;
+    s32 w1;
+} TileSlot;
 
-    if ((u32) (((Rec_func_8002E10C_arg0 *) arg0)->m2C) < 0x21U) {
-        var_s1 = 0;
-        for (; var_s1 < 4U; var_s1++) {
-            var_s0 = ((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mC) << 0x18);
-            var_s0 |= ((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mD) << 0x10);
-            var_s0 |= (((((Rec_func_8002E10C_var_s3 *) (arg1 + var_s1 * 4))->mE) << 8));
-            if ((((Rec_func_8002E10C_arg1 *) arg1)->m0) & 0x02000000) {
-                (((Rec_func_8002E10C_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002E10C_arg0 *) arg0)->m0) | 0x02000000);
-                var_a1 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m10);
-                var_a2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14);
-                var_s0 = var_s0 | 0x7F;
-                func_8002F734(arg2, var_a1, var_a2);
+/* Builds the display-list commands for one textured quad: tile state per corner,
+ * four vertex loads, then the two triangles. Large objects use the short form. */
+/* Builds the display-list commands for one textured quad: per-corner tile state and color, vertex loads, then two triangles. Objects with fewer than 33 vertices take the first path. */ void func_8002E10C(DrawObj *obj, QuadData *quadIn, void **gfxPtr) {
+  QuadData *quad;
+    s32 cornerWord;
+    s32 color;
+    s32 tileHi;
+    s32 tileLo;
+    s32 tileHi2;
+    s32 tileLo2;
+    u32 next;
+    u16 idx;
+    u32 i;
+    Gfx *loopGfx;
+    Gfx *tailGfx;
+    Gfx *vtxGfx;
+    Gfx *cornerGfx;
+    Gfx *endGfx;
+    void *texSlot;
+    void *texSlot2;
+  quad = quadIn;
+  quadIn = 0;
+
+    if (obj->vtxCount < 0x21U) {
+        i = 0;
+        for (; i < 4U; i++) {
+            color = (quad->rgb[i][0] << 0x18);
+            color |= (quad->rgb[i][1] << 0x10);
+            color |= ((quad->rgb[i][2] << 8));
+            if (quad->flags & 0x02000000) {
+                obj->flags = (s32) (obj->flags | 0x02000000);
+                tileHi = ((TileTable *) gRenderModeTable)->tileHi;
+                tileLo = ((TileTable *) gRenderModeTable)->tileLo;
+                color = color | 0x7F;
+                gfxSetRenderMode(gfxPtr, tileHi, tileLo);
             } else {
-                { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0 = (void *) __repair_sum; }
-                var_a1 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m0);
-                var_a2 = (((Rec_func_8002E10C_temp_v0 *) temp_v0)->m4);
-                func_8002F734(arg2, var_a1, var_a2);
-                var_s0 = var_s0 | 0xFF;
+                { s32 __repair_sum; __repair_sum = (gRenderModeIndex * 8) + (s32) gRenderModeTable; texSlot = (void *) __repair_sum; }
+                tileHi = ((TileSlot *) texSlot)->w0;
+                tileLo = ((TileSlot *) texSlot)->w1;
+                gfxSetRenderMode(gfxPtr, tileHi, tileLo);
+                color = color | 0xFF;
             }
-            temp_v1 = *arg2;
-            *arg2 = temp_v1 + 8;
-            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m0) = (s32) ((((((Rec_func_8002E10C_var_s5 *) (arg1 + var_s1 * 2))->m4) * 2) & 0xFFFF) | 0x02100000);
-            (((Rec_func_8002E10C_temp_v1 *) temp_v1)->m4) = var_s0;
+            loopGfx = *gfxPtr;
+            *gfxPtr = loopGfx + 1;
+            loopGfx->w0 = (s32) ((((quad->idx[i]) * 2) & 0xFFFF) | 0x02100000);
+            loopGfx->w1 = color;
         }
-        temp_a1 = *arg2;
-        *arg2 = temp_a1 + 8;
-        (((Rec_func_8002E10C_temp_a1 *) temp_a1)->m0) = (s32) (((((((Rec_func_8002E10C_arg1 *) arg1)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002E10C_arg1 *) arg1)->m6) << 9) & 0xFE00) | (((((Rec_func_8002E10C_arg1 *) arg1)->m8) * 2) & 0xFF) | 0x06000000);
-        (((Rec_func_8002E10C_temp_a1 *) temp_a1)->m4) = (s32) (((((((Rec_func_8002E10C_arg1 *) arg1)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002E10C_arg1 *) arg1)->m8) << 9) & 0xFE00) | (((((Rec_func_8002E10C_arg1 *) arg1)->mA) * 2) & 0xFF));
+        tailGfx = *gfxPtr;
+        *gfxPtr = tailGfx + 1;
+        tailGfx->w0 = (s32) (((((quad->idx[0]) * 2) & 0xFF) << 0x10) | (((quad->idx[1]) << 9) & 0xFE00) | (((quad->idx[2]) * 2) & 0xFF) | 0x06000000);
+        tailGfx->w1 = (s32) (((((quad->idx[0]) * 2) & 0xFF) << 0x10) | (((quad->idx[2]) << 9) & 0xFE00) | (((quad->idx[3]) * 2) & 0xFF));
         return;
     }
-    var_s1 = 0;
+    i = 0;
     do {
-        temp_v1_2 = *arg2;
-        temp_a0 = var_s1 + 1;
-        *arg2 = temp_v1_2 + 8;
-        (((Rec_func_8002E10C_temp_v1_2 *) temp_v1_2)->m0) = (s32) (((temp_a0 & 0x7F) * 2) | 0x01001000);
-        temp_v0_2 = M2C_FIELD(((var_s1 * 2) + arg1), u16 *, 4);
-        var_s1 = temp_a0;
-        (((Rec_func_8002E10C_temp_v1_2 *) temp_v1_2)->m4) = (s32) ((temp_v0_2 * 0x10) + 0x03000000);
-    } while (var_s1 < 4U);
-    var_s1 = 0;
-    for (; var_s1 < 4U; var_s1++) {
-        var_s0 = ((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mC) << 0x18);
-        var_s0 |= ((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mD) << 0x10);
-        var_s0 |= (((((Rec_func_8002E10C_var_s3_2 *) (arg1 + var_s1 * 4))->mE) << 8));
-        if ((((Rec_func_8002E10C_arg1 *) arg1)->m0) & 0x02000000) {
-            (((Rec_func_8002E10C_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002E10C_arg0 *) arg0)->m0) | 0x02000000);
-            var_a1_2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m10);
-            var_a2_2 = (((Rec_func_8002E10C_D_80066ED8 *) D_80066ED8)->m14);
-            var_s0 = var_s0 | 0x7F;
-          func_8002F734(arg2, var_a1_2, var_a2_2);
+        vtxGfx = *gfxPtr;
+        next = i + 1;
+        *gfxPtr = vtxGfx + 1;
+        vtxGfx->w0 = (s32) (((next & 0x7F) * 2) | 0x01001000);
+        idx = M2C_FIELD(((s8 *) quad + i * 2), u16 *, 4);
+        i = next;
+        vtxGfx->w1 = (s32) ((idx * 0x10) + 0x03000000);
+    } while (i < 4U);
+    for (i = 0; i < 4U; i++) {
+        color = (quad->rgb[i][0] << 0x18);
+        color |= (quad->rgb[i][1] << 0x10);
+        color |= ((quad->rgb[i][2] << 8));
+        if (quad->flags & 0x02000000) {
+            obj->flags = (s32) (obj->flags | 0x02000000);
+            tileHi2 = ((TileTable *) gRenderModeTable)->tileHi;
+            tileLo2 = ((TileTable *) gRenderModeTable)->tileLo;
+            color = color | 0x7F;
+            gfxSetRenderMode(gfxPtr, tileHi2, tileLo2);
         } else {
-            { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0_3 = (void *) __repair_sum; }
-            var_a1_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m0);
-            var_a2_2 = (((Rec_func_8002E10C_temp_v0_3 *) temp_v0_3)->m4);
-            func_8002F734(arg2, var_a1_2, var_a2_2);
-            var_s0 = var_s0 | 0xFF;
+            { s32 __repair_sum; __repair_sum = (gRenderModeIndex * 8) + (s32) gRenderModeTable; texSlot2 = (void *) __repair_sum; }
+            tileHi2 = ((TileSlot *) texSlot2)->w0;
+            tileLo2 = ((TileSlot *) texSlot2)->w1;
+            gfxSetRenderMode(gfxPtr, tileHi2, tileLo2);
+            color = color | 0xFF;
         }
-        temp_a0_2 = *arg2;
-        temp_v1_3 = var_s1 * 2;
-        *arg2 = temp_a0_2 + 8;
-        (((Rec_func_8002E10C_temp_a0_2 *) temp_a0_2)->m0) = (s32) ((temp_v1_3 & 0xFFFF) | 0x02100000);
-        (((Rec_func_8002E10C_temp_a0_2 *) temp_a0_2)->m4) = var_s0;
+        cornerGfx = *gfxPtr;
+        cornerWord = i * 2;
+        *gfxPtr = cornerGfx + 1;
+        cornerGfx->w0 = (s32) ((cornerWord & 0xFFFF) | 0x02100000);
+        cornerGfx->w1 = color;
     }
-    temp_v1_4 = *arg2;
-    *arg2 = temp_v1_4 + 8;
-    (((Rec_func_8002E10C_temp_v1_4 *) temp_v1_4)->m0) = 0x06000204;
-    (((Rec_func_8002E10C_temp_v1_4 *) temp_v1_4)->m4) = 0x406;
+    endGfx = *gfxPtr;
+    *gfxPtr = endGfx + 1;
+    endGfx->w0 = 0x06000204;
+    endGfx->w1 = 0x406;
 }
 

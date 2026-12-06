@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800B3150 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F6F0 in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -9,67 +9,66 @@
 /* identical to func_800224A0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80057D30 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in memset in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-/* Sets n bytes at dst to the low byte of c. Writes the unaligned head and tail a byte or
+/* Sets n bytes at dst to the low byte of value. Writes the unaligned head and tail a byte or
    halfword at a time and the aligned middle a word at a time. Returns dst. */
 #ifdef PORT
-void *func_80053A40(void *dst, s32 c, u32 n)
+void *func_80053A40(void *dst, s32 value, u32 n)
 #else
-s32 func_80053A40(s32 dst, s32 c, u32 n)
+s32 func_80053A40(s32 dst, s32 value, u32 n)
 #endif
 {
-    u32 pat;
+    u32 fillPattern;
 #ifdef PORT
-    u8 *p;
+    u8 *cursor;
 #else
-    s32 p;
+    s32 cursor;
 #endif
-    u32 n_left;
-    s32 words;
+    u32 remaining;
+    s32 wordCount;
 
     if (n != 0) {
-        pat = c & 0xFF;
-        pat = pat | (pat << 8);
-        pat = pat | (pat << 16);
-        p = dst;
-        n_left = n;
+        fillPattern = value & 0xFF;
+        fillPattern = fillPattern | (fillPattern << 8);
+        fillPattern = fillPattern | (fillPattern << 16);
+        cursor = dst;
+        remaining = n;
         #ifdef PORT
-        if (((uintptr_t)p & 1)) {
+        if (((uintptr_t)cursor & 1)) {
 #else
-        if (p & 1) {
+        if (cursor & 1) {
 #endif
-            *((s8 *)p) = pat;
-            p += 1;
-            n_left -= 1;
+            *((s8 *)cursor) = fillPattern;
+            cursor += 1;
+            remaining -= 1;
         }
-        words = n_left >> 2;
-        if (n_left >= 2) {
+        wordCount = remaining >> 2;
+        if (remaining >= 2) {
             #ifdef PORT
-            if (((uintptr_t)p & 2)) {
+            if (((uintptr_t)cursor & 2)) {
 #else
-            if (p & 2) {
+            if (cursor & 2) {
 #endif
-                *((s16 *)p) = pat;
-                p += 2;
-                n_left -= 2;
-                words = n_left >> 2;
+                *((s16 *)cursor) = fillPattern;
+                cursor += 2;
+                remaining -= 2;
+                wordCount = remaining >> 2;
             }
         }
-        words -= 1;
-        if (words != -1) {
+        wordCount -= 1;
+        if (wordCount != -1) {
             do {
-                *((s32 *)p) = pat;
-                words -= 1;
-                p += 4;
-            } while (words != -1);
+                *((s32 *)cursor) = fillPattern;
+                wordCount -= 1;
+                cursor += 4;
+            } while (wordCount != -1);
         }
-        if (n_left & 2) {
-            *((s16 *)p) = pat;
-            p += 2;
+        if (remaining & 2) {
+            *((s16 *)cursor) = fillPattern;
+            cursor += 2;
         }
-        if (n_left & 1) {
-            *((s8 *)p) = pat;
+        if (remaining & 1) {
+            *((s8 *)cursor) = fillPattern;
         }
     }
     return dst;
 }
-

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800555A0(s32, M2C_UNK *, M2C_UNK);              /* extern */
-extern s32 D_80112370;
+s32 strncmp(s32, M2C_UNK *, M2C_UNK);              /* extern */
+extern s32 gStreamErrorFlag;
 
-s32 func_80025264(s32 arg0) {
+/* Returns 1 if data starts with the "DB" tag; otherwise sets gStreamErrorFlag to 2 and returns 0. */ s32 func_80025264(s32 data) {
     s32 ret;
-    if (func_800555A0(arg0, "DB", 2) == 0) {
+    if (strncmp(data, "DB", 2) == 0) {
         ret = 1;
     } else {
-        D_80112370 = 2;
+        gStreamErrorFlag = 2;
         ret = 0;
     }
     return ret;

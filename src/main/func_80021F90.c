@@ -18,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
-void func_80021F90(s32 arg0, M2C_UNK (*arg1)(void *)) {
-    void *var_s1;
-    u16 temp;
+/* Calls callback on every sprite in gSpriteList whose id matches objectId, then sets flag 0x300 on it. */
+void func_80021F90(s32 objectId, M2C_UNK (*callback)(void *)) {
+    void *obj;
+    u16 spriteId;
 
-    var_s1 = D_8011BE80;
-    if (var_s1 != NULL) {
+    obj = gSpriteList;
+    if (obj != NULL) {
         do {
-            temp = M2C_FIELD(var_s1, u16 *, 0x15A);
-            if (temp == (arg0 & 0xFFFF)) {
-                void *temp_s0;
-                do { temp_s0 = var_s1; } while (0);
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-                arg1(temp_s0);
-                M2C_FIELD(temp_s0, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x158) | 0x300);
+            spriteId = M2C_FIELD(obj, u16 *, 0x15A);
+            if (spriteId == (objectId & 0xFFFF)) {
+                void *match;
+                do { match = obj; } while (0);
+                obj = M2C_FIELD(obj, M2C_UNK **, 0);
+                callback(match);
+                M2C_FIELD(match, u16 *, 0x158) = (u16) (M2C_FIELD(match, u16 *, 0x158) | 0x300);
             } else {
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
+                obj = M2C_FIELD(obj, M2C_UNK **, 0);
             }
-        } while (var_s1 != NULL);
+        } while (obj != NULL);
     }
 }
 

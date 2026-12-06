@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to popAndUnloadSceneGroup in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002B544 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003FCC4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to popAndUnloadSceneGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,25 +16,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044084();
-s32 func_80044344();
-s32 func_800445F4();
-s32 func_80044A0C();
-s32 func_80044D04();
-s32 func_8004500C();
-extern u8 D_80060E50;
-extern s16 D_80072EC0;
-extern char D_80072EC4[];
+s32 releaseCountedEntry();
+s32 releaseSceneGroupRef();
+s32 releaseSortedEntry();
+s32 releaseResourceById();
+s32 removeWorkerEntry();
+s32 releaseEntryRef();
+extern u8 gAudioReady;
+extern s16 gSceneGroupCount;
+extern char gSceneGroups[];
 
-/* A scene group record: offsets to five ID lists (each 0xFFFF-terminated) plus a flag and an argument for func_80044D04. */
+/* A scene group record: offsets to five ID lists (each 0xFFFF-terminated) plus a flag and an argument for removeWorkerEntry. */
 typedef struct { unsigned char pad_0[4]; unsigned short argument; unsigned short flag; int listOffsetA; int listOffsetB; int listOffsetC; int listOffsetD; int listOffsetE; } SceneGroupRecord;
 
 /* Pops the newest scene group and unloads its ID lists; returns 1 if the group also needs its final unload call, else 0. */
-s32 func_8003FCC4(void) {
-    s16 stackTop;
-    s32 result;
+/* Pops the newest scene group and unloads its ID lists; returns 1 if the group also needs its final unload call, else 0. */ s32 func_8003FCC4(void) {
+    s16 topIndex;
+    s32 needsFinalUnload;
     u16 *listB;
-    char *cursor;
+    char *cursorA;
     char *cursorB;
     char *cursorC;
     char *cursorD;
@@ -45,22 +45,22 @@ s32 func_8003FCC4(void) {
     u16 idD;
     u16 idE;
     void *group;
-    void *groupEnd;
+    void *listA;
     void *groupC;
     void *groupD;
     void *groupE;
     void *groupB;
 
-    if ((D_80060E50 != 0) && (D_80072EC0 != 0)) {
-        stackTop = D_80072EC0 - 1;
-        group = *((s32 *)((s8 *)D_80072EC4 + ((s32) (stackTop << 0x10) >> 0xE)));
-        D_80072EC0 = stackTop;
-        groupEnd = (void *)(((SceneGroupRecord*)group)->listOffsetA); groupEnd = (void *)((char *)groupEnd + (s32)(group));
-        groupEnd = (char *)groupEnd + 8;
-        cursor = groupEnd;
-        while ((idA = *(u16 *)cursor) != 0xFFFF) {
-            cursor += 2;
-            func_8004500C(idA);
+    if ((gAudioReady != 0) && (gSceneGroupCount != 0)) {
+        topIndex = gSceneGroupCount - 1;
+        group = *((s32 *)((s8 *)gSceneGroups + ((s32) (topIndex << 0x10) >> 0xE)));
+        gSceneGroupCount = topIndex;
+        listA = (void *)(((SceneGroupRecord*)group)->listOffsetA); listA = (void *)((char *)listA + (s32)(group));
+        listA = (char *)listA + 8;
+        cursorA = listA;
+        while ((idA = *(u16 *)cursorA) != 0xFFFF) {
+            cursorA += 2;
+            releaseEntryRef(idA);
         }
         groupB = (void *) ((((SceneGroupRecord*)group)->listOffsetB) + (s32) group);
         listB = groupB;
@@ -74,7 +74,7 @@ s32 func_8003FCC4(void) {
             do {
                 idB = *(u16 *)cursorB;
                 cursorB -= 2;
-                func_80044A0C(idB);
+                releaseResourceById(idB);
             } while ((u32) cursorB >= (u32) listB);
         }
         groupC = (void *)(((SceneGroupRecord*)group)->listOffsetC); groupC = (void *)((char *)groupC + (s32)(group));
@@ -82,30 +82,30 @@ s32 func_8003FCC4(void) {
         cursorC = groupC;
         while ((idC = *(u16 *)cursorC) != 0xFFFF) {
             cursorC += 2;
-            func_800445F4(idC);
+            releaseSortedEntry(idC);
         }
         groupD = (void *) ((((SceneGroupRecord*)group)->listOffsetD) + (s32) group);
         groupD = (char *)groupD + 8;
         cursorD = groupD;
         while ((idD = *(u16 *)cursorD) != 0xFFFF) {
             cursorD += 2;
-            func_80044084(idD);
+            releaseCountedEntry(idD);
         }
         groupE = (void *) ((((SceneGroupRecord*)group)->listOffsetE) + (s32) group);
         groupE = (char *)groupE + 8;
         cursorE = groupE;
         while ((idE = *(u16 *)cursorE) != 0xFFFF) {
             cursorE += 2;
-            func_80044344(idE);
+            releaseSceneGroupRef(idE);
         }
-        result = 1;
+        needsFinalUnload = 1;
         if (((SceneGroupRecord*)group)->flag == 1) {
-            func_80044D04(((SceneGroupRecord*)group)->argument);
+            removeWorkerEntry(((SceneGroupRecord*)group)->argument);
             return 1;
         }
         /* Duplicate return node #21. Try simplifying control flow for better match */
-        return result;
+        return needsFinalUnload;
     }
-    result = 0;
-    return result;
+    needsFinalUnload = 0;
+    return needsFinalUnload;
 }

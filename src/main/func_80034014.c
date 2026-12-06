@@ -27,55 +27,55 @@ s32 readAudioFrame(void *, void *);
 s32 bzero(void *, s32);
 /* Per-tick audio stream pump: completes the pending ROM read, starts the next one,
  * decodes up to `budget` frames into the output ring, and pads with silence at the end. */
-void func_80034014(Stream *p) {
+/* Per-tick audio stream pump: completes the pending ROM read, starts the next one, decodes up to budget frames into the output ring, and pads with silence at the end. */ void func_80034014(Stream *stream) {
     s32 budget;
     u32 s1, s2, v1;
-    s32 len;
-    budget = p->budget;
-    if (p->pending != 0 && osRecvMesg(p->queue, 0, 0) >= 0) {
-        if (p->pos == 0) {
-            p->frameCount = (p->buf[1] >> 16) & 0xFFFF;
-            p->w2 = p->buf[1] & 0xFFFF;
-            p->remain = p->buf[2] & 0xFFFFFF;
-            p->x11C8 = 0x60;
+    s32 readLen;
+    budget = stream->budget;
+    if (stream->pending != 0 && osRecvMesg(stream->queue, 0, 0) >= 0) {
+        if (stream->pos == 0) {
+            stream->frameCount = (stream->buf[1] >> 16) & 0xFFFF;
+            stream->w2 = stream->buf[1] & 0xFFFF;
+            stream->remain = stream->buf[2] & 0xFFFFFF;
+            stream->x11C8 = 0x60;
         }
-        p->pos += 0x400;
-        if (p->remain > 0x100) {
-            p->remain -= 0x100;
+        stream->pos += 0x400;
+        if (stream->remain > 0x100) {
+            stream->remain -= 0x100;
         } else {
-            p->remain = 0;
+            stream->remain = 0;
         }
-        p->pending = 0;
+        stream->pending = 0;
     }
-    if (p->pending == 0 && (p->mode == 1 || p->mode == 2 || p->mode == 3)) {
-        if (p->pos - p->consumedSrcPos < 0xC01) {
-            if (p->pos == 0) {
-                len = 0x400;
+    if (stream->pending == 0 && (stream->mode == 1 || stream->mode == 2 || stream->mode == 3)) {
+        if (stream->pos - stream->consumedSrcPos < 0xC01) {
+            if (stream->pos == 0) {
+                readLen = 0x400;
             } else {
-                if (p->remain > 0x100) len = 0x400;
-                else len = p->remain * 4;
+                if (stream->remain > 0x100) readLen = 0x400;
+                else readLen = stream->remain * 4;
             }
-            if (len > 0) {
-                p->pending = 1;
-                p->readAsync(p->src + p->pos, (u8 *)p + 0x1A0 + ((p->pos & 0xFFF) >> 3) * 8, len, p->queue);
+            if (readLen > 0) {
+                stream->pending = 1;
+                stream->readAsync(stream->src + stream->pos, (u8 *)stream + 0x1A0 + ((stream->pos & 0xFFF) >> 3) * 8, readLen, stream->queue);
             }
         }
     }
-    while (p->ringWritePos - p->ringReadPos < p->ringSize - 0xA0 && (p->mode == 1 || p->frameCount > 0) &&
-           ((p->pos != 0 && p->remain == 0) || p->pos - p->consumedSrcPos >= 0x25) && budget > 0) {
-        readAudioFrame(p, p->ring + ((p->ringWritePos % p->ringSize) >> 2) * 8);
-        p->consumedSrcPos = (p->x11C8 >> 3) & ~3;
-        p->ringWritePos += 0xA0;
-        p->frameCount--;
-        if (p->frameCount == 0) p->x11A8 = p->ringSize;
+    while (stream->ringWritePos - stream->ringReadPos < stream->ringSize - 0xA0 && (stream->mode == 1 || stream->frameCount > 0) &&
+           ((stream->pos != 0 && stream->remain == 0) || stream->pos - stream->consumedSrcPos >= 0x25) && budget > 0) {
+        readAudioFrame(stream, stream->ring + ((stream->ringWritePos % stream->ringSize) >> 2) * 8);
+        stream->consumedSrcPos = (stream->x11C8 >> 3) & ~3;
+        stream->ringWritePos += 0xA0;
+        stream->frameCount--;
+        if (stream->frameCount == 0) stream->x11A8 = stream->ringSize;
         budget--;
     }
-    if ((p->mode == 3 || p->mode == 4) && p->frameCount <= 0) {
-        while (p->ringWritePos - p->ringReadPos < p->ringSize - 0xA0 && budget > 0) {
-            bzero(p->ring + ((p->ringWritePos % p->ringSize) >> 2) * 8, 0x140);
-            p->ringWritePos += 0xA0;
+    if ((stream->mode == 3 || stream->mode == 4) && stream->frameCount <= 0) {
+        while (stream->ringWritePos - stream->ringReadPos < stream->ringSize - 0xA0 && budget > 0) {
+            bzero(stream->ring + ((stream->ringWritePos % stream->ringSize) >> 2) * 8, 0x140);
+            stream->ringWritePos += 0xA0;
             budget--;
         }
     }
-    if (p->mode == 1 && p->ringWritePos - p->ringReadPos >= p->ringSize - 0x140) p->mode = 2;
+    if (stream->mode == 1 && stream->ringWritePos - stream->ringReadPos >= stream->ringSize - 0x140) stream->mode = 2;
 }

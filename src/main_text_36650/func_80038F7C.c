@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80023510 in Battle for Naboo (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800218CC in Indiana Jones (local match library) (matched), with its names changed by decompdecomp */
@@ -21,10 +21,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8006968C;
-extern M2C_UNK D_800696A4;
+extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMsgBuf;
 
-void func_80038F7C(void) {
-    osCreateMesgQueue(&D_8006968C, &D_800696A4, 1);
-    osSendMesg(&D_8006968C, 0, 0);
+/* Creates the audio sync message queue with one message slot, then sends one empty message to it. */ /* Creates the audio sync message queue with one message slot, then posts one empty message to it so the first waiter wakes up. */ void func_80038F7C(void) {
+    osCreateMesgQueue(&gAudioSyncQueue, &gAudioSyncMsgBuf, 1);
+    osSendMesg(&gAudioSyncQueue, 0, 0);
 }

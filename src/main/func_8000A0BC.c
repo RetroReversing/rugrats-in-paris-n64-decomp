@@ -1,28 +1,31 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-s32 func_80009F14(s32, u16);
-extern s32 D_8005A564[];
-extern u8 D_8011F819[];
+s32 spawnBouncePickupEffect(s32, u16);
+extern s32 gPickupRespawnGroups[];
+extern u8 gPickupTimers[];
 extern s8 gSfxVariant;
 
+/* Finds the pickup respawn group for the current SFX variant and spawns a bounce effect for each of its pickups whose timer has run out. */
 void func_8000A0BC(void) {
-    s32 *p = D_8005A564;
-    s32 id, base, count, table;
+    s32 *group = gPickupRespawnGroups;
+    s32 groupId;
+    s32 timerBase;
+    s32 count;
+    s32 *spawnTable;
     u16 i;
 
     do {
-        id = *p++;
-        base = *p++;
-        count = *p++;
-        table = *p++;
-        if (gSfxVariant == id) {
+        groupId = *group++;
+        timerBase = *group++;
+        count = *group++;
+        spawnTable = (s32 *)*group++;
+        if (gSfxVariant == groupId) {
             for (i = 0; i < count; i++) {
-                if (D_8011F819[base + i] == 0) {
-                    func_80009F14(table + i * 0xC, (u16)(base + i));
+                if (gPickupTimers[timerBase + i] == 0) {
+                    spawnBouncePickupEffect((s32)spawnTable + i * 0xC, (u16)(timerBase + i));
                 }
             }
             return;
         }
-    } while (*p != -1);
+    } while (*group != -1);
 }
-

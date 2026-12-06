@@ -18,55 +18,55 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void *func_80026690();
+void *allocChunkData();
 
-void *func_8002C9E0(const void *arg0) {
-    s32 temp_t0;
-    s32 var_v1;
-    s32 var_v1_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_a2;
-    void *var_s0;
-    void *var_v0;
+/* Allocates an entry record, copies the source header into it, links it back to arg0, and clears its link and flag fields. */ void *func_8002C9E0(const void *arg0) {
+    s32 srcEnd;
+    s32 k;
+    s32 j;
+    void *rec;
+    void *bytePtr;
+    void *wordCursor;
+    void *dstCursor;
+    void *srcCursor;
+    void *cursor;
 
-    var_s0 = M2C_FIELD(arg0, s32 **, 4);
-    temp_v0 = func_80026690(0x48);
-    var_a2 = temp_v0;
-    temp_t0 = var_s0 + 0x20;
+    srcCursor = M2C_FIELD(arg0, s32 **, 4);
+    rec = allocChunkData(0x48);
+    dstCursor = rec;
+    srcEnd = srcCursor + 0x20;
     __repair_rows: {
-        M2C_FIELD(var_a2, s32 *, 0) = (s32) M2C_FIELD(var_s0, const s32 *, 0);
-        M2C_FIELD(var_a2, s32 *, 4) = (s32) M2C_FIELD(var_s0, const s32 *, 4);
-        M2C_FIELD(var_a2, s32 *, 8) = (s32) M2C_FIELD(var_s0, const s32 *, 8);
-        M2C_FIELD(var_a2, s32 *, 0xC) = (s32) M2C_FIELD(var_s0, const s32 *, 0xC);
-        /*__repair_loop_weight*/do { var_s0 += 0x10; } while (0);
-        do { var_a2 += 0x10; } while (0);
+        M2C_FIELD(dstCursor, s32 *, 0) = (s32) M2C_FIELD(srcCursor, const s32 *, 0);
+        M2C_FIELD(dstCursor, s32 *, 4) = (s32) M2C_FIELD(srcCursor, const s32 *, 4);
+        M2C_FIELD(dstCursor, s32 *, 8) = (s32) M2C_FIELD(srcCursor, const s32 *, 8);
+        M2C_FIELD(dstCursor, s32 *, 0xC) = (s32) M2C_FIELD(srcCursor, const s32 *, 0xC);
+        /*__repair_loop_weight*/do { srcCursor += 0x10; } while (0);
+        do { dstCursor += 0x10; } while (0);
     }
-if (var_s0 != temp_t0) goto __repair_rows;
-    M2C_FIELD(var_a2, s32 *, 0) = (s32) M2C_FIELD(var_s0, const s32 *, 0);
-    M2C_FIELD(var_a2, s32 *, 4) = (s32) M2C_FIELD(var_s0, const s32 *, 4);
-    M2C_FIELD(var_a2, s32 *, 8) = (s32) M2C_FIELD(var_s0, const s32 *, 8);
-    M2C_FIELD(temp_v0, s32 **, 0x2C) = arg0;
-    do { var_v1 = 0; } while (0);
-    var_a0 = temp_v0;
+if (srcCursor != srcEnd) goto __repair_rows;
+    M2C_FIELD(dstCursor, s32 *, 0) = (s32) M2C_FIELD(srcCursor, const s32 *, 0);
+    M2C_FIELD(dstCursor, s32 *, 4) = (s32) M2C_FIELD(srcCursor, const s32 *, 4);
+    M2C_FIELD(dstCursor, s32 *, 8) = (s32) M2C_FIELD(srcCursor, const s32 *, 8);
+    M2C_FIELD(rec, s32 **, 0x2C) = arg0;
+    do { k = 0; } while (0);
+    wordCursor = rec;
     do {
-        M2C_FIELD(var_a0, s32 *, var_v1 * 4 + 0x30) = 0;
-        temp_v0_2 = temp_v0 + var_v1;
-        { var_v1 += 1; }
-        M2C_FIELD(temp_v0_2, s8 *, 0x38) = 0;
-    } while (var_v1 < 2);
-    do { var_v1_2 = 0; } while (0);
-    var_v0 = temp_v0;
+        M2C_FIELD(wordCursor, s32 *, k * 4 + 0x30) = 0;
+        bytePtr = rec + k;
+        { k += 1; }
+        M2C_FIELD(bytePtr, s8 *, 0x38) = 0;
+    } while (k < 2);
+    do { j = 0; } while (0);
+    cursor = rec;
     do {
-        M2C_FIELD(var_v0, s32 *, var_v1_2 * 4 + 0x40) = 0;
-        M2C_FIELD(var_v0, s32 *, var_v1_2 * 4 + 0x44) = 0;
-        do { var_v1_2 += 1; } while (0);
-    } while (var_v1_2 <= 0);
-    M2C_FIELD(temp_v0, u8 *, 0x3A) = 0xFF;
-    M2C_FIELD(temp_v0, u8 *, 0x3B) = 0xFF;
-    M2C_FIELD(temp_v0, u8 *, 0x3C) = 0xFF;
-    M2C_FIELD(temp_v0, u8 *, 0x3D) = 0xFF;
-    return temp_v0;
+        M2C_FIELD(cursor, s32 *, j * 4 + 0x40) = 0;
+        M2C_FIELD(cursor, s32 *, j * 4 + 0x44) = 0;
+        do { j += 1; } while (0);
+    } while (j <= 0);
+    M2C_FIELD(rec, u8 *, 0x3A) = 0xFF;
+    M2C_FIELD(rec, u8 *, 0x3B) = 0xFF;
+    M2C_FIELD(rec, u8 *, 0x3C) = 0xFF;
+    M2C_FIELD(rec, u8 *, 0x3D) = 0xFF;
+    return rec;
 }
 

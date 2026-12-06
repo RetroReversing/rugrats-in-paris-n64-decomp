@@ -1,9 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80073EFC in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802A0EE8 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80149A60 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK (*D_80085604)();
+extern M2C_UNK (*gAudioFreeFn)();
 
+/* Runs the audio free hook. */
 void func_80042504(void) {
-    D_80085604();
+    gAudioFreeFn();
 }
-

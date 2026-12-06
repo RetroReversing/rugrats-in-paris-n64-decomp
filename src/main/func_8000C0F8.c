@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002286C(M2C_UNK *, void *, M2C_UNK *); /* extern */
+M2C_UNK multiplyMtx4(M2C_UNK *, void *, M2C_UNK *); /* extern */
 M2C_UNK grTranslateF(M2C_UNK *, s32, s32, s32);     /* extern */
 
 typedef struct {
@@ -31,17 +31,17 @@ typedef struct {
     s32 m8;
 } Rec_func_8000C0F8_arg3;
 
-void func_8000C0F8(void *arg0, M2C_UNK *arg1, s32 arg2, void *arg3) {
+/* Builds the world-space matrix of one joint of an object's skeleton: a translated offset matrix multiplied by the joint's pose matrix, then by the object's own matrix. */ void func_8000C0F8(void *obj, M2C_UNK *outMtx, s32 jointIndex, void *offsetVec) {
 char *__repair_addr;
 
-    char sp10[0x40];
-    void *temp_s0;
-__repair_addr = (char *)((((Rec_func_8000C0F8_arg0 *) arg0)->m4));
+    char offsetMtx[0x40];
+    void *joint;
+__repair_addr = (char *)((((Rec_func_8000C0F8_arg0 *) obj)->m4));
 
 
-    temp_s0 = (arg2 * 0xA4) + M2C_FIELD(__repair_addr, s32 *, 0x10) + 0x78;
-    grTranslateF(sp10, (((Rec_func_8000C0F8_arg3 *) arg3)->m0), (((Rec_func_8000C0F8_arg3 *) arg3)->m4), (((Rec_func_8000C0F8_arg3 *) arg3)->m8));
-    { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); func_8002286C(sp10, __fence_temp_s0, arg1); }
-    func_8002286C(arg1, (((Rec_func_8000C0F8_arg0 *) arg0)->m4) + 0x14, arg1);
+    joint = (jointIndex * 0xA4) + M2C_FIELD(__repair_addr, s32 *, 0x10) + 0x78;
+    grTranslateF(offsetMtx, (((Rec_func_8000C0F8_arg3 *) offsetVec)->m0), (((Rec_func_8000C0F8_arg3 *) offsetVec)->m4), (((Rec_func_8000C0F8_arg3 *) offsetVec)->m8));
+    { void *__fence_temp_s0; do { __fence_temp_s0 = joint; } while (0); multiplyMtx4(offsetMtx, __fence_temp_s0, outMtx); }
+    multiplyMtx4(outMtx, (((Rec_func_8000C0F8_arg0 *) obj)->m4) + 0x14, outMtx);
 }
 

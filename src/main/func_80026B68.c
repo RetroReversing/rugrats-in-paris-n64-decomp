@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026C78();                              /* extern */
-s32 func_800274C4(s32);                             /* extern */
+void *findHeapRegion();                              /* extern */
+s32 sumBlockSizes(s32);                             /* extern */
 
-s32 func_80026B68(void) {
-    void *temp_v0;
+/* Finds the heap region whose id matches, and returns the total payload size (size - 0x10 per block) of its block list; 0 if no region matches. */ s32 func_80026B68(void) {
+    void *region;
 
-    temp_v0 = func_80026C78();
-    if (temp_v0 == NULL) {
+    region = findHeapRegion();
+    if (region == NULL) {
         return 0;
     }
-    return func_800274C4(M2C_FIELD(temp_v0, s32 *, 8));
+    return sumBlockSizes(M2C_FIELD(region, s32 *, 8));
 }

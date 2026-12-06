@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002286C(s32, s32, s32);               /* extern */
+M2C_UNK multiplyMtx4(s32, s32, s32);               /* extern */
 
-void func_8001FA94(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_s1;
-    s32 temp_v0;
-    void *temp_a0;
-    void *temp_a0_2;
+/* Walks a bone hierarchy node: composes each bone's local matrix (+0x24) with its parent's world matrix (+0x64), then recurses into the first child and the sibling. */ void func_8001FA94(void *node, s32 bones, s32 parentMtx) {
+    s32 worldMtx;
+    s32 bone;
+    void *child;
+    void *sibling;
 
-    temp_v0 = arg1 + (M2C_FIELD(arg0, s32 *, 0x10) * 0xA4);
-    temp_s1 = temp_v0 + 0x64;
-    func_8002286C(temp_v0 + 0x24, arg2, temp_s1);
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (temp_a0 != NULL) {
-        func_8001FA94(temp_a0, arg1, temp_s1);
+    bone = bones + (M2C_FIELD(node, s32 *, 0x10) * 0xA4);
+    worldMtx = bone + 0x64;
+    multiplyMtx4(bone + 0x24, parentMtx, worldMtx);
+    child = M2C_FIELD(node, M2C_UNK **, 0);
+    if (child != NULL) {
+        func_8001FA94(child, bones, worldMtx);
     }
-    temp_a0_2 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (temp_a0_2 != NULL) {
-        func_8001FA94(temp_a0_2, arg1, arg2);
+    sibling = M2C_FIELD(node, M2C_UNK **, 4);
+    if (sibling != NULL) {
+        func_8001FA94(sibling, bones, parentMtx);
     }
 }

@@ -11,24 +11,24 @@ typedef struct Obj0AC94 {
     u8 pad3[0x30];
     f32 sx, sy;
 } Obj0AC94;
-extern Obj0AC94 *func_8001FDBC(s32, s32, f32, f32, f32, s32);
-extern Data0AC94 *func_80026690(s32);
-extern void func_8000AC20(void);
+extern Obj0AC94 *spawnEffectObject(s32, s32, f32, f32, f32, s32);
+extern Data0AC94 *allocChunkData(s32);
+extern void tickSpawnDrop(void);
 
-void func_8000AC94(Vec3 *arg0, f32 arg1, s16 arg2) {
-    Obj0AC94 *obj = func_8001FDBC(0x2112, 0x1F00002B, 0.0f, 0.0f, 0.0f, 0);
-    if (obj != NULL) {
-        Data0AC94 *d;
-        obj->pos.x = arg0->x;
-        obj->pos.y = arg0->y;
-        obj->pos.z = arg0->z;
-        obj->sy = 0.1f;
-        obj->sx = 0.1f;
-        d = func_80026690(sizeof(Data0AC94));
-        obj->data = d;
-        d->u0 = arg2;
-        d->u4 = arg1;
-        obj->fn = func_8000AC20;
+/* Spawns an effect object at origin (scaled 0.1) that carries an sfx id and a level, and updates it with tickSpawnDrop each frame. */ void func_8000AC94(Vec3 *origin, f32 level, s16 sfxId) {
+    Obj0AC94 *emitter = spawnEffectObject(0x2112, 0x1F00002B, 0.0f, 0.0f, 0.0f, 0);
+    if (emitter != NULL) {
+        Data0AC94 *emitterData;
+        emitter->pos.x = origin->x;
+        emitter->pos.y = origin->y;
+        emitter->pos.z = origin->z;
+        emitter->sy = 0.1f;
+        emitter->sx = 0.1f;
+        emitterData = allocChunkData(sizeof(Data0AC94));
+        emitter->data = emitterData;
+        emitterData->u0 = sfxId;
+        emitterData->u4 = level;
+        emitter->fn = tickSpawnDrop;
     }
 }
 

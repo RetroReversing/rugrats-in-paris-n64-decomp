@@ -33,91 +33,94 @@ typedef struct {
     Track tracks[8];
 } Entity;
 
-f32 func_8004B770(f32);
-f32 func_8004C250(f32);
-void func_80022B40(Mtx *, Vec3 *, Vec3 *);
-void readRom(void *, Mtx *);
-extern f32 D_800C0110;
+f32 sinRad(f32);
+f32 cosRad(f32);
+void transformPointByMtx(Mtx *, Vec3 *, Vec3 *);
+void buildEntityRotationMatrix(void *, Mtx *);
+extern f32 gTimeStep;
 
-void func_80019F00(Entity *arg0) {
-    Mtx sp10;
-    Vec3 sp50;
-    Vec3 sp60;
+/* Applies the entity's eight motion tracks for this frame (rotation, velocity and
+ * offsets), then clears each track's type so it runs once. Flag 1 means the value is
+ * absolute rather than scaled by gTimeStep. */
+void func_80019F00(Entity *entity) {
+    Mtx mtx;
+    Vec3 localOffset;
+    Vec3 worldDelta;
     s32 i;
-    Track *t;
+    Track *track;
 
-    for (i = 0, t = arg0->tracks; i < 8; i++, t++) {
-        switch (t->type) {
+    for (i = 0, track = entity->tracks; i < 8; i++, track++) {
+        switch (track->type) {
         case 1:
-            if (t->flags & 1) {
-                arg0->rot.x += t->val;
+            if (track->flags & 1) {
+                entity->rot.x += track->val;
             } else {
-                arg0->rot.x += t->val * D_800C0110;
+                entity->rot.x += track->val * gTimeStep;
             }
             break;
         case 2:
-            if (t->flags & 1) {
-                arg0->rot.y += t->val;
+            if (track->flags & 1) {
+                entity->rot.y += track->val;
             } else {
-                arg0->rot.y += t->val * D_800C0110;
+                entity->rot.y += track->val * gTimeStep;
             }
             break;
         case 3:
-            if (t->flags & 1) {
-                arg0->rot.z += t->val;
+            if (track->flags & 1) {
+                entity->rot.z += track->val;
             } else {
-                arg0->rot.z += t->val * D_800C0110;
+                entity->rot.z += track->val * gTimeStep;
             }
             break;
         case 4:
-            if (t->flags & 1) {
-                if (t->flags & 0x10000) {
-                    arg0->vel.x += t->val * func_8004C250(arg0->yaw);
-                    arg0->vel.z += t->val * func_8004B770(arg0->yaw);
+            if (track->flags & 1) {
+                if (track->flags & 0x10000) {
+                    entity->vel.x += track->val * cosRad(entity->yaw);
+                    entity->vel.z += track->val * sinRad(entity->yaw);
                 } else {
-                    arg0->vel.x += t->val * func_8004C250(t->angle);
-                    arg0->vel.z += t->val * func_8004B770(t->angle);
+                    entity->vel.x += track->val * cosRad(track->angle);
+                    entity->vel.z += track->val * sinRad(track->angle);
                 }
             } else {
-                if (t->flags & 0x10000) {
-                    arg0->vel.x += t->val * func_8004C250(arg0->yaw) * D_800C0110;
-                    arg0->vel.z += t->val * func_8004B770(arg0->yaw) * D_800C0110;
+                if (track->flags & 0x10000) {
+                    entity->vel.x += track->val * cosRad(entity->yaw) * gTimeStep;
+                    entity->vel.z += track->val * sinRad(entity->yaw) * gTimeStep;
                 } else {
-                    arg0->vel.x += t->val * func_8004C250(t->angle) * D_800C0110;
-                    arg0->vel.z += t->val * func_8004B770(t->angle) * D_800C0110;
+                    entity->vel.x += track->val * cosRad(track->angle) * gTimeStep;
+                    entity->vel.z += track->val * sinRad(track->angle) * gTimeStep;
                 }
             }
             break;
         case 5:
-            sp50.x = 0.0f;
-            sp50.y = 0.0f;
-            if (t->flags & 1) {
-                sp50.z = t->val;
+            localOffset.x = 0.0f;
+            localOffset.y = 0.0f;
+            if (track->flags & 1) {
+                localOffset.z = track->val;
             } else {
-                sp50.z = t->val * D_800C0110;
+                localOffset.z = track->val * gTimeStep;
             }
-            if (t->flags & 0x100000) {
-                sp10 = arg0->obj->mat;
-                sp10.m[3][0] = 0.0f;
-                sp10.m[3][1] = 0.0f;
-                sp10.m[3][2] = 0.0f;
+            if (track->flags & 0x100000) {
+                mtx = entity->obj->mat;
+                mtx.m[3][0] = 0.0f;
+                mtx.m[3][1] = 0.0f;
+                mtx.m[3][2] = 0.0f;
             } else {
-                readRom(&t->unkC, &sp10);
+                buildEntityRotationMatrix(&track->unkC, &mtx);
             }
-            func_80022B40(&sp10, &sp50, &sp60);
-            arg0->vel.x += sp60.x;
-            arg0->vel.y += sp60.y;
-            arg0->vel.z += sp60.z;
+            transformPointByMtx(&mtx, &localOffset, &worldDelta);
+            entity->vel.x += worldDelta.x;
+            entity->vel.y += worldDelta.y;
+            entity->vel.z += worldDelta.z;
             break;
         case 6:
-            if (t->flags & 1) {
-                arg0->vel.y += t->val;
+            if (track->flags & 1) {
+                entity->vel.y += track->val;
             } else {
-                arg0->vel.y += t->val * D_800C0110;
+                entity->vel.y += track->val * gTimeStep;
             }
             break;
         }
-        t->type = 0;
+        track->type = 0;
     }
 }
 

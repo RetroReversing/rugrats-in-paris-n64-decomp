@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(s32, s32, s32);               /* extern */
-extern M2C_UNK D_8005A7D8;
+M2C_UNK startSfxCueDiscard(s32, s32, s32);               /* extern */
+extern M2C_UNK gSfxCueTable;
 
-void func_8000A810(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-    u16 temp_a2;
-    s32 temp;
+/* Looks up the sound cue for bank, group and slot in gSfxCueTable (a 3-D table of 32-bit entries) and starts it via startSfxCueDiscard. */ void func_8000A810(s32 bank, s32 group, s32 slot) {
+    s32 groupCopy;
+    u16 slotIndex;
+    s32 groupIndex;
 
-    temp = arg1 & 0xFFFF;
-    temp_a1 = temp;
-    temp_a2 = arg2;
-    func_8000B528(*((M2C_UNK *)((s8 *)&D_8005A7D8 + (((temp_a1 * 0x12) + ((arg0 & 0xFFFF) * 3) + temp_a2) * 4))), temp_a1, temp_a2);
+    groupIndex = group & 0xFFFF;
+    groupCopy = groupIndex;
+    slotIndex = slot;
+    startSfxCueDiscard(*((M2C_UNK *)((s8 *)&gSfxCueTable + (((groupCopy * 0x12) + ((bank & 0xFFFF) * 3) + slotIndex) * 4))), groupCopy, slotIndex);
 }
 

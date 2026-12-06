@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80239430 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800369D0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -19,13 +19,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osWritebackDCache(void *, M2C_UNK);             /* extern */
 
-void func_80039600(void *arg0, s32 arg1) {
-    void *temp_a0;
+/* Copies the four 16-bit values at base into the slot at base + slotIndex * 2 and writes that block back to memory. */ void func_80039600(void *base, s32 slotIndex) {
+    void *slot;
 
-    temp_a0 = (char *)((arg1 * 2)); temp_a0 += (s32)(arg0);
-    M2C_FIELD(temp_a0, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-    M2C_FIELD(temp_a0, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
-    M2C_FIELD(temp_a0, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
-    M2C_FIELD(temp_a0, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
-    osWritebackDCache(temp_a0, 8);
+    slot = (char *)((slotIndex * 2)); slot += (s32)(base);
+    M2C_FIELD(slot, u16 *, 0) = (u16) M2C_FIELD(base, u16 *, 0);
+    M2C_FIELD(slot, u16 *, 2) = (u16) M2C_FIELD(base, u16 *, 2);
+    M2C_FIELD(slot, u16 *, 4) = (u16) M2C_FIELD(base, u16 *, 4);
+    M2C_FIELD(slot, u16 *, 6) = (u16) M2C_FIELD(base, u16 *, 6);
+    osWritebackDCache(slot, 8);
 }

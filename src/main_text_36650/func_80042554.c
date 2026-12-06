@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802418E4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003BC24 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,24 +17,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80060E64;
+extern M2C_UNK gSinTable;
 
-s16 func_80042554(s32 arg0) {
-    s32 var_v0;
-    u32 temp_v1;
+/* Returns sin of a 12-bit angle (4096 steps per turn) in fixed point, read from a quarter-wave table in gSinTable. */ s16 func_80042554(s32 angle) {
+    s32 tableIndex;
+    u32 quarterAngle;
 
-    temp_v1 = arg0 & 0xFFF;
-    if (temp_v1 < 0x400U) {
-        return *((s16 *)((s8 *)&D_80060E64 + (temp_v1 * 2)));
+    quarterAngle = angle & 0xFFF;
+    if (quarterAngle < 0x400U) {
+        return *((s16 *)((s8 *)&gSinTable + (quarterAngle * 2)));
     }
-    if (temp_v1 < 0x800U) {
-        return *((s16 *)((s8 *)&D_80060E64 + ((~arg0 & 0x3FF) * 2)));
+    if (quarterAngle < 0x800U) {
+        return *((s16 *)((s8 *)&gSinTable + ((~angle & 0x3FF) * 2)));
     }
-    if (temp_v1 >= 0xC00U) {
-        var_v0 = ~arg0 & 0x3FF;
+    if (quarterAngle >= 0xC00U) {
+        tableIndex = ~angle & 0x3FF;
     } else {
-        var_v0 = arg0 & 0x3FF;
+        tableIndex = angle & 0x3FF;
     }
-    return (s16) ((s32) *((u16 *)((s8 *)&D_80060E64 + (var_v0 * 2))) * -1);
+    return (s16) ((s32) *((u16 *)((s8 *)&gSinTable + (tableIndex * 2))) * -1);
 }
 

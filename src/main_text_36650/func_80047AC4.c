@@ -1,8 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80245504 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to seqExecArithmetic in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80043D6C(void *arg0, s32 arg1);
+s32 seqReadIndirectVar(void *arg0, s32 arg1);
 typedef struct 
 {
   s32 base;
@@ -15,15 +13,15 @@ typedef struct
   u32 w0;
   u32 w1;
 } Cmd;
-s32 func_80043D6C();
-s32 func_80043E34(void *, s32, s16);
-extern s16 D_8011F91C[];
+s32 seqReadIndirectVar();
+s32 seqWriteIndirectVar(void *, s32, s16);
+extern s16 gSeqGlobalVars[];
 static __inline__ s32 readVar(Seq *seq, u8 indirect, u8 idx)
 {
   s32 value;
   if (indirect)
   {
-    value = func_80043D6C(seq, idx & 0xFF);
+    value = seqReadIndirectVar(seq, idx & 0xFF);
   }
   else
   {
@@ -34,7 +32,7 @@ static __inline__ s32 readVar(Seq *seq, u8 indirect, u8 idx)
     }
     else
     {
-      value = D_8011F91C[idx];
+      value = gSeqGlobalVars[idx];
     }
   }
   return value;
@@ -43,7 +41,7 @@ static __inline__ void writeVar(Seq *seq, u8 indirect, u8 idx, s16 v)
 {
   if (indirect)
   {
-    func_80043E34(seq, idx & 0xFF, v);
+    seqWriteIndirectVar(seq, idx & 0xFF, v);
   }
   else
   {
@@ -54,11 +52,11 @@ static __inline__ void writeVar(Seq *seq, u8 indirect, u8 idx, s16 v)
     }
     else
     {
-      D_8011F91C[idx] = v;
+      gSeqGlobalVars[idx] = v;
     }
   }
 }
-/* Sequence VM arithmetic op (add/sub/mul/div; op 4 = add immediate): reads two operands, clamps the result to s16 and stores it in the destination variable. */
+/* Sequence VM arithmetic op (add, sub, mul, div; op 4 adds an immediate): reads two operands, clamps the result to s16 and stores it in the destination variable. */
 s32 func_80047AC4(Seq *seq, Cmd *cmd, u8 op)
 {
   s32 lhs;
@@ -93,18 +91,19 @@ s32 func_80047AC4(Seq *seq, Cmd *cmd, u8 op)
       break;
   }
   {
-    u32 dstIndirect = cmd->w0 >> 8;
-    u32 dstIdx = cmd->w0 >> 16;
-    s16 v;
+    u32 dstIsIndirect = cmd->w0 >> 8;
+    u32 dstIndex = cmd->w0 >> 16;
+    s16 clamped;
   if (result >= -0x8000)
   {
-    v = 0x7FFF;
+    clamped = 0x7FFF;
     if (result <= 0x7FFF)
-      v = result;
+      clamped = result;
   }
   else
-    v = -0x8000;
-    writeVar(seq, dstIndirect, dstIdx, v);
+    clamped = -0x8000;
+    writeVar(seq, dstIsIndirect, dstIndex, clamped);
   }
   return 0;
 }
+

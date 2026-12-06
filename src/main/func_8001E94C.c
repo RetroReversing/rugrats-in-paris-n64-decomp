@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001E94C(void *arg0, void **arg1) {
-    void *temp_v1;
-    void *temp_v1_2;
+/* Reads three 32-bit values from *cursor into vec at offsets 0x14, 0x18 and 0x1C as floats, and advances the cursor past them. */ s32 func_8001E94C(void *vec, void **cursor) {
+    void *cur;
+    void *next;
 
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(*arg1, f32 *, 0);
-    temp_v1 = *arg1;
-    *arg1 = temp_v1 + 4;
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(temp_v1, f32 *, 4);
-    temp_v1_2 = *arg1;
-    *arg1 = temp_v1_2 + 4;
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(temp_v1_2, f32 *, 4);
-    *arg1 += 4;
+    M2C_FIELD(vec, f32 *, 0x14) = (f32) M2C_FIELD(*cursor, f32 *, 0);
+    cur = *cursor;
+    *cursor = cur + 4;
+    M2C_FIELD(vec, f32 *, 0x18) = (f32) M2C_FIELD(cur, f32 *, 4);
+    next = *cursor;
+    *cursor = next + 4;
+    M2C_FIELD(vec, f32 *, 0x1C) = (f32) M2C_FIELD(next, f32 *, 4);
+    *cursor += 4;
     return 0;
 }
 

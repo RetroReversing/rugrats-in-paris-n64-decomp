@@ -1,53 +1,53 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-s32 func_8000A758();
-s32 func_8000A7B4();
-s32 func_8000A810();
-s32 func_8000A868();
-s32 func_8000B528();
-s32 func_8001D8E8();
-s32 func_80024C8C();
-s32 func_80024E0C();
+s32 startSfxCueFromTable();
+s32 startSfxCueFromSecondTable();
+s32 playSfxTableCue();
+s32 startCharBlink();
+s32 startSfxCueDiscard();
+s32 loadSfxBank();
+s32 startSfxCue();
+s32 startSfxCueAlt();
 void *func_80123634();
-extern s16 D_8011F6A0;
-extern u16 D_8011F7F4[];
+extern s16 gSfxSlotIndex;
+extern u16 gSelectedSfxSlot[];
 extern u8 gSfxVariant;
 
-void func_8001A7E0(void) {
-    s32 sp10;
-    s32 sp14;
-    void *temp_s1;
+/* Restarts the character's sound cues: stops and replays the slot sounds, then plays the variant-specific sound for the current state. */ void func_8001A7E0(void) {
+    s32 sfxVolume;
+    s32 sfxPan;
+    void *obj;
 
-    temp_s1 = func_80123634();
-    func_8000A810(D_8011F7F4[0], 0, 1);
-    if (D_8011F6A0 >= 0) {
-        func_8000A810(D_8011F7F4[D_8011F6A0 + 9], 0, 1);
+    obj = func_80123634();
+    playSfxTableCue(gSelectedSfxSlot[0], 0, 1);
+    if (gSfxSlotIndex >= 0) {
+        playSfxTableCue(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
     }
-    func_8000B528(0xBA);
-    func_8000B528(*(s32 *)((s8 *)temp_s1 + 4));
+    startSfxCueDiscard(0xBA);
+    startSfxCueDiscard(*(s32 *)((s8 *)obj + 4));
     if ((u32)(gSfxVariant - 5) >= 2U) {
-        func_8000B528(0xB6);
+        startSfxCueDiscard(0xB6);
     } else {
-        func_8000B528(0x8B);
+        startSfxCueDiscard(0x8B);
     }
-    func_8000A758(D_8011F7F4[0], 0, 1);
-    func_8000A7B4(D_8011F7F4[0], 0, 1);
-    if (D_8011F6A0 >= 0) {
-        func_8000A758(D_8011F7F4[D_8011F6A0 + 9], 0, 1);
-        func_8000A7B4(D_8011F7F4[D_8011F6A0 + 9], 0, 1);
+    startSfxCueFromTable(gSelectedSfxSlot[0], 0, 1);
+    startSfxCueFromSecondTable(gSelectedSfxSlot[0], 0, 1);
+    if (gSfxSlotIndex >= 0) {
+        startSfxCueFromTable(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
+        startSfxCueFromSecondTable(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
     }
-    func_80024C8C(0xB9, &sp10, &sp14);
-    func_80024E0C(*(s32 *)((s8 *)temp_s1 + 8), &sp10, &sp14);
+    startSfxCue(0xB9, &sfxVolume, &sfxPan);
+    startSfxCueAlt(*(s32 *)((s8 *)obj + 8), &sfxVolume, &sfxPan);
     if ((u32)(gSfxVariant - 5) >= 2U) {
-        func_80024E0C(0xB5, &sp10, &sp14);
+        startSfxCueAlt(0xB5, &sfxVolume, &sfxPan);
     } else {
-        func_80024C8C(0x8A, &sp10, &sp14);
+        startSfxCue(0x8A, &sfxVolume, &sfxPan);
     }
-    func_8000A868(D_8011F7F4[0], 0, 1);
-    func_8001D8E8(D_8011F7F4[0]);
-    if (D_8011F6A0 >= 0) {
-        func_8000A868(D_8011F7F4[D_8011F6A0 + 9], 0, 1);
-        func_8001D8E8(D_8011F7F4[D_8011F6A0 + 9]);
+    startCharBlink(gSelectedSfxSlot[0], 0, 1);
+    loadSfxBank(gSelectedSfxSlot[0]);
+    if (gSfxSlotIndex >= 0) {
+        startCharBlink(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
+        loadSfxBank(gSelectedSfxSlot[gSfxSlotIndex + 9]);
     }
 }
 

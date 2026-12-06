@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003E754(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
-extern s32 D_800C01D0;
+M2C_UNK setSoundChannelMode(M2C_UNK, M2C_UNK, s32, M2C_UNK); /* extern */
+extern s32 gLoopSoundPlayerId;
 
-void func_8001DC10(void) {
-    func_8003E754(0, 0x3E8, D_800C01D0, 1);
-    D_800C01D0 = -1;
+/* Fades out the looping sound on channel 0 over 1000 ticks and clears the stored player id. */ void func_8001DC10(void) {
+    setSoundChannelMode(0, 0x3E8, gLoopSoundPlayerId, 1);
+    gLoopSoundPlayerId = -1;
 }

@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_8011BE60;
+extern M2C_UNK *gFreeLightList;
 
-M2C_UNK *func_80020D04(void) {
-    M2C_UNK *ret;
-    ret = D_8011BE60;
-    if (D_8011BE60 != NULL)
+/* Pops a node off the free light list (its first word links to the next free node) and returns it, or NULL if the list is empty. */ M2C_UNK *func_80020D04(void) {
+    M2C_UNK *node;
+    node = gFreeLightList;
+    if (gFreeLightList != NULL)
     {
-        ret = D_8011BE60;
-        D_8011BE60 = *D_8011BE60;
+        node = gFreeLightList;
+        gFreeLightList = *gFreeLightList;
     }
-    return ret;
+    return node;
 }
 

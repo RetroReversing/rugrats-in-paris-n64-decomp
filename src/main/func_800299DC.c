@@ -18,51 +18,51 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800247D0();
-u32 *func_80024844();
-s32 func_8005385C();
+s32 addResourceRequest();
+u32 *getChainLinkValue();
+s32 parseDecimalInt();
 extern char D_80085818[];
 extern char D_800C05F0[];
 
-s32 func_800299DC(s32 arg0, void *arg1, s32 *arg2) {
-    s32 *var_a0;
-    s32 var_s0;
-    u32 *temp_v0;
-    u32 temp_t0;
-    u32 var_a2;
-    u32 var_v1;
-    void *var_a1;
-    s32 add_4;
+/* Resource handler for type 0x62: parses the request's file index, queues a load if one is given, then converts each table entry's 64-byte-unit offsets into pointers and clears the request's pending flag. */ s32 func_800299DC(s32 dest, void *request, s32 *outTable) {
+    s32 *item;
+    s32 fileIndex;
+    u32 *table;
+    u32 count;
+    u32 entryIndex;
+    u32 itemIndex;
+    void *entry;
+    s32 unusedAdd;
     s32 pad[4];
 
-    var_s0 = 0;
-    if (M2C_FIELD(arg1, u8 *, 8) != 0) {
-        var_s0 = func_8005385C(arg1 + 8);
-        func_800247D0(D_800C05F0, var_s0, arg0);
+    fileIndex = 0;
+    if (M2C_FIELD(request, u8 *, 8) != 0) {
+        fileIndex = parseDecimalInt(request + 8);
+        addResourceRequest(D_800C05F0, fileIndex, dest);
     }
-    temp_v0 = func_80024844(D_80085818, var_s0);
-    temp_t0 = *temp_v0;
-    var_a1 = arg0 + 4;
-    var_a2 = 0;
-    { s8 *base = (s8 *)temp_v0 + 4;
-    var_v1 = (temp_t0 * 8); var_a0 = var_a1 + var_v1;
-    if (temp_t0 != 0) {
+    table = getChainLinkValue(D_80085818, fileIndex);
+    count = *table;
+    entry = dest + 4;
+    entryIndex = 0;
+    { s8 *base = (s8 *)table + 4;
+    itemIndex = (count * 8); item = entry + itemIndex;
+    if (count != 0) {
         do {
-            var_v1 = 0;
-            M2C_FIELD(var_a1, s32 **, 4) = var_a0;
-            if (M2C_FIELD(var_a1, u32 *, 0) != 0) {
+            itemIndex = 0;
+            M2C_FIELD(entry, s32 **, 4) = item;
+            if (M2C_FIELD(entry, u32 *, 0) != 0) {
                 do {
-                    *var_a0 = (s32) (base + (*var_a0 << 6));
-                    var_v1 += 1;
-                    var_a0 += 1;
-                } while (var_v1 < (u32) M2C_FIELD(var_a1, u32 *, 0));
+                    *item = (s32) (base + (*item << 6));
+                    itemIndex += 1;
+                    item += 1;
+                } while (itemIndex < (u32) M2C_FIELD(entry, u32 *, 0));
             }
-            var_a2 += 1;
-            var_a1 += 8;
-        } while (var_a2 < temp_t0);
+            entryIndex += 1;
+            entry += 8;
+        } while (entryIndex < count);
     }
-    M2C_FIELD(arg1, u16 *, 2) &= 0xFFFE;
-    *arg2 = arg0;
+    M2C_FIELD(request, u16 *, 2) &= 0xFFFE;
+    *outTable = dest;
     return 1;
 }
 }

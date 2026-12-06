@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002854C(M2C_UNK *, s32, s32, s32);    /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32, s32, s32);    /* extern */
 extern M2C_UNK D_8006649C;
 
-void func_80027650(void *arg0) {
-    s32 temp_a1;
-    s32 temp_a3;
+/* Debug-prints a heap block's start address, end address and size. */ void func_80027650(void *block) {
+    s32 start;
+    s32 size;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    temp_a3 = M2C_FIELD(arg0, s32 *, 8);
-    func_8002854C(&D_8006649C, temp_a1, (temp_a1 + temp_a3) - 1, temp_a3);
+    start = M2C_FIELD(block, s32 *, 4);
+    size = M2C_FIELD(block, s32 *, 8);
+    debugPrintf(&D_8006649C, start, (start + size) - 1, size);
 }

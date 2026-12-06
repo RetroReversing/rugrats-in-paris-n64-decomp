@@ -1,32 +1,32 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-s8 *func_8000D6D4(s8 *arg0, s32 arg1, s32 arg2) {
-    s32 tmp;
+/* Writes value as decimal text at buf (with a leading '-' if negative), padded with zeros to minDigits. NUL-terminates and returns a pointer to the terminator. */ s8 *func_8000D6D4(s8 *buf, s32 value, s32 minDigits) {
+    s32 quotient;
     s32 digits = 0;
-    s8 *end;
+    s8 *terminator;
 
-    if (arg1 < 0) {
-        *arg0++ = '-';
-        arg1 = -arg1;
+    if (value < 0) {
+        *buf++ = '-';
+        value = -value;
     }
-    tmp = arg1;
+    quotient = value;
     do {
-        tmp /= 10;
+        quotient /= 10;
         digits++;
-    } while (tmp != 0);
-    if (digits < arg2) {
-        digits = arg2;
+    } while (quotient != 0);
+    if (digits < minDigits) {
+        digits = minDigits;
     }
-    arg0 += digits;
-    *arg0 = 0;
-    end = arg0;
+    buf += digits;
+    *buf = 0;
+    terminator = buf;
     do {
-        tmp = arg1 / 10;
-        arg0--;
+        quotient = value / 10;
+        buf--;
         digits--;
-        *arg0 = (arg1 - tmp * 10) + '0';
-        arg1 = tmp;
+        *buf = (value - quotient * 10) + '0';
+        value = quotient;
     } while (digits > 0);
-    return end;
+    return terminator;
 }
 

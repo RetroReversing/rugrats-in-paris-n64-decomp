@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80276608 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076190 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -27,7 +27,7 @@ s32 __osProbeTLB(s32);
 
 /* Converts a virtual address to physical. KSEG0 and KSEG1 (0x80000000-0xBFFFFFFF) are
  * unmapped and just lose their top bits; anything else goes through the TLB lookup. */
-s32 func_8004B700(s32 vaddr)
+/* Converts a virtual address to physical. KSEG0 and KSEG1 are unmapped and just lose their top bits; anything else goes through the TLB lookup. */ s32 func_8004B700(s32 vaddr)
 {
   if ((u32) (vaddr - 0x80000000) > 0x1FFFFFFFU)
   {

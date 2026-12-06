@@ -13,63 +13,63 @@ typedef struct {
     s32 *cmds;
 } Model;
 
-u32 func_8002D800(void *, s32, s8 *, s32 **);
-u8 *func_8002D87C(s32 *, s32);
-u8 *func_8002D8D0(s32 *, s32);
-extern DrawEntry D_80060720[];
-extern s32 D_80066EDC;
+u32 findMeshPolyOfType(void *, s32, s8 *, s32 **);
+u8 *readFrameTableEntry(s32 *, s32);
+u8 *readTextureTableEntry(s32 *, s32);
+extern DrawEntry gDrawCmdTable[];
+extern s32 gRenderModeIndex;
 
-void func_8002D590(s32 arg0, Model *arg1, s8 *arg2, Gfx **arg3, s32 arg4, s32 arg5) {
-    s32 *sp10;
-    u32 i;
-    u32 start;
-    s32 type;
-    DrawEntry *ent;
-    u8 *mat;
-    u8 *tex;
-    u8 *curTex;
-    Gfx *g;
+/* Draws the model commands whose type matches passFlags into the display list: all at once for pass 0, otherwise batched by material and texture. Marks each drawn command in drawn. */ void func_8002D590(s32 passFlags, Model *model, s8 *drawn, Gfx **gfxPtr, s32 matCtx, s32 texCtx) {
+    s32 *cmd;
+    u32 cmdIndex;
+    u32 firstIndex;
+    s32 cmdType;
+    DrawEntry *entry;
+    u8 *material;
+    u8 *texture;
+    u8 *lastTexture;
+    Gfx *gfx;
 
-    curTex = NULL;
-    if (!(arg0 & 2)) {
-        sp10 = arg1->cmds;
-        for (i = 0; i < arg1->count; i++) {
-            type = *sp10;
-            ent = &D_80060720[type & 7];
-            if ((type & 6) == arg0) {
-                ent->fn(arg1, sp10, arg3, NULL);
-                arg2[i] = 1;
+    lastTexture = NULL;
+    if (!(passFlags & 2)) {
+        cmd = model->cmds;
+        for (cmdIndex = 0; cmdIndex < model->count; cmdIndex++) {
+            cmdType = *cmd;
+            entry = &gDrawCmdTable[cmdType & 7];
+            if ((cmdType & 6) == passFlags) {
+                entry->fn(model, cmd, gfxPtr, NULL);
+                drawn[cmdIndex] = 1;
             }
-            sp10 = (s32 *)((u8 *)sp10 + ent->size);
+            cmd = (s32 *)((u8 *)cmd + entry->size);
         }
     } else {
-        while ((start = func_8002D800(arg1, arg0, arg2, &sp10)) != -1U) {
-            mat = func_8002D87C(sp10, arg4);
-            g = *arg3;
-            *arg3 = g + 1;
-            g->w0 = 0xDE000000;
-            g->w1 = *(u32 *)(mat + 0x10) - 0x80000000;
-            for (i = start; i < arg1->count; i++) {
-                type = *sp10;
-                ent = &D_80060720[type & 7];
-                if (((type & 6) == arg0) & (func_8002D87C(sp10, arg4) == mat)) {
-                    tex = func_8002D8D0(sp10, arg5);
-                    if (tex != curTex) {
-                        Gfx *g2 = *arg3;
-                        curTex = tex;
-                        *arg3 = g2 + 1;
-                        g2->w0 = 0xDE000000;
-                        g2->w1 = *(u32 *)(curTex + 0xC) - 0x80000000;
-                        if (**(u16 **)(curTex + 8) & 1) {
-                            D_80066EDC = 0;
+        while ((firstIndex = findMeshPolyOfType(model, passFlags, drawn, &cmd)) != -1U) {
+            material = readFrameTableEntry(cmd, matCtx);
+            gfx = *gfxPtr;
+            *gfxPtr = gfx + 1;
+            gfx->w0 = 0xDE000000;
+            gfx->w1 = *(u32 *)(material + 0x10) - 0x80000000;
+            for (cmdIndex = firstIndex; cmdIndex < model->count; cmdIndex++) {
+                cmdType = *cmd;
+                entry = &gDrawCmdTable[cmdType & 7];
+                if (((cmdType & 6) == passFlags) & (readFrameTableEntry(cmd, matCtx) == material)) {
+                    texture = readTextureTableEntry(cmd, texCtx);
+                    if (texture != lastTexture) {
+                        Gfx *texGfx = *gfxPtr;
+                        lastTexture = texture;
+                        *gfxPtr = texGfx + 1;
+                        texGfx->w0 = 0xDE000000;
+                        texGfx->w1 = *(u32 *)(lastTexture + 0xC) - 0x80000000;
+                        if (**(u16 **)(lastTexture + 8) & 1) {
+                            gRenderModeIndex = 0;
                         } else {
-                            D_80066EDC = 1;
+                            gRenderModeIndex = 1;
                         }
                     }
-                    ent->fn(arg1, sp10, arg3, mat);
-                    arg2[i] = 1;
+                    entry->fn(model, cmd, gfxPtr, material);
+                    drawn[cmdIndex] = 1;
                 }
-                sp10 = (s32 *)((u8 *)sp10 + ent->size);
+                cmd = (s32 *)((u8 *)cmd + entry->size);
             }
         }
     }

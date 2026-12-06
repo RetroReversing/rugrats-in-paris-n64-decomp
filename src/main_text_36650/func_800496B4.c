@@ -1,43 +1,41 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80235394 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80032934 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to voiceSetParamForHandle in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern void func_80038FC4(void);
-extern void func_8003900C(void);
-extern s32 func_800458A8(s32);
-extern void func_80042970(u8, u8, u8, u8);
-extern u8 D_80060E50;
-extern s32 D_8011BF28, D_8011BF3C, D_8011BF78;
-extern u8 D_8011BF63, D_8011BF6D;
+extern void workerLockAcquire(void);
+extern void workerLockRelease(void);
+extern s32 soundResolveHandle(s32);
+extern void voiceStoreParam(u8, u8, u8, u8);
+extern u8 gAudioReady;
+extern s32 gVoiceNextHandle, gVoiceFlags, gVoiceHandle;
+extern u8 gVoiceParamMain, gVoiceParamAlt;
 
-s32 func_800496B4(s32 arg0, s32 arg1) {
-    register s32 index;
-    s32 offset, handle, result, end, parameter;
-    handle = arg0;
-    result = -1;
-    parameter = arg1;
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        handle = func_800458A8(handle);
-        if (handle == result) goto unlock;
-        end = -1;
+/* Stores a parameter on each voice in the chain that starts at a sound handle, under the audio worker lock; returns 0 if any voice matched, otherwise -1. */
+s32 func_800496B4(s32 soundHandle, s32 paramValue) {
+    register s32 voiceIndex;
+    s32 voiceOffset, handle, found, stopHandle, paramCopy;
+
+    handle = soundHandle;
+    found = -1;
+    paramCopy = paramValue;
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        handle = soundResolveHandle(handle);
+        if (handle == found) goto unlock;
+        stopHandle = -1;
 again:        {
-            index = handle & 0xFF;
-            offset = index * 0x1A0;
-            if (*(s32 *)((s8 *)&D_8011BF78 + offset) != handle) goto unlock;
-            if (*(s32 *)((s8 *)&D_8011BF3C + offset) & 2) {
-                do { func_80042970(0x5B, index, *(&D_8011BF6D + offset), parameter); } while (0);
+            voiceIndex = handle & 0xFF;
+            voiceOffset = voiceIndex * 0x1A0;
+            if (*(s32 *)((s8 *)&gVoiceHandle + voiceOffset) != handle) goto unlock;
+            if (*(s32 *)((s8 *)&gVoiceFlags + voiceOffset) & 2) {
+                do { voiceStoreParam(0x5B, voiceIndex, *(&gVoiceParamAlt + voiceOffset), paramCopy); } while (0);
             } else {
-                func_80042970(0x5B, index, *(&D_8011BF63 + index * 0x1A0), parameter);
+                voiceStoreParam(0x5B, voiceIndex, *(&gVoiceParamMain + voiceIndex * 0x1A0), paramCopy);
             }
-            handle = *(s32 *)((s8 *)&D_8011BF28 + index * 0x1A0);
-            result = 0;
-            if (handle != end) goto again;
+            handle = *(s32 *)((s8 *)&gVoiceNextHandle + voiceIndex * 0x1A0);
+            found = 0;
+            if (handle != stopHandle) goto again;
         }
 unlock:
-        func_8003900C();
+        workerLockRelease();
     }
-    return result;
+    return found;
 }
-

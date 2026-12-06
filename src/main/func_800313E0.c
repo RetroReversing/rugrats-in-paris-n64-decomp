@@ -1,18 +1,18 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void func_800313E0(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *src_base;
-    u8 *dst_base;
-    s32 w2;
+/* Packs 8-bit pixel pairs into 4-bit nibbles in place, row by row, halving each row's width. */ void func_800313E0(u8 *pixels, s32 width, s32 height) {
+    u8 *srcBase;
+    u8 *dstBase;
+    s32 packedWidth;
     s32 y, x;
 
-    w2 = (arg1 + 1) >> 1;
-    src_base = arg0;
-    dst_base = arg0;
-    for (y = 0; y < arg2; y++) {
-        u8 *src = src_base + y * arg1;
-        u8 *dst = dst_base + y * w2;
-        for (x = 0; x < w2; x++) {
+    packedWidth = (width + 1) >> 1;
+    srcBase = pixels;
+    dstBase = pixels;
+    for (y = 0; y < height; y++) {
+        u8 *src = srcBase + y * width;
+        u8 *dst = dstBase + y * packedWidth;
+        for (x = 0; x < packedWidth; x++) {
             *dst++ = src[1] | (src[0] << 4);
             src += 2;
         }

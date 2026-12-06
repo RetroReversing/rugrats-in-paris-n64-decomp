@@ -1,26 +1,24 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* Partial candidate from function #1284195221540 in project #299; rechecked locally. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 osPfsFreeBlocks(void *, s32 *); /* matched callee */
-s32 osPfsFileState();
+s32 osPfsFileState(void *pfs, s32 fileNo, s32 state);
+s32 osPfsFreeBlocks(void *pfs, s32 *freeBlocks);
 
-void func_800289E8(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    char *var_s2;
-    s32 var_s0;
-    s32 var_s1;
+/* Reads the state of all 16 controller pak file slots into fileStates, and clears freeBlocks on error. */
+void func_800289E8(void *pfs, s32 stateBuf, s32 *fileStates, s32 *freeBlocks) {
+    char *outp;
+    s32 fileNo;
+    s32 stateAddr;
 
-    var_s0 = 0;
-    var_s2 = arg2;
-    var_s1 = arg1;
+    fileNo = 0;
+    outp = (char *)fileStates;
+    stateAddr = stateBuf;
     do {
-        *(s32 *)var_s2 = osPfsFileState(arg0, var_s0, var_s1);
-        var_s2 += 4;
-        var_s0 += 1;
-        var_s1 += 0x20;
-    } while (var_s0 < 0x10);
-    if (osPfsFreeBlocks(arg0, arg3) != 0) {
-        *arg3 = 0;
+        *(s32 *)outp = osPfsFileState(pfs, fileNo, stateAddr);
+        outp += 4;
+        fileNo += 1;
+        stateAddr += 0x20;
+    } while (fileNo < 0x10);
+    if (osPfsFreeBlocks(pfs, freeBlocks) != 0) {
+        *freeBlocks = 0;
     }
 }
-

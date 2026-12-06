@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_800823F0 in Supercross (matched), with its names changed by decompdecomp */
 /* identical to func_8008D390 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
@@ -18,10 +18,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056020();
-extern s32 D_800BE910;
+s32 returnZeroCallback56020();
+extern s32 gMathErrno;
 
-f64 func_80055700(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
+/* libm error handler: calls the matherr hook, and if it does not handle the error, sets gMathErrno to ERANGE or EDOM; returns the result. */ f64 func_80055700(s32 errType, s32 arg1, s32 arg2, s32 arg3, f64 x, f64 result) {
     struct {
         s32 f10;
         s32 f14;
@@ -31,14 +31,14 @@ f64 func_80055700(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
         f64 f28;
     } __repair_frame;
 
-    __repair_frame.f10 = arg0;
+    __repair_frame.f10 = errType;
     __repair_frame.f14 = arg1;
     __repair_frame.f18 = arg2;
     __repair_frame.f1C = arg3;
-    __repair_frame.f20 = arg4;
-    __repair_frame.f28 = arg6;
-    if (func_80056020(&__repair_frame) == 0) {
-        D_800BE910 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;
+    __repair_frame.f20 = x;
+    __repair_frame.f28 = result;
+    if (returnZeroCallback56020(&__repair_frame) == 0) {
+        gMathErrno = ((u32) (errType - 3) < 2U) ? 0x22 : 0x21;
     }
     return __repair_frame.f28;
 }

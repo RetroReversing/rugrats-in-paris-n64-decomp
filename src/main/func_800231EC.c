@@ -7,39 +7,40 @@ typedef struct {
 u8 func_800230D0(Quat *);
 f64 sqrt(f64);
 
-void func_800231EC(f32 m[4][4], Quat *q) {
-    f32 tr, s;
-    f32 tmp[4];
+/* Converts the rotation in the upper 3x3 of m to a quaternion (Shepperd's method). Does
+   nothing unless func_800230D0 accepts quat. */
+void func_800231EC(f32 m[4][4], Quat *quat) {
+    f32 trace, root;
+    f32 tmpQuat[4];
     s32 i, j, k;
 
-    if (func_800230D0(q)) {
+    if (func_800230D0(quat)) {
         s32 nxt[3] = { 1, 2, 0 };
 
-        tr = m[0][0] + (m[1][1] + m[2][2]);
-        if (tr > 0.0) {
-            s = sqrt(tr + 1.0);
-            q->w = s / 2.0;
-            s = 0.5 / s;
-            q->x = (m[2][1] - m[1][2]) * s;
-            q->y = (m[0][2] - m[2][0]) * s;
-            q->z = (m[1][0] - m[0][1]) * s;
+        trace = m[0][0] + (m[1][1] + m[2][2]);
+        if (trace > 0.0) {
+            root = sqrt(trace + 1.0);
+            quat->w = root / 2.0;
+            root = 0.5 / root;
+            quat->x = (m[2][1] - m[1][2]) * root;
+            quat->y = (m[0][2] - m[2][0]) * root;
+            quat->z = (m[1][0] - m[0][1]) * root;
         } else {
             i = 0;
             if (m[1][1] > m[0][0]) i = 1;
             if (m[2][2] > m[i][i]) i = 2;
             j = nxt[i];
             k = nxt[j];
-            s = sqrt((m[i][i] - (m[j][j] + m[k][k])) + 1.0);
-            tmp[i] = s * 0.5;
-            if (s != 0.0) s = 0.5 / s;
-            tmp[3] = (m[j][k] - m[k][j]) * s;
-            tmp[j] = (m[i][j] - m[j][i]) * s;
-            tmp[k] = (m[i][k] - m[k][i]) * s;
-            q->x = tmp[0];
-            q->y = tmp[1];
-            q->z = tmp[2];
-            q->w = tmp[3];
+            root = sqrt((m[i][i] - (m[j][j] + m[k][k])) + 1.0);
+            tmpQuat[i] = root * 0.5;
+            if (root != 0.0) root = 0.5 / root;
+            tmpQuat[3] = (m[j][k] - m[k][j]) * root;
+            tmpQuat[j] = (m[i][j] - m[j][i]) * root;
+            tmpQuat[k] = (m[i][k] - m[k][i]) * root;
+            quat->x = tmpQuat[0];
+            quat->y = tmpQuat[1];
+            quat->z = tmpQuat[2];
+            quat->w = tmpQuat[3];
         }
     }
 }
-

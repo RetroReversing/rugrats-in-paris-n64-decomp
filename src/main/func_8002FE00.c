@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,24 +19,24 @@ extern f32 m2c_fbits;
 #endif
 
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
-extern u8 D_800607C0;
-extern s32 D_800BEC10;
-extern s32 D_800C00E4;
-extern s32 D_800C0128;
-extern M2C_UNK D_800C0668;
-extern s32 D_800C1E24;
-extern M2C_UNK D_800C1E40;
-extern s32 D_8011F95C;
+extern u8 gResourceCacheReady;
+extern s32 gCachedResourceList;
+extern s32 gInUseSecondaryList;
+extern s32 gPendingFreeC;
+extern M2C_UNK gResourceCacheMsgBuf;
+extern s32 gCachedSecondaryList;
+extern M2C_UNK gResourceCacheMsgQueue;
+extern s32 gPendingFreeHead;
 
-s32 func_8002FE00(void) {
-    if (D_800607C0 != 1) {
-        D_800607C0 = 1;
-        D_800BEC10 = 0;
-        D_800C0128 = 0;
-        D_800C1E24 = 0;
-        D_800C00E4 = 0;
-        D_8011F95C = 0;
-        osCreateMesgQueue(&D_800C1E40, (s32) &D_800C0668, 2);
+/* Runs once: clears the resource cache lists and creates the message queue used for resource requests. Always returns 1. */ s32 func_8002FE00(void) {
+    if (gResourceCacheReady != 1) {
+        gResourceCacheReady = 1;
+        gCachedResourceList = 0;
+        gPendingFreeC = 0;
+        gCachedSecondaryList = 0;
+        gInUseSecondaryList = 0;
+        gPendingFreeHead = 0;
+        osCreateMesgQueue(&gResourceCacheMsgQueue, (s32) &gResourceCacheMsgBuf, 2);
     }
     return 1;
 }

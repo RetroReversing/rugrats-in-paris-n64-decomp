@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802354AC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032A4C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-s32 func_8003B948(s32);                             /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+s32 markVoicesByHandle(s32);                             /* extern */
+extern u8 gAudioReady;
 
-s32 func_800497CC(s32 arg0) {
-    s32 var_s0;
+/* Marks the voices that belong to a handle while holding the audio worker lock; returns -1 if audio is not ready. */ s32 func_800497CC(s32 handle) {
+    s32 markCount;
 
-    var_s0 = -1;
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        var_s0 = func_8003B948(arg0);
-        func_8003900C();
+    markCount = -1;
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        markCount = markVoicesByHandle(handle);
+        workerLockRelease();
     }
-    return var_s0;
+    return markCount;
 }
 

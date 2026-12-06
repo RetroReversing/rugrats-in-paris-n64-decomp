@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021554(s32);                         /* extern */
+M2C_UNK drawObjectList(s32);                         /* extern */
 M2C_UNK func_800215D4(void *, void *);              /* extern */
-s32 *func_80021700(void *, void *, M2C_UNK *);      /* extern */
-M2C_UNK func_80021840(void *, M2C_UNK *);           /* extern */
-extern s32 D_80085810;
-extern s32 D_800C0D78;
-extern s32 D_800C1E18;
+s32 *drainPendingObjects(void *, void *, M2C_UNK *);      /* extern */
+M2C_UNK sortLinkedList(void *, M2C_UNK *);           /* extern */
+extern s32 gDrawnObjCount;
+extern s32 gSkippedObjCount;
+extern s32 gDrainedObjCount;
 extern s32 D_8011788C;
 extern s32 D_8011BE7C;
-extern M2C_UNK func_8002191C;
-extern M2C_UNK func_8002196C;
+extern M2C_UNK isKeyLess;
+extern M2C_UNK insertSortedByKey;
 
 typedef struct {
     s32 m0;
@@ -37,21 +37,21 @@ typedef struct {
     s32 mC;
 } Rec_func_80020FB4_arg0;
 
-s32 func_80020FB4(void *arg0) {
-    void *temp_s0;
+/* Per-frame update: resets the frame counters, sorts the active list, drains eligible pending objects into it, appends the deferred list back, then draws the draw list. Does nothing if the queue flags bit 0 is set. */ s32 func_80020FB4(void *queue) {
+    void *sortedList;
 
     D_8011788C = 0;
     D_8011BE7C = 0;
-    D_800C1E18 = 0;
-    D_80085810 = 0;
-    D_800C0D78 = 0;
-    if (!((((Rec_func_80020FB4_arg0 *) arg0)->m0) & 1)) {
-        temp_s0 = arg0 + 0xC;
-        func_800215D4(temp_s0, arg0 + 8);
-        func_80021840(temp_s0, &func_8002191C);
-        *func_80021700(arg0 + 4, temp_s0, &func_8002196C) = (((Rec_func_80020FB4_arg0 *) arg0)->m8);
-        (((Rec_func_80020FB4_arg0 *) arg0)->m8) = 0;
-        func_80021554((((Rec_func_80020FB4_arg0 *) arg0)->mC));
+    gDrainedObjCount = 0;
+    gDrawnObjCount = 0;
+    gSkippedObjCount = 0;
+    if (!((((Rec_func_80020FB4_arg0 *) queue)->m0) & 1)) {
+        sortedList = queue + 0xC;
+        func_800215D4(sortedList, queue + 8);
+        sortLinkedList(sortedList, &isKeyLess);
+        *drainPendingObjects(queue + 4, sortedList, &insertSortedByKey) = (((Rec_func_80020FB4_arg0 *) queue)->m8);
+        (((Rec_func_80020FB4_arg0 *) queue)->m8) = 0;
+        drawObjectList((((Rec_func_80020FB4_arg0 *) queue)->mC));
     }
     return 1;
 }

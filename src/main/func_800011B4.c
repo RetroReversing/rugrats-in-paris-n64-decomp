@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800011B4(void *arg0, s32 *arg1) {
-    if (*M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), u16 **, 0x10) & 2) {
-        *arg1 -= 4;
+/* If the entry's header has flag bit 0x2 set, steps the cursor back by 4 bytes and returns 1; otherwise returns 0. */ s32 func_800011B4(void *entry, s32 *cursor) {
+    if (*M2C_FIELD(M2C_FIELD(entry, M2C_UNK **, 4), u16 **, 0x10) & 2) {
+        *cursor -= 4;
         return 1;
     } else {
         return 0;

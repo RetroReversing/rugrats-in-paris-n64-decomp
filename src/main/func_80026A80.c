@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800272A8(void **, void *); /* matched callee */
-s32 func_800271A4(s32, s32);                        /* extern */
-void *func_8002722C(s32, s32);                      /* extern */
-M2C_UNK func_80027468(void *);                      /* extern */
-M2C_UNK func_80027CF0(M2C_UNK *);                   /* extern */
-extern s32 D_8011BE30;
+void nodePoolPush(void **, void *); /* matched callee */
+s32 heapFindRegion(s32, s32);                        /* extern */
+void *unlinkHeapBlock(s32, s32);                      /* extern */
+M2C_UNK checkHeapBlockGuards(void *);                      /* extern */
+M2C_UNK reportFatalDebugMessage(M2C_UNK *);                   /* extern */
+extern s32 gHeapRegions;
 
-s32 func_80026A80(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-    void *temp_v0_2;
+/* Returns the block at ptr to its region's node pool; halts on an address outside every region, returns 1 if released. */ s32 func_80026A80(s32 ptr) {
+    s32 region;
+    s32 released;
+    void *block;
 
-    temp_v0 = func_800271A4(D_8011BE30, arg0);
-    if (temp_v0 == 0) {
-        func_80027CF0("Address OOR");
+    region = heapFindRegion(gHeapRegions, ptr);
+    if (region == 0) {
+        reportFatalDebugMessage("Address OOR");
 loop_2:
         goto loop_2;
     }
-    temp_v0_2 = func_8002722C(temp_v0 + 0xC, arg0);
-    if (temp_v0_2 != NULL) {
-        func_80027468(temp_v0_2);
-        func_800272A8(temp_v0 + 0x10, temp_v0_2);
-        var_v0 = 1;
+    block = unlinkHeapBlock(region + 0xC, ptr);
+    if (block != NULL) {
+        checkHeapBlockGuards(block);
+        nodePoolPush(region + 0x10, block);
+        released = 1;
     } else {
-        var_v0 = 0;
+        released = 0;
     }
-    return var_v0;
+    return released;
 }
 

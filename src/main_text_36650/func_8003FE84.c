@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8003FE84(void) {
+/* Callback that always returns 0. Has no direct callers. */ s32 func_8003FE84(void) {
     return 0;
 }
 

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026690(M2C_UNK);                         /* extern */
-M2C_UNK func_80053A40(s32, M2C_UNK, M2C_UNK);       /* extern */
+s32 allocChunkData(M2C_UNK);                         /* extern */
+M2C_UNK fillBytes(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-s32 func_80000460(void) {
-    s32 temp_v0;
+/* Allocates a 0x22C-byte chunk from the heap, clears it to zero, and returns it. */ s32 func_80000460(void) {
+    s32 chunk;
 
-    temp_v0 = func_80026690(0x22C);
-    func_80053A40(temp_v0, 0, 0x22C);
-    return temp_v0;
+    chunk = allocChunkData(0x22C);
+    fillBytes(chunk, 0, 0x22C);
+    return chunk;
 }

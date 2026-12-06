@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osPfsInitPak(M2C_UNK *, s32, M2C_UNK);      /* extern */
-extern M2C_UNK D_8011FD48;
+extern M2C_UNK gPadMesgQueue;
 
-void func_80028A78(s32 arg0) {
-    osPfsInitPak(&D_8011FD48, arg0, 0);
+/* Initialises the memory-card pak state pfs through osPfsInitPak, using gPadMesgQueue. */ void func_80028A78(s32 pfs) {
+    osPfsInitPak(&gPadMesgQueue, pfs, 0);
 }

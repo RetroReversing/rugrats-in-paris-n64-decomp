@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80023E8C();
+s32 subFloatArray();
 
-void func_80023894(void *arg0, void *arg1, void *arg2) {
-    func_80023E8C(arg0, arg1, arg2, 3);
-    M2C_FIELD(arg2, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0xC));
+/* Subtracts two 4-float vectors (dst = srcA - srcB): first three components via subFloatArray, then the fourth directly. */ void func_80023894(void *srcA, void *srcB, void *dst) {
+    subFloatArray(srcA, srcB, dst, 3);
+    M2C_FIELD(dst, f32 *, 0xC) = (f32) (M2C_FIELD(srcA, f32 *, 0xC) - M2C_FIELD(srcB, f32 *, 0xC));
 }
 

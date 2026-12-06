@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80020D04 (matched), with its names changed by decompdecomp */
+/* identical to allocLightNode (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800BF250;
+extern M2C_UNK *gChunkPoolFree;
 
-M2C_UNK *func_800215B0(void) {
-    M2C_UNK *ret;
-    ret = D_800BF250;
-    if (D_800BF250 != NULL)
+/* Pops a node off the chunk pool free list (its first word links to the next free node) and returns it, or NULL if the pool is empty. */ M2C_UNK *func_800215B0(void) {
+    M2C_UNK *node;
+    node = gChunkPoolFree;
+    if (gChunkPoolFree != NULL)
     {
-        ret = D_800BF250;
-        D_800BF250 = *D_800BF250;
+        node = gChunkPoolFree;
+        gChunkPoolFree = *gChunkPoolFree;
     }
-    return ret;
+    return node;
 }
 

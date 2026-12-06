@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSfxVolume(s32, s16);                        /* extern */
-f32 vec3f_xy_dist(M2C_UNK, M2C_UNK *);              /* extern */
-extern M2C_UNK D_800BFE60;
+f32 vec3DistanceBetween(M2C_UNK, M2C_UNK *);              /* extern */
+extern M2C_UNK gEffectOriginX;
 
-s32 func_8000C88C(s32 arg0, M2C_UNK arg1, f32 arg2, f32 arg3) {
-    f32 temp_fv0;
-    s32 var_a1;
-    s32 var_v0;
+/* Sets a playing sfx's volume from its distance to gEffectOriginX: full inside nearRadius, falling off linearly to farRadius, and silent beyond it. Returns the result of playSfxVolume, or -1 when out of range. */ s32 func_8000C88C(s32 sfxId, M2C_UNK pos, f32 nearRadius, f32 farRadius) {
+    f32 dist;
+    s32 volume;
+    s32 result;
 
-    temp_fv0 = vec3f_xy_dist(arg1, &D_800BFE60);
-    var_v0 = -1;
-    if (!(arg3 < temp_fv0))
+    dist = vec3DistanceBetween(pos, &gEffectOriginX);
+    result = -1;
+    if (!(farRadius < dist))
     {
-        if (temp_fv0 <= arg2) { var_a1 = 0x7F; } else { var_a1 = (s32) (((arg3 - temp_fv0) * 127.0f) / (arg3 - arg2)); }
-        var_v0 = playSfxVolume(arg0, (s16) var_a1);
+        if (dist <= nearRadius) { volume = 0x7F; } else { volume = (s32) (((farRadius - dist) * 127.0f) / (farRadius - nearRadius)); }
+        result = playSfxVolume(sfxId, (s16) volume);
     }
-    return var_v0;
+    return result;
 }

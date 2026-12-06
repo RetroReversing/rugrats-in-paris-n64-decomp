@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800281F8(s32); /* matched callee */
-s32 func_80026690(s32);                             /* extern */
-M2C_UNK func_800280C4(s32, s32, M2C_UNK *);         /* extern */
+s32 getStreamFileSize(s32); /* matched callee */
+s32 allocChunkData(s32);                             /* extern */
+M2C_UNK streamReadChunk(s32, s32, M2C_UNK *);         /* extern */
 
-s32 func_8001E5DC(s32 arg0) {
-    M2C_UNK sp10;
-    s32 temp_v0;
+/* Allocates a chunk big enough for the stream's file, reads the whole stream into it, and returns the chunk. */ s32 func_8001E5DC(s32 streamId) {
+    M2C_UNK readError;
+    s32 chunk;
 
-    temp_v0 = func_80026690(func_800281F8(arg0));
-    func_800280C4(arg0, temp_v0, &sp10);
-    return temp_v0;
+    chunk = allocChunkData(getStreamFileSize(streamId));
+    streamReadChunk(streamId, chunk, &readError);
+    return chunk;
 }

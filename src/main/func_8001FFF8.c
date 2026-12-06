@@ -18,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C0C68;
+extern void *gScriptNodeList;
 
-void func_8001FFF8(s32 arg0, M2C_UNK (*arg1)(void *)) {
-    void *var_s1;
-    u16 temp;
+/* Calls callback on each script node in gScriptNodeList whose id matches nodeId, then sets flags 0x300 on it. */
+void func_8001FFF8(s32 nodeId, M2C_UNK (*callback)(void *)) {
+    void *node;
+    u16 nodeIdField;
 
-    var_s1 = D_800C0C68;
-    if (var_s1 != NULL) {
+    node = gScriptNodeList;
+    if (node != NULL) {
         do {
-            temp = M2C_FIELD(var_s1, u16 *, 0x126);
-            if (temp == (arg0 & 0xFFFF)) {
-                void *temp_s0;
-                do { temp_s0 = var_s1; } while (0);
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-                arg1(temp_s0);
-                M2C_FIELD(temp_s0, u16 *, 0x124) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x124) | 0x300);
+            nodeIdField = M2C_FIELD(node, u16 *, 0x126);
+            if (nodeIdField == (nodeId & 0xFFFF)) {
+                void *matchedNode;
+                do { matchedNode = node; } while (0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
+                callback(matchedNode);
+                M2C_FIELD(matchedNode, u16 *, 0x124) = (u16) (M2C_FIELD(matchedNode, u16 *, 0x124) | 0x300);
             } else {
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
             }
-        } while (var_s1 != NULL);
+        } while (node != NULL);
     }
 }
 

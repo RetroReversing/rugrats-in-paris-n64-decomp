@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FE4C(M2C_UNK *);                   /* extern */
-extern M2C_UNK *D_800C0C68;
+M2C_UNK freeEffectObject(M2C_UNK *);                   /* extern */
+extern M2C_UNK *gScriptNodeList;
 
-void func_8001FFB4(void) {
-    M2C_UNK *var_a0;
-    M2C_UNK *var_s0;
+/* Frees every node in gScriptNodeList, reading each node's link before the node is freed. */ void func_8001FFB4(void) {
+    M2C_UNK *node;
+    M2C_UNK *next;
 
-    var_s0 = D_800C0C68;
-    if (var_s0 != NULL) {
-        var_a0 = var_s0;
+    next = gScriptNodeList;
+    if (next != NULL) {
+        node = next;
         do {
-            var_s0 = *var_s0;
-            func_8001FE4C(var_a0);
-            var_a0 = var_s0;
-        } while (var_s0 != NULL);
+            next = *next;
+            freeEffectObject(node);
+            node = next;
+        } while (next != NULL);
     }
 }

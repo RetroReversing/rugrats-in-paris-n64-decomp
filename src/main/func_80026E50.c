@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026CFC(void **, s32, s32); /* matched callee */
-void func_800272A8(void **, void *); /* matched callee */
-M2C_UNK func_80027270(void *, void *);              /* extern */
-extern void *(*D_80060614)(s32);
+s32 heapPoolPop(void **, s32, s32); /* matched callee */
+void nodePoolPush(void **, void *); /* matched callee */
+M2C_UNK unlinkNode(void *, void *);              /* extern */
+extern void *(*gHeapFindFreeFn)(s32);
 
-s32 func_80026E50(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void **temp_s3;
-    void *temp_v0;
+/* Allocates size bytes from a heap region's free list: takes a block header from the pool, splits the first free block that fits (or removes it whole), and moves the header to the used list. Returns the new block, or 0 if none fits. */ s32 func_80026E50(void *region, s32 size) {
+    s32 newBlock;
+    void **pool;
+    void *block;
 
-    temp_v0 = D_80060614(M2C_FIELD(arg0, s32 *, 8));
-    temp_s3 = arg0 + 4;
-    if (temp_v0 == NULL) {
+    block = gHeapFindFreeFn(M2C_FIELD(region, s32 *, 8));
+    pool = region + 4;
+    if (block == NULL) {
         return 0;
     }
-    temp_s4 = func_80026CFC(temp_s3, M2C_FIELD(temp_v0, s32 *, 4), arg1);
-    if (M2C_FIELD(temp_v0, s32 *, 8) == arg1) {
-        func_80027270(arg0 + 8, temp_v0);
-        func_800272A8(temp_s3, temp_v0);
+    newBlock = heapPoolPop(pool, M2C_FIELD(block, s32 *, 4), size);
+    if (M2C_FIELD(block, s32 *, 8) == size) {
+        unlinkNode(region + 8, block);
+        nodePoolPush(pool, block);
     } else {
-        M2C_FIELD(temp_v0, s32 *, 4) = (s32) (M2C_FIELD(temp_v0, s32 *, 4) + arg1);
-        M2C_FIELD(temp_v0, s32 *, 8) = (s32) (M2C_FIELD(temp_v0, s32 *, 8) - arg1);
+        M2C_FIELD(block, s32 *, 4) = (s32) (M2C_FIELD(block, s32 *, 4) + size);
+        M2C_FIELD(block, s32 *, 8) = (s32) (M2C_FIELD(block, s32 *, 8) - size);
     }
-    func_800272A8(arg0 + 0xC, (void *) temp_s4);
-    return temp_s4;
+    nodePoolPush(region + 0xC, (void *) newBlock);
+    return newBlock;
 }
 

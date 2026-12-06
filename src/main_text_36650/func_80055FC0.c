@@ -1,41 +1,42 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
+/* identical to func_800604E4 in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059DD0 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
-s32 func_80056164();
-inline static int inline_fn(s8 arg0)
+/* Returns the last non-zero byte of a zero-terminated string, or 0 if the string is empty. Calls debugPortSendValue first. */
+s32 debugPortSendValue();
+inline static int isNonZeroByte(s8 value)
 {
-  return arg0 != 0;
+  return value != 0;
 }
 
-s32 func_80055FC0(u8 *arg0)
+s32 func_80055FC0(u8 *text)
 {
   u64 scratch;
-  s32 var_a0;
-  s8 var_v0;
-  u8 *var_s0;
-  unsigned int temp_v0;
-  var_s0 = arg0;
-  func_80056164();
-  var_a0 = 0;
-  temp_v0 = *var_s0;
-  if (inline_fn(temp_v0))
+  s32 lastChar;
+  s8 ch;
+  u8 *cursor;
+  unsigned int firstByte;
+  cursor = text;
+  debugPortSendValue();
+  lastChar = 0;
+  firstByte = *cursor;
+  if (isNonZeroByte(firstByte))
   {
-    s8 temp;
-    var_v0 = temp_v0;
+    s8 nextByte;
+    ch = firstByte;
     loop_goto_1:
     {
-      var_a0 = var_v0;
-      var_s0 += 1;
-      var_v0 = *var_s0;
+      lastChar = ch;
+      cursor += 1;
+      ch = *cursor;
     }
 
-    temp = (s8) (*var_s0);
-    if (inline_fn(temp))
+    nextByte = (s8) (*cursor);
+    if (isNonZeroByte(nextByte))
     {
       goto loop_goto_1;
     }
   }
-  return var_a0;
+  return lastChar;
 }
-
 

@@ -18,26 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026570(s32, s32, M2C_UNK);           /* extern */
-s32 func_80026690(s32);                             /* extern */
-extern s32 D_801176D0;
-extern s8 D_801192C4;
-extern s32 D_8011BE60;
-extern s32 D_8011F960;
-extern f32 D_8011FCF8;
-extern f32 D_8011FCFC;
-extern f32 D_8011FD00;
+M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
+s32 allocChunkData(s32);                             /* extern */
+extern s32 gLightList;
+extern s8 gAmbientSaturated;
+extern s32 gFreeLightList;
+extern s32 gLightPoolBase;
+extern f32 gAmbientColor;
+extern f32 gAmbientColorG;
+extern f32 gAmbientColorB;
 
-void func_80020630(s32 arg0) {
-    s32 temp_v0;
+/* Allocates a pool of lightCount 8-byte light entries, chains them as a free list, and resets the list and ambient color to white. */
+void func_80020630(s32 lightCount) {
+    s32 pool;
 
-    temp_v0 = func_80026690(arg0 * 8);
-    D_8011F960 = temp_v0;
-    D_8011BE60 = temp_v0;
-    func_80026570(temp_v0, arg0, 8);
-    D_801176D0 = 0;
-    D_801192C4 = 1;
-    D_8011FCF8 = 1.0f;
-    D_8011FCFC = 1.0f;
-    D_8011FD00 = 1.0f;
+    pool = allocChunkData(lightCount * 8);
+    gLightPoolBase = pool;
+    gFreeLightList = pool;
+    linkStridedChain(pool, lightCount, 8);
+    gLightList = 0;
+    gAmbientSaturated = 1;
+    gAmbientColor = 1.0f;
+    gAmbientColorG = 1.0f;
+    gAmbientColorB = 1.0f;
 }
+

@@ -19,46 +19,46 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK func_8000416C;
+M2C_UNK freeEffectObject(void *);                      /* extern */
+void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern M2C_UNK spawnEffectSequenceTask;
 
-void func_800033C0(void *arg0) {
-  u16 temp_v0;
-  void *temp_a0;
-  void *temp_v1;
-  temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-  if (M2C_FIELD(arg0, f32 *, 0xF8) < 0.0f)
+/* Per-frame update for a ground puff: applies gravity while falling, and on landing snaps to the ground, stops, advances its frame counter, and when it ends spawns a dust effect (style 1) and frees itself. */ void func_800033C0(void *puff) {
+  u16 frame;
+  void *ctrl;
+  void *effect;
+  ctrl = M2C_FIELD(puff, M2C_UNK **, 0x94);
+  if (M2C_FIELD(puff, f32 *, 0xF8) < 0.0f)
   {
-    M2C_FIELD(arg0, f32 *, 0x104) = -2.56f;
+    M2C_FIELD(puff, f32 *, 0x104) = -2.56f;
   }
-  if (M2C_FIELD(arg0, f32 *, 0xA8) <= (M2C_FIELD(temp_a0, f32 *, 0)))
+  if (M2C_FIELD(puff, f32 *, 0xA8) <= (M2C_FIELD(ctrl, f32 *, 0)))
   {
-    M2C_FIELD(arg0, f32 *, 0xA8) = (M2C_FIELD(temp_a0, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 0xF4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xF8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xFC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xEC) = 0.0f;
-    temp_v0 = M2C_FIELD(temp_a0, u16 *, 8) + 1;
-    M2C_FIELD(temp_a0, u16 *, 8) = temp_v0;
-    if ((u16) M2C_FIELD(temp_a0, u16 *, 0xA) < (u32) (temp_v0 & 0xFFFF))
+    M2C_FIELD(puff, f32 *, 0xA8) = (M2C_FIELD(ctrl, f32 *, 0));
+    M2C_FIELD(puff, f32 *, 0xF4) = 0.0f;
+    M2C_FIELD(puff, f32 *, 0xF8) = 0.0f;
+    M2C_FIELD(puff, f32 *, 0xFC) = 0.0f;
+    M2C_FIELD(puff, f32 *, 0xEC) = 0.0f;
+    frame = M2C_FIELD(ctrl, u16 *, 8) + 1;
+    M2C_FIELD(ctrl, u16 *, 8) = frame;
+    if ((u16) M2C_FIELD(ctrl, u16 *, 0xA) < (u32) (frame & 0xFFFF))
     {
-      if (M2C_FIELD(temp_a0, u16 *, 0xC) == 1)
+      if (M2C_FIELD(ctrl, u16 *, 0xC) == 1)
       {
         playSfx(0x5C);
-        temp_v1 = M2C_FIELD(func_800277D0(&func_8000416C, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
-        M2C_FIELD(temp_v1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0xA4);
-        M2C_FIELD(temp_v1, f32 *, 4) = -25.6f;
-        M2C_FIELD(temp_v1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0xAC);
-        M2C_FIELD(temp_v1, s32 *, 0x18) = 0x14;
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = 4;
-        M2C_FIELD(temp_v1, f32 *, 0x14) = 0.0f;
-        M2C_FIELD(temp_v1, s32 *, 0x20) = 0xA;
-        M2C_FIELD(temp_v1, s32 *, 0x24) = 0x508050;
-        M2C_FIELD(temp_v1, f32 *, 0xC) = 25.6f;
-        M2C_FIELD(temp_v1, f32 *, 0x10) = 3.072f;
+        effect = M2C_FIELD(createEffectTask(&spawnEffectSequenceTask, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
+        M2C_FIELD(effect, f32 *, 0) = (f32) M2C_FIELD(puff, f32 *, 0xA4);
+        M2C_FIELD(effect, f32 *, 4) = -25.6f;
+        M2C_FIELD(effect, f32 *, 8) = (f32) M2C_FIELD(puff, f32 *, 0xAC);
+        M2C_FIELD(effect, s32 *, 0x18) = 0x14;
+        M2C_FIELD(effect, s32 *, 0x1C) = 4;
+        M2C_FIELD(effect, f32 *, 0x14) = 0.0f;
+        M2C_FIELD(effect, s32 *, 0x20) = 0xA;
+        M2C_FIELD(effect, s32 *, 0x24) = 0x508050;
+        M2C_FIELD(effect, f32 *, 0xC) = 25.6f;
+        M2C_FIELD(effect, f32 *, 0x10) = 3.072f;
       }
-      func_8001FE4C(arg0);
+      freeEffectObject(puff);
     }
   }
 }

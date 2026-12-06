@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800264FC(M2C_UNK *arg0, s32 *arg1) {
-    M2C_UNK *var_a0;
-    s32 var_v0;
+/* Counts the nodes in a singly linked list (first word of each node is the next pointer) and stores the count in *outCount. */ void func_800264FC(M2C_UNK *head, s32 *outCount) {
+    M2C_UNK *node;
+    s32 count;
 
-    var_a0 = arg0;
-    var_v0 = 0;
-    if (var_a0 != NULL) {
+    node = head;
+    count = 0;
+    if (node != NULL) {
         do {
-            var_a0 = *var_a0;
-            var_v0 += 1;
-        } while (var_a0 != NULL);
+            node = *node;
+            count += 1;
+        } while (node != NULL);
     }
-    *arg1 = var_v0;
+    *outCount = count;
 }
 

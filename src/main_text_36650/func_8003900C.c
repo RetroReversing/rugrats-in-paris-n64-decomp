@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80238E3C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800363DC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -18,17 +18,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800607EC;
-extern M2C_UNK D_8006968C;
+extern s32 gWorkerLockDepth;
+extern M2C_UNK gAudioSyncQueue;
 
-void func_8003900C(void) {
-    s32 temp_v0;
+/* Drops one level of the worker lock; when the depth reaches zero, posts a message to gAudioSyncQueue to wake the waiter. */ void func_8003900C(void) {
+    s32 newDepth;
 
-    if (D_800607EC > 0) {
-        temp_v0 = D_800607EC - 1;
-        D_800607EC = temp_v0;
-        if (temp_v0 == 0) {
-            osSendMesg(&D_8006968C, 0, 0);
+    if (gWorkerLockDepth > 0) {
+        newDepth = gWorkerLockDepth - 1;
+        gWorkerLockDepth = newDepth;
+        if (newDepth == 0) {
+            osSendMesg(&gAudioSyncQueue, 0, 0);
         }
     }
 }

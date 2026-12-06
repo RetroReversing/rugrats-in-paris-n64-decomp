@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026364(M2C_UNK *, s32 *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *); /* extern */
-extern M2C_UNK D_800C00E4;
-extern M2C_UNK func_80030638;
+M2C_UNK extractMatchingNodes(M2C_UNK *, s32 *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *); /* extern */
+extern M2C_UNK gInUseSecondaryList;
+extern M2C_UNK matchSecondaryNodeId;
 
-s32 func_80030008(s32 arg0, s32 *arg1) {
-    s32 sp18;
+/* Unlinks the first in-use secondary node whose id matches and stores its payload pointer (node + 8) in outPayload. */ s32 func_80030008(s32 id, s32 *outPayload) {
+    s32 node;
     M2C_UNK sp1C;
 
-    func_80026364(&D_800C00E4, &sp18, 5, &func_80030638, &arg0, &sp1C);
-    *arg1 = sp18 + 8;
+    extractMatchingNodes(&gInUseSecondaryList, &node, 5, &matchSecondaryNodeId, &id, &sp1C);
+    *outPayload = node + 8;
     return 1;
 }

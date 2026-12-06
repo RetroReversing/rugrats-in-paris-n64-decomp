@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000DD44(s32, M2C_UNK *);                  /* extern */
+f32 getAlignedTextX(s32, M2C_UNK *);                  /* extern */
 M2C_UNK func_8000DDFC(s32, M2C_UNK, f32, f32);  /* extern */
 
-void func_8000E414(void *arg0) {
-    M2C_UNK sp10;
-    s32 temp_s0;
-    s32 temp;
+/* Spawns the item's label text, if it has one, centred on the aligned X position at a fixed height of 20. */ void func_8000E414(void *item) {
+    M2C_UNK textX;
+    s32 text;
+    s32 label;
 
-    temp = M2C_FIELD(arg0, s32 *, 0xC);
-    temp_s0 = temp;
-    if (temp_s0 != 0) {
-        func_8000DDFC(temp_s0, 0x1FF, func_8000DD44(temp_s0, &sp10), 20.0f);
+    label = M2C_FIELD(item, s32 *, 0xC);
+    text = label;
+    if (text != 0) {
+        func_8000DDFC(text, 0x1FF, getAlignedTextX(text, &textX), 20.0f);
     }
 }
 

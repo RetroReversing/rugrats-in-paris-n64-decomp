@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80016684 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in scanSpriteListForBackdrop in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
-s32 func_80015E24(void) {
-    s32 var_v0;
-    void *var_v1;
+/* Returns 1 if a sprite in gSpriteList has the 0x100 state byte at 0x15A and its 0x120 value is not 1024.0f; otherwise 0. */ s32 func_80015E24(void) {
+    s32 found;
+    void *sprite;
 
-    var_v1 = D_8011BE80;
-    var_v0 = 0;
-    if (var_v1 != NULL) {
+    sprite = gSpriteList;
+    found = 0;
+    if (sprite != NULL) {
 for (;;)
 {
-        if (((M2C_FIELD(var_v1, u16 *, 0x15A) & 0xFF00) != 0x100) || (var_v0 = 1, (M2C_FIELD(var_v1, f32 *, 0x120) == 1024.0f))) {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            var_v0 = 0;
-            if (var_v1 != NULL) {
+        if (((M2C_FIELD(sprite, u16 *, 0x15A) & 0xFF00) != 0x100) || (found = 1, (M2C_FIELD(sprite, f32 *, 0x120) == 1024.0f))) {
+            sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
+            found = 0;
+            if (sprite != NULL) {
                 continue;
             }
         }
 break;
 }
     }
-    return var_v0;
+    return found;
 }
 

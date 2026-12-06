@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *func_80024A34(void *arg0, s32 arg1) {
-    M2C_UNK *temp_v1;
-    M2C_UNK *var_a0;
-    s32 temp;
+/* Walks the chain headed at chain for a node whose key (at +4) equals key; returns the link that points to that node, or NULL if none. */
+void **func_80024A34(void *chain, s32 key) {
+    void **link;
+    void **node;
+    s32 head;
 
-    temp = M2C_FIELD(arg0, s32 *, 4);
-    var_a0 = arg0 + 4;
-    if (temp != 0) {
+    head = M2C_FIELD(chain, s32 *, 4);
+    link = (void **)((s8 *)chain + 4);
+    if (head != 0) {
         for (;;) {
-            temp_v1 = *var_a0;
-                if (M2C_FIELD(temp_v1, s32 *, 4) == arg1) {
-                return var_a0;
-            }
-                else {
-                    var_a0 = temp_v1;
-                    if (M2C_FIELD(var_a0, M2C_UNK **, 0) == NULL) {
-                        return NULL;
-                    }
-                    continue;
+            node = *link;
+            if (M2C_FIELD(node, s32 *, 4) == key) {
+                return link;
+            } else {
+                link = (void **)node;
+                if (M2C_FIELD(link, void ***, 0) == NULL) {
+                    return NULL;
                 }
-            break;
+                continue;
+            }
         }
-}
+    }
     return NULL;
 }
+

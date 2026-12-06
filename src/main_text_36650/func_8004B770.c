@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80272C08 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095840 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -25,21 +25,21 @@
 /* identical to func_800DCB30 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094E70 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FDC50 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000C280 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001E890 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to readVec3Cursor in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005500 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80003660 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800683E0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800401D0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005BAB0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B770 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to sinRad in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinRad in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3476,73 +3476,47 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
-func_8004B770 ( float angle )
-{
-float	absAngle;
-double	reduced;
-double	reducedSq;
-double	poly;
-double	quadrantFloat;
-int	quadrant;
-double	cosValue;
-int	bits;
-int	expBits;
+/* Single-precision cosine of an angle in radians: reduces |angle| to [-pi/2, pi/2] by quadrant and evaluates a polynomial. NaN input returns NaN; huge angles return 0. */ float func_8004B770(float angle) {
+    float absAngle;
+    double reduced;
+    double reducedSq;
+    double poly;
+    double quadrantValue;
+    int quadrant;
+    double cosResult;
+    int angleBits;
+    int biasedExp;
 
+    angleBits = *(int *) &angle;
+    biasedExp = (angleBits >> 22);
+    biasedExp &= 0x1ff;
 
-	bits = *(int *)&angle;
-	expBits = (bits >> 22);
-	expBits &= 0x1ff;
+    if (biasedExp < 0x136) {
+        absAngle = ((angle) > 0) ? (angle) : -(angle);
+        reduced = absAngle;
 
-	 
+        quadrantValue = reduced * rpi.d + 0.5;
+        quadrant = (int) (((quadrantValue) >= 0.0) ? ((quadrantValue) + 0.5) : ((quadrantValue) - 0.5));
+        quadrantValue = quadrant;
+        quadrantValue -= 0.5;
 
+        reduced = reduced - quadrantValue * pihi.d;
+        reduced = reduced - quadrantValue * pilo.d;
 
-	if ( expBits < 0x136 )
-	{
-		 
+        reducedSq = reduced * reduced;
+        poly = ((P[4].d * reducedSq + P[3].d) * reducedSq + P[2].d) * reducedSq + P[1].d;
+        cosResult = reduced + (reduced * reducedSq) * poly;
 
-		 
+        if ((quadrant & 1) == 0) {
+            return (float) cosResult;
+        }
+        return -(float) cosResult;
+    }
 
+    if (angle != angle) {
+        return D_80066B30;
+    }
 
-
-		absAngle = (( angle ) > 0) ? ( angle ) : -( angle ) ;
-
-		reduced = absAngle;
-
-		quadrantFloat = reduced*rpi.d + 0.5;
-		quadrant = (int)((( quadrantFloat ) >= 0.0) ? (( quadrantFloat ) + 0.5) : (( quadrantFloat ) - 0.5)) ;
-		quadrantFloat = quadrant;
-
-		quadrantFloat -= 0.5;
-
-		reduced = reduced - quadrantFloat*pihi.d;
-		reduced = reduced - quadrantFloat*pilo.d;	 
-
-		reducedSq = reduced*reduced;
-
-		poly = ((P[4].d*reducedSq + P[3].d)*reducedSq + P[2].d)*reducedSq + P[1].d;
-
-		cosValue = reduced + (reduced*reducedSq)*poly;
-
-		 
-
-		if ( (quadrant & 1) == 0 )
-			return ( (float)cosValue );
-
-		return ( -(float)cosValue );
-	}
-
-	if ( angle != angle )
-	{
-		 
-
-
-
-		return ( D_80066B30 );
-	}
-
-	 
-
-	return ( zero.f );
+    return zero.f;
 }
 

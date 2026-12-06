@@ -1,27 +1,27 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-typedef struct Node266BC { struct Node266BC *next; } Node266BC;
-extern Node266BC *D_8011BE30;
-extern Node266BC *D_800C1DC8;
-extern Node266BC *D_800C00E0;
-extern Node266BC *func_80026C78(void);
+typedef struct HeapRegion { struct HeapRegion *next; } HeapRegion;
+extern HeapRegion *gHeapRegions;
+extern HeapRegion *gLastHeapRegion;
+extern HeapRegion *gFreeHeapRegions;
+extern HeapRegion *findHeapRegion(void);
+/* Moves the heap region found by findHeapRegion from gHeapRegions onto the free list. */
 void func_800266BC(void) {
-    if (D_8011BE30 != NULL) {
-        Node266BC *a0 = func_80026C78();
-        if (a0 != NULL) {
-            Node266BC **pp = &D_8011BE30;
-            while (*pp != NULL && *pp != a0) {
-                pp = &(*pp)->next;
+    if (gHeapRegions != NULL) {
+        HeapRegion *region = findHeapRegion();
+        if (region != NULL) {
+            HeapRegion **link = &gHeapRegions;
+            while (*link != NULL && *link != region) {
+                link = &(*link)->next;
             }
-            if (*pp != NULL) {
-                if (D_800C1DC8 == a0) {
-                    D_800C1DC8 = NULL;
+            if (*link != NULL) {
+                if (gLastHeapRegion == region) {
+                    gLastHeapRegion = NULL;
                 }
-                *pp = a0->next;
-                a0->next = D_800C00E0;
-                D_800C00E0 = a0;
+                *link = region->next;
+                region->next = gFreeHeapRegions;
+                gFreeHeapRegions = region;
             }
         }
     }
 }
-

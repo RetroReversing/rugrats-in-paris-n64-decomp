@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(M2C_UNK);                       /* extern */
-extern void *D_800C011C;
+void *allocChunkData(M2C_UNK);                       /* extern */
+extern void *gCallbackSlotList;
 
-s32 func_800259CC(s8 arg0, void *arg1) {
-    void *temp_a0;
-    void *temp_v0;
-    s32 temp_copy;
+/* Allocates a callback slot holding two words copied from src, tags it with slotType, and pushes it onto gCallbackSlotList. */ s32 func_800259CC(s8 slotType, void *src) {
+    void *oldHead;
+    void *slot;
+    s32 second;
 
-    temp_v0 = func_80026690(0x10);
-    M2C_FIELD(temp_v0, s8 *, 0xC) = arg0;
-    temp_copy = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(temp_v0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(temp_v0, s32 *, 8) = temp_copy;
-    temp_a0 = D_800C011C;
-    D_800C011C = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_a0;
+    slot = allocChunkData(0x10);
+    M2C_FIELD(slot, s8 *, 0xC) = slotType;
+    second = (s32) M2C_FIELD(src, s32 *, 4);
+    M2C_FIELD(slot, s32 *, 4) = (s32) M2C_FIELD(src, s32 *, 0);
+    M2C_FIELD(slot, s32 *, 8) = second;
+    oldHead = gCallbackSlotList;
+    gCallbackSlotList = slot;
+    M2C_FIELD(slot, M2C_UNK **, 0) = oldHead;
     return 1;
 }
 

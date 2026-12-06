@@ -18,24 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
+/* Walks gSpriteList and calls each sprite's callback at offset 0x108 with that sprite. The next sprite is read before the callback runs. */
 void func_80022370(void) {
-    M2C_UNK (*temp_v0)(void *);
-    void *temp_a0;
-    void *var_s0;
+    M2C_UNK (*callback)(void *);
+    void *current;
+    void *sprite;
 
-    var_s0 = D_8011BE80;
-    if (var_s0 != NULL) {
+    sprite = gSpriteList;
+    if (sprite != NULL) {
         do {
-            temp_a0 = var_s0;
-            if (M2C_FIELD(var_s0, M2C_UNK (**)(void *), 0x108) != NULL) {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-                temp_v0 = M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0x108);
-                temp_v0(temp_a0);
+            current = sprite;
+            if (M2C_FIELD(sprite, M2C_UNK (**)(void *), 0x108) != NULL) {
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
+                callback = M2C_FIELD(current, M2C_UNK (**)(void *), 0x108);
+                callback(current);
             } else {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
             }
-        } while (var_s0 != NULL);
+        } while (sprite != NULL);
     }
 }
+

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80010998 (matched), with its names changed by decompdecomp */
+/* identical to runMenuTransition (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,38 +19,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D3D8(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000D408(M2C_UNK *);                   /* extern */
-s32 func_8001BB48();                                /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
+M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
+M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
+s32 getMemCardMenuCode();                                /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 extern M2C_UNK D_8005CA2C;
 extern M2C_UNK D_8005CA40;
 extern M2C_UNK D_8005CA74;
-extern M2C_UNK *D_800BEB18;
-extern void *D_80117818;
-extern M2C_UNK func_80010FE4;
+extern M2C_UNK *gMenuNextHandler;
+extern void *gActiveMenu;
+extern M2C_UNK updateMenuBackInputAlt;
 
-void func_80011058(void) {
-    s32 temp_s0;
-    u16 temp_v1;
+/* Same as runMenuTransition, but installs the second handler (updateMenuBackInputAlt) as gMenuNextHandler when flag 4 is unset. */ void func_80011058(void) {
+    s32 result;
+    u16 flags;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        D_800BEB18 = &func_80010FE4;
-        func_8000D3D8(&D_8005CA2C);
+    flags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(flags & 4)) {
+        gMenuNextHandler = &updateMenuBackInputAlt;
+        spawnMenuSprites(&D_8005CA2C);
         return;
     }
-    if ((temp_v1 & 1) && !(temp_v1 & 8)) {
-        func_800278F8(0x14);
-        temp_s0 = func_8001BB48();
-        func_80021CB4(0x180);
-        if (temp_s0 == 0) {
-            func_8000D3D8(&D_8005CA40);
+    if ((flags & 1) && !(flags & 8)) {
+        waitFrames(0x14);
+        result = getMemCardMenuCode();
+        freeObjectsById(0x180);
+        if (result == 0) {
+            spawnMenuSprites(&D_8005CA40);
         } else {
-            func_8000D408(&D_8005CA74);
+            spawnTintedMenuSprites(&D_8005CA74);
         }
-        M2C_FIELD(D_80117818, s32 *, 8) = (s32) (M2C_FIELD(D_80117818, s32 *, 8) | 8);
+        M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, s32 *, 8) | 8);
     }
 }
 

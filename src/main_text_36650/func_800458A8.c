@@ -1,9 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80086534 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802432E8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002EB28 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to soundResolveHandle in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Entry989 Entry989;
 struct Entry989 {
     Entry989 *next;
@@ -11,40 +7,40 @@ struct Entry989 {
     u32 key;
     s32 value;
 };
-extern Entry989 *D_80082F94;
+extern Entry989 *gSoundHandleList;
 
-s32 func_800458A8(u32 key) {
-    Entry989 *entry;
-    u32 result;
+/* Resolves a sound handle to its stored value by walking the sorted handle list; returns -1 if the handle is invalid or absent. */
+s32 func_800458A8(u32 handle) {
+    Entry989 *node;
+    u32 found;
 
-    if (key != -1U) {
-        entry = D_80082F94;
-        result = 0;
-        if (entry != 0) {
+    if (handle != -1U) {
+        node = gSoundHandleList;
+        found = 0;
+        if (node != 0) {
             for (;;) {
-                result = entry->key;
-                if (result == key) {
-                    result = (u32)entry;
+                found = node->key;
+                if (found == handle) {
+                    found = (u32)node;
                 } else {
-                    result = key < result;
-                    if (result != 0)
+                    found = handle < found;
+                    if (found != 0)
                         goto absent;
-                    entry = entry->next;
-                    if (entry != 0)
+                    node = node->next;
+                    if (node != 0)
                         continue;
 absent:
-                    result = 0;
+                    found = 0;
                 }
                 break;
             }
         }
-        if (result != 0) {
-            result = ((Entry989 *)result)->value;
+        if (found != 0) {
+            found = ((Entry989 *)found)->value;
         } else {
-            result = -1;
+            found = -1;
         }
-        return result;
+        return found;
     }
     return -1;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A8250 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80285638 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -38,15 +38,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004A400();                                /* extern */
+s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern s32 D_80061880;
+extern s32 __osGlobalIntMask;
 
-/* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void func_80051CE0(s32 mask) {
+/* ORs intMask into the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ /* Adds mask to the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void func_80051CE0(s32 intMask) {
     s32 saved;
 
-    saved = func_8004A400();
-    D_80061880 |= mask;
+    saved = __osDisableInt();
+    __osGlobalIntMask |= intMask;
     __osRestoreInt(saved);
 }
 

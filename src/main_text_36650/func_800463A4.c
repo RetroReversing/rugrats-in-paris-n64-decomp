@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80243DE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002F624 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,36 +17,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800390A0();
-s32 func_80039480();
-s32 func_8004565C();
-s32 func_80045A04();
+s32 audioVoiceIsActive();
+s32 clearVoiceState();
+s32 voiceListRemove();
+s32 linkVoiceIntoGroup();
 s32 allocVoiceSlot();
-extern char D_8011BF18[];
+extern char gVoicePool[];
 extern char D_8011BF64[];
-extern char D_8011BF78[];
+extern char gVoiceHandle[];
 extern char D_8011BFD5[];
 
-s32 func_800463A4(s32 arg0) {
-    s32 temp_s1;
-    s32 temp_s3;
-    s32 temp_v0;
-    void *temp_s2;
+/* Allocates a free voice slot for a group, resets its flags and handle, and links it into that group's list; returns the slot index or -1. */ s32 func_800463A4(s32 groupId) {
+    s32 voiceOffset;
+    s32 group;
+    s32 voiceIndex;
+    void *voice;
 
-    temp_s3 = arg0 & 0xFF;
-    temp_v0 = allocVoiceSlot(temp_s3, 0xFF, 0xFFFF, 1);
-    if (temp_v0 != -1) {{ s32 __repair_value; __repair_value = temp_v0 * 0x1A0; temp_s1 = __repair_value; }
-        temp_s2 = temp_s1 + D_8011BF18;
-        *(D_8011BFD5 + temp_s1) = 1;
-        *(D_8011BF64 + temp_s1) = 1;
-        func_8004565C(temp_s2);
-        *(s32 *)(D_8011BF78 + temp_s1) = temp_v0 | ~0xFF;
-        if (func_800390A0(temp_v0) & 0xFF) {
-            func_80039480(temp_v0);
+    group = groupId & 0xFF;
+    voiceIndex = allocVoiceSlot(group, 0xFF, 0xFFFF, 1);
+    if (voiceIndex != -1) {{ s32 __repair_value; __repair_value = voiceIndex * 0x1A0; voiceOffset = __repair_value; }
+        voice = voiceOffset + gVoicePool;
+        *(D_8011BFD5 + voiceOffset) = 1;
+        *(D_8011BF64 + voiceOffset) = 1;
+        voiceListRemove(voice);
+        *(s32 *)(gVoiceHandle + voiceOffset) = voiceIndex | ~0xFF;
+        if (audioVoiceIsActive(voiceIndex) & 0xFF) {
+            clearVoiceState(voiceIndex);
         }
-        *(s32 *)(D_8011BF18 + temp_s1) = 0;
-        func_80045A04(temp_s2, temp_s3);
+        *(s32 *)(gVoicePool + voiceOffset) = 0;
+        linkVoiceIntoGroup(voice, group);
     }
-    return temp_v0;
+    return voiceIndex;
 }
 

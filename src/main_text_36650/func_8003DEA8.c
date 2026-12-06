@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023DCD8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80029728 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,7 +17,7 @@ typedef struct {
     u8 padFEF[9];
 } EntSnd;
 
-extern EntSnd D_8006AEE4[];
+extern EntSnd gSequencePlayers[];
 
 static inline s32 find_snd(s32 id) {
     u32 i = 0;
@@ -25,21 +25,21 @@ static inline s32 find_snd(s32 id) {
     s32 off = 0;
 
     for (; i < 8; i++, off += sizeof(EntSnd)) {
-        if (*((u8 *)&D_8006AEE4[0].busy + off) == 0 && *(s32 *)((u8 *)&D_8006AEE4[0].id + off) == key) {
+        if (*((u8 *)&gSequencePlayers[0].busy + off) == 0 && *(s32 *)((u8 *)&gSequencePlayers[0].id + off) == key) {
             return i | (id & 0x80000000);
         }
     }
     return -1;
 }
 
-extern u8 D_80060E50;
+extern u8 gAudioReady;
 
-s32 func_8003DEA8(s32 arg0, s32 arg1) {
-    if (D_80060E50 != 0) {
-        arg0 = find_snd(arg0);
-        if (arg0 != -1) {
-            if (arg0 >= 0) {
-                D_8006AEE4[arg0].bFC5 = (u8)arg1 == 0;
+/* Enables or disables the sound for an entity sound id; returns 1 if the sound was found and audio is ready, else 0. */ s32 func_8003DEA8(s32 soundId, s32 enable) {
+    if (gAudioReady != 0) {
+        soundId = find_snd(soundId);
+        if (soundId != -1) {
+            if (soundId >= 0) {
+                gSequencePlayers[soundId].bFC5 = (u8)enable == 0;
                 return 1;
             }
         }

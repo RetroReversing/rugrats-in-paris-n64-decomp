@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 typedef struct Node { struct Node *next; } Node;
-extern Node *D_801176D0;
-extern Node *D_8011BE60;
-extern Node *func_80020D3C(void);
-void func_80020894(void) {
-    if (D_801176D0 != NULL) {
-        Node *target = func_80020D3C();
-        Node **pp = &D_801176D0;
-        while (*pp != NULL) {
-            Node *cur = *pp;
-            if (cur == target) {
-                *pp = cur->next;
-                cur->next = D_8011BE60;
-                D_8011BE60 = cur;
+extern Node *gLightList;
+extern Node *gFreeLightList;
+extern Node *lightPoolEntry(void);
+/* Unlinks the light node at the pool slot from the active gLightList and pushes it onto the gFreeLightList free list. */ void func_80020894(void) {
+    if (gLightList != NULL) {
+        Node *node = lightPoolEntry();
+        Node **link = &gLightList;
+        while (*link != NULL) {
+            Node *cur = *link;
+            if (cur == node) {
+                *link = cur->next;
+                cur->next = gFreeLightList;
+                gFreeLightList = cur;
                 return;
             }
-            pp = &cur->next;
+            link = &cur->next;
         }
     }
 }

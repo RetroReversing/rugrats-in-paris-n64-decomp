@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80056124();                            /* extern */
+M2C_UNK emitTextCommand();                            /* extern */
 
-s32 func_800560E0(s32 arg0) {
-    func_80056124();
-    return arg0;
+/* Emits the text character through the text writer, then returns it unchanged. */ s32 func_800560E0(s32 ch) {
+    emitTextCommand();
+    return ch;
 }
 

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80023E4C();
+s32 addFloatArray();
 
-void func_80023840(void *arg0, void *arg1, void *arg2) {
-    func_80023E4C(arg0, arg1, arg2, 3);
-    M2C_FIELD(arg2, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) + M2C_FIELD(arg1, f32 *, 0xC));
+/* Adds two 4-float vectors: the first three components via addFloatArray, then the fourth (offset 0xC) directly. */ void func_80023840(void *srcA, void *srcB, void *dst) {
+    addFloatArray(srcA, srcB, dst, 3);
+    M2C_FIELD(dst, f32 *, 0xC) = (f32) (M2C_FIELD(srcA, f32 *, 0xC) + M2C_FIELD(srcB, f32 *, 0xC));
 }
 

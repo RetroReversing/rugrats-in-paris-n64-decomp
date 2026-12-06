@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80085654;
+extern s32 gChainPoolHead;
 
-s32 func_80024874(s32 arg0, s32 arg1) {
-    return M2C_FIELD(((arg1 * 0xC) + D_80085654), s32 *, 8);
+/* Returns the word at offset 8 of chain pool node nodeIndex (12-byte nodes). */ s32 func_80024874(s32 unusedArg, s32 nodeIndex) {
+    return M2C_FIELD(((nodeIndex * 0xC) + gChainPoolHead), s32 *, 8);
 }
 

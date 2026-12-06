@@ -7,19 +7,19 @@ typedef struct {
     u8 pad[3];
 } SlotA;
 
-extern volatile s32 D_800606C8;
-extern SlotA D_8011BE38[2];
+extern volatile s32 gDlCurrentSlot;
+extern SlotA gDlSlots[2];
 
-s32 func_8002B1E0(void) {
-    s32 i;
-    if (D_800606C8 >= 0) {
-        return D_8011BE38[D_800606C8].ptr;
+/* Returns the current display list buffer, or claims the first free one as the current slot and returns its buffer (0 if none is free). */ s32 func_8002B1E0(void) {
+    s32 slot;
+    if (gDlCurrentSlot >= 0) {
+        return gDlSlots[gDlCurrentSlot].ptr;
     }
-    for (i = 0; i < 2; i++) {
-        if (D_8011BE38[i].flag != 0) {
-            D_8011BE38[i].flag = 0;
-            D_800606C8 = i;
-            return D_8011BE38[D_800606C8].ptr;
+    for (slot = 0; slot < 2; slot++) {
+        if (gDlSlots[slot].flag != 0) {
+            gDlSlots[slot].flag = 0;
+            gDlCurrentSlot = slot;
+            return gDlSlots[gDlCurrentSlot].ptr;
         }
     }
     return 0;

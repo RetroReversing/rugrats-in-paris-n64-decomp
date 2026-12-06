@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000B13C(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x150) = 0xFF;
-    M2C_FIELD(arg0, u8 *, 0x151) = 0xFF;
-    M2C_FIELD(arg0, u8 *, 0x152) = 0xFF;
-    M2C_FIELD(arg0, u8 *, 0x153) = 0xFF;
+/* Sets the sprite's alpha byte at 0x150 (and the three bytes after it) to 0xFF, making it fully opaque. */ void func_8000B13C(void *sprite) {
+    M2C_FIELD(sprite, u8 *, 0x150) = 0xFF;
+    M2C_FIELD(sprite, u8 *, 0x151) = 0xFF;
+    M2C_FIELD(sprite, u8 *, 0x152) = 0xFF;
+    M2C_FIELD(sprite, u8 *, 0x153) = 0xFF;
 }
 

@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800242EC(f32 *);                       /* extern */
+M2C_UNK vec3Length(f32 *);                       /* extern */
 
-void func_80024678(void *arg0, void *arg1) {
-    f32 sp10[3];
+/* Computes the difference vector between two positions and passes it to vec3Length, which gives the distance. */ /* Computes the difference vector between two positions and passes it to vec3Length, which gives the distance. */ void func_80024678(void *from, void *to) {
+    f32 delta[3];
 
-    sp10[0] = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-    sp10[1] = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
-    sp10[2] = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
-    func_800242EC(sp10);
+    delta[0] = M2C_FIELD(from, f32 *, 0) - M2C_FIELD(to, f32 *, 0);
+    delta[1] = M2C_FIELD(from, f32 *, 4) - M2C_FIELD(to, f32 *, 4);
+    delta[2] = M2C_FIELD(from, f32 *, 8) - M2C_FIELD(to, f32 *, 8);
+    vec3Length(delta);
 }
 

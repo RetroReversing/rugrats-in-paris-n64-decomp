@@ -18,27 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
-void func_80022128(s32 arg0, s32 arg1, M2C_UNK (*arg2)(void *)) {
-    u16 temp_v1;
-    void *temp_s0;
-    void *var_s1;
+/* Walks gSpriteList and, for each sprite in the given group (high byte of its key) other than exceptId, calls its callback and sets its 0x300 display flags. */ void func_80022128(s32 group, s32 exceptId, M2C_UNK (*arg2)(void *)) {
+    u16 spriteKey;
+    void *sprite;
+    void *cur;
 
-    var_s1 = D_8011BE80;
-    if (var_s1 != NULL) {
+    cur = gSpriteList;
+    if (cur != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_s1, u16 *, 0x15A);
-            if (((temp_v1 & 0xFF00) == (arg0 & 0xFFFF)) && (temp_s0 = var_s1, (temp_v1 != (arg1 & 0xFFFF)))) {
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-                arg2(temp_s0);
+            spriteKey = M2C_FIELD(cur, u16 *, 0x15A);
+            if (((spriteKey & 0xFF00) == (group & 0xFFFF)) && (sprite = cur, (spriteKey != (exceptId & 0xFFFF)))) {
+                cur = M2C_FIELD(cur, M2C_UNK **, 0);
+                arg2(sprite);
                 do {
-                    M2C_FIELD(temp_s0, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x158) | 0x300);
+                    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 0x300);
                 } while (0);
             } else {
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
+                cur = M2C_FIELD(cur, M2C_UNK **, 0);
             }
-        } while (var_s1 != NULL);
+        } while (cur != NULL);
     }
 }
 

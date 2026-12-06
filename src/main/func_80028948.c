@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 
 s32 osPfsDeleteFile();
 
-void func_80028948(s32 arg0, void *arg1) {
-    osPfsDeleteFile(arg0, M2C_FIELD(arg1, u16 *, 8), M2C_FIELD(arg1, s32 *, 4), arg1 + 0xE, arg1 + 0xA);
+/* Deletes a memory card file, passing the company code, game code, game name and ext name from fileInfo to osPfsDeleteFile. */ void func_80028948(s32 pfs, void *fileInfo) {
+    osPfsDeleteFile(pfs, M2C_FIELD(fileInfo, u16 *, 8), M2C_FIELD(fileInfo, s32 *, 4), fileInfo + 0xE, fileInfo + 0xA);
 }
 

@@ -1,19 +1,19 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 *func_800282B4();
-extern s32 D_80112370;
+s32 *findStreamEntry();
+extern s32 gStreamErrorFlag;
 
-s32 func_80027F28(s32 arg0, s32 *arg1) {
-    s32 *temp_v0;
+/* Closes the open stream entry found by findStreamEntry and returns 1; if none matches, copies gStreamErrorFlag into outError (when given) and returns 0. */ s32 func_80027F28(s32 arg0, s32 *outError) {
+    s32 *entry;
 
-    temp_v0 = func_800282B4();
-    if (temp_v0 != NULL) {
-        *temp_v0 = 0;
+    entry = findStreamEntry();
+    if (entry != NULL) {
+        *entry = 0;
         return 1;
     }
-    if (arg1 != NULL) {
-        *arg1 = D_80112370;
+    if (outError != NULL) {
+        *outError = gStreamErrorFlag;
     }
     return 0;
 }

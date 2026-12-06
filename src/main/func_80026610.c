@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026650();                            /* extern */
-M2C_UNK func_80026670(s32);                         /* extern */
+M2C_UNK setHeapFindFreeFn();                            /* extern */
+M2C_UNK setHeapAllocFn(s32);                         /* extern */
 extern M2C_UNK D_80060624;
 
-void func_80026610(s32 arg0) {
-    func_80026650();
-    func_80026670(*(&D_80060624 + arg0));
+/* Picks the heap backend at backendIndex: sets the find-free and alloc function pointers from their tables. */ void func_80026610(s32 backendIndex) {
+    setHeapFindFreeFn();
+    setHeapAllocFn(*(&D_80060624 + backendIndex));
 }

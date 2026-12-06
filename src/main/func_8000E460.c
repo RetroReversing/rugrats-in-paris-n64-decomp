@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000E0FC(s32, M2C_UNK, M2C_UNK, s32, s32, u32); /* extern */
+M2C_UNK setSpriteSlot(s32, M2C_UNK, M2C_UNK, s32, s32, u32); /* extern */
 
-void func_8000E460(s32 arg0, s32 arg1) {
+/* Initializes count sprite slots in the grid at gridBase by calling setSpriteSlot for each index. */ void func_8000E460(s32 gridBase, s32 count) {
     s32 var_v0;
-    u16 temp_s1;
-    u32 var_s0;
+    u16 slotCount;
+    u32 i;
 
-    var_s0 = 0;
-    temp_s1 = arg1;
-    for (var_s0 = 0; var_s0 < temp_s1; var_s0 += 1) {
+    i = 0;
+    slotCount = count;
+    for (i = 0; i < slotCount; i += 1) {
 
-            func_8000E0FC(arg0, 6, 6, (var_s0 + 0x101) & 0xFFFF, (var_s0 & 0xFFFF), temp_s1);
+            setSpriteSlot(gridBase, 6, 6, (i + 0x101) & 0xFFFF, (i & 0xFFFF), slotCount);
 }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,38 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800211F0(void *, s32);                 /* extern */
-M2C_UNK func_8002D28C(s32);                         /* extern */
-s32 func_8002D30C(s32);                             /* extern */
+M2C_UNK releaseSlotHandle(void *, s32);                 /* extern */
+M2C_UNK freeSubObjectBuffers(s32);                         /* extern */
+s32 decSubObjectRefCount(s32);                             /* extern */
 
-void func_8002144C(s32 *arg0, void *arg1, void *arg2) {
-    s32 temp_a0;
-    s32 temp_s0_2;
-    s32 temp_v1_2;
-    s32 var_s1;
-    void *temp_s0;
-    void *temp_v1;
+/* Clears owner's visibility bit on entry, then drops this owner's reference on each child; when a child's count hits zero it unlinks it, and frees the child object if the object's flag bit 0 is set and its refcount is gone. */ void func_8002144C(s32 *obj, void *owner, void *entry) {
+    s32 tableBase;
+    s32 childObj;
+    s32 bit;
+    s32 i;
+    void *child;
+    void *counterPtr;
 
-    var_s1 = 0;
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (M2C_FIELD(arg2, s32 *, 0) & ~(1 << M2C_FIELD(arg1, s32 *, 0x10)));
-    if (M2C_FIELD(arg2, u16 *, 0x2C) != 0) {
+    i = 0;
+    M2C_FIELD(entry, s32 *, 0) = (s32) (M2C_FIELD(entry, s32 *, 0) & ~(1 << M2C_FIELD(owner, s32 *, 0x10)));
+    if (M2C_FIELD(entry, u16 *, 0x2C) != 0) {
         do {
-            temp_s0 = *(s32 *)(((var_s1 & 0xFFFF) * 4) + M2C_FIELD(arg2, s32 *, 0x30));
-            temp_a0 = M2C_FIELD(temp_s0, s32 *, 0xC);
-            temp_v1 = temp_a0 + M2C_FIELD(arg1, s32 *, 0x10);
-            M2C_FIELD(temp_v1, u8 *, 0x38) = (u8) (M2C_FIELD(temp_v1, u8 *, 0x38) - 1);
-            temp_v1_2 = M2C_FIELD(arg1, s32 *, 0x10);
-            if (M2C_FIELD((temp_a0 + temp_v1_2), u8 *, 0x38) == 0) {
-                func_800211F0(arg1, M2C_FIELD(((temp_v1_2 * 4) + temp_a0), s32 *, 0x30));
-                if (*arg0 & 1) {
-                    temp_s0_2 = M2C_FIELD(temp_s0, s32 *, 4);
-                    if (func_8002D30C(temp_s0_2) == 0) {
-                        func_8002D28C(temp_s0_2);
+            child = *(s32 *)(((i & 0xFFFF) * 4) + M2C_FIELD(entry, s32 *, 0x30));
+            tableBase = M2C_FIELD(child, s32 *, 0xC);
+            counterPtr = tableBase + M2C_FIELD(owner, s32 *, 0x10);
+            M2C_FIELD(counterPtr, u8 *, 0x38) = (u8) (M2C_FIELD(counterPtr, u8 *, 0x38) - 1);
+            bit = M2C_FIELD(owner, s32 *, 0x10);
+            if (M2C_FIELD((tableBase + bit), u8 *, 0x38) == 0) {
+                releaseSlotHandle(owner, M2C_FIELD(((bit * 4) + tableBase), s32 *, 0x30));
+                if (*obj & 1) {
+                    childObj = M2C_FIELD(child, s32 *, 4);
+                    if (decSubObjectRefCount(childObj) == 0) {
+                        freeSubObjectBuffers(childObj);
                     }
                 }
             }
-            var_s1 += 1;
-        } while ((u32) (var_s1 & 0xFFFF) < (u16) M2C_FIELD(arg2, u16 *, 0x2C));
+            i += 1;
+        } while ((u32) (i & 0xFFFF) < (u16) M2C_FIELD(entry, u16 *, 0x2C));
     }
 }
 

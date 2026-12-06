@@ -1,37 +1,34 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80241658 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003B998 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to invertAffineTransform in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* Inverts a 3x4 affine transform (3x3 matrix plus translation) from src into dst. */
-void func_800422C8(void *arg0, void *arg1) {
-    f32 *dst = arg0;
-    f32 *src = arg1;
-    f32 p00, p01, p10, p11, p20, p21;
-    f32 cof0, cof1, cof2;
+/* Inverts a 3x4 affine transform (3x3 matrix plus translation) from inMatrix into outMatrix. */
+void func_800422C8(void *outMatrix, void *inMatrix) {
+    f32 *dst = outMatrix;
+    f32 *src = inMatrix;
+    f32 prod00, prod01, prod10, prod11, prod20, prod21;
+    f32 cofactor0, cofactor1, cofactor2;
     f32 invDet;
     f32 negInvDet;
-    f32 src4, src8, src7, src5, src3, src6;
+    f32 m4, m8, m7, m5, m3, m6;
 
-    src4 = src[4];
-    src8 = src[8];
-    p00 = src4 * src8;
-    src7 = src[7];
-    src5 = src[5];
-    p01 = src7 * src5;
-    src3 = src[3];
-    p11 = src3 * src8;
-    src6 = src[6];
-    p10 = src6 * src5;
-    p20 = src3 * src7;
-    p21 = src6 * src4;
-    cof0 = p00 - p01;
-    cof1 = p10 - p11;
-    cof2 = p20 - p21;
-    invDet = 1.0f / ((src[0] * cof0) + (src[1] * cof1) + (src[2] * cof2));
-    dst[0] = invDet * cof0;
-    dst[3] = invDet * cof1;
-    dst[6] = invDet * cof2;
+    m4 = src[4];
+    m8 = src[8];
+    prod00 = m4 * m8;
+    m7 = src[7];
+    m5 = src[5];
+    prod01 = m7 * m5;
+    m3 = src[3];
+    prod11 = m3 * m8;
+    m6 = src[6];
+    prod10 = m6 * m5;
+    prod20 = m3 * m7;
+    prod21 = m6 * m4;
+    cofactor0 = prod00 - prod01;
+    cofactor1 = prod10 - prod11;
+    cofactor2 = prod20 - prod21;
+    invDet = 1.0f / ((src[0] * cofactor0) + (src[1] * cofactor1) + (src[2] * cofactor2));
+    dst[0] = invDet * cofactor0;
+    dst[3] = invDet * cofactor1;
+    dst[6] = invDet * cofactor2;
     negInvDet = -invDet;
     dst[1] = negInvDet * ((src[1] * src[8]) - (src[7] * src[2]));
     dst[4] = invDet * ((src[0] * src[8]) - (src[6] * src[2]));
@@ -43,4 +40,3 @@ void func_800422C8(void *arg0, void *arg1) {
     dst[10] = ((-src[9] * dst[3]) - (src[10] * dst[4])) - (src[11] * dst[5]);
     dst[11] = ((-src[9] * dst[6]) - (src[10] * dst[7])) - (src[11] * dst[8]);
 }
-

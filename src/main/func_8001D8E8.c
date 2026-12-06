@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026690();
-s32 func_800269F4();
-s32 func_80027E8C();
-s32 func_80027F28();
-s32 func_80027FC8();
-extern char D_80060498[];
+s32 allocChunkData();
+s32 heapFree();
+s32 openStreamEntry();
+s32 streamTryClose();
+s32 streamReadBlock();
+extern char sfxBanks[];
 
-void func_8001D8E8(s32 arg0) {
-    s32 sp18;
-    void *temp_s0;
+/* Loads SFX bank entry index: allocates a buffer for its size, streams the data in and closes the stream; on failure frees the buffer and clears it. */ void func_8001D8E8(s32 index) {
+    s32 status;
+    void *entry;
 
-    temp_s0 = (arg0 * 0x10) + D_80060498;
-    if (M2C_FIELD(temp_s0, s32 *, 0) != -1) {
-        M2C_FIELD(temp_s0, s32 *, 8) = func_80026690(M2C_FIELD(temp_s0, s32 *, 4));
-        if (!(func_80027E8C(M2C_FIELD(temp_s0, s32 *, 0), &sp18) & 0xFF) || !(func_80027FC8(M2C_FIELD(temp_s0, s32 *, 0), M2C_FIELD(temp_s0, s32 *, 8), 0, M2C_FIELD(temp_s0, s32 *, 4), &sp18) & 0xFF)) {
-            func_800269F4(M2C_FIELD(temp_s0, s32 *, 8));
-            M2C_FIELD(temp_s0, s32 *, 8) = 0;
+    entry = (index * 0x10) + sfxBanks;
+    if (M2C_FIELD(entry, s32 *, 0) != -1) {
+        M2C_FIELD(entry, s32 *, 8) = allocChunkData(M2C_FIELD(entry, s32 *, 4));
+        if (!(openStreamEntry(M2C_FIELD(entry, s32 *, 0), &status) & 0xFF) || !(streamReadBlock(M2C_FIELD(entry, s32 *, 0), M2C_FIELD(entry, s32 *, 8), 0, M2C_FIELD(entry, s32 *, 4), &status) & 0xFF)) {
+            heapFree(M2C_FIELD(entry, s32 *, 8));
+            M2C_FIELD(entry, s32 *, 8) = 0;
             return;
         }
-        func_80027F28(M2C_FIELD(temp_s0, s32 *, 0), &sp18);
+        streamTryClose(M2C_FIELD(entry, s32 *, 0), &status);
     }
 }
 

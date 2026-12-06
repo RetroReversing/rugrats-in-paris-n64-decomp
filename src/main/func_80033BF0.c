@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* adapted from similar verified C in initDataBankBuffers in TWINE (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,66 +14,67 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80040598();
+s32 dataBankBufSize();
 s32 initAudioStreamState();
 s32 osInvalDCache();
 s32 osCreateMesgQueue();
 s32 osSendMesg();
-extern s8 D_800607D0;
-extern char D_80066EE0[];
-extern char D_800680E0[];
+extern s8 gDataBankUpdateEnabled;
+extern char gDataBanks[];
+extern char gDataBankReady[];
 extern s32 D_80069330;
-extern s32 D_8006933C;
-extern s32 D_80069344;
-extern s32 D_8006934C;
-extern char D_80069350[];
-extern char D_80069368[];
-extern s32 (*D_80085600)(s32, s32);
-extern u8 D_800BCCA0;
-extern s32 *D_8011BE70;
+extern s32 gDataBankTable;
+extern s32 gDataBankBufs;
+extern s32 gDataBankMode;
+extern char gDataBankMsgQueue[];
+extern char gDataBankMsgBuf[];
+extern s32 (*gAudioAlloc)(s32, s32);
+extern u8 gAudioHighRate;
+extern s32 *gDataBankUpdateHook;
 extern s32 updateDataBankVoices;
 
-/* Resets both data bank buffers, creates their message queue and enables data banks. */ void func_80033BF0(s32 mode) {
+/* Resets both data bank slots, creates their message queue and enables data banks. Mode bit 1 allocates the two shared audio buffers. */
+void func_80033BF0(s32 mode) {
     char *bank;
-    char *slot;
+    char *bufSlot;
     s32 bufSize;
     s32 buf;
-    s32 i;
-    s32 j;
+    s32 bankIndex;
+    s32 bufIndex;
     s32 bankOffset;
 
-    i = 0;
-    bank = D_80066EE0;
+    bankIndex = 0;
+    bank = gDataBanks;
     bankOffset = 0;
-    D_8006934C = mode;
-    D_8006933C = 0;
+    gDataBankMode = mode;
+    gDataBankTable = 0;
     do {
         initAudioStreamState(bank, 0, 0, 0, 0);
-        if (D_800BCCA0 != 0) {
+        if (gAudioHighRate != 0) {
             M2C_FIELD(bank, u8 *, 0x11DE) = (u8) (M2C_FIELD(bank, u8 *, 0x11DE) * 2);
         }
-        *(D_800680E0 + bankOffset) = 0;
+        *(gDataBankReady + bankOffset) = 0;
         bank += 0x1228;/*__repair_loop_weight*/do {
-        i += 1;} while (0);
+        bankIndex += 1;} while (0);
         bankOffset += 0x1228;
-    } while (i < 2);/*__repair_call_balance*/if(i){
-    osCreateMesgQueue(D_80069350, D_80069368, 1);}else{
-    osCreateMesgQueue(D_80069350, D_80069368, 1);}
-    osSendMesg(D_80069350, 0, 0);
-    if (D_8006934C & 1) {
-        bufSize = func_80040598(0x10E0);
-        j = 0;
-        slot = &D_80069344;
+    } while (bankIndex < 2);/*__repair_call_balance*/if(bankIndex){
+    osCreateMesgQueue(gDataBankMsgQueue, gDataBankMsgBuf, 1);}else{
+    osCreateMesgQueue(gDataBankMsgQueue, gDataBankMsgBuf, 1);}
+    osSendMesg(gDataBankMsgQueue, 0, 0);
+    if (gDataBankMode & 1) {
+        bufSize = dataBankBufSize(0x10E0);
+        bufIndex = 0;
+        bufSlot = (char *) &gDataBankBufs;
         do {
-            buf = D_80085600(bufSize, 0);
-            j += 1;
-            *(s32 *)slot = buf;
+            buf = gAudioAlloc(bufSize, 0);
+            bufIndex += 1;
+            *(s32 *)bufSlot = buf;
             osInvalDCache(buf, bufSize);
-            slot += 4;
-        } while (j < 2);
+            bufSlot += 4;
+        } while (bufIndex < 2);
     }
-    D_8011BE70 = &updateDataBankVoices;
-    D_800607D0 = 1;
+    gDataBankUpdateHook = &updateDataBankVoices;
+    gDataBankUpdateEnabled = 1;
     D_80069330 = 0;
 }
 

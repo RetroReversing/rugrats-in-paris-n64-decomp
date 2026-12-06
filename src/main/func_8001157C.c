@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D18C(void *, s32); /* matched callee */
-M2C_UNK func_8000D238();                            /* extern */
-M2C_UNK func_8000E4D8(void *, u16);                 /* extern */
-s32 func_80011544(s32, M2C_UNK);                    /* extern */
+void menuOpenWindow(void *, s32); /* matched callee */
+M2C_UNK pushSelectedSubMenu();                            /* extern */
+M2C_UNK refreshMenuItem(void *, u16);                 /* extern */
+s32 checkMenuIndexStep(s32, M2C_UNK);                    /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_80021F90();      /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK applyToObjectsById();      /* extern */
 extern M2C_UNK D_8005CB10;
-extern void *D_800BEC1C;
-extern s32 D_800BF244;
-extern s32 D_800C0144;
-extern s32 D_800C014C;
+extern void *gMenuCursor;
+extern s32 gMenuItemCount;
+extern s32 gButtonsHeld;
+extern s32 gButtonsPressed;
 extern s32 D_800C0C78;
-extern s32 D_800C1E38;
-extern void *D_80117818;
-extern s32 D_8011781C;
+extern s32 gMenuItemIndex;
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
 extern u16 D_8011781E;
-extern s8 D_8011B8C2;
+extern s8 gMenuRunState;
 extern s32 D_8011BD34;
-extern M2C_UNK func_8000B154;
-extern M2C_UNK func_8000B194;
-extern M2C_UNK func_8000B294;
-extern M2C_UNK func_8000B2B4;
+extern M2C_UNK setSpriteTintRgb;
+extern M2C_UNK setSpriteTintDefault;
+extern M2C_UNK setSpriteTintMauve;
+extern M2C_UNK setObjectPulseHigh;
 
 typedef struct {
     char pad0[0x8];
@@ -57,77 +57,77 @@ typedef struct {
     u16 m158;
 } Rec_func_8001157C_D_800BEC1C;
 
-void func_8001157C(void) {
-    M2C_UNK *var_a1_2;
-    M2C_UNK var_a1;
+/* Runs one frame of the menu cursor: opens on first use, moves with up/down, handles confirm/cancel, and positions the cursor sprite. */ void func_8001157C(void) {
+    M2C_UNK *itemCallback;
+    M2C_UNK direction;
     s32 var_a0;
-    s32 var_a0_2;
+    s32 cursorId;
     s32 var_v0;
-    s32 temp;
+    s32 heldUp;
 
-    if (D_800C1E38 == -2) {
-        D_8011781C = 1;
+    if (gMenuItemIndex == -2) {
+        gMenuSelected = 1;
         return;
     }
-    if (D_800C1E38 == -1) {
-        var_a1 = -1;
-        temp = D_800C0144 & 0x10;
-        if (temp) {
-          s32 var_a0_1;
-            var_a0_1 = D_800BF244 - 1;
-          D_800C1E38 = func_80011544(var_a0_1, var_a1);
+    if (gMenuItemIndex == -1) {
+        direction = -1;
+        heldUp = gButtonsHeld & 0x10;
+        if (heldUp) {
+          s32 startIndex;
+            startIndex = gMenuItemCount - 1;
+          gMenuItemIndex = checkMenuIndexStep(startIndex, direction);
         } else {
-          s32 var_a0_2_;
-            var_a0_2_ = 0;
-            var_a1 = 1;
-          D_800C1E38 = func_80011544(var_a0_2_, var_a1);
+          s32 firstIndex;
+            firstIndex = 0;
+            direction = 1;
+          gMenuItemIndex = checkMenuIndexStep(firstIndex, direction);
         }
         
-        if (D_800C1E38 < 0) {
-            D_8011781C = 1;
-            D_800C1E38 = -1;
-            func_80021CB4(0x1FE);
-            func_80021CB4(0x1FD);
-            func_8000E4D8(D_80117818, D_8011781E);
-            func_80021F90(0x1FE, &func_8000B2B4);
-            func_80021F90(0x1FE, &func_8000B194);
-            func_80021F90(0x1FD, &func_8000B2B4);
+        if (gMenuItemIndex < 0) {
+            gMenuSelected = 1;
+            gMenuItemIndex = -1;
+            freeObjectsById(0x1FE);
+            freeObjectsById(0x1FD);
+            refreshMenuItem(gActiveMenu, D_8011781E);
+            applyToObjectsById(0x1FE, &setObjectPulseHigh);
+            applyToObjectsById(0x1FE, &setSpriteTintDefault);
+            applyToObjectsById(0x1FD, &setObjectPulseHigh);
             return;
         } else {
-            D_8011781C = 0;
-            func_80021CB4(0x1FE);
-            func_80021CB4(0x1FD);
-            func_8000E4D8(D_80117818, D_8011781E);
-            func_80021F90(0x1FE, &func_8000B2B4);
-            func_80021F90(0x1FE, &func_8000B194);
-            func_80021F90(0x1FD, &func_8000B2B4);
+            gMenuSelected = 0;
+            freeObjectsById(0x1FE);
+            freeObjectsById(0x1FD);
+            refreshMenuItem(gActiveMenu, D_8011781E);
+            applyToObjectsById(0x1FE, &setObjectPulseHigh);
+            applyToObjectsById(0x1FE, &setSpriteTintDefault);
+            applyToObjectsById(0x1FD, &setObjectPulseHigh);
             return;
         }
     }
-    if (D_800C014C & 0x10) {
-        func_80021F90((D_800C1E38 + 0x104) & 0xFFFF, &func_8000B294);
-        D_800C1E38 = func_80011544(D_800C1E38 - 1, -1);
+    if (gButtonsPressed & 0x10) {
+        applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintMauve);
+        gMenuItemIndex = checkMenuIndexStep(gMenuItemIndex - 1, -1);
         playSfx(0x1A);
-        if (D_800C1E38 < 0) {
-            D_8011781C = 1;
-            D_800C1E38 = -1;
+        if (gMenuItemIndex < 0) {
+            gMenuSelected = 1;
+            gMenuItemIndex = -1;
             return;
         }
-    } else if (D_800C014C & 0x20) {
-        func_80021F90((D_800C1E38 + 0x104) & 0xFFFF, &func_8000B294);
+    } else if (gButtonsPressed & 0x20) {
+        applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintMauve);
         playSfx(0x17);
-        D_800C1E38 = func_80011544(D_800C1E38 + 1, 1);
-        if (D_800C1E38 < 0) {
-            D_8011781C = 1;
-            D_800C1E38 = -1;
+        gMenuItemIndex = checkMenuIndexStep(gMenuItemIndex + 1, 1);
+        if (gMenuItemIndex < 0) {
+            gMenuSelected = 1;
+            gMenuItemIndex = -1;
             return;
         }
-    } else if (D_800C014C & 0xC0) {
+    } else if (gButtonsPressed & 0xC0) {
         if (D_800C0C78 < 8) {
             return;
         }
         playSfx(0x18);
-        (((Rec_func_8001157C_D_80117818 *) D_80117818)->m8) = (s32) ((((Rec_func_8001157C_D_80117818 *) D_80117818)->m8) | 8);
+        (((Rec_func_8001157C_D_80117818 *) gActiveMenu)->m8) = (s32) ((((Rec_func_8001157C_D_80117818 *) gActiveMenu)->m8) | 8);
         if (D_8011BD34 == 0) {
             D_8011BD34 = 8;
         } else {
@@ -135,22 +135,22 @@ void func_8001157C(void) {
         }
     }
     {
-        if (D_800C014C & 0x400) {
-            func_8000D238();
-            D_8011B8C2 = 2;
-            func_8000D18C(D_80117818, (s32) &D_8005CB10);
+        if (gButtonsPressed & 0x400) {
+            pushSelectedSubMenu();
+            gMenuRunState = 2;
+            menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
         }
-        (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m118) = 16.0f;
-        (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m11C) = (f32) ((D_800C1E38 * 0xD) + 0x30);
-        (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m124) = 6.7f;
-        (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m128) = 0.33f;
-        (((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m158) = (u16) (((((Rec_func_8001157C_D_800BEC1C *) D_800BEC1C)->m158) | 0x300) & 0xFFDF);
-        func_80021F90(0x102, &func_8000B294);
-        var_a1_2 = &func_8000B154;
-        var_a0_2 = D_800C1E38 + 0x104;
-        var_a0_2 &= 0xFFFF;
+        (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m118) = 16.0f;
+        (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m11C) = (f32) ((gMenuItemIndex * 0xD) + 0x30);
+        (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m124) = 6.7f;
+        (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m128) = 0.33f;
+        (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m158) = (u16) (((((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m158) | 0x300) & 0xFFDF);
+        applyToObjectsById(0x102, &setSpriteTintMauve);
+        itemCallback = &setSpriteTintRgb;
+        cursorId = gMenuItemIndex + 0x104;
+        cursorId &= 0xFFFF;
 block_23:
-        func_80021F90(var_a0_2, var_a1_2);
+        applyToObjectsById(cursorId, itemCallback);
     }
 }
 

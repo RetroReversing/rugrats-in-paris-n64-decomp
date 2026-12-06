@@ -1,8 +1,7 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void setupAudioStream(void *); /* matched callee */
-void func_8003955C(void *arg0) {
-    setupAudioStream(arg0);
+/* Forwards its stream argument to setupAudioStream. */
+void func_8003955C(void *stream);
+void func_8003955C(void *stream) {
+    setupAudioStream(stream);
 }
-

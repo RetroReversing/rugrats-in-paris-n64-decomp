@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osContStartReadData(s32); /* matched callee */
-extern M2C_UNK D_8011FD48;
+extern M2C_UNK gPadMesgQueue;
 
-void func_80028790(void) {
-    osContStartReadData((s32) &D_8011FD48);
+/* Starts an asynchronous controller read into the pad message queue. */ void func_80028790(void) {
+    osContStartReadData((s32) &gPadMesgQueue);
 }

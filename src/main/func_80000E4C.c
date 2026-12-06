@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80000E4C(const void *arg0, s32 **arg1) {
-    s32 __cursor_val;
-    s32 *temp_v0;
-    s32 temp;
+/* Reads a word index at *cursor and advances the cursor past it. If table's flag at +0x20 is clear, the cursor is then pointed at table's base (+0x10) plus index * 4; otherwise it is left after the index. */ s32 func_80000E4C(const void *table, s32 **cursor) {
+    s32 index;
+    s32 *slot;
+    s32 byteOffset;
 
-    temp_v0 = *arg1;
-    __cursor_val = *temp_v0;
-    *arg1 = (s8 *) temp_v0 + 4;
+    slot = *cursor;
+    index = *slot;
+    *cursor = (s8 *) slot + 4;
     do { } while (0);
-    temp = __cursor_val * 4;
-    if (M2C_FIELD(arg0, const s32 *, 0x20) != 0) {
+    byteOffset = index * 4;
+    if (M2C_FIELD(table, const s32 *, 0x20) != 0) {
         goto __shared_return_0;
     }
-    *arg1 = M2C_FIELD(arg0, const s32 *, 0x10) + temp;
+    *cursor = M2C_FIELD(table, const s32 *, 0x10) + byteOffset;
     __shared_return_0:
     return 0;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80081578 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AEE58 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
@@ -27,11 +27,11 @@ static __inline__ void checksum(u16 *ptr,u16 *sum,u16 *inv){u16 *end=ptr+14;*sum
 
 /* Reads the pak's ID block (page 1), validates or repairs it, copies it into the
  * OSPfs header, and reads the directory block. Returns 0 on success, else an error code. */
-s32 func_800504E8(OSPfs *pfs){u16 raw[16];u16 repaired[16];u16 sum,inv;s32 ret;u16 *blk;u8 nbank;
-if(pfs->status!=0){ret=__osPfsSelectBank(pfs,0);if(ret!=0)return ret;}ret=__osContRamRead(pfs->channel,pfs->id,1,raw);if(ret!=0)return ret;
-checksum(raw,&sum,&inv);blk=raw;
-if(raw[14]!=sum||raw[15]!=inv){ret=__osCheckPackId(pfs,blk);if(ret==10){ret=__osRepairPackId(pfs,blk,repaired);if(ret!=0)return ret;blk=repaired;}else if(ret!=0)return ret;}
-if(!(blk[12]&1)){ret=__osRepairPackId(pfs,blk,repaired);if(ret!=0)return ret;blk=repaired;if(!(blk[12]&1))return 11;}
-bcopy(blk,(u8*)pfs+0xc,0x20);pfs->version=((u8*)blk)[0x1B];nbank=((u8*)blk)[0x1A];pfs->dir_size=0x10;pfs->inode_size=8;pfs->status64=nbank;pfs->off60=nbank*2+3;pfs->bank=(pfs->status64+1)*8;pfs->off5c=pfs->bank+pfs->status64*8;
-ret=__osContRamRead(pfs->channel,pfs->id,7,(u16*)((u8*)pfs+0x2c));if(ret!=0)return ret;return 0;}
+/* Reads the pak's ID block (page 1), validates or repairs it, copies it into the OSPfs header, and reads the directory block. Returns 0 on success, else an error code. */ s32 func_800504E8(OSPfs *pfs){u16 rawIdBlock[16];u16 repairedIdBlock[16];u16 sum,inv;s32 err;u16 *idBlock;u8 bankCount;
+if(pfs->status!=0){err=__osPfsSelectBank(pfs,0);if(err!=0)return err;}err=__osContRamRead(pfs->channel,pfs->id,1,rawIdBlock);if(err!=0)return err;
+checksum(rawIdBlock,&sum,&inv);idBlock=rawIdBlock;
+if(rawIdBlock[14]!=sum||rawIdBlock[15]!=inv){err=__osCheckPackId(pfs,idBlock);if(err==10){err=__osRepairPackId(pfs,idBlock,repairedIdBlock);if(err!=0)return err;idBlock=repairedIdBlock;}else if(err!=0)return err;}
+if(!(idBlock[12]&1)){err=__osRepairPackId(pfs,idBlock,repairedIdBlock);if(err!=0)return err;idBlock=repairedIdBlock;if(!(idBlock[12]&1))return 11;}
+bcopy(idBlock,(u8*)pfs+0xc,0x20);pfs->version=((u8*)idBlock)[0x1B];bankCount=((u8*)idBlock)[0x1A];pfs->dir_size=0x10;pfs->inode_size=8;pfs->status64=bankCount;pfs->off60=bankCount*2+3;pfs->bank=(pfs->status64+1)*8;pfs->off5c=pfs->bank+pfs->status64*8;
+err=__osContRamRead(pfs->channel,pfs->id,7,(u16*)((u8*)pfs+0x2c));if(err!=0)return err;return 0;}
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800157C0(void *arg0) {
-    u8 temp_v1;
+/* Marks the sprite's flags with 5 and lowers its alpha by 4 per call; alpha below 4 is left as it is. */ /* Marks the sprite's flags with 5 and lowers its alpha by 4 per call, stopping at zero. */ void func_800157C0(void *sprite) {
+    u8 alpha;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x150);
-    M2C_FIELD(arg0, u16 *, 0x158) = (u16) (M2C_FIELD(arg0, u16 *, 0x158) | 5);
-    if (temp_v1 >= 4U) {
-        M2C_FIELD(arg0, u8 *, 0x150) = (u8) (temp_v1 - 4);
+    alpha = M2C_FIELD(sprite, u8 *, 0x150);
+    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 5);
+    if (alpha >= 4U) {
+        M2C_FIELD(sprite, u8 *, 0x150) = (u8) (alpha - 4);
     }
 }
 

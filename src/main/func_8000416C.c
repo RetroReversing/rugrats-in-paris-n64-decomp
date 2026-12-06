@@ -7,28 +7,28 @@ typedef struct {
     s32 f20;
     s32 f24;
 } S416C;
-s32 func_80004030(S416C *);
-s32 func_800278F8(s32);
-s32 func_8002798C(void);
-extern void *D_80117824;
+s32 spawnMenuEffect(S416C *);
+s32 waitFrames(s32);
+s32 endCurrentTask(void);
+extern void *gCurrentTask;
 
-void func_8000416C(void) {
-    S416C sp10;
-    u16 var_s1;
-    S416C *temp_s0 = *(S416C **)((u8 *)D_80117824 + 0x24);
+/* Spawns a menu effect for each entry in the task's effect sequence, waiting the sequence delay between spawns, then ends the task. */ void func_8000416C(void) {
+    S416C effect;
+    u16 i;
+    S416C *seq = *(S416C **)((u8 *)gCurrentTask + 0x24);
 
-    for (var_s1 = 0; var_s1 < temp_s0->f1C; var_s1++) {
-        sp10.f00 = temp_s0->f00;
-        sp10.f04 = temp_s0->f04;
-        sp10.f08 = temp_s0->f08;
-        sp10.f0C = temp_s0->f0C;
-        sp10.f10 = temp_s0->f10;
-        sp10.f14 = temp_s0->f14;
-        sp10.f18 = temp_s0->f18;
-        sp10.f24 = temp_s0->f24;
-        func_80004030(&sp10);
-        func_800278F8(temp_s0->f20);
+    for (i = 0; i < seq->f1C; i++) {
+        effect.f00 = seq->f00;
+        effect.f04 = seq->f04;
+        effect.f08 = seq->f08;
+        effect.f0C = seq->f0C;
+        effect.f10 = seq->f10;
+        effect.f14 = seq->f14;
+        effect.f18 = seq->f18;
+        effect.f24 = seq->f24;
+        spawnMenuEffect(&effect);
+        waitFrames(seq->f20);
     }
-    func_8002798C();
+    endCurrentTask();
 }
 

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,34 +17,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BD04(void); /* matched callee */
-s32 func_8001BD24(void); /* matched callee */
-u32 func_800289B8(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32 *); /* extern */
+s32 isMotorPakReady(void); /* matched callee */
+s32 isGbPakReady(void); /* matched callee */
+u32 findMemCardFile(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32 *); /* extern */
 s32 osPfsFileState(M2C_UNK *, s32, M2C_UNK *);      /* extern */
 s32 osPfsFreeBlocks(M2C_UNK *, u32 *);              /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern M2C_UNK D_8005E2D0;
 extern M2C_UNK D_8005E2E0;
-extern M2C_UNK D_800C0600;
+extern M2C_UNK gMemCardPfs;
 
+/* Reports the state of the memory card: 1 = no card, 2 = bad/unformatted card, 3 = not ready,
+   4 = empty, 5 = low on free blocks, 7 = wrong card, 10 = unformatted, 0xA = busy, 0xB = bad state.
+   Returns 4 when all file slots are in use but blocks remain, 0 when the status is unknown. */
 s32 func_8001B3C8(void) {
-    u8 sp18[0x20];
-    s32 sp38;
-    u32 sp3C;
-    M2C_UNK var_a2;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    s32 var_s0;
-    s32 var_v0;
-    u32 temp_v0;
+    u8 fileStateBuf[0x20];
+    s32 fileIndex;
+    u32 freeBlocks;
+    M2C_UNK gameId;
+    s32 fileInUse;
+    s32 nextIndex;
+    s32 usedFileCount;
+    s32 result;
+    u32 lookupStatus;
 
-    var_a2 = 0x4E524B45;
-    if (D_80000300 == 0)
+    gameId = 0x4E524B45;
+    if (osTvType == 0)
     {
-        var_a2 = 0x4E524B50;
+        gameId = 0x4E524B50;
     }
-    temp_v0 = func_800289B8(&D_800C0600, 0x3738, var_a2, &D_8005E2D0, &D_8005E2E0, &sp38);
-    switch (temp_v0)
+    lookupStatus = findMemCardFile(&gMemCardPfs, 0x3738, gameId, &D_8005E2D0, &D_8005E2E0, &fileIndex);
+    switch (lookupStatus)
     {
     case 1:
         return 1;
@@ -57,41 +59,39 @@ s32 func_8001B3C8(void) {
     case 10:
         return 2;
     case 11:
-        if (func_8001BD04() & 0xFF)
+        if (isMotorPakReady() & 0xFF)
         {
             return 0xA;
         }
-        return (-((func_8001BD24() & 0xFF) != 0) & 0xB) | 3;
+        return (-((isGbPakReady() & 0xFF) != 0) & 0xB) | 3;
     default:
-        if (osPfsFreeBlocks(&D_800C0600, &sp3C) != 0)
+        if (osPfsFreeBlocks(&gMemCardPfs, &freeBlocks) != 0)
         {
         case 0:
             return 0;
         }
-        var_s0 = 0;
-        sp38 = 0;
+        usedFileCount = 0;
+        fileIndex = 0;
         do
         {
-            temp_v0_2 = osPfsFileState(&D_800C0600, sp38, sp18) == 0;
-            temp_v1 = sp38 + 1;
-            sp38 = temp_v1;
-            var_s0 += temp_v0_2;
-        } while (temp_v1 < 0x10);
-        if (var_s0 == 0x10)
+            fileInUse = osPfsFileState(&gMemCardPfs, fileIndex, fileStateBuf) == 0;
+            nextIndex = fileIndex + 1;
+            fileIndex = nextIndex;
+            usedFileCount += fileInUse;
+        } while (nextIndex < 0x10);
+        if (usedFileCount == 0x10)
         {
-          var_v0 = 4;
+          result = 4;
         }
         else
         {
-            if (sp3C == 0)
+            if (freeBlocks == 0)
             {
                 return 4;
             }
-            var_v0 = -(sp3C < 0x200U) & 5;
-            /* Duplicate return node #19. Try simplifying control flow for better match */
-            return var_v0;
+            result = -(freeBlocks < 0x200U) & 5;
+            return result;
         }
-        return var_v0;
+        return result;
     }
 }
-

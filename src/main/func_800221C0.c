@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,44 +18,44 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800BEB1C;
-extern M2C_UNK *D_8011BE80;
+extern u16 gMenuFlags;
+extern M2C_UNK *gSpriteList;
 
-void func_800221C0(void) {
-    M2C_UNK *var_a0;
-    M2C_UNK *var_a1;
-    M2C_UNK *var_a2;
-    M2C_UNK *var_a3;
+/* Sorts gSpriteList in place by the u16 key at 0x15C (highest first), then sets gMenuFlags bit 0. Skipped when the list is empty or gMenuFlags bits 0-1 are set. */ void func_800221C0(void) {
+    M2C_UNK *other;
+    M2C_UNK *cur;
+    M2C_UNK *prev;
+    M2C_UNK *link;
 
-    if ((D_8011BE80 != NULL) && !(D_800BEB1C & 3)) {
-        var_a3 = &D_8011BE80;
-        var_a1 = *var_a3;
-        if (var_a1 != NULL) {
+    if ((gSpriteList != NULL) && !(gMenuFlags & 3)) {
+        link = &gSpriteList;
+        cur = *link;
+        if (cur != NULL) {
             do {
-                var_a0 = *var_a1;
-                var_a2 = var_a1;
-                if (var_a0 != NULL) {
+                other = *cur;
+                prev = cur;
+                if (other != NULL) {
                     do {
-                        if ((u16) M2C_FIELD(var_a1, u16 *, 0x15C) < (u16) M2C_FIELD(var_a0, u16 *, 0x15C)) {
-                            *var_a3 = var_a0;
-                            *var_a2 = M2C_FIELD(var_a0, M2C_UNK **, 0);
-                            M2C_FIELD(var_a0, M2C_UNK **, 0) = var_a1;
-                            var_a1 = var_a0;
-                            var_a0 = *var_a2;
+                        if ((u16) M2C_FIELD(cur, u16 *, 0x15C) < (u16) M2C_FIELD(other, u16 *, 0x15C)) {
+                            *link = other;
+                            *prev = M2C_FIELD(other, M2C_UNK **, 0);
+                            M2C_FIELD(other, M2C_UNK **, 0) = cur;
+                            cur = other;
+                            other = *prev;
                         } else {
-                            var_a2 = var_a0;
-                            var_a0 = M2C_FIELD(var_a0, M2C_UNK **, 0);
+                            prev = other;
+                            other = M2C_FIELD(other, M2C_UNK **, 0);
                         }
-                    } while (var_a0 != NULL);
+                    } while (other != NULL);
                 }
-                var_a3 = var_a1;
-                var_a1 = *var_a1;
-            } while (var_a1 != NULL);
+                link = cur;
+                cur = *cur;
+            } while (cur != NULL);
         }
         do {
 
-        } while (var_a1 != NULL);
-        D_800BEB1C |= 1;
+        } while (cur != NULL);
+        gMenuFlags |= 1;
     }
 }
 

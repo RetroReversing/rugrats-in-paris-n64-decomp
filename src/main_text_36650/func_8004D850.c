@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80078190 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800991B0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,17 +30,17 @@
 /* identical to func_800097B0 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readViCounter in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
-s32 func_8004A400(void);
+s32 __osDisableInt(void);
 void __osRestoreInt(s32);
-extern s32 *D_80061920;
+extern s32 *gViActiveContext;
 
-/* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 func_8004D850(void) {
-    s32 counter;
+/* Reads word 1 of the active VI context with interrupts disabled, so the read is consistent with the retrace handler, and returns it. */ /* Reads word 1 of the VI context with interrupts disabled, so the value is read consistently, and returns it. */ s32 func_8004D850(void) {
+    s32 contextWord;
     s32 savedInterrupts;
 
-    savedInterrupts = func_8004A400();
-    counter = D_80061920[1];
+    savedInterrupts = __osDisableInt();
+    contextWord = gViActiveContext[1];
     __osRestoreInt(savedInterrupts);
-    return counter;
+    return contextWord;
 }
 

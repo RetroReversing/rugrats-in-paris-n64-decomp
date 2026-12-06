@@ -18,54 +18,54 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800269F4(M2C_UNK *);                   /* extern */
-extern M2C_UNK *D_800BEC10;
-extern M2C_UNK *D_800C00E4;
-extern M2C_UNK *D_800C0128;
-extern M2C_UNK *D_800C1E24;
-extern M2C_UNK *D_8011F95C;
+M2C_UNK heapFree(M2C_UNK *);                   /* extern */
+extern M2C_UNK *gCachedResourceList;
+extern M2C_UNK *gInUseSecondaryList;
+extern M2C_UNK *gPendingFreeC;
+extern M2C_UNK *gCachedSecondaryList;
+extern M2C_UNK *gPendingFreeHead;
 
-s32 func_8002FE74(void) {
-    M2C_UNK *temp_a0;
-    M2C_UNK *temp_a0_2;
-    M2C_UNK *temp_a0_3;
-    M2C_UNK *temp_a0_4;
-    M2C_UNK *temp_a0_5;
+/* Frees every block still queued on the five pending-free lists, emptying each list as it goes. */ s32 func_8002FE74(void) {
+    M2C_UNK *block;
+    M2C_UNK *blockB;
+    M2C_UNK *blockC;
+    M2C_UNK *blockD;
+    M2C_UNK *blockE;
 
-    if (D_800BEC10 != NULL) {
+    if (gCachedResourceList != NULL) {
 loop_1:
-        temp_a0 = D_800BEC10;
-        D_800BEC10 = *temp_a0;
-        func_800269F4(temp_a0);
-        if (D_800BEC10 != NULL) {
+        block = gCachedResourceList;
+        gCachedResourceList = *block;
+        heapFree(block);
+        if (gCachedResourceList != NULL) {
             goto loop_1;
         }
     }
-    while (D_800C0128 != NULL) {
-        temp_a0_2 = D_800C0128;
-        D_800C0128 = *temp_a0_2;
-        func_800269F4(temp_a0_2);
+    while (gPendingFreeC != NULL) {
+        blockB = gPendingFreeC;
+        gPendingFreeC = *blockB;
+        heapFree(blockB);
     }
-    if (D_800C1E24 != NULL) {
+    if (gCachedSecondaryList != NULL) {
 loop_6:
-        temp_a0_3 = D_800C1E24;
-        D_800C1E24 = *temp_a0_3;
-        func_800269F4(temp_a0_3);
-        if (D_800C1E24 != NULL) {
+        blockC = gCachedSecondaryList;
+        gCachedSecondaryList = *blockC;
+        heapFree(blockC);
+        if (gCachedSecondaryList != NULL) {
             goto loop_6;
         }
     }
-    while (D_800C00E4 != NULL) {
-        temp_a0_4 = D_800C00E4;
-        D_800C00E4 = *temp_a0_4;
-        func_800269F4(temp_a0_4);
+    while (gInUseSecondaryList != NULL) {
+        blockD = gInUseSecondaryList;
+        gInUseSecondaryList = *blockD;
+        heapFree(blockD);
     }
-    if (D_8011F95C != NULL) {
+    if (gPendingFreeHead != NULL) {
         do {
-            temp_a0_5 = D_8011F95C;
-            D_8011F95C = *temp_a0_5;
-            func_800269F4(temp_a0_5);
-        } while (D_8011F95C != NULL);
+            blockE = gPendingFreeHead;
+            gPendingFreeHead = *blockE;
+            heapFree(blockE);
+        } while (gPendingFreeHead != NULL);
     }
     return 1;
 }

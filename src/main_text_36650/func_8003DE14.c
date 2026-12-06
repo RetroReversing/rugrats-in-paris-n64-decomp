@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023DC44 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80029694 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003DBC4(s32);                         /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK stopSoundEntity(s32);                         /* extern */
+extern u8 gAudioReady;
 
-void func_8003DE14(s32 arg0) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        func_8003DBC4(arg0);
-        func_8003900C();
+/* Stops a sound entity while holding the worker lock, if audio is ready. */ void func_8003DE14(s32 entity) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        stopSoundEntity(entity);
+        workerLockRelease();
     }
 }

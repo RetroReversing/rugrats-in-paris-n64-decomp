@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800B17D0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B7D0 in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,14 +28,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053260(void); /* matched callee */
+s32 siDeviceBusy(void); /* matched callee */
 extern M2C_UNK D_A0000000;
 
-s32 func_80052750(s32 arg0, s32 arg1) {
-    if (func_80053260() != 0) {
+/* Writes a word to a serial-interface register through the uncached segment, failing with -1 while the SI device is busy. */ s32 func_80052750(s32 devAddr, s32 data) {
+    if (siDeviceBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(devAddr | 0xA0000000U) = data;
     return 0;
 }
 

@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80023F2C();                                /* extern */
+f32 vec3Magnitude();                                /* extern */
 
-void func_80023F6C(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv1;
+/* Scales the vec3 at vec to unit length in place; a zero-length vector is left unchanged. */ void func_80023F6C(void *vec) {
+    f32 length;
+    f32 invLength;
 
-    temp_fv0 = func_80023F2C();
-    if (temp_fv0 != 0.0f) {
-        temp_fv1 = 1.0f / temp_fv0;
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) * temp_fv1);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) * temp_fv1);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) * temp_fv1);
+    length = vec3Magnitude();
+    if (length != 0.0f) {
+        invLength = 1.0f / length;
+        M2C_FIELD(vec, f32 *, 0) = (f32) (M2C_FIELD(vec, f32 *, 0) * invLength);
+        M2C_FIELD(vec, f32 *, 4) = (f32) (M2C_FIELD(vec, f32 *, 4) * invLength);
+        M2C_FIELD(vec, f32 *, 8) = (f32) (M2C_FIELD(vec, f32 *, 8) * invLength);
     }
 }

@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026FE0(s32); /* matched callee */
-s32 func_80027430(s32);                             /* extern */
-M2C_UNK func_8002854C(M2C_UNK *, s32);              /* extern */
-extern s32 (*D_80060620)(void *, s32);
+s32 heapBlockSizeFor(s32); /* matched callee */
+s32 heapSealBlock(s32);                             /* extern */
+M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
+extern s32 (*gHeapAllocFn)(void *, s32);
 extern M2C_UNK D_800663A8;
 
-s32 func_80026D18(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v0;
+/* Allocates size bytes from a heap region through gHeapAllocFn and seals the block; returns the sealed result, or 0 if the allocation fails. */ s32 func_80026D18(void *region, s32 size) {
+    s32 block;
+    s32 result;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        func_8002854C(&D_800663A8, M2C_FIELD(arg0, s32 *, 0x24));
+    if (M2C_FIELD(region, s32 *, 4) == 0) {
+        debugPrintf(&D_800663A8, M2C_FIELD(region, s32 *, 0x24));
 loop_2:
         goto loop_2;
     }
-    var_v0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
-        return var_v0;
+    result = 0;
+    if (M2C_FIELD(region, s32 *, 8) == 0) {
+        return result;
     }
-    temp_v0 = D_80060620(arg0, func_80026FE0(arg1));
-    if (temp_v0 != 0) {
-        var_v0 = func_80027430(temp_v0);
+    block = gHeapAllocFn(region, heapBlockSizeFor(size));
+    if (block != 0) {
+        result = heapSealBlock(block);
         /* Duplicate return node #7. Try simplifying control flow for better match */
-        return var_v0;
+        return result;
     }
     return 0;
 }

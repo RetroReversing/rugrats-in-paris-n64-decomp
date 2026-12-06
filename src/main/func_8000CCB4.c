@@ -19,42 +19,42 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK playSfxVolume(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C(void);                         /* extern */
-s32 func_8002C9C8();                                /* extern */
-extern s32 D_800BF248;
-extern s32 D_800C1DC0;
-extern s32 D_800C1DC4;
-extern s32 D_8011F7DC;
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask(void);                         /* extern */
+s32 isBackdropEnabled();                                /* extern */
+extern s32 gTransitionSpeed;
+extern s32 gTimerSeconds;
+extern s32 gCountdownSubTicks;
+extern s32 gSpriteSequenceFlags;
 
-void func_8000CCB4(void) {
-    s32 *held_D_8011F7DC = &D_8011F7DC;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v1;
+/* Countdown task: while the backdrop is up and the 0x100 pause flag is clear, ticks a 60-frame sub-counter and decrements gTimerSeconds each time it wraps, warning below 10 seconds; at zero it sets 0x20 (time up) and ends itself. */ void func_8000CCB4(void) {
+    s32 *flagsPtr = &gSpriteSequenceFlags;
+    s32 flags;
+    s32 secondsLeft;
+    s32 subTicks;
 
 loop_1:
-    if (func_8002C9C8() & 0xFF) {
-        temp_a0 = *held_D_8011F7DC;
-        do { if (!(temp_a0 & 0x100)) {
-            temp_v1 = D_800C1DC4 - D_800BF248;
-            D_800C1DC4 = temp_v1;
-            if (temp_v1 < 0) {
-                if (D_800C1DC0 > 0) {
-                    temp_v0 = D_800C1DC0 - 1;
-                    D_800C1DC0 = temp_v0;
-                    if (temp_v0 < 0xA) {
+    if (isBackdropEnabled() & 0xFF) {
+        flags = *flagsPtr;
+        do { if (!(flags & 0x100)) {
+            subTicks = gCountdownSubTicks - gTransitionSpeed;
+            gCountdownSubTicks = subTicks;
+            if (subTicks < 0) {
+                if (gTimerSeconds > 0) {
+                    secondsLeft = gTimerSeconds - 1;
+                    gTimerSeconds = secondsLeft;
+                    if (secondsLeft < 0xA) {
                         playSfxVolume(0x17, 0x50);
                     }
                 } else {
-                    *held_D_8011F7DC = temp_a0 | 0x20;
-                    func_8002798C();
+                    *flagsPtr = flags | 0x20;
+                    endCurrentTask();
                 }
-                D_800C1DC4 += 0x3C;
+                gCountdownSubTicks += 0x3C;
             }
         } } while (0);
     }
-    func_800278F8(1);
+    waitFrames(1);
     goto loop_1;
 }
 

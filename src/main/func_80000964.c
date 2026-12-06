@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-M2C_UNK func_8002458C(f32 *, f32 *);                /* extern */
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
+M2C_UNK vec3AngleXZ(f32 *, f32 *);                /* extern */
 
-void func_80000964(void *arg0, void *arg1) {
-    f32 sp10[3];
-    f32 sp20[3];
-    f32 temp_fv0;
+/* Builds the actor's forward direction from its yaw (field 0x78) and the XZ offset to target, then passes both to vec3AngleXZ. */ void func_80000964(void *actor, void *target) {
+    f32 forward[3];
+    f32 toTarget[3];
+    f32 forwardX;
 
-    temp_fv0 = func_8004C250(M2C_FIELD(arg0, f32 *, 0x78)) * 256.0f;
-    sp10[1] = 0;
-    sp10[0] = temp_fv0;
-    sp10[2] = func_8004B770(M2C_FIELD(arg0, f32 *, 0x78)) * 256.0f;
-    sp20[0] = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0x68);
-    sp20[1] = 0;
-    sp20[2] = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg0, f32 *, 0x70);
-    func_8002458C(sp10, sp20);
+    forwardX = cosRad(M2C_FIELD(actor, f32 *, 0x78)) * 256.0f;
+    forward[1] = 0;
+    forward[0] = forwardX;
+    forward[2] = sinRad(M2C_FIELD(actor, f32 *, 0x78)) * 256.0f;
+    toTarget[0] = M2C_FIELD(target, f32 *, 0) - M2C_FIELD(actor, f32 *, 0x68);
+    toTarget[1] = 0;
+    toTarget[2] = M2C_FIELD(target, f32 *, 8) - M2C_FIELD(actor, f32 *, 0x70);
+    vec3AngleXZ(forward, toTarget);
 }
 

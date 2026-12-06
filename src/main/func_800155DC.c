@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_8011BEE4;
+extern f32 gBackdropDepth;
 
-void func_800155DC(void *arg0) {
-    u8 temp_v0;
-    u16 temp_copy;
+/* Advances the sprite's fade counter by 4 each call. At 0x80 it snaps the depth to gBackdropDepth, holds the counter there, and clears the low three flag bits. */ void func_800155DC(void *sprite) {
+    u8 fade;
+    u16 flags;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x150) + 4;
-    M2C_FIELD(arg0, u8 *, 0x150) = temp_v0;
-    if ((u32) ((M2C_FIELD(arg0, u8 *, 0x150))) >= 0x80U) {
-        M2C_FIELD(arg0, f32 *, 0x120) = (f32) D_8011BEE4;
-        M2C_FIELD(arg0, u8 *, 0x150) = 0x80U;
-        temp_copy = M2C_FIELD(arg0, u16 *, 0x158);
-        { M2C_FIELD(arg0, u16 *, 0x158) = (u16) (temp_copy & 0xFFF8); }
+    fade = M2C_FIELD(sprite, u8 *, 0x150) + 4;
+    M2C_FIELD(sprite, u8 *, 0x150) = fade;
+    if ((u32) ((M2C_FIELD(sprite, u8 *, 0x150))) >= 0x80U) {
+        M2C_FIELD(sprite, f32 *, 0x120) = (f32) gBackdropDepth;
+        M2C_FIELD(sprite, u8 *, 0x150) = 0x80U;
+        flags = M2C_FIELD(sprite, u16 *, 0x158);
+        { M2C_FIELD(sprite, u16 *, 0x158) = (u16) (flags & 0xFFF8); }
     }
 }
 

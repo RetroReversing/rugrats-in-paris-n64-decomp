@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001F024(void *);                      /* extern */
-M2C_UNK func_800211F0(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_800269F4(void *);                      /* extern */
-s32 func_8002D4AC(s32, s32);                        /* extern */
-extern M2C_UNK D_800BCC68;
+M2C_UNK releaseNodeSlot(void *);                      /* extern */
+M2C_UNK releaseSlotHandle(M2C_UNK *, s32);              /* extern */
+M2C_UNK heapFree(void *);                      /* extern */
+s32 getDebrisHandle(s32, s32);                        /* extern */
+extern M2C_UNK gDebrisOwner;
 
-void func_8000BED0(void *arg0) {
-    M2C_UNK *var_s1;
-    s32 temp_v0;
-    s32 var_s0;
+/* Releases the two debris slots owned by a debris object, then frees its node slot and the object itself. */ void func_8000BED0(void *debris) {
+    M2C_UNK *slot;
+    s32 handle;
+    s32 i;
 
-    if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s32 *, 0xC) != 0) {
-        var_s0 = 0;
-        var_s1 = &D_800BCC68;
+    if (M2C_FIELD(M2C_FIELD(debris, M2C_UNK **, 4), s32 *, 0xC) != 0) {
+        i = 0;
+        slot = &gDebrisOwner;
         do {
-            temp_v0 = func_8002D4AC(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s32 *, 0xC), var_s0);
-            if (temp_v0 != 0) {
-                func_800211F0(var_s1, temp_v0);
+            handle = getDebrisHandle(M2C_FIELD(M2C_FIELD(debris, M2C_UNK **, 4), s32 *, 0xC), i);
+            if (handle != 0) {
+                releaseSlotHandle(slot, handle);
             }
-            var_s0 += 1;
-            var_s1 += 6;
-        } while (var_s0 < 2);
+            i += 1;
+            slot += 6;
+        } while (i < 2);
     }
-    func_8001F024(M2C_FIELD(arg0, M2C_UNK **, 4));
-    func_800269F4(arg0);
+    releaseNodeSlot(M2C_FIELD(debris, M2C_UNK **, 4));
+    heapFree(debris);
 }
 

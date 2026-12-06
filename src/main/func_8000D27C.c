@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D238();                            /* extern */
-extern void *D_80117818;
+M2C_UNK pushSelectedSubMenu();                            /* extern */
+extern void *gActiveMenu;
 
-void func_8000D27C(void) {
-    func_8000D238();
-    M2C_FIELD(D_80117818, s32 *, 0xC) = 0;
+/* Pushes the selected sub-menu onto the menu stack, then clears the active menu's field at +0xC. */ void func_8000D27C(void) {
+    pushSelectedSubMenu();
+    M2C_FIELD(gActiveMenu, s32 *, 0xC) = 0;
 }
 

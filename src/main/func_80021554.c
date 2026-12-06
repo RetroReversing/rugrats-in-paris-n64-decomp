@@ -18,31 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C740(void *, void *, s32);         /* extern */
-extern s32 D_80085810;
+M2C_UNK emitModelDrawList(void *, void *, s32);         /* extern */
+extern s32 gDrawnObjCount;
 
 typedef struct {
-    void *m0;
+    void *next;
     char pad4[0x54];
-    void *m58;
-} Rec_func_80021554_var_s0;
+    void *model;
+} DrawObject;
 typedef struct {
     char pad0[0x2C];
-    void *m2C;
-} Rec_func_80021554_temp_a1;
+    void *parts;
+} DrawModel;
 
-void func_80021554(void *arg0) {
-    void *temp_a1;
-    void *var_s0;
+/* Walks a singly linked list of draw objects, counts each one, and emits its model's display list. */
+void func_80021554(void *objectList) {
+    void *model;
+    void *obj;
 
-    var_s0 = arg0;
-    if (var_s0 != NULL) {
+    obj = objectList;
+    if (obj != NULL) {
         do {
-            temp_a1 = (((Rec_func_80021554_var_s0 *) var_s0)->m58);
-            D_80085810 += 1;
-            func_8002C740(var_s0, temp_a1, M2C_FIELD((((Rec_func_80021554_temp_a1 *) temp_a1)->m2C), s32 *, 4));
-            var_s0 = (((Rec_func_80021554_var_s0 *) var_s0)->m0);
-        } while (var_s0 != NULL);
+            model = (((DrawObject *) obj)->model);
+            gDrawnObjCount += 1;
+            emitModelDrawList(obj, model, M2C_FIELD((((DrawModel *) model)->parts), s32 *, 4));
+            obj = (((DrawObject *) obj)->next);
+        } while (obj != NULL);
     }
 }
 

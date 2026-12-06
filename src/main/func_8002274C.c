@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800225FC(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8002266C(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_800226DC(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8002286C(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK setPitchMtx(M2C_UNK *, s32);              /* extern */
+M2C_UNK setYawMtx(M2C_UNK *, s32);              /* extern */
+M2C_UNK setRollMtx(M2C_UNK *, s32);              /* extern */
+M2C_UNK multiplyMtx4(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 
-void func_8002274C(M2C_UNK *arg0, void *arg1) {
-    u8 sp10[0x40];
-    u8 sp50[0x40];
-    u8 sp90[0x40];
-    u8 spD0[0x40];
+/* Builds a combined rotation matrix from three angles in angles (words 0, 1, 2), multiplying the three per-axis matrices into outMtx. */ void func_8002274C(M2C_UNK *outMtx, void *angles) {
+    u8 rotA[0x40];
+    u8 rotB[0x40];
+    u8 rotC[0x40];
+    u8 rotAB[0x40];
 
-    func_800225FC(sp10, M2C_FIELD(arg1, s32 *, 0));
-    func_8002266C(sp50, M2C_FIELD(arg1, s32 *, 4));
-    func_800226DC(sp90, M2C_FIELD(arg1, s32 *, 8));
-    func_8002286C(sp10, sp50, spD0);
-    func_8002286C(spD0, sp90, arg0);
+    setPitchMtx(rotA, M2C_FIELD(angles, s32 *, 0));
+    setYawMtx(rotB, M2C_FIELD(angles, s32 *, 4));
+    setRollMtx(rotC, M2C_FIELD(angles, s32 *, 8));
+    multiplyMtx4(rotA, rotB, rotAB);
+    multiplyMtx4(rotAB, rotC, outMtx);
 }
 

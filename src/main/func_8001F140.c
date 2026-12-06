@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024844(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_8011BD28;
+M2C_UNK getChainLinkValue(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK assetSubTableHead;
 
-void func_8001F140(u32 arg0) {
-    func_80024844(&D_8011BD28, (arg0 >> 0x10) & 0xFF);
+/* Takes the sub-table index from bits 16-23 of packedWord and looks it up in the asset chain. */ void func_8001F140(u32 packedWord) {
+    getChainLinkValue(&assetSubTableHead, (packedWord >> 0x10) & 0xFF);
 }

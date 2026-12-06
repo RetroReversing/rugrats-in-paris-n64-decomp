@@ -20,6 +20,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK guLookAtF(M2C_UNK, s32, s32, s32, f32, f32, f32, f32, f32, f32); /* extern */
 
-void func_80023060(void *arg0, void *arg1, void *arg2, M2C_UNK arg3) {
-    guLookAtF(arg3, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), M2C_FIELD(arg2, f32 *, 0), M2C_FIELD(arg2, f32 *, 4), M2C_FIELD(arg2, f32 *, 8));
+/* Builds a look-at view matrix from eye, target and up vectors by calling guLookAtF. */ void func_80023060(void *eye, void *at, void *up, M2C_UNK mtx) {
+    guLookAtF(mtx, M2C_FIELD(eye, s32 *, 0), M2C_FIELD(eye, s32 *, 4), M2C_FIELD(eye, s32 *, 8), M2C_FIELD(at, f32 *, 0), M2C_FIELD(at, f32 *, 4), M2C_FIELD(at, f32 *, 8), M2C_FIELD(up, f32 *, 0), M2C_FIELD(up, f32 *, 4), M2C_FIELD(up, f32 *, 8));
 }

@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001A564(void *); /* matched callee */
-void func_80019CE4(void *arg0, f32 arg1, s32 arg2) {
-    void *temp_v0;
+void * findFreeObjSlot(void *); /* matched callee */
+/* Takes a free object slot from the pool and marks it active with the given kind and scale, if one is free. */ void func_80019CE4(void *pool, f32 scale, s32 kind) {
+    void *slot;
 
-    temp_v0 = func_8001A564(arg0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 4) = 1;
-        M2C_FIELD(temp_v0, f32 *, 8) = arg1;
-        M2C_FIELD(temp_v0, s32 *, 0) = arg2;
+    slot = findFreeObjSlot(pool);
+    if (slot != NULL) {
+        M2C_FIELD(slot, s32 *, 4) = 1;
+        M2C_FIELD(slot, f32 *, 8) = scale;
+        M2C_FIELD(slot, s32 *, 0) = kind;
     }
 }

@@ -1,35 +1,35 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80049820();
-extern s32 D_80085840;
-extern s16 D_8011FD08;
+s32 setSoundSlotVolume();
+extern s32 gSoundSlotIds;
+extern s16 gSoundSlotVolumes;
 
-void func_8001E0FC(s32 arg0, s16 arg1) {
-    char *var_s0;
-    s16 temp_v0;
-    s16 var_s1;
-    char *var_v1;
-    s32 var_a1;
+/* Sets the volume of the sound slot holding soundId, clamped to 0..127; does nothing if no slot matches. */ void func_8001E0FC(s32 soundId, s16 volume) {
+    char *volumeSlot;
+    s16 nonNegative;
+    s16 clampedVolume;
+    char *idSlot;
+    s32 slot;
 
-    if (arg0 != -1) {
-        temp_v0 = arg1 & ((s32) ~arg1 >> 0x1F);
-        var_s1 = temp_v0;
-        if (temp_v0 >= 0x80) {
-            var_s1 = 0x7F;
+    if (soundId != -1) {
+        nonNegative = volume & ((s32) ~volume >> 0x1F);
+        clampedVolume = nonNegative;
+        if (nonNegative >= 0x80) {
+            clampedVolume = 0x7F;
         }
-        var_a1 = 0;
-        var_s0 = &D_8011FD08;
-        var_v1 = &D_80085840;
+        slot = 0;
+        volumeSlot = &gSoundSlotVolumes;
+        idSlot = &gSoundSlotIds;
 loop_4:
-        if (*(s32 *)var_v1 == arg0) {
-            func_80049820(arg0, var_s1 & 0xFF);
-            *(s16 *)var_s0 = var_s1;
+        if (*(s32 *)idSlot == soundId) {
+            setSoundSlotVolume(soundId, clampedVolume & 0xFF);
+            *(s16 *)volumeSlot = clampedVolume;
         } else {
-            var_s0 += 2;
-            var_a1 += 1;
-            var_v1 += 4;
-            if (var_a1 >= 0xC) {
+            volumeSlot += 2;
+            slot += 1;
+            idSlot += 4;
+            if (slot >= 0xC) {
 
             } else {
                 goto loop_4;

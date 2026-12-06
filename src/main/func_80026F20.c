@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026CFC(void **, s32, s32); /* matched callee */
-void func_800272A8(void **, void *); /* matched callee */
-M2C_UNK func_80027270(void *, void *);              /* extern */
-extern void *(*D_80060614)(s32);
+s32 heapPoolPop(void **, s32, s32); /* matched callee */
+void nodePoolPush(void **, void *); /* matched callee */
+M2C_UNK unlinkNode(void *, void *);              /* extern */
+extern void *(*gHeapFindFreeFn)(s32);
 
-s32 func_80026F20(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void **temp_s3;
-    void **var_a0;
-    void *temp_v0;
+/* Allocates size bytes from the end of a free block in the heap region, records the allocation on the used list, and returns its address. Removes the free block when it is used up. */ /* Allocates size bytes from the end of a free block in the heap region, moves the block to the used list, and returns its address. Gives up the block when it is used up. */ s32 func_80026F20(void *region, s32 size) {
+    s32 allocAddr;
+    void **poolHead;
+    void **usedHead;
+    void *block;
 
-    temp_v0 = D_80060614(M2C_FIELD(arg0, s32 *, 8));
-    { s32 sz = M2C_FIELD(temp_v0, s32 *, 8); temp_s3 = arg0 + 4;
-    temp_s4 = func_80026CFC(temp_s3, M2C_FIELD(temp_v0, s32 *, 4) + (sz - arg1), arg1); }
-    if ((M2C_FIELD(temp_v0, s32 *, 8)) == arg1) {
-        func_80027270(arg0 + 8, temp_v0);
-        func_800272A8(temp_s3, temp_v0);
-        var_a0 = arg0 + 0xC;
+    block = gHeapFindFreeFn(M2C_FIELD(region, s32 *, 8));
+    { s32 blockSize = M2C_FIELD(block, s32 *, 8); poolHead = region + 4;
+    allocAddr = heapPoolPop(poolHead, M2C_FIELD(block, s32 *, 4) + (blockSize - size), size); }
+    if ((M2C_FIELD(block, s32 *, 8)) == size) {
+        unlinkNode(region + 8, block);
+        nodePoolPush(poolHead, block);
+        usedHead = region + 0xC;
     } else {
-        M2C_FIELD(temp_v0, s32 *, 8) = (s32) ((M2C_FIELD(temp_v0, s32 *, 8)) - arg1);
-        var_a0 = arg0 + 0xC;
+        M2C_FIELD(block, s32 *, 8) = (s32) ((M2C_FIELD(block, s32 *, 8)) - size);
+        usedHead = region + 0xC;
     }
-    func_800272A8(var_a0, (void *) temp_s4);
-    return temp_s4;
+    nodePoolPush(usedHead, (void *) allocAddr);
+    return allocAddr;
 }
 

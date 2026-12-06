@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80236570 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033B10 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osYieldThread();                            /* extern */
-extern u8 D_80069635;
-extern M2C_UNK (*D_800855EC)();
+extern u8 gAudioFlushPending;
+extern M2C_UNK (*gAudioFlushCallback)();
 
-void func_80036740(void) {
-    if (D_80069635 != 0) {
-        D_800855EC();
+/* Runs the pending audio flush callback, if one is queued, then yields the thread and clears the pending flag. */ void func_80036740(void) {
+    if (gAudioFlushPending != 0) {
+        gAudioFlushCallback();
         osYieldThread();
-        D_80069635 = 0;
+        gAudioFlushPending = 0;
     }
 }

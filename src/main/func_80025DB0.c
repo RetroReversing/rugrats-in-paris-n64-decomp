@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025F14(s32); /* matched callee */
-void *func_80025D20();                              /* extern */
-M2C_UNK func_80026268(void **, void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK func_80025F54;
+s32 entryIndexFromPtr(s32); /* matched callee */
+void *allocFreeEntry();                              /* extern */
+M2C_UNK insertSortedNode(void **, void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+extern M2C_UNK isEventInTimeRange;
 
-void func_80025DB0(s32 arg0, s32 arg1, s8 arg2, s32 arg3, u8 arg4, s32 arg5, void **arg6) {
-    M2C_UNK sp18;
-    void *temp_v0;
+/* Allocates an event node, fills it in, and inserts it into the sorted list at listHead (or makes it the head if the list is empty). */ void func_80025DB0(s32 sortKey, s32 id, s8 group, s32 param0, u8 flags, s32 param1, void **listHead) {
+    M2C_UNK errCode;
+    void *node;
 
-    temp_v0 = func_80025D20();
-    M2C_FIELD(temp_v0, s32 *, 0) = 0;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg1;
-    M2C_FIELD(temp_v0, s8 *, 0x18) = arg2;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg3;
-    M2C_FIELD(temp_v0, u8 *, 0x19) = arg4;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = arg5;
-    if (*arg6 == NULL) {
-        *arg6 = temp_v0;
+    node = allocFreeEntry();
+    M2C_FIELD(node, s32 *, 0) = 0;
+    M2C_FIELD(node, s32 *, 4) = 0;
+    M2C_FIELD(node, s32 *, 8) = sortKey;
+    M2C_FIELD(node, s32 *, 0xC) = id;
+    M2C_FIELD(node, s8 *, 0x18) = group;
+    M2C_FIELD(node, s32 *, 0x10) = param0;
+    M2C_FIELD(node, u8 *, 0x19) = flags;
+    M2C_FIELD(node, s32 *, 0x14) = param1;
+    if (*listHead == NULL) {
+        *listHead = node;
     } else {
-        func_80026268(arg6, temp_v0, 1, &func_80025F54, &sp18);
+        insertSortedNode(listHead, node, 1, &isEventInTimeRange, &errCode);
     }
-    func_80025F14((s32) temp_v0);
+    entryIndexFromPtr((s32) node);
 }

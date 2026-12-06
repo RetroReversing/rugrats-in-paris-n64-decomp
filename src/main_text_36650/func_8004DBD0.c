@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A6DF0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80280478 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -17,7 +17,7 @@
 /* identical to func_8007A390 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D5C0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800469E0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
+/* identical to isVoiceHandleCurrent in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024990 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006AB00 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802BA580 in Turok: Rage Wars (local match library) (matched), with its names changed by decompdecomp */
@@ -70,17 +70,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 /* Stores the retrace message and count into the VI state block, with interrupts off. */
-s32 func_8004A400();                                /* extern */
+s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern void *D_80061924;
+extern void *gViPendingContext;
 
-void func_8004DBD0(s32 mq, s32 msg, s16 retraceCount) {
+/* Stores the retrace message queue, message and count in the pending VI context, with interrupts disabled. */ void func_8004DBD0(s32 msgQueue, s32 retraceMsg, s16 retraceCount) {
     s32 saved;
 
-    saved = func_8004A400();
-    M2C_FIELD(D_80061924, s32 *, 0x10) = mq;
-    M2C_FIELD(D_80061924, s32 *, 0x14) = msg;
-    M2C_FIELD(D_80061924, s16 *, 2) = retraceCount;
+    saved = __osDisableInt();
+    M2C_FIELD(gViPendingContext, s32 *, 0x10) = msgQueue;
+    M2C_FIELD(gViPendingContext, s32 *, 0x14) = retraceMsg;
+    M2C_FIELD(gViPendingContext, s16 *, 2) = retraceCount;
     __osRestoreInt(saved);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80060724;
+extern M2C_UNK gRecordOffsetTable;
 
-void *func_8002D34C(s32 *arg0) {
-    return (s8 *)arg0 + *((M2C_UNK *)((s8 *)&D_80060724 + ((*arg0 & 7) * 8)));
+/* Returns the sub-record for the record's kind (low 3 bits of its first word), found by adding the offset from gRecordOffsetTable to the record pointer. */ void *func_8002D34C(s32 *record) {
+    return (s8 *)record + *((M2C_UNK *)((s8 *)&gRecordOffsetTable + ((*record & 7) * 8)));
 }
 

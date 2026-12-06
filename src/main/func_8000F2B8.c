@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8000EBA4();                            /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK returnToMainMenu();                            /* extern */
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_800589A8;
-extern s32 D_800BF248;
-extern s32 D_800C0C7C;
-extern void *D_80117818;
-extern M2C_UNK func_8000B1B4;
+extern s32 gTransitionSpeed;
+extern s32 gMenuIntroTimer;
+extern void *gActiveMenu;
+extern M2C_UNK setSpriteTintGreen;
 
-void func_8000F2B8(void) {
-    s32 temp_v0;
+/* Runs the menu intro countdown: on the first frame of an unfinished intro it spawns the intro sprites and starts the 0x168-frame timer, then each frame it counts down and finishes the intro when it reaches zero. */ void func_8000F2B8(void) {
+    s32 timerLeft;
 
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000E370(&D_800589A8, 0x180);
-        func_80021F90(0x180, &func_8000B1B4);
-        D_800C0C7C = 0x168;
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnSpriteList(&D_800589A8, 0x180);
+        applyToObjectsById(0x180, &setSpriteTintGreen);
+        gMenuIntroTimer = 0x168;
         return;
     }
-    if (D_800C0C7C > 0) {
-        temp_v0 = D_800C0C7C - D_800BF248;
-        D_800C0C7C = temp_v0;
-        if (temp_v0 <= 0) {
-            func_8000EBA4();
+    if (gMenuIntroTimer > 0) {
+        timerLeft = gMenuIntroTimer - gTransitionSpeed;
+        gMenuIntroTimer = timerLeft;
+        if (timerLeft <= 0) {
+            returnToMainMenu();
         }
     }
 }

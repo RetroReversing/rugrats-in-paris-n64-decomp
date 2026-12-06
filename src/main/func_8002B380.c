@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002A8D4();                            /* extern */
-extern s32 D_800606C0;
+M2C_UNK requestGfxPump();                            /* extern */
+extern s32 gGfxPumpParam;
 
-void func_8002B380(s32 arg0) {
-    D_800606C0 = arg0;
-    func_8002A8D4();
+/* Stores a parameter for the graphics thread and requests a pump. */ void func_8002B380(s32 param) {
+    gGfxPumpParam = param;
+    requestGfxPump();
 }

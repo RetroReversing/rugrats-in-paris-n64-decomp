@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001A498(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
+/* Multiplies an object's paired position or size fields by its per-axis scale factors, skipping any axis whose scale is 1.0. */ void func_8001A498(void *obj) {
+    f32 scaleZ;
+    f32 scaleX;
+    f32 scaleY;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x188);
-    if (temp_fv1 != 1.0f) {
-        M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (M2C_FIELD(arg0, f32 *, 0xA0) * temp_fv1);
-        M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 0xA8) * M2C_FIELD(arg0, f32 *, 0x188));
+    scaleX = M2C_FIELD(obj, f32 *, 0x188);
+    if (scaleX != 1.0f) {
+        M2C_FIELD(obj, f32 *, 0xA0) = (f32) (M2C_FIELD(obj, f32 *, 0xA0) * scaleX);
+        M2C_FIELD(obj, f32 *, 0xA8) = (f32) (M2C_FIELD(obj, f32 *, 0xA8) * M2C_FIELD(obj, f32 *, 0x188));
     }
-    temp_fv1_2 = M2C_FIELD(arg0, f32 *, 0x18C);
-    if (temp_fv1_2 != 1.0f) {
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0xA4) * temp_fv1_2);
+    scaleY = M2C_FIELD(obj, f32 *, 0x18C);
+    if (scaleY != 1.0f) {
+        M2C_FIELD(obj, f32 *, 0xA4) = (f32) (M2C_FIELD(obj, f32 *, 0xA4) * scaleY);
     }
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x190);
-    if (temp_fv0 != 1.0f) {
-        M2C_FIELD(arg0, f32 *, 0xAC) = (f32) (M2C_FIELD(arg0, f32 *, 0xAC) * temp_fv0);
-        M2C_FIELD(arg0, f32 *, 0xB0) = (f32) (M2C_FIELD(arg0, f32 *, 0xB0) * M2C_FIELD(arg0, f32 *, 0x190));
-        M2C_FIELD(arg0, f32 *, 0xB4) = (f32) (M2C_FIELD(arg0, f32 *, 0xB4) * M2C_FIELD(arg0, f32 *, 0x190));
+    scaleZ = M2C_FIELD(obj, f32 *, 0x190);
+    if (scaleZ != 1.0f) {
+        M2C_FIELD(obj, f32 *, 0xAC) = (f32) (M2C_FIELD(obj, f32 *, 0xAC) * scaleZ);
+        M2C_FIELD(obj, f32 *, 0xB0) = (f32) (M2C_FIELD(obj, f32 *, 0xB0) * M2C_FIELD(obj, f32 *, 0x190));
+        M2C_FIELD(obj, f32 *, 0xB4) = (f32) (M2C_FIELD(obj, f32 *, 0xB4) * M2C_FIELD(obj, f32 *, 0x190));
     }
 }
 

@@ -18,69 +18,69 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80004C88(void *, f32);                 /* extern */
-s32 func_8001FE4C();
-s32 func_8002050C();
-s32 func_80020578();
-extern s32 func_80004D6C;
+s32 spawnSpinningEffect(void *, f32);                 /* extern */
+s32 freeEffectObject();
+s32 randomIndex();
+s32 randomRange();
+extern s32 stepEffectFade;
 
-void func_80004DE4(void *arg0) {
-    f32 temp_fv0;
-    u16 temp_v0;
-    u16 temp_v0_2;
-    void *temp_s1;
+/* Per-frame update for an effect object: counts down its timer, then runs the bounce/reset/free state machine. */ void func_80004DE4(void *effect) {
+    f32 resetValue;
+    u16 timer;
+    u16 timerAfterTick;
+    void *effectDef;
 
-    temp_s1 = (*(s32 **)((s8 *)arg0 + 0x94));
-    temp_v0 = (*(u16 *)((s8 *)temp_s1 + 2));
+    effectDef = (*(s32 **)((s8 *)effect + 0x94));
+    timer = (*(u16 *)((s8 *)effectDef + 2));
     
-    if (temp_v0 != 0) {
-      temp_v0 = temp_v0 - 1;
-        (*(u16 *)((s8 *)temp_s1 + 2)) = temp_v0;
-        if (!(temp_v0 & 0xFFFF)) {
-            func_8001FE4C();
+    if (timer != 0) {
+      timer = timer - 1;
+        (*(u16 *)((s8 *)effectDef + 2)) = timer;
+        if (!(timer & 0xFFFF)) {
+            freeEffectObject();
         }
     } else {
-        if (!((*(u16 *)((s8 *)temp_s1 + 0)) & 1) && ((*(u16 *)((s8 *)temp_s1 + 4)) == 0)) {
-            func_80004C88(arg0 + 0xD4, (*(f32 *)((s8 *)arg0 + 0xE0)) + 5.0f);
+        if (!((*(u16 *)((s8 *)effectDef + 0)) & 1) && ((*(u16 *)((s8 *)effectDef + 4)) == 0)) {
+            spawnSpinningEffect(effect + 0xD4, (*(f32 *)((s8 *)effect + 0xE0)) + 5.0f);
         }
-        if ((*(f32 *)((s8 *)arg0 + 0xA8)) <= 0.0f) {
-            do { (*(f32 *)((s8 *)arg0 + 0xA8)) = 0.0f;
-            if ((*(u16 *)((s8 *)temp_s1 + 4)) == 2) {
-                (*(f32 *)((s8 *)arg0 + 0xF4)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xF8)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xFC)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0x104)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xE8)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xEC)) = 0.0f;
-                (*(u16 *)((s8 *)arg0 + 0x124)) |= 0x400;
-                (*(s32 *)((s8 *)arg0 + 0x9C)) = (s32) (func_8002050C(3) + 0x1F00002C);
-                temp_fv0 = (f32) func_80020578(6, 8);
-                do { (*(s32 **)((s8 *)arg0 + 0x90)) = &func_80004D6C;
-                (*(f32 *)((s8 *)arg0 + 0xE4)) = temp_fv0;
-                (*(f32 *)((s8 *)arg0 + 0xE0)) = temp_fv0; (*(u16 *)((s8 *)temp_s1 + 2)) = 8U; } while (0);
+        if ((*(f32 *)((s8 *)effect + 0xA8)) <= 0.0f) {
+            do { (*(f32 *)((s8 *)effect + 0xA8)) = 0.0f;
+            if ((*(u16 *)((s8 *)effectDef + 4)) == 2) {
+                (*(f32 *)((s8 *)effect + 0xF4)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xF8)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xFC)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0x104)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xE8)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xEC)) = 0.0f;
+                (*(u16 *)((s8 *)effect + 0x124)) |= 0x400;
+                (*(s32 *)((s8 *)effect + 0x9C)) = (s32) (randomIndex(3) + 0x1F00002C);
+                resetValue = (f32) randomRange(6, 8);
+                do { (*(s32 **)((s8 *)effect + 0x90)) = &stepEffectFade;
+                (*(f32 *)((s8 *)effect + 0xE4)) = resetValue;
+                (*(f32 *)((s8 *)effect + 0xE0)) = resetValue; (*(u16 *)((s8 *)effectDef + 2)) = 8U; } while (0);
                 return;
             }
-            (*(f32 *)((s8 *)arg0 + 0xEC)) = (f32) -(*(f32 *)((s8 *)arg0 + 0xEC));
-            (*(f32 *)((s8 *)arg0 + 0xF8)) = (f32) -((*(f32 *)((s8 *)arg0 + 0xF8)) / 2.0f); } while (0);
-            if ((*(volatile f32 *)((s8 *)arg0 + 0xF8)) < (*(f32 *)((s8 *)temp_s1 + 8))) {
-                (*(f32 *)((s8 *)arg0 + 0xF4)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xF8)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xFC)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0x104)) = 0.0f;
-                (*(f32 *)((s8 *)arg0 + 0xEC)) = 0.0f;
-                if ((*(u16 *)((s8 *)temp_s1 + 4)) == 4) {
-                    (*(u16 *)((s8 *)temp_s1 + 2)) = 0x14;
+            (*(f32 *)((s8 *)effect + 0xEC)) = (f32) -(*(f32 *)((s8 *)effect + 0xEC));
+            (*(f32 *)((s8 *)effect + 0xF8)) = (f32) -((*(f32 *)((s8 *)effect + 0xF8)) / 2.0f); } while (0);
+            if ((*(volatile f32 *)((s8 *)effect + 0xF8)) < (*(f32 *)((s8 *)effectDef + 8))) {
+                (*(f32 *)((s8 *)effect + 0xF4)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xF8)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xFC)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0x104)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xEC)) = 0.0f;
+                if ((*(u16 *)((s8 *)effectDef + 4)) == 4) {
+                    (*(u16 *)((s8 *)effectDef + 2)) = 0x14;
                 } else {
-                    (*(u16 *)((s8 *)temp_s1 + 2)) = 2;
+                    (*(u16 *)((s8 *)effectDef + 2)) = 2;
                 }
             }
             goto block_13;
         }
 block_13:
-        (*(f32 *)((s8 *)arg0 + 0xD4)) = (f32) (*(f32 *)((s8 *)arg0 + 0xA4));
-        (*(f32 *)((s8 *)arg0 + 0xD8)) = (f32) (*(f32 *)((s8 *)arg0 + 0xA8));
-        (*(f32 *)((s8 *)arg0 + 0xDC)) = (f32) (*(f32 *)((s8 *)arg0 + 0xAC));
-        (*(u16 *)((s8 *)temp_s1 + 0)) += 1;
+        (*(f32 *)((s8 *)effect + 0xD4)) = (f32) (*(f32 *)((s8 *)effect + 0xA4));
+        (*(f32 *)((s8 *)effect + 0xD8)) = (f32) (*(f32 *)((s8 *)effect + 0xA8));
+        (*(f32 *)((s8 *)effect + 0xDC)) = (f32) (*(f32 *)((s8 *)effect + 0xAC));
+        (*(u16 *)((s8 *)effectDef + 0)) += 1;
     }
 }
 

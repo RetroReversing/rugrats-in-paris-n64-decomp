@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to pushSceneGroup in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003F958 in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pushSceneGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #define WORD(p) (*(s32 *)(p))
 #define HALF(p) (*(u16 *)(p))
 #define PROCESS(off,tab,call)     key = inline_fn((u16 *)((u32)WORD(group + off) + (u32)group) + 4);     while ((lookup = *key) != 0xffff) {         entry = data + WORD(data + tab);         while (WORD(entry) != -1) { if (HALF(entry + 4) == (u16)lookup) { found = entry; goto done##off; } entry += WORD(entry); } found = 0; done##off:;         if (found) { call; }         key++;     }
-extern u8 D_80060E50;
-extern s16 D_80072EC0;
-extern u8 *D_80072EC4[];
-extern s32 func_80039648(s32);
+extern u8 gAudioReady;
+extern s16 gSceneGroupCount;
+extern u8 *gSceneGroups[];
+extern s32 resolveRomAddr(s32);
 extern u8 keyTableRegister(s32, s32);
 extern void acquireResourceEntry(u16, s32);
-extern void func_80044DE8(u16, void *);
-extern void func_8004446C(u16, void *);
-extern void func_80043F10(u16, void *);
-extern void func_80044194(u16, void *, u16);
-extern void func_80044BFC(s32, void *, u16);
+extern void insertSortedEntry(u16, void *);
+extern void insertOrRefSortedEntry(u16, void *);
+extern void insertOrCountEntry(u16, void *);
+extern void insertSortedKeyEntry(u16, void *, u16);
+extern void registerWorkerEntry(s32, void *, u16);
 inline static u16 *inline_fn(u16 *arg0)
 {
   return arg0;
 }
 
-/* Finds the scene group with groupId in the list, registers its keyed entries with the loaders, and pushes it on the scene group stack. Returns 1 on success. */ s32 func_8003F958(u8 *groupList, short groupId, s32 resource, s32 table, u8 *data)
+/* Finds the scene group with groupId in the list, registers its keyed entries with the loaders, and pushes it on the scene group stack. Returns 1 on success. */ /* Finds the scene group with groupId in the list, registers its keyed entries with the loaders, and pushes it on the scene group stack. Returns 1 on success. */ s32 func_8003F958(u8 *groupList, short groupId, s32 resource, s32 table, u8 *data)
 {
   u8 *entry;
   u8 *found;
@@ -29,8 +29,8 @@ inline static u16 *inline_fn(u16 *arg0)
   u16 *key;
   s32 lookup;
   u8 *workerBlock;
-  s32 keyId;
-  if (D_80060E50 && (D_80072EC0 < 128))
+  s32 resourceKey;
+  if (gAudioReady && (gSceneGroupCount < 128))
   {
     group = groupList;
     if (WORD(group) == (-1))
@@ -41,26 +41,26 @@ inline static u16 *inline_fn(u16 *arg0)
     {
       if (HALF(group + 4) == ((u16) groupId))
       {
-        D_80072EC4[D_80072EC0] = group;
-        PROCESS(8, 0, func_80044DE8(HALF(key), found + 8));
+        gSceneGroups[gSceneGroupCount] = group;
+        PROCESS(8, 0, insertSortedEntry(HALF(key), found + 8));
         key = inline_fn((u16 *)((u32)WORD(group + 12) + (u32)group) + 4);
-        if (keyTableRegister(table, func_80039648(resource)))
+        if (keyTableRegister(table, resolveRomAddr(resource)))
         {
-          while ((keyId = *(key++)) != 0xffff)
+          while ((resourceKey = *(key++)) != 0xffff)
           {
-            acquireResourceEntry(keyId, table);
+            acquireResourceEntry(resourceKey, table);
           }
 
         }
-        PROCESS(16, 4, func_8004446C(HALF(key), found + 8));
-        PROCESS(20, 8, func_80043F10(HALF(key), found + 8));
-        PROCESS(24, 12, func_80044194(HALF(key), found + 12, HALF(found + 10)));
+        PROCESS(16, 4, insertOrRefSortedEntry(HALF(key), found + 8));
+        PROCESS(20, 8, insertOrCountEntry(HALF(key), found + 8));
+        PROCESS(24, 12, insertSortedKeyEntry(HALF(key), found + 12, HALF(found + 10)));
         if (HALF(group + 6) == 1)
         {
           workerBlock = (u8 *)inline_fn((u16 *)((u32)WORD(group + 28) + (u32)group + 8));
-          func_80044BFC((u16) groupId, workerBlock + 4, HALF(workerBlock));
+          registerWorkerEntry((u16) groupId, workerBlock + 4, HALF(workerBlock));
         }
-        D_80072EC0++;
+        gSceneGroupCount++;
         return 1;
       }
       group += WORD(group);

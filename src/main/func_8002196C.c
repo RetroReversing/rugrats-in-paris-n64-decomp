@@ -1,21 +1,21 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void func_8002196C(void *arg0, void **arg1) {
-    void **var_a1 = arg1;
-    void *var_v0 = *var_a1;
-    if (var_v0 != NULL) {
+/* Inserts node into the singly linked list at head, keeping the list in ascending order of the float key at offset 0x14. */ void func_8002196C(void *node, void **head) {
+    void **link = head;
+    void *cur = *link;
+    if (cur != NULL) {
 loop_1:
-        var_v0 = *(void * volatile *)var_a1;
-        if (!(M2C_FIELD(var_v0, f32 *, 0x14) < M2C_FIELD(arg0, f32 *, 0x14))) {
-            var_a1 = (void **)var_v0;
-            var_v0 = *var_a1;
-            if (var_v0 != NULL) {
+        cur = *(void * volatile *)link;
+        if (!(M2C_FIELD(cur, f32 *, 0x14) < M2C_FIELD(node, f32 *, 0x14))) {
+            link = (void **)cur;
+            cur = *link;
+            if (cur != NULL) {
                 goto loop_1;
             }
         }
     }
-    *(void **)arg0 = var_v0;
-    *var_a1 = arg0;
+    *(void **)node = cur;
+    *link = node;
 }
 

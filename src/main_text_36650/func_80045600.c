@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80243040 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002E880 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,32 +17,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80082D90;
-extern s32 *D_80082D94;
-extern char D_80082D98[];
-extern s32 D_80082F94;
-extern s32 *D_80082F98;
+extern s32 gVoiceSerialCounter;
+extern s32 *gVoiceNodePool;
+extern char gVoiceNodePoolLinks[];
+extern s32 gSoundHandleList;
+extern s32 *gFreeVoiceNodes;
 
-void func_80045600(void) {
-    s32 *var_a1;
-    s32 *var_v1;
-    s32 var_a0;
+/* Resets the voice counter and sound handle list, then links the 32 voice nodes in gVoiceNodePool into the free list gFreeVoiceNodes. */ void func_80045600(void) {
+    s32 *nodeCursor;
+    s32 *prevNode;
+    s32 byteOffset;
 
-    var_v1 = NULL;
-    D_80082D90 = 0;
-    D_80082F94 = 0;
-    D_80082F98 = &D_80082D94;
-    var_a1 = &D_80082D94;
-    var_a0 = 0;
+    prevNode = NULL;
+    gVoiceSerialCounter = 0;
+    gSoundHandleList = 0;
+    gFreeVoiceNodes = &gVoiceNodePool;
+    nodeCursor = &gVoiceNodePool;
+    byteOffset = 0;
     do {
-        *(s32 *)(D_80082D98 + var_a0) = var_v1;
-        if (var_v1 != NULL) {
-            *var_v1 = var_a1;
+        *(s32 *)(gVoiceNodePoolLinks + byteOffset) = prevNode;
+        if (prevNode != NULL) {
+            *prevNode = nodeCursor;
         }
-        var_v1 = var_a1;
-        var_a0 += 0x10;
-        var_a1 = (s8 *) var_v1 + 0x10;
-    } while (var_a0 < 0x200);
-    *var_v1 = NULL;
+        prevNode = nodeCursor;
+        byteOffset += 0x10;
+        nodeCursor = (s8 *) prevNode + 0x10;
+    } while (byteOffset < 0x200);
+    *prevNode = NULL;
 }
 

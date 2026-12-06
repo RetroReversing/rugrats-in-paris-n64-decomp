@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80241190 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B4D0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,26 +17,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003B2DC(u16, M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_8003B948(s32);                         /* extern */
+s32 playSoundById(u16, M2C_UNK, M2C_UNK);           /* extern */
+M2C_UNK markVoicesByHandle(s32);                         /* extern */
 M2C_UNK computeSourceAttenuation(void *, f32 *, f32 *, s32 *, s32 *, f32 *); /* extern */
-M2C_UNK func_80040B30(void *, f32, s32, s32, f32, f32); /* extern */
-M2C_UNK func_800418A4(void *, f32);                 /* extern */
-s32 func_80041A38(void *, f32, s32, s32, f32, f32); /* extern */
-M2C_UNK func_80041C2C();                            /* extern */
-s32 func_80049BA0(s32);                             /* extern */
+M2C_UNK soundVoiceStart(void *, f32, s32, s32, f32, f32); /* extern */
+M2C_UNK soundGroupAddEntry(void *, f32);                 /* extern */
+s32 soundQueueInsert(void *, f32, s32, s32, f32, f32); /* extern */
+M2C_UNK soundGroupsUpdateVoices();                            /* extern */
+s32 validateSoundHandle(s32);                             /* extern */
 extern s8 D_80073294;
 extern s8 D_80073618;
 extern s8 D_8007379C;
-extern void *D_8011FD60;
+extern void *gSlotListHead;
 
-/* Walks the slot list at D_8011FD60, updating each slot's state flags and fades; unlinks and releases slots that finished. */ void func_80041E00(void) {
-    f32 sp18;
+/* Walks the slot list at gSlotListHead, updating each slot's state flags and fades; unlinks and releases slots that finished. */ /* Walks the slot list at gSlotListHead, updating each slot's state flags and fades; unlinks and releases slots that finished. */ void func_80041E00(void) {
+    f32 attenuation;
     f32 sp1C;
     s32 sp20;
     s32 sp24;
     f32 sp28;
-    f32 timer;
+    f32 fadeTimer;
     s32 temp_a0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -48,52 +48,52 @@ extern void *D_8011FD60;
     s32 var_v0;
     void **temp_v1_6;
     void *next_slot;
-    void *slot;
+    void *currentSlot;
 
-    slot = D_8011FD60;
+    currentSlot = gSlotListHead;
     D_80073294 = 0;
     D_80073618 = 0;
     D_8007379C = 0;
-    if (slot != NULL) {
+    if (currentSlot != NULL) {
         do {
-            temp_v1 = M2C_FIELD(slot, s32 *, 8);
-            next_slot = M2C_FIELD(slot, void **, 0);
+            temp_v1 = M2C_FIELD(currentSlot, s32 *, 8);
+            next_slot = M2C_FIELD(currentSlot, void **, 0);
             if (temp_v1 & 0x40000) {
                 if (next_slot != NULL) {
-                    M2C_FIELD(next_slot, void ***, 4) = (void **) M2C_FIELD(slot, void ***, 4);
+                    M2C_FIELD(next_slot, void ***, 4) = (void **) M2C_FIELD(currentSlot, void ***, 4);
                 }
-                temp_v1_6 = M2C_FIELD(slot, void ***, 4);
+                temp_v1_6 = M2C_FIELD(currentSlot, void ***, 4);
                 if (temp_v1_6 != NULL) {
-                    *temp_v1_6 = M2C_FIELD(slot, void **, 0);
+                    *temp_v1_6 = M2C_FIELD(currentSlot, void **, 0);
                 } else {
-                    D_8011FD60 = M2C_FIELD(slot, void **, 0);
+                    gSlotListHead = M2C_FIELD(currentSlot, void **, 0);
                 }
-                temp_a0 = M2C_FIELD(slot, s32 *, 0x34);
-                M2C_FIELD(slot, s32 *, 8) = (s32) M2C_FIELD(slot, u16 *, 0xA);
+                temp_a0 = M2C_FIELD(currentSlot, s32 *, 0x34);
+                M2C_FIELD(currentSlot, s32 *, 8) = (s32) M2C_FIELD(currentSlot, u16 *, 0xA);
                 if (temp_a0 != -1) {
-                    func_8003B948(temp_a0);
+                    markVoicesByHandle(temp_a0);
                 }
             } else {
                 if (temp_v1 & 0x20001) {
-                    computeSourceAttenuation(slot, &sp18, &sp1C, &sp20, &sp24, &sp28);
+                    computeSourceAttenuation(currentSlot, &attenuation, &sp1C, &sp20, &sp24, &sp28);
                 }
-                temp_v1_2 = M2C_FIELD(slot, s32 *, 8);
+                temp_v1_2 = M2C_FIELD(currentSlot, s32 *, 8);
                 if (!(temp_v1_2 & 0x80000)) {
                     if (temp_v1_2 & 0x20000) {
-                        if ((sp18 == 0.0f) && (temp_v1_2 & 4)) {
+                        if ((attenuation == 0.0f) && (temp_v1_2 & 4)) {
                             var_v0 = (temp_v1_2 | 0x80000) & 0xFFFDFFFF;
                             goto block_28;
                         }
-                        if (M2C_FIELD(slot, s32 *, 8) & 1) {
-                            if (func_80041A38(slot, sp18, sp20, sp24, sp28, sp1C) & 0xFF) {
+                        if (M2C_FIELD(currentSlot, s32 *, 8) & 1) {
+                            if (soundQueueInsert(currentSlot, attenuation, sp20, sp24, sp28, sp1C) & 0xFF) {
                                 goto next;
                             }
                             goto block_29;
                         } else {
-                            temp_v0 = func_8003B2DC(M2C_FIELD(slot, u16 *, 0x3C), 0x7F, 0x40);
-                            M2C_FIELD(slot, s32 *, 0x34) = temp_v0;
+                            temp_v0 = playSoundById(M2C_FIELD(currentSlot, u16 *, 0x3C), 0x7F, 0x40);
+                            M2C_FIELD(currentSlot, s32 *, 0x34) = temp_v0;
                             if (temp_v0 == -1) {
-                                temp_v1_3 = M2C_FIELD(slot, s32 *, 8);
+                                temp_v1_3 = M2C_FIELD(currentSlot, s32 *, 8);
                                 if (!(temp_v1_3 & 2)) {
                                     var_v0 = (temp_v1_3 | 0x40000) & 0xFFFDFFFF;
                                     goto block_28;
@@ -103,55 +103,55 @@ extern void *D_8011FD60;
                             }
                         }
                     } else {
-                        temp_v0_2 = func_80049BA0(M2C_FIELD(slot, s32 *, 0x34));
-                        M2C_FIELD(slot, s32 *, 0x34) = temp_v0_2;
+                        temp_v0_2 = validateSoundHandle(M2C_FIELD(currentSlot, s32 *, 0x34));
+                        M2C_FIELD(currentSlot, s32 *, 0x34) = temp_v0_2;
                         if (temp_v0_2 == -1) {
-                            temp_v1_4 = M2C_FIELD(slot, s32 *, 8);
+                            temp_v1_4 = M2C_FIELD(currentSlot, s32 *, 8);
                             if (!(temp_v1_4 & 2)) {
                                 var_v0 = temp_v1_4 | 0x40000;
                             } else {
                                 var_v0 = temp_v1_4 | 0x20000;
                             }
 block_28:
-                            M2C_FIELD(slot, s32 *, 8) = var_v0;
+                            M2C_FIELD(currentSlot, s32 *, 8) = var_v0;
                         }
 block_29:
-                        if (M2C_FIELD(slot, s32 *, 0x34) != -1) {
-                            if (M2C_FIELD(slot, s32 *, 8) & 1) {
-                                func_800418A4(slot, sp18);
+                        if (M2C_FIELD(currentSlot, s32 *, 0x34) != -1) {
+                            if (M2C_FIELD(currentSlot, s32 *, 8) & 1) {
+                                soundGroupAddEntry(currentSlot, attenuation);
                             }
-                            if ((sp18 == 0.0f) && (M2C_FIELD(slot, s32 *, 8) & 4)) {
-                                func_8003B948(M2C_FIELD(slot, s32 *, 0x34));
-                                temp_v1_5 = M2C_FIELD(slot, s32 *, 8);
-                                M2C_FIELD(slot, s32 *, 0x34) = -1;
+                            if ((attenuation == 0.0f) && (M2C_FIELD(currentSlot, s32 *, 8) & 4)) {
+                                markVoicesByHandle(M2C_FIELD(currentSlot, s32 *, 0x34));
+                                temp_v1_5 = M2C_FIELD(currentSlot, s32 *, 8);
+                                M2C_FIELD(currentSlot, s32 *, 0x34) = -1;
                                 if (temp_v1_5 & 2) {
-                                    M2C_FIELD(slot, s32 *, 8) = (s32) (temp_v1_5 | 0x80000);
+                                    M2C_FIELD(currentSlot, s32 *, 8) = (s32) (temp_v1_5 | 0x80000);
                                 } else {
-                                    M2C_FIELD(slot, s32 *, 8) = (s32) (temp_v1_5 | 0x40000);
+                                    M2C_FIELD(currentSlot, s32 *, 8) = (s32) (temp_v1_5 | 0x40000);
                                 }
                             } else {
-                                func_80040B30(slot, sp18, sp20, sp24, sp28, sp1C);
+                                soundVoiceStart(currentSlot, attenuation, sp20, sp24, sp28, sp1C);
                             }
                         }
-                        if (M2C_FIELD(slot, s32 *, 8) & 0x100000) {
-                            timer = M2C_FIELD(slot, f32 *, 0x40) + 0.3f;
-                            M2C_FIELD(slot, f32 *, 0x40) = timer;
-                            if (timer >= 1.0f) {
-                                M2C_FIELD(slot, s32 *, 8) &= 0xFFEFFFFF;
+                        if (M2C_FIELD(currentSlot, s32 *, 8) & 0x100000) {
+                            fadeTimer = M2C_FIELD(currentSlot, f32 *, 0x40) + 0.3f;
+                            M2C_FIELD(currentSlot, f32 *, 0x40) = fadeTimer;
+                            if (fadeTimer >= 1.0f) {
+                                M2C_FIELD(currentSlot, s32 *, 8) &= 0xFFEFFFFF;
                             }
                         }
                     }
                 } else {
-                    if (sp18 == 0.0f) {
+                    if (attenuation == 0.0f) {
                         goto next;
                     }
-                    M2C_FIELD(slot, s32 *, 8) = (temp_v1_2 & 0xFFF7FFFF) | 0x20000;
+                    M2C_FIELD(currentSlot, s32 *, 8) = (temp_v1_2 & 0xFFF7FFFF) | 0x20000;
                 }
             }
 next:
-            slot = next_slot;
-        } while (slot != NULL);
+            currentSlot = next_slot;
+        } while (currentSlot != NULL);
     }
-    func_80041C2C();
+    soundGroupsUpdateVoices();
 }
 

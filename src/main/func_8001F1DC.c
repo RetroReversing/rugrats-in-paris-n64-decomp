@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80081004 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001F114();
-s32 func_8001F1A8();
+s32 getAssetSubTable();
+s32 getTableItem();
 
-void func_8001F1DC(s32 arg0, s32 arg1) {
-    func_8001F1A8(func_8001F114(), arg1);
+/* Looks up entry index in the asset sub-table; userData is unused, so this works as a plain callback. */ void func_8001F1DC(s32 userData, s32 index) {
+    getTableItem(getAssetSubTable(), index);
 }
 

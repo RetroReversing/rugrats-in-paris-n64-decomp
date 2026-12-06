@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A5DEC in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8027FE64 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -35,14 +35,14 @@
 /* identical to func_80192E9C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033DAC in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSpTaskStartGo in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_80052600(void);
-void func_80052630(u32 value);
+s32 spDeviceBusy(void);
+void writeSpStatus(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
-void func_8004CC3C(void) {
+/* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */ void func_8004CC3C(void) {
     do {
 
-    } while (func_80052600() != 0);
-    func_80052630(0x125);
+    } while (spDeviceBusy() != 0);
+    writeSpStatus(0x125);
 }
 

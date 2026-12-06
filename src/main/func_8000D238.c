@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D1DC(s32);                         /* extern */
-extern s32 D_80117818;
-extern s32 D_8011781C;
+M2C_UNK pushMenuState(s32);                         /* extern */
+extern s32 gActiveMenu;
+extern s32 gMenuSelected;
 
-void func_8000D238(void) {
-    func_8000D1DC(M2C_FIELD(((D_8011781C * 0x18) + D_80117818), s32 *, 0x2C));
+/* Pushes the sub-menu stored at offset 0x2C of the currently selected menu entry (entries are 0x18 bytes) onto the menu stack. */ void func_8000D238(void) {
+    pushMenuState(M2C_FIELD(((gMenuSelected * 0x18) + gActiveMenu), s32 *, 0x2C));
 }

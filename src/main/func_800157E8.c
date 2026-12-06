@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800157E8(void *arg0) {
-    u8 temp_v1;
-    u8 temp;
+/* Advances one fade-in step: raises the sprite's alpha byte (0x150) by 4, clamping it to 0x80 once it reaches 0x7D. */ void func_800157E8(void *sprite) {
+    u8 alphaValue;
+    u8 alpha;
 
-    temp = M2C_FIELD(arg0, u8 *, 0x150);
-    temp_v1 = temp;
-    if (temp_v1 >= 0x7DU) { M2C_FIELD(arg0, u8 *, 0x150) = (u8) (0x80); } else { M2C_FIELD(arg0, u8 *, 0x150) = (u8) (temp_v1 + 4); }
+    alpha = M2C_FIELD(sprite, u8 *, 0x150);
+    alphaValue = alpha;
+    if (alphaValue >= 0x7DU) { M2C_FIELD(sprite, u8 *, 0x150) = (u8) (0x80); } else { M2C_FIELD(sprite, u8 *, 0x150) = (u8) (alphaValue + 4); }
 }
 

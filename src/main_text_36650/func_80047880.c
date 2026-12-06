@@ -1,126 +1,126 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_802452C0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80030B00 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009A990 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80042528();
-void func_80043794();
-s32 func_80046B98();
-extern u8 D_800BCB84[];
-extern u8 D_800BEBF0[];
-inline static u8 chk(u8 *obj, s32 cur)
+s32 randomU16Next(void);
+void setSlotLookupEntry(u8, u8, u8);
+s32 audioUpdateClipSelection(u8 *, u8 *);
+extern u8 gVoiceChannelClips[];
+extern u8 gVoiceDirectClips[];
+
+/* Does this voice currently own sound slot slotId? */
+inline static u8 voiceOwnsSlot(u8 *voice, s32 slotId)
 {
   u8 b4a;
   u8 b4b;
   u32 x;
   u32 y;
-  if (cur == (-1))
+  if (slotId == (-1))
     return 0;
-  b4a = obj[0x4A];
+  b4a = voice[0x4A];
   if (b4a == 0xFF)
     return 0;
-  b4b = obj[0x4B];
-  y = cur;
-  cur = 0;
-  cur = y;
+  b4b = voice[0x4B];
+  y = slotId;
+  slotId = 0;
+  slotId = y;
   if (b4b == 0xFF)
   {
-    if (D_800BEBF0[(u8)y] != (u8)y)
+    if (gVoiceDirectClips[(u8) y] != (u8) y)
       return 0;
     return 1;
   }
   else
   {
-    u8 *t = D_800BCB84;
+    u8 *t = gVoiceChannelClips;
     u32 off = b4b << 4;
     u8 *row = t + off;
     x = row[b4a];
-    if (x == (u8)y)
+    if (x == (u8) y)
       return 1;
     return 0;
   }
 }
 
-inline static s32 inline_fn(u32 arg0)
+inline static s32 lowByte(u32 value)
 {
-  return (s32) (arg0 & 0xFF);
+  return (s32) (value & 0xFF);
 }
 
-s32 func_80047880(u8 *obj, u8 *p)
+/* Sequence command 0x17: picks a random note between two bounds (a packed low/high pair, or the voice's current note +/- offsets), adds a random or fixed detune, and restarts the voice on that note. */
+s32 func_80047880(u8 *voice, u8 *cmd)
 {
   volatile u64 pad;
-  u16 hi;
-  u16 lo;
-  s32 pitch;
-  s32 r;
-  s32 cur;
-  if (p[6] == 0)
+  u16 highNote;
+  u16 lowNote;
+  s32 detune;
+  s32 pick;
+  s32 slotId;
+  if (cmd[6] == 0)
   {
-    u32 w = *((u32 *) p);
-    lo = (u16)(w >> 8);
-    hi = (u16)(w >> 24);
-    if ((u8)hi < (u8)lo)
+    u32 packed = *((u32 *) cmd);
+    lowNote = (u16) (packed >> 8);
+    highNote = (u16) (packed >> 24);
+    if ((u8) highNote < (u8) lowNote)
     {
-      u16 tmp = lo;
-      lo = hi; hi = tmp;
+      u16 tmp = lowNote;
+      lowNote = highNote;
+      highNote = tmp;
     }
   }
   else
   {
-    u32 t = *((u16 *) (obj + 0x50));
-    s32 a = t + p[0];
-    unsigned short d = (unsigned short) (t - p[2]);
-    if (((s16) d) >= 0)
+    u32 curNote = *((u16 *) (voice + 0x50));
+    s32 upper = curNote + cmd[0];
+    unsigned short lower = (unsigned short) (curNote - cmd[2]);
+    if (((s16) lower) >= 0)
     {
-      lo = 0x7F;
-      if (((s16) d) < 0x80)
+      lowNote = 0x7F;
+      if (((s16) lower) < 0x80)
       {
-        lo = d;
+        lowNote = lower;
       }
     }
     else
     {
-      lo = 0;
+      lowNote = 0;
     }
-    if (((s16) a) >= 0)
+    if (((s16) upper) >= 0)
     {
-      hi = 0x7F;
-      if (((s16) a) < 0x80)
+      highNote = 0x7F;
+      if (((s16) upper) < 0x80)
       {
-        hi = a;
+        highNote = upper;
       }
     }
     else
     {
-      hi = 0;
+      highNote = 0;
     }
   }
-  if (p[7] != 0)
+  if (cmd[7] != 0)
   {
-    u32 x = func_80042528() & 0xFFFF;
-    pitch = (x % 201) - 100;
+    u32 x = randomU16Next() & 0xFFFF;
+    detune = (x % 201) - 100;
   }
   else
   {
-    pitch = p[1];
+    detune = cmd[1];
   }
-  r = func_80042528();
-  r = (u16)r % ((((s32) (hi & 0xFF)) - inline_fn(lo)) + 1);
-  *((s32 *) (p + 4)) = 0;
+  pick = randomU16Next();
+  pick = (u16) pick % ((((s32) (highNote & 0xFF)) - lowByte(lowNote)) + 1);
+  *((s32 *) (cmd + 4)) = 0;
   {
-    u32 q = ((inline_fn(lo) + r) << 8) | 0x19;
-    *((s32 *) p) = ((pitch & 0xFF) << 16) | q;
+    u32 q = ((lowByte(lowNote) + pick) << 8) | 0x19;
+    *((s32 *) cmd) = ((detune & 0xFF) << 16) | q;
   }
-  cur = *((s32 *) (obj + 0x60));
-  *((s16 *) (obj + 0x50)) = p[2] & 0x7F;
-  obj[0xC0] = *((u16 *) p);
-  if (chk(obj, cur))
+  slotId = *((s32 *) (voice + 0x60));
+  *((s16 *) (voice + 0x50)) = cmd[2] & 0x7F;
+  voice[0xC0] = *((u16 *) cmd);
+  if (voiceOwnsSlot(voice, slotId))
   {
-    func_80043794(obj[0x4A], obj[0x4B], obj[0x51]);
+    setSlotLookupEntry(voice[0x4A], voice[0x4B], voice[0x51]);
   }
-  *((s32 *) p) = 4;
-  func_80046B98(obj, p);
+  *((s32 *) cmd) = 4;
+  audioUpdateClipSelection(voice, cmd);
   return 0;
 }
-
 

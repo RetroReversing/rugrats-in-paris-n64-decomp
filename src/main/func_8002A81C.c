@@ -1,33 +1,33 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 s32 osRecvMesg(void *, void *, s32);
-void func_8002A900(void);
-void func_8002ABF0(void);
-void func_8002ADA0(void);
-void func_8002AEBC(void);
-void func_8002B118(void);
-extern s32 D_8011BEC8;
+void pollGfxTask(void);
+void finishFrame(void);
+void handleVideoRetrace(void);
+void pumpGfxTaskQueue(void);
+void haltDisplayForReset(void);
+extern s32 gGfxMsgQueue;
 
-void func_8002A81C(void) {
-    s32 sp10;
+/* Graphics thread loop: waits on gGfxMsgQueue and dispatches each message type (poll, frame finish, retrace, queue pump, display reset) forever. */ void func_8002A81C(void) {
+    s32 msg;
 
     while (1) {
-        osRecvMesg(&D_8011BEC8, &sp10, 1);
-        switch (sp10) {
+        osRecvMesg(&gGfxMsgQueue, &msg, 1);
+        switch (msg) {
         case 1:
-            func_8002A900();
+            pollGfxTask();
             break;
         case 2:
-            func_8002ABF0();
+            finishFrame();
             break;
         case 3:
-            func_8002ADA0();
+            handleVideoRetrace();
             break;
         case 4:
-            func_8002AEBC();
+            pumpGfxTaskQueue();
             break;
         case 5:
-            func_8002B118();
+            haltDisplayForReset();
             break;
         }
     }

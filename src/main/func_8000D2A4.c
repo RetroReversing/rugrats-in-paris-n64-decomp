@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D194(void *); /* matched callee */
-M2C_UNK func_8000D238();                            /* extern */
-extern void *D_80117818;
+void unlinkNextNode(void *); /* matched callee */
+M2C_UNK pushSelectedSubMenu();                            /* extern */
+extern void *gActiveMenu;
 
-void func_8000D2A4(void) {
-    func_8000D238();
-    func_8000D194(D_80117818);
+/* Pushes the selected submenu, then unlinks the node after the active menu. */ void func_8000D2A4(void) {
+    pushSelectedSubMenu();
+    unlinkNextNode(gActiveMenu);
 }

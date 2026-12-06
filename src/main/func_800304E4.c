@@ -16,30 +16,30 @@ typedef struct {
     u16 flags;
 } Arg1_304E4;
 
-s32 func_80026140(void *, void *, s32, s32 *);
-u8 func_80026364(void *, Res304E4 **, s32, void *, Res304E4 *, s32 *);
-Res304E4 *func_800307E0(Res304E4 *);
-extern u8 D_800C00E4[];
-extern u8 D_800C1E24[];
-extern void func_80030628(void);
+s32 listInsertNode(void *, void *, s32, s32 *);
+u8 extractMatchingNodes(void *, Res304E4 **, s32, void *, Res304E4 *, s32 *);
+Res304E4 *loadSecondaryResourceEntry(Res304E4 *);
+extern u8 gInUseSecondaryList[];
+extern u8 gCachedSecondaryList[];
+extern void matchSecondaryResourceId(void);
 
-s32 func_800304E4(void *arg0, Arg1_304E4 *arg1, void **arg2) {
-    s32 sp18;
-    Res304E4 *sp1C;
-    Header304E4 *hdr;
-    s16 i;
+/* Secondary-pool variant of acquireHeaderResources: reuses or loads each referenced resource, bumps its refcount, clears the entry's pending flag and returns the header. */ s32 func_800304E4(void *header, Arg1_304E4 *entry, void **outHeader) {
+    s32 scratchCount;
+    Res304E4 *resource;
+    Header304E4 *headerView;
+    s16 idx;
 
-    hdr = (Header304E4 *)arg0;
-    func_80026140(D_800C00E4, arg0, 1, &sp18);
-    for (i = 0; i < hdr->count; i++) {
-        if (!func_80026364(D_800C1E24, &sp1C, 5, func_80030628, hdr->items[i], &sp18)) {
-            sp1C = func_800307E0(hdr->items[i]);
+    headerView = (Header304E4 *)header;
+    listInsertNode(gInUseSecondaryList, header, 1, &scratchCount);
+    for (idx = 0; idx < headerView->count; idx++) {
+        if (!extractMatchingNodes(gCachedSecondaryList, &resource, 5, matchSecondaryResourceId, headerView->items[idx], &scratchCount)) {
+            resource = loadSecondaryResourceEntry(headerView->items[idx]);
         }
-        sp1C->refcount++;
-        hdr->items[i] = sp1C;
+        resource->refcount++;
+        headerView->items[idx] = resource;
     }
-    arg1->flags &= ~1;
-    *arg2 = arg0;
+    entry->flags &= ~1;
+    *outHeader = header;
     return 1;
 }
 

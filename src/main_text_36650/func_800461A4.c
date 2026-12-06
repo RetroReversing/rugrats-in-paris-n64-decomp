@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80243BE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002F424 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,36 +17,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80045908();
-extern u8 D_80085814;
+s32 unlinkVoiceFromGroup();
+extern u8 gVoiceFreeHead;
 extern u8 D_8011BE1C;
 extern u8 D_8011BF14;
-extern u8 D_8011F624;
-extern char D_8011FC78[];
+extern u8 gVoiceLastIndex;
+extern char gVoiceLinks[];
 extern char D_8011FC79[];
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
-/* Releases an audio voice: frees its handles, clears its state and returns its slot to the free table. */ void func_800461A4(void *voice) {
+/* Releases an audio voice: unlinks it from its group, clears its handles and returns its slot to the free list. */ /* Releases an audio voice: frees its handles, clears its state and returns its slot to the free table. */ void func_800461A4(void *voice) {
     u8 slotIndex;
     void *slotEntry;
 
-    func_80045908();
+    unlinkVoiceFromGroup();
     slotIndex = M2C_FIELD(voice, u8 *, 0x63);
     M2C_FIELD(voice, s32 *, 0) = 0;
     M2C_FIELD(voice, s8 *, 0x2E) = 0;
-    slotEntry = (slotIndex * 4) + D_8011FC78;
+    slotEntry = (slotIndex * 4) + gVoiceLinks;
     if (((__repair_record_temp_a0*)slotEntry)->field_2 == 0) {
         ((__repair_record_temp_a0*)slotEntry)->field_2 = 1U;
-        if (D_80085814 != 0xFF) {
+        if (gVoiceFreeHead != 0xFF) {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
-            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) D_8011F624;
-            *(D_8011FC79 + (D_8011F624 * 4)) = slotIndex;
+            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) gVoiceLastIndex;
+            *(D_8011FC79 + (gVoiceLastIndex * 4)) = slotIndex;
         } else {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
             ((__repair_record_temp_a0*)slotEntry)->field_0 = 0xFFU;
-            D_80085814 = slotIndex;
+            gVoiceFreeHead = slotIndex;
         }
-        D_8011F624 = slotIndex;
+        gVoiceLastIndex = slotIndex;
         if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
             D_8011BE1C -= 1;
         } else {

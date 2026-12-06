@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049B2C();
-s32 func_8001E48C();
-u16 *func_8001E564();
-extern char D_8005EA84[];
+s32 playSoundVoice();
+s32 registerSoundSlot();
+u16 *pickRandomSfxEntry();
+extern char gSfxTable[];
 
-s32 func_8001DC84(s32 arg0) {
-    s32 temp_v0;
-    u16 *var_s0;
+/* Plays the sound effect sfxId from gSfxTable (12-byte entries). A type-2 entry picks one of its random variants first. Returns the voice id, or -1 when nothing plays. */ s32 func_8001DC84(s32 sfxId) {
+    s32 voiceId;
+    u16 *entry;
 
-    if ((arg0 == 0) || ((var_s0 = (arg0 * 0xC) + D_8005EA84, (*var_s0 == 2)) && (var_s0 = func_8001E564(var_s0), (var_s0 == NULL)))) {
+    if ((sfxId == 0) || ((entry = (sfxId * 0xC) + gSfxTable, (*entry == 2)) && (entry = pickRandomSfxEntry(entry), (entry == NULL)))) {
         return -1;
     }
-    temp_v0 = func_80049B2C((s32) M2C_FIELD(var_s0, u16 *, 6), (s32) M2C_FIELD(var_s0, u8 *, 3), 0x40);
-    if (temp_v0 != -1) {
-        func_8001E48C(temp_v0, M2C_FIELD(var_s0, s16 *, 2));
+    voiceId = playSoundVoice((s32) M2C_FIELD(entry, u16 *, 6), (s32) M2C_FIELD(entry, u8 *, 3), 0x40);
+    if (voiceId != -1) {
+        registerSoundSlot(voiceId, M2C_FIELD(entry, s16 *, 2));
     }
-    return temp_v0;
+    return voiceId;
 }
 

@@ -12,22 +12,23 @@ typedef struct {
     List *lists;
 } Obj;
 
-u8 func_8001E670(s32, f32 *, s32, s32);
+u8 boxVisibleWithDepth(s32, f32 *, s32, s32);
 
-s32 func_8000B744(Obj *arg0, s32 arg1) {
-    f32 sp10[2];
+/* Returns whether boxId is in the group's current list and its box (boxId + 0x14) is visible. */
+s32 func_8000B744(Obj *group, s32 boxId) {
+    f32 boxDepth[2];
     u32 i;
-    s32 *items;
-    List *list;
+    s32 *listItems;
+    List *currentList;
 
-    if (arg0->idx == -1) {
+    if (group->idx == -1) {
         return 0;
     }
-    list = &arg0->lists[arg0->idx];
-    items = list->items;
-    for (i = 0; i < list->count; i++, items++) {
-        if (*items == arg1) {
-            return func_8001E670(arg1 + 0x14, sp10, 0, 0);
+    currentList = &group->lists[group->idx];
+    listItems = currentList->items;
+    for (i = 0; i < currentList->count; i++, listItems++) {
+        if (*listItems == boxId) {
+            return boxVisibleWithDepth(boxId + 0x14, boxDepth, 0, 0);
         }
     }
     return 0;

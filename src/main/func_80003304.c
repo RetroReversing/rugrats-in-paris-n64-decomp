@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C();                            /* extern */
-extern void *D_80117824;
-extern void *D_8011BD44;
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask();                            /* extern */
+extern void *gCurrentTask;
+extern void *gWobbleObj;
 
-void func_80003304(void) {
-    f32 var_fs0;
-    s32 var_s0;
+/* Bobs gWobbleObj up and down in Y for six cycles, starting from the task's amplitude at 0x24 and shrinking it by 5.12 per cycle, then ends the task. */ void func_80003304(void) {
+    f32 amplitude;
+    s32 cycle;
 
-    var_s0 = 0;
-    var_fs0 = *M2C_FIELD(D_80117824, f32 **, 0x24);
+    cycle = 0;
+    amplitude = *M2C_FIELD(gCurrentTask, f32 **, 0x24);
     do {
-        M2C_FIELD(D_8011BD44, f32 *, 4) = (f32) (M2C_FIELD(D_8011BD44, f32 *, 4) + var_fs0);
-        func_800278F8(1);
-        M2C_FIELD(D_8011BD44, f32 *, 4) = (f32) (M2C_FIELD(D_8011BD44, f32 *, 4) - var_fs0);
-        func_800278F8(1);
-        if (var_fs0 >= 5.12f) {
-            var_fs0 -= 5.12f;
+        M2C_FIELD(gWobbleObj, f32 *, 4) = (f32) (M2C_FIELD(gWobbleObj, f32 *, 4) + amplitude);
+        waitFrames(1);
+        M2C_FIELD(gWobbleObj, f32 *, 4) = (f32) (M2C_FIELD(gWobbleObj, f32 *, 4) - amplitude);
+        waitFrames(1);
+        if (amplitude >= 5.12f) {
+            amplitude -= 5.12f;
         }
-        var_s0 += 1;
-    } while ((u32) (var_s0 & 0xFFFF) < 6U);
-    func_8002798C();
+        cycle += 1;
+    } while ((u32) (cycle & 0xFFFF) < 6U);
+    endCurrentTask();
 }

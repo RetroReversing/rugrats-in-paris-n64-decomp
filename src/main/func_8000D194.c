@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D194(void *arg0) {
-    void *temp_v1;
+/* Removes the node after this one: takes over its successor link and its word at offset 0, then the next node is dropped from the list. */ void func_8000D194(void *node) {
+    void *nextNode;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = (void *) M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_v1, s32 *, 0);
+    nextNode = M2C_FIELD(node, M2C_UNK **, 4);
+    M2C_FIELD(node, M2C_UNK **, 4) = (void *) M2C_FIELD(nextNode, M2C_UNK **, 4);
+    M2C_FIELD(node, s32 *, 0) = (s32) M2C_FIELD(nextNode, s32 *, 0);
 }
 

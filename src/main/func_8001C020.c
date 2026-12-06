@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800260D0(s32, s32, M2C_UNK);                    /* extern */
-extern M2C_UNK D_800BECA0;
+s32 queueCallbackEvent(s32, s32, M2C_UNK);                    /* extern */
+extern M2C_UNK gSlotEventHandles;
 
-void func_8001C020(s32 arg0, s32 arg1) {
-    s32 add_3;
-    add_3 = 3;
-    *(&D_800BECA0 + arg0) = func_800260D0((arg0 << 0x10) + add_3 + 0x10000, arg1, 0);
+/* Queues an event of type 3 for the slot at slotOffset and stores its handle in gSlotEventHandles. */ void func_8001C020(s32 slotOffset, s32 param) {
+    s32 eventType;
+    eventType = 3;
+    *(&gSlotEventHandles + slotOffset) = queueCallbackEvent((slotOffset << 0x10) + eventType + 0x10000, param, 0);
 }
 

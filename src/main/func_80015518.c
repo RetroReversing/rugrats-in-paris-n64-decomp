@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021BEC(void *, s32);                         /* extern */
-extern f32 D_8011BEE4;
+M2C_UNK setSpriteLayer(void *, s32);                         /* extern */
+extern f32 gBackdropDepth;
 
 typedef struct {
     char pad0[0x120];
@@ -30,24 +30,24 @@ typedef struct {
     u16 m158;
 } Rec_func_80015518_arg0;
 
-void func_80015518(void *arg0_in) {
-  s32 wide_sum;
+/* Fades a backdrop sprite in and moves it toward gBackdropDepth; once it arrives it snaps to full alpha and is drawn on that layer. */ void func_80015518(void *sprite) {
+  s32 nextAlpha;
   void * arg0;
-    f32 temp_fv1;
-    u16 var_a1;
+    f32 layerDepth;
+    u16 layer;
 
-    wide_sum = (((Rec_func_80015518_arg0 *) arg0_in)->m150) + 4;
-    (((Rec_func_80015518_arg0 *) arg0_in)->m150) = (u8) wide_sum;
-    (((Rec_func_80015518_arg0 *) arg0_in)->m120) = (f32) ((((Rec_func_80015518_arg0 *) arg0_in)->m120) - 24.0f);
-  arg0 = arg0_in;
-  arg0_in = 0;
-    if ((((Rec_func_80015518_arg0 *) arg0)->m120) <= D_8011BEE4) {
-        (((Rec_func_80015518_arg0 *) arg0)->m120) = (f32) D_8011BEE4;
+    nextAlpha = (((Rec_func_80015518_arg0 *) sprite)->m150) + 4;
+    (((Rec_func_80015518_arg0 *) sprite)->m150) = (u8) nextAlpha;
+    (((Rec_func_80015518_arg0 *) sprite)->m120) = (f32) ((((Rec_func_80015518_arg0 *) sprite)->m120) - 24.0f);
+  arg0 = sprite;
+  sprite = 0;
+    if ((((Rec_func_80015518_arg0 *) arg0)->m120) <= gBackdropDepth) {
+        (((Rec_func_80015518_arg0 *) arg0)->m120) = (f32) gBackdropDepth;
         (((Rec_func_80015518_arg0 *) arg0)->m150) = 0x80U;
         (((Rec_func_80015518_arg0 *) arg0)->m158) = (u16) ((((Rec_func_80015518_arg0 *) arg0)->m158) & 0xFFF8);
     }
-    temp_fv1 = (((Rec_func_80015518_arg0 *) arg0)->m120);
-    var_a1 = (u32)temp_fv1;
-    func_80021BEC(arg0, var_a1 & 0xFFFF);
+    layerDepth = (((Rec_func_80015518_arg0 *) arg0)->m120);
+    layer = (u32)layerDepth;
+    setSpriteLayer(arg0, layer & 0xFFFF);
 }
 

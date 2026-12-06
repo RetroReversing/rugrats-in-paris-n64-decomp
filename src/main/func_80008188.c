@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,40 +17,59 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-M2C_UNK func_800031FC(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80007DCC(M2C_UNK, void *);             /* extern */
-M2C_UNK func_80007F44(M2C_UNK, void *);             /* extern */
+/* One orbiting effect's spin state, pointed to by OrbitEffect.orbit. */
+typedef struct OrbitState {
+    f32 radius;          /* 0x00 */
+    u8  pad04[4];
+    f32 radiusDecay;     /* 0x08 */
+    f32 riseSpeed;       /* 0x0C */
+    f32 angle;           /* 0x10 */
+    f32 angularSpeed;    /* 0x14 */
+    f32 centerX;         /* 0x18 */
+    u8  pad1C[4];
+    f32 centerZ;         /* 0x20 */
+    u16 burstKind;       /* 0x24: 0 sparks, otherwise rings */
+} OrbitState;
+
+typedef struct OrbitEffect {
+    u8  pad00[0x94];
+    OrbitState *orbit;   /* 0x94 */
+    u8  pad98[0xC];
+    f32 pos[3];          /* 0xA4 x, 0xA8 y, 0xAC z */
+} OrbitEffect;
+
+M2C_UNK addPlayerCounter(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK spawnRingBurst(M2C_UNK, void *);             /* extern */
+M2C_UNK spawnSparkBurst(M2C_UNK, void *);             /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-extern s32 D_800BF248;
+M2C_UNK freeEffectObject(void *);                      /* extern */
+float sinRad(float);
+float cosRad(float);
+extern s32 gTransitionSpeed;
 
-void func_80008188(void *arg0) {
-    M2C_UNK var_a1;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    void *temp_s0;
+/* Advances an orbiting effect: the radius shrinks and the position circles the centre. When the radius reaches zero, plays a spark or ring burst and frees the effect. */
+void func_80008188(OrbitEffect *effect) {
+    f32 radius;
+    OrbitState *orbit;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-    M2C_FIELD(temp_s0, f32 *, 0x10) -= M2C_FIELD(temp_s0, f32 *, 0x14) * (f32) D_800BF248;
-    M2C_FIELD(temp_s0, f32 *, 0) = temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0) - (M2C_FIELD(temp_s0, f32 *, 8) * (f32) D_800BF248); if (temp_fv0 <= 0.0f) {
-        if (M2C_FIELD(temp_s0, u16 *, 0x24) == 0) {
+    orbit = effect->orbit;
+    orbit->angle -= orbit->angularSpeed * (f32) gTransitionSpeed;
+    radius = orbit->radius - (orbit->radiusDecay * (f32) gTransitionSpeed);
+    orbit->radius = radius;
+    if (radius <= 0.0f) {
+        if (orbit->burstKind == 0) {
             playSfx(0xD);
-            func_80007F44(0xE, arg0 + 0xA4);
-            var_a1 = 0;
-          func_800031FC(1, var_a1);
+            spawnSparkBurst(0xE, &effect->pos);
+            addPlayerCounter(1, 0);
         } else {
             playSfx(6);
-            func_80007DCC(0xA, arg0 + 0xA4);
-            var_a1 = 1;
-          func_800031FC(1, var_a1);
+            spawnRingBurst(0xA, &effect->pos);
+            addPlayerCounter(1, 1);
         }
-        func_8001FE4C(arg0);
+        freeEffectObject(effect);
         return;
     }
-    M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x18) - (M2C_FIELD(temp_s0, f32 *, 0) * func_8004C250(M2C_FIELD(temp_s0, f32 *, 0x10))));
-    M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 0xA8) + (M2C_FIELD(temp_s0, f32 *, 0xC) * (f32) D_800BF248));
-    M2C_FIELD(arg0, f32 *, 0xAC) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x20) - (M2C_FIELD(temp_s0, f32 *, 0) * func_8004B770(M2C_FIELD(temp_s0, f32 *, 0x10))));
+    effect->pos[0] = (f32) (orbit->centerX - (orbit->radius * cosRad(orbit->angle)));
+    effect->pos[1] = (f32) (effect->pos[1] + (orbit->riseSpeed * (f32) gTransitionSpeed));
+    effect->pos[2] = (f32) (orbit->centerZ - (orbit->radius * sinRad(orbit->angle)));
 }
-

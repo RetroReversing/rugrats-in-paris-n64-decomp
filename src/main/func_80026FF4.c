@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026FF4(void *arg0, u32 arg1) {
-  void *var_a0;
-  void *var_v0;
-  var_a0 = arg0;
-  while (var_a0 != NULL) {
-      if ((u32) (*(u32 *)((s8 *)var_a0 + 8)) >= arg1) {
-          return var_a0;
+/* Returns the first node in the chain from chainHead whose value at +8 is at least minValue, or NULL. */ void *func_80026FF4(void *chainHead, u32 minValue) {
+  void *node;
+  void *unusedResult;
+  node = chainHead;
+  while (node != NULL) {
+      if ((u32) (*(u32 *)((s8 *)node + 8)) >= minValue) {
+          return node;
       }
-      var_a0 = ((*(s32 **)((s8 *)var_a0 + 0)));
+      node = ((*(s32 **)((s8 *)node + 0)));
   }
   return NULL;
 }

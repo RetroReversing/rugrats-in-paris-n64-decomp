@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80020078 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
-void func_800220A4(s32 arg0, M2C_UNK (*arg1)(void *)) {
-    void *var_s1;
-    int temp;
+/* Calls callback on each sprite in gSpriteList whose group byte matches group, then sets flags 0x300 on it. */
+void func_800220A4(s32 group, M2C_UNK (*callback)(void *)) {
+    void *node;
+    int nodeGroup;
 
-    var_s1 = D_8011BE80;
-    if (var_s1 != NULL) {
+    node = gSpriteList;
+    if (node != NULL) {
         do {
-            temp = M2C_FIELD(var_s1, u16 *, 0x15A) & 0xFF00;
-            if (temp == (arg0 & 0xFFFF)) {
-                void *temp_s0;
-                do { temp_s0 = var_s1; } while (0);
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
-                arg1(temp_s0);
-                M2C_FIELD(temp_s0, u16 *, 0x158) = (u16) (M2C_FIELD(temp_s0, u16 *, 0x158) | 0x300);
+            nodeGroup = M2C_FIELD(node, u16 *, 0x15A) & 0xFF00;
+            if (nodeGroup == (group & 0xFFFF)) {
+                void *matchedSprite;
+                do { matchedSprite = node; } while (0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
+                callback(matchedSprite);
+                M2C_FIELD(matchedSprite, u16 *, 0x158) = (u16) (M2C_FIELD(matchedSprite, u16 *, 0x158) | 0x300);
             } else {
-                var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
             }
-        } while (var_s1 != NULL);
+        } while (node != NULL);
     }
 }
 

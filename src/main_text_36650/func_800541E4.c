@@ -1,41 +1,40 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* adapted from similar verified C in formatDigitsToBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_8007EA70[];
-s32 func_80053CE8(void *, s32, s32);
-s32 func_80053ECC(s32, s32, s32, s32 *, s32);
+s32 roundDigitString(s8 *digits, s32 intPart, s32 keepDigits);
+s32 convertNumberToDigits(s32 value, s32 numDigits, s32 digitCount, s32 *decPoint, s32 sign);
 
-/* Formats a number into a 40-digit buffer: converts it to 20 digits, then either pads the fraction with zeros or
- * rounds the digits and returns the shared result string in D_8007EA70. */
-void *func_800541E4(s32 value, s32 ndigits, s32 scale, s32 *decpt, s32 sign)
+/* Formats value into a 40-digit string: converts it to 20 digits, then either pads the fraction with zeros or
+ * rounds the digits, and returns the shared result string in D_8007EA70. */
+void *func_800541E4(s32 value, s32 numDigits, s32 scale, s32 *decPoint, s32 sign)
 {
     s8 *digits;
     s32 exponent;
-    s32 pad;
+    s32 padCount;
 
 #ifdef PORT
-    digits = (s8 *)(unsigned long)(u32)func_80053ECC(value, ndigits, 0x14, decpt, sign);
+    digits = (s8 *)(unsigned long)(u32)convertNumberToDigits(value, numDigits, 0x14, decPoint, sign);
 #else
-    digits = (s8 *) func_80053ECC(value, ndigits, 0x14, decpt, sign);
+    digits = (s8 *) convertNumberToDigits(value, numDigits, 0x14, decPoint, sign);
 #endif
-    exponent = *decpt;
+    exponent = *decPoint;
     if (exponent != 0x7FFFFFFF) {
-        pad = exponent + scale;
-        if (pad >= 0) {
-            if (pad < 0x14) {
-                *decpt = func_80053CE8(&D_8007EA70[0x6B28], exponent, pad);
+        padCount = exponent + scale;
+        if (padCount >= 0) {
+            if (padCount < 0x14) {
+                *decPoint = roundDigitString(&D_8007EA70[0x6B28], exponent, padCount);
             } else {
-                if (pad >= 0x29) {
-                    pad = 0x28;
+                if (padCount >= 0x29) {
+                    padCount = 0x28;
                 }
-                pad -= 0x14;
+                padCount -= 0x14;
                 digits += 0x14;
-                if (pad > 0) {
+                if (padCount > 0) {
                     do {
                         *digits = 0x30;
-                        pad -= 1;
+                        padCount -= 1;
                         digits += 1;
-                    } while (pad > 0);
+                    } while (padCount > 0);
                 }
             }
         }

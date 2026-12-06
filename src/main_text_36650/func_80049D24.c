@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80235A04 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032FA4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,28 +17,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003C194(s32, M2C_UNK);                /* extern */
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK setSequencePlayerMode(s32, M2C_UNK);                /* extern */
 void *findSoundRecord(s32);                           /* extern */
-extern u8 D_80060E50;
+extern u8 gAudioReady;
 
-void func_80049D24(u16 arg0, u8 arg1) {
-    s32 temp_a0;
-    void *temp_v0;
+/* Sets the volume byte of the sound record for soundId under the worker lock. A volume of 0xFE resets it to 0x1F instead of calling setSequencePlayerMode. */ void func_80049D24(u16 soundId, u8 volume) {
+    s32 volumeValue;
+    void *record;
 
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        temp_v0 = findSoundRecord(arg0 & 0xFFFF);
-        temp_a0 = arg1;
-        if (temp_v0 != NULL) {
-            if (temp_a0 != 0xFE) {
-                M2C_FIELD(temp_v0, s8 *, 9) = arg1;
-                func_8003C194(temp_a0, 3);
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        record = findSoundRecord(soundId & 0xFFFF);
+        volumeValue = volume;
+        if (record != NULL) {
+            if (volumeValue != 0xFE) {
+                M2C_FIELD(record, s8 *, 9) = volume;
+                setSequencePlayerMode(volumeValue, 3);
             } else {
-                M2C_FIELD(temp_v0, s8 *, 9) = 0x1F;
+                M2C_FIELD(record, s8 *, 9) = 0x1F;
             }
         }
-        func_8003900C();
+        workerLockRelease();
     }
 }

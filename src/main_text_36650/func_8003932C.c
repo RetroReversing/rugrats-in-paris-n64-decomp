@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023915C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800366FC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800695FC;
+extern s32 gAudioVoices;
 
-void func_8003932C(s32 arg0) {
-    void *temp_v1;
+/* Resets a voice record in gAudioVoices before it is started: clears the loop and position fields, sets gain to 1.0 and marks it active. */ void func_8003932C(s32 voiceId) {
+    void *voice;
 
-    temp_v1 = D_800695FC + ((arg0 & 0xFFFF) * 0x68);
-    M2C_FIELD(temp_v1, s8 *, 0x5C) = 0;
-    M2C_FIELD(temp_v1, s32 *, 0x50) = 0;
-    M2C_FIELD(temp_v1, s32 *, 0x58) = 0;
-    M2C_FIELD(temp_v1, s32 *, 0x4C) = 0;
-    M2C_FIELD(temp_v1, f32 *, 0x54) = 1.0f;
-    M2C_FIELD(temp_v1, s8 *, 0) = 1;
-    M2C_FIELD(temp_v1, u16 *, 0x48) = (u16) M2C_FIELD(temp_v1, u16 *, 0x20);
+    voice = gAudioVoices + ((voiceId & 0xFFFF) * 0x68);
+    M2C_FIELD(voice, s8 *, 0x5C) = 0;
+    M2C_FIELD(voice, s32 *, 0x50) = 0;
+    M2C_FIELD(voice, s32 *, 0x58) = 0;
+    M2C_FIELD(voice, s32 *, 0x4C) = 0;
+    M2C_FIELD(voice, f32 *, 0x54) = 1.0f;
+    M2C_FIELD(voice, s8 *, 0) = 1;
+    M2C_FIELD(voice, u16 *, 0x48) = (u16) M2C_FIELD(voice, u16 *, 0x20);
 }

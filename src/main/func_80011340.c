@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D18C(void *, s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D1DC(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000D2D4(s32);                         /* extern */
-s32 func_8001B3C8();                                /* extern */
-s32 func_8001B52C(M2C_UNK);                         /* extern */
+void menuOpenWindow(void *, s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK pushMenuState(M2C_UNK *);                   /* extern */
+M2C_UNK menuSetRoot(s32);                         /* extern */
+s32 queryMemCardStatus();                                /* extern */
+s32 checkMemCardStatus(M2C_UNK);                         /* extern */
 extern u8 D_8005B990;
 extern M2C_UNK D_8005CB10;
 extern M2C_UNK D_8005D5D8;
@@ -35,118 +35,118 @@ extern M2C_UNK D_8005D724;
 extern M2C_UNK D_8005D758;
 extern M2C_UNK D_8005D7A4;
 extern M2C_UNK D_8005D858;
-extern s32 D_800C0144;
-extern u8 D_800C1E28;
-extern void *D_80117818;
+extern s32 gButtonsHeld;
+extern u8 gMemCardReady;
+extern void *gActiveMenu;
 extern s32 D_8011BD34;
-extern struct { s32 value; } D_8011F7DC;
+extern struct { s32 value; } gSpriteSequenceFlags;
 
-void func_80011340(void) {
-    M2C_UNK *var_a0;
-    s32 temp_v1;
-    u32 var_v1;
+/* Runs the memory-card menu each frame: handles the A-press flag and opens the dialog matching the card status. */ void func_80011340(void) {
+    M2C_UNK *dialog;
+    s32 menuFlags;
+    u32 cardStatus;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        if ((D_800C0144 & 1) && !(D_8011F7DC.value & 0x80)) {
+    menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlags & 4)) {
+        if ((gButtonsHeld & 1) && !(gSpriteSequenceFlags.value & 0x80)) {
             D_8011BD34 = 0;
             D_8005B990 = 1;
         }
-        D_8011F7DC.value |= 0x80;
+        gSpriteSequenceFlags.value |= 0x80;
         return;
     }
-    if (temp_v1 & 1) {
-        if (!(func_8001B604() & 0xFF)) {
-            var_a0 = &D_8005D724;
+    if (menuFlags & 1) {
+        if (!(isMemCardPlugged() & 0xFF)) {
+            dialog = &D_8005D724;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         }
-        if (D_800C1E28 == 0) {
-            var_v1 = func_8001B52C(1) - 1;
+        if (gMemCardReady == 0) {
+            cardStatus = checkMemCardStatus(1) - 1;
         } else {
-            var_v1 = func_8001B3C8() - 1;
+            cardStatus = queryMemCardStatus() - 1;
         }
-        switch (var_v1) {
+        switch (cardStatus) {
         case 6:
-            var_a0 = &D_8005D6D8;
+            dialog = &D_8005D6D8;
 
-            func_8000D1DC(var_a0);
-            func_8000D18C(D_80117818, 0);
+            pushMenuState(dialog);
+            menuOpenWindow(gActiveMenu, 0);
             return;
         case 0:
-            var_a0 = &D_8005D724;
+            dialog = &D_8005D724;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 2:
-            var_a0 = &D_8005D5D8;
+            dialog = &D_8005D5D8;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 1:
-            var_a0 = &D_8005D624;
+            dialog = &D_8005D624;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 9:
-            var_a0 = &D_8005D670;
+            dialog = &D_8005D670;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 10:
-            var_a0 = &D_8005D6A4;
+            dialog = &D_8005D6A4;
             {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 4:
             if (D_8005B990 == 0) {
-                var_a0 = &D_8005D758;
+                dialog = &D_8005D758;
                 {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
             }
 
-            func_8000D1DC(&D_8005D858);
-            func_8000D18C(D_80117818, (s32) &D_8005CB10);
+            pushMenuState(&D_8005D858);
+            menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
             return;
         case 3:
             if (D_8005B990 == 0) {
-                var_a0 = &D_8005D7A4;
+                dialog = &D_8005D7A4;
                 {
-func_8000D1DC(var_a0);
-func_8000D18C(D_80117818, 0);
+pushMenuState(dialog);
+menuOpenWindow(gActiveMenu, 0);
 return;
 }
             }
             {
-func_8000D1DC(&D_8005D858);
-func_8000D18C(D_80117818, (s32) &D_8005CB10);
+pushMenuState(&D_8005D858);
+menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
 return;
 }
         default:
             if (D_8005B990 != 0) {
                 {
-func_8000D1DC(&D_8005D858);
-func_8000D18C(D_80117818, (s32) &D_8005CB10);
+pushMenuState(&D_8005D858);
+menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
 return;
 }
             }
-            func_8000D2D4(M2C_FIELD(D_80117818, s32 *, 0x14));
+            menuSetRoot(M2C_FIELD(gActiveMenu, s32 *, 0x14));
             break;
         }
     }

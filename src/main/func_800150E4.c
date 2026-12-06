@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015044(s32);                         /* extern */
+M2C_UNK adjustMenuItemValue(s32);                         /* extern */
 M2C_UNK playSfx(u8);                          /* extern */
-M2C_UNK func_8001E230();                            /* extern */
-extern s32 D_800C0144;
-extern u8 D_8011F814;
+M2C_UNK stopAllSfx();                            /* extern */
+extern s32 gButtonsHeld;
+extern u8 gSfxNameIndex;
 
-void func_800150E4(s32 arg0) {
-    if (D_800C0144 & 0x400) {
-        func_8001E230();
-        playSfx(D_8011F814);
+/* While button 0x400 is held, plays the menu sound gSfxNameIndex; otherwise adjusts the selected menu value by delta. */ void func_800150E4(s32 delta) {
+    if (gButtonsHeld & 0x400) {
+        stopAllSfx();
+        playSfx(gSfxNameIndex);
         return;
     }
-    func_8001E230();
-    func_80015044(arg0);
+    stopAllSfx();
+    adjustMenuItemValue(delta);
 }

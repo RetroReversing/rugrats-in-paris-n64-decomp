@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,5 +18,5 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024AC0(void *arg0) { void **p = (void **)((s8 *)arg0 + 4); if (*p != 0) return (s32)p; return 0; }
+/* Returns the address of the node's link field at offset 4 when that link is non-null, else 0. */ s32 func_80024AC0(void *node) { void **linkSlot = (void **)((s8 *)node + 4); if (*linkSlot != 0) return (s32)linkSlot; return 0; }
 

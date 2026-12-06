@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002130C();                                /* extern */
+s32 hasObjFlag2();                                /* extern */
 
-void func_8002D4C0(void *arg0, s32 *arg1) {
-    s32 temp_a1;
+/* Sets obj's +0x14 coordinate from its +0x10 coordinate, mirrored across the 131072 wrap edge when the flags request it. Does nothing if obj has flag 2 set. */ void func_8002D4C0(void *obj, s32 *flagsPtr) {
+    s32 flags;
 
-    do { if (!(func_8002130C() & 0xFF)) {
-      f32 var_fv0;
-        temp_a1 = *arg1;
-        if (temp_a1 & 0x20000000) {
-            var_fv0 = -M2C_FIELD(arg0, f32 *, 0x10) + 131072.0f;
-        } else if (temp_a1 & 0x02000000) {
-            var_fv0 = -M2C_FIELD(arg0, f32 *, 0x10) - 131072.0f;
+    do { if (!(hasObjFlag2() & 0xFF)) {
+      f32 wrapped;
+        flags = *flagsPtr;
+        if (flags & 0x20000000) {
+            wrapped = -M2C_FIELD(obj, f32 *, 0x10) + 131072.0f;
+        } else if (flags & 0x02000000) {
+            wrapped = -M2C_FIELD(obj, f32 *, 0x10) - 131072.0f;
         } else {
-            var_fv0 = M2C_FIELD(arg0, f32 *, 0x10);
+            wrapped = M2C_FIELD(obj, f32 *, 0x10);
         }
-        M2C_FIELD(arg0, f32 *, 0x14) = var_fv0;
+        M2C_FIELD(obj, f32 *, 0x14) = wrapped;
     } } while (0);
 }
 

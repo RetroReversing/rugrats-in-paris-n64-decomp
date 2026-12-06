@@ -18,24 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C0C68;
+extern void *gScriptNodeList;
 
+/* Walks gScriptNodeList and calls each node's callback at offset 0x90 with that node. The next node is read before the callback runs. */
 void func_800203E0(void) {
-    M2C_UNK (*temp_v0)(void *);
-    void *temp_a0;
-    void *var_s0;
+    M2C_UNK (*callback)(void *);
+    void *current;
+    void *node;
 
-    var_s0 = D_800C0C68;
-    if (var_s0 != NULL) {
+    node = gScriptNodeList;
+    if (node != NULL) {
         do {
-            temp_a0 = var_s0;
-            if (M2C_FIELD(var_s0, M2C_UNK (**)(void *), 0x90) != NULL) {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-                temp_v0 = M2C_FIELD(temp_a0, M2C_UNK (**)(void *), 0x90);
-                temp_v0(temp_a0);
+            current = node;
+            if (M2C_FIELD(node, M2C_UNK (**)(void *), 0x90) != NULL) {
+                node = M2C_FIELD(node, M2C_UNK **, 0);
+                callback = M2C_FIELD(current, M2C_UNK (**)(void *), 0x90);
+                callback(current);
             } else {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
+                node = M2C_FIELD(node, M2C_UNK **, 0);
             }
-        } while (var_s0 != NULL);
+        } while (node != NULL);
     }
 }
+

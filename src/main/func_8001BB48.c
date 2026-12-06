@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BD04(void); /* matched callee */
-s32 func_8001BD24(void); /* matched callee */
-u32 func_80028B08(M2C_UNK *);                       /* extern */
-extern M2C_UNK D_800C0600;
+s32 isMotorPakReady(void); /* matched callee */
+s32 isGbPakReady(void); /* matched callee */
+u32 repairMemCardThunk(M2C_UNK *);                       /* extern */
+extern M2C_UNK gMemCardPfs;
 
-s32 func_8001BB48(void) {
-    s32 var_v0;
-    u32 temp_v0;
+/* Maps the memory card state from gMemCardPfs to a menu code: 0 when idle, 1 by default, 2, 3 for the card states 10 and 4, and 7, 10 or 11 for the busy states 2 and 11 after two checks. */ /* Maps the memory card state from gMemCardPfs to a menu code: 0 when idle, 2 or 3 for the card-error states, and 10 or 11 when the two checks pass. */ s32 func_8001BB48(void) {
+    s32 fallbackCode;
+    u32 cardState;
 
-    temp_v0 = func_80028B08(&D_800C0600);
-    switch (temp_v0) {
+    cardState = repairMemCardThunk(&gMemCardPfs);
+    switch (cardState) {
     case 0:
         return 0;
     case 2:
     case 11:
-        if (func_8001BD04() & 0xFF) {
+        if (isMotorPakReady() & 0xFF) {
             return 0xA;
         }
-        var_v0 = 7;
-        if (func_8001BD24() & 0xFF) {
+        fallbackCode = 7;
+        if (isGbPakReady() & 0xFF) {
             return 0xB;
         }
-        return var_v0;
+        return fallbackCode;
     case 4:
         return 3;
     case 10:
         return 2;
     default:
-        var_v0 = 1;
+        fallbackCode = 1;
         /* Duplicate return node #10. Try simplifying control flow for better match */
-        return var_v0;
+        return fallbackCode;
     }
 }

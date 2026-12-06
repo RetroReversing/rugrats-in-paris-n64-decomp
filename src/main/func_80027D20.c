@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80028560(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800C0D18;
+M2C_UNK saveCpuContext(M2C_UNK *);                   /* extern */
+extern M2C_UNK gTaskContextTemplate;
 
-void func_80027D20(void) {
-    func_80028560(&D_800C0D18);
+/* Saves the current CPU register context into the task context template. */ void func_80027D20(void) {
+    saveCpuContext(&gTaskContextTemplate);
 }

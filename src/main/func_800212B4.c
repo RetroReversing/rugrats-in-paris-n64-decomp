@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800212B4(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 4) & 1;
+/* Returns 1 if bit 0 of the 16-bit flags field at offset 4 of an object is set, else 0. */ s32 func_800212B4(void *object) {
+    return M2C_FIELD(object, u16 *, 4) & 1;
 }
 

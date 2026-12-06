@@ -18,39 +18,39 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D3D8(M2C_UNK *);                   /* extern */
+M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
 M2C_UNK playSfx(M2C_UNK, u16 *);              /* extern */
 extern M2C_UNK D_8005C3F8;
-extern void *D_80117818;
+extern void *gActiveMenu;
 extern s32 D_8011BE78;
-extern u16 D_8011F7F6;
+extern u16 gMenuChoice;
 extern u16 D_8011F7F8;
 extern u8 D_8011FD80;
 
-void func_80010498(void) {
+/* Moves the menu selection by the current step and plays a click, unless the active menu has bit 4 set; then redraws the cursor sprites. */ void func_80010498(void) {
     u16 *__base_D_8011F7F6;
-    M2C_UNK var_a0;
-    u16 *var_a1;
+    M2C_UNK sfxId;
+    u16 *valuePtr;
     s32 var_v0 ;
-    s32 temp;
+    s32 lockBits;
 
-    temp = M2C_FIELD(D_80117818, s32 *, 8) & 4;
-    if (!temp) {
-        do { var_a0 = 0xC3; } while (0);
+    lockBits = M2C_FIELD(gActiveMenu, s32 *, 8) & 4;
+    if (!lockBits) {
+        do { sfxId = 0xC3; } while (0);
         if (D_8011FD80 != 0) {
           s32 var_v0_1;
-            var_a1 = &D_8011F7F8;
-            *var_a1 = *var_a1 - D_8011BE78;
-          playSfx(var_a0, var_a1);
+            valuePtr = &D_8011F7F8;
+            *valuePtr = *valuePtr - D_8011BE78;
+          playSfx(sfxId, valuePtr);
         } else {
-            __base_D_8011F7F6 = &D_8011F7F6;
-            var_a1 = __base_D_8011F7F6;
-            do { var_a0 = 0xC2; } while (0);
-            *var_a1 = (*__base_D_8011F7F6) - D_8011BE78;
-          playSfx(var_a0, var_a1);
+            __base_D_8011F7F6 = &gMenuChoice;
+            valuePtr = __base_D_8011F7F6;
+            do { sfxId = 0xC2; } while (0);
+            *valuePtr = (*__base_D_8011F7F6) - D_8011BE78;
+          playSfx(sfxId, valuePtr);
         }
         
-        func_8000D3D8(&D_8005C3F8);
+        spawnMenuSprites(&D_8005C3F8);
     }
 }
 

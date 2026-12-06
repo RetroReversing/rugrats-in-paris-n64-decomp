@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001A564(void *); /* matched callee */
-void func_80019E24(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
-    void *temp_v0;
+void * findFreeObjSlot(void *); /* matched callee */
+/* Claims the first free slot in owner's slot array and fills it with kind at (x, y); does nothing if all slots are in use. */ void func_80019E24(void *owner, f32 x, f32 y, s32 kind) {
+    void *slot;
 
-    temp_v0 = func_8001A564(arg0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 4) = 4;
-        M2C_FIELD(temp_v0, f32 *, 8) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0x10) = arg2;
-        M2C_FIELD(temp_v0, s32 *, 0) = arg3;
+    slot = findFreeObjSlot(owner);
+    if (slot != NULL) {
+        M2C_FIELD(slot, s32 *, 4) = 4;
+        M2C_FIELD(slot, f32 *, 8) = x;
+        M2C_FIELD(slot, f32 *, 0x10) = y;
+        M2C_FIELD(slot, s32 *, 0) = kind;
     }
 }

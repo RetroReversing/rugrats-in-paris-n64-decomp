@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BC8C();
-s32 func_80053A40();
+s32 computeSaveChecksum();
+s32 fillBytes();
 
-void func_8001BCC4(s32 *arg0) {
-    func_80053A40(arg0, 0, 0x200);
-    M2C_FIELD(arg0, s8 *, 7) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = func_8001BC8C(arg0);
+/* Clears the 0x200-byte save block, then stores its checksum in word 2 so an empty save still validates. */ void func_8001BCC4(s32 *saveData) {
+    fillBytes(saveData, 0, 0x200);
+    M2C_FIELD(saveData, s8 *, 7) = 0;
+    M2C_FIELD(saveData, s32 *, 8) = computeSaveChecksum(saveData);
 }
 

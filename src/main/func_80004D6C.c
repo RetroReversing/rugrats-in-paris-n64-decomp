@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001FE4C();                            /* extern */
+M2C_UNK freeEffectObject();                            /* extern */
 
-void func_80004D6C(void *arg0) {
-    f32 temp_fv1;
-    u16 temp_v0;
-    void *temp_v1;
+/* Advances one frame of an effect's fade-out: waits out its timer, then lowers its alpha by 0.15 and frees the effect once it drops below 1. */ void func_80004D6C(void *effect) {
+    f32 alpha;
+    u16 ticksLeft;
+    void *timer;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-    temp_v0 = M2C_FIELD(temp_v1, u16 *, 2);
-    if (temp_v0 != 0) {
-        M2C_FIELD(temp_v1, u16 *, 2) = (u16) (temp_v0 - 1);
+    timer = M2C_FIELD(effect, M2C_UNK **, 0x94);
+    ticksLeft = M2C_FIELD(timer, u16 *, 2);
+    if (ticksLeft != 0) {
+        M2C_FIELD(timer, u16 *, 2) = (u16) (ticksLeft - 1);
         return;
     }
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0) - 0.15f;
-    M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv1;
-    M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv1;
-    if (M2C_FIELD(arg0, f32 *, 0xE0) < 1.0f) {
-        func_8001FE4C();
+    alpha = M2C_FIELD(effect, f32 *, 0xE0) - 0.15f;
+    M2C_FIELD(effect, f32 *, 0xE0) = alpha;
+    M2C_FIELD(effect, f32 *, 0xE4) = alpha;
+    if (M2C_FIELD(effect, f32 *, 0xE0) < 1.0f) {
+        freeEffectObject();
     }
 }

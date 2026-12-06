@@ -1,8 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023D6EC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002913C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800909CC in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 id;            /* 0x000 */
     u8 pad4[0x10C];
@@ -24,26 +21,28 @@ typedef struct {
     u8 padFEF[9];
 } EntSnd;
 
-extern EntSnd D_8006AEE4[];
+extern EntSnd gSequencePlayers[];
 
-static inline s32 find_snd(s32 id) {
-    u32 i = 0;
+/* Finds the sequence player slot for id (ignoring the top bit) that is not busy. Returns its index, with the top bit of id kept, or -1. */
+static inline s32 findSequenceSlot(s32 id) {
+    u32 slot = 0;
     s32 key = id & 0x7FFFFFFF;
-    s32 off = 0;
+    s32 slotOffset = 0;
 
-    for (; i < 8; i++, off += sizeof(EntSnd)) {
-        if (*((u8 *)&D_8006AEE4[0].busy + off) == 0 && *(s32 *)((u8 *)&D_8006AEE4[0].id + off) == key) {
-            return i | (id & 0x80000000);
+    for (; slot < 8; slot++, slotOffset += sizeof(EntSnd)) {
+        if (*((u8 *)&gSequencePlayers[0].busy + slotOffset) == 0 && *(s32 *)((u8 *)&gSequencePlayers[0].id + slotOffset) == key) {
+            return slot | (id & 0x80000000);
         }
     }
     return -1;
 }
 
-extern u8 D_80060E50;
+extern u8 gAudioReady;
 
-s32 func_8003D8BC(s32 arg0) {
-    if (D_80060E50 != 0) {
-        return find_snd(arg0) != -1;
+/* Returns 1 if audio is ready and a sequence player for sequenceId is found, otherwise 0. */
+s32 func_8003D8BC(s32 sequenceId) {
+    if (gAudioReady != 0) {
+        return findSequenceSlot(sequenceId) != -1;
     }
     return 0;
 }

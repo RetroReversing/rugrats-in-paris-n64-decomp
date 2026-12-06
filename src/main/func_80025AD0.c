@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025EF8(s32); /* matched callee */
-M2C_UNK func_80025DB0(s32, s32, s32, M2C_UNK, s32, s32, s32); /* extern */
+s32 getEntry(s32); /* matched callee */
+M2C_UNK queueSortedEvent(s32, s32, s32, M2C_UNK, s32, s32, s32); /* extern */
 
-void func_80025AD0(s32 arg0, s32 arg1, u8 arg2, M2C_UNK arg3, u8 arg4, s32 arg5, s32 arg6) {
-    s32 r = func_80025EF8(arg6) + 4;
-    arg1 &= 0xFFFF;
-    func_80025DB0(arg0, arg1 | 0x10000, arg2, arg3, arg4, arg5, r);
+/* Queues an event for the entry at entryIndex, tagging eventId with the 0x10000 flag and passing the entry's data block (offset +4) to queueSortedEvent. */ void func_80025AD0(s32 arg0, s32 eventId, u8 arg2, M2C_UNK arg3, u8 arg4, s32 arg5, s32 entryIndex) {
+    s32 entryData = getEntry(entryIndex) + 4;
+    eventId &= 0xFFFF;
+    queueSortedEvent(arg0, eventId | 0x10000, arg2, arg3, arg4, arg5, entryData);
 }
 

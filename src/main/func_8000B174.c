@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000B174(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x150) = (s32) ((M2C_FIELD(arg0, s32 *, 0x150) & 0xFF000000) | 0x808080);
+/* Sets the sprite's RGB tint to mid grey (0x808080). The top byte at 0x150 (alpha) is kept. */
+void func_8000B174(void *sprite) {
+    M2C_FIELD(sprite, s32 *, 0x150) = (s32) ((M2C_FIELD(sprite, s32 *, 0x150) & 0xFF000000) | 0x808080);
 }
-

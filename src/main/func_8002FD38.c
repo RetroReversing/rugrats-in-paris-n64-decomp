@@ -2,26 +2,26 @@
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { s16 x; u8 pad[14]; } Vtx10;
-void func_8002FD38(s32 count, s16 *idx, const Vec3 *src, Vtx10 *dst, const f32 m[4][4]) {
+/* Transforms count vertices picked from srcVerts by an index list, writing each result's x as s16 into dstVerts at the same index. */ void func_8002FD38(s32 count, s16 *indices, const Vec3 *srcVerts, Vtx10 *dstVerts, const f32 mtx[4][4]) {
     s32 i;
-    s32 k = *idx++;
-    const Vec3 *v = &src[k];
-    Vtx10 *d = &dst[k];
-    f32 y = v->y, z = v->z, x = v->x;
-    f32 m0 = m[0][0], m1 = m[1][0], m2 = m[2][0], m3 = m[3][0];
+    s32 firstIndex = *indices++;
+    const Vec3 *srcVert = &srcVerts[firstIndex];
+    Vtx10 *dstVert = &dstVerts[firstIndex];
+    f32 y = srcVert->y, z = srcVert->z, x = srcVert->x;
+    f32 m0 = mtx[0][0], m1 = mtx[1][0], m2 = mtx[2][0], m3 = mtx[3][0];
     for (i = 0; i < count; i++) {
         y *= m1;
         x *= m0;
         z *= m2;
         x += y;
         z += m3;
-        v = &src[*idx];
-        y = v->y;
+        srcVert = &srcVerts[*indices];
+        y = srcVert->y;
         x += z;
-        z = v->z;
-        d->x = (s16)(s32)x;
-        x = v->x;
-        d = &dst[*idx++];
+        z = srcVert->z;
+        dstVert->x = (s16)(s32)x;
+        x = srcVert->x;
+        dstVert = &dstVerts[*indices++];
     }
 }
 

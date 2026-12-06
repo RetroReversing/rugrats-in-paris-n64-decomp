@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021BEC();
+s32 setSpriteLayer();
 
-void func_8000B370(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x164) = 0x50;
-    func_80021BEC(arg0, (M2C_FIELD(arg0, u16 *, 0x15C) + 0x1388) & 0xFFFF);
+/* Adds 5000 to the sprite's layer value and starts its 80-frame countdown. */ void func_8000B370(void *sprite) {
+    M2C_FIELD(sprite, s16 *, 0x164) = 0x50;
+    setSpriteLayer(sprite, (M2C_FIELD(sprite, u16 *, 0x15C) + 0x1388) & 0xFFFF);
 }
 

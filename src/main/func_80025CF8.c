@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025F98(s32);                         /* extern */
-extern s32 D_8011F620;
+M2C_UNK updateNodeList(s32);                         /* extern */
+extern s32 gActiveEntryList;
 
-void func_80025CF8(void) {
-    func_80025F98(D_8011F620);
+/* Runs one update pass over the active entry list each frame. */ void func_80025CF8(void) {
+    updateNodeList(gActiveEntryList);
 }

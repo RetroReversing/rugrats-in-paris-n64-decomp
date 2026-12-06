@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8005D900;
+extern M2C_UNK gSfxVariantTable;
 extern s8 gSfxVariant;
 
-void func_8001B368(void) {
-    M2C_UNK *var_v1;
+/* Finds the gSfxVariantTable entry whose key matches gSfxVariant and calls its handler with that variant. */ void func_8001B368(void) {
+    M2C_UNK *entry;
 
-    var_v1 = &D_8005D900;
+    entry = &gSfxVariantTable;
     while (1) {
-        if (M2C_FIELD(var_v1, s32 *, 0) != gSfxVariant) {
-            var_v1 += 2;
+        if (M2C_FIELD(entry, s32 *, 0) != gSfxVariant) {
+            entry += 2;
         } else {
             break;
         }
     }
-    M2C_FIELD(var_v1, M2C_UNK (**)(s8), 4)(gSfxVariant);
+    M2C_FIELD(entry, M2C_UNK (**)(s8), 4)(gSfxVariant);
 }
 

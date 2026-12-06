@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000B528(s32); /* matched callee */
-M2C_UNK func_8000B428(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80024E0C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+void startSfxCueDiscard(s32); /* matched callee */
+M2C_UNK processSpawnRequests(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK startSfxCueAlt(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 
-void func_8000B3A0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
-    M2C_UNK var_a1;
-    M2C_UNK var_a2;
+/* Stops the old sound cue if there is one, starts newCueId, and queues its spawn request. */ void func_8000B3A0(s32 oldCueId, M2C_UNK newCueId, M2C_UNK spawnParam) {
+    M2C_UNK cueInfoA;
+    M2C_UNK cueInfoB;
+    M2C_UNK spawnArgA;
+    M2C_UNK spawnArgB;
 
-    if (arg0 != -1) {
-        func_8000B528(arg0);
+    if (oldCueId != -1) {
+        startSfxCueDiscard(oldCueId);
     }
-    func_80024E0C(arg1, &sp10, &sp14);
-    if (arg0 != -1) {
-        var_a1 = 0;
-        var_a2 = 0;
-      func_8000B428(arg2, var_a1, var_a2);
+    startSfxCueAlt(newCueId, &cueInfoA, &cueInfoB);
+    if (oldCueId != -1) {
+        spawnArgA = 0;
+        spawnArgB = 0;
+      processSpawnRequests(spawnParam, spawnArgA, spawnArgB);
     } else {
-        var_a1 = -1;
-        var_a2 = -1;
-      func_8000B428(arg2, var_a1, var_a2);
+        spawnArgA = -1;
+        spawnArgB = -1;
+      processSpawnRequests(spawnParam, spawnArgA, spawnArgB);
     }
 }
 

@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK func_8000421C;
+extern M2C_UNK checkEffectFloorHit;
 
-void func_80004304(void *arg0) {
-    if (*M2C_FIELD(arg0, s32 **, 0xA0) == -2) {
-        M2C_FIELD(arg0, s32 *, 0x9C) = 0x1F00002C;
-        M2C_FIELD(arg0, s32 **, 0xA0) = NULL;
-        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &func_8000421C;
-        M2C_FIELD(arg0, f32 *, 0x104) = -2.048f;
-        M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 0xA8) - 20.48f);
+/* When the effect's wait marker (-2) is reached, switches it to floor checking: sets a downward speed, drops it 20.48 units, and installs checkEffectFloorHit as its update hook. */ void func_80004304(void *effect) {
+    if (*M2C_FIELD(effect, s32 **, 0xA0) == -2) {
+        M2C_FIELD(effect, s32 *, 0x9C) = 0x1F00002C;
+        M2C_FIELD(effect, s32 **, 0xA0) = NULL;
+        M2C_FIELD(effect, M2C_UNK **, 0x90) = &checkEffectFloorHit;
+        M2C_FIELD(effect, f32 *, 0x104) = -2.048f;
+        M2C_FIELD(effect, f32 *, 0xA8) = (f32) (M2C_FIELD(effect, f32 *, 0xA8) - 20.48f);
     }
 }

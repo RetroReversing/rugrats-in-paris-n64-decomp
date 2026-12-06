@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,47 +17,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800242EC(f32 *);                           /* extern */
+f32 vec3Length(f32 *);                           /* extern */
 
-s32 func_800170C8(void *arg0, void *arg1) {
-    f32 sp10[3];
-    f32 temp_fs0;
-    f32 temp_ft0;
-    f32 temp_ft3;
-    f32 temp_fv0;
-    f64 temp_fv1;
-    s32 var_v0;
+/* Sphere overlap test: a and b hold position (x, y, z at 0, 4, 8) and radius at 0xC. Rejects early when the centres are further apart than the radius sum on any axis, then returns whether the true distance is within the radius sum. */
+s32 func_800170C8(void *a, void *b) {
+    f32 delta[3];
+    f32 radiusSum;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f64 radiusSumD;
+    s32 result;
 
-    temp_fv0 = (*(f32 *)((s8 *)arg0 + 0)) - (*(f32 *)((s8 *)arg1 + 0));
-    temp_fs0 = (*(f32 *)((s8 *)arg0 + 0xC)) + (*(f32 *)((s8 *)arg1 + 0xC));
-    sp10[0] = temp_fv0;
-    temp_ft3 = (*(f32 *)((s8 *)arg0 + 4)) - (*(f32 *)((s8 *)arg1 + 4));
-    sp10[1] = temp_ft3;
-    temp_ft0 = (*(f32 *)((s8 *)arg0 + 8)) - (*(f32 *)((s8 *)arg1 + 8));
-    temp_fv1 = (f64) temp_fs0;
-    sp10[2] = temp_ft0;
-    if (!(!(temp_fv1 < fabs((f64) temp_fv0)))) {
+    dx = (*(f32 *)((s8 *)a + 0)) - (*(f32 *)((s8 *)b + 0));
+    radiusSum = (*(f32 *)((s8 *)a + 0xC)) + (*(f32 *)((s8 *)b + 0xC));
+    delta[0] = dx;
+    dy = (*(f32 *)((s8 *)a + 4)) - (*(f32 *)((s8 *)b + 4));
+    delta[1] = dy;
+    dz = (*(f32 *)((s8 *)a + 8)) - (*(f32 *)((s8 *)b + 8));
+    radiusSumD = (f64) radiusSum;
+    delta[2] = dz;
+    if (radiusSumD < fabs((f64) dx)) {
         return 0;
     }
-    var_v0 = 0;
-    if (!(!(temp_fv1 < fabs((f64) temp_ft0)))) {
-        return var_v0;
+    result = 0;
+    if (radiusSumD < fabs((f64) dz)) {
+        return result;
     }
-                if (temp_fv1 < fabs((f64) temp_ft3)) {
-                    {
-    return 0;
+    if (radiusSumD < fabs((f64) dy)) {
+        return 0;
     }
-                }
-                {
-                    s32 chosen;
-                    if (!(temp_fs0 < func_800242EC(sp10))) {
-                        chosen = 1;
-                    } else {
-                        chosen = 0;
-                    }
-                    var_v0 = chosen;
-                }
-                /* Duplicate return node #6. Try simplifying control flow for better match */
-                return var_v0;
+    {
+        s32 inside;
+        if (!(radiusSum < vec3Length(delta))) {
+            inside = 1;
+        } else {
+            inside = 0;
+        }
+        result = inside;
+    }
+    return result;
 }
 

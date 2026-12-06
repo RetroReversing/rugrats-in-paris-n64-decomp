@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026CFC(void **arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Takes the first node off a free-node pool list, clears its link, stores the start address and size in it, and returns it. */ s32 func_80026CFC(void **freeList, s32 start, s32 size) {
+    void *node;
 
-    temp_v0 = *arg0;
-    *arg0 = M2C_FIELD(temp_v0, M2C_UNK **, 0);
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg2;
-    return (s32) temp_v0;
+    node = *freeList;
+    *freeList = M2C_FIELD(node, M2C_UNK **, 0);
+    M2C_FIELD(node, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(node, s32 *, 4) = start;
+    M2C_FIELD(node, s32 *, 8) = size;
+    return (s32) node;
 }
 

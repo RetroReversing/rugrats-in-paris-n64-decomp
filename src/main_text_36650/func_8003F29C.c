@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80096CE4 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023F0CC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003F29C(u32 *arg0) {
-    u32 temp_a0;
+/* Returns 1 when *value is -1 (none) or non-negative as a signed word, otherwise 0. */ s32 func_8003F29C(u32 *value) {
+    u32 current;
 
-    temp_a0 = *arg0;
-    if (temp_a0 == -1U) { goto __repair_guard_body; }
-return (temp_a0 >> 0x1F) ^ 1;
+    current = *value;
+    if (current == -1U) { goto __repair_guard_body; }
+return (current >> 0x1F) ^ 1;
 __repair_guard_body: {
         return 1;
     }

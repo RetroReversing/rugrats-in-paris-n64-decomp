@@ -1,146 +1,146 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B8A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038E40 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EB80 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern void func_80042698(u32 *);
-extern u8 D_800C0774, D_800C0775;
+extern void shiftSampleLength8(u32 *);
+extern u8 gSequencePlayerMode, D_800C0775;
 extern s32 D_800C0770;
 extern s32 D_800C0760;
 extern s32 D_800C0764;
-extern s32 D_800C0768;
-extern s32 D_800C076C;
+extern s32 gSequencePlayerFlags;
+extern s32 gSequencePlayerData;
 
-void func_8003BA70(u8 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
-    u32 sp10;
-    s32 *var_a1;
-    s32 *var_a1_2;
-    s32 *var_a1_3;
-    s32 temp_a2;
-    s32 temp_s0;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    u16 var_s1;
-    s32 var_v0;
-    u32 selected;
-    u32 var_a2;
-    u32 var_a2_2;
-    u32 var_a2_3;
+/* Sets a ramp on the slots whose state matches stateSelector (0xFF = every slot, 0xFC = states 2-3, 0xFA-0xFE = one state), or on a single slot index otherwise. Each ramp's rate is (targetLevel - previousLevel) / duration. */
+void func_8003BA70(u8 targetLevel, u16 duration, u8 stateSelector, u8 flagByte, s32 holdValue) {
+    u32 tickTime;
+    s32 *slotLevel;
+    s32 *slotLevel_2;
+    s32 *slotLevel_3;
+    s32 slotOffset;
+    s32 durationTicks;
+    s32 slotIndex;
+    s32 slotOffset_2;
+    s32 slotOffset_3;
+    u16 durationOrDefault;
+    s32 stateIndex;
+    u32 selectedState;
+    u32 slotCount;
+    u32 slotCount_2;
+    u32 slotCount_3;
 
-    var_s1 = arg1;
-    if (!(var_s1 & 0xFFFF)) {
-        var_s1 = arg1 + 1;
+    durationOrDefault = duration;
+    if (!(durationOrDefault & 0xFFFF)) {
+        durationOrDefault = duration + 1;
     }
-    temp_s0 = var_s1 & 0xFFFF;
-    sp10 = temp_s0;
-    func_80042698(&sp10);
-    temp_a2 = arg2 & 0xFF;
-    switch (temp_a2) {
+    durationTicks = durationOrDefault & 0xFFFF;
+    tickTime = durationTicks;
+    shiftSampleLength8(&tickTime);
+
+    switch (stateSelector & 0xFF) {
     case 0xFF: {
         s32 value, divisor, previous, current, quotient, sentinel;
         u32 tick;
-        var_a2 = 0;
-        value = (arg0 & 0xFF) << 0x10;
-        tick = sp10;
-        divisor = (u16)var_s1;
+        slotCount = 0;
+        value = (targetLevel & 0xFF) << 0x10;
+        tick = tickTime;
+        divisor = (u16)durationOrDefault;
         sentinel = -1;
-        var_a1 = &D_800C0764;
-        var_a0 = 0;
+        slotLevel = &D_800C0764;
+        slotOffset = 0;
         do {
-            if ((u8) *(&D_800C0774 + var_a0) < 2U) {
-                *var_a1 = value;
-                *((s32 *)((u8 *)&D_800C076C + var_a0)) = tick;
-                current = *var_a1;
-                previous = *((s32 *)((u8 *)&D_800C0760 + var_a0));
+            if ((u8) *(&gSequencePlayerMode + slotOffset) < 2U) {
+                *slotLevel = value;
+                *((s32 *)((u8 *)&gSequencePlayerData + slotOffset)) = tick;
+                current = *slotLevel;
+                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset));
                 quotient = (current - previous) / divisor;
-                *((s32 *)((u8 *)&D_800C0770 + var_a0)) = sentinel;
-                *((s32 *)((u8 *)&D_800C0768 + var_a0)) = quotient;
+                *((s32 *)((u8 *)&D_800C0770 + slotOffset)) = sentinel;
+                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset)) = quotient;
             }
-            var_a1 += 0xA;
-            var_a2 += 1;
-            var_a0 += 0x28;
-        } while (var_a2 < 0x20U);
+            slotLevel += 0xA;
+            slotCount += 1;
+            slotOffset += 0x28;
+        } while (slotCount < 0x20U);
         return;
     }
     case 0xFC: {
         s32 value, divisor, previous, current, quotient, sentinel;
         u32 tick;
-        var_a2_2 = 0;
-        value = (arg0 & 0xFF) << 0x10;
-        tick = sp10;
-        divisor = (u16)var_s1;
+        slotCount_2 = 0;
+        value = (targetLevel & 0xFF) << 0x10;
+        tick = tickTime;
+        divisor = (u16)durationOrDefault;
         sentinel = -1;
-        var_a1_2 = &D_800C0764;
-        var_a0_2 = 0;
+        slotLevel_2 = &D_800C0764;
+        slotOffset_2 = 0;
         do {
-            if ((u32) (*(&D_800C0774 + var_a0_2) - 2) < 2U) {
-                *var_a1_2 = value;
-                *((s32 *)((u8 *)&D_800C076C + var_a0_2)) = tick;
-                current = *var_a1_2;
-                previous = *((s32 *)((u8 *)&D_800C0760 + var_a0_2));
+            if ((u32) (*(&gSequencePlayerMode + slotOffset_2) - 2) < 2U) {
+                *slotLevel_2 = value;
+                *((s32 *)((u8 *)&gSequencePlayerData + slotOffset_2)) = tick;
+                current = *slotLevel_2;
+                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset_2));
                 quotient = (current - previous) / divisor;
-                *((s32 *)((u8 *)&D_800C0770 + var_a0_2)) = sentinel;
-                *((s32 *)((u8 *)&D_800C0768 + var_a0_2)) = quotient;
+                *((s32 *)((u8 *)&D_800C0770 + slotOffset_2)) = sentinel;
+                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset_2)) = quotient;
             }
-            var_a1_2 += 0xA;
-            var_a2_2 += 1;
-            var_a0_2 += 0x28;
-        } while (var_a2_2 < 0x20U);
+            slotLevel_2 += 0xA;
+            slotCount_2 += 1;
+            slotOffset_2 += 0x28;
+        } while (slotCount_2 < 0x20U);
         return;
     }
     case 0xFA:
-        var_v0 = 2;
+        stateIndex = 2;
         goto block_18;
     case 0xFB:
-        var_v0 = 3;
+        stateIndex = 3;
         goto block_18;
     case 0xFD:
-        var_v0 = 0;
+        stateIndex = 0;
         goto block_18;
     case 0xFE:
-        var_v0 = 1;
+        stateIndex = 1;
 block_18: {
         s32 value, divisor, previous, current, quotient, sentinel;
         u32 tick;
-        var_a2_3 = 0;
-        selected = (u8)var_v0;
-        value = (arg0 & 0xFF) << 0x10;
-        tick = sp10;
-        divisor = (u16)var_s1;
+        slotCount_3 = 0;
+        selectedState = (u8)stateIndex;
+        value = (targetLevel & 0xFF) << 0x10;
+        tick = tickTime;
+        divisor = (u16)durationOrDefault;
         sentinel = -1;
-        var_a1_3 = &D_800C0764;
-        var_a0_3 = 0;
+        slotLevel_3 = &D_800C0764;
+        slotOffset_3 = 0;
         do {
-            if (*(&D_800C0774 + var_a0_3) == selected) {
-                *var_a1_3 = value;
-                *((s32 *)((u8 *)&D_800C076C + var_a0_3)) = tick;
-                current = *var_a1_3;
-                previous = *((s32 *)((u8 *)&D_800C0760 + var_a0_3));
+            if (*(&gSequencePlayerMode + slotOffset_3) == selectedState) {
+                *slotLevel_3 = value;
+                *((s32 *)((u8 *)&gSequencePlayerData + slotOffset_3)) = tick;
+                current = *slotLevel_3;
+                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset_3));
                 quotient = (current - previous) / divisor;
-                *((s32 *)((u8 *)&D_800C0770 + var_a0_3)) = sentinel;
-                *((s32 *)((u8 *)&D_800C0768 + var_a0_3)) = quotient;
+                *((s32 *)((u8 *)&D_800C0770 + slotOffset_3)) = sentinel;
+                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset_3)) = quotient;
             }
-            var_a1_3 += 0xA;
-            var_a2_3 += 1;
-            var_a0_3 += 0x28;
-        } while (var_a2_3 < 0x20U);
+            slotLevel_3 += 0xA;
+            slotCount_3 += 1;
+            slotOffset_3 += 0x28;
+        } while (slotCount_3 < 0x20U);
         return;
     }
     default: {
         s32 previous, current, quotient;
         u32 tick;
-        temp_v1 = temp_a2 * 0x28;
-        *((volatile s32 *)((u8 *)&D_800C0764 + temp_v1)) = (arg0 & 0xFF) << 0x10;
-        current = *((volatile s32 *)((u8 *)&D_800C0764 + temp_v1));
-        previous = *((s32 *)((u8 *)&D_800C0760 + temp_v1));
-        quotient = (current - previous) / temp_s0;
-        tick = sp10;
-        *(&D_800C0775 + temp_v1) = arg3;
-        *((s32 *)((u8 *)&D_800C0770 + temp_v1)) = arg4;
-        *((s32 *)((u8 *)&D_800C076C + temp_v1)) = tick;
-        *((s32 *)((u8 *)&D_800C0768 + temp_v1)) = quotient;
+        slotIndex = stateSelector * 0x28;
+        *((volatile s32 *)((u8 *)&D_800C0764 + slotIndex)) = (targetLevel & 0xFF) << 0x10;
+        current = *((volatile s32 *)((u8 *)&D_800C0764 + slotIndex));
+        previous = *((s32 *)((u8 *)&D_800C0760 + slotIndex));
+        quotient = (current - previous) / durationTicks;
+        tick = tickTime;
+        *(&D_800C0775 + slotIndex) = flagByte;
+        *((s32 *)((u8 *)&D_800C0770 + slotIndex)) = holdValue;
+        *((s32 *)((u8 *)&gSequencePlayerData + slotIndex)) = tick;
+        *((s32 *)((u8 *)&gSequencePlayerFlags + slotIndex)) = quotient;
         return;
     }
     }

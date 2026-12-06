@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 typedef struct Node4 { struct Node4 *next; } Node4;
-void func_80027270(Node4 **arg0, Node4 *arg1) {
-    while (*arg0 != NULL) {
-        if (*arg0 == arg1) {
-            *arg0 = (*arg0)->next;
+/* Walks a singly linked list through link and removes the first node equal to node. */ void func_80027270(Node4 **link, Node4 *node) {
+    while (*link != NULL) {
+        if (*link == node) {
+            *link = (*link)->next;
             return;
         }
-        arg0 = &(*arg0)->next;
+        link = &(*link)->next;
     }
 }
 

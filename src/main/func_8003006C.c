@@ -11,28 +11,28 @@ typedef struct {
     Res3006C *items[1];
 } Header3006C;
 
-void func_80026364(void *, Header3006C **, s32, void *, s32 *, s32 *);
-u8 func_80026518(void *, void *, s32, s32 *);
-void func_800269F4(void *);
-void func_80026A80(void *);
-extern u8 D_800BEC10[];
-extern u8 D_800C0128[];
-extern void func_80030614(void);
+void extractMatchingNodes(void *, Header3006C **, s32, void *, s32 *, s32 *);
+u8 removeFromList(void *, void *, s32, s32 *);
+void heapFree(void *);
+void heapReleaseBlock(void *);
+extern u8 gCachedResourceList[];
+extern u8 gPendingFreeC[];
+extern void matchNodeId(void);
 
-void func_8003006C(s32 arg0) {
-    Header3006C *sp18;
-    s32 sp1C;
+/* Drops one reference on each pending-free resource with this id. Unreferenced resources leave the cache and are released. */
+void func_8003006C(s32 resourceId) {
+    Header3006C *matches;
+    s32 status;
     s32 i;
 
-    func_80026364(D_800C0128, &sp18, 1, func_80030614, &arg0, &sp1C);
-    if (sp18 != NULL) {
-        for (i = 0; i < sp18->count; i++) {
-            Res3006C *res = sp18->items[i];
-            if (--res->refcount == 0 && func_80026518(D_800BEC10, res, 1, &sp1C)) {
-                func_80026A80(res);
+    extractMatchingNodes(gPendingFreeC, &matches, 1, matchNodeId, &resourceId, &status);
+    if (matches != NULL) {
+        for (i = 0; i < matches->count; i++) {
+            Res3006C *res = matches->items[i];
+            if (--res->refcount == 0 && removeFromList(gCachedResourceList, res, 1, &status)) {
+                heapReleaseBlock(res);
             }
         }
-        func_800269F4(sp18);
+        heapFree(matches);
     }
 }
-

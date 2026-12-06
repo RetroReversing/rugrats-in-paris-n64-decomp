@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80020D50(f32 *);                       /* extern */
+M2C_UNK clampVec3Unit(f32 *);                       /* extern */
 extern f64 D_800662A8;
-extern s8 D_801192C4;
-extern f32 D_8011FCF8;
-extern f32 D_8011FCFC;
-extern f32 D_8011FD00;
+extern s8 gAmbientSaturated;
+extern f32 gAmbientColor;
+extern f32 gAmbientColorG;
+extern f32 gAmbientColorB;
 
-void func_8002076C(f32 arg0, f32 arg1, f32 arg2) {
-    f32 *__base_D_8011FCF8;
-    { __base_D_8011FCF8 = &D_8011FCF8;
- (*__base_D_8011FCF8) += arg0;
-    D_8011FCFC += arg1;
-    D_8011FD00 += arg2; }
-    func_80020D50(__base_D_8011FCF8);
-    if (((f64) (*__base_D_8011FCF8) == D_800662A8) && ((f64) D_8011FCFC == D_800662A8) && ((f64) D_8011FD00 == D_800662A8)) {
-        D_801192C4 = 1;
+/* Adds a delta to the ambient color, clamps it to the unit range, and sets gAmbientSaturated when all three channels are at full. */ void func_8002076C(f32 deltaR, f32 deltaG, f32 deltaB) {
+    f32 *ambient;
+    { ambient = &gAmbientColor;
+ (*ambient) += deltaR;
+    gAmbientColorG += deltaG;
+    gAmbientColorB += deltaB; }
+    clampVec3Unit(ambient);
+    if (((f64) (*ambient) == D_800662A8) && ((f64) gAmbientColorG == D_800662A8) && ((f64) gAmbientColorB == D_800662A8)) {
+        gAmbientSaturated = 1;
         return;
     }
-    D_801192C4 = 0;
+    gAmbientSaturated = 0;
 }
 

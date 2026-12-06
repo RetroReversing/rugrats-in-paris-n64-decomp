@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BC8C(s32 *arg0) {
-    char *var_v1;
-    s32 temp_a3;
-    s32 var_a2;
-    u32 var_a1;
+/* XORs the 128 words of saveBlock, with its checksum field at +8 treated as zero, and returns the result. */ s32 func_8001BC8C(s32 *saveBlock) {
+    char *wordPtr;
+    s32 storedChecksum;
+    s32 checksum;
+    u32 wordIndex;
 
-    var_a2 = 0;
-    temp_a3 = M2C_FIELD(arg0, s32 *, 8);
-    var_a1 = 0;
-    var_v1 = arg0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    checksum = 0;
+    storedChecksum = M2C_FIELD(saveBlock, s32 *, 8);
+    wordIndex = 0;
+    wordPtr = saveBlock;
+    M2C_FIELD(saveBlock, s32 *, 8) = 0;
     do {
-        var_a1 += 1;
-        var_a2 ^= *(s32 *)var_v1;
-        var_v1 += 4;
-    } while (var_a1 < 0x80U);
-    M2C_FIELD(arg0, s32 *, 8) = temp_a3;
-    return var_a2;
+        wordIndex += 1;
+        checksum ^= *(s32 *)wordPtr;
+        wordPtr += 4;
+    } while (wordIndex < 0x80U);
+    M2C_FIELD(saveBlock, s32 *, 8) = storedChecksum;
+    return checksum;
 }
 

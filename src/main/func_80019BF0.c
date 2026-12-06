@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void clearTrackUnk14(s32); /* matched callee */
@@ -12,31 +12,31 @@ typedef struct {
     f32 m190;
 } Rec_func_80019BF0_arg0;
 
-void func_80019BF0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    f32 var_fv0;
+/* Sets a track's start and end values and three factors, each (steps - 1) / steps (1.0 when steps is 0), then clears its unk14 table via clearTrackUnk14. */ void func_80019BF0(void *track, s32 startValue, s32 endValue, s32 steps1, s32 steps2, s32 steps3) {
+    f32 unusedFactor;
 
-    (((Rec_func_80019BF0_arg0 *) arg0)->m178) = arg1;
-    (((Rec_func_80019BF0_arg0 *) arg0)->m17C) = arg2;
-    if (arg3 != 0) {
-      f32 var_fv0_1;
-        var_fv0_1 = (f32) (arg3 - 1) / (f32) arg3;
-      (((Rec_func_80019BF0_arg0 *) arg0)->m188) = var_fv0_1;
+    (((Rec_func_80019BF0_arg0 *) track)->m178) = startValue;
+    (((Rec_func_80019BF0_arg0 *) track)->m17C) = endValue;
+    if (steps1 != 0) {
+      f32 factor1;
+        factor1 = (f32) (steps1 - 1) / (f32) steps1;
+      (((Rec_func_80019BF0_arg0 *) track)->m188) = factor1;
     } else {
-      f32 var_fv0_2_;
-        var_fv0_2_ = 1.0f;
-      (((Rec_func_80019BF0_arg0 *) arg0)->m188) = var_fv0_2_;
+      f32 factor2;
+        factor2 = 1.0f;
+      (((Rec_func_80019BF0_arg0 *) track)->m188) = factor2;
     }
     
-    if (arg4 != 0) {
-        (((Rec_func_80019BF0_arg0 *) arg0)->m18C) = ((f32) (arg4 - 1) / (f32) arg4);
+    if (steps2 != 0) {
+        (((Rec_func_80019BF0_arg0 *) track)->m18C) = ((f32) (steps2 - 1) / (f32) steps2);
     } else {
-        (((Rec_func_80019BF0_arg0 *) arg0)->m18C) = (1.0f);
+        (((Rec_func_80019BF0_arg0 *) track)->m18C) = (1.0f);
     }
-    if (arg5 != 0) {
-        (((Rec_func_80019BF0_arg0 *) arg0)->m190) = ((f32) (arg5 - 1) / (f32) arg5);
+    if (steps3 != 0) {
+        (((Rec_func_80019BF0_arg0 *) track)->m190) = ((f32) (steps3 - 1) / (f32) steps3);
     } else {
-        (((Rec_func_80019BF0_arg0 *) arg0)->m190) = (1.0f);
+        (((Rec_func_80019BF0_arg0 *) track)->m190) = (1.0f);
     }
-    clearTrackUnk14((s32) arg0);
+    clearTrackUnk14((s32) track);
 }
 

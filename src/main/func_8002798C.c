@@ -10,35 +10,35 @@ typedef struct Task2798C {
     void *data;
 } Task2798C;
 
-void func_80026140(Node2798C **, Node2798C *, s32, s32 *);
-void func_80026518(Node2798C **, Node2798C *, s32, s32 *);
-void func_800269F4(void *);
+void listInsertNode(Node2798C **, Node2798C *, s32, s32 *);
+void removeFromList(Node2798C **, Node2798C *, s32, s32 *);
+void heapFree(void *);
 void func_800285B0(void *);
 extern u8 D_80066E50[];
-extern Node2798C *D_80066EB8;
-extern Node2798C *D_80066EBC;
-extern Node2798C *D_800BF254;
-extern Task2798C *D_80117824;
+extern Node2798C *gActiveTaskNodes;
+extern Node2798C *gFreeTaskNodes;
+extern Node2798C *gTaskIterPrev;
+extern Task2798C *gCurrentTask;
 
-void func_8002798C(void) {
-    s32 sp10;
-    Node2798C *cur;
+/* Ends the running task: runs its exit callback, frees its data, unlinks its node from the active list (keeping the task iterator valid), and returns the node to the free list. */ void func_8002798C(void) {
+    s32 unusedIndex;
+    Node2798C *node;
 
-    if (D_80117824->on_exit != NULL) {
-        D_80117824->on_exit(D_80117824);
+    if (gCurrentTask->on_exit != NULL) {
+        gCurrentTask->on_exit(gCurrentTask);
     }
-    func_800269F4(D_80117824->data);
-    cur = (Node2798C *)&D_80066EB8;
-    while (cur->next != NULL) {
-        if (cur->next == D_800BF254) {
-            D_800BF254 = cur;
-            cur = cur->next;
+    heapFree(gCurrentTask->data);
+    node = (Node2798C *)&gActiveTaskNodes;
+    while (node->next != NULL) {
+        if (node->next == gTaskIterPrev) {
+            gTaskIterPrev = node;
+            node = node->next;
             break;
         }
-        cur = cur->next;
+        node = node->next;
     }
-    func_80026518(&D_80066EB8, cur, 1, &sp10);
-    func_80026140(&D_80066EBC, cur, 1, &sp10);
+    removeFromList(&gActiveTaskNodes, node, 1, &unusedIndex);
+    listInsertNode(&gFreeTaskNodes, node, 1, &unusedIndex);
     func_800285B0(D_80066E50);
 }
 

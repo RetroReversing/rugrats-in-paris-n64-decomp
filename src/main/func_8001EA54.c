@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001EA54(void *arg0, u16 **arg1) {
-    *arg1 = M2C_FIELD(arg0, s32 *, 0x64) + **arg1;
+/* Moves *cursor to owner->base (at 0x64) plus the 16-bit offset stored at the cursor's current position. Returns 0. */ s32 func_8001EA54(void *owner, u16 **cursor) {
+    *cursor = M2C_FIELD(owner, s32 *, 0x64) + **cursor;
     return 0;
 }
 

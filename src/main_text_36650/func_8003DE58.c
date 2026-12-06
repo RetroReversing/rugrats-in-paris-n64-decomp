@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023DC88 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800296D8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,21 +17,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DBC4();
-extern char D_8006AEE4[];
+s32 stopSoundEntity();
+extern char gSequencePlayers[];
 
-void func_8003DE58(void) {
-    s32 temp_a0;
-    s32 var_s0;
-    u32 var_s1;
+/* Stops the sound entity of each of the 8 sequence players. */ void func_8003DE58(void) {
+    s32 player;
+    s32 playerOffset;
+    u32 playerIndex;
 
-    var_s1 = 0;
-    var_s0 = 0;
+    playerIndex = 0;
+    playerOffset = 0;
     do {
-        temp_a0 = *(s32 *)(D_8006AEE4 + var_s0);
-        var_s0 += 0xFF8;
-        var_s1 += 1;
-        func_8003DBC4(temp_a0);
-    } while (var_s1 < 8U);
+        player = *(s32 *)(gSequencePlayers + playerOffset);
+        playerOffset += 0xFF8;
+        playerIndex += 1;
+        stopSoundEntity(player);
+    } while (playerIndex < 8U);
 }
 

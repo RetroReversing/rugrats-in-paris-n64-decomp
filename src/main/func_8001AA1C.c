@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-M2C_UNK func_80024C8C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern u16 D_8011F7F4;
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+extern u16 gSelectedSfxSlot;
 
-void func_8001AA1C(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Starts the two fixed sound cues (0x7F discarded, 0x7E kept), then loads the sound bank for the currently selected SFX slot. */ void func_8001AA1C(void) {
+    M2C_UNK cueVoice;
+    M2C_UNK cueStatus;
 
-    func_8000B528(0x7F);
-    func_80024C8C(0x7E, &sp10, &sp14);
-    func_8001D8E8(D_8011F7F4);
+    startSfxCueDiscard(0x7F);
+    startSfxCue(0x7E, &cueVoice, &cueStatus);
+    loadSfxBank(gSelectedSfxSlot);
 }

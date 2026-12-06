@@ -5,37 +5,37 @@ typedef struct {
     s32 f08;
 } Node280C4;
 
-u8 func_8002831C(Node280C4 *, s32);
-u8 func_80027E8C(s32, s32 *);
-void func_80027F28(s32, s32 *);
-void func_800281E8(void);
-Node280C4 *func_800282B4(void);
-u8 func_80028360(Node280C4 *, s32, s32);
-extern s32 D_80112370;
+u8 seekStreamEntry(Node280C4 *, s32);
+u8 openStreamEntry(s32, s32 *);
+void streamTryClose(s32, s32 *);
+void clearStreamErrorFlag(void);
+Node280C4 *findStreamEntry(void);
+u8 readStreamEntry(Node280C4 *, s32, s32);
+extern s32 gStreamErrorFlag;
 
-u8 func_800280C4(s32 arg0, s32 arg1, s32 *arg2) {
-    Node280C4 *node = func_800282B4();
-    if (node == NULL) {
-        if (!func_80027E8C(arg0, arg2)) {
+/* Reads a chunk from a stream into the active slot, opening one first if none is active. On failure it stores gStreamErrorFlag in errOut when that is given. */ u8 func_800280C4(s32 streamId, s32 offset, s32 *errOut) {
+    Node280C4 *slot = findStreamEntry();
+    if (slot == NULL) {
+        if (!openStreamEntry(streamId, errOut)) {
             return 0;
         }
-        func_800281E8();
-        func_800280C4(arg0, arg1, arg2);
-        if (arg2 != NULL) {
-            *arg2 = D_80112370;
+        clearStreamErrorFlag();
+        func_800280C4(streamId, offset, errOut);
+        if (errOut != NULL) {
+            *errOut = gStreamErrorFlag;
         }
-        func_80027F28(arg0, arg2);
-        return D_80112370 == 0;
+        streamTryClose(streamId, errOut);
+        return gStreamErrorFlag == 0;
     }
-    if (!func_8002831C(node, 0)) {
-        if (arg2 != NULL) {
-            *arg2 = D_80112370;
+    if (!seekStreamEntry(slot, 0)) {
+        if (errOut != NULL) {
+            *errOut = gStreamErrorFlag;
         }
         return 0;
     }
-    if (!func_80028360(node, arg1, node->f08)) {
-        if (arg2 != NULL) {
-            *arg2 = D_80112370;
+    if (!readStreamEntry(slot, offset, slot->f08)) {
+        if (errOut != NULL) {
+            *errOut = gStreamErrorFlag;
         }
         return 0;
     }

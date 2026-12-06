@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to __osViSwapContext in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osViSwapContext in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -19,8 +19,8 @@ typedef struct Mode {
     u32 unk0, unk4, width, burst, vsync, hsync, leap, hvideo, xscale, unk24;
     struct { u32 origin, yscale, vvideo, vburst, vintr; } f[2];
 } Mode;
-extern ViContext *D_80061924, *D_80061920;
-extern s32 D_8006175C;
+extern ViContext *gViPendingContext, *gViActiveContext;
+extern s32 gViScaleAdjust;
 extern volatile u32 D_A4400000;
 extern s32 osVirtualToPhysical(s32);
 
@@ -43,30 +43,30 @@ extern s32 osVirtualToPhysical(s32);
  * active and pending contexts. Context flags: 0x02 keep the mode's xscale
  * fraction, 0x04 scale yscale by yfactor, 0x20 blank horizontal video,
  * 0x40 black frame (no yscale, buffer origin), 0x80 yscale from origin. */
-void func_8004DE40(void) {
-    ViContext *new_active_ctx;
-    ViContext *ctx;
+/* Programs the VI registers from the pending display context, then makes it the active one. Context flags: 0x02 keep the mode's xscale fraction, 0x04 scale yscale by yfactor, 0x20 blank horizontal video, 0x40 black frame (no yscale, buffer origin), 0x80 yscale from origin. */ void func_8004DE40(void) {
+    ViContext *prevActiveCtx;
+    ViContext *pendingCtx;
     Mode *mode;
     s32 field, origin, hvideo, vvideo; u32 ctrl;
     u32 scaled;
-    ctx = D_80061924;
+    pendingCtx = gViPendingContext;
     field = VI_CURRENT & 1;
-    mode = ctx->mode;
-    origin = osVirtualToPhysical(ctx->buffer) + mode->f[field].origin;
-    if (ctx->flags & 2) ctx->xscale |= mode->xscale & ~0xFFFu;
-    else ctx->xscale = mode->xscale;
-    if (ctx->flags & 4) {
-        scaled = (u32)(ctx->yfactor * (f32)(mode->f[field].yscale & 0xFFF));
-        ctx->yscale = scaled;
-        ctx->yscale = scaled | (mode->f[field].yscale & ~0xFFFu);
-    } else ctx->yscale = mode->f[field].yscale;
+    mode = pendingCtx->mode;
+    origin = osVirtualToPhysical(pendingCtx->buffer) + mode->f[field].origin;
+    if (pendingCtx->flags & 2) pendingCtx->xscale |= mode->xscale & ~0xFFFu;
+    else pendingCtx->xscale = mode->xscale;
+    if (pendingCtx->flags & 4) {
+        scaled = (u32)(pendingCtx->yfactor * (f32)(mode->f[field].yscale & 0xFFF));
+        pendingCtx->yscale = scaled;
+        pendingCtx->yscale = scaled | (mode->f[field].yscale & ~0xFFFu);
+    } else pendingCtx->yscale = mode->f[field].yscale;
     hvideo = mode->hvideo;
-    vvideo = mode->f[field].vvideo - (D_8006175C << 16) + D_8006175C;
-    hvideo &= -((ctx->flags & 0x20) == 0);
-    if (ctx->flags & 0x40) { ctx->yscale = 0; origin = osVirtualToPhysical(ctx->buffer); }
-    if (ctx->flags & 0x80) {
-        ctx->yscale = ((u32)ctx->origin << 16) & 0x03FF0000;
-        origin = osVirtualToPhysical(ctx->buffer);
+    vvideo = mode->f[field].vvideo - (gViScaleAdjust << 16) + gViScaleAdjust;
+    hvideo &= -((pendingCtx->flags & 0x20) == 0);
+    if (pendingCtx->flags & 0x40) { pendingCtx->yscale = 0; origin = osVirtualToPhysical(pendingCtx->buffer); }
+    if (pendingCtx->flags & 0x80) {
+        pendingCtx->yscale = ((u32)pendingCtx->origin << 16) & 0x03FF0000;
+        origin = osVirtualToPhysical(pendingCtx->buffer);
     }
     VI_ORIGIN = origin;
     VI_WIDTH = mode->width;
@@ -78,13 +78,13 @@ void func_8004DE40(void) {
     VI_V_VIDEO = vvideo;
     VI_V_BURST = mode->f[field].vburst;
     VI_V_INTR = mode->f[field].vintr;
-    VI_X_SCALE = ctx->xscale;
-    VI_Y_SCALE = ctx->yscale;
-    ctrl = ctx->control;
-    new_active_ctx = D_80061920;
-    D_80061920 = ctx;
-    D_80061924 = new_active_ctx;
+    VI_X_SCALE = pendingCtx->xscale;
+    VI_Y_SCALE = pendingCtx->yscale;
+    ctrl = pendingCtx->control;
+    prevActiveCtx = gViActiveContext;
+    gViActiveContext = pendingCtx;
+    gViPendingContext = prevActiveCtx;
     VI_CONTROL = ctrl;
-    __builtin_memcpy(new_active_ctx, ctx, sizeof(ViContext));
+    __builtin_memcpy(prevActiveCtx, pendingCtx, sizeof(ViContext));
 }
 

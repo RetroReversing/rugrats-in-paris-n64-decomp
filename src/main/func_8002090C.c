@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020D28(s32); /* matched callee */
-M2C_UNK func_80020894(s32);                         /* extern */
-extern s32 D_801176D0;
+s32 lightNodeIndex(s32); /* matched callee */
+M2C_UNK freeLightNode(s32);                         /* extern */
+extern s32 gLightList;
 
-void func_8002090C(void) {
-    if (D_801176D0 != 0) {
+/* Frees every node left in gLightList, one at a time, until the list is empty. */ void func_8002090C(void) {
+    if (gLightList != 0) {
         do {
-            func_80020894(func_80020D28(D_801176D0));
-        } while (D_801176D0 != 0);
+            freeLightNode(lightNodeIndex(gLightList));
+        } while (gLightList != 0);
     }
 }

@@ -1,45 +1,45 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-u8 func_8001BD04(void);
-u8 func_8001BD24(void);
-s32 func_8001B52C(s32);
-u32 func_800289B8(void *, s32, s32, void *, void *, s32 *);
-u32 func_80028B28(void *, s32, s32, s32);
-extern s32 D_80000300;
+u8 isMotorPakReady(void);
+u8 isGbPakReady(void);
+s32 checkMemCardStatus(s32);
+u32 findMemCardFile(void *, s32, s32, void *, void *, s32 *);
+u32 writeMemCardFile(void *, s32, s32, s32);
+extern s32 osTvType;
 extern s32 D_8005E2D0;
 extern s32 D_8005E2E0;
-extern s32 D_800C0600;
-extern u8 D_800C1E28;
+extern s32 gMemCardPfs;
+extern u8 gMemCardReady;
 
-s32 func_8001B7F4(s32 arg0) {
-    s32 sp18;
-    s32 code;
-    s32 state = 0;
-    s32 ret;
+/* Saves game data to the memory card: finds or creates the save file for this region's game code, then writes 0x200 bytes; returns 0 on success or an error code */ s32 func_8001B7F4(s32 saveData) {
+    s32 fileNo;
+    s32 gameCode;
+    s32 step = 0;
+    s32 result;
 
-    code = 0x4E524B45;
-    if (D_80000300 == 0) {
-        code = 0x4E524B50;
+    gameCode = 0x4E524B45;
+    if (osTvType == 0) {
+        gameCode = 0x4E524B50;
     }
-    if (D_800C1E28 == 0) {
-        ret = func_8001B52C(0);
-        if (ret != 0) {
-            return ret;
+    if (gMemCardReady == 0) {
+        result = checkMemCardStatus(0);
+        if (result != 0) {
+            return result;
         }
     }
     while (1) {
-        switch (state) {
+        switch (step) {
         case 0:
-            ret = func_800289B8(&D_800C0600, 0x3738, code, &D_8005E2D0, &D_8005E2E0, &sp18);
-            switch (ret) {
+            result = findMemCardFile(&gMemCardPfs, 0x3738, gameCode, &D_8005E2D0, &D_8005E2E0, &fileNo);
+            switch (result) {
             case 0:
-                state = 2;
+                step = 2;
                 break;
             case 2:
-                if (func_8001BD04()) {
+                if (isMotorPakReady()) {
                     return 0xA;
                 }
-                if (func_8001BD24()) {
+                if (isGbPakReady()) {
                     return 0xB;
                 }
                 return 7;
@@ -53,15 +53,15 @@ s32 func_8001B7F4(s32 arg0) {
             }
             break;
         case 2:
-            ret = func_80028B28(&D_800C0600, sp18, arg0, 0x200);
-            switch (ret) {
+            result = writeMemCardFile(&gMemCardPfs, fileNo, saveData, 0x200);
+            switch (result) {
             case 0:
                 return 0;
             case 2:
-                if (func_8001BD04()) {
+                if (isMotorPakReady()) {
                     return 0xA;
                 }
-                if (func_8001BD24()) {
+                if (isGbPakReady()) {
                     return 0xB;
                 }
                 return 7;

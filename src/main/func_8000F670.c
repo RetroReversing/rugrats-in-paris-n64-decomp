@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D408(M2C_UNK *);                   /* extern */
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8005AE4C;
-extern M2C_UNK D_8005B000;
-extern void *D_80117818;
+extern M2C_UNK gMemCardMenu;
+extern void *gActiveMenu;
 
-void func_8000F670(void) {
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000D408(&D_8005AE4C);
+/* Runs the fallback from a second menu record when the active menu lacks flag 4; otherwise pops back to the root menu node when the check returns 0. */ void func_8000F670(void) {
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnTintedMenuSprites(&D_8005AE4C);
         return;
     }
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
 }

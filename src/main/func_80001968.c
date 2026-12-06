@@ -17,32 +17,32 @@ typedef struct {
 
 #define FABS(v) ((v) < 0.0f ? -(v) : (v))
 
-void func_80001968(Mover *arg0) {
-    if (arg0->flags & 0x10000) {
-        arg0->flags &= ~1;
+/* While the mover is away from its target pose, flag it as moving and push the target by the mover's velocity; otherwise clear the flag. */ void func_80001968(Mover *mover) {
+    if (mover->flags & 0x10000) {
+        mover->flags &= ~1;
         return;
     }
     {
-        Target *t = arg0->target;
-        f32 dx = arg0->x - t->x;
-        f32 dy = arg0->y - t->y;
-        f32 dz = arg0->z - t->z;
-        f32 drx = arg0->rx - t->rx;
-        f32 dry = arg0->ry - t->ry;
-        f32 eps = arg0->eps;
-        f32 drz = arg0->rz - t->rz;
+        Target *goal = mover->target;
+        f32 dx = mover->x - goal->x;
+        f32 dy = mover->y - goal->y;
+        f32 dz = mover->z - goal->z;
+        f32 drx = mover->rx - goal->rx;
+        f32 dry = mover->ry - goal->ry;
+        f32 eps = mover->eps;
+        f32 drz = mover->rz - goal->rz;
         if (FABS(dx) > eps || FABS(dy) > eps || FABS(dz) > eps ||
             FABS(drx) > eps || FABS(dry) > eps || FABS(drz) > eps) {
-            arg0->flags |= 1;
-            arg0->target->rx += arg0->vrx;
-            arg0->target->ry += arg0->vry;
-            arg0->target->rz += arg0->vrz;
-            arg0->target->x += arg0->vx;
-            arg0->target->y += arg0->vy;
-            arg0->target->z += arg0->vz;
+            mover->flags |= 1;
+            mover->target->rx += mover->vrx;
+            mover->target->ry += mover->vry;
+            mover->target->rz += mover->vrz;
+            mover->target->x += mover->vx;
+            mover->target->y += mover->vy;
+            mover->target->z += mover->vz;
             return;
         }
     }
-    arg0->flags &= ~1;
+    mover->flags &= ~1;
 }
 

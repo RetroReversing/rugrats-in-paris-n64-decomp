@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80000EDC(void *arg0, s32 **arg1) {
-    s32 *temp_a2;
-    s32 *temp;
-    s32 temp2;
+/* Reads the next type id from the cursor and returns 0 if it matches the object's type, advancing the cursor; otherwise rewinds the cursor and returns 1. */ s32 func_80000EDC(void *obj, s32 **cursor) {
+    s32 *entry;
+    s32 *entryPos;
+    s32 entryType;
 
-    temp = *arg1;
-    temp_a2 = temp;
-    temp2 = *temp_a2;
-    *arg1 = (s32 *) ((s8 *) temp_a2 + 4);
-    if ((*(s16 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 4)) + 0x10)) + 4)) == temp2) {
+    entryPos = *cursor;
+    entry = entryPos;
+    entryType = *entry;
+    *cursor = (s32 *) ((s8 *) entry + 4);
+    if ((*(s16 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)obj + 4)) + 0x10)) + 4)) == entryType) {
         return 0;
     }
-    *arg1 = (s32 *) ((s8 *) temp_a2 - 4);
+    *cursor = (s32 *) ((s8 *) entry - 4);
     return 1;
 }
 

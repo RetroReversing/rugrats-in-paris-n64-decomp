@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800C012C;
-extern s32 D_800C0130;
-extern s32 D_800C0134;
-extern M2C_UNK D_8011BEF0;
+extern s32 gRomChunkCount;
+extern s32 gRomChunkTable;
+extern s32 gRomChunkDoneQueue;
+extern M2C_UNK gRomRequestQueue;
 
-s32 func_8002B4A0(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg1 > 0) {
-        D_800C0130 = arg0;
-        D_800C012C = arg1;
-        D_800C0134 = arg2;
-        osSendMesg(&D_8011BEF0, 0, 0);
+/* Starts a ROM chunk load by storing the chunk table, count and done queue, then posting a request to the ROM request queue when count is positive. Always returns 1. */ /* Starts a ROM chunk load by storing the chunk table, count and done queue, then posting a request to the ROM request queue. Returns 1 when there is nothing to load (count 0 or less) without posting. */ s32 func_8002B4A0(s32 chunkTable, s32 chunkCount, s32 doneQueue) {
+    if (chunkCount > 0) {
+        gRomChunkTable = chunkTable;
+        gRomChunkCount = chunkCount;
+        gRomChunkDoneQueue = doneQueue;
+        osSendMesg(&gRomRequestQueue, 0, 0);
     }
     return 1;
 }

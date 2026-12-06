@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024844(M2C_UNK *, s32);                  /* extern */
-M2C_UNK func_8002CAE4(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern M2C_UNK D_8011FD88;
+s32 getChainLinkValue(M2C_UNK *, s32);                  /* extern */
+M2C_UNK buildRenderDisplayList(s32, M2C_UNK, M2C_UNK);       /* extern */
+extern M2C_UNK gResourceRequestList;
 
-void func_8000B4D4(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    func_8002CAE4(func_80024844(&D_8011FD88, arg0), arg1, arg2);
+/* Finds the resource request for requestId and builds its render display list, using the two IDs to release pending nodes. */ void func_8000B4D4(s32 requestId, M2C_UNK pendingFreeId, M2C_UNK secondaryId) {
+    buildRenderDisplayList(getChainLinkValue(&gResourceRequestList, requestId), pendingFreeId, secondaryId);
 }

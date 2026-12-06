@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80010630 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in tickMenuCursorBlink in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,44 +19,44 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D2D4(s32);                         /* extern */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_8005C41C;
-extern u16 D_800BEB1C;
-extern void *D_80117818;
-extern s16 D_8011BE34;
-extern s32 D_8011F7DC[];
-extern M2C_UNK func_8000B234;
+M2C_UNK menuSetRoot(s32);                         /* extern */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
+extern M2C_UNK gMenuCursorSprites;
+extern u16 gMenuFlags;
+extern void *gActiveMenu;
+extern s16 gMenuIdleTimer;
+extern s32 gSpriteSequenceFlags[];
+extern M2C_UNK initCursorSprite;
 
-void func_800106FC(void) {
-    s16 temp_v0;
-    s32 temp_v1;
-    u16 var_v0_1;
-    u16 var_v0_2;
+/* Per-frame menu cursor update: on first entry spawns the cursor sprites and starts a blink timer; then counts the timer down, frees the sprites, and returns to the root menu when it expires. */ void func_800106FC(void) {
+    s16 blinkTimer;
+    s32 menuFlagsVal;
+    u16 newMenuFlags;
+    u16 clearedMenuFlags;
 
-    D_8011F7DC[0] |= 0x80;
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        func_8000E370(&D_8005C41C, 0x180);
-        func_80021F90(0x180, &func_8000B234);
-        D_8011BE34 = 0xC8;
-        var_v0_1 = D_800BEB1C | 2;
+    gSpriteSequenceFlags[0] |= 0x80;
+    menuFlagsVal = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlagsVal & 4)) {
+        spawnSpriteList(&gMenuCursorSprites, 0x180);
+        applyToObjectsById(0x180, &initCursorSprite);
+        gMenuIdleTimer = 0xC8;
+        newMenuFlags = gMenuFlags | 2;
 
-        D_800BEB1C = var_v0_1;
+        gMenuFlags = newMenuFlags;
     } else {
-        if (temp_v1 & 1) {
-            if (D_8011BE34 > 0) {
-                temp_v0 = D_8011BE34 - 1;
-                D_8011BE34 = temp_v0;
-                if ((temp_v0 << 0x10) == 0) {
-                    func_80021CB4(0x180);
+        if (menuFlagsVal & 1) {
+            if (gMenuIdleTimer > 0) {
+                blinkTimer = gMenuIdleTimer - 1;
+                gMenuIdleTimer = blinkTimer;
+                if ((blinkTimer << 0x10) == 0) {
+                    freeObjectsById(0x180);
                 }
             } else {
-                func_8000D2D4(M2C_FIELD(D_80117818, s32 *, 0x14));
-                var_v0_2 = D_800BEB1C & 0xFFFD;
-                { D_800BEB1C = var_v0_2; return; }
+                menuSetRoot(M2C_FIELD(gActiveMenu, s32 *, 0x14));
+                clearedMenuFlags = gMenuFlags & 0xFFFD;
+                { gMenuFlags = clearedMenuFlags; return; }
             }
         }
     }

@@ -18,43 +18,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D18C(void *, s32); /* matched callee */
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D1DC(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000D3D8(M2C_UNK *);                   /* extern */
-s32 func_8001BB48();                                /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-extern M2C_UNK D_8005B000;
+void menuOpenWindow(void *, s32); /* matched callee */
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK pushMenuState(M2C_UNK *);                   /* extern */
+M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
+s32 getMemCardMenuCode();                                /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+extern M2C_UNK gMemCardMenu;
 extern M2C_UNK D_8005B01C;
 extern M2C_UNK D_8005B038;
 extern M2C_UNK D_8005CA2C;
-extern s32 D_800BF248;
-extern s32 D_800C0C7C;
-extern void *D_80117818;
+extern s32 gTransitionSpeed;
+extern s32 gMenuIntroTimer;
+extern void *gActiveMenu;
 
-void func_8000F444(void) {
-    M2C_UNK *var_a0;
-    s32 temp_s0;
+/* Runs one frame of the menu intro: starts the transition if the menu isn't active, counts down the intro timer, then pushes the next menu state and opens its window. */ void func_8000F444(void) {
+    M2C_UNK *nextState;
+    s32 variant;
 
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000D3D8(&D_8005CA2C);
-        D_800C0C7C = 0x168;
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnMenuSprites(&D_8005CA2C);
+        gMenuIntroTimer = 0x168;
         return;
     }
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
-    if (D_800C0C7C > 0) {
-        D_800C0C7C -= D_800BF248;
+    if (gMenuIntroTimer > 0) {
+        gMenuIntroTimer -= gTransitionSpeed;
         return;
     }
-    temp_s0 = func_8001BB48();
-    func_80021CB4(0x180);
-    var_a0 = &D_8005B01C;
-    if (temp_s0 == 0) {
-        var_a0 = &D_8005B038;
+    variant = getMemCardMenuCode();
+    freeObjectsById(0x180);
+    nextState = &D_8005B01C;
+    if (variant == 0) {
+        nextState = &D_8005B038;
     }
-    func_8000D1DC(var_a0);
-    func_8000D18C(D_80117818, 0);
+    pushMenuState(nextState);
+    menuOpenWindow(gActiveMenu, 0);
 }

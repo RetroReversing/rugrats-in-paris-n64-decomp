@@ -6,34 +6,35 @@ typedef struct {
     f32 z;
 } Vec3;
 
-s32 func_80022B40(s32, Vec3 *, Vec3 *);
+s32 transformPointByMtx(s32, Vec3 *, Vec3 *);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void func_80016E90(Vec3 *arg0, s32 arg1, Vec3 *arg2, Vec3 *arg3) {
+/* Transforms a box given by its min and max corners into 8 world-space corners (corners[]), then writes the axis-aligned bounds of those corners to aabb[0] (min) and aabb[1] (max). */
+void func_80016E90(Vec3 *localBounds, s32 mtx, Vec3 *aabb, Vec3 *corners) {
     Vec3 in;
     Vec3 out;
     f32 minx, miny, minz;
     f32 maxx, maxy, maxz;
     s32 i;
 
-    in.x = arg0[0].x;
-    in.y = arg0[0].y;
-    in.z = arg0[0].z;
-    func_80022B40(arg1, &in, &out);
-    minx = maxx = arg3[0].x = out.x;
-    miny = maxy = arg3[0].y = out.y;
-    minz = maxz = arg3[0].z = out.z;
+    in.x = localBounds[0].x;
+    in.y = localBounds[0].y;
+    in.z = localBounds[0].z;
+    transformPointByMtx(mtx, &in, &out);
+    minx = maxx = corners[0].x = out.x;
+    miny = maxy = corners[0].y = out.y;
+    minz = maxz = corners[0].z = out.z;
 
     for (i = 1; i < 8; i++) {
-        in.x = arg0[i & 1].x;
-        in.y = arg0[(i >> 1) & 1].y;
-        in.z = arg0[(i >> 2) & 1].z;
-        func_80022B40(0, &in, &out);
-        arg3[i].x = out.x;
-        arg3[i].y = out.y;
-        arg3[i].z = out.z;
+        in.x = localBounds[i & 1].x;
+        in.y = localBounds[(i >> 1) & 1].y;
+        in.z = localBounds[(i >> 2) & 1].z;
+        transformPointByMtx(0, &in, &out);
+        corners[i].x = out.x;
+        corners[i].y = out.y;
+        corners[i].z = out.z;
         minx = MIN(minx, out.x);
         maxx = MAX(maxx, out.x);
         miny = MIN(miny, out.y);
@@ -42,11 +43,11 @@ void func_80016E90(Vec3 *arg0, s32 arg1, Vec3 *arg2, Vec3 *arg3) {
         maxz = MAX(maxz, out.z);
     }
 
-    arg2[0].x = minx;
-    arg2[1].x = maxx;
-    arg2[0].y = miny;
-    arg2[1].y = maxy;
-    arg2[0].z = minz;
-    arg2[1].z = maxz;
+    aabb[0].x = minx;
+    aabb[1].x = maxx;
+    aabb[0].y = miny;
+    aabb[1].y = maxy;
+    aabb[0].z = minz;
+    aabb[1].z = maxz;
 }
 

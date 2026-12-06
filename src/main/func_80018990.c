@@ -1,5 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
+/* Finds the first mesh of an entity's object groups that a segment hits: each mesh's vertices are transformed into object space, and on a hit the hit id goes to hitInfo and the hit point to hitPoint in world space. */
 typedef struct {
     f32 x, y, z;
 } Vec3;
@@ -33,61 +34,60 @@ typedef struct {
     Group *groups[4];
 } Entity;
 
-void func_8001860C(Vec3 *, void *, Vec3 *);
-void func_80018640(Vec3 *, void *, Vec3 *);
-void func_80018674(void *, void *, void *);
-u8 func_8001719C(void *, void *);
-u8 func_800178AC(Vec3 *, u32, Mesh *, s32, s32 *, Vec3 *, s32 *, s32, s32);
+void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
+void offsetPointToWorld(Vec3 *, void *, Vec3 *);
+void transformBoxToLocal(void *, void *, void *);
+u8 aabbOverlaps(void *, void *);
+u8 segmentHitsMesh(Vec3 *, u32, Mesh *, s32, s32 *, Vec3 *, s32 *, s32, s32);
 
 void func_80018990(Entity *arg0, s32 *arg1, Vec3 *arg2, s32 arg3, s32 arg4) {
-    u8 sp28[0x18];
-    Vec3 sp40[8];
-    Vec3 spA0;
-    Vec3 spB0;
-    Vec3 spC0;
-    s32 spD0 = 0;
-    s32 spD4;
-    s32 flags = 0x140;
+    u8 localBox[0x18];
+    Vec3 localVerts[8];
+    Vec3 startPoint;
+    Vec3 hitPos;
+    Vec3 tmpVert;
+    s32 hitId = 0;
+    s32 hitIndex;
+    s32 queryFlags = 0x140;
     s32 i, j;
     u32 k;
 
     if (*arg1 & 0x800) {
-        spA0 = *arg2;
-        flags |= 0x800;
+        startPoint = *arg2;
+        queryFlags |= 0x800;
     }
 
-    for (i = 0; i < 4 && spD0 == 0; i++) {
-        Group *g = arg0->groups[i];
-        if (g == NULL) {
+    for (i = 0; i < 4 && hitId == 0; i++) {
+        Group *group = arg0->groups[i];
+        if (group == NULL) {
             break;
         }
-        for (j = 0; j < g->count && spD0 == 0; j++) {
-            Obj *o = g->objs[j];
-            Mesh *m = o->mesh;
-            if (m->flags & 0x200) {
-                func_80018674(arg0->aabb, o->mat, sp28);
-                if (func_8001719C(sp28, m->aabb)) {
+        for (j = 0; j < group->count && hitId == 0; j++) {
+            Obj *obj = group->objs[j];
+            Mesh *mesh = obj->mesh;
+            if (mesh->flags & 0x200) {
+                transformBoxToLocal(arg0->aabb, obj->mat, localBox);
+                if (aabbOverlaps(localBox, mesh->aabb)) {
                     for (k = 0; k < arg0->vert_count; k++) {
-                        func_8001860C(&arg0->verts[k], o->mat, &spC0);
-                        sp40[k].x = spC0.x;
-                        sp40[k].y = spC0.y;
-                        sp40[k].z = spC0.z;
+                        offsetPointFromOrigin(&arg0->verts[k], obj->mat, &tmpVert);
+                        localVerts[k].x = tmpVert.x;
+                        localVerts[k].y = tmpVert.y;
+                        localVerts[k].z = tmpVert.z;
                     }
-                    if (flags & 0x800) {
-                        spB0 = spA0;
+                    if (queryFlags & 0x800) {
+                        hitPos = startPoint;
                     }
-                    if (func_800178AC(sp40, arg0->vert_count, m, flags, &spD0, &spB0, &spD4, arg3, arg4) == 1) {
-                        *arg1 = spD0;
-                        arg2->x = spB0.x;
-                        arg2->y = spB0.y;
-                        arg2->z = spB0.z;
-                        func_80018640(arg2, o->mat, arg2);
+                    if (segmentHitsMesh(localVerts, arg0->vert_count, mesh, queryFlags, &hitId, &hitPos, &hitIndex, arg3, arg4) == 1) {
+                        *arg1 = hitId;
+                        arg2->x = hitPos.x;
+                        arg2->y = hitPos.y;
+                        arg2->z = hitPos.z;
+                        offsetPointToWorld(arg2, obj->mat, arg2);
                         return;
                     }
                 }
             }
         }
     }
-    *arg1 = spD0;
+    *arg1 = hitId;
 }
-

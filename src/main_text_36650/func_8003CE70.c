@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023CCA0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800286F0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -16,25 +16,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80072EAC;
+extern void *gSequenceState;
 
-void func_8003CE70(void) {
-    s32 temp_v0;
-    void *temp_a2;
-    void *temp_a3;
-    void *var_a1;
+/* Advances the 32-bit tick counter (low 16 bits at 0x568, high at 0x56C) of each active row in gSequenceState by the tick step at 0x118/0x11C. */ void func_8003CE70(void) {
+    s32 sum;
+    void *state;
+    void *rowsEnd;
+    void *row;
 
-    var_a1 = D_80072EAC;
-    temp_a2 = var_a1;
-    temp_a3 = var_a1 + 0xA00;
+    row = gSequenceState;
+    state = row;
+    rowsEnd = row + 0xA00;
     __repair_rows: {
-        if ((M2C_FIELD(var_a1, s32 *, 0x574) != 0) || (M2C_FIELD(var_a1, s32 *, 0x578) != 0) || (M2C_FIELD(var_a1, s32 *, 0x57C) != 0)) {
-            temp_v0 = M2C_FIELD(var_a1, s32 *, 0x568) + M2C_FIELD(temp_a2, s32 *, 0x118);
-            M2C_FIELD(var_a1, s32 *, 0x568) = (s32) (temp_v0 & 0xFFFF);
-            M2C_FIELD(var_a1, s32 *, 0x56C) = (s32) (M2C_FIELD(var_a1, s32 *, 0x56C) + ((temp_v0 >> 0x10) + M2C_FIELD(temp_a2, s32 *, 0x11C)));
+        if ((M2C_FIELD(row, s32 *, 0x574) != 0) || (M2C_FIELD(row, s32 *, 0x578) != 0) || (M2C_FIELD(row, s32 *, 0x57C) != 0)) {
+            sum = M2C_FIELD(row, s32 *, 0x568) + M2C_FIELD(state, s32 *, 0x118);
+            M2C_FIELD(row, s32 *, 0x568) = (s32) (sum & 0xFFFF);
+            M2C_FIELD(row, s32 *, 0x56C) = (s32) (M2C_FIELD(row, s32 *, 0x56C) + ((sum >> 0x10) + M2C_FIELD(state, s32 *, 0x11C)));
         }
-        var_a1 += 0x28;
+        row += 0x28;
     }
-if ((s32) var_a1 < (s32) temp_a3) goto __repair_rows;
+if ((s32) row < (s32) rowsEnd) goto __repair_rows;
 }
 

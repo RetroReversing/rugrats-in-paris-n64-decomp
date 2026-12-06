@@ -1,10 +1,11 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-typedef struct Tbl1F1A8 { u32 count; void *items[1]; } Tbl1F1A8;
-void *func_8001F1A8(Tbl1F1A8 *arg0, u16 arg1) {
-    if (arg0 != NULL && arg1 < arg0->count) {
-        return arg0->items[arg1];
+typedef struct PointerTable { u32 count; void *items[1]; } PointerTable;
+
+/* Returns entry `index` of a pointer table, or NULL when the table is missing or the index is out of range. */
+void *func_8001F1A8(PointerTable *table, u16 index) {
+    if (table != NULL && index < table->count) {
+        return table->items[index];
     }
     return NULL;
 }
-

@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025540(M2C_UNK);                     /* extern */
-M2C_UNK func_800255C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
-s32 func_80027FC8(s32, M2C_UNK *, s32, M2C_UNK, s32); /* extern */
-extern s32 D_800BC960;
-extern M2C_UNK D_800BEB30;
-extern s32 D_800BECA8;
-extern s32 D_80112370;
-extern s32 D_8011B8C4;
-extern s32 D_8011F7D0;
+M2C_UNK consumeChunkBytes(M2C_UNK);                     /* extern */
+M2C_UNK copyWords(M2C_UNK *, s32, M2C_UNK);     /* extern */
+s32 streamReadBlock(s32, M2C_UNK *, s32, M2C_UNK, s32); /* extern */
+extern s32 gStreamCursor;
+extern M2C_UNK gStreamChunk;
+extern s32 gStreamFlags;
+extern s32 gStreamErrorFlag;
+extern s32 gStreamPos;
+extern s32 gStreamHandle;
 
-s32 func_800251A4(M2C_UNK **arg0) {
-    if (D_800BECA8 & 1) {
-        if (!(func_80027FC8(D_8011F7D0, &D_800BEB30, D_800BC960, 0x10, 0) & 0xFF)) {
-            D_80112370 = 1;
+/* Gets the next 16-byte stream chunk into gStreamChunk and points outChunk at it. Reads from the stream handle when gStreamFlags bit 0 is set, otherwise copies from the memory position. Returns 0 on a read error. */ s32 func_800251A4(M2C_UNK **outChunk) {
+    if (gStreamFlags & 1) {
+        if (!(streamReadBlock(gStreamHandle, &gStreamChunk, gStreamCursor, 0x10, 0) & 0xFF)) {
+            gStreamErrorFlag = 1;
             return 0;
         }
-        D_800BC960 += 0x10;
+        gStreamCursor += 0x10;
         goto block_5;
     }
-    func_800255C0(&D_800BEB30, D_8011B8C4, 0x10);
-    func_80025540(0x10);
+    copyWords(&gStreamChunk, gStreamPos, 0x10);
+    consumeChunkBytes(0x10);
 block_5:
-    *arg0 = &D_800BEB30;
+    *outChunk = &gStreamChunk;
     return 1;
 }

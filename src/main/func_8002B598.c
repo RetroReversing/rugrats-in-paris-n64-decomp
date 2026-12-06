@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,24 +22,24 @@ s32 func_8002B8B4(f32, f32, s32, f32);              /* extern */
 extern f32 D_80085834;
 extern f32 D_800BCCA8;
 
-s32 func_8002B598(void *arg0, f32 arg1) {
-    f32 temp_fs1;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    s32 temp_s0;
-    s32 var_v0;
+/* Returns 0 when a sphere at center with the given radius lies outside the depth range, otherwise tests its screen-space bounds to decide visibility. */ s32 func_8002B598(void *center, f32 radius) {
+    f32 zNear;
+    f32 centerZ;
+    f32 zFar;
+    s32 overlapA;
+    s32 visible;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fs1 = temp_fv0 - arg1;
-    temp_fv1 = temp_fv0 + arg1;
-    if ((D_80085834 < temp_fs1) || (temp_fv1 < D_800BCCA8)) {
+    centerZ = M2C_FIELD(center, f32 *, 8);
+    zNear = centerZ - radius;
+    zFar = centerZ + radius;
+    if ((D_80085834 < zNear) || (zFar < D_800BCCA8)) {
         return 0;
     }
-    var_v0 = 1;
-    if (!(temp_fv1 >= 0.0f)) {
-        temp_s0 = func_8002B8B4(D_80085834 / temp_fv1, M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, s32 *, 4), arg1);
-        var_v0 = (((temp_s0 & 0xFF) != 0) & ((func_8002B8B4(D_80085834 / temp_fs1, M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, s32 *, 4), arg1) & 0xFF) != 0)) ^ 1;
+    visible = 1;
+    if (!(zFar >= 0.0f)) {
+        overlapA = func_8002B8B4(D_80085834 / zFar, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius);
+        visible = (((overlapA & 0xFF) != 0) & ((func_8002B8B4(D_80085834 / zNear, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius) & 0xFF) != 0)) ^ 1;
     }
-    return var_v0;
+    return visible;
 }
 

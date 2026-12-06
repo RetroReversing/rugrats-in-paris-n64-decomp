@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8009E1E0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802859A8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -68,13 +68,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800616C0;
-extern M2C_UNK D_80084200;
-extern M2C_UNK D_801172B8;
+extern s32 gWorkerLockAltInited;
+extern M2C_UNK gWorkerLockAltMsgBuf;
+extern M2C_UNK gWorkerLockAltQueue;
 
-void func_8004ABD0(void) {
-    D_800616C0 = 1;
-    osCreateMesgQueue(&D_801172B8, &D_80084200, 1);
-    osSendMesg(&D_801172B8, 0, 0);
+/* Sets up the alternate worker lock: creates its one-slot message queue and posts the initial token so the first acquire succeeds. */ void func_8004ABD0(void) {
+    gWorkerLockAltInited = 1;
+    osCreateMesgQueue(&gWorkerLockAltQueue, &gWorkerLockAltMsgBuf, 1);
+    osSendMesg(&gWorkerLockAltQueue, 0, 0);
 }
 

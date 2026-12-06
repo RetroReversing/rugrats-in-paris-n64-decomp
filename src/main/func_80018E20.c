@@ -33,13 +33,13 @@ typedef struct {
     Group *groups[4];
 } Entity;
 
-void func_8001860C(Vec3 *, void *, Vec3 *);
-void func_80018640(Vec3 *, void *, Vec3 *);
-void func_80018674(void *, void *, void *);
-u8 func_8001719C(void *, void *);
-u8 func_800178AC(Vec3 *, u32, Mesh *, s32, s32 *, Vec3 *, s32 *, Vec3 *, Vec3 *);
+void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
+void offsetPointToWorld(Vec3 *, void *, Vec3 *);
+void transformBoxToLocal(void *, void *, void *);
+u8 aabbOverlaps(void *, void *);
+u8 segmentHitsMesh(Vec3 *, u32, Mesh *, s32, s32 *, Vec3 *, s32 *, Vec3 *, Vec3 *);
 
-void func_80018E20(Entity *arg0, s32 *arg1, Vec3 *arg2, Vec3 *arg3, Vec3 *arg4) {
+/* Tests the entity's collision meshes (groups 0-3) against its vertex set and keeps the hit with the highest world-space Y; writes the hit id, position and two normals to the out pointers. */ /* Tests the entity's collision meshes (groups 0-3) against its vertex set and returns the hit with the highest world-space Y; writes the hit id, position and two normals to the out pointers. */ void func_80018E20(Entity *entity, s32 *outHitId, Vec3 *outPos, Vec3 *arg3, Vec3 *arg4) {
     u8 sp28[0x18];
     Vec3 sp40;
     Vec3 sp50;
@@ -52,13 +52,13 @@ void func_80018E20(Entity *arg0, s32 *arg1, Vec3 *arg2, Vec3 *arg3, Vec3 *arg4) 
     Vec3 sp128;
     s32 sp138 = 0;
     s32 sp13C;
-    s32 best = 0;
+    s32 hitId = 0;
     s32 i, j;
     u32 k;
 
     sp108.y = 0.0f;
     for (i = 0; i < 4; i++) {
-        Group *g = arg0->groups[i];
+        Group *g = entity->groups[i];
         if (g == NULL) {
             break;
         }
@@ -66,33 +66,33 @@ void func_80018E20(Entity *arg0, s32 *arg1, Vec3 *arg2, Vec3 *arg3, Vec3 *arg4) 
             Obj *o = g->objs[j];
             Mesh *m = o->mesh;
             if (m->flags & 0x100) {
-                func_80018674(arg0->aabb, o->mat, sp28);
-                if (func_8001719C(sp28, m->aabb)) {
-                    for (k = 0; k < arg0->vert_count; k++) {
-                        func_8001860C(&arg0->verts[k], o->mat, &spE8);
+                transformBoxToLocal(entity->aabb, o->mat, sp28);
+                if (aabbOverlaps(sp28, m->aabb)) {
+                    for (k = 0; k < entity->vert_count; k++) {
+                        offsetPointFromOrigin(&entity->verts[k], o->mat, &spE8);
                         sp60[k].x = spE8.x;
                         sp60[k].y = spE8.y;
                         sp60[k].z = spE8.z;
                     }
-                    if (func_800178AC(sp60, arg0->vert_count, m, 0x210, &sp138, &spD8, &sp13C, &sp40, &sp118)) {
+                    if (segmentHitsMesh(sp60, entity->vert_count, m, 0x210, &sp138, &spD8, &sp13C, &sp40, &sp118)) {
                         spF8.x = spD8.x;
                         spF8.y = spD8.y;
                         spF8.z = spD8.z;
-                        func_80018640(&spF8, o->mat, &spF8);
-                        if (best == 0 || spF8.y > sp108.y) {
+                        offsetPointToWorld(&spF8, o->mat, &spF8);
+                        if (hitId == 0 || spF8.y > sp108.y) {
                             sp108 = spF8;
                             sp50 = sp40;
                             sp128 = sp118;
-                            best = sp138;
+                            hitId = sp138;
                         }
                     }
                 }
             }
         }
     }
-    *arg1 = best;
+    *outHitId = hitId;
     *arg3 = sp50;
-    *arg2 = sp108;
+    *outPos = sp108;
     *arg4 = sp128;
 }
 

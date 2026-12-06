@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D30C(void *arg0_in) {
-  void * arg0;
-    s32 temp_v0;
-  arg0 = arg0_in;
+/* Decrements the reference count stored at offset 0x34 of an object (if non-zero) and returns the new count. */ s32 func_8002D30C(void *inObject) {
+  void * object;
+    s32 refCount;
+  object = inObject;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) (temp_v0 - 1);
+    refCount = M2C_FIELD(object, s32 *, 0x34);
+    if (refCount != 0) {
+        M2C_FIELD(object, s32 *, 0x34) = (s32) (refCount - 1);
     }
-    return M2C_FIELD(arg0, s32 *, 0x34);
+    return M2C_FIELD(object, s32 *, 0x34);
 }
 

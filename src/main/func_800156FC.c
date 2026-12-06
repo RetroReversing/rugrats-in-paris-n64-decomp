@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021BEC(void *, s32);                         /* extern */
+M2C_UNK setSpriteLayer(void *, s32);                         /* extern */
 
-void func_800156FC(void *arg0) {
-    f32 temp_fv1;
-    u16 var_a1;
-    f32 temp;
+/* Pushes a sprite 24 units deeper each frame, fades its alpha by 4, sets its flag bits, and clamps depth at 1024 with alpha cleared. */ void func_800156FC(void *sprite) {
+    f32 layerDepth;
+    u16 layer;
+    f32 newDepth;
 
-    temp = (f32) (M2C_FIELD(arg0, f32 *, 0x120) + 24.0f);
-    M2C_FIELD(arg0, f32 *, 0x120) = temp;
-    M2C_FIELD(arg0, u16 *, 0x158) = (u16) (M2C_FIELD(arg0, u16 *, 0x158) | 5);
-    M2C_FIELD(arg0, u8 *, 0x150) = (u8) (M2C_FIELD(arg0, u8 *, 0x150) - 4);
-    if (M2C_FIELD(arg0, f32 *, 0x120) >= 1024.0f) {
-        M2C_FIELD(arg0, f32 *, 0x120) = 1024.0f;
-        M2C_FIELD(arg0, u8 *, 0x150) = 0U;
+    newDepth = (f32) (M2C_FIELD(sprite, f32 *, 0x120) + 24.0f);
+    M2C_FIELD(sprite, f32 *, 0x120) = newDepth;
+    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 5);
+    M2C_FIELD(sprite, u8 *, 0x150) = (u8) (M2C_FIELD(sprite, u8 *, 0x150) - 4);
+    if (M2C_FIELD(sprite, f32 *, 0x120) >= 1024.0f) {
+        M2C_FIELD(sprite, f32 *, 0x120) = 1024.0f;
+        M2C_FIELD(sprite, u8 *, 0x150) = 0U;
     }
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x120);
-    var_a1 = (u32)temp_fv1;
-    func_80021BEC(arg0, var_a1 & 0xFFFF);
+    layerDepth = M2C_FIELD(sprite, f32 *, 0x120);
+    layer = (u32)layerDepth;
+    setSpriteLayer(sprite, layer & 0xFFFF);
 }
 

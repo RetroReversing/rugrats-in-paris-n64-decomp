@@ -23,9 +23,9 @@ void osWritebackDCacheAll(void *); /* matched callee */
 M2C_UNK osSpTaskLoad(void *);                      /* extern */
 M2C_UNK osSpTaskStartGo(void *);                      /* extern */
 
-void func_8002B1A8(void *arg0) {
-    osWritebackDCacheAll(arg0);
-    osSpTaskLoad(arg0);
-    osSpTaskStartGo(arg0);
+/* Flushes the data cache for an RSP task, loads it with osSpTaskLoad and starts it with osSpTaskStartGo. */ void func_8002B1A8(void *task) {
+    osWritebackDCacheAll(task);
+    osSpTaskLoad(task);
+    osSpTaskStartGo(task);
 }
 

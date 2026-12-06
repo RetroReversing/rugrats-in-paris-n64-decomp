@@ -1,14 +1,12 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80243444 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to linkVoiceIntoGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct 
 {
   u8 pad0[0x2e];
   u8 group;
   u8 pad2f[0x34];
   u8 slot;
-} Entry;
+} Voice;
 typedef struct 
 {
   u8 previous;
@@ -21,47 +19,47 @@ typedef struct
   u16 pad;
 } IndexLink;
 extern SlotLinks D_800BEC20[];
-extern u8 D_800C1E58[];
+extern u8 gVoiceLookupTable[];
 extern u16 D_80117724;
 extern IndexLink D_8011B928[];
 extern IndexLink D_8011B92A[];
-extern void func_80045908(void *);
+extern void unlinkVoiceFromGroup(void *);
 /* Moves a voice slot to the front of its group's list, adding the group to the sorted list of non-empty groups if needed. */
-void func_80045A04(Entry *entry, s32 group)
+void func_80045A04(Voice *voice, s32 groupId)
 {
-  u32 slot = entry->slot;
+  u32 slot = voice->slot;
   SlotLinks *links = &D_800BEC20[slot];
-  u16 headGroup;
+  u16 firstGroup;
   u16 newGroup;
   u16 insertKey;
   u16 prevGroup;
   u16 curGroup;
-  u8 oldFirst;
+  u8 oldHeadSlot;
   if (links->used == 1)
   {
-    if (entry->group == ((u8) group))
+    if (voice->group == ((u8) groupId))
     {
       return;
     }
-    func_80045908(entry);
+    unlinkVoiceFromGroup(voice);
   }
   links->used = 1;
   links->previous = 0xFF;
-  oldFirst = D_800C1E58[(u8) group];
-  links->next = oldFirst;
-  if (oldFirst != 0xFF)
+  oldHeadSlot = gVoiceLookupTable[(u8) groupId];
+  links->next = oldHeadSlot;
+  if (oldHeadSlot != 0xFF)
   {
-    D_800BEC20[D_800C1E58[(u8) group]].previous = slot;
+    D_800BEC20[gVoiceLookupTable[(u8) groupId]].previous = slot;
   }
   else
   {
-    headGroup = D_80117724;
-    if (headGroup != 0xFFFF)
+    firstGroup = D_80117724;
+    if (firstGroup != 0xFFFF)
     {
-      newGroup = (u8) group;
-      if (newGroup >= headGroup)
+      newGroup = (u8) groupId;
+      if (newGroup >= firstGroup)
       {
-curGroup = headGroup;
+curGroup = firstGroup;
 insertKey = newGroup;
         for (;;)
         {
@@ -77,8 +75,8 @@ insertKey = newGroup;
           break;
         }
         D_8011B928[prevGroup].index = insertKey;
-        D_8011B92A[(u8) group].index = prevGroup;
-        D_8011B928[(u8) group].index = curGroup;
+        D_8011B92A[(u8) groupId].index = prevGroup;
+        D_8011B928[(u8) groupId].index = curGroup;
         if (curGroup != 0xFFFF)
         {
           D_8011B92A[curGroup].index = insertKey;
@@ -86,19 +84,20 @@ insertKey = newGroup;
       }
       else
       {
-        D_8011B928[(u8) group].index = headGroup;
-        D_8011B92A[(u8) group].index = 0xFFFF;
-        D_8011B92A[headGroup].index = newGroup;
+        D_8011B928[(u8) groupId].index = firstGroup;
+        D_8011B92A[(u8) groupId].index = 0xFFFF;
+        D_8011B92A[firstGroup].index = newGroup;
         D_80117724 = newGroup;
       }
     }
     else
     {
-      D_8011B928[(u8) group].index = 0xFFFF;
-      D_8011B92A[(u8) group].index = 0xFFFF;
-      D_80117724 = (u8) group;
+      D_8011B928[(u8) groupId].index = 0xFFFF;
+      D_8011B92A[(u8) groupId].index = 0xFFFF;
+      D_80117724 = (u8) groupId;
     }
   }
-  D_800C1E58[(u8) group] = slot;
-  entry->group = (u8) group;
+  gVoiceLookupTable[(u8) groupId] = slot;
+  voice->group = (u8) groupId;
 }
+

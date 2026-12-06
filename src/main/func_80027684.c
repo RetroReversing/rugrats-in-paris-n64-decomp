@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80027684(void *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-    void *var_a0;
+/* Sums the raw size word (+8) of every block in the list starting at firstBlock. */ s32 func_80027684(void *firstBlock) {
+    s32 blockSize;
+    s32 sum;
+    void *block;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-    if (var_a0 != NULL) {
+    block = firstBlock;
+    sum = 0;
+    if (block != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_a0, s32 *, 8);
-            var_a0 = M2C_FIELD(var_a0, M2C_UNK **, 0);
-            var_v1 += temp_v0;
-        } while (var_a0 != NULL);
+            blockSize = M2C_FIELD(block, s32 *, 8);
+            block = M2C_FIELD(block, M2C_UNK **, 0);
+            sum += blockSize;
+        } while (block != NULL);
     }
-    return var_v1;
+    return sum;
 }
 

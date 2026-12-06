@@ -18,82 +18,82 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_800205BC(s32); /* matched callee */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-s32 func_80020578(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_80022B40(void *, s32, f32 *);          /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C();                            /* extern */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+s32 rollPercent(s32); /* matched callee */
+M2C_UNK freeEffectObject(void *);                      /* extern */
+s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK transformPointByMtx(void *, s32, f32 *);          /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask();                            /* extern */
 extern f64 D_80063C08;
 extern f64 D_80063C10;
-extern f32 D_800BFE60;
-extern f32 D_800BFE64;
-extern f32 D_800BFE68;
-extern void *D_80117824;
+extern f32 gEffectOriginX;
+extern f32 gEffectOriginY;
+extern f32 gEffectOriginZ;
+extern void *gCurrentTask;
 
-void func_8000798C(void) {
-    f32 sp18[3];
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 var_fs0;
-    f32 var_fs1;
-    f64 temp_fs0;
-    f64 temp_fv0;
-    s32 temp_s2;
-    s32 var_s1;
-    s32 var_s1_2;
-    void *temp_s0;
-    void *temp_s1;
-    M2C_UNK *temp;
+/* Spawns a spark at the current task's origin with a random drift, fades it in over 8 frames and out over 12, then frees it and ends the task. */ void func_8000798C(void) {
+    f32 localOffset[3];
+    f32 growValue;
+    f32 shrinkValue;
+    f32 velY;
+    f32 velX;
+    f64 speedScale;
+    f64 lifeSeconds;
+    s32 posPtr;
+    s32 fadeInFrame;
+    s32 fadeOutFrame;
+    void *spark;
+    void *taskPayload;
+    M2C_UNK *taskData;
 
-    temp = M2C_FIELD(D_80117824, M2C_UNK **, 0x24);
-    temp_s1 = temp;
-    temp_s2 = temp_s1 + 0x44;
-    temp_fs0 = 256.0;
-    temp_s0 = func_8001FDBC(0xFEEB, 0x1E000126, 0.0f, 0.0f, 0.0f, 5);
-    var_fs1 = (f32) ((f64) func_80020578(5, 6) * temp_fs0) / 100.0f;
-    if (func_800205BC(0x32) & 0xFF) {
-        var_fs1 = -var_fs1;
+    taskData = M2C_FIELD(gCurrentTask, M2C_UNK **, 0x24);
+    taskPayload = taskData;
+    posPtr = taskPayload + 0x44;
+    speedScale = 256.0;
+    spark = spawnEffectObject(0xFEEB, 0x1E000126, 0.0f, 0.0f, 0.0f, 5);
+    velX = (f32) ((f64) randomRange(5, 6) * speedScale) / 100.0f;
+    if (rollPercent(0x32) & 0xFF) {
+        velX = -velX;
     }
-    var_fs0 = (f32) ((f64) func_80020578(8, 0xA) * temp_fs0) / 100.0f;
-    if (func_800205BC(0x32) & 0xFF) {
-        var_fs0 = -var_fs0;
+    velY = (f32) ((f64) randomRange(8, 0xA) * speedScale) / 100.0f;
+    if (rollPercent(0x32) & 0xFF) {
+        velY = -velY;
     }
-    M2C_FIELD(temp_s1, f32 *, 0x44) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x44) + var_fs1);
-    M2C_FIELD(temp_s1, f32 *, 0x48) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x48) + var_fs0);
-    M2C_FIELD(temp_s1, f32 *, 0x4C) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x4C) + 1.024f);
-    func_80022B40(temp_s1, temp_s2, sp18);
-    M2C_FIELD(temp_s0, f32 *, 0xA4) = (f32) (D_800BFE60 + sp18[0]);
-    M2C_FIELD(temp_s0, f32 *, 0xA8) = (f32) (D_800BFE64 + sp18[1]);
-    M2C_FIELD(temp_s0, f32 *, 0xAC) = (f32) (D_800BFE68 + sp18[2]);
-    temp_fv0 = (f64) func_80020578(6, 0xA) * D_80063C10;
-    var_s1 = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x10C) = 0x808080;
-    M2C_FIELD(temp_s0, f32 *, 0xE4) = 0.0f;
-    M2C_FIELD(temp_s0, f32 *, 0xE0) = 0.0f;
-    M2C_FIELD(temp_s0, f32 *, 0xEC) = (f32) temp_fv0;
+    M2C_FIELD(taskPayload, f32 *, 0x44) = (f32) (M2C_FIELD(taskPayload, f32 *, 0x44) + velX);
+    M2C_FIELD(taskPayload, f32 *, 0x48) = (f32) (M2C_FIELD(taskPayload, f32 *, 0x48) + velY);
+    M2C_FIELD(taskPayload, f32 *, 0x4C) = (f32) (M2C_FIELD(taskPayload, f32 *, 0x4C) + 1.024f);
+    transformPointByMtx(taskPayload, posPtr, localOffset);
+    M2C_FIELD(spark, f32 *, 0xA4) = (f32) (gEffectOriginX + localOffset[0]);
+    M2C_FIELD(spark, f32 *, 0xA8) = (f32) (gEffectOriginY + localOffset[1]);
+    M2C_FIELD(spark, f32 *, 0xAC) = (f32) (gEffectOriginZ + localOffset[2]);
+    lifeSeconds = (f64) randomRange(6, 0xA) * D_80063C10;
+    fadeInFrame = 0;
+    M2C_FIELD(spark, s32 *, 0x10C) = 0x808080;
+    M2C_FIELD(spark, f32 *, 0xE4) = 0.0f;
+    M2C_FIELD(spark, f32 *, 0xE0) = 0.0f;
+    M2C_FIELD(spark, f32 *, 0xEC) = (f32) lifeSeconds;
     do {
-        { { temp_fv0_2 = M2C_FIELD(temp_s0, f32 *, 0xE4) + 0.025f; } }
-        M2C_FIELD(temp_s0, u8 *, 0x10C) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0x10C) + 8);
-        M2C_FIELD(temp_s0, f32 *, 0xE4) = temp_fv0_2;
-        M2C_FIELD(temp_s0, f32 *, 0xE0) = temp_fv0_2;
-        func_800278F8(1);
-        var_s1 += 1;
-    } while ((u32) (var_s1 & 0xFFFF) < 8U);
-    var_s1_2 = 0;
-    M2C_FIELD(temp_s0, f32 *, 0xEC) = (f32) -M2C_FIELD(temp_s0, f32 *, 0xEC);
+        { { growValue = M2C_FIELD(spark, f32 *, 0xE4) + 0.025f; } }
+        M2C_FIELD(spark, u8 *, 0x10C) = (s8) ((u8) M2C_FIELD(spark, u8 *, 0x10C) + 8);
+        M2C_FIELD(spark, f32 *, 0xE4) = growValue;
+        M2C_FIELD(spark, f32 *, 0xE0) = growValue;
+        waitFrames(1);
+        fadeInFrame += 1;
+    } while ((u32) (fadeInFrame & 0xFFFF) < 8U);
+    fadeOutFrame = 0;
+    M2C_FIELD(spark, f32 *, 0xEC) = (f32) -M2C_FIELD(spark, f32 *, 0xEC);
     do {
-        temp_fv0_3 = M2C_FIELD(temp_s0, f32 *, 0xE4) - 0.016666668f;
-        M2C_FIELD(temp_s0, f32 *, 0xE4) = temp_fv0_3;
+        shrinkValue = M2C_FIELD(spark, f32 *, 0xE4) - 0.016666668f;
+        M2C_FIELD(spark, f32 *, 0xE4) = shrinkValue;
         {
-            M2C_FIELD(temp_s0, u8 *, 0x10C) = (s8) ((u8) M2C_FIELD(temp_s0, u8 *, 0x10C) - 5);
+            M2C_FIELD(spark, u8 *, 0x10C) = (s8) ((u8) M2C_FIELD(spark, u8 *, 0x10C) - 5);
         }
-        M2C_FIELD(temp_s0, f32 *, 0xE0) = temp_fv0_3;
-        func_800278F8(1);
-        var_s1_2 += 1;
-    } while ((u32) (var_s1_2 & 0xFFFF) < 0xCU);
-    func_8001FE4C(temp_s0);
-    func_8002798C();
+        M2C_FIELD(spark, f32 *, 0xE0) = shrinkValue;
+        waitFrames(1);
+        fadeOutFrame += 1;
+    } while ((u32) (fadeOutFrame & 0xFFFF) < 0xCU);
+    freeEffectObject(spark);
+    endCurrentTask();
 }
 

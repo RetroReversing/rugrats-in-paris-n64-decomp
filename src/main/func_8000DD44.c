@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,25 +20,25 @@ extern f32 m2c_fbits;
 
 f32 func_8000DBC8(s32, s32);                        /* extern */
 
-f32 func_8000DD44(void *arg0, f32 *arg1) {
-    f32 temp_fv0;
-    f32 var_fv0;
-    f32 var_fv0_b;
-    s32 temp_s1;
+/* Returns the x position for a text item, from its anchor x and alignment flags: 0x10 centers the text on the anchor and 0x40 right-aligns it. Stores the measured text width in widthOut. */ f32 func_8000DD44(void *item, f32 *widthOut) {
+    f32 width;
+    f32 x;
+    f32 xRight;
+    s32 flags;
 
-    temp_s1 = M2C_FIELD(arg0, s32 *, 4);
-    temp_fv0 = func_8000DBC8(M2C_FIELD(arg0, s32 *, 0), temp_s1);
-    *arg1 = temp_fv0;
-    if (temp_s1 & 0x10) {
-        var_fv0 = (f32) M2C_FIELD(arg0, s32 *, 8) - (temp_fv0 / 2.0f);
-        return (f32) (s32) var_fv0;
+    flags = M2C_FIELD(item, s32 *, 4);
+    width = func_8000DBC8(M2C_FIELD(item, s32 *, 0), flags);
+    *widthOut = width;
+    if (flags & 0x10) {
+        x = (f32) M2C_FIELD(item, s32 *, 8) - (width / 2.0f);
+        return (f32) (s32) x;
     }
-    if (temp_s1 & 0x40) {
+    if (flags & 0x40) {
         goto repair_exit;
     }
-    return (f32) M2C_FIELD(arg0, s32 *, 8);
+    return (f32) M2C_FIELD(item, s32 *, 8);
 repair_exit:
-    var_fv0_b = (f32) M2C_FIELD(arg0, s32 *, 8) - temp_fv0;
-        return (f32) (s32) var_fv0_b;
+    xRight = (f32) M2C_FIELD(item, s32 *, 8) - width;
+        return (f32) (s32) xRight;
 }
 

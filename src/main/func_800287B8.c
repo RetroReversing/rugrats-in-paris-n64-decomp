@@ -14,26 +14,26 @@ typedef struct {
 
 void osContGetReadData(void *);
 s32 osRecvMesg(void *, void *, s32);
-void func_80028BAC(OSContPad6 *, Pad87B8 *);
-extern Pad87B8 D_800C0140[];
-extern s32 D_80119694;
-extern OSContPad6 D_8011B910[];
-extern u8 D_8011FD48[];
+void updatePadButtonEdges(OSContPad6 *, Pad87B8 *);
+extern Pad87B8 gControllers[];
+extern s32 gControllerCount;
+extern OSContPad6 gPadReadData[];
+extern u8 gPadMesgQueue[];
 
-void func_800287B8(u8 arg0) {
-    s32 i;
+/* Waits for the pad read, then updates each controller's button state. When clearAll is set, the pad data is zeroed first. */ void func_800287B8(u8 clearAll) {
+    s32 padIndex;
 
-    osRecvMesg(D_8011FD48, NULL, 1);
-    osContGetReadData(D_8011B910);
-    if (arg0) {
-        for (i = 0; i < D_80119694; i++) {
-            D_8011B910[i].button = 0;
-            D_8011B910[i].stick_x = 0;
-            D_8011B910[i].stick_y = 0;
+    osRecvMesg(gPadMesgQueue, NULL, 1);
+    osContGetReadData(gPadReadData);
+    if (clearAll) {
+        for (padIndex = 0; padIndex < gControllerCount; padIndex++) {
+            gPadReadData[padIndex].button = 0;
+            gPadReadData[padIndex].stick_x = 0;
+            gPadReadData[padIndex].stick_y = 0;
         }
     }
-    for (i = 0; i < D_80119694; i++) {
-        func_80028BAC(&D_8011B910[i], &D_800C0140[i]);
+    for (padIndex = 0; padIndex < gControllerCount; padIndex++) {
+        updatePadButtonEdges(&gPadReadData[padIndex], &gControllers[padIndex]);
     }
 }
 

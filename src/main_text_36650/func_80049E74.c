@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80235B54 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800330F4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,20 +17,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003BA70(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK setChannelRamp(s32, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+extern u8 gAudioReady;
 
-void func_80049E74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        if (arg2 & 0xFF) {
-            func_8003BA70(arg0 & 0xFF, arg1 & 0xFFFF, 0x15, 0, 0);
+/* Under the worker lock, sends ramp command 0x15 to the channel when setRampA is nonzero and 0x16 when setRampB is nonzero. */
+void func_80049E74(s32 channel, s32 value, s32 setRampA, s32 setRampB) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        if (setRampA & 0xFF) {
+            setChannelRamp(channel & 0xFF, value & 0xFFFF, 0x15, 0, 0);
         }
-        if (arg3 & 0xFF) {
-            func_8003BA70(arg0 & 0xFF, arg1 & 0xFFFF, 0x16, 0, 0);
+        if (setRampB & 0xFF) {
+            setChannelRamp(channel & 0xFF, value & 0xFFFF, 0x16, 0, 0);
         }
-        func_8003900C();
+        workerLockRelease();
     }
 }

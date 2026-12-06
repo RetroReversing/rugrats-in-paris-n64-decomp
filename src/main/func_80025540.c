@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800255C0(s32, s32, s32);               /* extern */
-extern s32 D_800BEBE4;
-extern s32 D_800BECA8;
-extern s32 D_8011B8C4;
+M2C_UNK copyWords(s32, s32, s32);               /* extern */
+extern s32 gStreamBytesLeft;
+extern s32 gStreamFlags;
+extern s32 gStreamPos;
 
-void func_80025540(s32 arg0) {
-    if (D_800BECA8 & 2) {
-        func_800255C0(D_8011B8C4, D_8011B8C4 + arg0, D_800BEBE4 - arg0);
+/* Marks byteCount bytes of the current stream chunk as consumed. When the buffer is in compacting mode (flag 2), the unread bytes are moved down to the stream position. */ void func_80025540(s32 byteCount) {
+    if (gStreamFlags & 2) {
+        copyWords(gStreamPos, gStreamPos + byteCount, gStreamBytesLeft - byteCount);
     } else {
-        D_8011B8C4 += arg0;
+        gStreamPos += byteCount;
     }
-    D_800BEBE4 -= arg0;
+    gStreamBytesLeft -= byteCount;
 }

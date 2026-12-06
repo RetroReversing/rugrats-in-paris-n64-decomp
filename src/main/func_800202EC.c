@@ -20,28 +20,28 @@ typedef struct Part202EC {
     u16 timer;
 } Part202EC;
 
-void func_8001FE4C(Part202EC *);
-extern Part202EC *D_800C0C68;
+void freeEffectObject(Part202EC *);
+extern Part202EC *gScriptNodeList;
 
-void func_800202EC(void) {
-    Part202EC *cur;
-    Part202EC *tmp;
+/* Advances each effect in the list by its velocity and acceleration, and frees it when its timer runs out. */ void func_800202EC(void) {
+    Part202EC *node;
+    Part202EC *expired;
 
-    for (cur = D_800C0C68; cur != NULL; ) {
-        cur->x += cur->vx;
-        cur->y += cur->vy;
-        cur->z += cur->vz;
-        cur->fE8 += cur->fEC;
-        cur->vx += cur->ax;
-        cur->vy += cur->ay;
-        cur->vz += cur->az;
-        cur->fEC += cur->fF0;
-        if (cur->timer != 0 && --cur->timer == 0) {
-            tmp = cur;
-            cur = cur->next;
-            func_8001FE4C(tmp);
+    for (node = gScriptNodeList; node != NULL; ) {
+        node->x += node->vx;
+        node->y += node->vy;
+        node->z += node->vz;
+        node->fE8 += node->fEC;
+        node->vx += node->ax;
+        node->vy += node->ay;
+        node->vz += node->az;
+        node->fEC += node->fF0;
+        if (node->timer != 0 && --node->timer == 0) {
+            expired = node;
+            node = node->next;
+            freeEffectObject(expired);
         } else {
-            cur = cur->next;
+            node = node->next;
         }
     }
 }

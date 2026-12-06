@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001E83C(void *arg0, void **arg1) {
-    void *temp_v1;
-    void *temp_v1_2;
+/* Reads three floats from the stream into the vector at owner's +4 pointer and advances the stream past them. */ s32 func_8001E83C(void *owner, void **stream) {
+    void *streamPtr;
+    void *streamPtr2;
 
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), f32 *, 0) = (f32) M2C_FIELD(*arg1, f32 *, 0);
-    temp_v1 = *arg1;
-    *arg1 = temp_v1 + 4;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), f32 *, 4) = (f32) M2C_FIELD(temp_v1, f32 *, 4);
-    temp_v1_2 = *arg1;
-    *arg1 = temp_v1_2 + 4;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), f32 *, 8) = (f32) M2C_FIELD(temp_v1_2, f32 *, 4);
-    *arg1 += 4;
+    M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 4), f32 *, 0) = (f32) M2C_FIELD(*stream, f32 *, 0);
+    streamPtr = *stream;
+    *stream = streamPtr + 4;
+    M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 4), f32 *, 4) = (f32) M2C_FIELD(streamPtr, f32 *, 4);
+    streamPtr2 = *stream;
+    *stream = streamPtr2 + 4;
+    M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 4), f32 *, 8) = (f32) M2C_FIELD(streamPtr2, f32 *, 4);
+    *stream += 4;
     return 0;
 }
 

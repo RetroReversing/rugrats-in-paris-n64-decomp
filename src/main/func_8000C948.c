@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,22 +19,22 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSfxVolume(s32, s16);                        /* extern */
-f32 vec3f_xy_dist(M2C_UNK, M2C_UNK *);              /* extern */
-extern M2C_UNK D_800BFE60;
+f32 vec3DistanceBetween(M2C_UNK, M2C_UNK *);              /* extern */
+extern M2C_UNK gEffectOriginX;
 
-s32 func_8000C948(s32 arg0, s16 arg1, M2C_UNK arg2, f32 arg3, f32 arg4) {
-    f32 temp_fv0;
-    s16 var_a1;
+/* Plays a sound effect at full volume within fullVolumeDist of the effect origin, fades linearly out to maxDist, and is silent beyond that (returns -1). */ s32 func_8000C948(s32 sfxId, s16 baseVolume, M2C_UNK sourcePos, f32 fullVolumeDist, f32 maxDist) {
+    f32 dist;
+    s16 volume;
 
-    temp_fv0 = vec3f_xy_dist(arg2, &D_800BFE60);
-    if (arg4 < temp_fv0) {
+    dist = vec3DistanceBetween(sourcePos, &gEffectOriginX);
+    if (maxDist < dist) {
         return -1;
     }
-    if (temp_fv0 <= arg3) {
-        var_a1 = (s32) arg1;
+    if (dist <= fullVolumeDist) {
+        volume = (s32) baseVolume;
     } else {
-        var_a1 = (s32) (((f32) arg1 * (arg4 - temp_fv0)) / (arg4 - arg3));
+        volume = (s32) (((f32) baseVolume * (maxDist - dist)) / (maxDist - fullVolumeDist));
     }
-    return playSfxVolume(arg0, var_a1);
+    return playSfxVolume(sfxId, volume);
 }
 

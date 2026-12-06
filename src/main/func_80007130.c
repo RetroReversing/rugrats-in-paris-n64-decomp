@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80006C64(s32, s32, f32, M2C_UNK, s32); /* extern */
-M2C_UNK func_80006EB4(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
+M2C_UNK spawnTrailSegment(s32, s32, f32, M2C_UNK, s32); /* extern */
+M2C_UNK spawnSparksFromObject(void *, M2C_UNK);             /* extern */
+M2C_UNK freeEffectObject(void *);                      /* extern */
 extern s8 gSfxVariant;
 
-void func_80007130(void *arg0) {
-    M2C_UNK var_a1;
+/* Per-frame spark update: emits a trail segment, and once the spark's timer falls below 25.6 spawns a burst of sparks (fewer for variant 0x11) and frees the spark. */ void func_80007130(void *spark) {
+    M2C_UNK sparkCount;
 
-    func_80006C64(arg0 + 0xA4, M2C_FIELD(arg0, s32 *, 0x94) + 0x40, 51.2f, 3, M2C_FIELD(arg0, s32 *, 0x10C) & 0xFFFFFF);
-    if (M2C_FIELD(arg0, f32 *, 0xF8) < 25.6f) {
+    spawnTrailSegment(spark + 0xA4, M2C_FIELD(spark, s32 *, 0x94) + 0x40, 51.2f, 3, M2C_FIELD(spark, s32 *, 0x10C) & 0xFFFFFF);
+    if (M2C_FIELD(spark, f32 *, 0xF8) < 25.6f) {
         if (gSfxVariant == 0x11) {
-            var_a1 = 0xA;
-          func_80006EB4(arg0, var_a1);
+            sparkCount = 0xA;
+          spawnSparksFromObject(spark, sparkCount);
         } else {
-            var_a1 = 0x14;
-          func_80006EB4(arg0, var_a1);
+            sparkCount = 0x14;
+          spawnSparksFromObject(spark, sparkCount);
         }
-        func_8001FE4C(arg0);
+        freeEffectObject(spark);
     }
 }
 

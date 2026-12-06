@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80026570(s32 *arg0, s32 arg1, s32 arg2) {
-    s32 *temp_v0;
-    s32 *var_a0;
-    s32 var_a1;
+/* Links count nodes spaced stride bytes apart into a chain: each node's first word points at the next, and the last one is set to NULL. */ void func_80026570(s32 *first, s32 count, s32 stride) {
+    s32 *next;
+    s32 *node;
+    s32 remaining;
 
-    var_a0 = arg0;
-    var_a1 = arg1 - 1;
-    if (var_a1 != 0) {
+    node = first;
+    remaining = count - 1;
+    if (remaining != 0) {
         do {
-            temp_v0 = (void *)(var_a0); temp_v0 = (void *)((char *)temp_v0 + (s32)(arg2));
-            *var_a0 = temp_v0;
-            var_a1 -= 1;
-            var_a0 = temp_v0;
-        } while (var_a1 != 0);
+            next = (void *)(node); next = (void *)((char *)next + (s32)(stride));
+            *node = next;
+            remaining -= 1;
+            node = next;
+        } while (remaining != 0);
     }
-    *var_a0 = NULL;
+    *node = NULL;
 }
 

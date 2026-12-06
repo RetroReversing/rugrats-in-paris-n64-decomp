@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800225FC(M2C_UNK *);                   /* extern */
-M2C_UNK func_8002286C(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK setPitchMtx(M2C_UNK *);                   /* extern */
+M2C_UNK multiplyMtx4(s32, M2C_UNK *, s32);         /* extern */
 
-void func_80022D5C(s32 arg0) {
-    u8 sp10[0x40];
+/* Builds a pitch rotation matrix and multiplies it into mtx. */ void func_80022D5C(s32 mtx) {
+    u8 pitchMtx[0x40];
 
-    func_800225FC(sp10);
-    func_8002286C(arg0, sp10, arg0);
+    setPitchMtx(pitchMtx);
+    multiplyMtx4(mtx, pitchMtx, mtx);
 }
 

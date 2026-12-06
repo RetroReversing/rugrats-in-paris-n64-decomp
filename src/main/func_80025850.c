@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8000B310 (matched), with its names changed by decompdecomp */
+/* identical to clearSpriteLayer (matched), with its names changed by decompdecomp */
 /* identical to func_800331BC in Gex 64: Enter the Gecko (matched), with its names changed by decompdecomp */
-void func_80025850(void* arg0)
+/* Sets the gSlotFlags bit for slotIndex (updateSlotFlag with op 0). */ void func_80025850(void* slotIndex)
 {
-    func_800258DC(arg0, 0);
+    updateSlotFlag(slotIndex, 0);
 }
 

@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026C78();                              /* extern */
-extern void *D_800C1DC8;
+void *findHeapRegion();                              /* extern */
+extern void *gLastHeapRegion;
 
-s32 func_800269AC(void) {
-    s32 var_s0;
+/* Makes the heap region found by findHeapRegion the current one and returns the previous region's id (-1 if none). */ s32 func_800269AC(void) {
+    s32 prevRegionId;
 
-    var_s0 = -1;
-    if (D_800C1DC8 != NULL) {
-        var_s0 = M2C_FIELD(D_800C1DC8, s32 *, 0x20);
+    prevRegionId = -1;
+    if (gLastHeapRegion != NULL) {
+        prevRegionId = M2C_FIELD(gLastHeapRegion, s32 *, 0x20);
     }
-    D_800C1DC8 = func_80026C78();
-    return var_s0;
+    gLastHeapRegion = findHeapRegion();
+    return prevRegionId;
 }

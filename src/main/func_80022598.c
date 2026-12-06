@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80022520(void *); /* matched callee */
-void func_80022598(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    func_80022520(arg0);
-    M2C_FIELD(arg0, f32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x34) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x38) = arg3;
+void setIdentityMtx(void *); /* matched callee */
+/* Resets a 4x4 matrix to identity, then writes the translation x, y, z into its last column. */ void func_80022598(void *mtx, f32 x, f32 y, f32 z) {
+    setIdentityMtx(mtx);
+    M2C_FIELD(mtx, f32 *, 0x30) = x;
+    M2C_FIELD(mtx, f32 *, 0x34) = y;
+    M2C_FIELD(mtx, f32 *, 0x38) = z;
 }

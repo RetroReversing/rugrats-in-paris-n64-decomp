@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BEC18;
+extern void *gStreamOffsets;
 
-s32 func_800281F8(s32 arg0) {
-    s32 temp_a0;
+/* Returns the size of stream entry entryIndex: the gap between its offset and the next entry's offset in gStreamOffsets. */ s32 func_800281F8(s32 entryIndex) {
+    s32 entryByteOffset;
 
-    temp_a0 = arg0 * 4;
-    return *(s32 *)(temp_a0 + M2C_FIELD(D_800BEC18, s32 *, 4)) - *(s32 *)(temp_a0 + M2C_FIELD(D_800BEC18, s32 *, 0));
+    entryByteOffset = entryIndex * 4;
+    return *(s32 *)(entryByteOffset + M2C_FIELD(gStreamOffsets, s32 *, 4)) - *(s32 *)(entryByteOffset + M2C_FIELD(gStreamOffsets, s32 *, 0));
 }
 

@@ -13,50 +13,50 @@ typedef struct {
     f32 stick_y;
 } Ctrl;
 
-void func_80028CA0(Pad *arg0, Ctrl *arg1) {
-    s32 x, y;
-    f32 val;
+/* Converts raw pad stick positions into dead-zoned analog values in ctrl, and sets digital button bits when a stick is pushed far enough. */
+void func_80028CA0(Pad *pad, Ctrl *ctrl) {
+    s32 stickX, stickY;
+    f32 axisValue;
 
-    arg1->flags |= 0x10000;
+    ctrl->flags |= 0x10000;
 
-    x = arg0->stick_x;
-    if (x <= -40) {
-        arg0->button |= 0x200;
-    } else if (x >= 40) {
-        arg0->button |= 0x100;
+    stickX = pad->stick_x;
+    if (stickX <= -40) {
+        pad->button |= 0x200;
+    } else if (stickX >= 40) {
+        pad->button |= 0x100;
     }
 
-    if (x < -7) {
-        x += 7;
-        val = (f32)x / 73.0f;
-        val = (val > -1.0f) ? val : -1.0f;
-    } else if (x > 7) {
-        x -= 7;
-        val = (f32)x / 73.0f;
-        val = (val < 1.0f) ? val : 1.0f;
+    if (stickX < -7) {
+        stickX += 7;
+        axisValue = (f32)stickX / 73.0f;
+        axisValue = (axisValue > -1.0f) ? axisValue : -1.0f;
+    } else if (stickX > 7) {
+        stickX -= 7;
+        axisValue = (f32)stickX / 73.0f;
+        axisValue = (axisValue < 1.0f) ? axisValue : 1.0f;
     } else {
-        val = 0.0f;
+        axisValue = 0.0f;
     }
-    arg1->stick_x = val;
+    ctrl->stick_x = axisValue;
 
-    y = arg0->stick_y;
-    if (y <= -40) {
-        arg0->button |= 0x400;
-    } else if (y >= 40) {
-        arg0->button |= 0x800;
+    stickY = pad->stick_y;
+    if (stickY <= -40) {
+        pad->button |= 0x400;
+    } else if (stickY >= 40) {
+        pad->button |= 0x800;
     }
 
-    if (y < -7) {
-        y += 7;
-        val = (f32)y / 73.0f;
-        val = (val > -1.0f) ? val : -1.0f;
-    } else if (y > 7) {
-        y -= 7;
-        val = (f32)y / 73.0f;
-        val = (val < 1.0f) ? val : 1.0f;
+    if (stickY < -7) {
+        stickY += 7;
+        axisValue = (f32)stickY / 73.0f;
+        axisValue = (axisValue > -1.0f) ? axisValue : -1.0f;
+    } else if (stickY > 7) {
+        stickY -= 7;
+        axisValue = (f32)stickY / 73.0f;
+        axisValue = (axisValue < 1.0f) ? axisValue : 1.0f;
     } else {
-        val = 0.0f;
+        axisValue = 0.0f;
     }
-    arg1->stick_y = val;
+    ctrl->stick_y = axisValue;
 }
-

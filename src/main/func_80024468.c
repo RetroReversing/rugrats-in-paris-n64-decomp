@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8003C810 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800398F0 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
@@ -19,9 +19,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80024468(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 8)) - (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 4)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 0)) - (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 8)));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 4)) - (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 0)));
+/* Computes the cross product vecA x vecB of two f32[3] vectors into result. */ void func_80024468(void *vecA, void *vecB, void *result) {
+    M2C_FIELD(result, f32 *, 0) = (f32) ((M2C_FIELD(vecA, f32 *, 4) * M2C_FIELD(vecB, f32 *, 8)) - (M2C_FIELD(vecA, f32 *, 8) * M2C_FIELD(vecB, f32 *, 4)));
+    M2C_FIELD(result, f32 *, 4) = (f32) ((M2C_FIELD(vecA, f32 *, 8) * M2C_FIELD(vecB, f32 *, 0)) - (M2C_FIELD(vecA, f32 *, 0) * M2C_FIELD(vecB, f32 *, 8)));
+    M2C_FIELD(result, f32 *, 8) = (f32) ((M2C_FIELD(vecA, f32 *, 0) * M2C_FIELD(vecB, f32 *, 4)) - (M2C_FIELD(vecA, f32 *, 4) * M2C_FIELD(vecB, f32 *, 0)));
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8011BE80;
+extern void *gSpriteList;
 
-s32 func_80022070(s32 arg0) {
-    s32 var_v0;
-    void *var_v1;
+/* Returns 1 if a sprite with the given 16-bit id (field at +0x15A) is in the gSpriteList linked list, otherwise 0. */ s32 func_80022070(s32 spriteId) {
+    s32 found;
+    void *node;
 
-    var_v1 = D_8011BE80;
-    var_v0 = 0;
-    if (var_v1 != NULL)
+    node = gSpriteList;
+    found = 0;
+    if (node != NULL)
     {
 for (;;)
 {
-        if (M2C_FIELD(var_v1, u16 *, 0x15A) == (arg0 & 0xFFFF))
+        if (M2C_FIELD(node, u16 *, 0x15A) == (spriteId & 0xFFFF))
         {
-          var_v0 = 1;
+          found = 1;
         }
         else
         {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            if (var_v1 != NULL)
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+            if (node != NULL)
             {
                 continue;
             }
-            var_v0 = 0;
+            found = 0;
         }
 break;
 }
     }
-    return var_v0;
+    return found;
 }
 

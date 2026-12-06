@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-s32 func_80000F78(void *arg0, s32 **arg1) {
-    s32 *p = *arg1;
-    s32 v = *p;
-    *arg1 = p + 1;
-    *(u16 *)((s8 *)arg0 + 0x1A) |= v;
+/* Reads one word from the command cursor, ORs it into the object's flags at 0x1A, and advances the cursor. */ s32 func_80000F78(void *obj, s32 **cursor) {
+    s32 *entry = *cursor;
+    s32 flags = *entry;
+    *cursor = entry + 1;
+    *(u16 *)((s8 *)obj + 0x1A) |= flags;
     return 0;
 }
 

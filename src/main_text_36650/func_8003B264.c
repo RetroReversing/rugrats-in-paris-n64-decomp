@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B094 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038634 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003A728(s32);                         /* extern */
-extern s32 D_80085650;
-extern s32 D_800C2360;
-extern s32 D_8011B8F0;
+M2C_UNK updateAudioVoices(s32);                         /* extern */
+extern s32 gSeqTempo;
+extern s32 gSeqTickInterval;
+extern s32 gAudioOutputRate;
 
-void func_8003B264(void) {
-    if (D_80085650 != 0) {
-        D_800C2360 = ((s32) (D_80085650 * 0x7D00) / (s32) D_8011B8F0) * 8;
-        func_8003A728(D_80085650);
+/* When a sequence tempo is set, recomputes gSeqTickInterval from the tempo and output rate, then passes the tempo on to updateAudioVoices. */ void func_8003B264(void) {
+    if (gSeqTempo != 0) {
+        gSeqTickInterval = ((s32) (gSeqTempo * 0x7D00) / (s32) gAudioOutputRate) * 8;
+        updateAudioVoices(gSeqTempo);
     }
 }

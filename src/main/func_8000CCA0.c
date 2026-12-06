@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8000CCA0(s32 arg0) {
-    s32 var_a0;
+/* Advances a 0-3 step counter by one; a step of 3 is the cap and maps to 3 again. */ s32 func_8000CCA0(s32 step) {
+    s32 next;
 
-    var_a0 = arg0;
-    if (var_a0 == 3) {
-        var_a0 = 2;
+    next = step;
+    if (next == 3) {
+        next = 2;
     }
-    return var_a0 + 1;
+    return next + 1;
 }
 

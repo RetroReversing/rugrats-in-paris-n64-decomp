@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_80085654;
+extern s32 gChainPoolHead;
 
-s32 func_800249A8(s32 arg0) {
-    return (s32) -((arg0 - D_80085654) * 0x55555555) >> 2;
+/* Returns the slot index of a node within the chain pool, measured from gChainPoolHead. */ s32 func_800249A8(s32 node) {
+    return (s32) -((node - gChainPoolHead) * 0x55555555) >> 2;
 }
 

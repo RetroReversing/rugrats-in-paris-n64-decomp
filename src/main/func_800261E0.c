@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,41 +18,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800261E0(M2C_UNK *arg0, s32 arg1, M2C_UNK **arg2, s32 *arg3) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
-    M2C_UNK *var_a0;
-    M2C_UNK *var_v1;
+/* Takes a node off the front (flag 1) or back (flag 2) of a singly linked list, returning 1 on success; otherwise sets badFlagsOut and returns 0. */ s32 func_800261E0(M2C_UNK *listHead, s32 takeFlags, M2C_UNK **outNode, s32 *badFlagsOut) {
+    M2C_UNK *head;
+    M2C_UNK *first;
+    M2C_UNK *prev;
+    M2C_UNK *node;
 
-    var_a0 = arg0;
-    if (arg1 & 1) {
-        *arg2 = *var_a0;
-        temp_v1 = *var_a0;
-        if (temp_v1 != NULL) {
-            *var_a0 = *temp_v1;
+    prev = listHead;
+    if (takeFlags & 1) {
+        *outNode = *prev;
+        first = *prev;
+        if (first != NULL) {
+            *prev = *first;
             return 1;
         }
         goto block_11;
     }
-    if (arg1 & 2) {
-        temp_v0 = *var_a0;
-        if (temp_v0 == NULL) {
-            *arg2 = NULL;
+    if (takeFlags & 2) {
+        head = *prev;
+        if (head == NULL) {
+            *outNode = NULL;
             goto block_11;
         }
         else {
-        var_v1 = temp_v0;
-        if (*var_v1 != NULL) {
+        node = head;
+        if (*node != NULL) {
             do {
-                var_a0 = var_v1;
-                var_v1 = *var_v1;
-            } while (*var_v1 != NULL);
+                prev = node;
+                node = *node;
+            } while (*node != NULL);
         }
-        *var_a0 = NULL;
-        *arg2 = var_v1;
+        *prev = NULL;
+        *outNode = node;
         return 1;
     }}
-    *arg3 = 1;
+    *badFlagsOut = 1;
 block_11:
     return 0;
 }

@@ -18,33 +18,33 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D408(M2C_UNK *);                   /* extern */
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8005C8E0;
-extern M2C_UNK D_8005CF60;
-extern M2C_UNK D_8005D1AC;
-extern void *D_80117818;
-extern u16 D_80117888;
+extern M2C_UNK gMenuRootNode;
+extern M2C_UNK gRootMenu;
+extern void *gActiveMenu;
+extern u16 gMenuTimer;
 
-void func_80010B40(void) {
-    s32 temp_v1;
-    u16 temp_v0;
+/* Updates the active menu's timeout: reloads gMenuTimer to 300 when the menu's flag 4 is clear, and when flag 1 is set counts it down, playing a cue when it runs out. */ void func_80010B40(void) {
+    s32 flags;
+    u16 timer;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        func_8000D408(&D_8005C8E0);
-        D_80117888 = 0x12C;
+    flags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(flags & 4)) {
+        spawnTintedMenuSprites(&D_8005C8E0);
+        gMenuTimer = 0x12C;
         return;
     }
-    if (temp_v1 & 1) {
-        if (!(func_8001B604() & 0xFF)) {
-            func_8000D38C((s32) &D_8005CF60);
+    if (flags & 1) {
+        if (!(isMemCardPlugged() & 0xFF)) {
+            popMenuToNode((s32) &gMenuRootNode);
         }
-        temp_v0 = D_80117888 - 1;
-        D_80117888 = temp_v0;
-        if ((temp_v0 << 0x10) == 0) {
-            func_8000D38C((s32) &D_8005D1AC);
+        timer = gMenuTimer - 1;
+        gMenuTimer = timer;
+        if ((timer << 0x10) == 0) {
+            popMenuToNode((s32) &gRootMenu);
         }
     }
 }

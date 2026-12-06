@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8011BEC8;
+extern M2C_UNK gGfxMsgQueue;
 
-void func_8002A8D4(void) {
-    osSendMesg(&D_8011BEC8, 4, 1);
+/* Posts a request (message 4) to the graphics message queue so the graphics thread runs its next step. */ void func_8002A8D4(void) {
+    osSendMesg(&gGfxMsgQueue, 4, 1);
 }

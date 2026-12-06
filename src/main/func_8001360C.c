@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001360C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x154) = 0x1D000055;
+/* Stores the fixed draw command word 0x1D000055 in the sprite at offset 0x154 (player 3 cursor group). */ void func_8001360C(void *sprite) {
+    M2C_FIELD(sprite, s32 *, 0x154) = 0x1D000055;
 }
 

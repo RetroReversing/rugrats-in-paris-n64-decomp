@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8009E2A0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80285A68 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -56,9 +56,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_8006968C;
+extern M2C_UNK gAudioSyncQueue;
 
-void func_80039078(void) {
-    osSendMesg(&D_8006968C, 0, 0);
+/* Posts a sync message on gAudioSyncQueue to wake waitForAudioSync. */ void func_80039078(void) {
+    osSendMesg(&gAudioSyncQueue, 0, 0);
 }
 

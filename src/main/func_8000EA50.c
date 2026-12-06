@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021BEC();
+s32 setSpriteLayer();
 
-void func_8000EA50(void *arg0) {
-    func_80021BEC(arg0, (M2C_FIELD(arg0, u16 *, 0x15C) + 0x190) & 0xFFFF);
+/* Sets the sprite's layer to its stored value at +0x15C plus 0x190, wrapped to 16 bits. */ void func_8000EA50(void *sprite) {
+    setSpriteLayer(sprite, (M2C_FIELD(sprite, u16 *, 0x15C) + 0x190) & 0xFFFF);
 }
 

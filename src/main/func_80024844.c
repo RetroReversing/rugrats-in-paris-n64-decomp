@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void **func_80024A34();                             /* extern */
+void **findChainLink();                             /* extern */
 
-s32 func_80024844(void) {
-    void **temp_v0;
+/* Returns the word at +8 of the chain node that findChainLink finds, or 0 if there is no such link. */ s32 func_80024844(void) {
+    void **link;
 
-    temp_v0 = func_80024A34();
-    if (temp_v0 == NULL) {
+    link = findChainLink();
+    if (link == NULL) {
         return 0;
     }
-    return M2C_FIELD(*temp_v0, s32 *, 8);
+    return M2C_FIELD(*link, s32 *, 8);
 }

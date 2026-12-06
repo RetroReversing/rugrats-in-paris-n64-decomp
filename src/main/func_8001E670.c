@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002286C(s32, M2C_UNK *, M2C_UNK *);   /* extern */
-s32 func_8002B688(s32, M2C_UNK *);                  /* extern */
-extern M2C_UNK *D_800BCB78;
+M2C_UNK multiplyMtx4(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+s32 isBoxVisible(s32, M2C_UNK *);                  /* extern */
+extern M2C_UNK *gViewMatrix;
 
-s32 func_8001E670(s32 arg0, f32 *arg1, s32 arg2, M2C_UNK *arg3) {
+/* Builds a view matrix (multiplied into the global one when useMtxFlag is set), stores its depth in outDepth and returns whether the box is visible. */ s32 func_8001E670(s32 boxIndex, f32 *outDepth, s32 useMtxFlag, M2C_UNK *outMtx) {
     u8 sp10[0x40];
-    M2C_UNK *var_s0;
+    M2C_UNK *mtx;
 
-    if (arg3 != NULL)
+    if (outMtx != NULL)
     {
-        var_s0 = arg3;
+        mtx = outMtx;
     }
     else
     {
-        if (arg2 == 0)
+        if (useMtxFlag == 0)
         {
-            var_s0 = D_800BCB78;
+            mtx = gViewMatrix;
         }
         else
         {
-          var_s0 = sp10;
+          mtx = sp10;
         }
     }
-    if (arg2 != 0)
+    if (useMtxFlag != 0)
     {
-        func_8002286C(arg2, D_800BCB78, var_s0);
+        multiplyMtx4(useMtxFlag, gViewMatrix, mtx);
     }
-    *arg1 = M2C_FIELD(var_s0, f32 *, 0x38);
-    return func_8002B688(arg0, var_s0) & 0xFF;
+    *outDepth = M2C_FIELD(mtx, f32 *, 0x38);
+    return isBoxVisible(boxIndex, mtx) & 0xFF;
 }
 

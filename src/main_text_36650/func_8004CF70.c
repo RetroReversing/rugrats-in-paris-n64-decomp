@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80276008 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077930 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -23,13 +23,13 @@
 /* identical to func_80070BD0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_8005194C();
+s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
-s32 func_8004A400();
+s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80061718;
-extern void *D_80061720;
+extern void *__osRunQueue;
+extern void *__osRunningThread;
 
 /* Thread control block fields used here: next at 0x00, priority at 0x04, queue at 0x08, state at 0x10. */
 typedef struct OSThreadRec {
@@ -43,31 +43,31 @@ typedef struct OSThreadRec {
 /* Sets a thread's priority (NULL means the running thread). A queued thread is moved to the queue
  * for its new priority. If the highest runnable thread now outranks the running thread, the running
  * thread yields to the run queue. Interrupts are masked for the whole update. */
-void func_8004CF70(void *t, s32 pri)
+void func_8004CF70(void *thread, s32 newPriority)
 {
-    s32 new_var;
-    s32 saved_mask;
-    t = t;
-    saved_mask = func_8004A400();
-    if (t == NULL)
+    s32 isOtherThread;
+    s32 savedInt;
+    thread = thread;
+    savedInt = __osDisableInt();
+    if (thread == NULL)
     {
-        t = D_80061720;
+        thread = __osRunningThread;
     }
-    if (((OSThreadRec *)t)->priority != pri)
+    if (((OSThreadRec *)thread)->priority != newPriority)
     {
-        new_var = t != D_80061720;
-        ((OSThreadRec *)t)->priority = pri;
-        if (new_var && (((OSThreadRec *)t)->state != 1))
+        isOtherThread = thread != __osRunningThread;
+        ((OSThreadRec *)thread)->priority = newPriority;
+        if (isOtherThread && (((OSThreadRec *)thread)->state != 1))
         {
-            __osDequeueThread(((OSThreadRec *)t)->queue, t);
-            __osEnqueueThread(((OSThreadRec *)t)->queue, t);
+            __osDequeueThread(((OSThreadRec *)thread)->queue, thread);
+            __osEnqueueThread(((OSThreadRec *)thread)->queue, thread);
         }
-        if (((OSThreadRec *)D_80061720)->priority < ((OSThreadRec *)D_80061718)->priority)
+        if (((OSThreadRec *)__osRunningThread)->priority < ((OSThreadRec *)__osRunQueue)->priority)
         {
-            ((OSThreadRec *)D_80061720)->state = 2;
-            func_8005194C(&D_80061718);
+            ((OSThreadRec *)__osRunningThread)->state = 2;
+            __osEnqueueAndYield(&__osRunQueue);
         }
     }
-    __osRestoreInt(saved_mask);
+    __osRestoreInt(savedInt);
 }
 

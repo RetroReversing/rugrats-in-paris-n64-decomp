@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-extern volatile s32 D_800606D4;
-extern u8 D_8011F9C4[];
-s32 func_8002A394(void) {
-    s32 done = 0;
+extern volatile s32 pendingFrameBuffer;
+extern u8 gFrameBufferFlags[];
+/* Waits until the pending frame buffer is released and checks the frame buffer flags; returns 0 once the flags have been seen as busy. */ s32 func_8002A394(void) {
+    s32 sawBusy = 0;
     do {
         do {
-            s32 i;
-            for (i = 0; i < 0x10; i += 8) {
-                if (D_8011F9C4[i] != 0) {
-                    done = 1;
+            s32 slot;
+            for (slot = 0; slot < 0x10; slot += 8) {
+                if (gFrameBufferFlags[slot] != 0) {
+                    sawBusy = 1;
                 }
             }
-        } while (D_800606D4 >= 0);
-    } while (done != 1);
+        } while (pendingFrameBuffer >= 0);
+    } while (sawBusy != 1);
     return 0;
 }
 

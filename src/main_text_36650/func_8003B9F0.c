@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B820 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80038DC0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800458A8();                                /* extern */
-extern M2C_UNK D_8011BF3C;
-extern M2C_UNK D_8011BF78;
+s32 soundResolveHandle();                                /* extern */
+extern M2C_UNK gVoiceFlags;
+extern M2C_UNK gVoiceHandle;
 extern M2C_UNK D_8011BFDA;
 
-u16 func_8003B9F0(void) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Returns the u16 field of the current voice slot if its handle still matches and it is not flagged 2; otherwise returns 0. */ u16 func_8003B9F0(void) {
+    s32 handle;
+    s32 slotOffset;
 
-    temp_v0 = func_800458A8();
-    if (temp_v0 != -1) {
-        temp_v1 = (temp_v0 & 0xFF) * 0x1A0;
-        if ((*((M2C_UNK *)((s8 *)&D_8011BF78 + temp_v1)) == temp_v0) && !(*((M2C_UNK *)((s8 *)&D_8011BF3C + temp_v1)) & 2)) {
-            return *((u16 *)((s8 *)&D_8011BFDA + temp_v1));
+    handle = soundResolveHandle();
+    if (handle != -1) {
+        slotOffset = (handle & 0xFF) * 0x1A0;
+        if ((*((M2C_UNK *)((s8 *)&gVoiceHandle + slotOffset)) == handle) && !(*((M2C_UNK *)((s8 *)&gVoiceFlags + slotOffset)) & 2)) {
+            return *((u16 *)((s8 *)&D_8011BFDA + slotOffset));
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0U;

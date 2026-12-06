@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s8 D_800695F8;
+extern s8 gAudioHaltFlag;
 
-void func_800396C0(void) {
-    D_800695F8 = 1;
+/* Sets the audio halt flag so audio playback stops. */ void func_800396C0(void) {
+    gAudioHaltFlag = 1;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800260D0(s32, M2C_UNK *, M2C_UNK);         /* extern */
-extern M2C_UNK D_800BECB0;
-extern M2C_UNK func_8002BA84;
+s32 queueCallbackEvent(s32, M2C_UNK *, M2C_UNK);         /* extern */
+extern M2C_UNK gBackdropTaskIds;
+extern M2C_UNK drawBackdropTask;
 
-void func_8002B9DC(s32 arg0) {
-    s32 add_0x300;
-    add_0x300 = 0x300;
-    *(&D_800BECB0 + arg0) = func_800260D0((arg0 << 0x10) + add_0x300 + 0x10000, &func_8002BA84, 0);
+/* Creates the backdrop draw task for a slot (drawBackdropTask as its callback) and stores its handle in gBackdropTaskIds[slot]. */ void func_8002B9DC(s32 slot) {
+    s32 taskParam;
+    taskParam = 0x300;
+    *(&gBackdropTaskIds + slot) = queueCallbackEvent((slot << 0x10) + taskParam + 0x10000, &drawBackdropTask, 0);
 }
 

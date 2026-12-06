@@ -19,38 +19,38 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
-s32 func_800280A0();
+s32 romReadChunk();
 s32 osSendMesg();
-extern s32 D_800C012C;
-extern char D_800C0130[];
-extern s32 D_800C0134;
-extern char D_800C0D98[];
+extern s32 gRomChunkCount;
+extern char gRomChunkTable[];
+extern s32 gRomChunkDoneQueue;
+extern char gRomChunkBuffer[];
 extern char D_80112378[];
-extern char D_8011BEF0[];
+extern char gRomRequestQueue[];
 
-void func_8002B3D4(void) {
-    char *held_D_800C0130 = D_800C0130;
-    char *held_D_80112378 = D_80112378;
-    char sp18[0x10];
-    char *var_s2;
-    s32 var_s1;
-    void *var_s0;
+/* Worker loop: waits for a request on gRomRequestQueue, reads each ROM chunk into RAM, then posts a done message. */ void func_8002B3D4(void) {
+    char *chunkTable = gRomChunkTable;
+    char *dmaScratch = D_80112378;
+    char recvMsg[0x10];
+    char *chunk;
+    s32 chunkIndex;
+    void *chunkEntry;
 
 for (;;)
 {
-    osRecvMesg(D_8011BEF0, sp18, 1);
-    var_s2 = M2C_FIELD(held_D_800C0130, s32 **, 0);
-    /*__repair_loop_weight*/ var_s1 = 0; 
-    if (M2C_FIELD(held_D_800C0130, s32 *, -4) > 0) {
-        var_s0 = var_s2 + 8;
+    osRecvMesg(gRomRequestQueue, recvMsg, 1);
+    chunk = M2C_FIELD(chunkTable, s32 **, 0);
+    /*__repair_loop_weight*/ chunkIndex = 0; 
+    if (M2C_FIELD(chunkTable, s32 *, -4) > 0) {
+        chunkEntry = chunk + 8;
         do {
-            do { var_s1 += 1; } while (0);
-            func_800280A0(M2C_FIELD(var_s0, s32 *, -4), M2C_FIELD(var_s0, s32 *, 0), *(s32 *)var_s2, D_800C0D98, held_D_80112378);
-            { var_s0 += 0xC; }
-            { var_s2 += 0xC; }
-        } while (var_s1 < D_800C012C);
+            do { chunkIndex += 1; } while (0);
+            romReadChunk(M2C_FIELD(chunkEntry, s32 *, -4), M2C_FIELD(chunkEntry, s32 *, 0), *(s32 *)chunk, gRomChunkBuffer, dmaScratch);
+            { chunkEntry += 0xC; }
+            { chunk += 0xC; }
+        } while (chunkIndex < gRomChunkCount);
     }
-    osSendMesg(D_800C0134, 0, 0);
+    osSendMesg(gRomChunkDoneQueue, 0, 0);
     continue;
 break;
 }

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
 
-void func_8001B1DC(void) {
-    func_8000B528(0xBF);
+/* Plays sound cue 0xBF, discarding the voice and status outputs. */ void func_8001B1DC(void) {
+    startSfxCueDiscard(0xBF);
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000A758(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000A810(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000A868(u16, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D8E8(u16);                         /* extern */
-M2C_UNK func_80024C8C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern u16 D_8011F7F4[];
+M2C_UNK startSfxCueFromTable(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK playSfxTableCue(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startCharBlink(u16, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK loadSfxBank(u16);                         /* extern */
+M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+extern u16 gSelectedSfxSlot[];
 
-void func_8001AB08(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Sets up the first SFX slot: applies the slot's settings, queues cues 0x82 to 0x85 on it, and loads its sound bank. */ void func_8001AB08(void) {
+    M2C_UNK cueHandleA;
+    M2C_UNK cueHandleB;
 
-    func_8000A810(D_8011F7F4[0], 2, 1);
-    func_8000B528(0x85);
-    func_8000B528(0x83);
-    func_8000A758(D_8011F7F4[0], 2, 1);
-    func_80024C8C(0x84, &sp10, &sp14);
-    func_80024C8C(0x82, &sp10, &sp14);
-    func_8000A868(D_8011F7F4[0], 2, 1);
-    func_8001D8E8(D_8011F7F4[0]);
+    playSfxTableCue(gSelectedSfxSlot[0], 2, 1);
+    startSfxCueDiscard(0x85);
+    startSfxCueDiscard(0x83);
+    startSfxCueFromTable(gSelectedSfxSlot[0], 2, 1);
+    startSfxCue(0x84, &cueHandleA, &cueHandleB);
+    startSfxCue(0x82, &cueHandleA, &cueHandleB);
+    startCharBlink(gSelectedSfxSlot[0], 2, 1);
+    loadSfxBank(gSelectedSfxSlot[0]);
 }
 

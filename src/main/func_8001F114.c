@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80056A30 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024844(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_8011BD28;
+M2C_UNK getChainLinkValue(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK assetSubTableHead;
 
-void func_8001F114(s32 arg0) {
-    func_80024844(&D_8011BD28, arg0);
+/* Looks up the asset sub-table chain link for tableIndex, starting from assetSubTableHead. */ void func_8001F114(s32 tableIndex) {
+    getChainLinkValue(&assetSubTableHead, tableIndex);
 }
 

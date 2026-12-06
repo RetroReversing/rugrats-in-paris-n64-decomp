@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,40 +18,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001719C();
-extern char D_801177B0[];
+s32 aabbOverlaps();
+extern char gOverlapSets[];
 
-void func_80000888(void *arg0, s32 arg1) {
-    volatile u64 scratch;
-    s32 var_s0;
-    s32 var_s1;
-    u32 var_s3;
-    void *temp_s4;
-    void *var_s2;
-    void *var_v0;
+/* Clears obj's four overlap slots, then fills them with the entries of overlap set setIdx whose bounding box overlaps obj's (up to four). */ void func_80000888(void *obj, s32 setIdx) {
+    volatile u64 frameFill;
+    s32 found;
+    s32 entry;
+    u32 i;
+    void *set;
+    void *slot;
+    void *clearPtr;
 
-    temp_s4 = (arg1 * 0x34) + D_801177B0;
-    var_s0 = 3;
-    var_v0 = arg0 + 0xC;
+    set = (setIdx * 0x34) + gOverlapSets;
+    found = 3;
+    clearPtr = obj + 0xC;
     do {
-        M2C_FIELD(var_v0, s32 *, 0x1D8) = 0;
-        var_s0 -= 1;
-        var_v0 -= 4;
-    } while (var_s0 >= 0);
-    var_s3 = 0;
-    var_s1 = M2C_FIELD(temp_s4, s32 *, 0x10);
-    var_s0 = 0;
-    if (M2C_FIELD(temp_s4, u32 *, 8) != 0) {
-        var_s2 = arg0;
+        M2C_FIELD(clearPtr, s32 *, 0x1D8) = 0;
+        found -= 1;
+        clearPtr -= 4;
+    } while (found >= 0);
+    i = 0;
+    entry = M2C_FIELD(set, s32 *, 0x10);
+    found = 0;
+    if (M2C_FIELD(set, u32 *, 8) != 0) {
+        slot = obj;
         do {
-            if (func_8001719C(arg0 + 0x1C0, var_s1 + 0x14) & 0xFF) {
+            if (aabbOverlaps(obj + 0x1C0, entry + 0x14) & 0xFF) {
 do {
-                M2C_FIELD(var_s2, s32 *, 0x1D8) = var_s1; } while (0); var_s2 += 4;
-                var_s0 += 1;
+                M2C_FIELD(slot, s32 *, 0x1D8) = entry; } while (0); slot += 4;
+                found += 1;
 }
-            var_s3 += 1;
-            var_s1 += 0x40;
-        } while ((var_s3 < (u32) M2C_FIELD(temp_s4, u32 *, 8)) & (var_s0 < 4));
+            i += 1;
+            entry += 0x40;
+        } while ((i < (u32) M2C_FIELD(set, u32 *, 8)) & (found < 4));
     }
 }
 

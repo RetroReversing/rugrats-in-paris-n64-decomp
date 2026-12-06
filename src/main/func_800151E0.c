@@ -1,45 +1,45 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void func_80010578(void);
-void func_8000D1DC(void *);
+void markActiveMenuDirty(void);
+void pushMenuState(void *);
 void func_8001290C(void);
-void func_80015044(void);
+void adjustMenuItemValue(void);
 extern s32 D_8005D144;
-extern s32 D_800C0140;
-extern s32 D_800C0144;
+extern s32 gControllers;
+extern s32 gButtonsHeld;
 extern s32 D_800C0164;
 extern s32 D_800C0188;
 extern s32 D_800C01AC;
-extern u8 D_8011F818;
+extern u8 gNumPlayers;
 extern s8 gSfxVariant;
 
-void func_800151E0(void) {
-    if (D_800C0144 & 0x400) {
-        switch (D_8011F818) {
+/* If button 0x400 is held, checks that every player has pressed 0x100000 and advances the menu; otherwise runs the idle menu update. */ /* When Start (0x400) is held, checks that every player has pressed 0x100000 and advances the menu; otherwise runs the idle menu update. */ void func_800151E0(void) {
+    if (gButtonsHeld & 0x400) {
+        switch (gNumPlayers) {
             case 1:
-                if (D_800C0140 & 0x100000) {
+                if (gControllers & 0x100000) {
                     gSfxVariant = 0x39;
                 }
-                func_80010578();
+                markActiveMenuDirty();
                 break;
             case 2:
-                if ((D_800C0140 & 0x100000) && (D_800C0164 & 0x100000)) {
-                    func_8000D1DC(&D_8005D144);
+                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000)) {
+                    pushMenuState(&D_8005D144);
                 }
                 break;
             case 3:
-                if ((D_800C0140 & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000)) {
-                    func_8000D1DC(&D_8005D144);
+                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000)) {
+                    pushMenuState(&D_8005D144);
                 }
                 break;
             case 4:
-                if ((D_800C0140 & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000) && (D_800C01AC & 0x100000)) {
-                    func_8000D1DC(&D_8005D144);
+                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000) && (D_800C01AC & 0x100000)) {
+                    pushMenuState(&D_8005D144);
                 }
                 break;
         }
     } else {
-        func_80015044();
+        adjustMenuItemValue();
         func_8001290C();
     }
 }

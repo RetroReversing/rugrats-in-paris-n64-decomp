@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A6CC8 in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80082154 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80023F08(void *arg0) {
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv1;
+/* Returns the squared length of a 3-float vector. */ f32 func_80023F08(void *vec) {
+    f32 x;
+    f32 z;
+    f32 y;
 
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 0);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 4);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 8);
-    return (temp_ft0 * temp_ft0) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0);
+    x = M2C_FIELD(vec, f32 *, 0);
+    y = M2C_FIELD(vec, f32 *, 4);
+    z = M2C_FIELD(vec, f32 *, 8);
+    return (x * x) + (y * y) + (z * z);
 }
 

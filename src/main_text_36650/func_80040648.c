@@ -1,9 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023F9D8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80039D18 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80093758 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,23 +13,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80038FC4();
-s32 func_8003900C();
-s32 func_8004648C();
-extern u8 D_80060E50;
-extern u8 D_80112398[];
+s32 workerLockAcquire();
+s32 workerLockRelease();
+s32 voiceRelease();
+extern u8 gAudioReady;
+extern u8 audioRingVoices[];
 
-void func_80040648(s32 arg0) {
-    s32 temp_a0;
+/* Releases ring voice slot voiceIndex if it is in state 1 (active), and marks the slot free. Does nothing until audio is ready. */
+void func_80040648(s32 voiceIndex) {
+    s32 entryOffset;
 
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        temp_a0 = arg0 * 0x18;
-        if (*(D_80112398 + temp_a0) == 1) {
-            *(D_80112398 + temp_a0) = 0;
-            func_8004648C(arg0);
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        entryOffset = voiceIndex * 0x18;
+        if (*(audioRingVoices + entryOffset) == 1) {
+            *(audioRingVoices + entryOffset) = 0;
+            voiceRelease(voiceIndex);
         }
-        func_8003900C();
+        workerLockRelease();
     }
 }
-

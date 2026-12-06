@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80060618;
-extern s32 D_80060620;
+extern M2C_UNK gHeapAllocFnTable;
+extern s32 gHeapAllocFn;
 
-void func_80026670(s32 arg0) {
-    D_80060620 = *(&D_80060618 + arg0);
+/* Sets gHeapAllocFn to the entry at index in gHeapAllocFnTable. */ void func_80026670(s32 index) {
+    gHeapAllocFn = *(&gHeapAllocFnTable + index);
 }
 

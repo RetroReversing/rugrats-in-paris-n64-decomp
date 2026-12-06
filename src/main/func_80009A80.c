@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BED0(s32);                         /* extern */
+M2C_UNK freeDebris(s32);                         /* extern */
 
-void func_80009A80(void *arg0) {
-    s32 temp_a0;
+/* Frees the debris attached to an effect, if it has any. */ void func_80009A80(void *effect) {
+    s32 debris;
 
-    temp_a0 = *M2C_FIELD(arg0, s32 **, 0x24);
-    if (temp_a0 != 0) {
-        func_8000BED0(temp_a0);
+    debris = *M2C_FIELD(effect, s32 **, 0x24);
+    if (debris != 0) {
+        freeDebris(debris);
     }
 }

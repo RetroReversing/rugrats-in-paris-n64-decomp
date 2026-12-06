@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800075C8(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80007758(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_80021D18(M2C_UNK);                     /* extern */
-M2C_UNK func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK waitSpriteFrames(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK spawnSpriteGroup(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK freeSpritesByGroup(M2C_UNK);                     /* extern */
+M2C_UNK createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 extern s8 gSfxVariant;
-extern M2C_UNK func_8000949C;
-extern M2C_UNK func_8000B1B4;
+extern M2C_UNK runTitleScreen;
+extern M2C_UNK setSpriteTintGreen;
 
-void func_800077DC(s32 arg0, M2C_UNK arg1) {
+/* Spawns sprite group 0x301 with callback setSpriteTintGreen, waits frames, frees group 0x300, then starts an effect unless gSfxVariant is 0x11, 7, 0x23 or 0x24. */ void func_800077DC(s32 frames, M2C_UNK spriteArg) {
     u64 scratch;
-    func_80007758(arg1, 0x301, &func_8000B1B4);
-    func_800075C8(arg0, 0x64, 8, 0);
-    func_80021D18(0x300);
+    spawnSpriteGroup(spriteArg, 0x301, &setSpriteTintGreen);
+    waitSpriteFrames(frames, 0x64, 8, 0);
+    freeSpritesByGroup(0x300);
     if (((gSfxVariant != 0x11) & (gSfxVariant != 7)) && ((u32) ((unsigned char)(gSfxVariant - 0x23)) >= 2U)) {
-        func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0, 0);
+        createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0, 0);
     }
 }
 

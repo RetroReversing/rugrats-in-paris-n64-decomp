@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021C0C(void *);                      /* extern */
-extern void *D_8011BE80;
+M2C_UNK freeSprite(void *);                      /* extern */
+extern void *gSpriteList;
 
-void func_80021D18(s32 arg0) {
-    void *temp_a0;
-    void *var_s0;
+/* Frees every sprite in gSpriteList whose group byte (high byte of the u16 at 0x15A) matches group. */ void func_80021D18(s32 group) {
+    void *curSprite;
+    void *sprite;
 
-    var_s0 = D_8011BE80;
-    if (var_s0 != NULL) {
+    sprite = gSpriteList;
+    if (sprite != NULL) {
         do {
-            temp_a0 = var_s0;
-            if ((M2C_FIELD(var_s0, u16 *, 0x15A) & 0xFF00) == (arg0 & 0xFFFF)) {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-                func_80021C0C(temp_a0);
+            curSprite = sprite;
+            if ((M2C_FIELD(sprite, u16 *, 0x15A) & 0xFF00) == (group & 0xFFFF)) {
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
+                freeSprite(curSprite);
             } else {
-                var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
+                sprite = M2C_FIELD(sprite, M2C_UNK **, 0);
             }
-        } while (var_s0 != NULL);
+        } while (sprite != NULL);
     }
 }

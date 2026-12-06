@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026A80(s32);                         /* extern */
+M2C_UNK heapReleaseBlock(s32);                         /* extern */
 
-void func_8002D45C(s32 arg0, s32 arg1) {
-    void *temp_s0;
-    void *temp_v0;
+/* Clears the slot at slotIndex, sets its flag byte and frees the heap block it owned, if there was one. */ void func_8002D45C(s32 slotTable, s32 slotIndex) {
+    void *block;
+    void *entry;
 
-    temp_v0 = (arg1 * 4) + arg0;
-    temp_s0 = M2C_FIELD(temp_v0, M2C_UNK **, 0x30);
-    M2C_FIELD(temp_v0, M2C_UNK **, 0x30) = NULL;
-    M2C_FIELD((arg0 + arg1), s8 *, 0x38) = 0;
-    if (temp_s0 != NULL) {
-        func_80026A80(M2C_FIELD(temp_s0, s32 *, 0x5C));
-        M2C_FIELD(temp_s0, s32 *, 0x5C) = 0;
-        M2C_FIELD(temp_s0, s32 *, 0x60) = 0;
+    entry = (slotIndex * 4) + slotTable;
+    block = M2C_FIELD(entry, M2C_UNK **, 0x30);
+    M2C_FIELD(entry, M2C_UNK **, 0x30) = NULL;
+    M2C_FIELD((slotTable + slotIndex), s8 *, 0x38) = 0;
+    if (block != NULL) {
+        heapReleaseBlock(M2C_FIELD(block, s32 *, 0x5C));
+        M2C_FIELD(block, s32 *, 0x5C) = 0;
+        M2C_FIELD(block, s32 *, 0x60) = 0;
     }
 }

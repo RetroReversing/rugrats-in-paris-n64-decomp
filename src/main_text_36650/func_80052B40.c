@@ -1,19 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80082560 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80054220 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074100 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006C4D0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80022340 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContRamWrite in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsChecker in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B54D0_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in osPfsChecker in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
 
 typedef struct {
@@ -79,7 +65,7 @@ typedef struct {
 } __OSInodeCache;
 
 extern s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache);
-extern s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
+extern s32 pfsCountInodePageCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 extern s32 __osCheckId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
 extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
@@ -88,21 +74,22 @@ extern s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 extern s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
 extern void bzero(void *, int);
 
+/* Checks and repairs the controller pak file system: validates each directory entry's inode chain, wipes broken entries, and rewrites the inode tables. */
 s32 func_80052B40(OSPfs* pfs) {
-    int idx;
+    int dirIdx;
     s32 ret;
     __OSInodeUnit page;
-    __OSInode checked_inode;
-    __OSInode tmp_inode;
-    __OSDir tmp_dir;
-    __OSInodeUnit file_next_node[16];
-    __OSInodeCache cache;
-    int fixed = 0;
+    __OSInode newInode;
+    __OSInode oldInode;
+    __OSDir dirEntry;
+    __OSInodeUnit nextPage[16];
+    __OSInodeCache inodeCache;
+    int fixedCount = 0;
     u8 bank;
-    u8 oldbank = 254;
+    u8 prevBank = 254;
     s32 diff;
     s32 expected;
-    int keep;
+    int keepCount;
 
     ret = __osCheckId(pfs);
     if (ret == 2) {
@@ -112,18 +99,18 @@ s32 func_80052B40(OSPfs* pfs) {
         return ret;
     }
 
-    ret = corrupted_init(pfs, &cache);
+    ret = corrupted_init(pfs, &inodeCache);
     if (ret != 0) return ret;
 
-    for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+    for (dirIdx = 0; dirIdx < pfs->dir_size; dirIdx++) {
+        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + dirIdx, (u8*)&dirEntry);
         if (ret != 0) return ret;
 
-        if (tmp_dir.company_code != 0 || tmp_dir.game_code != 0) {
-            if (tmp_dir.company_code == 0 || tmp_dir.game_code == 0) {
+        if (dirEntry.company_code != 0 || dirEntry.game_code != 0) {
+            if (dirEntry.company_code == 0 || dirEntry.game_code == 0) {
                 diff = -1;
             } else {
-                page = tmp_dir.start_page;
+                page = dirEntry.start_page;
                 expected = diff = 0;
                 bank = 255;
 
@@ -134,9 +121,9 @@ s32 func_80052B40(OSPfs* pfs) {
                     if (bank != page.inode_t.bank) {
                         bank = page.inode_t.bank;
 
-                        if (oldbank != bank) {
-                            ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
-                            oldbank = bank;
+                        if (prevBank != bank) {
+                            ret = __osPfsRWInode(pfs, &oldInode, 0, bank);
+                            prevBank = bank;
                         }
 
                         if (ret != 0 && ret != 3) {
@@ -144,69 +131,69 @@ s32 func_80052B40(OSPfs* pfs) {
                         }
                     }
 
-                    if ((diff = corrupted(pfs, page, &cache) - expected) != 0) {
+                    if ((diff = pfsCountInodePageCopies(pfs, page, &inodeCache) - expected) != 0) {
                         break;
                     }
 
                     expected = 1;
-                    page = tmp_inode.inode_page[page.inode_t.page];
+                    page = oldInode.inode_page[page.inode_t.page];
                 }
             }
 
             if (diff != 0 || page.ipage != 1) {
                 /* chain is broken: wipe the directory entry and write it back */
-                bzero(&tmp_dir, sizeof(__OSDir));
+                bzero(&dirEntry, sizeof(__OSDir));
 
                 if (pfs->activebank != 0) {
                     ret = __osPfsSelectBank(pfs, 0);
                     if (ret != 0) return ret;
                 }
-                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir, 0);
+                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + dirIdx, (u8*)&dirEntry, 0);
                 if (ret != 0) return ret;
-                fixed++;
+                fixedCount++;
             }
         }
     }
 
-    for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+    for (dirIdx = 0; dirIdx < pfs->dir_size; dirIdx++) {
+        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + dirIdx, (u8*)&dirEntry);
         if (ret != 0) return ret;
 
-        if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0 &&
-            tmp_dir.start_page.ipage >= (u16)pfs->inode_start_page) {
-            file_next_node[idx].ipage = tmp_dir.start_page.ipage;
+        if (dirEntry.company_code != 0 && dirEntry.game_code != 0 &&
+            dirEntry.start_page.ipage >= (u16)pfs->inode_start_page) {
+            nextPage[dirIdx].ipage = dirEntry.start_page.ipage;
         } else {
-            file_next_node[idx].ipage = 0;
+            nextPage[dirIdx].ipage = 0;
         }
     }
 
     for (bank = 0; bank < pfs->banks; bank++) {
-        ret = __osPfsRWInode(pfs, &tmp_inode, 0, bank);
+        ret = __osPfsRWInode(pfs, &oldInode, 0, bank);
         if (ret != 0 && ret != 3) {
             return ret;
         }
 
-        keep = (bank > 0) ? 1 : pfs->inode_start_page;
+        keepCount = (bank > 0) ? 1 : pfs->inode_start_page;
 
-        for (idx = 0; idx < keep; idx++) {
-            checked_inode.inode_page[idx].ipage = tmp_inode.inode_page[idx].ipage;
+        for (dirIdx = 0; dirIdx < keepCount; dirIdx++) {
+            newInode.inode_page[dirIdx].ipage = oldInode.inode_page[dirIdx].ipage;
         }
-        for (; idx < 128; idx++) {
-            checked_inode.inode_page[idx].ipage = 3;
+        for (; dirIdx < 128; dirIdx++) {
+            newInode.inode_page[dirIdx].ipage = 3;
         }
 
-        for (idx = 0; idx < pfs->dir_size; idx++) {
-            while (file_next_node[idx].inode_t.bank == bank &&
-                   file_next_node[idx].ipage >= (u16)pfs->inode_start_page) {
-                u8 pg = file_next_node[idx].inode_t.page;
-                file_next_node[idx] = checked_inode.inode_page[pg] = tmp_inode.inode_page[pg];
+        for (dirIdx = 0; dirIdx < pfs->dir_size; dirIdx++) {
+            while (nextPage[dirIdx].inode_t.bank == bank &&
+                   nextPage[dirIdx].ipage >= (u16)pfs->inode_start_page) {
+                u8 pageNo = nextPage[dirIdx].inode_t.page;
+                nextPage[dirIdx] = newInode.inode_page[pageNo] = oldInode.inode_page[pageNo];
             }
         }
-        ret = __osPfsRWInode(pfs, &checked_inode, 1, bank);
+        ret = __osPfsRWInode(pfs, &newInode, 1, bank);
         if (ret != 0) return ret;
     }
 
-    if (fixed) {
+    if (fixedCount) {
         pfs->status |= 0x2;
     } else {
         pfs->status &= ~0x2;
@@ -214,4 +201,3 @@ s32 func_80052B40(OSPfs* pfs) {
 
     return 0;
 }
-

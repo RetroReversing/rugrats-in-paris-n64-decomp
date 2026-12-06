@@ -1,58 +1,58 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_8011F7D8;
-extern s32 D_8011F7DC;
+extern s32 gMenuStateBlock;
+extern s32 gSpriteSequenceFlags;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
 extern s32 D_8011F7F0;
-extern s16 D_8011F7F4;
-extern s16 D_8011F7F6;
+extern s16 gSelectedSfxSlot;
+extern s16 gMenuChoice;
 extern s16 D_8011F7F8;
 extern s16 D_8011F7FA;
 extern s8 D_8011F810;
-extern s8 D_8011F811;
-extern s8 D_8011F812;
-extern s8 D_8011F813;
-extern s8 D_8011F814;
-extern s8 D_8011F815;
-extern s8 D_8011F816;
-extern u8 D_8011F817;
-extern s8 D_8011F818;
-extern char D_8011F819[];
-extern s8 D_8011F938;
+extern s8 gSpriteValueSource;
+extern s8 gMenuRowCountA;
+extern s8 gMenuRowCountB;
+extern s8 gSfxNameIndex;
+extern s8 gSfxTestNumber;
+extern s8 gSfxLabelIndex;
+extern u8 gMenuActiveSlots;
+extern s8 gNumPlayers;
+extern char gPickupTimers[];
+extern s8 gSelectedListEntry;
 extern s8 gSfxVariant;
 
+/* Resets the menu and player state globals to their defaults, and clears the pickup timer table. */
 void func_80002FB4(void) {
-    s32 var_a0;
+    s32 i;
 
-    if (!(D_8011F7DC & 0x80)) {
-        D_8011F7D8 = 0x36;
+    if (!(gSpriteSequenceFlags & 0x80)) {
+        gMenuStateBlock = 0x36;
         D_8011F810 = 0x5F;
-        D_8011F811 = 0x2A;
-        D_8011F812 = 7;
-        D_8011F813 = 3;
-        D_8011F817 = 2;
+        gSpriteValueSource = 0x2A;
+        gMenuRowCountA = 7;
+        gMenuRowCountB = 3;
+        gMenuActiveSlots = 2;
     }
-    var_a0 = 0;
-    D_8011F7F4 = 4;
+    i = 0;
+    gSelectedSfxSlot = 4;
     D_8011F7F0 = 0x1FFF;
-    D_8011F818 = 1;
-    D_8011F814 = 0;
-    D_8011F815 = 0;
-    D_8011F816 = 0;
+    gNumPlayers = 1;
+    gSfxNameIndex = 0;
+    gSfxTestNumber = 0;
+    gSfxLabelIndex = 0;
     gSfxVariant = 0;
     D_8011F7E0 = 0;
     D_8011F7E4 = 0;
     D_8011F7EC = 0;
-    D_8011F7F6 = 0;
+    gMenuChoice = 0;
     D_8011F7F8 = 0;
-    D_8011F938 = 0;
-    D_8011F7FA = 0x1C - D_8011F817;
+    gSelectedListEntry = 0;
+    D_8011F7FA = 0x1C - gMenuActiveSlots;
     do {
-        *(D_8011F819 + (var_a0 & 0xFFFF)) = 0;
-        var_a0 += 1;
-    } while ((u32) (var_a0 & 0xFFFF) < 0x11EU);
+        *(gPickupTimers + (i & 0xFFFF)) = 0;
+        i += 1;
+    } while ((u32) (i & 0xFFFF) < 0x11EU);
 }
 

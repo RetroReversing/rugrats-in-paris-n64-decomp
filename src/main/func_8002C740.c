@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F8F0(s32, s32, s32, void *);       /* extern */
-M2C_UNK func_8002FA64(s32, void *, s32, void *);    /* extern */
-extern s32 D_800606C8;
+M2C_UNK transformVtxByMatrix(s32, s32, s32, void *);       /* extern */
+M2C_UNK transformMeshVerticesS16(s32, void *, s32, void *);    /* extern */
+extern s32 gDlCurrentSlot;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -46,8 +46,8 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gSPSetOtherMode
 #define gSPSetOtherMode(pkt, cmd, sft, len, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(cmd, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8)); _g->words.w1 = (unsigned int)(data); }
 #endif
-extern Gfx *D_8011B8EC;
-extern u8 D_8011BD38;
+extern Gfx *gDlWritePtr;
+extern u8 gBackdropEnabled;
 
 typedef struct {
     char pad0[0x2C];
@@ -90,41 +90,41 @@ typedef struct {
     s32 m14;
 } Rec_func_8002C740_temp_v1;
 
-void func_8002C740(void *arg0, void *arg1, void *arg2) {
-    s32 temp_a2;
-    s32 var_a1;
+/* Emits display-list commands for a model part when drawing is enabled: swaps in a child part whose distance threshold matches, calls its material and draw lists, and overrides the primitive colour when the model sets one. */ /* Emits display-list commands for a model part when drawing is enabled: picks the closest LOD child, calls its material and draw lists, and overrides the primitive colour when the model sets one. */ void func_8002C740(void *ctx, void *model, void *part) {
+    s32 dlAddr;
+    s32 childIndex;
     void *temp_a0;
-    void *temp_t0;
+    void *child;
     void *temp_v1;
-    void *var_s1;
+    void *drawPart;
 
-    var_s1 = arg2;
-    temp_a2 = M2C_FIELD(((D_800606C8 * 4) + arg0), s32 *, 0x5C);
-    if ((D_8011BD38 != 0) && ((M2C_FIELD(var_s1, s32 *, 0x44)) != 0)) {
-        if (M2C_FIELD(arg1, s32 *, 0) & 0xF00000) {
-            for (var_a1 = 0; var_a1 <= 0; var_a1++) {
-                temp_t0 = ((void **)((s8 *)arg1 + 0x40))[var_a1];
-                if ((temp_t0 != NULL) && (M2C_FIELD(arg1, s32 *, 0) & (0x100000 << var_a1)) && ((M2C_FIELD(arg0, f32 *, 0x10)) <= ((f32 *)((s8 *)arg1 + 0x44))[var_a1])) {
-                    var_s1 = temp_t0;
+    drawPart = part;
+    dlAddr = M2C_FIELD(((gDlCurrentSlot * 4) + ctx), s32 *, 0x5C);
+    if ((gBackdropEnabled != 0) && ((M2C_FIELD(drawPart, s32 *, 0x44)) != 0)) {
+        if (M2C_FIELD(model, s32 *, 0) & 0xF00000) {
+            for (childIndex = 0; childIndex <= 0; childIndex++) {
+                child = ((void **)((s8 *)model + 0x40))[childIndex];
+                if ((child != NULL) && (M2C_FIELD(model, s32 *, 0) & (0x100000 << childIndex)) && ((M2C_FIELD(ctx, f32 *, 0x10)) <= ((f32 *)((s8 *)model + 0x44))[childIndex])) {
+                    drawPart = child;
                 }
             }
         }
-        gRawWords(D_8011B8EC++, 0xDB06000C, temp_a2 - 0x80000000);
-        if (M2C_FIELD(arg1, s32 *, 0) & 0x10000000) {
-            func_8002FA64(M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 0x2C), s32 *, 0x10), var_s1, temp_a2, arg0 + 0x18);
+        gRawWords(gDlWritePtr++, 0xDB06000C, dlAddr - 0x80000000);
+        if (M2C_FIELD(model, s32 *, 0) & 0x10000000) {
+            transformMeshVerticesS16(M2C_FIELD(M2C_FIELD(model, M2C_UNK **, 0x2C), s32 *, 0x10), drawPart, dlAddr, ctx + 0x18);
         } else {
-            func_8002F8F0((M2C_FIELD(var_s1, s32 *, 0x2C)), (M2C_FIELD(var_s1, s32 *, 0x38)), temp_a2, arg0 + 0x18);
+            transformVtxByMatrix((M2C_FIELD(drawPart, s32 *, 0x2C)), (M2C_FIELD(drawPart, s32 *, 0x38)), dlAddr, ctx + 0x18);
         }
-        if ((M2C_FIELD(arg1, s32 *, 0) & 0x04000000) && ((M2C_FIELD(arg1, u16 *, 0x3A) != 0xFFFF) || ((M2C_FIELD(arg1, s32 *, 0x3C) & 0xFFFF0000) != 0xFFFF0000))) {
-            gDPPipeSync(D_8011B8EC++);
-            gSPSetOtherMode(D_8011B8EC++, 0xe3, 20, 2, 0x100000);
-            gDPSetPrimColor(D_8011B8EC++, 0xff, 0xff, M2C_FIELD(arg1, u8 *, 0x3A), M2C_FIELD(arg1, u8 *, 0x3B), M2C_FIELD(arg1, u8 *, 0x3C), M2C_FIELD(arg1, u8 *, 0x3D));
-            gSPDisplayList(D_8011B8EC++, (M2C_FIELD(var_s1, s32 *, 0x48)) - 0x80000000);
+        if ((M2C_FIELD(model, s32 *, 0) & 0x04000000) && ((M2C_FIELD(model, u16 *, 0x3A) != 0xFFFF) || ((M2C_FIELD(model, s32 *, 0x3C) & 0xFFFF0000) != 0xFFFF0000))) {
+            gDPPipeSync(gDlWritePtr++);
+            gSPSetOtherMode(gDlWritePtr++, 0xe3, 20, 2, 0x100000);
+            gDPSetPrimColor(gDlWritePtr++, 0xff, 0xff, M2C_FIELD(model, u8 *, 0x3A), M2C_FIELD(model, u8 *, 0x3B), M2C_FIELD(model, u8 *, 0x3C), M2C_FIELD(model, u8 *, 0x3D));
+            gSPDisplayList(gDlWritePtr++, (M2C_FIELD(drawPart, s32 *, 0x48)) - 0x80000000);
             return;
         }
-        gDPPipeSync(D_8011B8EC++);
-        gSPSetOtherMode(D_8011B8EC++, 0xe3, 20, 2, 0);
-        gSPDisplayList(D_8011B8EC++, (M2C_FIELD(var_s1, s32 *, 0x44)) - 0x80000000);
+        gDPPipeSync(gDlWritePtr++);
+        gSPSetOtherMode(gDlWritePtr++, 0xe3, 20, 2, 0);
+        gSPDisplayList(gDlWritePtr++, (M2C_FIELD(drawPart, s32 *, 0x44)) - 0x80000000);
     }
 }
 

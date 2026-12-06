@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025A34(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK func_80026100;
+M2C_UNK pushUpdateHandler(M2C_UNK, M2C_UNK *);          /* extern */
+extern M2C_UNK callUpdateCallback;
 
-void func_800260A0(s32 arg0) {
-    if (arg0 & 1) {
-        func_80025A34(1, &func_80026100);
+/* Registers callUpdateCallback as an update handler (kind 1) when bit 0 of flags is set. */ void func_800260A0(s32 flags) {
+    if (flags & 1) {
+        pushUpdateHandler(1, &callUpdateCallback);
     }
 }

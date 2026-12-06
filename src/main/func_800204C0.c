@@ -1,19 +1,22 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-extern u32 D_800C0120;
-extern u32 D_800C0124;
+extern u32 gRandomWord0;
+extern u32 gRandomWord1;
+
+/* Advances the 64-bit random state (gRandomWord0 and gRandomWord1) by one step and returns the new low word. */
 s32 func_800204C0(void) {
-    u32 a, b, r, t, x;
-    u32 *p;
-    a = D_800C0120;
-    p = &D_800C0124;
-    b = *p;
-    t = (a >> 16) | (b << 16);
-    a <<= 16;
-    *p = t;
-    t = (((b >> 3) ^ b) >> 4 & 0xFFFF);
-    b = t | a;
-    D_800C0120 = b;
-    return b;
+    u32 word0, word1, mixed;
+    u32 *word1Ptr;
+
+    word0 = gRandomWord0;
+    word1Ptr = &gRandomWord1;
+    word1 = *word1Ptr;
+    mixed = (word0 >> 16) | (word1 << 16);
+    word0 <<= 16;
+    *word1Ptr = mixed;
+    mixed = (((word1 >> 3) ^ word1) >> 4 & 0xFFFF);
+    word1 = mixed | word0;
+    gRandomWord0 = word1;
+    return word1;
 }
 

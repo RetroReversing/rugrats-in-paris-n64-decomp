@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A6000 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80285A68 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -56,9 +56,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_801172B8;
+extern M2C_UNK gWorkerLockAltQueue;
 
-void func_8004AC90(void) {
-    osSendMesg(&D_801172B8, 0, 0);
+/* Posts one message to gWorkerLockAltQueue to release a waiting worker. */ void func_8004AC90(void) {
+    osSendMesg(&gWorkerLockAltQueue, 0, 0);
 }
 

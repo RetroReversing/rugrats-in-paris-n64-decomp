@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-float func_8004B770(float);
-float func_8004C250(float);
+float sinRad(float);
+float cosRad(float);
 
 typedef struct {
     f32 x, y, z;
@@ -34,31 +34,34 @@ typedef struct {
     f32 rot;
 } Obj;
 
-void func_800012D0(Cam *arg0, Obj *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8) {
-    f32 ang, s, c;
+/* Orbit camera: the eye circles the followed object at radius and eyeHeight, and both eye and target track its position. */
+void func_800012D0(Cam *cam, Obj *followObj, f32 radius, f32 angleOffset, f32 eyeHeight, f32 unk50, f32 targetHeight, f32 unk58, f32 unk5C) {
+    f32 orbitAngle, zStep, xStep;
 
-    arg0->m0 = 0;
-    arg0->m4->b.x = arg1->pos.x;
-    arg0->m4->b.y = arg1->pos.y + arg6;
-    arg0->m4->b.z = arg1->pos.z;
-    arg0->m14.x = arg1->pos.x;
-    arg0->m14.y = arg1->pos.y + arg6;
-    arg0->m14.z = arg1->pos.z;
-    arg0->m44 = arg3;
-    arg0->m48 = arg2;
-    arg0->m4C = arg4;
-    arg0->m50 = arg5;
-    arg0->m54 = arg6;
-    arg0->m58 = arg7;
-    arg0->m5C = arg8;
-    ang = arg1->rot + arg0->m44;
-    s = func_8004B770(ang);
-    c = func_8004C250(ang);
-    arg0->m4->a.z = arg2 * s + arg1->pos.z;
-    arg0->m4->a.y = arg1->pos.y + arg4;
-    arg0->m4->a.x = arg2 * c + arg1->pos.x;
-    arg0->m8.z = arg2 * s + arg1->pos.z;
-    arg0->m8.y = arg1->pos.y + arg4;
-    arg0->m8.x = arg2 * c + arg1->pos.x;
+    cam->m0 = 0;
+    cam->m4->b.x = followObj->pos.x;
+    cam->m4->b.y = followObj->pos.y + targetHeight;
+    cam->m4->b.z = followObj->pos.z;
+    cam->m14.x = followObj->pos.x;
+    cam->m14.y = followObj->pos.y + targetHeight;
+    cam->m14.z = followObj->pos.z;
+    cam->m44 = angleOffset;
+    cam->m48 = radius;
+    cam->m4C = eyeHeight;
+    cam->m50 = unk50;
+    cam->m54 = targetHeight;
+    cam->m58 = unk58;
+    cam->m5C = unk5C;
+
+    orbitAngle = followObj->rot + cam->m44;
+    zStep = sinRad(orbitAngle);
+    xStep = cosRad(orbitAngle);
+
+    cam->m4->a.z = radius * zStep + followObj->pos.z;
+    cam->m4->a.y = followObj->pos.y + eyeHeight;
+    cam->m4->a.x = radius * xStep + followObj->pos.x;
+    cam->m8.z = radius * zStep + followObj->pos.z;
+    cam->m8.y = followObj->pos.y + eyeHeight;
+    cam->m8.x = radius * xStep + followObj->pos.x;
 }
 

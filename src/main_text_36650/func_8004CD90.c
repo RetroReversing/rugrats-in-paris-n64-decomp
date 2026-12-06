@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8009E1E0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802859A8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -68,13 +68,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_80061700;
-extern M2C_UNK D_80084250;
-extern M2C_UNK D_8011FD68;
+extern s32 gSiAccessLockInited;
+extern M2C_UNK gSiAccessLockMsgBuf;
+extern M2C_UNK gSiAccessLockQueue;
 
-void func_8004CD90(void) {
-    D_80061700 = 1;
-    osCreateMesgQueue(&D_8011FD68, &D_80084250, 1);
-    osSendMesg(&D_8011FD68, 0, 0);
+/* Sets up the serial-interface access lock: creates its one-slot message queue and posts the initial token so the first acquire succeeds. */ void func_8004CD90(void) {
+    gSiAccessLockInited = 1;
+    osCreateMesgQueue(&gSiAccessLockQueue, &gSiAccessLockMsgBuf, 1);
+    osSendMesg(&gSiAccessLockQueue, 0, 0);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A8290 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802855E8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -23,17 +23,17 @@
 /* identical to func_80016660 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800709B0 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osResetGlobalIntMask in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_8004A400();
+s32 __osDisableInt();
 s32 __osRestoreInt(s32);
-extern s32 D_80061880;
+extern s32 __osGlobalIntMask;
 
 /* Clears the given interrupt bits in the global interrupt mask (keeping bits
  * 0x401 set), with interrupts disabled while the mask is changed. */
-void func_80051D20(s32 mask) {
-    s32 saved;
+/* Clears the given interrupt bits in the global interrupt mask (keeping bits 0x401 set), with interrupts disabled while it changes. */ void func_80051D20(s32 mask) {
+    s32 savedInt;
 
-    saved = func_8004A400();
-    D_80061880 &= ~mask | 0x401;
-    __osRestoreInt(saved);
+    savedInt = __osDisableInt();
+    __osGlobalIntMask &= ~mask | 0x401;
+    __osRestoreInt(savedInt);
 }
 

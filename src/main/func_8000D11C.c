@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80021BEC(void *, s16); /* matched callee */
-void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
-s32 func_8000D11C(void) {
-    void *temp_v0;
+void setSpriteLayer(void *, s16); /* matched callee */
+void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
+/* Spawns the menu cursor sprite at (100, 100) on layer 0x101 and stores its callback pointer at offset 0x150. */ s32 func_8000D11C(void) {
+    void *cursor;
 
-    temp_v0 = func_80021F10(0xFFF, 0x1E000127, 100.0f, 100.0f, 0x25);
-    func_80021BEC(temp_v0, 0x101);
-    M2C_FIELD(temp_v0, s32 *, 0x150) = 0x80205080;
-    return (s32) temp_v0;
+    cursor = spawnSpritePos(0xFFF, 0x1E000127, 100.0f, 100.0f, 0x25);
+    setSpriteLayer(cursor, 0x101);
+    M2C_FIELD(cursor, s32 *, 0x150) = 0x80205080;
+    return (s32) cursor;
 }
 

@@ -18,50 +18,50 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026CFC(void **, s32, s32); /* matched callee */
-M2C_UNK func_80026CA8(s32, s32);                    /* extern */
-M2C_UNK func_80027CF0(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80066384;
-extern void *D_800C00E0;
-extern void *D_8011BE30;
+s32 heapPoolPop(void **, s32, s32); /* matched callee */
+M2C_UNK linkNodeRun(s32, s32);                    /* extern */
+M2C_UNK reportFatalDebugMessage(M2C_UNK *);                   /* extern */
+extern M2C_UNK gOutOfMemoryMsg;
+extern void *gFreeHeapRegions;
+extern void *gHeapRegions;
 
-s32 func_8002675C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
+/* Takes a region node from the free list, pushes it onto the active heap-region stack, and carves its table and pool out of the given block. */ s32 func_8002675C(s32 poolBase, s32 poolSize, s32 arg2, s32 arg3, s32 entryCount, u16 flags16) {
     
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1_2;
-    void *temp_s0;
-    void *temp_v1;
+    s32 entryBytes;
+    s32 tableStart;
+    s32 alignedStart;
+    void *region;
+    void *nextFree;
 
-    if (D_800C00E0 == NULL) {
-        func_80027CF0(&D_80066384);
+    if (gFreeHeapRegions == NULL) {
+        reportFatalDebugMessage(&gOutOfMemoryMsg);
 for (;;)
 {
         continue;
 break;
 }
     }
-    temp_s0 = D_800C00E0;
-    temp_v1 = M2C_FIELD(temp_s0, M2C_UNK **, 0);
-    M2C_FIELD(temp_s0, M2C_UNK **, 0) = (void *) D_8011BE30;
-    D_8011BE30 = temp_s0;
-    M2C_FIELD(temp_s0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(temp_s0, u16 *, 0x28) = arg5;
-    M2C_FIELD(temp_s0, s32 *, 0x24) = arg3;
-    M2C_FIELD(temp_s0, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_s0, s32 *, 4) = arg0;
-    D_800C00E0 = temp_v1;
-    func_80026CA8(arg0, arg4);
-    temp_v0 = arg4 * 0xC;
-    arg1 -= temp_v0;
-    temp_v0_2 = arg0 + temp_v0;
-    temp_v1_2 = (temp_v0_2 + 7) & ~7;
-    arg1 -= temp_v1_2 - temp_v0_2;
-    M2C_FIELD(temp_s0, s32 *, 0x14) = temp_v1_2;
-    arg1 &= ~7;
-    M2C_FIELD(temp_s0, s32 *, 0x18) = arg1;
-    M2C_FIELD(temp_s0, s32 *, 8) = func_80026CFC(temp_s0 + 4, M2C_FIELD(temp_s0, s32 *, 0x14), arg1);
-    return M2C_FIELD(temp_s0, s32 *, 0x20);
+    region = gFreeHeapRegions;
+    nextFree = M2C_FIELD(region, M2C_UNK **, 0);
+    M2C_FIELD(region, M2C_UNK **, 0) = (void *) gHeapRegions;
+    gHeapRegions = region;
+    M2C_FIELD(region, s32 *, 0x1C) = arg2;
+    M2C_FIELD(region, u16 *, 0x28) = flags16;
+    M2C_FIELD(region, s32 *, 0x24) = arg3;
+    M2C_FIELD(region, s32 *, 0xC) = 0;
+    M2C_FIELD(region, s32 *, 0x10) = 0;
+    M2C_FIELD(region, s32 *, 4) = poolBase;
+    gFreeHeapRegions = nextFree;
+    linkNodeRun(poolBase, entryCount);
+    entryBytes = entryCount * 0xC;
+    poolSize -= entryBytes;
+    tableStart = poolBase + entryBytes;
+    alignedStart = (tableStart + 7) & ~7;
+    poolSize -= alignedStart - tableStart;
+    M2C_FIELD(region, s32 *, 0x14) = alignedStart;
+    poolSize &= ~7;
+    M2C_FIELD(region, s32 *, 0x18) = poolSize;
+    M2C_FIELD(region, s32 *, 8) = heapPoolPop(region + 4, M2C_FIELD(region, s32 *, 0x14), poolSize);
+    return M2C_FIELD(region, s32 *, 0x20);
 }
 

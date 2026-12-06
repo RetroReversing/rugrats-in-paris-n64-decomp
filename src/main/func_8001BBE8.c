@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800289E8(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800C0600;
+M2C_UNK pfsGetFileStates(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK gMemCardPfs;
 
-s32 func_8001BBE8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    func_800289E8(&D_800C0600, arg0, arg1, arg2);
+/* Asks the memory card (gMemCardPfs) for the file states starting at startIndex; the result is not used. */ s32 func_8001BBE8(s32 startIndex, M2C_UNK pageState, M2C_UNK fileTable) {
+    pfsGetFileStates(&gMemCardPfs, startIndex, pageState, fileTable);
     return 0;
 }
 

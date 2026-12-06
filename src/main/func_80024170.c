@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8002454C (matched), with its names changed by decompdecomp */
+/* identical to triangleSignedAreaXYAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80024170(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft2;
-    f32 temp_ft3;
-    f32 temp;
-    f32 temp2;
-    f32 temp3;
+/* Returns twice the signed area of triangle pointA, pointB, pointC projected onto the XY plane. */ f32 func_80024170(void *pointA, void *pointB, void *pointC) {
+    f32 aX;
+    f32 aY;
+    f32 acX;
+    f32 bX;
+    f32 abY;
 
-    temp2 = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft2 = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft3 = M2C_FIELD(arg0, f32 *, 4);
-    temp = M2C_FIELD(arg2, f32 *, 0) - temp_ft2;
-    temp3 = M2C_FIELD(arg1, f32 *, 4) - temp_ft3;
-    return ((temp2 - temp_ft2) * (M2C_FIELD(arg2, f32 *, 4) - temp_ft3)) - (temp3 * temp);
+    bX = M2C_FIELD(pointB, f32 *, 0);
+    aX = M2C_FIELD(pointA, f32 *, 0);
+    aY = M2C_FIELD(pointA, f32 *, 4);
+    acX = M2C_FIELD(pointC, f32 *, 0) - aX;
+    abY = M2C_FIELD(pointB, f32 *, 4) - aY;
+    return ((bX - aX) * (M2C_FIELD(pointC, f32 *, 4) - aY)) - (abY * acX);
 }
 

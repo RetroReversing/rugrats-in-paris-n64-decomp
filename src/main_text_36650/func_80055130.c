@@ -1,13 +1,12 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* adapted from similar verified C in format_to_buffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_8007EA70[];
 #ifdef PORT
-s32 func_80054490(char *, const char *, va_list);
+s32 formatToBuffer(char *, const char *, va_list);
 #else
-s32 func_80054490(char *, s32, s32 *);
+s32 formatToBuffer(char *, s32, s32 *);
 #endif
-/* sprintf-style formatter: writes the formatted text into dst through the shared print state, then NUL-terminates it. */
+/* sprintf-style formatter: resets the shared print state to write into dst without a limit, formats through formatToBuffer, then NUL-terminates dst. */
 void func_80055130(char *dst, const char *fmt, ...) {
     /* print state: remaining-count = -1 (unbounded), buffer start and cursor = dst */
     *(s32 *)(D_8007EA70+0x6B10)=-1;
@@ -17,14 +16,14 @@ void func_80055130(char *dst, const char *fmt, ...) {
     {
         va_list ap;
         va_start(ap, fmt);
-        dst+=func_80054490(dst,fmt,ap);
+        dst+=formatToBuffer(dst,fmt,ap);
         va_end(ap);
     }
 #else
     {
         s32 *ap;
         ap=(s32 *)__builtin_next_arg(fmt);
-        dst+=func_80054490(dst,(s32)fmt,ap);
+        dst+=formatToBuffer(dst,(s32)fmt,ap);
     }
 #endif
     *dst=0;

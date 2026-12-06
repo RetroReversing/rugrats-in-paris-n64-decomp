@@ -18,59 +18,59 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025B64(s32);                         /* extern */
-s32 func_800260D0(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002C9B8();                            /* extern */
-extern s32 D_80066DF0;
-extern s32 D_80066DF4;
-extern s32 D_80066DF8;
-extern s32 D_80066DFC;
-extern u8 D_80066E40;
-extern s32 D_800BF248;
-extern M2C_UNK func_8001CAD0;
+M2C_UNK releaseEntry(s32);                         /* extern */
+s32 queueCallbackEvent(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK disableBackdrop();                            /* extern */
+extern s32 gIrisX;
+extern s32 gIrisY;
+extern s32 gIrisWidth;
+extern s32 gIrisHeight;
+extern u8 gFadeAlpha;
+extern s32 gTransitionSpeed;
+extern M2C_UNK emitIrisScissor;
 extern M2C_UNK func_8001CBC0;
 
-void func_8001C4F4(void) {
-    s32 temp_s2;
-    s32 temp_s5;
-    s32 temp_v1;
-    s32 var_a0;
+/* Closes the screen: fades to black, then shrinks the iris window to nothing, then ends both tasks. */ void func_8001C4F4(void) {
+    s32 irisTask;
+    s32 fadeTask;
+    s32 nextHeight;
+    s32 fadeValue;
 
-    temp_s5 = func_800260D0(0x60001, &func_8001CBC0, 0);
-    D_80066DF8 = 0x140;
-    D_80066E40 = 0;
-    D_80066DF0 = 0;
-    D_80066DF4 = 0;
-    D_80066DFC = 0xF0;
+    fadeTask = queueCallbackEvent(0x60001, &func_8001CBC0, 0);
+    gIrisWidth = 0x140;
+    gFadeAlpha = 0;
+    gIrisX = 0;
+    gIrisY = 0;
+    gIrisHeight = 0xF0;
     do {
-        func_800278F8(1);
-        var_a0 = D_80066E40 + (D_800BF248 * 5);
-        if (var_a0 >= 0x100) {
-            var_a0 = 0xFF;
+        waitFrames(1);
+        fadeValue = gFadeAlpha + (gTransitionSpeed * 5);
+        if (fadeValue >= 0x100) {
+            fadeValue = 0xFF;
         }
-        D_80066E40 = (u8) var_a0;
-    } while ((var_a0 & 0xFF) != 0xFF);
-    temp_s2 = func_800260D0(0x10002, &func_8001CAD0, 0);
-    if (D_80066DFC > 0) {
+        gFadeAlpha = (u8) fadeValue;
+    } while ((fadeValue & 0xFF) != 0xFF);
+    irisTask = queueCallbackEvent(0x10002, &emitIrisScissor, 0);
+    if (gIrisHeight > 0) {
         do {
-            func_800278F8(1);
-            temp_v1 = D_80066DFC - (D_800BF248 * 2);
-            D_80066DFC = temp_v1;
-            if (temp_v1 < 0) {
-                D_80066DFC = 0;
+            waitFrames(1);
+            nextHeight = gIrisHeight - (gTransitionSpeed * 2);
+            gIrisHeight = nextHeight;
+            if (nextHeight < 0) {
+                gIrisHeight = 0;
             }
-            D_80066DF8 = (((D_80066DFC * 0x140) / 240) + 1) & ~1;
-            if (D_80066DF8 >= 0x141) {
-                D_80066DF8 = 0x140;
+            gIrisWidth = (((gIrisHeight * 0x140) / 240) + 1) & ~1;
+            if (gIrisWidth >= 0x141) {
+                gIrisWidth = 0x140;
             }
-            D_80066DF0 = (s32) ((s32) 0x140 - (s32) D_80066DF8) / 2;
-            D_80066DF4 = (s32) ((s32) 0xF0 - (s32) D_80066DFC) / 2;
-        } while (D_80066DFC > 0);
+            gIrisX = (s32) ((s32) 0x140 - (s32) gIrisWidth) / 2;
+            gIrisY = (s32) ((s32) 0xF0 - (s32) gIrisHeight) / 2;
+        } while (gIrisHeight > 0);
     }
-    func_800278F8(2);
-    func_8002C9B8();
-    func_80025B64(temp_s2);
-    func_80025B64(temp_s5);
+    waitFrames(2);
+    disableBackdrop();
+    releaseEntry(irisTask);
+    releaseEntry(fadeTask);
 }
 

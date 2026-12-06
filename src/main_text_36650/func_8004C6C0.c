@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80275D48 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800766D0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -44,7 +44,7 @@
 /* identical to osRecvMesg in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80004190 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80042170 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to transformPointByMatrix in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osRecvMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -69,26 +69,26 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80061720;
-extern u32 func_8004A400(void);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_8005194C(OSThread **);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
-/* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 func_8004C6C0(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
+/* Receives the next message from a queue; with blocking set it sleeps until one arrives, copies it to msg if given, then wakes the first blocked sender. */ /* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 func_8004C6C0(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     register u32 savedInt;
 
-    savedInt = func_8004A400();
+    savedInt = __osDisableInt();
 
     while (mq->validCount == 0) {
         if (flags == 0) {
             __osRestoreInt(savedInt);
             return -1;
         } else {
-            D_80061720->state = (1 << 3);
-            func_8005194C(&mq->mtqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->mtqueue);
         }
     }
 

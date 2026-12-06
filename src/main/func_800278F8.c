@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80027DB0(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK saveTaskContext(M2C_UNK *, s32, M2C_UNK);     /* extern */
 extern M2C_UNK D_80066E50;
-extern void *D_800BF254;
-extern void *D_80117824;
+extern void *gTaskIterPrev;
+extern void *gCurrentTask;
 
-void func_800278F8(s32 arg0) {
-    __repair_rows: { M2C_FIELD(M2C_FIELD(D_800BF254, M2C_UNK **, 4), s32 *, 0x10) = arg0; }
+/* Yields the current task by saving its context for the scheduler to resume; the argument is not used by the matched code. */ void func_800278F8(s32 arg0) {
+    __repair_rows: { M2C_FIELD(M2C_FIELD(gTaskIterPrev, M2C_UNK **, 4), s32 *, 0x10) = arg0; }
 if (0) goto __repair_rows;
-    func_80027DB0(&D_80066E50, M2C_FIELD(D_80117824, s32 *, 4), 1);
+    saveTaskContext(&D_80066E50, M2C_FIELD(gCurrentTask, s32 *, 4), 1);
 }
 

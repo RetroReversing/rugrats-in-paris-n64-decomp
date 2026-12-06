@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D2D4(void *); /* matched callee */
-extern M2C_UNK D_8005D1AC;
+void menuSetRoot(void *); /* matched callee */
+extern M2C_UNK gRootMenu;
 
-void func_800125A4(void) {
-    func_8000D2D4(&D_8005D1AC);
+/* Makes the root menu the current menu. */ void func_800125A4(void) {
+    menuSetRoot(&gRootMenu);
 }

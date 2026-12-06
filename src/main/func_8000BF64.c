@@ -18,74 +18,74 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80002C5C();
-s32 func_800277D0();
+void queueMainMenu();
+s32 createEffectTask();
 extern u8 D_8005C16C[];
 extern s16 D_80085658[];
-extern s16 D_800BE8C0;
+extern s16 gPlayerIndex;
 extern s32 D_800C00E8;
 extern s32 D_800C0C80;
-extern s16 D_8011B8DA;
-extern u16 D_8011F7F6;
-extern u8 D_8011F818;
+extern s16 gMenuSlot;
+extern u16 gMenuChoice;
+extern u8 gNumPlayers;
 extern u8 gSfxVariant;
 extern s8 D_8011F93A;
 extern s32 func_80001F34;
 
-extern u16 D_800C0740[][4];
+extern u16 gMenuChoices[][4];
 
-void func_8000BF64(void) {
+/* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ /* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ void func_8000BF64(void) {
     s32 *__base_D_800C0C80;
-    s16 temp_v1_2;
-    s32 *temp_a0_2;
-    s32 *var_a1;
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 temp_v1_3;
-    s32 var_a2;
-    s32 temp_v1;
-    u8 temp_a0;
+    s16 nextPlayer;
+    s32 *slotCounter;
+    s32 *src;
+    s32 *dst;
+    s32 value;
+    s32 slotCount;
+    s32 i;
+    s32 storedSfxVariant;
+    u8 prevSfxVariant;
 
-    temp_a0 = gSfxVariant;
+    prevSfxVariant = gSfxVariant;
 {
 s8 *held_D_8011F93A = &D_8011F93A;
-temp_v1 = (*held_D_8011F93A);
-    (*held_D_8011F93A) = (s8) temp_a0;
+storedSfxVariant = (*held_D_8011F93A);
+    (*held_D_8011F93A) = (s8) prevSfxVariant;
 }
-    gSfxVariant = (u8) temp_v1;
-    if (temp_v1 == -1) {
-        gSfxVariant = temp_a0;
-        if (D_8011B8DA >= 0) {
-            var_a2 = 0;
-            if ((u32) (temp_a0 - 0x14) < 9U) {
-                var_a1 = &D_800C00E8;
+    gSfxVariant = (u8) storedSfxVariant;
+    if (storedSfxVariant == -1) {
+        gSfxVariant = prevSfxVariant;
+        if (gMenuSlot >= 0) {
+            i = 0;
+            if ((u32) (prevSfxVariant - 0x14) < 9U) {
+                src = &D_800C00E8;
                 __base_D_800C0C80 = &D_800C0C80;
-                var_v1 = (void *) (((D_800BE8C0 * 0x24)) + (s32) __base_D_800C0C80);
+                dst = (void *) (((gPlayerIndex * 0x24)) + (s32) __base_D_800C0C80);
                 do {
-                    temp_v0 = *var_a1;
-                    var_a1 += 1;
-                    var_a2 += 1;
-                    *var_v1 = temp_v0;
-                    var_v1 += 1;
-                } while (var_a2 < 9);
+                    value = *src;
+                    src += 1;
+                    i += 1;
+                    *dst = value;
+                    dst += 1;
+                } while (i < 9);
             }
-            D_800C0740[D_8011B8DA][D_800BE8C0] = D_8011F7F6;
-            temp_v1_2 = D_800BE8C0 + 1;
-            D_800BE8C0 = temp_v1_2;
-            if (temp_v1_2 >= (s32) D_8011F818) {
-                temp_a0_2 = (D_80085658[D_8011B8DA] * 4) + D_8005C16C;
-                temp_v1_3 = *temp_a0_2;
-                D_800BE8C0 = 0;
-                if ((u32) (temp_v1_3 - 0x14) < 8U) {
-                    *temp_a0_2 = temp_v1_3 + 1;
+            gMenuChoices[gMenuSlot][gPlayerIndex] = gMenuChoice;
+            nextPlayer = gPlayerIndex + 1;
+            gPlayerIndex = nextPlayer;
+            if (nextPlayer >= (s32) gNumPlayers) {
+                slotCounter = (D_80085658[gMenuSlot] * 4) + D_8005C16C;
+                slotCount = *slotCounter;
+                gPlayerIndex = 0;
+                if ((u32) (slotCount - 0x14) < 8U) {
+                    *slotCounter = slotCount + 1;
                 } else {
-                    D_8011B8DA += 1;
+                    gMenuSlot += 1;
                 }
             }
         }
-        func_80002C5C();
+        queueMainMenu();
         return;
     }
-    func_800277D0(&func_80001F34, 0, 0, 0xFF, 0x800, 0x80, 1);
+    createEffectTask(&func_80001F34, 0, 0, 0xFF, 0x800, 0x80, 1);
 }
 

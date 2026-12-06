@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,21 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 *D_8011BE2C;
+extern s32 *gEntryPool;
 
-void func_80028224(s32 arg0) {
+/* Zeroes the first word of each of the first count entries in gEntryPool (entries are 0x14 bytes). */ void func_80028224(s32 count) {
     u8 __repair_frame[8];
-    char *var_a1;
-    s32 var_v1;
+    char *entry;
+    s32 i;
 
-    do { var_v1 = 0; } while (0);
-    if (arg0 > 0) {
-        var_a1 = D_8011BE2C;
+    do { i = 0; } while (0);
+    if (count > 0) {
+        entry = gEntryPool;
         do {
-            *(s32 *)var_a1 = 0;
-            var_v1 += 1;
-            var_a1 += 0x14;
-        } while (var_v1 < arg0);
+            *(s32 *)entry = 0;
+            i += 1;
+            entry += 0x14;
+        } while (i < count);
     }
 }
 

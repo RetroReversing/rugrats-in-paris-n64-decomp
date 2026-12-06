@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80235AE8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033088 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003BA70(s32, s32, s32, M2C_UNK, s32); /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK setChannelRamp(s32, s32, s32, M2C_UNK, s32); /* extern */
+extern u8 gAudioReady;
 
-void func_80049E08(s32 arg0, s32 arg1, s32 arg2) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        func_8003BA70(arg0 & 0xFF, arg1 & 0xFFFF, arg2 & 0xFF, 0, 0);
-        func_8003900C();
+/* Sets a volume ramp on the audio channels under the worker lock, skipping the call if audio is not ready. */ void func_80049E08(s32 targetLevel, s32 duration, s32 stateSelector) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        setChannelRamp(targetLevel & 0xFF, duration & 0xFFFF, stateSelector & 0xFF, 0, 0);
+        workerLockRelease();
     }
 }

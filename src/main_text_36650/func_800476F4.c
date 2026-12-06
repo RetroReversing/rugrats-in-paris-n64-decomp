@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80245134 in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* identical to startVoiceParamRamp in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -21,78 +21,78 @@ typedef struct
   u8 b6;
   u8 b7;
 } NoteA804;
-void func_80042698(s32 *);
-void func_800426A8(s32 *, VoiceA804 *);
-s32 func_80042708(s32);
-u8 *func_8004535C(u16);
-s32 func_800476F4(VoiceA804 *voice, NoteA804 *note, s32 startValue)
+void shiftSampleLength8(s32 *);
+void scaleSampleLengthByRate(s32 *, VoiceA804 *);
+s32 sampleLengthToTicks(s32);
+u8 *lookupVoiceCurve(u16);
+/* Starts a ramp of a voice parameter from startValue toward a target level (mapped through a curve table when the note selects one), spread over the note's tick count. */ s32 func_800476F4(VoiceA804 *voice, NoteA804 *note, s32 startValue)
 {
-  s32 ticks;
-  u32 scaled;
-  u32 target;
-  u8 *curve;
-  u32 index;
-  u32 w;
-  u32 frac;
+  s32 rampTicks;
+  u32 level;
+  u32 rampTarget;
+  u8 *curveData;
+  u32 curveIndex;
+  u32 noteWord;
+  u32 curveFrac;
   u16 curveId;
-  u8 *entry;
+  u8 *curvePoint;
   s32 unused[4];
 
   voice->fB4 = note->h4;
   if ((*(u32 *) &note->h4 >> 8) & 1)
   {
-    func_80042698(&voice->fB4);
+    shiftSampleLength8(&voice->fB4);
   }
   else
   {
-    func_800426A8(&voice->fB4, voice);
+    scaleSampleLengthByRate(&voice->fB4, voice);
   }
-  ticks = func_80042708(voice->fB4);
-  if (ticks == 0)
+  rampTicks = sampleLengthToTicks(voice->fB4);
+  if (rampTicks == 0)
   {
-    ticks = 1;
+    rampTicks = 1;
   }
-  scaled = (u32) (voice->f30 * ((u8 *) note)[2]) >> 7;
+  level = (u32) (voice->f30 * ((u8 *) note)[2]) >> 7;
   {
     u32 hi = ((u8 *) note)[1];
     hi <<= 16;
-    scaled += hi;
+    level += hi;
   }
-  w = note->w0;
-  if (scaled > 0x7F0000)
+  noteWord = note->w0;
+  if (level > 0x7F0000)
   {
-    scaled = 0x7F0000;
+    level = 0x7F0000;
   }
   curveId = note->b7;
-  curveId |= (w >> 24) << 8;
-  target = scaled;
+  curveId |= (noteWord >> 24) << 8;
+  rampTarget = level;
   if (curveId != 0)
   {
-    curve = func_8004535C(curveId);
-    if (curve != NULL)
+    curveData = lookupVoiceCurve(curveId);
+    if (curveData != NULL)
     {
-      index = scaled >> 16;
-      frac = scaled & 0xFFFF;
-      if (index < 0x7F)
+      curveIndex = level >> 16;
+      curveFrac = level & 0xFFFF;
+      if (curveIndex < 0x7F)
       {
-        entry = (u8 *) (index + (s32) curve);
+        curvePoint = (u8 *) (curveIndex + (s32) curveData);
         {
           u32 d;
-          d = (entry[1] - entry[0]) * frac;
-          target = (entry[0] << 16) + d;
+          d = (curvePoint[1] - curvePoint[0]) * curveFrac;
+          rampTarget = (curvePoint[0] << 16) + d;
         }
       }
       else
       {
-        target = curve[index] << 16;
+        rampTarget = curveData[curveIndex] << 16;
       }
     }
   }
-  scaled = target;
-  voice->f88 = scaled;
+  level = rampTarget;
+  voice->f88 = level;
   voice->f30 = startValue;
   voice->f24 |= 0x20000;
-  voice->f84 = (s32) (scaled - startValue) / ticks;
+  voice->f84 = (s32) (level - startValue) / rampTicks;
   return 0;
 }
 

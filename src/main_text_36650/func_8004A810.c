@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80285228 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071960 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -108,27 +108,27 @@ typedef struct {
 /* Device manager thread: takes PI requests off the command queue. 64DD (type 2) block
    transfers run here, with retries and the access-queue handshake; everything else goes
    through the dma/edma hooks of the device manager. Replies go to each request's queue. */
-void func_8004A810(void* args) {
-    OSIoMesg* iomsg;
-    OSMesg evt;
-    OSMesg dummy;
-    s32 ret;
-    OSDevMgr* dm;
-    s32 retry_read = 0;
+/* Device manager thread: takes PI requests off the command queue, runs 64DD block transfers with retries, and forwards other DMA requests to the device hooks. */ void func_8004A810(void* devMgrArg) {
+    OSIoMesg* ioMsg;
+    OSMesg evtMsg;
+    OSMesg acsMsg;
+    s32 result;
+    OSDevMgr* devMgr;
+    s32 retryRead = 0;
 
-    dm = (OSDevMgr*)args;
-    iomsg = 0;
-    ret = 0;
+    devMgr = (OSDevMgr*)devMgrArg;
+    ioMsg = 0;
+    result = 0;
 
     while (1) {
-        osRecvMesg(dm->cmdQueue, (OSMesg)&iomsg, 1);
+        osRecvMesg(devMgr->cmdQueue, (OSMesg)&ioMsg, 1);
 
-        if (iomsg->piHandle != 0 && iomsg->piHandle->type == 2 &&
-            (iomsg->piHandle->transferInfo.cmdType == 0 ||
-             iomsg->piHandle->transferInfo.cmdType == 1)) {
+        if (ioMsg->piHandle != 0 && ioMsg->piHandle->type == 2 &&
+            (ioMsg->piHandle->transferInfo.cmdType == 0 ||
+             ioMsg->piHandle->transferInfo.cmdType == 1)) {
             __OSBlockInfo* blockInfo;
             __OSTranxInfo* info;
-            info = &iomsg->piHandle->transferInfo;
+            info = &ioMsg->piHandle->transferInfo;
             blockInfo = &info->block[info->blockNum];
             info->sectorNum = -1;
 
@@ -136,29 +136,29 @@ void func_8004A810(void* args) {
                 blockInfo->dramAddr = (void*)((u32)blockInfo->dramAddr - blockInfo->sectorSize);
             }
 
-            if (info->transferMode == 2 && iomsg->piHandle->transferInfo.cmdType == 0) {
-                retry_read = 1;
+            if (info->transferMode == 2 && ioMsg->piHandle->transferInfo.cmdType == 0) {
+                retryRead = 1;
             } else {
-                retry_read = 0;
+                retryRead = 0;
             }
 
-            osRecvMesg(dm->acsQueue, &dummy, 1);
+            osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
             __osResetGlobalIntMask(LEO_INTR_MASK);
-            __osEPiRawWriteIo(iomsg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
+            __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:
-            osRecvMesg(dm->evtQueue, &evt, 1);
-            info = &iomsg->piHandle->transferInfo;
+            osRecvMesg(devMgr->evtQueue, &evtMsg, 1);
+            info = &ioMsg->piHandle->transferInfo;
             blockInfo = &info->block[info->blockNum];
 
             if (blockInfo->errStatus == LEO_ERR_SECTOR_SKIP) {
                 u32 piStat;
-                __osEPiRawWriteIo(iomsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
-                __osEPiRawWriteIo(iomsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
-                __osEPiRawReadIo(iomsg->piHandle, LEO_STATUS_REG, &piStat);
+                __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
+                __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
+                __osEPiRawReadIo(ioMsg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
-                    __osEPiRawWriteIo(iomsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
+                    __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
                 }
 
                 blockInfo->errStatus = 4;
@@ -166,48 +166,48 @@ void func_8004A810(void* args) {
                 __osSetGlobalIntMask(LEO_INTR_MASK | 0x00000800);
             }
 
-            osSendMesg(iomsg->hdr.retQueue, iomsg, 0);
+            osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
 
-            if (retry_read == 1 && iomsg->piHandle->transferInfo.block[0].errStatus == 0) {
-                retry_read = 0;
+            if (retryRead == 1 && ioMsg->piHandle->transferInfo.block[0].errStatus == 0) {
+                retryRead = 0;
                 goto readblock1;
             }
 
-            osSendMesg(dm->acsQueue, 0, 0);
-            if (iomsg->piHandle->transferInfo.blockNum == 1) {
+            osSendMesg(devMgr->acsQueue, 0, 0);
+            if (ioMsg->piHandle->transferInfo.blockNum == 1) {
                 osYieldThread();
             }
         } else {
-            switch (iomsg->hdr.type) {
+            switch (ioMsg->hdr.type) {
                 case OS_MESG_TYPE_DMAREAD:
-                    osRecvMesg(dm->acsQueue, &dummy, 1);
-                    ret = dm->dma(0, iomsg->devAddr, iomsg->dramAddr, iomsg->size);
+                    osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                    result = devMgr->dma(0, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                     break;
                 case OS_MESG_TYPE_DMAWRITE:
-                    osRecvMesg(dm->acsQueue, &dummy, 1);
-                    ret = dm->dma(1, iomsg->devAddr, iomsg->dramAddr, iomsg->size);
+                    osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                    result = devMgr->dma(1, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                     break;
                 case OS_MESG_TYPE_EDMAREAD:
-                    osRecvMesg(dm->acsQueue, &dummy, 1);
-                    ret = dm->edma(iomsg->piHandle, 0, iomsg->devAddr, iomsg->dramAddr, iomsg->size);
+                    osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                    result = devMgr->edma(ioMsg->piHandle, 0, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                     break;
                 case OS_MESG_TYPE_EDMAWRITE:
-                    osRecvMesg(dm->acsQueue, &dummy, 1);
-                    ret = dm->edma(iomsg->piHandle, 1, iomsg->devAddr, iomsg->dramAddr, iomsg->size);
+                    osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
+                    result = devMgr->edma(ioMsg->piHandle, 1, ioMsg->devAddr, ioMsg->dramAddr, ioMsg->size);
                     break;
                 case OS_MESG_TYPE_LOOPBACK:
-                    osSendMesg(iomsg->hdr.retQueue, iomsg, 0);
-                    ret = -1;
+                    osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
+                    result = -1;
                     break;
                 default:
-                    ret = -1;
+                    result = -1;
                     break;
             }
 
-            if (ret == 0) {
-                osRecvMesg(dm->evtQueue, &evt, 1);
-                osSendMesg(iomsg->hdr.retQueue, iomsg, 0);
-                osSendMesg(dm->acsQueue, 0, 0);
+            if (result == 0) {
+                osRecvMesg(devMgr->evtQueue, &evtMsg, 1);
+                osSendMesg(ioMsg->hdr.retQueue, ioMsg, 0);
+                osSendMesg(devMgr->acsQueue, 0, 0);
             }
         }
     }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,47 +17,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK (**func_80025E84(u8))(s32);                 /* extern */
-s32 (*func_80025EB8(u8))(s32, s32);                 /* extern */
-M2C_UNK func_80025F98(s32);                         /* extern */
+M2C_UNK (**findCallbackSlot(u8))(s32);                 /* extern */
+s32 (*findUpdateHandler(u8))(s32, s32);                 /* extern */
+M2C_UNK updateNodeList(s32);                         /* extern */
 
-s32 func_80025FEC(void *arg0) {
-    M2C_UNK (**temp_v0_2)(s32);
-    s32 (*temp_v0)(s32, s32);
-    s32 temp_a0_3;
-    u8 var_s1;
-    s32 var_v1_entry;
-    u8 temp_a0;
-    u8 temp_a0_2;
-    u8 temp;
+/* Updates one node: runs its update handler, then its callback, then updates its children. Returns early if the handler returns anything other than 1. */
+s32 func_80025FEC(void *node) {
+    s32 (*handler)(s32, s32);
+    M2C_UNK (**callbackSlot)(s32);
+    u8 handlerResult;
+    u8 handlerId;
+    u8 callbackId;
+    s32 children;
 
-    temp = M2C_FIELD(arg0, u8 *, 0x18);
-    temp_a0 = temp;
-    var_s1 = 1;
-    if (temp_a0 != 0) {
-        temp_v0 = func_80025EB8(temp_a0);
-        var_v1_entry = 1 & 0xFF;
-        if (temp_v0 != NULL) {
-            do { var_s1 = temp_v0(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14)); } while (0);
-            goto block_3;
+    handlerId = M2C_FIELD(node, u8 *, 0x18);
+    handlerResult = 1;
+    if (handlerId != 0) {
+        handler = findUpdateHandler(handlerId);
+        if (handler != NULL) {
+            handlerResult = handler(M2C_FIELD(node, s32 *, 0x10), M2C_FIELD(node, s32 *, 0x14));
         }
-    } else {
-block_3:
     }
-    if (var_s1 != 1) {
+    if (handlerResult != 1) {
         return 1;
     }
-    temp_a0_2 = M2C_FIELD(arg0, u8 *, 0x19);
-    if (temp_a0_2 != 0) {
-        temp_v0_2 = func_80025E84(temp_a0_2);
-        if (temp_v0_2 != NULL) {
-            (*temp_v0_2)(M2C_FIELD(arg0, s32 *, 0x14));
+    callbackId = M2C_FIELD(node, u8 *, 0x19);
+    if (callbackId != 0) {
+        callbackSlot = findCallbackSlot(callbackId);
+        if (callbackSlot != NULL) {
+            (*callbackSlot)(M2C_FIELD(node, s32 *, 0x14));
         }
     }
-    temp_a0_3 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_a0_3 != 0) {
-        func_80025F98(temp_a0_3);
+    children = M2C_FIELD(node, s32 *, 4);
+    if (children != 0) {
+        updateNodeList(children);
     }
     return 1;
 }
-

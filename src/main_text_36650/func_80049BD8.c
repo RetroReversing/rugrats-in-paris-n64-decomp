@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80032E58 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802358B8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -15,5 +15,5 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern char D_8011F93C[];
-/* Returns the s16 entry of D_8011F93C for the slot index (low 4 bits). */ s16 func_80049BD8(s32 slot) { return *(s16 *)(D_8011F93C + ((slot & 0xF) * 2)); }
+extern char gWorkerSlotValues[];
+/* Returns the 16-bit value stored for a worker slot (index taken mod 16) in gWorkerSlotValues. */ /* Returns the s16 entry of gWorkerSlotValues for the slot index (low 4 bits). */ s16 func_80049BD8(s32 slot) { return *(s16 *)(gWorkerSlotValues + ((slot & 0xF) * 2)); }

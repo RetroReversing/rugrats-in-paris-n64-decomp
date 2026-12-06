@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D408();                            /* extern */
-extern M2C_UNK D_8005B000;
-extern void *D_80117818;
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnTintedMenuSprites();                            /* extern */
+extern M2C_UNK gMemCardMenu;
+extern void *gActiveMenu;
 
-void func_8000F598(void) {
-    s32 temp_v1;
+/* Per-frame menu check: runs the fallback when the active menu lacks flag 4; otherwise, if flag 1 is set and the check returns 0, pops back to the root menu node. */ void func_8000F598(void) {
+    s32 menuFlags;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        func_8000D408();
+    menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlags & 4)) {
+        spawnTintedMenuSprites();
         return;
     }
-    if ((temp_v1 & 1) && !(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    if ((menuFlags & 1) && !(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
 }

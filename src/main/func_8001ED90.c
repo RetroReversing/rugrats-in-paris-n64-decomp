@@ -18,41 +18,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800247C4(void *); /* matched callee */
-M2C_UNK func_8001E630();                            /* extern */
-M2C_UNK func_8001EE90(M2C_UNK);                     /* extern */
-M2C_UNK func_80020630(M2C_UNK);                     /* extern */
-M2C_UNK func_80020E50(M2C_UNK);                     /* extern */
-M2C_UNK func_80024770(M2C_UNK);                     /* extern */
-s32 func_800260D0(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
+void resetListHead(void *); /* matched callee */
+M2C_UNK resetViewMatrix();                            /* extern */
+M2C_UNK initNodePool(M2C_UNK);                     /* extern */
+M2C_UNK initLightList(M2C_UNK);                     /* extern */
+M2C_UNK initChunkPool(M2C_UNK);                     /* extern */
+M2C_UNK initChainPool(M2C_UNK);                     /* extern */
+s32 queueCallbackEvent(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
 extern M2C_UNK D_80085818;
-extern M2C_UNK D_800BEB20;
+extern M2C_UNK gResourceRequestQueue;
 extern M2C_UNK D_800C05F0;
 extern M2C_UNK D_800C0D7C;
 extern s32 D_800C1E34;
-extern M2C_UNK D_8011B8DC;
-extern M2C_UNK D_8011BD28;
+extern M2C_UNK gTextureTable;
+extern M2C_UNK assetSubTableHead;
 extern s32 D_8011BE24;
-extern M2C_UNK D_8011BF08;
-extern M2C_UNK D_8011FD88;
-extern M2C_UNK func_80029FFC;
-extern M2C_UNK func_8002A060;
+extern M2C_UNK gSpawnRequestList;
+extern M2C_UNK gResourceRequestList;
+extern M2C_UNK beginDisplayList;
+extern M2C_UNK finishDisplayList;
 
-s32 func_8001ED90(void) {
-    func_80024770(0x32);
-    func_8001E630();
-    func_80020E50(0x1C0);
-    func_80020630(0x20);
-    func_8001EE90(0x80);
-    func_800247C4(&D_8011FD88);
-    func_800247C4(&D_8011BF08);
-    func_800247C4(&D_800C0D7C);
-    func_800247C4(&D_80085818);
-    func_800247C4(&D_800C05F0);
-    func_800247C4(&D_8011BD28);
-    func_800247C4(&D_800BEB20);
-    func_800247C4(&D_8011B8DC);
-    D_8011BE24 = func_800260D0(0x10000, &func_80029FFC, 0);
-    D_800C1E34 = func_800260D0(0x7FFFF, &func_8002A060, 0);
+/* Allocates the engine's object pools and light list, clears the global list heads, and creates two worker entries. Returns 1. */ s32 func_8001ED90(void) {
+    initChainPool(0x32);
+    resetViewMatrix();
+    initChunkPool(0x1C0);
+    initLightList(0x20);
+    initNodePool(0x80);
+    resetListHead(&gResourceRequestList);
+    resetListHead(&gSpawnRequestList);
+    resetListHead(&D_800C0D7C);
+    resetListHead(&D_80085818);
+    resetListHead(&D_800C05F0);
+    resetListHead(&assetSubTableHead);
+    resetListHead(&gResourceRequestQueue);
+    resetListHead(&gTextureTable);
+    D_8011BE24 = queueCallbackEvent(0x10000, &beginDisplayList, 0);
+    D_800C1E34 = queueCallbackEvent(0x7FFFF, &finishDisplayList, 0);
     return 1;
 }

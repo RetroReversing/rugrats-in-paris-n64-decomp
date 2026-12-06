@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800A6860 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802764E8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -30,36 +30,36 @@ typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; OSMesg *msg; } OSMesgQueue;
 typedef struct OSTimer_s { struct OSTimer_s *next; struct OSTimer_s *prev; OSTime interval; OSTime value; OSMesgQueue *mq; OSMesg msg; } OSTimer;
-extern OSTimer *D_80061730;
-extern u32 func_8004A400(void);
+extern OSTimer *__osTimerSentinel;
+extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 
-/* Inserts timer t into the sorted timer list D_80061730 (a circular list with a sentinel
+/* Inserts timer t into the sorted timer list __osTimerSentinel (a circular list with a sentinel
  * head). Each entry's value is the delay after the previous one, so t->value is made
  * relative to the entries before it. Returns the relative delay stored in t. Interrupts
  * are masked around the list update. */
-OSTime func_8004D680(OSTimer* t) {
-    OSTimer* timep;
-    OSTime tim;
-    u32 savedMask = func_8004A400();
+/* Inserts a timer into the sorted, delta-encoded timer list with interrupts masked, and returns its relative delay. */ OSTime func_8004D680(OSTimer* timer) {
+    OSTimer* cursor;
+    OSTime relDelay;
+    u32 savedMask = __osDisableInt();
 
-    timep = D_80061730->next;
-    tim = t->value;
-    for (; timep != D_80061730 && tim > timep->value; timep = timep->next) {
-        tim -= timep->value;
+    cursor = __osTimerSentinel->next;
+    relDelay = timer->value;
+    for (; cursor != __osTimerSentinel && relDelay > cursor->value; cursor = cursor->next) {
+        relDelay -= cursor->value;
     }
 
-    t->value = tim;
+    timer->value = relDelay;
 
-    if (timep != D_80061730) {
-        timep->value -= tim;
+    if (cursor != __osTimerSentinel) {
+        cursor->value -= relDelay;
     }
 
-    t->next = timep;
-    t->prev = timep->prev;
-    timep->prev->next = t;
-    timep->prev = t;
+    timer->next = cursor;
+    timer->prev = cursor->prev;
+    cursor->prev->next = timer;
+    cursor->prev = timer;
     __osRestoreInt(savedMask);
-    return tim;
+    return relDelay;
 }
 

@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FBE4(s32, M2C_UNK, s32, s32);      /* extern */
+M2C_UNK transformVertexXs(s32, M2C_UNK, s32, s32);      /* extern */
 
-void func_8002F8F0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
+/* Transforms count positions by the matrix and writes the s16 X, Y and Z components of each output vertex, one axis per pass. */ void func_8002F8F0(s32 count, M2C_UNK srcPos, s32 outVtx, s32 matrix) {
+    s32 outField;
+    s32 matrixColumn;
+    s32 axis;
 
-    var_s0 = arg2;
-    var_s1 = arg3;
-    var_s2 = 0;
+    outField = outVtx;
+    matrixColumn = matrix;
+    axis = 0;
     do {
-        do { func_8002FBE4(arg0, arg1, var_s0, var_s1); } while (0);
-        do { var_s0 += 2; } while (0);
-        var_s2 += 1;
-        var_s1 += 4;
-    } while (var_s2 < 3);
+        do { transformVertexXs(count, srcPos, outField, matrixColumn); } while (0);
+        do { outField += 2; } while (0);
+        axis += 1;
+        matrixColumn += 4;
+    } while (axis < 3);
 }
 

@@ -1,21 +1,19 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80237F7C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to updateAudioFrame in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80041E00();
-s32 func_8004A400();
+s32 updateSlotList();
+s32 __osDisableInt();
 s32 __osRestoreInt(s32);
 s32 mixAudioBuffer(s32, s32);
 s32 latchAudioVoiceTimes(u16 *);
-s32 osProfileFlush();
-s32 func_80039078();
-s32 func_8003B264();
-s32 func_8003F2C0();
-s32 func_80040300();
+s32 waitForAudioSync();
+s32 signalAudioSync();
+s32 updateSeqTempo();
+s32 updateSequencePlayers();
+s32 flushActiveAudioVoices();
 s32 osWritebackDCache(s16 *, s32, u16);
 s32 osRecvMesg(s32 *, s32, s32);
 s32 osYieldThread();
-s32 func_80040158();
+s32 updateVoiceRingBuffers();
 extern s32 D_80056260;
 extern s32 D_800575F0;
 extern s32 D_80062110;
@@ -31,34 +29,34 @@ extern s16 *D_800693A0;
 extern s32 D_800693A4;
 extern s32 D_80069608;
 extern s32 D_8006960C;
-extern s32 D_80069618;
-extern s16 *D_80069638;
-extern u16 *D_8006963C;
+extern s32 gAudioMesgQueue;
+extern s16 *gAudioFrameBase;
+extern u16 *gAudioFrameIndex;
 extern s32 D_80069648;
 extern u16 D_80069688;
-extern s32 (*D_800855E8)(s32 *);
-extern s32 (*D_800855EC)(s16 *, u8);
+extern s32 (*gAudioConfigCopy)(s32 *);
+extern s32 (*gAudioFlushCallback)(s16 *, u8);
 extern s32 (*D_800855F8)(s32, u16, s32 *);
-extern s32 D_8011779C;
-extern s32 D_801177A4;
+extern s32 gAudioLogCursor;
+extern s32 gAudioLogBytes;
 extern s32 D_8011BE6C;
-extern s32 (*D_8011BE70)();
+extern s32 (*gDataBankUpdateHook)();
 extern s32 D_8011BE74;
-extern s32 (*D_8011FD84)(s32);
+extern s32 (*gDmaQueueReady)(s32);
 extern s32 D_80056190;
-extern u16 D_800695FA;
-extern volatile u8 D_800695F0;
-extern s32 D_80069590;
-extern u8 D_80060E50;
-extern s32 D_80069640;
-extern u16 D_80069636;
-extern void *D_8006966C;
-extern s32 D_800C0138;
-extern u16 D_800C1DBE;
+extern u16 gAudioRingCount;
+extern volatile u8 gAudioRingIndex;
+extern s32 gAudioBufferRing;
+extern u8 gAudioReady;
+extern s32 gMixBufferA;
+extern u16 gAudioFrameCount;
+extern void *gSlotActiveList;
+extern s32 gAudioBuffer;
+extern u16 gAudioLogCount;
 extern u8 D_80069606;
 extern u16 D_8006968A;
-extern u8 D_80069634;
-extern u8 D_80069635;
+extern u8 gAudioBufferReady;
+extern u8 gAudioFlushPending;
 typedef struct { s16 first; } MixHead;
 inline static s32 inline_fn2()
 {
@@ -70,198 +68,198 @@ inline static u16 inline_fn23(u32 arg0)
   return (u16) arg0;
 }
 
-/* Per-frame audio update: mixes pending audio buffers, builds and submits the RSP audio task. */
+/* Per-frame audio update: mixes pending audio buffers into the current command buffer, then builds and submits the RSP audio task. */
 void func_8003814C(void)
 {
-  s16 *nextBuf;
-  s16 *cmdBuf;
-  s16 *mixBuf;
-  s32 savedInt;
-  s32 mixOffset;
-  s32 unitsMixed;
-  s32 nextCursor;
-  s32 prevOffset;
-  u16 *countPtr;
-  u16 taskCount;
-  u16 targetIndex;
-  u16 oldValue;
-  u32 bufferIndex;
-  u32 targetWide;
-  u32 pendingCallback;
-  u32 startIndex;
-  void *slot;
-  if (D_8011BE70 != NULL)
+  s16 *nextCmdBuf;
+  s16 *cmdBufBase;
+  s16 *mixBufStart;
+  s32 savedIrqMask;
+  s32 mixOffsetBytes;
+  s32 unitsMixedCount;
+  s32 nextBufCursor;
+  s32 prevMixOffset;
+  u16 *countSlot;
+  u16 taskBufCount;
+  u16 targetBufIndex;
+  u16 oldTimeout;
+  u32 bufIndex;
+  u32 targetBufIndexWide;
+  u32 pendingCallbackArg;
+  u32 startBufIndex;
+  void *callbackNode;
+  if (gDataBankUpdateHook != NULL)
   {
-    D_8011BE70();
+    gDataBankUpdateHook();
   }
-  osProfileFlush();
-  savedInt = func_8004A400();
-  targetIndex = ((D_800695F0 == 0) ? (D_800695FA) : (D_800695F0)) - 1;
-  __osRestoreInt(savedInt);
-  if (D_80060E50 != 0)
+  waitForAudioSync();
+  savedIrqMask = __osDisableInt();
+  targetBufIndex = ((gAudioRingIndex == 0) ? (gAudioRingCount) : (gAudioRingIndex)) - 1;
+  __osRestoreInt(savedIrqMask);
+  if (gAudioReady != 0)
   {
-    func_80041E00();
+    updateSlotList();
   }
   if (D_80069688 != 0xFFFF)
   {
-    if (D_80069634 != 0)
+    if (gAudioBufferReady != 0)
     {
-      osRecvMesg(&D_80069618, 0, 1);
-      D_80069634 = 0;
+      osRecvMesg(&gAudioMesgQueue, 0, 1);
+      gAudioBufferReady = 0;
       osYieldThread();
     }
     {
-      D_800C1DBE = 0; D_8011779C = D_800C0138 & (~0xF); D_801177A4 = D_800C0138;
-      if (D_8011FD84 != NULL)
+      gAudioLogCount = 0; gAudioLogCursor = gAudioBuffer & (~0xF); gAudioLogBytes = gAudioBuffer;
+      if (gDmaQueueReady != NULL)
       {
-        ((void (*)(void)) D_8011FD84)();
+        ((void (*)(void)) gDmaQueueReady)();
       }
-      slot = D_8006966C;
-      if (slot != NULL)
+      callbackNode = gSlotActiveList;
+      if (callbackNode != NULL)
       {
         do
         {
-          oldValue = *((u16 *) (((char *) slot) + 0x10));
-          if (oldValue != 0)
+          oldTimeout = *((u16 *) (((char *) callbackNode) + 0x10));
+          if (oldTimeout != 0)
           {
-            *((u16 *) (((char *) slot) + 0x10)) = inline_fn23(oldValue - 1);
+            *((u16 *) (((char *) callbackNode) + 0x10)) = inline_fn23(oldTimeout - 1);
           }
-          slot = *((void **) (((char *) slot) + 0));
+          callbackNode = *((void **) (((char *) callbackNode) + 0));
         }
-        while (slot != NULL);
+        while (callbackNode != NULL);
       }
       {
         u32 cursor = D_80069606;
-        countPtr = &((u16 *) (&D_80069648))[cursor]; cmdBuf = ((s16 **) (&D_80069640))[cursor];
+        countSlot = &((u16 *) (&D_80069648))[cursor]; cmdBufBase = ((s16 **) (&gMixBufferA))[cursor];
       }
-      D_8006963C = countPtr; D_80069638 = cmdBuf; mixBuf = cmdBuf + 8; D_8011BE6C = ((s32) mixBuf) & (~0xF); D_8011BE74 = (s32) mixBuf;
-      *countPtr = 0; targetWide = targetIndex & 0xFFFF;
-      ((MixHead *) D_80069638)->first = 0;
-      if (D_80069688 != targetWide)
+      gAudioFrameIndex = countSlot; gAudioFrameBase = cmdBufBase; mixBufStart = cmdBufBase + 8; D_8011BE6C = ((s32) mixBufStart) & (~0xF); D_8011BE74 = (s32) mixBufStart;
+      *countSlot = 0; targetBufIndexWide = targetBufIndex & 0xFFFF;
+      ((MixHead *) gAudioFrameBase)->first = 0;
+      if (D_80069688 != targetBufIndexWide)
       {
-        if (D_80060E50)
+        if (gAudioReady)
         {
-          latchAudioVoiceTimes(countPtr);
-          mixOffset = 0;
-          unitsMixed = 0;
-          startIndex = D_80069688;
+          latchAudioVoiceTimes(countSlot);
+          mixOffsetBytes = 0;
+          unitsMixedCount = 0;
+          startBufIndex = D_80069688;
         }
         else
         {
-          latchAudioVoiceTimes(countPtr);
-          mixOffset = 0;
-          unitsMixed = 0;
-          startIndex = D_80069688;
+          latchAudioVoiceTimes(countSlot);
+          mixOffsetBytes = 0;
+          unitsMixedCount = 0;
+          startBufIndex = D_80069688;
         }
-        if (startIndex < targetWide)
+        if (startBufIndex < targetBufIndexWide)
         {
-          unsigned short limit = targetWide;
-          bufferIndex = startIndex;
+          unsigned short bufLimit = targetBufIndexWide;
+          bufIndex = startBufIndex;
           {
             do
             {
-              s32 *buffers = &D_80069590;
-              u32 index; u32 tmpi;
-              if (inline_fn23(unitsMixed) >= D_80069636)
+              s32 *buffers = &gAudioBufferRing;
+              u32 index; u32 tmpIndex;
+              if (inline_fn23(unitsMixedCount) >= gAudioFrameCount)
               {
                 break;
               }
-              tmpi = bufferIndex++; index = tmpi;
-              if ((D_80060E50 != 0) && ((--D_80069608) == 0))
+              tmpIndex = bufIndex++; index = tmpIndex;
+              if ((gAudioReady != 0) && ((--D_80069608) == 0))
               {
                 D_80069608 = D_8006960C;
-                func_8003F2C0();
-                func_8003B264();
+                updateSequencePlayers();
+                updateSeqTempo();
               }
-              mixAudioBuffer(buffers[inline_fn23(index)], inline_fn23(mixOffset));
-              mixOffset += 0xC0;
-              ++unitsMixed;
+              mixAudioBuffer(buffers[inline_fn23(index)], inline_fn23(mixOffsetBytes));
+              mixOffsetBytes += 0xC0;
+              ++unitsMixedCount;
             }
-            while (inline_fn23(bufferIndex) < limit);
+            while (inline_fn23(bufIndex) < bufLimit);
           }
         }
         else
         {
-          bufferIndex = D_80069688;
+          bufIndex = D_80069688;
           {
-            if (bufferIndex < D_800695FA)
+            if (bufIndex < gAudioRingCount)
             {
-              s32 *buffers = &D_80069590;
+              s32 *buffers = &gAudioBufferRing;
               do
               {
-                u32 index; u32 tmpi;
-                if (inline_fn23(unitsMixed) >= D_80069636)
+                u32 index; u32 tmpIndex;
+                if (inline_fn23(unitsMixedCount) >= gAudioFrameCount)
                 {
                   break;
                 }
-                tmpi = bufferIndex++; index = tmpi;
-                if ((D_80060E50 != 0) && (--D_80069608 == 0))
+                tmpIndex = bufIndex++; index = tmpIndex;
+                if ((gAudioReady != 0) && (--D_80069608 == 0))
                 {
                   D_80069608 = D_8006960C;
-                  func_8003F2C0();
-                  func_8003B264();
+                  updateSequencePlayers();
+                  updateSeqTempo();
                 }
-                prevOffset = (u16) mixOffset; mixOffset += 0xC0;
-                mixAudioBuffer(buffers[inline_fn23(index)], prevOffset);
-                ++unitsMixed;
+                prevMixOffset = (u16) mixOffsetBytes; mixOffsetBytes += 0xC0;
+                mixAudioBuffer(buffers[inline_fn23(index)], prevMixOffset);
+                ++unitsMixedCount;
               }
-              while (inline_fn23(bufferIndex) < D_800695FA);
+              while (inline_fn23(bufIndex) < gAudioRingCount);
             }
-            bufferIndex = 0;
-            if (((u16) targetIndex) != 0)
+            bufIndex = 0;
+            if (((u16) targetBufIndex) != 0)
             {
-              s32 *buffers = &D_80069590;
-              u32 limit = (u16) targetIndex;
+              s32 *buffers = &gAudioBufferRing;
+              u32 bufLimit = (u16) targetBufIndex;
               do
               {
-                u32 index; u32 tmpi;
-                if (((u16) unitsMixed) >= D_80069636)
+                u32 index; u32 tmpIndex;
+                if (((u16) unitsMixedCount) >= gAudioFrameCount)
                 {
                   break;
                 }
-                tmpi = bufferIndex++; index = tmpi;
-                if ((D_80060E50 != 0) && (--D_80069608 == 0))
+                tmpIndex = bufIndex++; index = tmpIndex;
+                if ((gAudioReady != 0) && (--D_80069608 == 0))
                 {
                   D_80069608 = D_8006960C;
-                  func_8003F2C0();
-                  func_8003B264();
+                  updateSequencePlayers();
+                  updateSeqTempo();
                 }
-                mixAudioBuffer(buffers[(u16) index], inline_fn23(mixOffset));
-                mixOffset += 0xC0;
-                ++unitsMixed;
+                mixAudioBuffer(buffers[(u16) index], inline_fn23(mixOffsetBytes));
+                mixOffsetBytes += 0xC0;
+                ++unitsMixedCount;
               }
-              while (inline_fn23(bufferIndex) < limit);
+              while (inline_fn23(bufIndex) < bufLimit);
             }
           }
         }
-        if (D_800C1DBE != 0)
+        if (gAudioLogCount != 0)
         {
-          D_80069634 = 1;
-          D_800855F8(D_800C0138, D_800C1DBE, &D_80069618);
+          gAudioBufferReady = 1;
+          D_800855F8(gAudioBuffer, gAudioLogCount, &gAudioMesgQueue);
         }
-        D_80069688 = bufferIndex; D_8006968A -= unitsMixed;
+        D_80069688 = bufIndex; D_8006968A -= unitsMixedCount;
       }
-      func_80040300();
-      do { nextCursor = D_80069606 ^ 1; pendingCallback = D_80069635; } while (0);
+      flushActiveAudioVoices();
+      do { nextBufCursor = D_80069606 ^ 1; pendingCallbackArg = gAudioFlushPending; } while (0);
     }
     {
-      u16 *count = &((u16 *) (&D_80069648))[nextCursor];
-      nextBuf = ((s16 **) (&D_80069640))[nextCursor];
-      D_8006963C = count;
+      u16 *count = &((u16 *) (&D_80069648))[nextBufCursor];
+      nextCmdBuf = ((s16 **) (&gMixBufferA))[nextBufCursor];
+      gAudioFrameIndex = count;
     }
-    D_80069638 = nextBuf;
-    if (pendingCallback != 0)
+    gAudioFrameBase = nextCmdBuf;
+    if (pendingCallbackArg != 0)
     {
-      D_800855EC(nextBuf, pendingCallback);
+      gAudioFlushCallback(nextCmdBuf, pendingCallbackArg);
       osYieldThread();
-      D_80069635 = 0;
+      gAudioFlushPending = 0;
     }
-    taskCount = *D_8006963C;
-    nextBuf = D_80069638;
-    if (taskCount != 0)
+    taskBufCount = *gAudioFrameIndex;
+    nextCmdBuf = gAudioFrameBase;
+    if (taskBufCount != 0)
     {
-      s32 *task = &D_80069370;
-      *task = 2;
+      s32 *rspTask = &D_80069370;
+      *rspTask = 2;
       D_8006937C = ((s32) (&D_80056260)) - inline_fn2();
       D_80069380 = &D_800575F0;
       D_80069384 = 0x1000;
@@ -269,22 +267,23 @@ void func_8003814C(void)
       D_80069374 = 0;
       D_80069378 = &D_80056190;
       D_8006938C = 0x800;
-      D_800693A0 = nextBuf;
-      D_800693A4 = (s32) taskCount;
-      osWritebackDCache(nextBuf, taskCount * 0xA10, taskCount);
-      D_800855E8(task);
-      D_80069635 = 1;
+      D_800693A0 = nextCmdBuf;
+      D_800693A4 = (s32) taskBufCount;
+      osWritebackDCache(nextCmdBuf, taskBufCount * 0xA10, taskBufCount);
+      gAudioConfigCopy(rspTask);
+      gAudioFlushPending = 1;
     }
     D_80069606 ^= 1;
-    if (D_80060E50 != 0)
+    if (gAudioReady != 0)
     {
-      func_80040158();
+      updateVoiceRingBuffers();
     }
   }
   else
   {
-    D_80069688 = targetIndex;
+    D_80069688 = targetBufIndex;
   }
-  func_80039078();
+  signalAudioSync();
   return;
 }
+

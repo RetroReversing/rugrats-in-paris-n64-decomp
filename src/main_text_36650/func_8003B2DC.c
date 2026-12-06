@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B10C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800386AC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,27 +17,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003A38C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *findSoundRecord(s32);                           /* extern */
 
-s32 func_8003B2DC(s32 arg0, u8 arg1, u8 arg2) {
-    s32 var_s0;
-    u8 var_s1;
-    u8 var_s2;
-    void *temp_v0;
+/* Looks up the sound record for soundId and starts it as a note. A volume or pan of 0xFF uses the record's default. Returns the note id, or -1 if there is no record. */ s32 func_8003B2DC(s32 soundId, u8 volume, u8 pan) {
+    s32 noteId;
+    u8 vol;
+    u8 panValue;
+    void *record;
 
-    var_s1 = arg1;
-    var_s2 = arg2;
-    var_s0 = -1;
-    temp_v0 = findSoundRecord(arg0 & 0xFFFF);
-    if (temp_v0 != NULL) {
-        if ((var_s1 & 0xFF) == 0xFF) {
-            var_s1 = M2C_FIELD(temp_v0, u8 *, 6);
+    vol = volume;
+    panValue = pan;
+    noteId = -1;
+    record = findSoundRecord(soundId & 0xFFFF);
+    if (record != NULL) {
+        if ((vol & 0xFF) == 0xFF) {
+            vol = M2C_FIELD(record, u8 *, 6);
         }
-        if ((var_s2 & 0xFF) == 0xFF) {
-            var_s2 = M2C_FIELD(temp_v0, u8 *, 7);
+        if ((panValue & 0xFF) == 0xFF) {
+            panValue = M2C_FIELD(record, u8 *, 7);
         }
-        var_s0 = func_8003A38C((M2C_FIELD(temp_v0, u16 *, 2) << 0x10) | (M2C_FIELD(temp_v0, u8 *, 5) << 8) | M2C_FIELD(temp_v0, u8 *, 4), M2C_FIELD(temp_v0, u8 *, 8) | 0x80, var_s1 & 0xFF, var_s2 & 0xFF, 0xFF, 0xFF, 0, 0xFF, (s32) M2C_FIELD(temp_v0, u8 *, 9), 0);
+        noteId = startSoundNote((M2C_FIELD(record, u16 *, 2) << 0x10) | (M2C_FIELD(record, u8 *, 5) << 8) | M2C_FIELD(record, u8 *, 4), M2C_FIELD(record, u8 *, 8) | 0x80, vol & 0xFF, panValue & 0xFF, 0xFF, 0xFF, 0, 0xFF, (s32) M2C_FIELD(record, u8 *, 9), 0);
     }
-    return var_s0;
+    return noteId;
 }

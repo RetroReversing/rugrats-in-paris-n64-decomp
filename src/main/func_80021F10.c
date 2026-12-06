@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80021AB0(s32);                           /* extern */
+void *allocSpriteSlot(s32);                           /* extern */
 
-void *func_80021F10(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4) {
-    void *temp_v0;
+/* Allocates a sprite slot for spriteId, stores its data pointer and X/Y position, ORs flagBits into its flags, and returns it (NULL if none free). */ void *func_80021F10(s32 spriteId, s32 spriteData, f32 posX, f32 posY, s32 flagBits) {
+    void *sprite;
 
-    temp_v0 = func_80021AB0(arg0 & 0xFFFF);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x110) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0x118) = arg2;
-        M2C_FIELD(temp_v0, f32 *, 0x11C) = arg3;
-        M2C_FIELD(temp_v0, u16 *, 0x158) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x158) | arg4);
+    sprite = allocSpriteSlot(spriteId & 0xFFFF);
+    if (sprite != NULL) {
+        M2C_FIELD(sprite, s32 *, 0x110) = spriteData;
+        M2C_FIELD(sprite, f32 *, 0x118) = posX;
+        M2C_FIELD(sprite, f32 *, 0x11C) = posY;
+        M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | flagBits);
     }
-    return temp_v0;
+    return sprite;
 }

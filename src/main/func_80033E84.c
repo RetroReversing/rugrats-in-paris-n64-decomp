@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to advanceDataBankByTicks in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 advanceDataBankPlayback();
-extern u8 D_800607D0;
-extern char D_80066EE0[];
-extern char D_800680FC[];
+extern u8 gDataBankUpdateEnabled;
+extern char gDataBanks[];
+extern char gDataBankElapsedTicks[];
 
-/* Advances the given data bank's playback by ticks + extraTicks and adds that to its elapsed tick counter; always returns 0. */ s32 func_80033E84(s32 unused0, s32 ticks, s32 unused2, s32 extraTicks, s32 bankIndex) {
+/* Advances the given data bank's playback by ticks plus extraTicks and adds that to its elapsed tick counter; always returns 0. */ /* Advances the given data bank's playback by ticks + extraTicks and adds that to its elapsed tick counter; always returns 0. */ s32 func_80033E84(s32 unused0, s32 ticks, s32 unused2, s32 extraTicks, s32 bankIndex) {
     s32 bankOffset;
     s32 totalTicks;
 
-    if (D_800607D0 != 0) {
+    if (gDataBankUpdateEnabled != 0) {
         bankOffset = bankIndex * 0x1228;
-        advanceDataBankPlayback(bankOffset + D_80066EE0, (totalTicks = ticks + extraTicks));
-        *(s32 *)(D_800680FC + bankOffset) = *(s32 *)(D_800680FC + bankOffset) + totalTicks;
+        advanceDataBankPlayback(bankOffset + gDataBanks, (totalTicks = ticks + extraTicks));
+        *(s32 *)(gDataBankElapsedTicks + bankOffset) = *(s32 *)(gDataBankElapsedTicks + bankOffset) + totalTicks;
     }
     return 0;
 }

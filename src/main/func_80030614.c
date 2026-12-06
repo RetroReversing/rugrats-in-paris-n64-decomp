@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030614(void *arg0, s32 *arg1) {
-    return M2C_FIELD(arg0, u16 *, 4) == *arg1;
+/* Predicate for extractMatchingNodes: returns 1 when the node's id field (offset 4) equals *wantedId. */ s32 func_80030614(void *node, s32 *wantedId) {
+    return M2C_FIELD(node, u16 *, 4) == *wantedId;
 }
 

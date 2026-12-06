@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023E148 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80029B98 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -24,7 +24,7 @@ typedef struct {
     u8 padFEF[9];
 } EntSnd;
 
-extern EntSnd D_8006AEE4[];
+extern EntSnd gSequencePlayers[];
 
 /* Finds the sound entity whose id matches; returns its index, with the high bit kept from the input flag, or -1. */
 static inline s32 findSoundEntity(s32 id) {
@@ -33,7 +33,7 @@ static inline s32 findSoundEntity(s32 id) {
     s32 off = 0;
 
     for (; i < 8; i++, off += sizeof(EntSnd)) {
-        if (*((u8 *)&D_8006AEE4[0].busy + off) == 0 && *(s32 *)((u8 *)&D_8006AEE4[0].id + off) == key) {
+        if (*((u8 *)&gSequencePlayers[0].busy + off) == 0 && *(s32 *)((u8 *)&gSequencePlayers[0].id + off) == key) {
             return i | (id & 0x80000000);
         }
     }
@@ -45,20 +45,20 @@ void workerLockRelease(void);
 extern u8 gWorkerActive;
 
 /* Stores two values into the matching sound entity; a negative index selects the second slot set and sets flag 0x10. */
-void func_8003E318(s32 id, s32 value1, s32 value2) {
+/* Stores two values into the sound entity with the given id; a negative lookup result selects the second set of fields and sets flag 0x10. */ void func_8003E318(s32 id, s32 first, s32 second) {
     id = findSoundEntity(id);
     if (id != -1) {
         if (id >= 0) {
-            D_8006AEE4[id].w110 = value1;
-            D_8006AEE4[id].w114 = value2;
+            gSequencePlayers[id].w110 = first;
+            gSequencePlayers[id].w114 = second;
         } else {
             id &= 0x7FFFFFFF;
             {
                 s32 off = id * sizeof(EntSnd);
-                u8 flags = *((u8 *)&D_8006AEE4[0].flags + off);
-                *(s32 *)((u8 *)&D_8006AEE4[0].wFE4 + off) = value1;
-                *(s32 *)((u8 *)&D_8006AEE4[0].wFE8 + off) = value2;
-                *((u8 *)&D_8006AEE4[0].flags + off) = flags | 0x10;
+                u8 flags = *((u8 *)&gSequencePlayers[0].flags + off);
+                *(s32 *)((u8 *)&gSequencePlayers[0].wFE4 + off) = first;
+                *(s32 *)((u8 *)&gSequencePlayers[0].wFE8 + off) = second;
+                *((u8 *)&gSequencePlayers[0].flags + off) = flags | 0x10;
             }
         }
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802409CC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003AD0C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,53 +17,53 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_80042264(void *, void *, void *);      /* extern */
-M2C_UNK func_800422C8(void *, f32 *);               /* extern */
-extern u8 D_80060E50;
-extern void *D_800C1E2C;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK crossVec3(void *, void *, void *);      /* extern */
+M2C_UNK invertAffineTransform(void *, f32 *);               /* extern */
+extern u8 gAudioReady;
+extern void *gWorkerListHead;
 
 typedef struct { s32 x, y, z; } Vec3w;
-/* Pushes a worker onto the active worker list and fills its position, origin, transform and intensity; returns 0 when workers are disabled. */ s32 func_8004163C(void *worker, void *posA, void *posB, void *posC, void *origin, f32 originX, f32 originY, f32 originZ, s32 flags, u8 intensity) {
-    f32 mtx[12];
+/* Pushes a worker onto the active list, copies its positions and origin, builds its inverse transform, and returns 0 when workers are disabled. */ /* Pushes a worker onto the active worker list and fills its position, origin, transform and intensity; returns 0 when workers are disabled. */ s32 func_8004163C(void *worker, void *posA, void *posB, void *posC, void *originVec, f32 originX, f32 originY, f32 originZ, s32 flags, u8 intensity) {
+    f32 invMtx[12];
     void *prevHead;
 
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        prevHead = D_800C1E2C;
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        prevHead = gWorkerListHead;
         M2C_FIELD(worker, void **, 0) = prevHead;
         if (prevHead != NULL) {
             M2C_FIELD(prevHead, void **, 4) = worker;
         }
         M2C_FIELD(worker, s32 *, 4) = 0;
-        D_800C1E2C = worker;
+        gWorkerListHead = worker;
         *(Vec3w *)((char *)worker + 0xC) = *(Vec3w *)posA;
         *(Vec3w *)((char *)worker + 0x18) = *(Vec3w *)posB;
         *(Vec3w *)((char *)worker + 0x24) = *(Vec3w *)posC;
-        M2C_FIELD(worker, f32 *, 0x3C) = (f32) -M2C_FIELD(origin, f32 *, 0);
-        M2C_FIELD(worker, f32 *, 0x40) = (f32) -M2C_FIELD(origin, f32 *, 4);
-        M2C_FIELD(worker, f32 *, 0x44) = (f32) -M2C_FIELD(origin, f32 *, 8);
+        M2C_FIELD(worker, f32 *, 0x3C) = (f32) -M2C_FIELD(originVec, f32 *, 0);
+        M2C_FIELD(worker, f32 *, 0x40) = (f32) -M2C_FIELD(originVec, f32 *, 4);
+        M2C_FIELD(worker, f32 *, 0x44) = (f32) -M2C_FIELD(originVec, f32 *, 8);
         M2C_FIELD(worker, f32 *, 0x78) = originX;
         M2C_FIELD(worker, f32 *, 0x7C) = originY;
         M2C_FIELD(worker, f32 *, 0x80) = originZ;
-        func_80042264(worker + 0x30, worker + 0x3C, worker + 0x24);
-        mtx[0] = M2C_FIELD(worker, f32 *, 0x30);
-        mtx[3] = M2C_FIELD(worker, f32 *, 0x34);
-        mtx[6] = M2C_FIELD(worker, f32 *, 0x38);
-        mtx[1] = M2C_FIELD(worker, f32 *, 0x3C);
-        mtx[4] = M2C_FIELD(worker, f32 *, 0x40);
-        mtx[7] = M2C_FIELD(worker, f32 *, 0x44);
-        mtx[2] = M2C_FIELD(worker, f32 *, 0x24);
-        mtx[5] = M2C_FIELD(worker, f32 *, 0x28);
-        mtx[8] = M2C_FIELD(worker, f32 *, 0x2C);
-        mtx[9] = M2C_FIELD(worker, f32 *, 0xC);
-        mtx[10] = M2C_FIELD(worker, f32 *, 0x10);
-        mtx[11] = M2C_FIELD(worker, f32 *, 0x14);
-        func_800422C8(worker + 0x48, mtx);
+        crossVec3(worker + 0x30, worker + 0x3C, worker + 0x24);
+        invMtx[0] = M2C_FIELD(worker, f32 *, 0x30);
+        invMtx[3] = M2C_FIELD(worker, f32 *, 0x34);
+        invMtx[6] = M2C_FIELD(worker, f32 *, 0x38);
+        invMtx[1] = M2C_FIELD(worker, f32 *, 0x3C);
+        invMtx[4] = M2C_FIELD(worker, f32 *, 0x40);
+        invMtx[7] = M2C_FIELD(worker, f32 *, 0x44);
+        invMtx[2] = M2C_FIELD(worker, f32 *, 0x24);
+        invMtx[5] = M2C_FIELD(worker, f32 *, 0x28);
+        invMtx[8] = M2C_FIELD(worker, f32 *, 0x2C);
+        invMtx[9] = M2C_FIELD(worker, f32 *, 0xC);
+        invMtx[10] = M2C_FIELD(worker, f32 *, 0x10);
+        invMtx[11] = M2C_FIELD(worker, f32 *, 0x14);
+        invertAffineTransform(worker + 0x48, invMtx);
         M2C_FIELD(worker, s32 *, 8) = flags;
         M2C_FIELD(worker, f32 *, 0x84) = (f32) ((f32) intensity * 0.007874016f);
-        func_8003900C();
+        workerLockRelease();
         return 1;
     }
     return 0;

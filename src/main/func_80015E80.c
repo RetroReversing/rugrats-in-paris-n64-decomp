@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001561C(void *);                      /* extern */
-extern s32 D_800C1E38;
-extern u8 D_8011B8C2;
+M2C_UNK slideMenuItem(void *);                      /* extern */
+extern s32 gMenuItemIndex;
+extern u8 gMenuRunState;
 extern u16 D_8011FC6C;
 
-void func_80015E80(void *arg0) {
-    s32 var_v0;
+/* Per-frame step for a menu item: slides it when its id isn't the selected one, sets its flag bits, and clears its speed once it reaches the far edge. */ void func_80015E80(void *item) {
+    s32 targetId;
 
-    if (D_8011B8C2 == 1) { func_8001561C(arg0); } else if (D_8011B8C2 == 3) { var_v0 = D_800C1E38 + 0x104;
-            if (M2C_FIELD(arg0, u16 *, 0x15A) != var_v0) {
-                func_8001561C(arg0);
-            } } else { var_v0 = D_8011FC6C + 0x101;
-            if (M2C_FIELD(arg0, u16 *, 0x15A) != var_v0) {
-                func_8001561C(arg0);
+    if (gMenuRunState == 1) { slideMenuItem(item); } else if (gMenuRunState == 3) { targetId = gMenuItemIndex + 0x104;
+            if (M2C_FIELD(item, u16 *, 0x15A) != targetId) {
+                slideMenuItem(item);
+            } } else { targetId = D_8011FC6C + 0x101;
+            if (M2C_FIELD(item, u16 *, 0x15A) != targetId) {
+                slideMenuItem(item);
             } }
-    M2C_FIELD(arg0, u16 *, 0x158) = (u16) (M2C_FIELD(arg0, u16 *, 0x158) | 0x300);
-    if (M2C_FIELD(arg0, f32 *, 0x120) == 1024.0f) {
-        M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(item, u16 *, 0x158) = (u16) (M2C_FIELD(item, u16 *, 0x158) | 0x300);
+    if (M2C_FIELD(item, f32 *, 0x120) == 1024.0f) {
+        M2C_FIELD(item, s32 *, 0x108) = 0;
     }
 }
 

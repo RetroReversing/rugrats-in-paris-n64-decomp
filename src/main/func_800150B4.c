@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015044();                            /* extern */
-extern s32 D_800C0144;
+M2C_UNK adjustMenuItemValue();                            /* extern */
+extern s32 gButtonsHeld;
 
-void func_800150B4(void) {
-    if (!(D_800C0144 & 0x400)) {
-        func_80015044();
+/* Adjusts the selected menu item's value unless the 0x400 button bit is held in gButtonsHeld. */ void func_800150B4(void) {
+    if (!(gButtonsHeld & 0x400)) {
+        adjustMenuItemValue();
     }
 }

@@ -1,12 +1,14 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80049884(s32, u16); /* matched callee */
-void func_8001E198(s32 arg0, s32 arg1) {
-    s32 temp;
-    arg1 &= 0xFF;
-    temp = arg1 << 7; if (arg0 != -1) {
-        func_80049884(arg0, temp);
+s32 setSoundSlotPitch(s32 slot, u16 pitch);
+
+/* Sets a sound slot's pitch from the low 8 bits of value, scaled by 128. Slot -1 means no slot and is skipped. */
+void func_8001E198(s32 slot, s32 value) {
+    s32 pitch;
+
+    value &= 0xFF;
+    pitch = value << 7;
+    if (slot != -1) {
+        setSoundSlotPitch(slot, pitch);
     }
 }
-

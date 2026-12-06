@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800315B0();                              /* extern */
+void *getPendingFreeEntry();                              /* extern */
 
-u8 func_80031534(void) {
-    return M2C_FIELD(func_800315B0(), u8 *, 0x15);
+/* Returns the byte at offset 0x15 of the entry that getPendingFreeEntry() returns. */ u8 func_80031534(void) {
+    return M2C_FIELD(getPendingFreeEntry(), u8 *, 0x15);
 }

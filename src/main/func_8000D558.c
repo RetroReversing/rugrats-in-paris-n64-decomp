@@ -1,24 +1,24 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_8000D558(u16 *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
-    u16 temp_v0;
+/* Adds delta to a 16-bit value kept within [minValue, maxValue]; out of range it clamps when clamp is set, otherwise wraps to the other end. */ void func_8000D558(u16 *value, s32 delta, s16 minValue, u16 maxValue, s32 clamp) {
+    u16 newValue;
 
-    temp_v0 = *arg0 + arg1;
-    *arg0 = temp_v0;
-    if ((s16) temp_v0 < arg2) {
-        if (arg4 != 0) {
-            *arg0 = (u16) arg2;
+    newValue = *value + delta;
+    *value = newValue;
+    if ((s16) newValue < minValue) {
+        if (clamp != 0) {
+            *value = (u16) minValue;
             return;
         }
-        *arg0 = arg3;
+        *value = maxValue;
         return;
     }
-    if ((s16) arg3 < (s16) temp_v0) {
-        if (arg4 != 0) {
-            *arg0 = arg3;
+    if ((s16) maxValue < (s16) newValue) {
+        if (clamp != 0) {
+            *value = maxValue;
         } else {
-            *arg0 = (u16) arg2;
+            *value = (u16) minValue;
         }
     }
 }

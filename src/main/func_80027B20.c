@@ -18,28 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026140(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_80026518(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_800269F4(s32);                         /* extern */
-extern M2C_UNK D_80066EB8;
-extern M2C_UNK D_80066EBC;
-extern s32 D_800BF254;
+M2C_UNK listInsertNode(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK removeFromList(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK heapFree(s32);                         /* extern */
+extern M2C_UNK gActiveTaskNodes;
+extern M2C_UNK gFreeTaskNodes;
+extern s32 gTaskIterPrev;
 
-void func_80027B20(void *arg0) {
-    M2C_UNK sp10;
-    M2C_UNK (*temp_v0)(void *);
-    void *temp_s0;
+/* Releases a task whose flag 0x2 is clear: runs its destructor, frees its heap block, and moves its node from the active list to the free list. */
+void func_80027B20(void *node) {
+    M2C_UNK listResult;
+    M2C_UNK (*destructor)(void *);
+    void *task;
 
-    if ((arg0 != NULL) && (arg0 != D_800BF254)) {
-        temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-        if (!(M2C_FIELD(temp_s0, s32 *, 0x1C) & 2)) {
-            temp_v0 = M2C_FIELD(temp_s0, M2C_UNK (**)(void *), 0x20);
-            if (temp_v0 != NULL) {
-                temp_v0(temp_s0);
+    if ((node != NULL) && (node != gTaskIterPrev)) {
+        task = M2C_FIELD(node, M2C_UNK **, 4);
+        if (!(M2C_FIELD(task, s32 *, 0x1C) & 2)) {
+            destructor = M2C_FIELD(task, M2C_UNK (**)(void *), 0x20);
+            if (destructor != NULL) {
+                destructor(task);
             }
-            func_800269F4(M2C_FIELD(temp_s0, s32 *, 0x24));
-            func_80026518(&D_80066EB8, arg0, 1, &sp10);
-            func_80026140(&D_80066EBC, arg0, 1, &sp10);
+            heapFree(M2C_FIELD(task, s32 *, 0x24));
+            removeFromList(&gActiveTaskNodes, node, 1, &listResult);
+            listInsertNode(&gFreeTaskNodes, node, 1, &listResult);
         }
     }
 }
+

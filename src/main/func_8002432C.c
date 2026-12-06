@@ -1,16 +1,16 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 typedef struct Vec3 { f32 x, y, z; } Vec3;
-extern f32 func_80023F2C(Vec3 *);
-void func_8002432C(Vec3 *arg0, Vec3 *arg1) {
+extern f32 vec3Magnitude(Vec3 *v);
+/* Copies vector src into dst and scales dst to unit length; leaves zero vectors unchanged. */
+void func_8002432C(Vec3 *src, Vec3 *dst) {
     f32 len;
-    *arg1 = *arg0;
-    len = func_80023F2C(arg1);
+    *dst = *src;
+    len = vec3Magnitude(dst);
     if (len != 0.0f) {
         f32 inv = 1.0f / len;
-        arg1->x *= inv;
-        arg1->y *= inv;
-        arg1->z *= inv;
+        dst->x *= inv;
+        dst->y *= inv;
+        dst->z *= inv;
     }
 }
-

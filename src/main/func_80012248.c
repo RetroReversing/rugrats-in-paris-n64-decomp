@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 * func_8000D8D8(u8 *, u8 *); /* matched callee */
-extern M2C_UNK D_8005B994;
-extern M2C_UNK D_8005BAE4;
-extern void *D_80117818;
-extern u32 D_8011F7D8;
+u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
+extern M2C_UNK gSfxVariantLabels;
+extern M2C_UNK gMenuStateLabels;
+extern void *gActiveMenu;
+extern u32 gMenuStateBlock;
 extern s8 gSfxVariant;
 
-void func_80012248(void) {
-    void *temp_s0;
-    s32 pad[6];
+/* Copies the active menu's five label strings into its text buffers, choosing the sound-variant and menu-state label from their tables. */ void func_80012248(void) {
+    void *menu;
+    s32 unusedPad[6];
 
-    temp_s0 = D_80117818;
-    func_8000D8D8(M2C_FIELD(temp_s0, const s32 *, 0x18) + 7, *((M2C_UNK *)((s8 *)&D_8005B994 + (gSfxVariant * 4))));
-    func_8000D8D8(M2C_FIELD(temp_s0, const s32 *, 0x30) + 0xB, *((M2C_UNK *)((s8 *)&D_8005BAE4 + (D_8011F7D8 & 4))));
-    func_8000D8D8(M2C_FIELD(temp_s0, const s32 *, 0x48) + 7, *((M2C_UNK *)((s8 *)&D_8005BAE4 + ((D_8011F7D8 * 2) & 4))));
-    func_8000D8D8(M2C_FIELD(temp_s0, const s32 *, 0x60) + 7, *((M2C_UNK *)((s8 *)&D_8005BAE4 + ((D_8011F7D8 & 1) * 4))));
-    func_8000D8D8(M2C_FIELD(temp_s0, const s32 *, 0x78) + 0x11, *((M2C_UNK *)((s8 *)&D_8005BAE4 + (((u32) D_8011F7D8 >> 1) & 4))));
+    menu = gActiveMenu;
+    strcpyToEnd(M2C_FIELD(menu, const s32 *, 0x18) + 7, *((M2C_UNK *)((s8 *)&gSfxVariantLabels + (gSfxVariant * 4))));
+    strcpyToEnd(M2C_FIELD(menu, const s32 *, 0x30) + 0xB, *((M2C_UNK *)((s8 *)&gMenuStateLabels + (gMenuStateBlock & 4))));
+    strcpyToEnd(M2C_FIELD(menu, const s32 *, 0x48) + 7, *((M2C_UNK *)((s8 *)&gMenuStateLabels + ((gMenuStateBlock * 2) & 4))));
+    strcpyToEnd(M2C_FIELD(menu, const s32 *, 0x60) + 7, *((M2C_UNK *)((s8 *)&gMenuStateLabels + ((gMenuStateBlock & 1) * 4))));
+    strcpyToEnd(M2C_FIELD(menu, const s32 *, 0x78) + 0x11, *((M2C_UNK *)((s8 *)&gMenuStateLabels + (((u32) gMenuStateBlock >> 1) & 4))));
 }
 

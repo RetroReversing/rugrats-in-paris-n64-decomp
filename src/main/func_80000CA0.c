@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001F16C(s32);                        /* extern */
+s32 readPackedAssetEntry(s32);                        /* extern */
 
-s32 func_80000CA0(void *arg0, void **arg1) {
-    s32 __cursor_val;
+/* Reads one (id, size) record from the stream at *cursor and fills in the next entry of the loader's pool; a zero size ends the list. */ s32 func_80000CA0(void *loader, void **cursor) {
+    s32 rawId;
     s32 temp_a2;
-    s32 temp_s1;
-    void *temp_s0;
-    void *temp_v0;
+    s32 size;
+    void *entry;
+    void *rec;
 
-    temp_v0 = *arg1;
-    __cursor_val = *(s32 *)temp_v0;
-    *arg1 = temp_v0 + 4;
-    temp_s1 = M2C_FIELD(temp_v0, s32 *, 4);
-    *arg1 = temp_v0 + 8;
-    if (temp_s1 == 0) {
+    rec = *cursor;
+    rawId = *(s32 *)rec;
+    *cursor = rec + 4;
+    size = M2C_FIELD(rec, s32 *, 4);
+    *cursor = rec + 8;
+    if (size == 0) {
         return 0;
     }
-    __cursor_val = __cursor_val & 0xFFFFF;
-    temp_s0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0x10);
-    M2C_FIELD(temp_s0, s32 *, 0x10) = func_8001F16C(__cursor_val | ((M2C_FIELD(arg0, s32 *, 0x24) << 0x14) & 0xF00000));
-    M2C_FIELD(temp_s0, s16 *, 4) = 0;
-    M2C_FIELD(temp_s0, s16 *, 2) = (s16) temp_s1;
-    M2C_FIELD(temp_s0, u16 *, 0) = (u16) (M2C_FIELD(temp_s0, u16 *, 0) | 2);
+    rawId = rawId & 0xFFFFF;
+    entry = M2C_FIELD(M2C_FIELD(loader, M2C_UNK **, 4), M2C_UNK **, 0x10);
+    M2C_FIELD(entry, s32 *, 0x10) = readPackedAssetEntry(rawId | ((M2C_FIELD(loader, s32 *, 0x24) << 0x14) & 0xF00000));
+    M2C_FIELD(entry, s16 *, 4) = 0;
+    M2C_FIELD(entry, s16 *, 2) = (s16) size;
+    M2C_FIELD(entry, u16 *, 0) = (u16) (M2C_FIELD(entry, u16 *, 0) | 2);
     return 0;
 }
 

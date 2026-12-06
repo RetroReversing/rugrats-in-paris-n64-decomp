@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80238BE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to workerShutdownDrain in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,59 +18,59 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK flushWorkerCallback();                            /* extern */
 M2C_UNK osYieldThread();                            /* extern */
-extern u8 D_80060E50;
-extern u16 D_800695FA;
-extern s32 D_80069600;
-extern volatile u8 D_80069634;
-extern u8 D_80069635;
-extern s32 D_80069640;
-extern s32 D_80069644;
-extern s32 D_8006964C;
-extern s32 D_80069650;
-extern s32 D_80069658;
-extern s32 D_80069660;
-extern s32 D_80069664;
-extern s32 D_80069674;
-extern s32 D_80069678;
+extern u8 gAudioReady;
+extern u16 gAudioRingCount;
+extern s32 gVoiceTable;
+extern volatile u8 gAudioBufferReady;
+extern u8 gAudioFlushPending;
+extern s32 gMixBufferA;
+extern s32 gMixBufferB;
+extern s32 gAudioStateBlock;
+extern s32 gAudioStream;
+extern s32 gStreamBuffer;
+extern s32 gSlotPool;
+extern s32 gSlotBufferBase;
+extern s32 gSampleBufferBase;
+extern s32 gBufferNodes;
 extern volatile u16 D_8006968A;
-extern M2C_UNK (*D_800855EC)();
+extern M2C_UNK (*gAudioFlushCallback)();
 extern M2C_UNK (*D_800855F4)(M2C_UNK *);
-extern M2C_UNK (*D_80085604)(s32);
-extern s32 D_800C0138;
+extern M2C_UNK (*gAudioFreeFn)(s32);
+extern s32 gAudioBuffer;
 extern M2C_UNK updateAudioFrame;
 
-void func_80038DB4(void) {
-    if (D_80060E50 != 0) {
-        D_8006968A = D_800695FA;
+/* Shuts down audio: waits for the ring and buffer to drain, stops the update callback, and frees every audio buffer and table. */ void func_80038DB4(void) {
+    if (gAudioReady != 0) {
+        D_8006968A = gAudioRingCount;
         do {
 
         } while ((D_8006968A << 0x10) > 0);
         D_800855F4(&updateAudioFrame);
-        if (D_80069635 != 0) {
-            D_800855EC();
+        if (gAudioFlushPending != 0) {
+            gAudioFlushCallback();
             osYieldThread();
-            D_80069635 = 0;
+            gAudioFlushPending = 0;
         }
-        if (D_80069650 != 0) {
+        if (gAudioStream != 0) {
             flushWorkerCallback();
-            D_80085604(D_80069650);
-            D_80069650 = 0;
+            gAudioFreeFn(gAudioStream);
+            gAudioStream = 0;
         }
-        if (D_80069658 != 0) {
-            D_80085604(D_80069658);
+        if (gStreamBuffer != 0) {
+            gAudioFreeFn(gStreamBuffer);
         }
         do {
 
-        } while (D_80069634 != 0);
-        D_80085604(D_800C0138);
-        D_80085604(D_80069664);
-        D_80085604(D_80069660);
-        D_80085604(D_80069678);
-        D_80085604(D_80069674);
-        D_80085604(D_80069640);
-        D_80085604(D_80069644);
-        D_80085604(D_80069600);
-        D_80085604(D_8006964C);
+        } while (gAudioBufferReady != 0);
+        gAudioFreeFn(gAudioBuffer);
+        gAudioFreeFn(gSlotBufferBase);
+        gAudioFreeFn(gSlotPool);
+        gAudioFreeFn(gBufferNodes);
+        gAudioFreeFn(gSampleBufferBase);
+        gAudioFreeFn(gMixBufferA);
+        gAudioFreeFn(gMixBufferB);
+        gAudioFreeFn(gVoiceTable);
+        gAudioFreeFn(gAudioStateBlock);
     }
 }
 

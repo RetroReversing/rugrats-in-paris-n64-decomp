@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80284838 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007C440 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -22,7 +22,7 @@
 /* identical to func_8009A2B0 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801741E0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80170A00 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osProfileFlush in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
+/* identical to waitForAudioSync in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80025480 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006BF60 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027880 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -36,7 +36,7 @@
 /* identical to func_800E3BE0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B72F0_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in pi_raw_start_dma in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern s32 D_80000308;
+extern s32 osRomBase;
 extern s32 osVirtualToPhysical(void *);
 
 #define PI_DRAM_ADDR_REG (*(vu32 *)0xA4600000)
@@ -49,24 +49,24 @@ extern s32 osVirtualToPhysical(void *);
  * RAM address (physical) and the cart address (ROM base | cartAddr, 28 bits),
  * then the length minus one. direction 0 writes to the cart, 1 reads from it;
  * any other value returns -1. */
-s32 func_80051D70(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
+/* Starts a raw cartridge DMA on the PI (direction 0 = write to cart, 1 = read); returns -1 for any other direction. */ s32 func_80051D70(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
 {
-    vu32 *lenReg;
+    vu32 *lenRegPtr;
 
     while (PI_STATUS_REG & 3) {}
     PI_DRAM_ADDR_REG = osVirtualToPhysical(ramAddr);
-    PI_CART_ADDR_REG = (D_80000308 | cartAddr) & 0x1fffffff;
+    PI_CART_ADDR_REG = (osRomBase | cartAddr) & 0x1fffffff;
     switch (direction) {
     case 0:
-        lenReg = (vu32 *)PI_WR_LEN_REG;
+        lenRegPtr = (vu32 *)PI_WR_LEN_REG;
         break;
     case 1:
-        lenReg = (vu32 *)PI_RD_LEN_REG;
+        lenRegPtr = (vu32 *)PI_RD_LEN_REG;
         break;
     default:
         return -1;
     }
-    *lenReg = length - 1;
+    *lenRegPtr = length - 1;
     return 0;
 }
 

@@ -1,17 +1,20 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-typedef struct Node { struct Node *next; u32 addr; u32 size; } Node;
-Node *func_800270AC(Node *arg0, u32 arg1) {
-    struct { Node *best; u32 val; } s;
-    s.best = NULL;
-    s.val = -1U;
-    while (arg0 != NULL) {
-        if (arg0->size >= arg1 && arg0->addr < s.val) {
-            s.best = arg0;
-            s.val = arg0->addr;
+typedef struct MemBlock { struct MemBlock *next; u32 addr; u32 size; } MemBlock;
+
+/* Returns the free block that fits size and has the lowest address, or NULL if none fits. */
+MemBlock *func_800270AC(MemBlock *block, u32 size) {
+    struct { MemBlock *best; u32 bestAddr; } search;
+
+    search.best = NULL;
+    search.bestAddr = -1U;
+    while (block != NULL) {
+        if (block->size >= size && block->addr < search.bestAddr) {
+            search.best = block;
+            search.bestAddr = block->addr;
         }
-        arg0 = arg0->next;
+        block = block->next;
     }
-    return s.best;
+    return search.best;
 }
 

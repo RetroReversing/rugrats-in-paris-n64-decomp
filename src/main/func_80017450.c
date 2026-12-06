@@ -5,14 +5,14 @@ typedef struct {
     f32 x2, y2, z2;
 } Seg;
 
-s32 func_80017450(Seg *arg0, Seg *arg1, Seg *arg2) {
-    f32 dz0 = arg0->z2 - arg0->z1;
-    f32 dx1 = arg1->x1 - arg1->x2;
-    f32 dx0 = arg0->x2 - arg0->x1;
-    f32 dz1 = arg1->z1 - arg1->z2;
+/* Intersects two XZ-plane segments; on a hit writes the intersection point to hitOut and returns 1, otherwise returns 0. */ s32 func_80017450(Seg *segA, Seg *segB, Seg *hitOut) {
+    f32 dz0 = segA->z2 - segA->z1;
+    f32 dx1 = segB->x1 - segB->x2;
+    f32 dx0 = segA->x2 - segA->x1;
+    f32 dz1 = segB->z1 - segB->z2;
     f32 denom = dz0 * dx1 - dx0 * dz1;
-    f32 d01x = arg0->x1 - arg1->x1;
-    f32 d01z = arg0->z1 - arg1->z1;
+    f32 d01x = segA->x1 - segB->x1;
+    f32 d01z = segA->z1 - segB->z1;
     f32 num1, num2;
 
     if (denom == 0.0f) {
@@ -40,8 +40,8 @@ s32 func_80017450(Seg *arg0, Seg *arg1, Seg *arg2) {
     }
     {
         f32 t = num2 / denom;
-        arg2->x1 = arg0->x1 + t * dx0;
-        arg2->z1 = arg0->z1 + t * dz0;
+        hitOut->x1 = segA->x1 + t * dx0;
+        hitOut->z1 = segA->z1 + t * dz0;
     }
     return 1;
 }

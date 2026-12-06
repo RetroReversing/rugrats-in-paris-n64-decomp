@@ -1,46 +1,46 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 *func_80026690(s32);
-s32 func_80027FC8();
-extern char D_800855C0[];
-extern u16 D_800855C2;
-extern u8 D_800855C4[];
-extern s32 D_800BC960;
-extern s32 D_80112370;
-extern s32 *D_8011BEE8;
-extern s32 D_8011F7D0;
+s32 *allocChunkData(s32);
+s32 streamReadBlock();
+extern char gChunkHeader[];
+extern u16 gChunkFlags;
+extern u8 gChunkSize[];
+extern s32 gStreamCursor;
+extern s32 gStreamErrorFlag;
+extern s32 *gStaticChunkBuf;
+extern s32 gStreamHandle;
 
-s32 func_800253E0(s32 **arg0) {
-    s32 unset_v0;
-    s32 *var_s0;
-    s32 temp_a2;
+/* Reads one chunk from the stream: an 8-byte header (flags at +2, size at +4), an optional 0x20-byte extension if flag 2 is set, then the payload into the static buffer or a new allocation if flag 1 is clear. Sets gStreamErrorFlag on failure. */ s32 func_800253E0(s32 **outData) {
+    s32 unusedV0;
+    s32 *data;
+    s32 extraPos;
 
-    if (func_80027FC8(D_8011F7D0, D_800855C0, D_800BC960, 8, 0) & 0xFF) {
-        temp_a2 = D_800BC960 + 8;
-        D_800BC960 = temp_a2;
-        if (D_800855C2 & 2) {
-            if (func_80027FC8(D_8011F7D0, D_800855C0 + 8, temp_a2, 0x20, 0) & 0xFF) {
-                D_800BC960 += 0x20;
+    if (streamReadBlock(gStreamHandle, gChunkHeader, gStreamCursor, 8, 0) & 0xFF) {
+        extraPos = gStreamCursor + 8;
+        gStreamCursor = extraPos;
+        if (gChunkFlags & 2) {
+            if (streamReadBlock(gStreamHandle, gChunkHeader + 8, extraPos, 0x20, 0) & 0xFF) {
+                gStreamCursor += 0x20;
                 goto block_4;
             }
             goto block_9;
         }
 block_4:
-        if (D_800855C2 & 1) {
-            var_s0 = D_8011BEE8;
+        if (gChunkFlags & 1) {
+            data = gStaticChunkBuf;
         } else {
-            var_s0 = func_80026690(*(s32 *) D_800855C4);
+            data = allocChunkData(*(s32 *) gChunkSize);
         }
-        if (func_80027FC8(D_8011F7D0, D_8011BEE8, D_800BC960, *(s32 *) D_800855C4, 0) & 0xFF) {
-            D_800BC960 += *(s32 *) D_800855C4;
-            *arg0 = var_s0;
+        if (streamReadBlock(gStreamHandle, gStaticChunkBuf, gStreamCursor, *(s32 *) gChunkSize, 0) & 0xFF) {
+            gStreamCursor += *(s32 *) gChunkSize;
+            *outData = data;
             return 1;
         }
         goto block_9;
     }
 block_9:
-    D_80112370 = 1;
+    gStreamErrorFlag = 1;
     return 0;
 }
 

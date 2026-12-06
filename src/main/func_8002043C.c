@@ -18,21 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800200FC();                            /* extern */
+M2C_UNK stepScriptNodes();                            /* extern */
 M2C_UNK func_80020210();                            /* extern */
-M2C_UNK func_800202EC();                            /* extern */
-M2C_UNK func_800203E0();                            /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-extern u16 D_800BEB1C;
+M2C_UNK updateEffectList();                            /* extern */
+M2C_UNK runScriptNodeCallbacks();                            /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+extern u16 gMenuFlags;
 
+/* Per-frame loop: while gMenuFlags bit 0x4 is clear, runs the script node update passes; always waits one frame. */
 void func_8002043C(void) {
 loop_1:
-    if (!(D_800BEB1C & 4)) {
+    if (!(gMenuFlags & 4)) {
         func_80020210();
-        func_800200FC();
-        func_800202EC();
-        func_800203E0();
+        stepScriptNodes();
+        updateEffectList();
+        runScriptNodeCallbacks();
     }
-    func_800278F8(1);
+    waitFrames(1);
     goto loop_1;
 }
+

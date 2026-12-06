@@ -2,26 +2,26 @@
 #line 1 "func.c"
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec3 { f32 v[3]; } Vec3;
-extern Mtx4 D_80085610;
-extern Vec3 D_8011F6C0;
+extern Mtx4 gCurrentMatrix;
+extern Vec3 gVec4Scratch;
 
-void func_80022960(Mtx4 *arg0, Vec3 *arg1, Vec3 *arg2) {
-    Vec3 *dst;
+/* Transforms the point in by mtx (a NULL mtx means gCurrentMatrix, which is then kept) and stores the result in out; in-place use is safe. */ void func_80022960(Mtx4 *mtx, Vec3 *in, Vec3 *out) {
+    Vec3 *result;
     s32 i;
-    if (arg0 != NULL) {
-        D_80085610 = *arg0;
+    if (mtx != NULL) {
+        gCurrentMatrix = *mtx;
     } else {
-        arg0 = &D_80085610;
+        mtx = &gCurrentMatrix;
     }
-    dst = (arg1 == arg2) ? &D_8011F6C0 : arg2;
+    result = (in == out) ? &gVec4Scratch : out;
     for (i = 0; i < 3; i++) {
-        dst->v[i] = arg0->m[0][i] * arg1->v[0]
-                  + arg0->m[1][i] * arg1->v[1]
-                  + arg0->m[2][i] * arg1->v[2]
-                  + arg0->m[3][i];
+        result->v[i] = mtx->m[0][i] * in->v[0]
+                  + mtx->m[1][i] * in->v[1]
+                  + mtx->m[2][i] * in->v[2]
+                  + mtx->m[3][i];
     }
-    if (arg1 == arg2) {
-        *arg2 = *dst;
+    if (in == out) {
+        *out = *result;
     }
 }
 

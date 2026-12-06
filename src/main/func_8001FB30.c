@@ -36,62 +36,63 @@ typedef struct {
     f32 mtx[4][4];
 } State;
 
-void func_80022520(f32 (*)[4]);
-void func_800234FC(Quat *, f32 (*)[4]);
+void setIdentityMtx(f32 (*)[4]);
+void quatToMatrix(Quat *, f32 (*)[4]);
 
-void func_8001FB30(State *arg0, u16 arg1, Anim *arg2, s32 arg3, u16 arg4) {
+/* Samples an animation track at a frame: finds the track by id, copies the keyframe's rotation and position into the state, rebuilds its matrix, and sets how many frames remain. */
+void func_8001FB30(State *state, u16 trackId, Anim *anim, s32 frame, u16 playFlags) {
     Track *track = NULL;
-    Keyframe *kf;
+    Keyframe *keyframe;
     s32 i;
-    s32 total, prev;
-    u16 idx;
+    s32 endFrame, prevEndFrame;
+    u16 keyIdx;
 
-    for (i = 0; i < arg2->count; i++) {
-        track = arg2->tracks[i];
-        if (track->id == arg1) {
+    for (i = 0; i < anim->count; i++) {
+        track = anim->tracks[i];
+        if (track->id == trackId) {
             break;
         }
         track = NULL;
     }
-    kf = track->frames;
+    keyframe = track->frames;
     if (track == NULL) {
-        arg0->rot.x = 0.0f;
-        arg0->rot.y = 0.0f;
-        arg0->rot.z = 0.0f;
-        arg0->pos.x = 0.0f;
-        arg0->pos.y = 0.0f;
-        arg0->pos.z = 0.0f;
-        arg0->frame_idx = arg3;
-        arg0->rem = 0;
-        arg0->rot.w = 1.0f;
-        func_80022520(arg0->mtx);
+        state->rot.x = 0.0f;
+        state->rot.y = 0.0f;
+        state->rot.z = 0.0f;
+        state->pos.x = 0.0f;
+        state->pos.y = 0.0f;
+        state->pos.z = 0.0f;
+        state->frame_idx = frame;
+        state->rem = 0;
+        state->rot.w = 1.0f;
+        setIdentityMtx(state->mtx);
         return;
     }
-    total = 0;
-    prev = 0;
-    for (idx = 0; idx < track->count; idx++, kf++) {
-        total += kf->flags & ~0xC0;
-        if (arg3 < total) {
+    endFrame = 0;
+    prevEndFrame = 0;
+    for (keyIdx = 0; keyIdx < track->count; keyIdx++, keyframe++) {
+        endFrame += keyframe->flags & ~0xC0;
+        if (frame < endFrame) {
             break;
         }
-        prev = total;
+        prevEndFrame = endFrame;
     }
-    arg0->frame_idx = idx;
-    arg0->rot.x = kf->rot.x;
-    arg0->rot.y = kf->rot.y;
-    arg0->rot.z = kf->rot.z;
-    arg0->rot.w = kf->rot.w;
-    arg0->pos.x = kf->pos.x;
-    arg0->pos.y = kf->pos.y;
-    arg0->pos.z = kf->pos.z;
-    func_800234FC(&arg0->rot, arg0->mtx);
-    arg0->mtx[3][0] = arg0->pos.x;
-    arg0->mtx[3][1] = arg0->pos.y;
-    arg0->mtx[3][2] = arg0->pos.z;
-    if (arg4 & 8) {
-        arg0->rem = (total - arg3) - 1;
+    state->frame_idx = keyIdx;
+    state->rot.x = keyframe->rot.x;
+    state->rot.y = keyframe->rot.y;
+    state->rot.z = keyframe->rot.z;
+    state->rot.w = keyframe->rot.w;
+    state->pos.x = keyframe->pos.x;
+    state->pos.y = keyframe->pos.y;
+    state->pos.z = keyframe->pos.z;
+    quatToMatrix(&state->rot, state->mtx);
+    state->mtx[3][0] = state->pos.x;
+    state->mtx[3][1] = state->pos.y;
+    state->mtx[3][2] = state->pos.z;
+    if (playFlags & 8) {
+        state->rem = (endFrame - frame) - 1;
     } else {
-        arg0->rem = arg3 - prev;
+        state->rem = frame - prevEndFrame;
     }
 }
 

@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B3A0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000B528(M2C_UNK);                     /* extern */
-M2C_UNK func_8000B628(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_80024E0C(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_800BCC68;
-extern M2C_UNK D_801177B0;
-extern M2C_UNK func_8000B718;
+M2C_UNK replaceSfxCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
+M2C_UNK setupSfxCue(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK startSfxCueAlt(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+extern M2C_UNK gDebrisOwner;
+extern M2C_UNK gOverlapSets;
+extern M2C_UNK isObjectBoxVisible;
 
-void func_8001B17C(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
+/* Restarts debris cue 0x77 as 0x76 with the debris owner, stops 0x7D, and starts 0x7C. */ void func_8001B17C(void) {
+    M2C_UNK voiceId;
+    M2C_UNK statusCode;
 
-    func_8000B3A0(0x77, 0x76, 0x3E8);
-    func_8000B628(&D_800BCC68, &D_801177B0, 0x3E8, &func_8000B718);
-    func_8000B528(0x7D);
-    func_80024E0C(0x7C, &sp10, &sp14);
+    replaceSfxCue(0x77, 0x76, 0x3E8);
+    setupSfxCue(&gDebrisOwner, &gOverlapSets, 0x3E8, &isObjectBoxVisible);
+    startSfxCueDiscard(0x7D);
+    startSfxCueAlt(0x7C, &voiceId, &statusCode);
 }

@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-extern M2C_UNK D_8005CF60;
-extern s8 D_800C1E28;
+void popMenuToNode(s32); /* matched callee */
+extern M2C_UNK gMenuRootNode;
+extern s8 gMemCardReady;
 
-void func_80010C64(void) {
-    D_800C1E28 = 0;
-    func_8000D38C((s32) &D_8005CF60);
+/* Clears the memory-card ready flag and pops the menu stack back to the root node. */ void func_80010C64(void) {
+    gMemCardReady = 0;
+    popMenuToNode((s32) &gMenuRootNode);
 }

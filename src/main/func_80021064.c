@@ -18,27 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800219FC();
-s32 func_8002131C();
-s32 func_8002144C();
+s32 isEntryVisible();
+s32 defaultEntryEnter();
+s32 releaseEntryChildren();
 
+/* Walks an object's entry list and fires enter/exit callbacks for entries whose visibility changed; if the current entry is no longer visible, it first searches for a new one. */
 s32 func_80021064(void *arg0) {
     s32 pad[4];
-    s32 (*var_v0)(void *, void *, s32 *);
-    char *var_s1;
-    char *var_s1_2;
-    s32 temp_s4;
-    u32 temp_a1;
-    u32 var_s2;
-    void *temp_s3;
+    s32 (*callback)(void *, void *, s32 *);
+    char *entry;
+    char *cur;
+    s32 flagBit;
+    void *owner;
+    u32 curIndex;
+    u32 index;
 
     if (M2C_FIELD(arg0, s32 *, 0) & 2) {
         if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-            temp_a1 = M2C_FIELD(arg0, u32 *, 0xC);
-            var_s1 = M2C_FIELD(arg0, s32 **, 0x10);
-            if (temp_a1 == -1U) var_s2 = M2C_FIELD(arg0, u32 *, 8);
-            if (temp_a1 != -1U) {
-                if (!(func_800219FC(arg0, var_s1 + (temp_a1 << 6)) & 0xFF)) {
+            curIndex = M2C_FIELD(arg0, u32 *, 0xC);
+            entry = M2C_FIELD(arg0, s32 **, 0x10);
+            if (curIndex == -1U) index = M2C_FIELD(arg0, u32 *, 8);
+            if (curIndex != -1U) {
+                if (!(isEntryVisible(arg0, entry + (curIndex << 6)) & 0xFF)) {
                     M2C_FIELD(arg0, u32 *, 0xC) = -1U;
                 }
                 if (M2C_FIELD(arg0, u32 *, 0xC) == -1U) {
@@ -46,45 +47,45 @@ s32 func_80021064(void *arg0) {
                 }
             } else {
 block_6:
-                var_s2 = 0;
+                index = 0;
                 if (M2C_FIELD(arg0, u32 *, 8) != 0) {
                     do {
-                        if (func_800219FC(arg0, var_s1) & 0xFF) {
-                            M2C_FIELD(arg0, u32 *, 0xC) = var_s2;
+                        if (isEntryVisible(arg0, entry) & 0xFF) {
+                            M2C_FIELD(arg0, u32 *, 0xC) = index;
                         }
-                        var_s2 += 1;
-                        var_s1 += 0x40;
-                    } while (var_s2 < (u32) M2C_FIELD(arg0, u32 *, 8));
+                        index += 1;
+                        entry += 0x40;
+                    } while (index < (u32) M2C_FIELD(arg0, u32 *, 8));
                 }
             }
         }
-        temp_s3 = M2C_FIELD(arg0, s32 **, 4);
-        var_s1_2 = M2C_FIELD(arg0, s32 **, 0x10);
-        var_s2 = 0;
-        temp_s4 = 1 << M2C_FIELD(temp_s3, s32 *, 0x10);
+        owner = M2C_FIELD(arg0, s32 **, 4);
+        cur = M2C_FIELD(arg0, s32 **, 0x10);
+        index = 0;
+        flagBit = 1 << M2C_FIELD(owner, s32 *, 0x10);
         if (M2C_FIELD(arg0, u32 *, 8) != 0) {
             do {
-                if (M2C_FIELD(arg0, s32 (**)(void *, s32 *), 0x1C)(arg0, var_s1_2) & 0xFF) {
-                    if (!(*(s32 *)var_s1_2 & temp_s4)) {
-                        var_v0 = M2C_FIELD(arg0, s32 (**)(void *, void *, s32 *), 0x2C);
-                        if (var_v0 == NULL) {
-                            func_8002131C(arg0, temp_s3, var_s1_2);
+                if (M2C_FIELD(arg0, s32 (**)(void *, s32 *), 0x1C)(arg0, cur) & 0xFF) {
+                    if (!(*(s32 *)cur & flagBit)) {
+                        callback = M2C_FIELD(arg0, s32 (**)(void *, void *, s32 *), 0x2C);
+                        if (callback == NULL) {
+                            defaultEntryEnter(arg0, owner, cur);
                         } else {
                             goto block_17;
                         }
                     }
-                } else if (*(s32 *)var_s1_2 & temp_s4) {
-                    var_v0 = M2C_FIELD(arg0, s32 (**)(void *, void *, s32 *), 0x30);
-                    if (var_v0 != NULL) {
+                } else if (*(s32 *)cur & flagBit) {
+                    callback = M2C_FIELD(arg0, s32 (**)(void *, void *, s32 *), 0x30);
+                    if (callback != NULL) {
 block_17:
-                        var_v0(arg0, temp_s3, var_s1_2);
+                        callback(arg0, owner, cur);
                     } else {
-                        func_8002144C(arg0, temp_s3, var_s1_2);
+                        releaseEntryChildren(arg0, owner, cur);
                     }
                 }
-                var_s2 += 1;
-                var_s1_2 += 0x40;
-            } while (var_s2 < (u32) M2C_FIELD(arg0, u32 *, 8));
+                index += 1;
+                cur += 0x40;
+            } while (index < (u32) M2C_FIELD(arg0, u32 *, 8));
         }
     }
     return 1;

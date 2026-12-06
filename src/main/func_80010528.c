@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021C0C(s32);                         /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_80021D18(M2C_UNK);                     /* extern */
-extern s32 D_800BEC1C;
-extern void *D_80117818;
+M2C_UNK freeSprite(s32);                         /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK freeSpritesByGroup(M2C_UNK);                     /* extern */
+extern s32 gMenuCursor;
+extern void *gActiveMenu;
 
-void func_80010528(void) {
-    func_80021CB4(0xEE00);
-    func_80021D18(0x100);
-    if (D_800BEC1C != 0) {
-        func_80021C0C(D_800BEC1C);
+/* Frees the menu's object and sprite groups and its cursor sprite, then sets flags 0x30 on the active menu. */ void func_80010528(void) {
+    freeObjectsById(0xEE00);
+    freeSpritesByGroup(0x100);
+    if (gMenuCursor != 0) {
+        freeSprite(gMenuCursor);
     }
-    M2C_FIELD(D_80117818, s32 *, 8) = (s32) (M2C_FIELD(D_80117818, s32 *, 8) | 0x30);
+    M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, s32 *, 8) | 0x30);
 }
 

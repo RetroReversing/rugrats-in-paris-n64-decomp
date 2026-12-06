@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_800606F0;
+extern s32 gFrameCallback;
 
-s32 func_8002B360(s32 arg0) {
-    D_800606F0 = arg0;
+/* Stores the frame callback and reports success. */ s32 func_8002B360(s32 callback) {
+    gFrameCallback = callback;
     return 1;
 }
 

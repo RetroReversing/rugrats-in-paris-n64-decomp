@@ -10,17 +10,17 @@ typedef struct {
     u16 s1E;
 } ObjD87C;
 
-s32 func_8002D87C(ObjD87C *arg0, s32 *arg1) {
-    if (arg0->flags & 4) {
-        if (arg0->s1C >= 0x8000) {
-            arg0->s1C = 0;
+/* Returns table[frame] for the object's current frame; the frame index is at offset 0x1C when flag bit 2 is set, else at 0x10, and wraps to 0 once it reaches 0x8000. */ s32 func_8002D87C(ObjD87C *obj, s32 *table) {
+    if (obj->flags & 4) {
+        if (obj->s1C >= 0x8000) {
+            obj->s1C = 0;
         }
-        return arg1[arg0->s1C];
+        return table[obj->s1C];
     } else {
-        if (arg0->s10 >= 0x8000) {
-            arg0->s10 = 0;
+        if (obj->s10 >= 0x8000) {
+            obj->s10 = 0;
         }
-        return arg1[arg0->s10];
+        return table[obj->s10];
     }
 }
 

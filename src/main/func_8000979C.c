@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800BFE60;
-extern f32 D_800BFE64;
-extern f32 D_800BFE68;
-extern f32 D_800BFE6C;
-extern f32 D_800BFE70;
-extern f32 D_800BFE74;
+extern f32 gEffectOriginX;
+extern f32 gEffectOriginY;
+extern f32 gEffectOriginZ;
+extern f32 gEffectTargetX;
+extern f32 gEffectTargetY;
+extern f32 gEffectTargetZ;
 
-void func_8000979C(void *arg0, void *arg1) {
-    D_800BFE60 = M2C_FIELD(arg0, f32 *, 0);
-    D_800BFE64 = M2C_FIELD(arg0, f32 *, 4);
-    D_800BFE68 = M2C_FIELD(arg0, f32 *, 8);
-    D_800BFE6C = M2C_FIELD(arg1, f32 *, 0);
-    D_800BFE70 = M2C_FIELD(arg1, f32 *, 4);
-    D_800BFE74 = M2C_FIELD(arg1, f32 *, 8);
+/* Copies the origin and target XYZ vectors into the shared effect endpoint globals. */ void func_8000979C(void *origin, void *target) {
+    gEffectOriginX = M2C_FIELD(origin, f32 *, 0);
+    gEffectOriginY = M2C_FIELD(origin, f32 *, 4);
+    gEffectOriginZ = M2C_FIELD(origin, f32 *, 8);
+    gEffectTargetX = M2C_FIELD(target, f32 *, 0);
+    gEffectTargetY = M2C_FIELD(target, f32 *, 4);
+    gEffectTargetZ = M2C_FIELD(target, f32 *, 8);
 }

@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80022520(void *); /* matched callee */
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-void func_800225FC(void *arg0, f32 arg1) {
-    f32 temp_fs0;
-    f32 temp_fs1;
+void setIdentityMtx(void *); /* matched callee */
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
+/* Sets mtx to an identity matrix rotated by angle about the X axis (pitch). */ void func_800225FC(void *mtx, f32 angle) {
+    f32 cosAngle;
+    f32 sinAngle;
 
-    temp_fs0 = func_8004C250(arg1);
-    temp_fs1 = func_8004B770(arg1);
-    func_80022520(arg0);
-    M2C_FIELD(arg0, f32 *, 0x18) = temp_fs0;
-    M2C_FIELD(arg0, f32 *, 0x14) = temp_fs1;
-    M2C_FIELD(arg0, f32 *, 0x28) = temp_fs1;
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) -temp_fs0;
+    cosAngle = cosRad(angle);
+    sinAngle = sinRad(angle);
+    setIdentityMtx(mtx);
+    M2C_FIELD(mtx, f32 *, 0x18) = cosAngle;
+    M2C_FIELD(mtx, f32 *, 0x14) = sinAngle;
+    M2C_FIELD(mtx, f32 *, 0x28) = sinAngle;
+    M2C_FIELD(mtx, f32 *, 0x24) = (f32) -cosAngle;
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023562C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80032BCC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-s32 func_8003B6A8(s32, s32);                        /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+s32 setVoicePitchChain(s32, s32);                        /* extern */
+extern u8 gAudioReady;
 
-s32 func_80049884(s32 arg0, u16 arg1) {
-    s32 var_s0;
+/* Sets the pitch of a sound slot under the worker lock once audio is ready; returns -1 if not. */ s32 func_80049884(s32 slot, u16 pitch) {
+    s32 result;
 
-    var_s0 = -1;
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        var_s0 = func_8003B6A8(arg0, arg1 & 0xFFFF);
-        func_8003900C();
+    result = -1;
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        result = setVoicePitchChain(slot, pitch & 0xFFFF);
+        workerLockRelease();
     }
-    return var_s0;
+    return result;
 }
 

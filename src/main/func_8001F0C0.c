@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C010C;
+extern void *gFreeListTail;
 
-s32 func_8001F0C0(void) {
-    s32 var_v0;
-    s32 temp;
+/* Pops the tail node off the free list and returns its stored value, or 0 when the list is empty. */ s32 func_8001F0C0(void) {
+    s32 value;
+    s32 nodeValue;
 
-    var_v0 = 0;
-    if (D_800C010C != NULL) {
-        temp = M2C_FIELD(D_800C010C, s32 *, 4);
-        D_800C010C = M2C_FIELD(D_800C010C, M2C_UNK **, 0);
-        var_v0 = temp;
+    value = 0;
+    if (gFreeListTail != NULL) {
+        nodeValue = M2C_FIELD(gFreeListTail, s32 *, 4);
+        gFreeListTail = M2C_FIELD(gFreeListTail, M2C_UNK **, 0);
+        value = nodeValue;
     }
-    return var_v0;
+    return value;
 }
 

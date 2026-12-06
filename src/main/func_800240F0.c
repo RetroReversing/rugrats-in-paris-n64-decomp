@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800240F0(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft2;
-    f32 temp_ft3;
-    f32 temp;
-    f32 temp2;
-    f32 temp3;
+/* Returns the X component of the cross product (b - a) x (c - a) for triangle corners a, b, c. */ f32 func_800240F0(void *pA, void *pB, void *pC) {
+    f32 aY;
+    f32 aZ;
+    f32 vY;
+    f32 bY;
+    f32 uZ;
 
-    temp2 = M2C_FIELD(arg1, f32 *, 4);
-    temp_ft2 = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft3 = M2C_FIELD(arg0, f32 *, 8);
-    temp = M2C_FIELD(arg2, f32 *, 4) - temp_ft2;
-    temp3 = M2C_FIELD(arg1, f32 *, 8) - temp_ft3;
-    return ((temp2 - temp_ft2) * (M2C_FIELD(arg2, f32 *, 8) - temp_ft3)) - (temp3 * temp);
+    bY = M2C_FIELD(pB, f32 *, 4);
+    aY = M2C_FIELD(pA, f32 *, 4);
+    aZ = M2C_FIELD(pA, f32 *, 8);
+    vY = M2C_FIELD(pC, f32 *, 4) - aY;
+    uZ = M2C_FIELD(pB, f32 *, 8) - aZ;
+    return ((bY - aY) * (M2C_FIELD(pC, f32 *, 8) - aZ)) - (uZ * vY);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80243348 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002EB88 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -22,15 +22,15 @@ typedef struct VoiceUser {
 } VoiceUser;
 
 extern VoiceHandle D_800BEC20[];
-extern u8 D_800C1E58[];
+extern u8 gVoiceLookupTable[];
 extern VoiceLink D_8011B928[];
 extern u16 D_80117724;
 
 /* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */
-void func_80045908(VoiceUser *voice) {
-    s32 linkNext;
-    u16 linkPrev;
-    u8 chainNext;
+/* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */ void func_80045908(VoiceUser *voice) {
+    s32 nextLinkIndex;
+    u16 prevLinkIndex;
+    u8 nextHandleIndex;
     u8 slot;
     VoiceHandle *handle;
     VoiceLink *ownerLink;
@@ -41,25 +41,25 @@ void func_80045908(VoiceUser *voice) {
         if (slot != 0xFF) {
             D_800BEC20[slot].chain = handle->chain;
         } else {
-            D_800C1E58[voice->owner] = handle->chain;
+            gVoiceLookupTable[voice->owner] = handle->chain;
         }
-        chainNext = handle->chain;
-        if (chainNext != 0xFF) {
-            D_800BEC20[chainNext].slot = handle->slot;
+        nextHandleIndex = handle->chain;
+        if (nextHandleIndex != 0xFF) {
+            D_800BEC20[nextHandleIndex].slot = handle->slot;
             handle->state = 0U;
             return;
         }
-        if (handle->slot == chainNext) {
+        if (handle->slot == nextHandleIndex) {
             ownerLink = &D_8011B928[voice->owner];
-            linkNext = ownerLink->next;
-            if (linkNext != 0xFFFF) {
-                D_8011B928[linkNext].prev = ownerLink->prev;
+            nextLinkIndex = ownerLink->next;
+            if (nextLinkIndex != 0xFFFF) {
+                D_8011B928[nextLinkIndex].prev = ownerLink->prev;
             } else {
                 D_80117724 = ownerLink->prev;
             }
-            linkPrev = ownerLink->prev;
-            if (linkPrev != 0xFFFF) {
-                D_8011B928[linkPrev].next = ownerLink->next;
+            prevLinkIndex = ownerLink->prev;
+            if (prevLinkIndex != 0xFFFF) {
+                D_8011B928[prevLinkIndex].next = ownerLink->next;
             }
         }
         handle->state = 0U;

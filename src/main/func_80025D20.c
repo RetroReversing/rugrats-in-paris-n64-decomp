@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80020D04 (matched), with its names changed by decompdecomp */
+/* identical to allocLightNode (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_8011F358;
+extern M2C_UNK *gFreeEntryList;
 
-M2C_UNK *func_80025D20(void) {
-    M2C_UNK *ret;
-    ret = D_8011F358;
-    if (D_8011F358 != NULL)
+/* Pops the first entry off gFreeEntryList and returns it, or NULL when the list is empty. */ M2C_UNK *func_80025D20(void) {
+    M2C_UNK *entry;
+    entry = gFreeEntryList;
+    if (gFreeEntryList != NULL)
     {
-        ret = D_8011F358;
-        D_8011F358 = *D_8011F358;
+        entry = gFreeEntryList;
+        gFreeEntryList = *gFreeEntryList;
     }
-    return ret;
+    return entry;
 }
 

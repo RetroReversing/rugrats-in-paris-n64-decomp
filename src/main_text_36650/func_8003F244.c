@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023F074 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002AAC4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003E914(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK processSoundRequest(s32, M2C_UNK, M2C_UNK);       /* extern */
+extern u8 gAudioReady;
 
-void func_8003F244(s32 arg0, M2C_UNK arg1) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        func_8003E914(arg0, arg1, 0);
-        func_8003900C();
+/* Hands a sound request to processSoundRequest with the worker lock held, but only once audio is ready. */ void func_8003F244(s32 request, M2C_UNK outHandle) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        processSoundRequest(request, outHandle, 0);
+        workerLockRelease();
     }
 }
 

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80022520(void *); /* matched callee */
-extern M2C_UNK *D_800BCB78;
-extern M2C_UNK D_801176E0;
-extern s32 D_80117720;
+void setIdentityMtx(void *); /* matched callee */
+extern M2C_UNK *gViewMatrix;
+extern M2C_UNK gViewMatrixData;
+extern s32 gActiveView;
 
-void func_8001E630(void) {
-    func_80022520(&D_801176E0);
-    D_800BCB78 = &D_801176E0;
-    D_80117720 = 0;
+/* Sets the shared view matrix storage to identity, points gViewMatrix at it, and selects view 0. */ void func_8001E630(void) {
+    setIdentityMtx(&gViewMatrixData);
+    gViewMatrix = &gViewMatrixData;
+    gActiveView = 0;
 }

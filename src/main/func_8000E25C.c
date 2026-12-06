@@ -18,44 +18,44 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80021BEC();
-void func_80021CB4();
-void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
-void func_8002A448();
-extern u32 D_8005C08C[];
-extern u8 D_8011BE28;
+void setSpriteLayer();
+void freeObjectsById();
+void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
+void setSceneParams();
+extern u32 gSpriteSetTable[];
+extern u8 gCurrentSpriteSet;
 
-s32 func_8000E25C(void *arg0) {
-    char *var_s2;
-    s32 var_s3;
-    s32 temp_s0;
-    void *temp_v0;
-    void *var_s1;
-    int temp;
+/* Switches to the sprite set named in the header when it differs from the current one, and spawns each sprite in that set's table. */ s32 func_8000E25C(void *header) {
+    char *entry;
+    s32 i;
+    s32 newSetIdx;
+    void *sprite;
+    void *spriteData;
+    int setIdx;
 
-    temp = M2C_FIELD(arg0, u16 *, 8) & 0xF;
-    temp_s0 = temp;
-    if (D_8011BE28 != temp_s0) {
-        D_8011BE28 = temp_s0;
-        func_80021CB4(0xFE01);
-        var_s2 = D_8005C08C[temp];
-        if (var_s2 == NULL) {
+    setIdx = M2C_FIELD(header, u16 *, 8) & 0xF;
+    newSetIdx = setIdx;
+    if (gCurrentSpriteSet != newSetIdx) {
+        gCurrentSpriteSet = newSetIdx;
+        freeObjectsById(0xFE01);
+        entry = gSpriteSetTable[setIdx];
+        if (entry == NULL) {
             return 0;
         }
-        func_8002A448(0, 0, 0);
-        var_s3 = 0;
-        if (*(s32 *)var_s2 != 0) {
-            var_s1 = var_s2 + 0xC;
+        setSceneParams(0, 0, 0);
+        i = 0;
+        if (*(s32 *)entry != 0) {
+            spriteData = entry + 0xC;
             do {
                 do
                 {
-                  temp_v0 = func_80021F10(0xFE01, *(s32 *)var_s2, (f32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14 - 8), (f32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14 - 4), (s32) M2C_FIELD(var_s1, u16 *, var_s3 * 0x14 + 6)); func_80021BEC(temp_v0, (0x7530 - var_s3) & 0xFFFF); }
+                  sprite = spawnSpritePos(0xFE01, *(s32 *)entry, (f32) M2C_FIELD(spriteData, s32 *, i * 0x14 - 8), (f32) M2C_FIELD(spriteData, s32 *, i * 0x14 - 4), (s32) M2C_FIELD(spriteData, u16 *, i * 0x14 + 6)); setSpriteLayer(sprite, (0x7530 - i) & 0xFFFF); }
                 while (0);
-                M2C_FIELD(temp_v0, s32 *, 0x150) = (s32) M2C_FIELD(var_s1, s32 *, var_s3 * 0x14);
-                M2C_FIELD(temp_v0, s8 *, 0x150) = 0;
-                var_s2 += 0x14;
-                var_s3 += 1;
-            } while (*(s32 *)var_s2 != 0);
+                M2C_FIELD(sprite, s32 *, 0x150) = (s32) M2C_FIELD(spriteData, s32 *, i * 0x14);
+                M2C_FIELD(sprite, s8 *, 0x150) = 0;
+                entry += 0x14;
+                i += 1;
+            } while (*(s32 *)entry != 0);
         }
         /* Duplicate return node #7. Try simplifying control flow for better match */
         return 1;

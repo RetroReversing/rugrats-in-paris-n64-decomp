@@ -2,35 +2,35 @@
 #line 1 "func.c"
 /* Partial candidate from function #687194769505 in project #160; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern char D_80061B30[];
+extern char gCharTypeTable[];
 
-s32 func_8005385C(u8 *arg0) {
-    s32 var_a2;
-    s8 temp_v1;
-    char *var_a0;
-    u8 temp_a1;
-    s32 add_0x30;
+/* Parses an optional leading-whitespace, optional sign, then decimal digits from a string and returns the signed value. */ s32 func_8005385C(u8 *text) {
+    s32 value;
+    s8 signChar;
+    char *cursor;
+    u8 ch;
+    s32 asciiZero;
 
-    var_a0 = arg0;
-    var_a2 = 0;
-    while (*(D_80061B30 + *(u8 *)var_a0) & 1) {
-        var_a0 += 1;
+    cursor = text;
+    value = 0;
+    while (*(gCharTypeTable + *(u8 *)cursor) & 1) {
+        cursor += 1;
     }
-    if (((temp_v1 = (s8) *(u8 *)var_a0) == 0x2D) || (temp_v1 == 0x2B)) {
-        var_a0 += 1;
+    if (((signChar = (s8) *(u8 *)cursor) == 0x2D) || (signChar == 0x2B)) {
+        cursor += 1;
     }
     for (;;) {
-        temp_a1 = *(u8 *)var_a0;
-        var_a0 += 1;
-        if (!(*(D_80061B30 + (temp_a1 & 0xFF)) & 8)) {
+        ch = *(u8 *)cursor;
+        cursor += 1;
+        if (!(*(gCharTypeTable + (ch & 0xFF)) & 8)) {
             break;
         }
-        add_0x30 = 0x30;
-        var_a2 = (var_a2 * 0xA) - add_0x30 + (s8) temp_a1;
+        asciiZero = 0x30;
+        value = (value * 0xA) - asciiZero + (s8) ch;
     }
-    if (temp_v1 == 0x2D) {
-        var_a2 = -var_a2;
+    if (signChar == 0x2D) {
+        value = -value;
     }
-    return var_a2;
+    return value;
 }
 

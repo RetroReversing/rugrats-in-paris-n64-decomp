@@ -12,46 +12,46 @@ typedef struct Spr21AB0 {
     s32 u150, u154;
     s16 u158, u15A, u15C, u15E, u160, u162, u164, u166;
 } Spr21AB0;
-extern Spr21AB0 *func_80026690(s32);
-extern u16 D_800BEB1C;
-extern Spr21AB0 *D_8011BE80;
-extern f32 D_8011BEE4;
+extern Spr21AB0 *allocChunkData(s32);
+extern u16 gMenuFlags;
+extern Spr21AB0 *gSpriteList;
+extern f32 gBackdropDepth;
 
-Spr21AB0 *func_80021AB0(s16 arg0) {
-    Spr21AB0 *s = func_80026690(sizeof(Spr21AB0));
-    s32 i, j;
-    if (s != NULL) {
-        s->next = D_8011BE80;
-        D_8011BE80 = s;
-        s->u150 = 0x80808080;
-        s->u154 = -1;
-        s->u15A = arg0;
-        s->u158 = 0x300;
-        s->u15C = 0;
-        s->u114 = 0;
-        s->u162 = 0;
-        s->u164 = 0;
-        s->u108 = 0;
-        s->u10C = 0;
-        s->u4 = 0;
-        s->u130 = s->u134 = s->u144 = s->u148 = s->u14C = s->u138 = s->u13C = s->u140 = 0.0f;
-        s->u12C = 0.0f;
-        s->u118 = 0.0f;
-        s->u11C = 0.0f;
-        s->u124 = 1.0f;
-        s->u128 = 1.0f;
-        s->u120 = D_8011BEE4;
-        for (i = 0; i < 2; i++) {
-            for (j = 0; j < 4; j++) {
-                s->vtx[i][j].r = 0xFF;
-                s->vtx[i][j].g = 0xFF;
-                s->vtx[i][j].b = 0xFF;
-                s->vtx[i][j].a = 0xFF;
+/* Allocates a sprite, pushes it onto gSpriteList, and sets its defaults: layer, white vertex colours, unit scale and the backdrop depth. Returns NULL if the allocation fails. */
+Spr21AB0 *func_80021AB0(s16 layer) {
+    Spr21AB0 *sprite = allocChunkData(sizeof(Spr21AB0));
+    s32 row, col;
+    if (sprite != NULL) {
+        sprite->next = gSpriteList;
+        gSpriteList = sprite;
+        sprite->u150 = 0x80808080;
+        sprite->u154 = -1;
+        sprite->u15A = layer;
+        sprite->u158 = 0x300;
+        sprite->u15C = 0;
+        sprite->u114 = 0;
+        sprite->u162 = 0;
+        sprite->u164 = 0;
+        sprite->u108 = 0;
+        sprite->u10C = 0;
+        sprite->u4 = 0;
+        sprite->u130 = sprite->u134 = sprite->u144 = sprite->u148 = sprite->u14C = sprite->u138 = sprite->u13C = sprite->u140 = 0.0f;
+        sprite->u12C = 0.0f;
+        sprite->u118 = 0.0f;
+        sprite->u11C = 0.0f;
+        sprite->u124 = 1.0f;
+        sprite->u128 = 1.0f;
+        sprite->u120 = gBackdropDepth;
+        for (row = 0; row < 2; row++) {
+            for (col = 0; col < 4; col++) {
+                sprite->vtx[row][col].r = 0xFF;
+                sprite->vtx[row][col].g = 0xFF;
+                sprite->vtx[row][col].b = 0xFF;
+                sprite->vtx[row][col].a = 0xFF;
             }
         }
-        D_800BEB1C &= ~1;
-        return s;
+        gMenuFlags &= ~1;
+        return sprite;
     }
     return NULL;
 }
-

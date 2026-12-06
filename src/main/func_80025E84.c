@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C011C;
+extern void *gCallbackSlotList;
 
-void *func_80025E84(s32 arg0) {
-    void *var_v0;
-    void *var_v1;
+/* Walks gCallbackSlotList for a node whose id byte (+0xC) matches the low 8 bits of id; returns its payload at +4, or NULL. */ void *func_80025E84(s32 id) {
+    void *result;
+    void *node;
 
-    var_v1 = D_800C011C;
-    var_v0 = NULL;
-    if (var_v1 != NULL)
+    node = gCallbackSlotList;
+    result = NULL;
+    if (node != NULL)
     {
 for (;;)
 {
-        if (M2C_FIELD(var_v1, u8 *, 0xC) == (arg0 & 0xFF))
+        if (M2C_FIELD(node, u8 *, 0xC) == (id & 0xFF))
         {
-          void *temp;
-          temp = var_v1 + 4;
-          var_v0 = temp;
+          void *payload;
+          payload = node + 4;
+          result = payload;
         }
         else
         {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            if (var_v1 != NULL)
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+            if (node != NULL)
             {
                 continue;
             }
-            var_v0 = NULL;
+            result = NULL;
         }
 break;
 }
     }
-    return var_v0;
+    return result;
 }
 

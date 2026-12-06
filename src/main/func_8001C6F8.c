@@ -18,64 +18,64 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025B64();                    /* extern */
-s32 func_800260D0(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
-M2C_UNK func_800278F8();              /* extern */
-M2C_UNK func_8002C9A4();                            /* extern */
-extern s32 D_80066DF0;
-extern s32 D_80066DF4;
-extern s32 D_80066DF8;
-extern s32 D_80066DFC;
-extern volatile u8 D_80066E40;
-extern s32 D_800BF248;
-extern struct { s32 value; } D_8011F7DC;
-extern M2C_UNK func_8001CAD0;
+M2C_UNK releaseEntry();                    /* extern */
+s32 queueCallbackEvent(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK waitFrames();              /* extern */
+M2C_UNK enableBackdrop();                            /* extern */
+extern s32 gIrisX;
+extern s32 gIrisY;
+extern s32 gIrisWidth;
+extern s32 gIrisHeight;
+extern volatile u8 gFadeAlpha;
+extern s32 gTransitionSpeed;
+extern struct { s32 value; } gSpriteSequenceFlags;
+extern M2C_UNK emitIrisScissor;
 extern M2C_UNK func_8001CBC0;
 
-void func_8001C6F8(void) {
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 temp_v0_2;
+/* Runs the screen-open transition: grows a centred iris window to full screen, then fades the screen in from black. */ void func_8001C6F8(void) {
+    s32 inTask;
+    s32 outTask;
+    s32 newHeight;
+    s32 newWidth;
     s32 temp_v1_2;
 s32 __repair_phase_temp_v1_2;
-    u8 temp_v1;
+    u8 fadeValue;
 
-    D_80066E40 = 0xFF;
-    D_8011F7DC.value |= 0x100;
-    D_8011F7DC.value &= ~0x200;
-    func_800278F8(4);
-    func_8002C9A4();
-    temp_s3 = func_800260D0(0x10002, &func_8001CAD0, 0);
-    temp_s4 = func_800260D0(0x60001, &func_8001CBC0, 0);
-    D_80066DF0 = 0;
-    D_80066DF4 = 0;
-    D_80066DF8 = 0;
-    D_80066DFC = 0;
+    gFadeAlpha = 0xFF;
+    gSpriteSequenceFlags.value |= 0x100;
+    gSpriteSequenceFlags.value &= ~0x200;
+    waitFrames(4);
+    enableBackdrop();
+    inTask = queueCallbackEvent(0x10002, &emitIrisScissor, 0);
+    outTask = queueCallbackEvent(0x60001, &func_8001CBC0, 0);
+    gIrisX = 0;
+    gIrisY = 0;
+    gIrisWidth = 0;
+    gIrisHeight = 0;
     do {
-        func_800278F8(1);
-        temp_v0 = D_80066DFC + (D_800BF248 * 2);
-        D_80066DFC = temp_v0;
-        if (temp_v0 >= 0xF1) {
-            D_80066DFC = 0xF0;
+        waitFrames(1);
+        newHeight = gIrisHeight + (gTransitionSpeed * 2);
+        gIrisHeight = newHeight;
+        if (newHeight >= 0xF1) {
+            gIrisHeight = 0xF0;
         }
-        temp_v0_2 = (((D_80066DFC * 0x140) / 240) + 1) & ~1;
-        D_80066DF8 = temp_v0_2;
-        if (temp_v0_2 >= 0x141) {
-            D_80066DF8 = 0x140;
+        newWidth = (((gIrisHeight * 0x140) / 240) + 1) & ~1;
+        gIrisWidth = newWidth;
+        if (newWidth >= 0x141) {
+            gIrisWidth = 0x140;
         }
-        D_80066DF0 = (0x140 - D_80066DF8) / 2;
-        D_80066DF4 = (0xF0 - D_80066DFC) / 2;
-    } while (D_80066DFC < 0xF0);
-    func_80025B64(temp_s3);
-    if (D_80066E40 != 0) {
+        gIrisX = (0x140 - gIrisWidth) / 2;
+        gIrisY = (0xF0 - gIrisHeight) / 2;
+    } while (gIrisHeight < 0xF0);
+    releaseEntry(inTask);
+    if (gFadeAlpha != 0) {
         do {
-            func_800278F8(1);
-            __repair_phase_temp_v1_2 = D_80066E40 - (D_800BF248 * 5);
-            temp_v1 = __repair_phase_temp_v1_2 & ((s32) ~__repair_phase_temp_v1_2 >> 0x1F);
-            D_80066E40 = temp_v1;
-        } while (temp_v1 & 0xFF);
+            waitFrames(1);
+            __repair_phase_temp_v1_2 = gFadeAlpha - (gTransitionSpeed * 5);
+            fadeValue = __repair_phase_temp_v1_2 & ((s32) ~__repair_phase_temp_v1_2 >> 0x1F);
+            gFadeAlpha = fadeValue;
+        } while (fadeValue & 0xFF);
     }
-    func_80025B64(temp_s4);
+    releaseEntry(outTask);
 }
 

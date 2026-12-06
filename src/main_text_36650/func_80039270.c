@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802390A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036640 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,22 +17,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800695FC;
+extern s32 gAudioVoices;
 
-void func_80039270(s32 arg0, s32 arg1) {
+/* Sets a voice's ramp length to 20; when startRamp's low byte is set, also marks the voice as state 3 and starts its ramp from the current level. */ void func_80039270(s32 voiceIndex, s32 startRamp) {
 s32 __repair_operand;
 
-    void *temp_a0;
+    void *voice;
 
-    __repair_operand = D_800695FC;
-    temp_a0 = (arg0 * 0x68) + __repair_operand;
-    M2C_FIELD(temp_a0, u16 *, 0x28) = 0x14U;
-    if (arg1 & 0xFF) {
-        M2C_FIELD(temp_a0, s8 *, 0x5C) = 3;
-        M2C_FIELD(temp_a0, s32 *, 0x54) = 0;
-        M2C_FIELD(temp_a0, s32 *, 0x50) = 0;
-        M2C_FIELD(temp_a0, f32 *, 0x58) = (f32) M2C_FIELD(temp_a0, f32 *, 0x4C);
-        M2C_FIELD(temp_a0, u16 *, 0x48) = (u16) M2C_FIELD(temp_a0, u16 *, 0x28);
+    __repair_operand = gAudioVoices;
+    voice = (voiceIndex * 0x68) + __repair_operand;
+    M2C_FIELD(voice, u16 *, 0x28) = 0x14U;
+    if (startRamp & 0xFF) {
+        M2C_FIELD(voice, s8 *, 0x5C) = 3;
+        M2C_FIELD(voice, s32 *, 0x54) = 0;
+        M2C_FIELD(voice, s32 *, 0x50) = 0;
+        M2C_FIELD(voice, f32 *, 0x58) = (f32) M2C_FIELD(voice, f32 *, 0x4C);
+        M2C_FIELD(voice, u16 *, 0x48) = (u16) M2C_FIELD(voice, u16 *, 0x28);
     }
 }
 

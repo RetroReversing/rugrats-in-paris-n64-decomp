@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8001FCD0(s32);                           /* extern */
+void *createEffectObject(s32);                           /* extern */
 
-void *func_8001FDBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
-    void *temp_v0;
+/* Creates an effect object of the given type at a position, storing user data and OR-ing flagBits into its flags; returns the object or NULL. */ void *func_8001FDBC(s32 effectId, s32 userData, f32 posX, f32 posY, f32 posZ, s32 flagBits) {
+    void *effect;
 
-    temp_v0 = func_8001FCD0(arg0 & 0xFFFF);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x9C) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0xA4) = arg2;
-        M2C_FIELD(temp_v0, f32 *, 0xA8) = arg3;
-        M2C_FIELD(temp_v0, f32 *, 0xAC) = arg4;
-        M2C_FIELD(temp_v0, u16 *, 0x124) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x124) | arg5);
+    effect = createEffectObject(effectId & 0xFFFF);
+    if (effect != NULL) {
+        M2C_FIELD(effect, s32 *, 0x9C) = userData;
+        M2C_FIELD(effect, f32 *, 0xA4) = posX;
+        M2C_FIELD(effect, f32 *, 0xA8) = posY;
+        M2C_FIELD(effect, f32 *, 0xAC) = posZ;
+        M2C_FIELD(effect, u16 *, 0x124) = (u16) (M2C_FIELD(effect, u16 *, 0x124) | flagBits);
     }
-    return temp_v0;
+    return effect;
 }

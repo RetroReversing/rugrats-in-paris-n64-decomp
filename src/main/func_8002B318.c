@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800269AC(s32);                             /* extern */
-M2C_UNK func_800269F4(s32);                         /* extern */
-extern s32 D_800BEB48;
+s32 enterHeapRegion(s32);                             /* extern */
+M2C_UNK heapFree(s32);                         /* extern */
+extern s32 audioHeapPool;
 
-void func_8002B318(s32 arg0) {
-    s32 temp_s0;
+/* Frees a block from the audio heap region, then restores the previously active heap region. */ void func_8002B318(s32 block) {
+    s32 prevRegionId;
 
-    temp_s0 = func_800269AC(D_800BEB48);
-    func_800269F4(arg0);
-    func_800269AC(temp_s0);
+    prevRegionId = enterHeapRegion(audioHeapPool);
+    heapFree(block);
+    enterHeapRegion(prevRegionId);
 }

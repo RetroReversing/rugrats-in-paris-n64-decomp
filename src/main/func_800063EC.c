@@ -1,51 +1,51 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-void *func_8001FDBC(s32, s32, f32, f32, f32, s32);
-s32 func_80020540(s32);
-s16 *func_80026690(s32);
-f32 func_8004B770(f32);
-f32 func_8004C250(f32);
-s32 func_80004DE4(void *);
-s32 func_80020578(s32, s32);
+/* Spawns count spray particles from origin in a fan of about 90 degrees centred on baseAngle, each with a random speed, size and lifetime. */
+void *spawnEffectObject(s32, s32, f32, f32, f32, s32);
+s32 randomSymmetric(s32);
+s16 *allocChunkData(s32);
+f32 sinRad(f32);
+f32 cosRad(f32);
+s32 updateEffectObject(void *);
+s32 randomRange(s32, s32);
 extern s32 D_8005A334;
-extern s32 D_8011F7D8;
+extern s32 gMenuStateBlock;
 
-void func_800063EC(f32 *arg0, f32 arg1, u16 arg2) {
-    u16 i;
-    void *obj;
-    f32 scale, spread, angle, f1, f2, f3;
-    s16 *p;
+void func_800063EC(f32 *origin, f32 baseAngle, u16 count) {
+    u16 n;
+    void *particle;
+    f32 lifeTime, angleOffset, angle, cosA, sinA, speed;
+    s16 *animFrames;
 
-    if (D_8011F7D8 & 4) {
-        for (i = 0; i < arg2; i++) {
-            obj = func_8001FDBC(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
-            *(void **)((u8 *)obj + 0xA0) = &D_8005A334;
-            scale = (f32)func_80020578(0x12C, 0x1F4) / 100.0f;
-            *(f32 *)((u8 *)obj + 0xE0) = *(f32 *)((u8 *)obj + 0xE4) = scale;
-            *(f32 *)((u8 *)obj + 0xA4) = arg0[0];
-            *(f32 *)((u8 *)obj + 0xA8) = arg0[1];
-            *(f32 *)((u8 *)obj + 0xAC) = arg0[2];
-            spread = (f32)((f64)func_80020578(0x2D, 0x5A) * 0.017453291681077746);
-            if (i >= (arg2 >> 1)) {
-                spread = -spread;
+    if (gMenuStateBlock & 4) {
+        for (n = 0; n < count; n++) {
+            particle = spawnEffectObject(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
+            *(void **)((u8 *)particle + 0xA0) = &D_8005A334;
+            lifeTime = (f32)randomRange(0x12C, 0x1F4) / 100.0f;
+            *(f32 *)((u8 *)particle + 0xE0) = *(f32 *)((u8 *)particle + 0xE4) = lifeTime;
+            *(f32 *)((u8 *)particle + 0xA4) = origin[0];
+            *(f32 *)((u8 *)particle + 0xA8) = origin[1];
+            *(f32 *)((u8 *)particle + 0xAC) = origin[2];
+            angleOffset = (f32)((f64)randomRange(0x2D, 0x5A) * 0.017453291681077746);
+            if (n >= (count >> 1)) {
+                angleOffset = -angleOffset;
             }
-            angle = arg1 + spread;
-            f1 = func_8004C250(angle);
-            f2 = func_8004B770(angle);
-            f3 = (f32)((f64)func_80020578(0xA, 0x1E) * 256.0) / 100.0f;
-            *(f32 *)((u8 *)obj + 0xF4) = f3 * f1;
-            *(f32 *)((u8 *)obj + 0xF8) = (f32)((f64)func_80020578(0x23, 0x28) * 256.0) / 100.0f;
-            *(f32 *)((u8 *)obj + 0xFC) = f3 * f2;
-            *(f32 *)((u8 *)obj + 0xEC) = (f32)((f64)func_80020540(0xA) * 0.017453291681077746);
-            *(void **)((u8 *)obj + 0x90) = func_80004DE4;
-            *(f32 *)((u8 *)obj + 0x104) = -12.8f;
-            p = func_80026690(0xC);
-            *(s16 **)((u8 *)obj + 0x94) = p;
-            p[0] = 1;
-            p[1] = 0;
-            p[2] = 2;
-            func_80004DE4(obj);
+            angle = baseAngle + angleOffset;
+            cosA = cosRad(angle);
+            sinA = sinRad(angle);
+            speed = (f32)((f64)randomRange(0xA, 0x1E) * 256.0) / 100.0f;
+            *(f32 *)((u8 *)particle + 0xF4) = speed * cosA;
+            *(f32 *)((u8 *)particle + 0xF8) = (f32)((f64)randomRange(0x23, 0x28) * 256.0) / 100.0f;
+            *(f32 *)((u8 *)particle + 0xFC) = speed * sinA;
+            *(f32 *)((u8 *)particle + 0xEC) = (f32)((f64)randomSymmetric(0xA) * 0.017453291681077746);
+            *(void **)((u8 *)particle + 0x90) = updateEffectObject;
+            *(f32 *)((u8 *)particle + 0x104) = -12.8f;
+            animFrames = allocChunkData(0xC);
+            *(s16 **)((u8 *)particle + 0x94) = animFrames;
+            animFrames[0] = 1;
+            animFrames[1] = 0;
+            animFrames[2] = 2;
+            updateEffectObject(particle);
         }
     }
 }
-

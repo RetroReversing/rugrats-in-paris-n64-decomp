@@ -1,32 +1,32 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023891C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80035EBC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BBFC in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void initAudioMixer(s32 *, u16, u16, s32);
-void func_80038F7C(void);
+void initAudioSyncQueue(void);
 s32 osAiSetFrequency(s32);
-extern s32 D_800695F4;
+extern s32 gStreamRateScale;
 
-s32 func_80038AEC(s32 *arg0, u16 arg1, u16 arg2, s32 arg3) {
-    s32 v;
+/* Sets the output sample rate, stores it in gStreamRateScale, picks the rate mode from the flag bits and initializes the audio mixer with that configuration. */ s32 func_80038AEC(s32 *sampleRate, u16 voices, u16 streamMs, s32 flags) {
+    s32 rateMode;
 
-    func_80038F7C();
-    v = osAiSetFrequency(*arg0);
-    D_800695F4 = v;
-    *arg0 = v;
-    if (arg3 & 0x10000) {
-        v = 2;
-    } else if (arg3 & 0x20000) {
-        v = 3;
-    } else if (arg3 & 0x40000) {
-        v = 4;
-    } else if (arg3 & 0x80000) {
-        v = 0;
+    initAudioSyncQueue();
+    rateMode = osAiSetFrequency(*sampleRate);
+    gStreamRateScale = rateMode;
+    *sampleRate = rateMode;
+    if (flags & 0x10000) {
+        rateMode = 2;
+    } else if (flags & 0x20000) {
+        rateMode = 3;
+    } else if (flags & 0x40000) {
+        rateMode = 4;
+    } else if (flags & 0x80000) {
+        rateMode = 0;
     } else {
-        v = 1;
+        rateMode = 1;
     }
-    initAudioMixer(arg0, arg1, arg2, v);
+    initAudioMixer(sampleRate, voices, streamMs, rateMode);
     return 0;
 }
 

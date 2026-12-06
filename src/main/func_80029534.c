@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029534(s32 arg0, void *arg1) {
-    s32 var_a2;
+/* Adds baseOffset to each 4-byte offset entry of the table; the u16 count is at table offset 2 and the entries start at offset 4. */ void func_80029534(s32 baseOffset, void *table) {
+    s32 i;
     s32 var_v1;
 
-    var_a2 = 0;
-    if (M2C_FIELD(arg1, u16 *, 2) != 0) {
+    i = 0;
+    if (M2C_FIELD(table, u16 *, 2) != 0) {
         do {
-            M2C_FIELD((((var_a2 & 0xFFFF) * 4) + arg1), s32 *, 4) = (s32) (arg0 + M2C_FIELD((((var_a2 & 0xFFFF) * 4) + arg1), s32 *, 4));
-            var_a2 += 1;
+            M2C_FIELD((((i & 0xFFFF) * 4) + table), s32 *, 4) = (s32) (baseOffset + M2C_FIELD((((i & 0xFFFF) * 4) + table), s32 *, 4));
+            i += 1;
             
-        } while ((u32) (var_a2 & 0xFFFF) < (u16) M2C_FIELD(arg1, u16 *, 2));
+        } while ((u32) (i & 0xFFFF) < (u16) M2C_FIELD(table, u16 *, 2));
     }
 }
 

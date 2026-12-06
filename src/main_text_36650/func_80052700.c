@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800B1780 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B780 in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,16 +28,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80053260(void); /* matched callee */
+s32 siDeviceBusy(void); /* matched callee */
 extern M2C_UNK D_A0000000;
 
-s32 func_80052700(s32 arg0, s32 *arg1) {
+/* Reads a 32-bit SI register at addr (uncached) into *data, or returns -1 if the SI interface is busy. */ s32 func_80052700(s32 addr, s32 *data) {
     
 
-    if (func_80053260() != 0) {
+    if (siDeviceBusy() != 0) {
         return -1;
     }
-    *arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *data = *(s32 *)(addr | 0xA0000000);
     return 0;
 }
 

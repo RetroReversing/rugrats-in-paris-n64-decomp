@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800220A4(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C();                            /* extern */
-extern M2C_UNK func_8000B11C;
+M2C_UNK applyToSpritesInGroup(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask();                            /* extern */
+extern M2C_UNK fadeSpriteAlpha;
 
-void func_80015DCC(void) {
-    s32 var_s0;
+/* Task that steps the sprites in group 0xFE00 through their fade callback for 32 frames, then ends itself. */ void func_80015DCC(void) {
+    s32 frame;
 
-    var_s0 = 0;
+    frame = 0;
     do {
-        func_800220A4(0xFE00, &func_8000B11C);
-        func_800278F8(1);
-        var_s0 += 1;
-    } while ((u32) (var_s0 & 0xFFFF) < 0x20U);
-    func_8002798C();
+        applyToSpritesInGroup(0xFE00, &fadeSpriteAlpha);
+        waitFrames(1);
+        frame += 1;
+    } while ((u32) (frame & 0xFFFF) < 0x20U);
+    endCurrentTask();
 }

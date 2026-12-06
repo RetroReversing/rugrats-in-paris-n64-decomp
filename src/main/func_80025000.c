@@ -1,23 +1,23 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8002510C(s32); /* matched callee */
-s32 func_80027E8C(s32, s32 *); /* matched callee */
-extern s32 D_800BC960;
-extern s32 D_800BECA8;
-extern s32 D_80112370;
-extern s32 D_8011BEE8;
-extern s32 D_8011FD64;
+s32 loadStreamFile(s32); /* matched callee */
+s32 openStreamEntry(s32, s32 *); /* matched callee */
+extern s32 gStreamCursor;
+extern s32 gStreamFlags;
+extern s32 gStreamErrorFlag;
+extern s32 gStaticChunkBuf;
+extern s32 gStreamBufBlock;
 
-s32 func_80025000(s32 arg0) {
-    D_8011BEE8 = 0;
-    D_8011FD64 = 0;
-    D_800BC960 = 0;
-    if (!(D_800BECA8 & 1)) {
-        return func_8002510C(arg0) & 0xFF;
+/* Resets the stream state for fileIndex, then loads the whole file (flag bit 1 clear) or opens a stream entry for it; sets gStreamErrorFlag on failure. */ s32 func_80025000(s32 fileIndex) {
+    gStaticChunkBuf = 0;
+    gStreamBufBlock = 0;
+    gStreamCursor = 0;
+    if (!(gStreamFlags & 1)) {
+        return loadStreamFile(fileIndex) & 0xFF;
     }
-    if (!(func_80027E8C(arg0, NULL) & 0xFF)) {
-        D_80112370 = 1;
+    if (!(openStreamEntry(fileIndex, NULL) & 0xFF)) {
+        gStreamErrorFlag = 1;
     }
     return 1;
 }

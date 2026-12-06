@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,27 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80117818;
-extern s32 D_8011781C;
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
 
 typedef struct {
     char pad0[0x8];
     s32 m8;
 } Rec_func_8000D38C_temp_a0;
 
-void func_8000D38C(s32 arg0) {
-    void *temp_a0;
-    void *var_v1;
+/* Pops the menu stack back to targetNode, makes it the active menu again, and clears its flag bits. */ /* Pops the menu stack back to targetNode, makes its parent the active menu, and resets the selection. */ void func_8000D38C(s32 targetNode) {
+    void *menu;
+    void *node;
 
-    var_v1 = D_80117818;
-    if (M2C_FIELD(var_v1, s32 *, 4) != arg0) {
+    node = gActiveMenu;
+    if (M2C_FIELD(node, s32 *, 4) != targetNode) {
         do {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 4);
-        } while (M2C_FIELD(var_v1, s32 *, 4) != arg0);
+            node = M2C_FIELD(node, M2C_UNK **, 4);
+        } while (M2C_FIELD(node, s32 *, 4) != targetNode);
     }
-    temp_a0 = M2C_FIELD(var_v1, M2C_UNK **, 4);
-    D_8011781C = 0;
-    D_80117818 = temp_a0;
-    (((Rec_func_8000D38C_temp_a0 *) temp_a0)->m8) = (s32) ((((Rec_func_8000D38C_temp_a0 *) temp_a0)->m8) & ~0x17);
+    menu = M2C_FIELD(node, M2C_UNK **, 4);
+    gMenuSelected = 0;
+    gActiveMenu = menu;
+    (((Rec_func_8000D38C_temp_a0 *) menu)->m8) = (s32) ((((Rec_func_8000D38C_temp_a0 *) menu)->m8) & ~0x17);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80285B48 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076590 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
@@ -8,7 +8,7 @@
 /* identical to func_80068D10 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090C20 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80049FF0 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
+/* identical to flushDmaRequestQueue in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800836C0 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
@@ -72,23 +72,23 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80061720;
-extern u32 func_8004A400(void);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_8005194C(OSThread **);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
-/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 func_8004C580(OSMesgQueue *mq, OSMesg msg, s32 flag) {
+/* Sends a message to the front of a queue, ahead of others. When the queue is full, block=1 suspends the running thread until there is room; otherwise returns -1. Wakes the first thread waiting to receive. */ /* Sends a message to the front of a queue, ahead of others. When the queue is full, block=1 suspends the running thread until there is room; otherwise returns -1. Wakes the first waiting sender-side thread. */ /* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 func_8004C580(OSMesgQueue *mq, OSMesg msg, s32 block) {
     register u32 savedInterruptMask;
 
-    savedInterruptMask = func_8004A400();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
-        if (flag == 1) {
-            D_80061720->state = (1 << 3);
-            func_8005194C(&mq->fullqueue);
+        if (block == 1) {
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->fullqueue);
         } else {
             __osRestoreInt(savedInterruptMask);
             return -1;

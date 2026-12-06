@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,31 +17,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800031FC(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_8000457C(void *, void *, f32, f32, f32); /* extern */
-M2C_UNK func_80007F44(M2C_UNK, f32 *);              /* extern */
-M2C_UNK func_8001FE4C(void *);                      /* extern */
-extern void *D_8009E928;
+M2C_UNK addPlayerCounter(M2C_UNK, M2C_UNK);            /* extern */
+s32 boxesOverlap(void *, void *, f32, f32, f32); /* extern */
+M2C_UNK spawnSparkBurst(M2C_UNK, f32 *);              /* extern */
+M2C_UNK freeEffectObject(void *);                      /* extern */
+extern void *gLinkedPair;
 
-void func_800047D0(void *arg0) {
-    f32 sp18[3];
-    f32 temp_ft0;
-    f32 temp_fv1;
-    void *temp_s0;
+/* Bounces the spark off the horizontal limits of its owner's range, and when it overlaps the linked target spawns a burst at the target and frees the spark. */
+void func_800047D0(void *spark) {
+    f32 burstPos[3];
+    f32 ownerBaseX;
+    f32 sparkX;
+    void *target;
 
-    temp_ft0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x94), f32 *, 4);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0xA8);
-    if (((temp_ft0 + 51.2f) < temp_fv1) || (temp_fv1 < (temp_ft0 - 51.2f))) {
-        M2C_FIELD(arg0, f32 *, 0xF8) = (f32) -M2C_FIELD(arg0, f32 *, 0xF8);
+    ownerBaseX = M2C_FIELD(M2C_FIELD(spark, M2C_UNK **, 0x94), f32 *, 4);
+    sparkX = M2C_FIELD(spark, f32 *, 0xA8);
+    if (((ownerBaseX + 51.2f) < sparkX) || (sparkX < (ownerBaseX - 51.2f))) {
+        M2C_FIELD(spark, f32 *, 0xF8) = (f32) -M2C_FIELD(spark, f32 *, 0xF8);
     }
-    temp_s0 = D_8009E928;
-    if ((temp_s0 != NULL) && (func_8000457C(temp_s0, arg0 + 0xA4, 204.8f, 76.8f, 76.8f) & 0xFF)) {
-        func_800031FC(1, 0);
-        sp18[0] = M2C_FIELD(temp_s0, f32 *, 0x68);
-        sp18[1] = M2C_FIELD(temp_s0, f32 *, 0x6C) + 179.2f;
-        sp18[2] = M2C_FIELD(temp_s0, f32 *, 0x70);
-        func_80007F44(0xA, sp18);
-        func_8001FE4C(arg0);
+    target = gLinkedPair;
+    if ((target != NULL) && (boxesOverlap(target, spark + 0xA4, 204.8f, 76.8f, 76.8f) & 0xFF)) {
+        addPlayerCounter(1, 0);
+        burstPos[0] = M2C_FIELD(target, f32 *, 0x68);
+        burstPos[1] = M2C_FIELD(target, f32 *, 0x6C) + 179.2f;
+        burstPos[2] = M2C_FIELD(target, f32 *, 0x70);
+        spawnSparkBurst(0xA, burstPos);
+        freeEffectObject(spark);
     }
 }
-

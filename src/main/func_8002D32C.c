@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D32C(void *arg0) {
-    s32 var_v0;
-    s32 temp;
+/* Returns the skeleton pointer at offset 0x4C of a model when its skeleton flag (0x10000000) is set; otherwise returns 0. */ s32 func_8002D32C(void *model) {
+    s32 skeleton;
+    s32 skeletonFlag;
 
-    var_v0 = 0;
-    temp = M2C_FIELD(arg0, s32 *, 0) & 0x10000000;
-    if (!temp) {
-        return var_v0;
+    skeleton = 0;
+    skeletonFlag = M2C_FIELD(model, s32 *, 0) & 0x10000000;
+    if (!skeletonFlag) {
+        return skeleton;
     }
-    var_v0 = M2C_FIELD(arg0, s32 *, 0x4C);
-    return var_v0;
+    skeleton = M2C_FIELD(model, s32 *, 0x4C);
+    return skeleton;
 }
 

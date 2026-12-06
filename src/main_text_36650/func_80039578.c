@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802393A8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036948 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -18,14 +18,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK flushWorkerCallback();                            /* extern */
-extern s32 D_80069650;
-extern M2C_UNK (*D_80085604)(s32);
+extern s32 gAudioStream;
+extern M2C_UNK (*gAudioFreeFn)(s32);
 
-void func_80039578(void) {
-    if (D_80069650 != 0) {
+/* Flushes the worker callback, frees the audio stream through gAudioFreeFn, and clears the stream handle if one is open. */ void func_80039578(void) {
+    if (gAudioStream != 0) {
         flushWorkerCallback();
-        D_80085604(D_80069650);
-        D_80069650 = 0;
+        gAudioFreeFn(gAudioStream);
+        gAudioStream = 0;
     }
 }
 

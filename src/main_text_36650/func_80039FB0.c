@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80239DE0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037380 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -18,17 +18,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 retargetMatchingVoices(s32, s32, s32);                   /* extern */
-s32 func_80043860(s32, s32);                        /* extern */
+s32 getSlotBindEntry(s32, s32);                        /* extern */
 
-s32 func_80039FB0(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_v0;
+/* Retargets the voices in group to target when slotId is in use; returns -1 if the slot is unset, not in use, or the retarget fails. */ s32 func_80039FB0(s32 group, s32 slotId, s32 target) {
+    s32 slot;
+    s32 targetByte;
+    s32 result;
 
-    temp_s0 = arg1 & 0xFF;
-    if ((temp_s0 == 0xFF) || (temp_s1 = arg2 & 0xFF, ((func_80043860(temp_s0, temp_s1) & 0xFF) == 0)) || (temp_v0 = retargetMatchingVoices(arg0 & 0x7F, temp_s0, temp_s1), (temp_v0 == -1))) {
+    slot = slotId & 0xFF;
+    if ((slot == 0xFF) || (targetByte = target & 0xFF, ((getSlotBindEntry(slot, targetByte) & 0xFF) == 0)) || (result = retargetMatchingVoices(group & 0x7F, slot, targetByte), (result == -1))) {
         return -1;
     }
-    return temp_v0;
+    return result;
 }
 

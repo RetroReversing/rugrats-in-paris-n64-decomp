@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000B0D8(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x150) = 0x40;
+/* Sets the pulse byte at offset 0x150 of an object to 0x40, the low pulse level. */ /* Sets the pulse-level byte at offset 0x150 of an object to the low value (0x40). */ void func_8000B0D8(void *object) {
+    M2C_FIELD(object, s8 *, 0x150) = 0x40;
 }
 

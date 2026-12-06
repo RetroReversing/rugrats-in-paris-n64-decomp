@@ -1,43 +1,43 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023B4D8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainParam14Alt in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceChainParam14 in TWINE (matched), with its names changed by decompdecomp */
-void func_80042970(u8, u8, u8, u8);
-s32 func_800458A8(void);
-extern char D_8011BF28[];
-extern char D_8011BF3C[];
-extern char D_8011BF78[];
-extern unsigned char D_8011BF63[];
-extern unsigned char D_8011BF6D[];
-/* Walks a chain of linked voices and stores a 14-bit value on each as two 7-bit halves (high then low). Returns 0 if any voice was updated, -1 otherwise. */ s32 func_8003B6A8(s32 byteOffset, s32 value)
+void voiceStoreParam(u8, u8, u8, u8);
+s32 soundResolveHandle(void);
+extern char gVoiceNextHandle[];
+extern char gVoiceFlags[];
+extern char gVoiceHandle[];
+extern unsigned char gVoiceParamMain[];
+extern unsigned char gVoiceParamAlt[];
+/* Walks a chain of voices from the sound handle list and stores a 14-bit pitch on each as two 7-bit halves. Returns 0 if any voice was updated, -1 otherwise. */ /* Walks a chain of linked voices and stores a 14-bit value on each as two 7-bit halves (high then low). Returns 0 if any voice was updated, -1 otherwise. */ s32 func_8003B6A8(s32 unusedHandle, s32 pitch)
 {
   s32 status = -1;
-  s32 voiceHandle;
-  s32 voiceIndex;
+  s32 handle;
+  s32 voiceIdx;
   s32 nextOffset;
-  voiceHandle = func_800458A8();
-  if (voiceHandle != -1)
+  handle = soundResolveHandle();
+  if (handle != -1)
   {
-    while (voiceHandle != -1) {
-    voiceIndex = voiceHandle & 0xff;
-    byteOffset = voiceIndex * 0x1a0;
-    if ((*((s32 *) (D_8011BF78 + byteOffset))) != voiceHandle)
+    while (handle != -1) {
+    voiceIdx = handle & 0xff;
+    unusedHandle = voiceIdx * 0x1a0;
+    if ((*((s32 *) (gVoiceHandle + unusedHandle))) != handle)
     {
       return status;
     }
-    if ((*((s32 *) (D_8011BF3C + byteOffset))) & 2)
+    if ((*((s32 *) (gVoiceFlags + unusedHandle))) & 2)
     {
-      func_80042970(128, voiceIndex, D_8011BF6D[byteOffset], ((u32)(value & 0xffff)) >> 7);
-      func_80042970(129, voiceIndex, D_8011BF6D[byteOffset], value & 0x7f);
+      voiceStoreParam(128, voiceIdx, gVoiceParamAlt[unusedHandle], ((u32)(pitch & 0xffff)) >> 7);
+      voiceStoreParam(129, voiceIdx, gVoiceParamAlt[unusedHandle], pitch & 0x7f);
     }
     else
     {
-      func_80042970(128, voiceIndex, D_8011BF63[byteOffset], ((u32)(value & 0xffff)) >> 7);
-      func_80042970(129, voiceIndex, D_8011BF63[byteOffset], value & 0x7f);
+      voiceStoreParam(128, voiceIdx, gVoiceParamMain[unusedHandle], ((u32)(pitch & 0xffff)) >> 7);
+      voiceStoreParam(129, voiceIdx, gVoiceParamMain[unusedHandle], pitch & 0x7f);
     }
-    nextOffset = voiceIndex * 0x1a0;
-    voiceHandle = *((s32 *) (D_8011BF28 + nextOffset));
+    nextOffset = voiceIdx * 0x1a0;
+    handle = *((s32 *) (gVoiceNextHandle + nextOffset));
     status = 0;
     }
   }

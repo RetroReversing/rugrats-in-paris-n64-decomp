@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053A40(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK fillBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_800BCB80;
 extern M2C_UNK D_800BEB50;
 extern M2C_UNK D_8011FBA0;
 
-void func_80008C80(void) {
+/* Sets D_800BCB80 to 0x5000 and zeroes two work buffers (32 and 200 bytes). */ void func_80008C80(void) {
     D_800BCB80 = 0x5000;
-    func_80053A40(&D_800BEB50, 0, 0x20);
-    func_80053A40(&D_8011FBA0, 0, 0xC8);
+    fillBytes(&D_800BEB50, 0, 0x20);
+    fillBytes(&D_8011FBA0, 0, 0xC8);
 }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,35 +17,35 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021BEC(void *, s32);                         /* extern */
-extern f32 D_8011BEE4;
+M2C_UNK setSpriteLayer(void *, s32);                         /* extern */
+extern f32 gBackdropDepth;
 
 typedef struct {
     char pad0[0x120];
-    f32 m120;
+    f32 depth;
     char pad124[0x8];
-    f32 m12C;
+    f32 spin;
     char pad130[0x20];
-    u8 m150;
+    u8 alpha;
     char pad151[0x7];
-    u16 m158;
-} Rec_func_80015434_arg0;
+    u16 flags;
+} SpriteFall;
 
+/* Moves a sprite down by 24 units per frame, spinning it; once it reaches the backdrop depth it lands, clears its spin and flags, and updates its layer. */
 void func_80015434(void *arg0) {
-    f32 temp_fv1;
-    u16 var_a1;
+    f32 layerDepth;
+    u16 layer;
 
-    (((Rec_func_80015434_arg0 *) arg0)->m120) = (f32) ((((Rec_func_80015434_arg0 *) arg0)->m120) - 24.0f);
-    (((Rec_func_80015434_arg0 *) arg0)->m150) = (u8) ((((Rec_func_80015434_arg0 *) arg0)->m150) + 4);
-    (((Rec_func_80015434_arg0 *) arg0)->m12C) = (f32) ((((Rec_func_80015434_arg0 *) arg0)->m12C) + 0.1919862f);
-    if ((((Rec_func_80015434_arg0 *) arg0)->m120) <= D_8011BEE4) {
-        (((Rec_func_80015434_arg0 *) arg0)->m120) = (f32) D_8011BEE4;
-        (((Rec_func_80015434_arg0 *) arg0)->m150) = 0x80U;
-        (((Rec_func_80015434_arg0 *) arg0)->m12C) = 0.0f;
-        (((Rec_func_80015434_arg0 *) arg0)->m158) = (u16) ((((Rec_func_80015434_arg0 *) arg0)->m158) & 0xFFF8);
+    ((SpriteFall *) arg0)->depth = (f32) (((SpriteFall *) arg0)->depth - 24.0f);
+    ((SpriteFall *) arg0)->alpha = (u8) (((SpriteFall *) arg0)->alpha + 4);
+    ((SpriteFall *) arg0)->spin = (f32) (((SpriteFall *) arg0)->spin + 0.1919862f);
+    if (((SpriteFall *) arg0)->depth <= gBackdropDepth) {
+        ((SpriteFall *) arg0)->depth = (f32) gBackdropDepth;
+        ((SpriteFall *) arg0)->alpha = 0x80U;
+        ((SpriteFall *) arg0)->spin = 0.0f;
+        ((SpriteFall *) arg0)->flags = (u16) (((SpriteFall *) arg0)->flags & 0xFFF8);
     }
-    temp_fv1 = (((Rec_func_80015434_arg0 *) arg0)->m120);
-    var_a1 = (u32)temp_fv1;
-    func_80021BEC(arg0, var_a1 & 0xFFFF);
+    layerDepth = ((SpriteFall *) arg0)->depth;
+    layer = (u32)layerDepth;
+    setSpriteLayer(arg0, layer & 0xFFFF);
 }
-

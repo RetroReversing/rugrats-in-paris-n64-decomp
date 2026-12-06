@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(M2C_UNK);                       /* extern */
-extern void *D_8011F95C;
+void *allocChunkData(M2C_UNK);                       /* extern */
+extern void *gPendingFreeHead;
 
-s32 func_80030224(s32 arg0, s16 arg1, s32 arg2) {
-    void *temp_v0;
-    void *temp_v1;
+/* Allocates a 16-byte record holding handle, kind and data and pushes it onto the gPendingFreeHead list; returns 0 if allocation fails. */ s32 func_80030224(s32 handle, s16 kind, s32 data) {
+    void *rec;
+    void *prevHead;
 
-    temp_v0 = func_80026690(0x10);
-    if (temp_v0 == NULL) {
+    rec = allocChunkData(0x10);
+    if (rec == NULL) {
         return 0;
     }
-    temp_v1 = D_8011F95C;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg0;
-    M2C_FIELD(temp_v0, s16 *, 8) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg2;
-    D_8011F95C = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_v1;
+    prevHead = gPendingFreeHead;
+    M2C_FIELD(rec, s32 *, 4) = handle;
+    M2C_FIELD(rec, s16 *, 8) = kind;
+    M2C_FIELD(rec, s32 *, 0xC) = data;
+    gPendingFreeHead = rec;
+    M2C_FIELD(rec, M2C_UNK **, 0) = prevHead;
     return 1;
 }
 

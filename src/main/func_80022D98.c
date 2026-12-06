@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_80022DD4 (100% similar), tried by autopilot */
+/* draft from the matched look-alike rotateRollMtx (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002266C(M2C_UNK *);                   /* extern */
-M2C_UNK func_8002286C(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK setYawMtx(M2C_UNK *);                   /* extern */
+M2C_UNK multiplyMtx4(s32, M2C_UNK *, s32);         /* extern */
 
-void func_80022D98(s32 arg0) {
-    u8 sp10[0x40];
+/* Builds a yaw rotation matrix and multiplies the matrix at mtx by it, in place. */ void func_80022D98(s32 mtx) {
+    u8 yawMtx[0x40];
 
-    func_8002266C(sp10);
-    func_8002286C(arg0, sp10, arg0);
+    setYawMtx(yawMtx);
+    multiplyMtx4(mtx, yawMtx, mtx);
 }
 

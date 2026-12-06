@@ -18,34 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_80020540(s32); /* matched callee */
-void *func_80026690(s32); /* matched callee */
-M2C_UNK func_80004DE4(void *);                      /* extern */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+s32 randomSymmetric(s32); /* matched callee */
+void *allocChunkData(s32); /* matched callee */
+M2C_UNK updateEffectObject(void *);                      /* extern */
 extern f64 D_80063BD0;
 
-void func_80006674(void *arg0, f32 arg1) {
-    void *p;
-    f64 temp_fv0;
-    void *temp_v0;
+/* Spawns an effect object at pos with the given lifetime, a random upward velocity, and a chunk data block that drives its update. */ void func_80006674(void *pos, f32 lifetime) {
+    void *chunk;
+    f64 randomVel;
+    void *effect;
 
-    temp_v0 = func_8001FDBC(0x5488, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0);
-        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 4);
-        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(arg0, f32 *, 8);
-        temp_fv0 = (f64) func_80020540(0xA) * D_80063BD0;
-        M2C_FIELD(temp_v0, f32 *, 0xE4) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0xE0) = arg1;
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x90) = func_80004DE4;
-        M2C_FIELD(temp_v0, f32 *, 0x104) = -25.6f;
-        M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv0;
-        p = func_80026690(0xC);
-        M2C_FIELD(temp_v0, void **, 0x94) = p;
-        *(s16 *)p = 1;
-        M2C_FIELD(p, s16 *, 2) = 0;
-        M2C_FIELD(p, s16 *, 4) = 2;
-        func_80004DE4(temp_v0);
+    effect = spawnEffectObject(0x5488, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
+    if (effect != NULL) {
+        M2C_FIELD(effect, f32 *, 0xA4) = (f32) M2C_FIELD(pos, f32 *, 0);
+        M2C_FIELD(effect, f32 *, 0xA8) = (f32) M2C_FIELD(pos, f32 *, 4);
+        M2C_FIELD(effect, f32 *, 0xAC) = (f32) M2C_FIELD(pos, f32 *, 8);
+        randomVel = (f64) randomSymmetric(0xA) * D_80063BD0;
+        M2C_FIELD(effect, f32 *, 0xE4) = lifetime;
+        M2C_FIELD(effect, f32 *, 0xE0) = lifetime;
+        M2C_FIELD(effect, M2C_UNK (**)(void *), 0x90) = updateEffectObject;
+        M2C_FIELD(effect, f32 *, 0x104) = -25.6f;
+        M2C_FIELD(effect, f32 *, 0xEC) = (f32) randomVel;
+        chunk = allocChunkData(0xC);
+        M2C_FIELD(effect, void **, 0x94) = chunk;
+        *(s16 *)chunk = 1;
+        M2C_FIELD(chunk, s16 *, 2) = 0;
+        M2C_FIELD(chunk, s16 *, 4) = 2;
+        updateEffectObject(effect);
     }
 }
 

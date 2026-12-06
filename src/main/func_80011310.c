@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
+void popMenuToNode(s32); /* matched callee */
 extern s8 D_8005B990;
-extern M2C_UNK D_8005D8A4;
+extern M2C_UNK gMenuAltRootNode;
 
-void func_80011310(void) {
+/* Clears the menu flag at D_8005B990 and pops the menu stack back to the alternate root node. */ void func_80011310(void) {
     D_8005B990 = 0;
-    func_8000D38C((s32) &D_8005D8A4);
+    popMenuToNode((s32) &gMenuAltRootNode);
 }

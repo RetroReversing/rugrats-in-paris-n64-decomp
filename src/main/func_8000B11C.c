@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000B11C(void *arg0) {
-    u8 temp_v1;
+/* Lowers the sprite's alpha by 4, stopping at 0. */
+void func_8000B11C(void *sprite) {
+    u8 alpha;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x150);
-    if (temp_v1 >= 4U) {
-        M2C_FIELD(arg0, u8 *, 0x150) = (u8) (temp_v1 - 4);
+    alpha = M2C_FIELD(sprite, u8 *, 0x150);
+    if (alpha >= 4U) {
+        M2C_FIELD(sprite, u8 *, 0x150) = (u8) (alpha - 4);
     } else {
-        M2C_FIELD(arg0, u8 *, 0x150) = 0U;
+        M2C_FIELD(sprite, u8 *, 0x150) = 0U;
     }
 }
-

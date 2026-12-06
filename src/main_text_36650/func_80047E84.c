@@ -1,53 +1,53 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802458C4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceTick in TWINE (local match library) (matched), with its names changed by decompdecomp */
-void func_800392C8(s32 index, u16 *data);
-s32 func_8004728C(void *, u32 *);
+void setAudioVoiceParams(s32 index, u16 *data);
+s32 audioApplyVoiceConfig(void *, u32 *);
 s32 audioCmdNoteOn(void *, u32 *);
-s32 func_80046B98(void *, void *);
-s32 func_800470FC(void *, u32 *);
-s32 func_800390A0(u8);
-s32 func_80046D30(u8 *, u8 *);
-s32 func_80039270(u8, s32);
-s32 func_80039480(u8);
-s32 func_800396D0(s32);
-s32 func_80039D28(void *);
-s32 func_80042698(u32 *);
-s32 func_800426A8(u32 *, void *);
-s32 func_80043794(u8, u8, u8);
-u8 func_800437D8(u8, u8);
-s32 func_8004381C(u8, u8, s32);
-s32 func_800438A4(void *);
-u32 func_80043C8C(void *);
-s32 func_80043D0C(s32);
-s32 func_80043E34(void *, s32, s32);
-s32 func_800451A4(u32);
-void *func_8004535C(s32);
-s32 func_80045A04(void *, u8);
-s32 func_80046FD4(void *, u32 *);
-s32 func_800473D4(void *, u32 *);
-s32 func_800475FC(void *, u32 *);
-s32 func_800476F4(void *, u32 *, s32);
-s32 func_80047880(void *, u32 *);
-s32 func_80047AC4(void *, u32 *, s32);
-s32 func_80047D14(void *, u32 *, s32);
-s32 func_80042528();
-s32 func_800461A4(void *);
-s32 func_8004565C(void *);
-extern u32 D_80082FBC;
-extern u8 D_80082FBD;
-extern u8 D_80082FBE;
-extern s32 D_80082FC0;
-extern s32 D_800BCB84;
-extern u8 D_800BCC60;
-extern s32 D_800BEBF0;
-extern s32 D_800C2360;
-extern s32 D_8011BF3C;
-extern s32 D_8011BF78;
-extern s32 D_8011F91C;
-extern s32 D_8011F93C;
-extern u8 D_8011FD44;
+s32 audioUpdateClipSelection(void *, void *);
+s32 audioVoiceApplyEnvelope(void *, u32 *);
+s32 audioVoiceIsActive(u8);
+s32 audioVoiceStepTimer(u8 *, u8 *);
+s32 resetAudioVoiceRamp(u8, s32);
+s32 clearVoiceState(u8);
+s32 hzToPitchStep(s32);
+s32 updateAudioVoiceParams(void *);
+s32 shiftSampleLength8(u32 *);
+s32 scaleSampleLengthByRate(u32 *, void *);
+s32 setSlotLookupEntry(u8, u8, u8);
+u8 getSlotLookupEntry(u8, u8);
+s32 setSlotBindEntry(u8, u8, s32);
+s32 initPlayerChannels(void *);
+u32 getChannelSenaryModulation(void *);
+s32 remapSoundIndex(s32);
+s32 seqWriteIndirectVar(void *, s32, s32);
+s32 lookupSoundBank(u32);
+void *lookupVoiceCurve(s32);
+s32 linkVoiceIntoGroup(void *, u8);
+s32 adjustVoiceLevelAndRefreshClip(void *, u32 *);
+s32 computeVoicePitchKey(void *, u32 *);
+s32 computeVoiceLevel(void *, u32 *);
+s32 startVoiceParamRamp(void *, u32 *, s32);
+s32 seqPlayRandomNote(void *, u32 *);
+s32 seqExecArithmetic(void *, u32 *, s32);
+s32 seqCmdCompareBranch(void *, u32 *, s32);
+s32 randomU16Next();
+s32 releaseAudioVoice(void *);
+s32 voiceListRemove(void *);
+extern u32 gSeqCmdWord;
+extern u8 gSeqCmdByte1;
+extern u8 gSeqCmdArg;
+extern s32 gSeqCmdOperand;
+extern s32 gVoiceChannelClips;
+extern u8 gSeqRunning;
+extern s32 gVoiceDirectClips;
+extern s32 gSeqTickInterval;
+extern s32 gVoiceFlags;
+extern s32 gVoiceHandle;
+extern s32 gSeqGlobalVars;
+extern s32 gWorkerSlotValues;
+extern u8 gVoiceCount;
 inline static char *inline_fn(void *arg0)
 {
   return (char *) arg0;
@@ -64,7 +64,7 @@ typedef struct { Marker m[4]; u8 count; } MarkerList;
 static inline void addMarker(void *voice, MarkerList *list, u32 mask)
 {
   u32 flags = *((s32 *) (((char *) voice) + 0x24));
-  u8 arg = *((u8 *) (((char *) (&D_80082FC0)) + 3));
+  u8 arg = *((u8 *) (((char *) (&gSeqCmdOperand)) + 3));
   u8 n;
   if (!(flags & mask) || arg == 0)
   {
@@ -75,23 +75,23 @@ static inline void addMarker(void *voice, MarkerList *list, u32 mask)
   if (n < 4)
   {
     list->count = n + 1;
-    list->m[n].id = func_80043D0C(D_80082FBE);
+    list->m[n].id = remapSoundIndex(gSeqCmdArg);
     list->m[n].arg = arg;
-    list->m[n].value = ((*((s16 *) (&D_80082FBC))) * 256) / 100;
+    list->m[n].value = ((*((s16 *) (&gSeqCmdWord))) * 256) / 100;
   }
 }
 
 static inline void seqBranchAtLeast(void *voice, u16 value)
 {
-  u32 command = D_80082FBC;
+  u32 command = gSeqCmdWord;
   s32 entry;
-  if (value >= D_80082FBE)
+  if (value >= gSeqCmdArg)
   {
-    entry = func_800451A4(command >> 0x10);
+    entry = lookupSoundBank(command >> 0x10);
     if (entry != 0)
     {
       *((s32 *) (((char *) voice) + 0)) = entry;
-      *((void **) (((char *) voice) + 4)) = (void *) (entry + ((*((u16 *) (((char *) (&D_80082FC0)) + 2))) * 8));
+      *((void **) (((char *) voice) + 4)) = (void *) (entry + ((*((u16 *) (((char *) (&gSeqCmdOperand)) + 2))) * 8));
     }
   }
 }
@@ -112,14 +112,14 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
       slot = id;
       if (bank == 0xFF)
       {
-        if (((u8 *) (&D_800BEBF0))[slot] == slot)
+        if (((u8 *) (&gVoiceDirectClips))[slot] == slot)
         {
           return 1;
         }
       }
       else
       {
-        u8 (*rows)[16] = (u8 (*)[16]) &D_800BCB84;
+        u8 (*rows)[16] = (u8 (*)[16]) &gVoiceChannelClips;
         if (rows[bank][channel] == slot)
         {
           return 1;
@@ -261,11 +261,11 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     if (temp_v1 & 1)
     {
       *((s32 *) (((char *) arg0) + 0x24)) = (s32) (temp_v1 & (~1));
-      func_80039480(*((u8 *) (((char *) arg0) + 0x63)));
+      clearVoiceState(*((u8 *) (((char *) arg0) + 0x63)));
     }
     if (!((*((s32 *) (((char *) arg0) + 0x24))) & 0x40))
     {
-    func_800438A4(arg0);
+    initPlayerChannels(arg0);
     temp_v0_2 = *(((u8 *) arg0) + 0x54);
     temp_v1_2 = *(((u8 *) arg0) + 0x52);
     temp_a2 = *(((u8 *) arg0) + 0x56);
@@ -276,7 +276,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     *((s32 *) (((u8 *) arg0) + 0x34)) = temp_v1_2;
     *((u8 *) (((char *) arg0) + 0x2F)) = temp_a2;
     *((s32 *) (((char *) arg0) + 0x38)) = (s32) ((*((u8 *) (((char *) arg0) + 0x53))) << 0x10);
-    temp_v0 = func_800437D8(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)));
+    temp_v0 = getSlotLookupEntry(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)));
     if ((temp_v0 & 0xFF) != 0xFF)
     {
       *((u8 *) (((char *) arg0) + 0xC1)) = temp_v0;
@@ -285,7 +285,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     {
       *((u8 *) (((char *) arg0) + 0xC1)) = (u8) (*((volatile u16 *) (((char *) arg0) + 0x4E)));
     }
-    func_80043794(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x4F)));
+    setSlotLookupEntry(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x4F)));
     temp_v1_3 = *((s32 *) (((char *) arg0) + 0x60));
     if ((temp_v1_3 != (-1)) && ((temp_a1 = *((u8 *) (((char *) arg0) + 0x4A)), temp_a1 != 0xFF)))
     {
@@ -293,11 +293,11 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
       temp_v0_2 = *((u8 *) (((char *) arg0) + 0x4B));
       if (temp_v0_2 == 0xFF)
       {
-        ((s8 *) &D_800BEBF0)[(u8) value] = value;
+        ((s8 *) &gVoiceDirectClips)[(u8) value] = value;
       }
       else
       {
-        s8 (*rows)[16] = (s8 (*)[16]) &D_800BCB84;
+        s8 (*rows)[16] = (s8 (*)[16]) &gVoiceChannelClips;
         rows[temp_v0_2][temp_a1] = value;
       }
     }
@@ -339,7 +339,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     goto block_19;
     }
     *((s32 *) (((char *) arg0) + 0x24)) = 0;
-    func_800461A4(arg0);
+    releaseAudioVoice(arg0);
 
     return;
   }
@@ -366,20 +366,20 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
   {
     s32 commandResult;
     u8 done;
-    D_800BCC60 = 1;
+    gSeqRunning = 1;
         do {
     {
-    volatile u32 *commandWord = &D_80082FBC;
+    volatile u32 *commandWord = &gSeqCmdWord;
     *commandWord = *((u32 *) (((char *) (*((void **) (((char *) arg0) + 4)))) + 0));
 
-    *((u32 *) (((char *) (&D_80082FC0)) + 0)) = (u32) (*((u32 *) (((char *) (*((void **) (((char *) arg0) + 4)))) + 4)));
+    *((u32 *) (((char *) (&gSeqCmdOperand)) + 0)) = (u32) (*((u32 *) (((char *) (*((void **) (((char *) arg0) + 4)))) + 4)));
     *((void **) (((char *) arg0) + 4)) = (void *) ((*((void **) (((char *) arg0) + 4))) + 8);
     temp_v1_5 = *commandWord & 0x7F;
     }
     switch (temp_v1_5)
     {
       case 0x1:
-        if (D_80082FBE && ((temp_v1_6 = *((s32 *) (((char *) arg0) + 8)), done = 0, temp_v1_6 != 0)))
+        if (gSeqCmdArg && ((temp_v1_6 = *((s32 *) (((char *) arg0) + 8)), done = 0, temp_v1_6 != 0)))
       {
         *((s32 *) (((char *) arg0) + 0)) = temp_v1_6;
         *((void **) (((char *) arg0) + 4)) = (void *) (*((void **) (((char *) arg0) + 0xC)));
@@ -401,15 +401,15 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x4:
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
 
       case 0x5:
-        commandResult = func_80046D30(arg0, (u8 *)&D_80082FBC);
+        commandResult = audioVoiceStepTimer(arg0, (u8 *)&gSeqCmdWord);
         break;
 
       case 0x6:
-        temp_v0_6 = func_800451A4((u32) (*((u16 *) (((char *) (&D_80082FBC)) + 0))));
+        temp_v0_6 = lookupSoundBank((u32) (*((u16 *) (((char *) (&gSeqCmdWord)) + 0))));
         commandResult = 0;
         if (temp_v0_6)
       {
@@ -417,25 +417,25 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         *((s32 *) (((char *) arg0) + 0)) = temp_v0_6;
         *((s32 *) (((char *) arg0) + 8)) = temp_v0_7;
         *((void **) (((char *) arg0) + 0xC)) = (void *) (*((void **) (((char *) arg0) + 4)));
-        *((void **) (((char *) arg0) + 4)) = (void *) (temp_v0_6 + ((*((u16 *) (((char *) (&D_80082FC0)) + 2))) * 8));
+        *((void **) (((char *) arg0) + 4)) = (void *) (temp_v0_6 + ((*((u16 *) (((char *) (&gSeqCmdOperand)) + 2))) * 8));
       }
       else
       {
         case 0x0:
         release_command:
-        func_8004565C(arg0);
-        func_800461A4(arg0);
+        voiceListRemove(arg0);
+        releaseAudioVoice(arg0);
         commandResult = 1;
       }
         break;
 
       case 0x7:
-        *((u8 *) (((char *) (&D_80082FC0)) + 2)) = 1;
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        *((u8 *) (((char *) (&gSeqCmdOperand)) + 2)) = 1;
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
 
       case 0x8:
-        commandResult = audioCmdNoteOn(arg0, &D_80082FBC);
+        commandResult = audioCmdNoteOn(arg0, &gSeqCmdWord);
         break;
 
       case 0x9:
@@ -443,20 +443,20 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         u32 key;
         u32 i;
         u32 h;
-        key = ((*((u16 *) (((char *) arg0) + 0x4E))) + D_80082FBE) << 8;
-        key |= (*((u16 *) (((char *) (&D_80082FBC)) + 0))) << 16;
-        for (i = 0; i < D_8011FD44; i++)
+        key = ((*((u16 *) (((char *) arg0) + 0x4E))) + gSeqCmdArg) << 8;
+        key |= (*((u16 *) (((char *) (&gSeqCmdWord)) + 0))) << 16;
+        for (i = 0; i < gVoiceCount; i++)
         {
           var_a2_2 = i * 0x1A0;
-          h = *((s32 *) (((char *) (&D_8011BF78)) + var_a2_2));
+          h = *((s32 *) (((char *) (&gVoiceHandle)) + var_a2_2));
           if (h == (key | i))
           {
             if ((s32) h != -1)
             {
               temp_s2_6 = (h & 0xFF); temp_v1_7 = temp_s2_6 * 0x1A0;
-              if ((*((s32 *) (((char *) (&D_8011BF78)) + temp_v1_7))) == h)
+              if ((*((s32 *) (((char *) (&gVoiceHandle)) + temp_v1_7))) == h)
               {
-                ((VoiceWord *) (((char *) (&D_8011BF3C)) + temp_v1_7))->w |= 8;
+                ((VoiceWord *) (((char *) (&gVoiceFlags)) + temp_v1_7))->w |= 8;
               }
             }
           }
@@ -468,22 +468,22 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
       case 0xA:
         if ((*((u8 *) (((char *) arg0) + 0x4A))) != 0xFF)
         {
-          seqBranchAtLeast(arg0, (func_80043C8C(arg0) >> 7) & 0xFF);
+          seqBranchAtLeast(arg0, (getChannelSenaryModulation(arg0) >> 7) & 0xFF);
         }
         commandResult = 0;
         break;
 
       case 0xB:
-        temp_a0_2 = ((*((u16 *) (((char *) arg0) + 0x50))) - D_80082FBD) << 0x10;
-        temp_a0_2 = (temp_a0_2 * (((s32) (D_80082FBC << 0x10)) >> 0x18)) >> 7;
-        temp_a0_2 += (((u32) D_80082FBC) >> 0x18) << 0x10;
+        temp_a0_2 = ((*((u16 *) (((char *) arg0) + 0x50))) - gSeqCmdByte1) << 0x10;
+        temp_a0_2 = (temp_a0_2 * (((s32) (gSeqCmdWord << 0x10)) >> 0x18)) >> 7;
+        temp_a0_2 += (((u32) gSeqCmdWord) >> 0x18) << 0x10;
         var_v1 = (temp_a0_2 < 0) ? 0 : ((temp_a0_2 > 0x7F0000) ? 0x7F0000 : temp_a0_2);
         *((s32 *) (((char *) arg0) + 0x38)) = var_v1; 
         commandResult = 0;
         break;
 
       case 0xC:
-        temp_v0_9 = func_8004535C((((u32) D_80082FBC) >> 8) & 0xFFFF);
+        temp_v0_9 = lookupVoiceCurve((((u32) gSeqCmdWord) >> 8) & 0xFFFF);
         if (temp_v0_9 != 0)
       {
         temp_v0_10 = *((u16 *) (((char *) temp_v0_9) + 0));
@@ -494,23 +494,23 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         scratch.params[2] = (temp_v0_12 >> 8) | (temp_v0_12 << 8);
         temp_v0_13 = *((u16 *) (((char *) temp_v0_9) + 6));
         scratch.params[3] = (temp_v0_13 >> 8) | (temp_v0_13 << 8);
-        func_800392C8((s32) (*((u8 *) (((char *) arg0) + 0x63))), scratch.params);
+        setAudioVoiceParams((s32) (*((u8 *) (((char *) arg0) + 0x63))), scratch.params);
         *((s32 *) (((char *) arg0) + 0x24)) = (s32) ((*((s32 *) (((char *) arg0) + 0x24))) | 0x200);
       }
         commandResult = 0;
         break;
 
       case 0xD:
-        commandResult = func_800475FC(arg0, &D_80082FBC);
+        commandResult = computeVoiceLevel(arg0, &gSeqCmdWord);
         break;
 
       case 0xE:
         *((s32 *) (((char *) arg0) + 0x24)) = (s32) ((*((s32 *) (((char *) arg0) + 0x24))) | 0x10000);
-        temp_s0 = *((u16 *) (((char *) (&D_80082FBC)) + 0));
+        temp_s0 = *((u16 *) (((char *) (&gSeqCmdWord)) + 0));
         *((s32 *) (((char *) arg0) + 0xA8)) = (s32) temp_s0;
-        func_80042698(arg0 + 0xA8);
-        temp_v0_14 = D_80082FBE << 0x10;
-        temp_v1_8 = (*((s8 *) (((char *) (&D_80082FC0)) + 3))) << 0x10;
+        shiftSampleLength8(arg0 + 0xA8);
+        temp_v0_14 = gSeqCmdArg << 0x10;
+        temp_v1_8 = (*((s8 *) (((char *) (&gSeqCmdOperand)) + 3))) << 0x10;
         *((s32 *) (((char *) arg0) + 0x38)) = temp_v0_14;
         *((s32 *) (((char *) arg0) + 0xAC)) = (s32) (temp_v1_8 + temp_v0_14);
         if ((*((s32 *) (((char *) arg0) + 0xA8))) != 0)
@@ -526,15 +526,15 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
 
       case 0xF:
         var_a2_3 = *((s32 *) (((char *) arg0) + 0x30));
-        commandResult = func_800476F4(arg0, &D_80082FBC, var_a2_3);
+        commandResult = startVoiceParamRamp(arg0, &gSeqCmdWord, var_a2_3);
         break;
 
       case 0x10:
-        commandResult = func_800470FC(arg0, &D_80082FBC);
+        commandResult = audioVoiceApplyEnvelope(arg0, &gSeqCmdWord);
         break;
 
       case 0x11:
-        func_80039270(*((u8 *) (((char *) arg0) + 0x63)), 1);
+        resetAudioVoiceRamp(*((u8 *) (((char *) arg0) + 0x63)), 1);
         commandResult = 0;
         break;
 
@@ -544,44 +544,44 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x13:
-        seqBranchAtLeast(arg0, func_80042528() & 0xFF);
+        seqBranchAtLeast(arg0, randomU16Next() & 0xFF);
         commandResult = 0;
         break;
 
       case 0x14:
         var_a2_3 = 0;
-        commandResult = func_800476F4(arg0, &D_80082FBC, var_a2_3);
+        commandResult = startVoiceParamRamp(arg0, &gSeqCmdWord, var_a2_3);
         break;
 
       case 0x17:
-        commandResult = func_80047880(arg0, &D_80082FBC);
+        commandResult = seqPlayRandomNote(arg0, &gSeqCmdWord);
         break;
 
       case 0x18:
-        commandResult = func_80046FD4(arg0, &D_80082FBC);
+        commandResult = adjustVoiceLevelAndRefreshClip(arg0, &gSeqCmdWord);
         break;
 
       case 0x19:
       {
-        u32 *cmd = &D_80082FBC;
+        u32 *cmd = &gSeqCmdWord;
         temp_v1_9 = *((s32 *) (((char *) arg0) + 0x60));
-        *((u16 *) (((char *) arg0) + 0x50)) = (u16) (((unsigned) D_80082FBE) & 0x7F);
-        *((u8 *) (((char *) arg0) + 0xC0)) = (s8) (D_80082FBC >> 16);
+        *((u16 *) (((char *) arg0) + 0x50)) = (u16) (((unsigned) gSeqCmdArg) & 0x7F);
+        *((u8 *) (((char *) arg0) + 0xC0)) = (s8) (gSeqCmdWord >> 16);
         var_v0_2 = voiceOwnsSlot(arg0, temp_v1_9);
         if (var_v0_2 & 0xFF)
       {
-        func_80043794(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x51)));
+        setSlotLookupEntry(*((u8 *) (((char *) arg0) + 0x4A)), *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x51)));
       }
         *cmd = 4;
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
       }
 
       case 0x1A:
       {
-        u32 *cmd = &D_80082FBC;
+        u32 *cmd = &gSeqCmdWord;
         s16 sum;
-        *((u16 *) (((char *) arg0) + 0x50)) = (*((u8 *) (((char *) arg0) + 0xC1))) + ((s8) (D_80082FBC >> 8));
+        *((u16 *) (((char *) arg0) + 0x50)) = (*((u8 *) (((char *) arg0) + 0xC1))) + ((s8) (gSeqCmdWord >> 8));
         sum = *((u16 *) (((char *) arg0) + 0x50));
         if ((sum << 16) >= 0)
         {
@@ -596,48 +596,48 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
           temp_v1_10 = 0;
         }
         *((u16 *) (((char *) arg0) + 0x50)) = temp_v1_10;
-        *((u8 *) (((char *) arg0) + 0xC0)) = (s8) (*((u16 *) (&D_80082FBC)));
+        *((u8 *) (((char *) arg0) + 0xC0)) = (s8) (*((u16 *) (&gSeqCmdWord)));
         temp_a0_3 = *((u8 *) (((char *) arg0) + 0x4A));
         if (temp_a0_3 != 0xFF)
       {
-        func_80043794(temp_a0_3, *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x51)));
+        setSlotLookupEntry(temp_a0_3, *((u8 *) (((char *) arg0) + 0x4B)), *((u8 *) (((char *) arg0) + 0x51)));
         *cmd = 4;
       }
       else
       {
         *cmd = 4;
       }
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
       }
 
       case 0x1B:
-        *((u8 *) (((char *) arg0) + 0x98)) = (s8) (*((u16 *) (&D_80082FBC)));
-        scratch.value = ((u32) (*((u32 *) (((char *) (&D_80082FC0)) + 0)))) >> 0x10;
-        if ((((u32) (*((u32 *) (((char *) (&D_80082FC0)) + 0)))) >> 8) & 1)
+        *((u8 *) (((char *) arg0) + 0x98)) = (s8) (*((u16 *) (&gSeqCmdWord)));
+        scratch.value = ((u32) (*((u32 *) (((char *) (&gSeqCmdOperand)) + 0)))) >> 0x10;
+        if ((((u32) (*((u32 *) (((char *) (&gSeqCmdOperand)) + 0)))) >> 8) & 1)
       {
-        func_80042698(&scratch.value);
+        shiftSampleLength8(&scratch.value);
       }
       else
       {
-        func_800426A8(&scratch.value, arg0);
+        scaleSampleLengthByRate(&scratch.value, arg0);
       }
         *((s32 *) (((char *) arg0) + 0x90)) = scratch.value;
-        switch (D_80082FBE)
+        switch (gSeqCmdArg)
         {
           case 0:
             *((s32 *) (((char *) arg0) + 0x24)) = (s32) (((*((s32 *) (((char *) arg0) + 0x24))) & (~0x800)) | 0x1000);
             temp_a0_4 = *((u8 *) (((char *) arg0) + 0x4A));
             if (temp_a0_4 != 0xFF)
             {
-              func_8004381C(temp_a0_4, *((u8 *) (((char *) arg0) + 0x4B)), 0);
+              setSlotBindEntry(temp_a0_4, *((u8 *) (((char *) arg0) + 0x4B)), 0);
             }
             break;
 
           case 1:
             if (!((*((s32 *) (((char *) arg0) + 0x24))) & 0x800))
             {
-              func_80039D28(arg0);
+              updateAudioVoiceParams(arg0);
             }
             *((s32 *) (((char *) arg0) + 0x24)) = (s32) ((*((s32 *) (((char *) arg0) + 0x24))) | 0x1800);
             commandResult = 0;
@@ -647,66 +647,66 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x1C:
-        commandResult = func_8004728C(arg0, &D_80082FBC);
+        commandResult = audioApplyVoiceConfig(arg0, &gSeqCmdWord);
         break;
 
       case 0x1D:
         *((s32 *) (((char *) arg0) + 0x40)) = 0;
-        temp_v0_17 = ((u32) D_80082FBC) >> 8;
+        temp_v0_17 = ((u32) gSeqCmdWord) >> 8;
         *((u8 *) (((char *) arg0) + 0x48)) = (s8) temp_v0_17;
         *((u8 *) (((char *) arg0) + 0xB0)) = (s8) temp_v0_17;
       {
-        var_v0_4 = *((s16 *) (&D_80082FBC));
+        var_v0_4 = *((s16 *) (&gSeqCmdWord));
         if (var_v0_4 >= 0)
         {
-          var_v0_4 = func_800396D0(var_v0_4);
+          var_v0_4 = hzToPitchStep(var_v0_4);
         }
         else
         {
-          var_v0_4 = -func_800396D0(-var_v0_4);
+          var_v0_4 = -hzToPitchStep(-var_v0_4);
         }
       }
         *((s32 *) (((char *) arg0) + 0x7C)) = (s32) (var_v0_4 << 0x10);
         block_119:
-      D_80082FBC = 0;
+      gSeqCmdWord = 0;
 
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
 
       case 0x1E:
         *((s32 *) (((char *) arg0) + 0x44)) = 0;
-        temp_v0_18 = ((u32) ((s32) D_80082FBC)) >> 8;
+        temp_v0_18 = ((u32) ((s32) gSeqCmdWord)) >> 8;
         *((u8 *) (((char *) arg0) + 0x49)) = (s8) temp_v0_18;
         *((u8 *) (((char *) arg0) + 0xB1)) = (s8) temp_v0_18;
       {
-        var_v0_5 = *((s16 *) (&D_80082FBC));
+        var_v0_5 = *((s16 *) (&gSeqCmdWord));
         if (var_v0_5 >= 0)
         {
-          var_v0_5 = func_800396D0(var_v0_5);
+          var_v0_5 = hzToPitchStep(var_v0_5);
         }
         else
         {
-          var_v0_5 = -func_800396D0(-var_v0_5);
+          var_v0_5 = -hzToPitchStep(-var_v0_5);
         }
       }
         *((s32 *) (((char *) arg0) + 0x80)) = (s32) (var_v0_5 << 0x10);
       {
-        D_80082FBC = 0;
-        commandResult = func_80046B98(arg0, &D_80082FBC);
+        gSeqCmdWord = 0;
+        commandResult = audioUpdateClipSelection(arg0, &gSeqCmdWord);
         break;
       }
 
       case 0x1F:
-        commandResult = func_800473D4(arg0, &D_80082FBC);
+        commandResult = computeVoicePitchKey(arg0, &gSeqCmdWord);
         break;
 
       case 0x28:
-        temp_v0_19 = func_800451A4((u32) (*((u16 *) (((char *) (&D_80082FBC)) + 0))));
+        temp_v0_19 = lookupSoundBank((u32) (*((u16 *) (((char *) (&gSeqCmdWord)) + 0))));
         commandResult = 0;
         if (temp_v0_19 != 0)
       {
         *((s32 *) (((char *) arg0) + 0x1C)) = temp_v0_19;
-        *((void **) (((char *) arg0) + 0x20)) = (void *) (temp_v0_19 + ((*((u16 *) (((char *) (&D_80082FC0)) + 2))) * 8));
+        *((void **) (((char *) arg0) + 0x20)) = (void *) (temp_v0_19 + ((*((u16 *) (((char *) (&gSeqCmdOperand)) + 2))) * 8));
       }
         break;
 
@@ -717,7 +717,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x30:
-        temp_v1_11 = (((u32) (*((s32 *) (((char *) arg0) + 0x28)))) >> 0xF) + (*((s16 *) (((char *) (&D_80082FBC)) + 0)));
+        temp_v1_11 = (((u32) (*((s32 *) (((char *) arg0) + 0x28)))) >> 0xF) + (*((s16 *) (((char *) (&gSeqCmdWord)) + 0)));
         if (temp_v1_11 < 0)
       {
         *((s32 *) (((char *) arg0) + 0x28)) = 0U;
@@ -739,24 +739,24 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
 
       case 0x31:
         commandResult = 0;
-        *((s32 *) (((char *) arg0) + 0x28)) = (u32) ((*((u16 *) (((char *) (&D_80082FBC)) + 0))) << 0xF);
+        *((s32 *) (((char *) arg0) + 0x28)) = (u32) ((*((u16 *) (((char *) (&gSeqCmdWord)) + 0))) << 0xF);
         break;
 
       case 0x32:
-        *((s16 *) (((char *) (&D_8011F93C)) + (D_80082FBE * 2))) = (s16) D_80082FBD;
+        *((s16 *) (((char *) (&gWorkerSlotValues)) + (gSeqCmdArg * 2))) = (s16) gSeqCmdByte1;
         commandResult = 0;
         break;
 
       case 0x33:
-        *((u8 *) (((char *) arg0) + 0x6A)) = (s8) (*((u16 *) (&D_80082FBC)));
+        *((u8 *) (((char *) arg0) + 0x6A)) = (s8) (*((u16 *) (&gSeqCmdWord)));
         commandResult = 0;
-        *((u8 *) (((char *) arg0) + 0x6B)) = (s8) (((u32) D_80082FBC) >> 8);
+        *((u8 *) (((char *) arg0) + 0x6B)) = (s8) (((u32) gSeqCmdWord) >> 8);
         break;
 
       case 0x34:
-        *((u8 *) (((char *) arg0) + 0x99)) = (s8) (((u32) D_80082FBC) >> 8);
+        *((u8 *) (((char *) arg0) + 0x99)) = (s8) (((u32) gSeqCmdWord) >> 8);
         commandResult = 0;
-        *((u8 *) (((char *) arg0) + 0x9A)) = (s8) (*((u16 *) (&D_80082FBC)));
+        *((u8 *) (((char *) arg0) + 0x9A)) = (s8) (*((u16 *) (&gSeqCmdWord)));
         break;
 
       case 0x35:
@@ -765,14 +765,14 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x36:
-        func_80045A04(arg0, D_80082FBE);
+        linkVoiceIntoGroup(arg0, gSeqCmdArg);
         commandResult = 0;
         break;
 
       case 0x37:
       {
         u16 lv;
-        temp_v0_20 = *((u16 *) (&D_80082FBC));
+        temp_v0_20 = *((u16 *) (&gSeqCmdWord));
         lv = (*((u8 *) (((char *) arg0) + 0x2E))) + temp_v0_20;
         temp_v0_20 = lv;
         if (temp_v0_20 >= 0)
@@ -786,15 +786,15 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         {
           lv = 0;
         }
-        func_80045A04(arg0, lv & 0xFF);
+        linkVoiceIntoGroup(arg0, lv & 0xFF);
         commandResult = 0;
         break;
       }
 
       case 0x38:
-        if ((*((u32 *) (((char *) (&D_80082FC0)) + 0))) != 0)
+        if ((*((u32 *) (((char *) (&gSeqCmdOperand)) + 0))) != 0)
       {
-        *((u16 *) (((char *) arg0) + 0x2C)) = (s16) (((u32) (((u32) (*((s32 *) (((char *) arg0) + 0x28)))) >> 8)) / ((u32) (*((u32 *) (((char *) (&D_80082FC0)) + 0)))));
+        *((u16 *) (((char *) arg0) + 0x2C)) = (s16) (((u32) (((u32) (*((s32 *) (((char *) arg0) + 0x28)))) >> 8)) / ((u32) (*((u32 *) (((char *) (&gSeqCmdOperand)) + 0)))));
       }
       else
       {
@@ -804,7 +804,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x39:
-        temp_v1_12 = (*((u16 *) (&D_80082FBC))) + (((u32) ((*((u16 *) (((char *) arg0) + 0x30))) * (*((u16 *) (((char *) (&D_80082FC0)) + 2))))) >> 7);
+        temp_v1_12 = (*((u16 *) (&gSeqCmdWord))) + (((u32) ((*((u16 *) (((char *) arg0) + 0x30))) * (*((u16 *) (((char *) (&gSeqCmdOperand)) + 2))))) >> 7);
         if (temp_v1_12 <= 0xEA60U)
       {
         *((s32 *) (((char *) arg0) + 0x28)) = temp_v1_12 << 0xF;
@@ -865,9 +865,9 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
 
       case 0x50:
       {
-        u8 slot = ((u32) D_80082FBC) >> 8;
-        scratch.value = ((u32) D_80082FBC) >> 0x10;
-        func_80042698(&scratch.value);
+        u8 slot = ((u32) gSeqCmdWord) >> 8;
+        scratch.value = ((u32) gSeqCmdWord) >> 0x10;
+        shiftSampleLength8(&scratch.value);
         var_a2_2 = (slot * 0xC); temp_v1_22 = arg0 + var_a2_2;
       }
         if ((*((s32 *) (((char *) temp_v1_22) + 0x16C))) != 0)
@@ -879,37 +879,37 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         break;
 
       case 0x60:
-        commandResult = func_80047AC4(arg0, &D_80082FBC, 0);
+        commandResult = seqExecArithmetic(arg0, &gSeqCmdWord, 0);
         break;
 
       case 0x61:
-        commandResult = func_80047AC4(arg0, &D_80082FBC, 1);
+        commandResult = seqExecArithmetic(arg0, &gSeqCmdWord, 1);
         break;
 
       case 0x62:
-        commandResult = func_80047AC4(arg0, &D_80082FBC, 2);
+        commandResult = seqExecArithmetic(arg0, &gSeqCmdWord, 2);
         break;
 
       case 0x63:
-        commandResult = func_80047AC4(arg0, &D_80082FBC, 3);
+        commandResult = seqExecArithmetic(arg0, &gSeqCmdWord, 3);
         break;
 
       case 0x64:
-        commandResult = func_80047AC4(arg0, &D_80082FBC, 4);
+        commandResult = seqExecArithmetic(arg0, &gSeqCmdWord, 4);
         break;
 
       case 0x65:
       {
         u16 data;
         u8 idx;
-        u8 flag = ((u32) D_80082FBC) >> 8;
-        temp_v1_23 = ((u32) D_80082FBC) >> 0x10;
-        temp_a0 = D_80082FC0;
+        u8 flag = ((u32) gSeqCmdWord) >> 8;
+        temp_v1_23 = ((u32) gSeqCmdWord) >> 0x10;
+        temp_a0 = gSeqCmdOperand;
         data = temp_a0;
         idx = temp_v1_23;
         if (flag)
       {
-        func_80043E34(arg0, idx & 0xFF, (s16) temp_a0);
+        seqWriteIndirectVar(arg0, idx & 0xFF, (s16) temp_a0);
         commandResult = 0;
       }
       else
@@ -921,18 +921,18 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
           commandResult = 0;
         break;
         }
-        ((s16 *) &D_8011F91C)[temp_v1_23] = data;
+        ((s16 *) &gSeqGlobalVars)[temp_v1_23] = data;
         commandResult = 0;
       }
         break;
       }
 
       case 0x70:
-        commandResult = func_80047D14(arg0, &D_80082FBC, 0);
+        commandResult = seqCmdCompareBranch(arg0, &gSeqCmdWord, 0);
         break;
 
       case 0x71:
-        commandResult = func_80047D14(arg0, &D_80082FBC, 1);
+        commandResult = seqCmdCompareBranch(arg0, &gSeqCmdWord, 1);
         break;
 
       default:
@@ -944,12 +944,12 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
 
     if (done & 0xFF)
       break;
-    } while (++D_800BCC60 < 0x21);
-    *((s32 *) (((char *) arg0) + 0xA4)) = (u32) ((*((s32 *) (((char *) arg0) + 0xA4))) + D_800C2360);
+    } while (++gSeqRunning < 0x21);
+    *((s32 *) (((char *) arg0) + 0xA4)) = (u32) ((*((s32 *) (((char *) arg0) + 0xA4))) + gSeqTickInterval);
     return;
   }
   temp_a0_23 = *((s32 *) (((char *) arg0) + 0x24));
-  *((s32 *) (((char *) arg0) + 0xA4)) = (u32) ((*((s32 *) (((char *) arg0) + 0xA4))) + D_800C2360);
+  *((s32 *) (((char *) arg0) + 0xA4)) = (u32) ((*((s32 *) (((char *) arg0) + 0xA4))) + gSeqTickInterval);
   if (temp_a0_23 & 4)
   {
     if (!(temp_a0_23 & 0x40000000))
@@ -962,7 +962,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
         }
     }
   }
-  if (((*((s32 *) (((char *) arg0) + 0x24))) & 0x100000) && (!(func_800390A0(*((u8 *) (((char *) arg0) + 0x63))) & 0xFF)))
+  if (((*((s32 *) (((char *) arg0) + 0x24))) & 0x100000) && (!(audioVoiceIsActive(*((u8 *) (((char *) arg0) + 0x63))) & 0xFF)))
   {
     *((s32 *) (((char *) arg0) + 0x9C)) = 0U;
     *((s32 *) (((char *) arg0) + 0x24)) = (s32) ((*((s32 *) (((char *) arg0) + 0x24))) & 0xFFEFFFFF);

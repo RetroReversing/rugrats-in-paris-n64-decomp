@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802398F0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036E90 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039AC0(s32 arg0) {
-    f32 temp_fv1;
-    s32 var_v1;
+/* Returns a 16-bit pitch value raised by one equal-tempered semitone (multiply by 2^(1/12)). */ s32 func_80039AC0(s32 pitch) {
+    f32 scaled;
+    s32 result;
 
-    temp_fv1 = (f32) (arg0 & 0xFFFF) * 1.0594631f;
-    var_v1 = (u32) temp_fv1;
-    return var_v1 & 0xFFFF;
+    scaled = (f32) (pitch & 0xFFFF) * 1.0594631f;
+    result = (u32) scaled;
+    return result & 0xFFFF;
 }
 

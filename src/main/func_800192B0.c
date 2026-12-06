@@ -34,72 +34,74 @@ typedef struct {
     Vec3 p1;
 } Entity;
 
-void func_8001860C(Vec3 *, void *, Vec3 *);
-void func_80018640(Vec3 *, void *, Vec3 *);
-void func_80018674(void *, void *, void *);
-u8 func_8001719C(void *, void *);
-u8 func_800178AC(Vec3 *, s32, Mesh *, s32, s32 *, Vec3 *, s32 *, s32, s32);
-extern u32 D_801177B8;
-extern Sector *D_801177C0;
+void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
+void offsetPointToWorld(Vec3 *, void *, Vec3 *);
+void transformBoxToLocal(void *, void *, void *);
+u8 aabbOverlaps(void *, void *);
+u8 segmentHitsMesh(Vec3 *, s32, Mesh *, s32, s32 *, Vec3 *, s32 *, s32, s32);
+extern u32 gSectorCount;
+extern Sector *gSectors;
 
-void func_800192B0(Entity *arg0, s32 *arg1, Vec3 *arg2, s32 arg3, s32 arg4) {
-    Vec3 sp28[2];
-    Vec3 sp40[2];
-    Vec3 sp58[2];
-    Vec3 sp70[2];
-    Vec3 sp88;
-    s32 sp98 = 0;
-    s32 sp9C;
-    u32 i;
-    s32 j, k;
-    Sector *sec;
+/* Finds the first sector mesh that the entity's segment (p0 to p1) hits. Writes the
+   surface id to outSurface and the hit point to outHitPoint (0 surface if none). */
+void func_800192B0(Entity *entity, s32 *outSurface, Vec3 *outHitPoint, s32 arg3, s32 arg4) {
+    Vec3 segBounds[2];
+    Vec3 localSegBounds[2];
+    Vec3 segEnds[2];
+    Vec3 localSegEnds[2];
+    Vec3 segDelta;
+    s32 hitSurface = 0;
+    s32 hitIndex;
+    u32 sectorIndex;
+    s32 objIndex, endIndex;
+    Sector *sector;
 
-    if (arg0->p0.x < arg0->p1.x) {
-        sp28[0].x = arg0->p0.x;
-        sp28[1].x = arg0->p1.x;
+    if (entity->p0.x < entity->p1.x) {
+        segBounds[0].x = entity->p0.x;
+        segBounds[1].x = entity->p1.x;
     } else {
-        sp28[0].x = arg0->p1.x;
-        sp28[1].x = arg0->p0.x;
+        segBounds[0].x = entity->p1.x;
+        segBounds[1].x = entity->p0.x;
     }
-    if (arg0->p0.y < arg0->p1.y) {
-        sp28[0].y = arg0->p0.y;
-        sp28[1].y = arg0->p1.y;
+    if (entity->p0.y < entity->p1.y) {
+        segBounds[0].y = entity->p0.y;
+        segBounds[1].y = entity->p1.y;
     } else {
-        sp28[0].y = arg0->p1.y;
-        sp28[1].y = arg0->p0.y;
+        segBounds[0].y = entity->p1.y;
+        segBounds[1].y = entity->p0.y;
     }
-    if (arg0->p0.z < arg0->p1.z) {
-        sp28[0].z = arg0->p0.z;
-        sp28[1].z = arg0->p1.z;
+    if (entity->p0.z < entity->p1.z) {
+        segBounds[0].z = entity->p0.z;
+        segBounds[1].z = entity->p1.z;
     } else {
-        sp28[0].z = arg0->p1.z;
-        sp28[1].z = arg0->p0.z;
+        segBounds[0].z = entity->p1.z;
+        segBounds[1].z = entity->p0.z;
     }
 
-    sp58[0] = arg0->p0;
-    sp58[1] = arg0->p1;
-    sp88.x = arg0->p0.x - arg0->p1.x;
-    sp88.y = arg0->p0.y - arg0->p1.y;
-    sp88.z = arg0->p0.z - arg0->p1.z;
+    segEnds[0] = entity->p0;
+    segEnds[1] = entity->p1;
+    segDelta.x = entity->p0.x - entity->p1.x;
+    segDelta.y = entity->p0.y - entity->p1.y;
+    segDelta.z = entity->p0.z - entity->p1.z;
 
-    sec = D_801177C0;
-    for (i = 0; i < D_801177B8; i++, sec++) {
-        if (func_8001719C(sp28, sec->aabb)) {
-            for (j = 0; j < sec->count && sp98 == 0; j++) {
-                Obj *o = sec->objs[j];
-                Mesh *m = o->mesh;
-                if (m->flags & 0x300) {
-                    func_80018674(sp28, o->mat, sp40);
-                    if (func_8001719C(sp40, m->aabb)) {
-                        for (k = 0; k < 2; k++) {
-                            func_8001860C(&sp58[k], o->mat, &sp70[k]);
+    sector = gSectors;
+    for (sectorIndex = 0; sectorIndex < gSectorCount; sectorIndex++, sector++) {
+        if (aabbOverlaps(segBounds, sector->aabb)) {
+            for (objIndex = 0; objIndex < sector->count && hitSurface == 0; objIndex++) {
+                Obj *obj = sector->objs[objIndex];
+                Mesh *mesh = obj->mesh;
+                if (mesh->flags & 0x300) {
+                    transformBoxToLocal(segBounds, obj->mat, localSegBounds);
+                    if (aabbOverlaps(localSegBounds, mesh->aabb)) {
+                        for (endIndex = 0; endIndex < 2; endIndex++) {
+                            offsetPointFromOrigin(&segEnds[endIndex], obj->mat, &localSegEnds[endIndex]);
                         }
-                        if (func_800178AC(sp70, 2, m, 0x950, &sp98, &sp88, &sp9C, arg3, arg4) == 1) {
-                            *arg1 = sp98;
-                            arg2->x = sp88.x;
-                            arg2->y = sp88.y;
-                            arg2->z = sp88.z;
-                            func_80018640(arg2, o->mat, arg2);
+                        if (segmentHitsMesh(localSegEnds, 2, mesh, 0x950, &hitSurface, &segDelta, &hitIndex, arg3, arg4) == 1) {
+                            *outSurface = hitSurface;
+                            outHitPoint->x = segDelta.x;
+                            outHitPoint->y = segDelta.y;
+                            outHitPoint->z = segDelta.z;
+                            offsetPointToWorld(outHitPoint, obj->mat, outHitPoint);
                             return;
                         }
                     }
@@ -107,6 +109,5 @@ void func_800192B0(Entity *arg0, s32 *arg1, Vec3 *arg2, s32 arg3, s32 arg4) {
             }
         }
     }
-    *arg1 = sp98;
+    *outSurface = hitSurface;
 }
-

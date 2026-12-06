@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(M2C_UNK);                       /* extern */
-extern void *D_8011BE54;
+void *allocChunkData(M2C_UNK);                       /* extern */
+extern void *gResourceHandlers;
 
-void func_80024B5C(s16 arg0, s32 arg1) {
-    void *temp_v0;
-    void *temp_v1;
+/* Pushes a handler node (id at offset 4, data at offset 8) onto the front of the gResourceHandlers list. */ void func_80024B5C(s16 handlerId, s32 handlerData) {
+    void *node;
+    void *prevHead;
 
-    temp_v0 = func_80026690(0xC);
-    temp_v1 = D_8011BE54;
-    M2C_FIELD(temp_v0, s16 *, 4) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg1;
-    D_8011BE54 = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_v1;
+    node = allocChunkData(0xC);
+    prevHead = gResourceHandlers;
+    M2C_FIELD(node, s16 *, 4) = handlerId;
+    M2C_FIELD(node, s32 *, 8) = handlerData;
+    gResourceHandlers = node;
+    M2C_FIELD(node, M2C_UNK **, 0) = prevHead;
 }

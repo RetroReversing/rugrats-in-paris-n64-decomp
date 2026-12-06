@@ -17,36 +17,36 @@ typedef struct {
 u8 isSlotActiveById(s32);
 s32 loadDataBank(s32, s32);
 s32 startAudioStream(u32, u32, s32, u8, u8, u8, u8);
-Sfx1DDF0 *func_8001E564(Sfx1DDF0 *);
-extern s32 D_8005DAD0[];
-extern Bank1DDF0 D_80060498[];
-extern s16 D_8008560C;
-extern s32 D_800C0C6C;
-extern s16 D_80117820;
+Sfx1DDF0 *pickRandomSfxEntry(Sfx1DDF0 *);
+extern s32 sfxBankOffsets[];
+extern Bank1DDF0 sfxBanks[];
+extern s16 lastSfxVolume;
+extern s32 gSfxVoiceId;
+extern s16 sfxMasterVolume;
 
-s32 func_8001DDF0(s32 arg0, s32 arg1) {
+/* Plays one sound effect from a sound bank, unless the previous effect is still playing; returns the new voice id or -1. */ s32 func_8001DDF0(s32 bankIndex, s32 sfxIndex) {
     Bank1DDF0 *b;
     Sfx1DDF0 *s;
     s16 vol;
 
-    if (D_800C0C6C != -1 && isSlotActiveById(D_800C0C6C)) {
+    if (gSfxVoiceId != -1 && isSlotActiveById(gSfxVoiceId)) {
         return -1;
     }
-    b = &D_80060498[arg0];
+    b = &sfxBanks[bankIndex];
     if (b->bank != 0 && b->list != NULL) {
-        s = &b->list[arg1];
+        s = &b->list[sfxIndex];
         if (s->type == 2) {
-            s = func_8001E564(s);
+            s = pickRandomSfxEntry(s);
             if (s == NULL) {
                 return -1;
             }
         }
         if (s->id != -1U) {
-            loadDataBank(b->bank, D_8005DAD0[b->f0]);
-            vol = (s->vol * D_80117820) / 127;
-            D_8008560C = vol;
-            D_800C0C6C = startAudioStream(s->id, 0, 0xFF, vol, 0x40, 0x40, 0);
-            return D_800C0C6C;
+            loadDataBank(b->bank, sfxBankOffsets[b->f0]);
+            vol = (s->vol * sfxMasterVolume) / 127;
+            lastSfxVolume = vol;
+            gSfxVoiceId = startAudioStream(s->id, 0, 0xFF, vol, 0x40, 0x40, 0);
+            return gSfxVoiceId;
         }
     }
     return -1;

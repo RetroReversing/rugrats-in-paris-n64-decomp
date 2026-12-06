@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u8 *func_8000D8D8(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/* Copies the NUL-terminated string src into dest and returns a pointer to dest's terminating NUL. */ u8 *func_8000D8D8(u8 *dest, u8 *src) {
+    u8 *out;
+    u8 *in;
+    u8 c;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
+    out = dest;
+    in = src;
     do {
-        *var_a0 = *var_a1;
-        temp_v0 = *var_a1;
-        var_a0 += 1;
-        var_a1 += 1;
-    } while (temp_v0 != 0);
-    return var_a0;
+        *out = *in;
+        c = *in;
+        out += 1;
+        in += 1;
+    } while (c != 0);
+    return out;
 }
 

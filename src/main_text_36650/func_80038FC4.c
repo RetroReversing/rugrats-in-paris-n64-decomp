@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80238DF4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036394 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_800607EC;
-extern M2C_UNK D_8006968C;
+extern s32 gWorkerLockDepth;
+extern M2C_UNK gAudioSyncQueue;
 
-void func_80038FC4(void) {
-    if (D_800607EC == 0) {
-        osRecvMesg(&D_8006968C, 0, 1);
+/* Takes the worker lock. The first holder (gWorkerLockDepth at 0) waits for a message on gAudioSyncQueue; each call then increments gWorkerLockDepth, so nested acquires only count up. */ void func_80038FC4(void) {
+    if (gWorkerLockDepth == 0) {
+        osRecvMesg(&gAudioSyncQueue, 0, 1);
     }
-    D_800607EC += 1;
+    gWorkerLockDepth += 1;
 }

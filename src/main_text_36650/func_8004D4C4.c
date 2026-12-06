@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8007F8E4 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AC894 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,8 +38,8 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_80061730;
-extern u32 D_8011B8D4;
+extern OSTimer *__osTimerSentinel;
+extern u32 __osBaseCounter;
 extern u32 osGetCount(void);
 extern void __osSetCompare(u32);
 extern void __osSetTimerIntr(OSTime);
@@ -47,29 +47,29 @@ extern OSTime __osInsertTimer(OSTimer *);
 extern void osSendMesg(OSMesgQueue *, OSMesg, s32);
 
 /* Runs on the compare interrupt. Fires every timer whose time has come and reprograms the compare register for the next one. Periodic timers are re-inserted. */
-void func_8004D4C4(void) {
+/* Runs on the compare interrupt: fires expired timers in the active list and reprograms the compare register for the next one; periodic timers are re-inserted. */ void func_8004D4C4(void) {
     OSTimer *timer;
-    u32 count;
-    u32 elapsed;
+    u32 now;
+    u32 elapsedTicks;
 
-    if (D_80061730->next == D_80061730) {
+    if (__osTimerSentinel->next == __osTimerSentinel) {
         return;
     }
     for (;;) {
-        timer = D_80061730->next;
+        timer = __osTimerSentinel->next;
 
-        if (timer == D_80061730) {
+        if (timer == __osTimerSentinel) {
             __osSetCompare(0);
-            D_8011B8D4 = 0;
+            __osBaseCounter = 0;
             break;
         }
 
-        count = osGetCount();
-        elapsed = count - D_8011B8D4;
-        D_8011B8D4 = count;
+        now = osGetCount();
+        elapsedTicks = now - __osBaseCounter;
+        __osBaseCounter = now;
 
-        if (elapsed < timer->value) {
-            timer->value -= elapsed;
+        if (elapsedTicks < timer->value) {
+            timer->value -= elapsedTicks;
             __osSetTimerIntr(timer->value);
             break;
         }

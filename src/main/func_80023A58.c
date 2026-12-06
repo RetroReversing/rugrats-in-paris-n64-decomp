@@ -3,30 +3,30 @@
 typedef struct Quat { f32 x, y, z, w; } Quat;
 extern u8 func_800230D0(Quat *);
 
-void func_80023A58(Quat *arg0, Quat *arg1, f32 arg2, Quat *arg3) {
-    Quat sp10;
-    u8 ok0 = func_800230D0(arg0);
-    u8 ok1 = func_800230D0(arg1);
-    if (!ok0 | !ok1) {
+/* Linearly interpolates between two quaternions, flipping the target's sign when the dot product is negative so the blend takes the short path; writes the result to out */ void func_80023A58(Quat *from, Quat *to, f32 t, Quat *out) {
+    Quat toAdjusted;
+    u8 fromValid = func_800230D0(from);
+    u8 toValid = func_800230D0(to);
+    if (!fromValid | !toValid) {
         return;
     }
-    if ((arg0->x * arg1->x + arg0->y * arg1->y) + (arg0->z * arg1->z + arg0->w * arg1->w) < 0.0f) {
-        sp10.x = -arg1->x;
-        sp10.y = -arg1->y;
-        sp10.z = -arg1->z;
-        sp10.w = -arg1->w;
+    if ((from->x * to->x + from->y * to->y) + (from->z * to->z + from->w * to->w) < 0.0f) {
+        toAdjusted.x = -to->x;
+        toAdjusted.y = -to->y;
+        toAdjusted.z = -to->z;
+        toAdjusted.w = -to->w;
     } else {
-        sp10.x = arg1->x;
-        sp10.y = arg1->y;
-        sp10.z = arg1->z;
-        sp10.w = arg1->w;
+        toAdjusted.x = to->x;
+        toAdjusted.y = to->y;
+        toAdjusted.z = to->z;
+        toAdjusted.w = to->w;
     }
     {
-        f32 t = 1.0f - arg2;
-        arg3->x = t * arg0->x + arg2 * sp10.x;
-        arg3->y = t * arg0->y + arg2 * sp10.y;
-        arg3->z = t * arg0->z + arg2 * sp10.z;
-        arg3->w = t * arg0->w + arg2 * sp10.w;
+        f32 oneMinusT = 1.0f - t;
+        out->x = oneMinusT * from->x + t * toAdjusted.x;
+        out->y = oneMinusT * from->y + t * toAdjusted.y;
+        out->z = oneMinusT * from->z + t * toAdjusted.z;
+        out->w = oneMinusT * from->w + t * toAdjusted.w;
     }
 }
 

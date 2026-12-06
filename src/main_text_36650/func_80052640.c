@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800ADDD0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8027FEC8 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -25,7 +25,7 @@
 /* identical to func_800FC660 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in rsp_set_pc_if_halted in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */
-s32 func_80052640(s32 pc) {
+/* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */ s32 func_80052640(s32 pc) {
     s32 ret;
 
     if (*(vu32 *)0xA4040010 & 1) {

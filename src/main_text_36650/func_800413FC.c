@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8024078C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003AACC in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -10,34 +10,34 @@ typedef struct Node8009450C {
     char pad[0x34 - 0xC];
     s32 unk34;
 } Node8009450C;
-extern Node8009450C *D_8011FD60;
-extern u8 D_80060E50;
-void func_80038FC4(void);
-void func_8003900C(void);
-void func_8003B948(s32);
+extern Node8009450C *gSlotListHead;
+extern u8 gAudioReady;
+void workerLockAcquire(void);
+void workerLockRelease(void);
+void markVoicesByHandle(s32);
 
-void func_800413FC(void) {
-    Node8009450C *n = D_8011FD60;
+/* Walks gSlotListHead while audio is ready, unlinks each slot, and calls markVoicesByHandle on its handle when it is set. */ void func_800413FC(void) {
+    Node8009450C *node = gSlotListHead;
     Node8009450C *next;
-    while (n != NULL) {
-        next = n->next;
-        if (D_80060E50 != 0) {
-            func_80038FC4();
-            if (n->next != NULL) {
-                n->next->prev = n->prev;
+    while (node != NULL) {
+        next = node->next;
+        if (gAudioReady != 0) {
+            workerLockAcquire();
+            if (node->next != NULL) {
+                node->next->prev = node->prev;
             }
-            if (n->prev != NULL) {
-                n->prev->next = n->next;
+            if (node->prev != NULL) {
+                node->prev->next = node->next;
             } else {
-                D_8011FD60 = n->next;
+                gSlotListHead = node->next;
             }
-            n->unk8 = *(u16 *)((u8 *)n + 0xA);
-            if (n->unk34 != -1) {
-                func_8003B948(n->unk34);
+            node->unk8 = *(u16 *)((u8 *)node + 0xA);
+            if (node->unk34 != -1) {
+                markVoicesByHandle(node->unk34);
             }
-            func_8003900C();
+            workerLockRelease();
         }
-        n = next;
+        node = next;
     }
 }
 

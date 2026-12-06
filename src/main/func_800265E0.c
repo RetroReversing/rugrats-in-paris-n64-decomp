@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026650(M2C_UNK);                     /* extern */
-M2C_UNK func_80026670(M2C_UNK);                     /* extern */
-M2C_UNK func_80026B9C();                            /* extern */
+M2C_UNK setHeapFindFreeFn(M2C_UNK);                     /* extern */
+M2C_UNK setHeapAllocFn(M2C_UNK);                     /* extern */
+M2C_UNK resetHeapRegionPool();                            /* extern */
 
-void func_800265E0(void) {
-    func_80026B9C();
-    func_80026650(0);
-    func_80026670(0);
+/* Resets the heap region pool and clears the custom find-free and alloc hooks. */ void func_800265E0(void) {
+    resetHeapRegionPool();
+    setHeapFindFreeFn(0);
+    setHeapAllocFn(0);
 }

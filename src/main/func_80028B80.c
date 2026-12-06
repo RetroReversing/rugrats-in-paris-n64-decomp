@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osGbpakInit(M2C_UNK *, s32, M2C_UNK);       /* extern */
-extern M2C_UNK D_8011FD48;
+extern M2C_UNK gPadMesgQueue;
 
-void func_80028B80(s32 arg0) {
-    osGbpakInit(&D_8011FD48, arg0, 0);
+/* Initialises the Game Boy (transfer) pak on controller channel 0 using the pad message queue. */ void func_80028B80(s32 pfs) {
+    osGbpakInit(&gPadMesgQueue, pfs, 0);
 }

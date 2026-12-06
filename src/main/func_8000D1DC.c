@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 typedef struct Menu { s32 sel; struct Menu *prev; s32 flags; void *item; } Menu;
-extern void *D_80117818;
-extern s32 D_8011781C;
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
 
-void func_8000D1DC(void *arg0) {
-    void *temp_a1;
-    void *temp;
-    temp = D_80117818 + (D_8011781C * 0x18 + 0x18);
-    *(s32 *)arg0 = D_8011781C;
-    *(void **)((u8 *)arg0 + 0xC) = temp;
-    ((Menu *)arg0)->flags &= ~0x17;
-    temp_a1 = D_80117818;
-    D_8011781C = 0;
-    D_80117818 = arg0;
-    *(void **)((u8 *)arg0 + 4) = temp_a1;
+/* Pushes the active menu onto the menu stack: saves the current selection in state, clears its flags, and makes state the active menu. */ void func_8000D1DC(void *state) {
+    void *prevMenu;
+    void *selectedItem;
+    selectedItem = gActiveMenu + (gMenuSelected * 0x18 + 0x18);
+    *(s32 *)state = gMenuSelected;
+    *(void **)((u8 *)state + 0xC) = selectedItem;
+    ((Menu *)state)->flags &= ~0x17;
+    prevMenu = gActiveMenu;
+    gMenuSelected = 0;
+    gActiveMenu = state;
+    *(void **)((u8 *)state + 4) = prevMenu;
 }
 

@@ -1,35 +1,35 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-u8 *func_80024844(s32 *, s32);
+u8 *getChainLinkValue(s32 *, s32);
 s32 func_80028F04(void *, void *, s32, s32);
-s32 func_80030224(u32, s16, s32);
-extern s32 D_801172B4;
-extern s32 D_8011B8DC;
-extern s32 D_8011BE64;
-extern s32 D_8011F9E8;
+s32 queuePendingFree(u32, s16, s32);
+extern s32 gTextureCursor;
+extern s32 gTextureTable;
+extern s32 gTextureBufferBase;
+extern s32 gTextureBufferSize;
 
-s32 func_8000C730(s32 arg0, u32 arg1, s32 arg2) {
+/* Copies texture frame resourceId (palette, then pixel data) into the texture buffer at gTextureCursor if it fits, then advances the cursor. Returns 1 on success, 0 otherwise. */
+s32 func_8000C730(s32 resourceId, u32 arg1, s32 frameIndex) {
     u8 *hdr;
     u16 *entry;
     u16 w, h;
     s32 size;
 
-    if (D_8011BE64 != 0 && D_801172B4 != 0) {
-        hdr = func_80024844(&D_8011B8DC, arg0);
+    if (gTextureBufferBase != 0 && gTextureCursor != 0) {
+        hdr = getChainLinkValue(&gTextureTable, resourceId);
         if (hdr != NULL) {
             void *pal = hdr + *(s32 *)hdr;
-            entry = (u16 *)(hdr + ((s32 *)hdr)[arg2 + 1]);
+            entry = (u16 *)(hdr + ((s32 *)hdr)[frameIndex + 1]);
             w = entry[0];
             h = entry[1];
             size = w * h;
-            if ((D_8011BE64 + D_8011F9E8) - D_801172B4 >= size) {
-                func_80028F04(pal, entry + 4, w | (h << 16), D_801172B4);
-                func_80030224(arg1 >> 24, (s16)arg1, D_801172B4);
-                D_801172B4 += size;
+            if ((gTextureBufferBase + gTextureBufferSize) - gTextureCursor >= size) {
+                func_80028F04(pal, entry + 4, w | (h << 16), gTextureCursor);
+                queuePendingFree(arg1 >> 24, (s16)arg1, gTextureCursor);
+                gTextureCursor += size;
                 return 1;
             }
         }
     }
     return 0;
 }
-

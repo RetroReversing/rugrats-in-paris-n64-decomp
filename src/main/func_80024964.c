@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,30 +18,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80024964(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *var_a0;
-    M2C_UNK *var_v0;
+/* Inserts node after sentinel, keeping the list in ascending order of the u32 at node offset 4. */ void func_80024964(M2C_UNK *sentinel, M2C_UNK *node) {
+    M2C_UNK *next;
+    M2C_UNK *prev;
+    M2C_UNK *cur;
 
-    var_a0 = arg0;
-    var_v0 = *var_a0;
-    if (var_v0 != NULL) {
+    prev = sentinel;
+    cur = *prev;
+    if (cur != NULL) {
 loop_1:
-        temp_a2 = *var_a0;
-        if ((u32) M2C_FIELD(arg1, u32 *, 4) < (u32) M2C_FIELD(temp_a2, u32 *, 4)) {
-        M2C_FIELD(arg1, M2C_UNK **, 0) = temp_a2;
+        next = *prev;
+        if ((u32) M2C_FIELD(node, u32 *, 4) < (u32) M2C_FIELD(next, u32 *, 4)) {
+        M2C_FIELD(node, M2C_UNK **, 0) = next;
     }
         else {
-            var_a0 = temp_a2;
-            var_v0 = M2C_FIELD(var_a0, M2C_UNK **, 0);
-            if (var_v0 == NULL) {
+            prev = next;
+            cur = M2C_FIELD(prev, M2C_UNK **, 0);
+            if (cur == NULL) {
                 goto block_6;
             }
             goto loop_1;
         }} else {
 block_6:
-        M2C_FIELD(arg1, M2C_UNK **, 0) = var_v0;
+        M2C_FIELD(node, M2C_UNK **, 0) = cur;
     }
-    *var_a0 = arg1;
+    *prev = node;
 }
 

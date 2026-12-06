@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,30 +22,30 @@ extern f64 D_800662B0;
 extern f64 D_800662B8;
 extern f64 D_800662C0;
 
-void func_80020D50(void *arg0) {
-    f32 temp_ft0;
-    f32 temp_ft0_2;
-    f32 temp_ft0_3;
+/* Clamps the x, y and z floats of a vector to the range 0 to 1. */ void func_80020D50(void *vec) {
+    f32 x;
+    f32 y;
+    f32 z;
 
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 0);
-    if (D_800662B0 < (f64) temp_ft0) {
-        M2C_FIELD(arg0, f32 *, 0) = 1.0f;
-    } else if (temp_ft0 < 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0) = 0.0f;
+    x = M2C_FIELD(vec, f32 *, 0);
+    if (D_800662B0 < (f64) x) {
+        M2C_FIELD(vec, f32 *, 0) = 1.0f;
+    } else if (x < 0.0f) {
+        M2C_FIELD(vec, f32 *, 0) = 0.0f;
     }
-    temp_ft0_2 = M2C_FIELD(arg0, f32 *, 4);
-    if (D_800662B8 < (f64) temp_ft0_2) {
-        M2C_FIELD(arg0, f32 *, 4) = 1.0f;
-    } else if (temp_ft0_2 < 0.0f) {
-        M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+    y = M2C_FIELD(vec, f32 *, 4);
+    if (D_800662B8 < (f64) y) {
+        M2C_FIELD(vec, f32 *, 4) = 1.0f;
+    } else if (y < 0.0f) {
+        M2C_FIELD(vec, f32 *, 4) = 0.0f;
     }
-    temp_ft0_3 = M2C_FIELD(arg0, f32 *, 8);
-    if (D_800662C0 < (f64) temp_ft0_3) {
-        M2C_FIELD(arg0, f32 *, 8) = 1.0f;
+    z = M2C_FIELD(vec, f32 *, 8);
+    if (D_800662C0 < (f64) z) {
+        M2C_FIELD(vec, f32 *, 8) = 1.0f;
         return;
     }
-    if (temp_ft0_3 < 0.0f) {
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
+    if (z < 0.0f) {
+        M2C_FIELD(vec, f32 *, 8) = 0.0f;
     }
 }
 

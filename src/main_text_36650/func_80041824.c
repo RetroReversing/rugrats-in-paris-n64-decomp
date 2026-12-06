@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80240BB4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003AEF4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,28 +17,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-extern u8 D_80060E50;
-extern void *D_800C1E2C;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+extern u8 gAudioReady;
+extern void *gWorkerListHead;
 
-s32 func_80041824(void *arg0) {
-    void **temp_v1_2;
-    void *temp_v1;
+/* Unlinks entry from the doubly linked worker list under the worker lock, updating gWorkerListHead if it was the head. Returns 1 if audio is ready, else 0. */ s32 func_80041824(void *entry) {
+    void **prevLink;
+    void *nextEntry;
 
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        temp_v1 = M2C_FIELD(arg0, void **, 0);
-        if (temp_v1 != NULL) {
-            M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        nextEntry = M2C_FIELD(entry, void **, 0);
+        if (nextEntry != NULL) {
+            M2C_FIELD(nextEntry, void ***, 4) = (void **) M2C_FIELD(entry, void ***, 4);
         }
-        temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-        if (temp_v1_2 != NULL) {
-            *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+        prevLink = M2C_FIELD(entry, void ***, 4);
+        if (prevLink != NULL) {
+            *prevLink = M2C_FIELD(entry, void **, 0);
         } else {
-            D_800C1E2C = M2C_FIELD(arg0, void **, 0);
+            gWorkerListHead = M2C_FIELD(entry, void **, 0);
         }
-        func_8003900C();
+        workerLockRelease();
         return 1;
     }
     return 0;

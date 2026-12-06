@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D408(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8005C89C;
-extern M2C_UNK D_8005CF60;
-extern void *D_80117818;
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
+extern M2C_UNK fallbackSpriteListAlt;
+extern M2C_UNK gMenuRootNode;
+extern void *gActiveMenu;
 
-void func_80010C94(void) {
-    s32 temp_v1;
+/* Runs the menu's flag-driven input check: without flag 4 it calls the spawnTintedMenuSprites handler; with flag 1 set and no poll input it returns to the root menu node. */ void func_80010C94(void) {
+    s32 menuFlags;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        func_8000D408(&D_8005C89C);
+    menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlags & 4)) {
+        spawnTintedMenuSprites(&fallbackSpriteListAlt);
         return;
     }
-    if ((temp_v1 & 1) && !(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005CF60);
+    if ((menuFlags & 1) && !(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMenuRootNode);
     }
 }

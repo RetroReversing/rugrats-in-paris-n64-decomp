@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 s32 playSfx(s32);                             /* extern */
 
-s32 func_800011E8(void *arg0, s32 **arg1) {
-    s32 *temp_v0;
-    s32 temp_s0;
+/* Stream command: reads a slot index from the cursor, plays the sound ID stored in that slot, and stores the returned handle in the matching output slot. */ s32 func_800011E8(void *ctx, s32 **cursor) {
+    s32 *argPtr;
+    s32 byteOffset;
 
-    temp_v0 = *arg1;
-    temp_s0 = *temp_v0 * 4;
-    *arg1 = (s8 *) temp_v0 + 4;
-    *(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x20C)) = playSfx(*(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x208)));
+    argPtr = *cursor;
+    byteOffset = *argPtr * 4;
+    *cursor = (s8 *) argPtr + 4;
+    *(s32 *)(byteOffset + M2C_FIELD(ctx, s32 *, 0x20C)) = playSfx(*(s32 *)(byteOffset + M2C_FIELD(ctx, s32 *, 0x208)));
     return 0;
 }
 

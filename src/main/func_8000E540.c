@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E540(void *arg0) {
-    s32 var_a1;
+/* Counts the 0x18-byte menu entries in items, stopping at the first one whose word at +0x18 is zero. */ s32 func_8000E540(void *items) {
+    s32 count;
 
-    var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+    count = 0;
+    if (M2C_FIELD(items, s32 *, 0x18) != 0) {
         do {
-            var_a1 += 1;
-        } while (M2C_FIELD((((var_a1 & 0xFFFF) * 0x18) + arg0), s32 *, 0x18) != 0);
+            count += 1;
+        } while (M2C_FIELD((((count & 0xFFFF) * 0x18) + items), s32 *, 0x18) != 0);
     }
-    return var_a1 & 0xFFFF;
+    return count & 0xFFFF;
 }
 

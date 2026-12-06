@@ -18,38 +18,39 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(s32); /* matched callee */
-extern void *D_800BEB40;
-extern void *D_800C010C;
-extern void *D_801172B0;
-extern s32 D_8011FD40;
+void *allocChunkData(s32); /* matched callee */
+extern void *gNodePool;
+extern void *gFreeListTail;
+extern void *gFreeListHead;
+extern s32 gNodePoolCount;
 
-void func_8001EE90(s32 arg0) {
-    s32 temp_a2;
-    s32 var_a0;
-    s32 var_a1;
-    void *temp_v0;
-    void *var_v1;
+/* Allocates a pool of nodeCount 0x54-byte nodes and a matching free list of 8-byte links, then records the pool and list heads. */
+void func_8001EE90(s32 nodeCount) {
+    s32 lastIndex;
+    s32 i;
+    s32 nodeAddr;
+    void *nextLink;
+    void *link;
 
-    D_800BEB40 = func_80026690(arg0 * 0x54);
-    var_v1 = func_80026690(arg0 * 8);
-    var_a1 = (s32)D_800BEB40;
-    temp_a2 = arg0 - 1;
-    D_801172B0 = var_v1;
-    D_800C010C = var_v1;
-    var_a0 = 0;
-    if (var_a0 < temp_a2) {
+    gNodePool = allocChunkData(nodeCount * 0x54);
+    link = allocChunkData(nodeCount * 8);
+    nodeAddr = (s32)gNodePool;
+    lastIndex = nodeCount - 1;
+    gFreeListHead = link;
+    gFreeListTail = link;
+    i = 0;
+    if (i < lastIndex) {
         do {
-            M2C_FIELD(var_v1, s32 *, 4) = var_a1;
-            do { do { temp_v0 = var_v1 + 8; } while (0); } while (0);
-            M2C_FIELD(var_v1, M2C_UNK **, 0) = temp_v0;
-            var_v1 = temp_v0;
-            var_a0 += 1;
-            var_a1 += 0x54;
-        } while (var_a0 < temp_a2);
+            M2C_FIELD(link, s32 *, 4) = nodeAddr;
+            do { do { nextLink = link + 8; } while (0); } while (0);
+            M2C_FIELD(link, M2C_UNK **, 0) = nextLink;
+            link = nextLink;
+            i += 1;
+            nodeAddr += 0x54;
+        } while (i < lastIndex);
     }
-    M2C_FIELD(var_v1, s32 *, 4) = var_a1;
-    M2C_FIELD(var_v1, s32 *, 0) = 0;
-    D_8011FD40 = arg0;
+    M2C_FIELD(link, s32 *, 4) = nodeAddr;
+    M2C_FIELD(link, s32 *, 0) = 0;
+    gNodePoolCount = nodeCount;
 }
 

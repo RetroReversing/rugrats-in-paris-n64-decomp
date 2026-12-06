@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025EF8(s32); /* matched callee */
-s32 func_80025CA0(s32 arg0, s32 arg1) {
-    return (M2C_FIELD(func_80025EF8(arg0), s32 *, 0xC) & arg1) != 0;
+s32 getEntry(s32); /* matched callee */
+/* Returns 1 if any bit in mask is set in the flag word at +0xC of entry index in gEntryTable. */ s32 func_80025CA0(s32 index, s32 mask) {
+    return (M2C_FIELD(getEntry(index), s32 *, 0xC) & mask) != 0;
 }

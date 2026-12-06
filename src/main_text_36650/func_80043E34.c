@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80242F64 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D0B4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096F44 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_800429F8(s32, u8, u8, s32);
+s32 storeMidiControllerValue(s32, u8, u8, s32);
 inline static int inline_fn(s32 arg0, int arg1)
 {
   return arg0 & arg1;
 }
 
-void func_80043E34(void *arg0, s32 arg1, s32 arg2)
+/* Writes an indirect sequence variable: maps the command to a MIDI controller number, clamps the 16-bit value to 0..0x3FFF, and sends it as a controller change unless the mapped id is 0xA0 or 0xA1. */ void func_80043E34(void *arg0, s32 arg1, s32 arg2)
 {
   s16 var_a2;
   s32 temp_v0;
@@ -78,7 +78,7 @@ void func_80043E34(void *arg0, s32 arg1, s32 arg2)
     temp_a1 = *((u8 *) (((char *) arg0) + 0x4A));
     if (temp_a1 != 0xFF)
     {
-      func_800429F8(arg1 & 0xFF, temp_a1, *((u8 *) (((char *) arg0) + 0x4B)), inline_fn(var_a2, 0xFFFF));
+      storeMidiControllerValue(arg1 & 0xFF, temp_a1, *((u8 *) (((char *) arg0) + 0x4B)), inline_fn(var_a2, 0xFFFF));
     }
   }
 }

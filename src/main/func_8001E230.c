@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003DE14(s32); /* matched callee */
-void func_80049C4C(void); /* matched callee */
+void stopSoundEntityLocked(s32); /* matched callee */
+void stopAudioIfReady(void); /* matched callee */
 s32 processDataBankById(s32); /* matched callee */
-M2C_UNK func_8001E1C8(s32);                         /* extern */
-M2C_UNK func_8001E500();                            /* extern */
-extern s32 D_80085840;
-extern s32 D_800C01D0;
-extern s32 D_800C0C6C;
+M2C_UNK stopSfxVoice(s32);                         /* extern */
+M2C_UNK releaseSoundSlots();                            /* extern */
+extern s32 gSoundSlotIds;
+extern s32 gLoopSoundPlayerId;
+extern s32 gSfxVoiceId;
 
-void func_8001E230(void) {
-    s32 temp_a0;
-    s32 var_s1;
+/* Stops the loop sound and the SFX voice, releases the sound slots, frees each active slot id, then calls stopAudioIfReady. */ void func_8001E230(void) {
+    s32 slotId;
+    s32 i;
 
-    if (D_800C01D0 != -1) {
-        func_8003DE14(D_800C01D0);
-        D_800C01D0 = -1;
+    if (gLoopSoundPlayerId != -1) {
+        stopSoundEntityLocked(gLoopSoundPlayerId);
+        gLoopSoundPlayerId = -1;
     }
-    if (D_800C0C6C != -1) {
-        processDataBankById(D_800C0C6C);
-        D_800C0C6C = -1;
+    if (gSfxVoiceId != -1) {
+        processDataBankById(gSfxVoiceId);
+        gSfxVoiceId = -1;
     }
-    var_s1 = 0;
-    func_8001E500();
+    i = 0;
+    releaseSoundSlots();
     do {
-        temp_a0 = *(&D_80085840 + var_s1);
-        if (temp_a0 != -1) {
-            func_8001E1C8(temp_a0);
+        slotId = *(&gSoundSlotIds + i);
+        if (slotId != -1) {
+            stopSfxVoice(slotId);
         }
-        *(&D_80085840 + var_s1) = -1;
-        var_s1 += 1;
-    } while (var_s1 < 0xC);
-    func_80049C4C();
+        *(&gSoundSlotIds + i) = -1;
+        i += 1;
+    } while (i < 0xC);
+    stopAudioIfReady();
 }
 

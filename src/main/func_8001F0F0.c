@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-u32 func_8001F0F0(s32 arg0, s32 arg1) {
-    return (u32) (((arg0 << 0x14) & 0xF00000) | ((arg1 << 0x10) & 0xF0000)) >> 0x10;
+/* Packs the low 4 bits of high and low into one byte: high in the upper nibble, low in the lower. */ u32 func_8001F0F0(s32 high, s32 low) {
+    return (u32) (((high << 0x14) & 0xF00000) | ((low << 0x10) & 0xF0000)) >> 0x10;
 }
 

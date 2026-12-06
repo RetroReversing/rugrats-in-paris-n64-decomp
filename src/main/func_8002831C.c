@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80112370;
+extern s32 gStreamErrorFlag;
 
-s32 func_8002831C(void *arg0, s32 arg1) {
-    if ((arg1 < 0) || (M2C_FIELD(arg0, s32 *, 8) < arg1) || (arg1 & 1)) {
-        D_80112370 = 2;
+/* Sets the stream's read position if it is even and within the stream length; otherwise flags a stream error and returns 0. */ s32 func_8002831C(void *stream, s32 position) {
+    if ((position < 0) || (M2C_FIELD(stream, s32 *, 8) < position) || (position & 1)) {
+        gStreamErrorFlag = 2;
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+    M2C_FIELD(stream, s32 *, 0xC) = position;
     return 1;
 }
 

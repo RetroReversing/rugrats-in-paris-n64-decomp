@@ -4,11 +4,11 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-void func_80026140(Node **, Node *, s32, s32 *);
+void listInsertNode(Node **, Node *, s32, s32 *);
 
-s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s32 arg4) {
-    Node *sp10 = NULL;
-    s32 sp14;
+/* Walks a node list, unlinks every node the predicate matches, and hands them back through the out list (flags pick first-match-only and keep-link behaviour). */ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s32 arg4) {
+    Node *matchedList = NULL;
+    s32 scratchCount;
     Node *cur = *arg0;
     Node *prev = NULL;
 
@@ -28,7 +28,7 @@ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s
                 }
                 return 1;
             }
-            func_80026140(&sp10, cur, 1, &sp14);
+            listInsertNode(&matchedList, cur, 1, &scratchCount);
             if (prev != NULL) {
                 cur = prev;
             } else {
@@ -39,8 +39,8 @@ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s
         }
         cur = cur->next;
     }
-    if (sp10 != NULL) {
-        *arg1 = sp10;
+    if (matchedList != NULL) {
+        *arg1 = matchedList;
         return 1;
     }
     return 0;

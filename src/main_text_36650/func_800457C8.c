@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80243208 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002EA48 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,71 +17,71 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_80082D90;
-extern M2C_UNK *D_80082F94;
-extern M2C_UNK *D_80082F98;
+extern u32 gVoiceSerialCounter;
+extern M2C_UNK *gSoundHandleList;
+extern M2C_UNK *gFreeVoiceNodes;
 
-u32 func_800457C8(void *arg0) {
-    M2C_UNK *temp_a1;
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_a2;
-    M2C_UNK *var_t0;
+/* Takes a free voice node, gives it the next serial, links it into the active list in serial order and returns the serial, or -1 if no node is free. */ u32 func_800457C8(void *owner) {
+    M2C_UNK *node;
+    M2C_UNK *nextFree;
+    M2C_UNK *cursor;
+    M2C_UNK *prevNode;
     u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    u32 var_a3;
+    u32 cursorSerial;
+    u32 newSerial;
+    u32 serial;
     
 
     do {
-        temp_v1 = D_80082D90;
-        D_80082D90 = temp_v1 + 1;
-        var_a3 = temp_v1;
+        temp_v1 = gVoiceSerialCounter;
+        gVoiceSerialCounter = temp_v1 + 1;
+        serial = temp_v1;
     } while (temp_v1 == -1U);
-    var_a2 = D_80082F94;
-    var_t0 = NULL;
-    if (var_a2 != NULL) {
+    cursor = gSoundHandleList;
+    prevNode = NULL;
+    if (cursor != NULL) {
         for (;;) {
-            temp_v1_2 = M2C_FIELD(var_a2, u32 *, 8);
-            if (var_a3 >= temp_v1_2) {
-                if (temp_v1_2 == var_a3) {
+            cursorSerial = M2C_FIELD(cursor, u32 *, 8);
+            if (serial >= cursorSerial) {
+                if (cursorSerial == serial) {
                     do {
-                        temp_v1_3 = D_80082D90;
-                        D_80082D90 = temp_v1_3 + 1;
-                    } while (temp_v1_3 == -1U);
-                    var_a3 = temp_v1_3;
+                        newSerial = gVoiceSerialCounter;
+                        gVoiceSerialCounter = newSerial + 1;
+                    } while (newSerial == -1U);
+                    serial = newSerial;
                 }
-                var_t0 = var_a2;
-                var_a2 = M2C_FIELD(var_a2, M2C_UNK **, 0);
-                if (var_a2 != NULL) {
+                prevNode = cursor;
+                cursor = M2C_FIELD(cursor, M2C_UNK **, 0);
+                if (cursor != NULL) {
                     continue;
                 }
             }
             break;
         }
     }
-    temp_a1 = D_80082F98;
-    if (temp_a1 == NULL) return -1U;
-    temp_v1 = var_a3;
+    node = gFreeVoiceNodes;
+    if (node == NULL) return -1U;
+    temp_v1 = serial;
     {
-        temp_v0 = M2C_FIELD(temp_a1, M2C_UNK **, 0);
-        D_80082F98 = temp_v0;
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 4) = 0;
+        nextFree = M2C_FIELD(node, M2C_UNK **, 0);
+        gFreeVoiceNodes = nextFree;
+        if (nextFree != NULL) {
+            M2C_FIELD(nextFree, s32 *, 4) = 0;
         }
-        if (var_t0 == NULL) {
-            D_80082F94 = temp_a1;
+        if (prevNode == NULL) {
+            gSoundHandleList = node;
         } else {
-            *var_t0 = temp_a1;
+            *prevNode = node;
         }
-        M2C_FIELD(temp_a1, M2C_UNK **, 4) = var_t0;
-        M2C_FIELD(temp_a1, M2C_UNK **, 0) = var_a2;
-        if (var_a2 != NULL) {
-            M2C_FIELD(var_a2, M2C_UNK **, 4) = temp_a1;
+        M2C_FIELD(node, M2C_UNK **, 4) = prevNode;
+        M2C_FIELD(node, M2C_UNK **, 0) = cursor;
+        if (cursor != NULL) {
+            M2C_FIELD(cursor, M2C_UNK **, 4) = node;
         }
-        M2C_FIELD(temp_a1, u32 *, 8) = var_a3;
-        temp_v1 = var_a3;
-        M2C_FIELD(temp_a1, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0x60);
-        M2C_FIELD(arg0, M2C_UNK **, 0x18) = temp_a1;
+        M2C_FIELD(node, u32 *, 8) = serial;
+        temp_v1 = serial;
+        M2C_FIELD(node, s32 *, 0xC) = (s32) M2C_FIELD(owner, s32 *, 0x60);
+        M2C_FIELD(owner, M2C_UNK **, 0x18) = node;
     }
     return temp_v1;
 }

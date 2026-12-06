@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021BEC(void *, s32);                 /* extern */
+M2C_UNK setSpriteLayer(void *, s32);                 /* extern */
 
-void func_80015398(void *arg0) {
-    f32 temp_fv1;
-    s32 var_a1;
+/* Resets a sprite's depth to its default of 1024, sets flags 5 at 0x158, applies the depth as the sprite layer and clears byte 0x150. */
+void func_80015398(void *sprite) {
+    f32 depth;
+    s32 layer;
 
-    M2C_FIELD(arg0, f32 *, 0x120) = 1024.0f;
-    M2C_FIELD(arg0, u16 *, 0x158) = (u16) (M2C_FIELD(arg0, u16 *, 0x158) | 5);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x120);
-    if (!(temp_fv1 >= 2.1474836e9f)) {
-        var_a1 = (s32) temp_fv1;
+    M2C_FIELD(sprite, f32 *, 0x120) = 1024.0f;
+    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 5);
+    depth = M2C_FIELD(sprite, f32 *, 0x120);
+    if (!(depth >= 2.1474836e9f)) {
+        layer = (s32) depth;
     } else {
-        var_a1 = (s32) (temp_fv1 - 2.1474836e9f); var_a1 = var_a1 | 0x80000000;
+        layer = (s32) (depth - 2.1474836e9f); layer = layer | 0x80000000;
     }
-    func_80021BEC(arg0, var_a1 & 0xFFFF);
-    M2C_FIELD(arg0, s8 *, 0x150) = 0;
+    setSpriteLayer(sprite, layer & 0xFFFF);
+    M2C_FIELD(sprite, s8 *, 0x150) = 0;
 }
-

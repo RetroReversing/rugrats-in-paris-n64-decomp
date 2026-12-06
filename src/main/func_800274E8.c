@@ -9,10 +9,10 @@ typedef struct {
     s32 *name;
 } Heap;
 
-s32 func_80027684(void *);
-s32 func_800276A4(s32 *);
-Heap *func_80026C78(s32 *);
-void func_8002854C(const char *, ...);
+s32 sumRawBlockSizes(void *);
+s32 countHeapRegionNodes(s32 *);
+Heap *findHeapRegion(s32 *);
+void debugPrintf(const char *, ...);
 extern char D_800663CC[];
 extern char D_800663E8[];
 extern char D_800663F4[];
@@ -20,26 +20,26 @@ extern char D_80066414[];
 extern char D_80066440[];
 extern char D_8006646C[];
 
-void func_800274E8(s32 *arg0) {
-    Heap *h = func_80026C78(arg0);
-    s32 n, sz, total_n, total_sz;
+/* Debug dump: prints one heap region's name, its handle, free and allocated block counts and sizes, and the totals. */
+void func_800274E8(s32 *regionId) {
+    Heap *region = findHeapRegion(regionId);
+    s32 count, size, totalCount, totalSize;
 
-    if (h == NULL) {
-        func_8002854C(D_800663CC, arg0);
+    if (region == NULL) {
+        debugPrintf(D_800663CC, regionId);
         return;
     }
-    func_8002854C(D_800663E8, h->name);
-    total_n = func_800276A4(h->list4);
-    func_8002854C(D_800663F4, h->list4, total_n);
-    n = func_800276A4(h->list8);
-    total_sz = func_80027684(h->list8);
-    func_8002854C(D_80066414, h->list8, n, total_sz);
-    total_n += n;
-    n = func_800276A4(h->listC);
-    total_n += n;
-    sz = func_80027684(h->listC);
-    total_sz += sz;
-    func_8002854C(D_80066440, h->listC, n, sz);
-    func_8002854C(D_8006646C, total_n, total_sz, total_sz + total_n * 0xC);
+    debugPrintf(D_800663E8, region->name);
+    totalCount = countHeapRegionNodes(region->list4);
+    debugPrintf(D_800663F4, region->list4, totalCount);
+    count = countHeapRegionNodes(region->list8);
+    totalSize = sumRawBlockSizes(region->list8);
+    debugPrintf(D_80066414, region->list8, count, totalSize);
+    totalCount += count;
+    count = countHeapRegionNodes(region->listC);
+    totalCount += count;
+    size = sumRawBlockSizes(region->listC);
+    totalSize += size;
+    debugPrintf(D_80066440, region->listC, count, size);
+    debugPrintf(D_8006646C, totalCount, totalSize, totalSize + totalCount * 0xC);
 }
-

@@ -17,10 +17,10 @@ typedef struct {
     Vec3f aabb[2];
 } PolyObj;
 
-u8 func_8001719C(Vec3f *, Vec3f *);
-u8 func_80017450(Seg *, Seg *, Vec3f *);
+u8 aabbOverlaps(Vec3f *, Vec3f *);
+u8 segmentIntersectXZ(Seg *, Seg *, Vec3f *);
 
-s32 func_800190D8(PolyObj *arg0, PolyObj *arg1, Vec3f *arg2, u32 *arg3, u32 *arg4) {
+/* Finds the first pair of edges, one from each polygon, that cross in the XZ plane; writes the hit point and the two edge indices, and returns 1 on a hit. */ s32 func_800190D8(PolyObj *arg0, PolyObj *arg1, Vec3f *arg2, u32 *arg3, u32 *arg4) {
     Seg seg0;
     Seg seg1;
     Vec3f hit;
@@ -31,7 +31,7 @@ s32 func_800190D8(PolyObj *arg0, PolyObj *arg1, Vec3f *arg2, u32 *arg3, u32 *arg
     if ((arg1 == NULL) | (arg1 == arg0)) {
         return 0;
     }
-    if (func_8001719C(arg0->aabb, arg1->aabb)) {
+    if (aabbOverlaps(arg0->aabb, arg1->aabb)) {
         v0 = arg0->verts;
         v1 = arg1->verts;
         for (i = 0; i < arg0->count; i++) {
@@ -54,7 +54,7 @@ s32 func_800190D8(PolyObj *arg0, PolyObj *arg1, Vec3f *arg2, u32 *arg3, u32 *arg
                     seg1.b.x = v1[j + 1].x;
                     seg1.b.z = v1[j + 1].z;
                 }
-                if (func_80017450(&seg0, &seg1, &hit)) {
+                if (segmentIntersectXZ(&seg0, &seg1, &hit)) {
                     arg2->x = hit.x;
                     arg2->z = hit.z;
                     *arg3 = i;

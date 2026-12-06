@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020D50(f32 *);                       /* extern */
+s32 clampVec3Unit(f32 *);                       /* extern */
 extern f64 D_800662A0;
-extern s8 D_801192C4;
-extern f32 D_8011FCF8;
-extern f32 D_8011FCFC;
-extern f32 D_8011FD00;
+extern s8 gAmbientSaturated;
+extern f32 gAmbientColor;
+extern f32 gAmbientColorG;
+extern f32 gAmbientColorB;
 
-void func_800206B4(f32 arg0, f32 arg1, f32 arg2) {
-    f32 *__base_D_8011FCF8;
+/* Sets the global ambient light color from r, g, b, clamps it to unit range, and sets gAmbientSaturated when all three channels are at full 1.0. */ void func_800206B4(f32 r, f32 g, f32 b) {
+    f32 *ambient;
     {
-    __base_D_8011FCF8 = &D_8011FCF8;
-    (*__base_D_8011FCF8) = arg0;
-    D_8011FCFC = arg1;
-    D_8011FD00 = arg2; do { func_80020D50(__base_D_8011FCF8); } while (0); }
-    if (((f64) (*__base_D_8011FCF8) == D_800662A0) && ((f64) D_8011FCFC == D_800662A0) && ((f64) D_8011FD00 == D_800662A0)) {
-        D_801192C4 = 1;
+    ambient = &gAmbientColor;
+    (*ambient) = r;
+    gAmbientColorG = g;
+    gAmbientColorB = b; do { clampVec3Unit(ambient); } while (0); }
+    if (((f64) (*ambient) == D_800662A0) && ((f64) gAmbientColorG == D_800662A0) && ((f64) gAmbientColorB == D_800662A0)) {
+        gAmbientSaturated = 1;
         return;
     }
-    D_801192C4 = 0;
+    gAmbientSaturated = 0;
 }
 

@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BC68();                            /* extern */
-M2C_UNK func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK func_8000CCB4;
+M2C_UNK setCountdownTime();                            /* extern */
+M2C_UNK createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern M2C_UNK countdownTask;
 
-void func_8000BCA4(s32 arg0, s32 arg1) {
-    func_8000BC68(arg0, arg1);
-    func_800277D0(&func_8000CCB4, 0, 0, 0xFF, 0x200, 0, 0);
+/* Sets the countdown to minutes and seconds, then starts the countdown task. */ void func_8000BCA4(s32 minutes, s32 seconds) {
+    setCountdownTime(minutes, seconds);
+    createEffectTask(&countdownTask, 0, 0, 0xFF, 0x200, 0, 0);
 }
 

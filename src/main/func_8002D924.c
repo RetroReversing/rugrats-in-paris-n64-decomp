@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F734(void **, s32, s32);           /* extern */
-extern void *D_80066ED8;
-extern s32 D_80066EDC;
+M2C_UNK gfxSetRenderMode(void **, s32, s32);           /* extern */
+extern void *gRenderModeTable;
+extern s32 gRenderModeIndex;
 
 typedef struct {
     s32 m0;
@@ -83,89 +83,89 @@ typedef struct {
     s32 m4;
 } Rec_func_8002D924_temp_v1_8;
 
-void func_8002D924(void *arg0, void *arg1, void **arg2_in) {
-    void **arg2;
-    s32 temp_s1;
-    s32 var_a1;
-    s32 var_a2;
-    u16 temp_v0_2;
-    u32 temp_a0;
-    u32 var_a1_2;
-    void *temp_a1;
-    void *temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    void *temp_v1_6;
-    void *temp_v1_7;
-    void *temp_v1_8;
-    s32 temp;
+/* Emits the display-list commands for one shaded triangle: sets the render mode, then either draws the triangle from the already-loaded vertex cache or, for objects with 33+ vertices, loads its three vertices first. */ void func_8002D924(void *obj, void *tri, void **dlPtrIn) {
+    void **dlPtr;
+    s32 colour;
+    s32 modeArg1;
+    s32 modeArg2;
+    u16 vtxOffset;
+    u32 nextIdx;
+    u32 vtxIdx;
+    void *triPkt;
+    void *modeEntry;
+    void *pktA;
+    void *pktB;
+    void *pktC;
+    void *vtxPktW;
+    void *primPktA;
+    void *primPktB;
+    void *primPktC;
+    void *triPktB;
+    s32 tmp;
 
-    temp_s1 = (((Rec_func_8002D924_arg1 *) arg1)->mC) << 0x18;
-    temp_s1 |= (((Rec_func_8002D924_arg1 *) arg1)->mD) << 0x10;
-    temp_s1 |= (((Rec_func_8002D924_arg1 *) arg1)->mE) << 8;
-    arg2 = arg2_in;
-    if ((((Rec_func_8002D924_arg1 *) arg1)->m0) & 0x02000000) {
-        (((Rec_func_8002D924_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002D924_arg0 *) arg0)->m0) | 0x02000000);
-        var_a1 = (((Rec_func_8002D924_D_80066ED8 *) D_80066ED8)->m10);
-        var_a2 = (((Rec_func_8002D924_D_80066ED8 *) D_80066ED8)->m14);
-        func_8002F734(arg2, var_a1, var_a2);
-        temp_s1 |= 0x7F;
+    colour = (((Rec_func_8002D924_arg1 *) tri)->mC) << 0x18;
+    colour |= (((Rec_func_8002D924_arg1 *) tri)->mD) << 0x10;
+    colour |= (((Rec_func_8002D924_arg1 *) tri)->mE) << 8;
+    dlPtr = dlPtrIn;
+    if ((((Rec_func_8002D924_arg1 *) tri)->m0) & 0x02000000) {
+        (((Rec_func_8002D924_arg0 *) obj)->m0) = (s32) ((((Rec_func_8002D924_arg0 *) obj)->m0) | 0x02000000);
+        modeArg1 = (((Rec_func_8002D924_D_80066ED8 *) gRenderModeTable)->m10);
+        modeArg2 = (((Rec_func_8002D924_D_80066ED8 *) gRenderModeTable)->m14);
+        gfxSetRenderMode(dlPtr, modeArg1, modeArg2);
+        colour |= 0x7F;
     } else {
-        { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0 = (void *) __repair_sum; }
-        var_a1 = (((Rec_func_8002D924_temp_v0 *) temp_v0)->m0);
-        var_a2 = (((Rec_func_8002D924_temp_v0 *) temp_v0)->m4);
-        func_8002F734(arg2, var_a1, var_a2);
-        temp_s1 |= 0xFF;
+        { s32 __repair_sum; __repair_sum = (gRenderModeIndex * 8) + (s32) gRenderModeTable; modeEntry = (void *) __repair_sum; }
+        modeArg1 = (((Rec_func_8002D924_temp_v0 *) modeEntry)->m0);
+        modeArg2 = (((Rec_func_8002D924_temp_v0 *) modeEntry)->m4);
+        gfxSetRenderMode(dlPtr, modeArg1, modeArg2);
+        colour |= 0xFF;
     }
-    if ((u32) (((Rec_func_8002D924_arg0 *) arg0)->m2C) < 0x21U) {
-        temp_v1 = *arg2;
-        *arg2 = temp_v1 + 8;
-        (((Rec_func_8002D924_temp_v1 *) temp_v1)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) arg1)->m4) * 2) & 0xFFFF) | 0x02100000);
-        (((Rec_func_8002D924_temp_v1 *) temp_v1)->m4) = temp_s1;
-        temp_v1_2 = *arg2;
-        *arg2 = temp_v1_2 + 8;
-        (((Rec_func_8002D924_temp_v1_2 *) temp_v1_2)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) arg1)->m6) * 2) & 0xFFFF) | 0x02100000);
-        (((Rec_func_8002D924_temp_v1_2 *) temp_v1_2)->m4) = temp_s1;
-        temp_v1_3 = *arg2;
-        *arg2 = temp_v1_3 + 8;
-        (((Rec_func_8002D924_temp_v1_3 *) temp_v1_3)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) arg1)->m8) * 2) & 0xFFFF) | 0x02100000);
-        (((Rec_func_8002D924_temp_v1_3 *) temp_v1_3)->m4) = temp_s1;
-        temp_a1 = *arg2;
-        *arg2 = temp_a1 + 8;
-        (((Rec_func_8002D924_temp_a1 *) temp_a1)->m0) = (s32) (((((((Rec_func_8002D924_arg1 *) arg1)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002D924_arg1 *) arg1)->m6) << 9) & 0xFE00) | (((((Rec_func_8002D924_arg1 *) arg1)->m8) * 2) & 0xFF) | 0x05000000);
-        (((Rec_func_8002D924_temp_a1 *) temp_a1)->m4) = 0;
+    if ((u32) (((Rec_func_8002D924_arg0 *) obj)->m2C) < 0x21U) {
+        pktA = *dlPtr;
+        *dlPtr = pktA + 8;
+        (((Rec_func_8002D924_temp_v1 *) pktA)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) tri)->m4) * 2) & 0xFFFF) | 0x02100000);
+        (((Rec_func_8002D924_temp_v1 *) pktA)->m4) = colour;
+        pktB = *dlPtr;
+        *dlPtr = pktB + 8;
+        (((Rec_func_8002D924_temp_v1_2 *) pktB)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) tri)->m6) * 2) & 0xFFFF) | 0x02100000);
+        (((Rec_func_8002D924_temp_v1_2 *) pktB)->m4) = colour;
+        pktC = *dlPtr;
+        *dlPtr = pktC + 8;
+        (((Rec_func_8002D924_temp_v1_3 *) pktC)->m0) = (s32) ((((((Rec_func_8002D924_arg1 *) tri)->m8) * 2) & 0xFFFF) | 0x02100000);
+        (((Rec_func_8002D924_temp_v1_3 *) pktC)->m4) = colour;
+        triPkt = *dlPtr;
+        *dlPtr = triPkt + 8;
+        (((Rec_func_8002D924_temp_a1 *) triPkt)->m0) = (s32) (((((((Rec_func_8002D924_arg1 *) tri)->m4) * 2) & 0xFF) << 0x10) | (((((Rec_func_8002D924_arg1 *) tri)->m6) << 9) & 0xFE00) | (((((Rec_func_8002D924_arg1 *) tri)->m8) * 2) & 0xFF) | 0x05000000);
+        (((Rec_func_8002D924_temp_a1 *) triPkt)->m4) = 0;
         return;
     }
-    var_a1_2 = 0;
+    vtxIdx = 0;
     do {
-        temp_v1_4 = *arg2;
-        temp_a0 = var_a1_2 + 1;
-        *arg2 = temp_v1_4 + 8;
-        (((Rec_func_8002D924_temp_v1_4 *) temp_v1_4)->m0) = (s32) (((temp_a0 & 0x7F) * 2) | 0x01001000);
-        temp_v0_2 = M2C_FIELD(((var_a1_2 * 2) + arg1), u16 *, 4);
-        var_a1_2 = temp_a0;
-        (((Rec_func_8002D924_temp_v1_4 *) temp_v1_4)->m4) = (s32) ((temp_v0_2 * 0x10) + 0x03000000);
-    } while (var_a1_2 < 3U);
+        vtxPktW = *dlPtr;
+        nextIdx = vtxIdx + 1;
+        *dlPtr = vtxPktW + 8;
+        (((Rec_func_8002D924_temp_v1_4 *) vtxPktW)->m0) = (s32) (((nextIdx & 0x7F) * 2) | 0x01001000);
+        vtxOffset = M2C_FIELD(((vtxIdx * 2) + tri), u16 *, 4);
+        vtxIdx = nextIdx;
+        (((Rec_func_8002D924_temp_v1_4 *) vtxPktW)->m4) = (s32) ((vtxOffset * 0x10) + 0x03000000);
+    } while (vtxIdx < 3U);
     do {
-        temp_v1_5 = *arg2;
-        *arg2 = temp_v1_5 + 8;
-        (((Rec_func_8002D924_temp_v1_5 *) temp_v1_5)->m0) = 0x02100000;
-        (((Rec_func_8002D924_temp_v1_5 *) temp_v1_5)->m4) = temp_s1;
-        temp_v1_6 = *arg2;
-        *arg2 = temp_v1_6 + 8;
-        (((Rec_func_8002D924_temp_v1_6 *) temp_v1_6)->m0) = 0x02100002;
-        (((Rec_func_8002D924_temp_v1_6 *) temp_v1_6)->m4) = temp_s1;
-        temp_v1_7 = *arg2;
-        *arg2 = temp_v1_7 + 8;
-        (((Rec_func_8002D924_temp_v1_7 *) temp_v1_7)->m0) = 0x02100004;
-        (((Rec_func_8002D924_temp_v1_7 *) temp_v1_7)->m4) = temp_s1;
-        temp_v1_8 = *arg2;
-        *arg2 = temp_v1_8 + 8;
-        (((Rec_func_8002D924_temp_v1_8 *) temp_v1_8)->m0) = 0x05000204;
-        (((Rec_func_8002D924_temp_v1_8 *) temp_v1_8)->m4) = 0;
+        primPktA = *dlPtr;
+        *dlPtr = primPktA + 8;
+        (((Rec_func_8002D924_temp_v1_5 *) primPktA)->m0) = 0x02100000;
+        (((Rec_func_8002D924_temp_v1_5 *) primPktA)->m4) = colour;
+        primPktB = *dlPtr;
+        *dlPtr = primPktB + 8;
+        (((Rec_func_8002D924_temp_v1_6 *) primPktB)->m0) = 0x02100002;
+        (((Rec_func_8002D924_temp_v1_6 *) primPktB)->m4) = colour;
+        primPktC = *dlPtr;
+        *dlPtr = primPktC + 8;
+        (((Rec_func_8002D924_temp_v1_7 *) primPktC)->m0) = 0x02100004;
+        (((Rec_func_8002D924_temp_v1_7 *) primPktC)->m4) = colour;
+        triPktB = *dlPtr;
+        *dlPtr = triPktB + 8;
+        (((Rec_func_8002D924_temp_v1_8 *) triPktB)->m0) = 0x05000204;
+        (((Rec_func_8002D924_temp_v1_8 *) triPktB)->m4) = 0;
     } while (0);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80081FCC in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B188C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,7 +33,7 @@
 /* identical to __osContDataCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* CRC-8 over the 32 data bytes of a controller pak block (polynomial 0x85), followed
  * by the 8 trailing bits; returns the checksum byte. */
-u8 func_8005280C(u8 *data)
+/* CRC-8 over the 32 data bytes of a controller pak block (polynomial 0x85), followed by the 8 trailing bits; returns the checksum byte. */ u8 func_8005280C(u8 *block)
 {
     u32 crc = 0;
     u32 i;
@@ -43,7 +43,7 @@ u8 func_8005280C(u8 *data)
         for (bit = 0x80; bit; bit >>= 1) {
             crc <<= 1;
 
-            if ((*data & bit) != 0) {
+            if ((*block & bit) != 0) {
                 if ((crc & 0x100) != 0) {
                     crc ^= 0x84;
                 } else {
@@ -54,7 +54,7 @@ u8 func_8005280C(u8 *data)
             }
         }
 
-        data++;
+        block++;
     }
     do {
         crc <<= 1;

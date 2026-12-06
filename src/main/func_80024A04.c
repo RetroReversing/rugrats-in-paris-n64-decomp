@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_801192C0;
+extern M2C_UNK *gChainPoolFree;
 
 typedef struct {
     char pad0[0x8];
-    s32 m8;
-} Rec_func_80024A04_arg0;
+    s32 nodeCount;
+} ChainOwner;
 
-void func_80024A04(void *arg0, M2C_UNK **arg1) {
-    M2C_UNK *temp_v1;
+/* Unlinks the node at link, pushes it onto the chain-node pool, and decrements the owner's node count at +8. */
+void func_80024A04(void *owner, M2C_UNK **link) {
+    M2C_UNK *node;
 
-    temp_v1 = *arg1;
-    *arg1 = *temp_v1;
-    *temp_v1 = D_801192C0;
-    D_801192C0 = temp_v1;
-    (((Rec_func_80024A04_arg0 *) arg0)->m8) = (s32) ((((Rec_func_80024A04_arg0 *) arg0)->m8) - 1);
+    node = *link;
+    *link = *node;
+    *node = gChainPoolFree;
+    ((ChainOwner *) owner)->nodeCount = (s32) (((ChainOwner *) owner)->nodeCount - 1);
+    gChainPoolFree = node;
 }
-

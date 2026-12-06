@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D3D8(s32);                         /* extern */
-M2C_UNK func_8000D408();                            /* extern */
-M2C_UNK func_8000EBA4();                            /* extern */
-extern M2C_UNK D_8005B000;
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnMenuSprites(s32);                         /* extern */
+M2C_UNK spawnTintedMenuSprites();                            /* extern */
+M2C_UNK returnToMainMenu();                            /* extern */
+extern M2C_UNK gMemCardMenu;
 extern M2C_UNK D_8005CA74;
-extern s32 D_800BF248;
-extern s32 D_800C0C7C;
-extern void *D_80117818;
+extern s32 gTransitionSpeed;
+extern s32 gMenuIntroTimer;
+extern void *gActiveMenu;
 
-void func_8000F350(s32 arg0) {
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        if (arg0 == &D_8005CA74) {
-            func_8000D408();
+/* Drives the menu intro transition toward target: when the active menu has its transition flag set, waits out gMenuIntroTimer before switching, otherwise starts the transition and resets the timer. */ void func_8000F350(s32 target) {
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        if (target == &D_8005CA74) {
+            spawnTintedMenuSprites();
         } else {
-            func_8000D3D8(arg0);
+            spawnMenuSprites(target);
         }
-        D_800C0C7C = 0x168;
+        gMenuIntroTimer = 0x168;
         return;
     }
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
-    if (D_800C0C7C > 0) {
-        D_800C0C7C -= D_800BF248;
+    if (gMenuIntroTimer > 0) {
+        gMenuIntroTimer -= gTransitionSpeed;
         return;
     }
-    if (arg0 == &D_8005CA74) {
-        func_8000EBA4();
+    if (target == &D_8005CA74) {
+        returnToMainMenu();
         return;
     }
-    func_8000D38C((s32) &D_8005B000);
+    popMenuToNode((s32) &gMemCardMenu);
 }

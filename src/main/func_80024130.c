@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 typedef struct Vec3 { f32 x, y, z; } Vec3;
-f32 func_80024130(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
-    f32 x1 = arg1->x;
-    f32 x0 = arg0->x;
-    f32 z0 = arg0->z;
-    f32 dx1 = x1 - x0;
-    f32 dz2 = arg2->z - z0;
-    f32 dx2 = arg2->x - x0;
-    f32 dz1 = arg1->z - z0;
-    return dx1 * dz2 - dx2 * dz1;
+/* Returns twice the signed area of triangle pointA, pointB, pointC projected onto the XZ plane. */ f32 func_80024130(Vec3 *pointA, Vec3 *pointB, Vec3 *pointC) {
+    f32 bX = pointB->x;
+    f32 aX = pointA->x;
+    f32 aZ = pointA->z;
+    f32 abX = bX - aX;
+    f32 acZ = pointC->z - aZ;
+    f32 acX = pointC->x - aX;
+    f32 abZ = pointB->z - aZ;
+    return abX * acZ - acX * abZ;
 }
 

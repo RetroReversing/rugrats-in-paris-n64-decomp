@@ -12,19 +12,19 @@ typedef struct {
     u8 *polys;
 } Mesh;
 
-extern PolyType D_80060720[];
+extern PolyType gDrawCmdTable[];
 
-u32 func_8002D800(Mesh *arg0, s32 arg1, u8 *arg2, u8 **arg3) {
-    u32 i;
+/* Walks a mesh's polygon records, advancing polyCursor by each record's size, and returns the index of the first record of wantedType that is not flagged in skipFlags, or -1. */ u32 func_8002D800(Mesh *mesh, s32 wantedType, u8 *skipFlags, u8 **polyCursor) {
+    u32 index;
 
-    *arg3 = arg0->polys;
-    for (i = 0; i < arg0->count; i++) {
-        s32 flags = *(s32 *)*arg3;
-        PolyType *pt = &D_80060720[flags & 7];
-        if (arg2[i] == 0 && (flags & 6) == arg1) {
-            return i;
+    *polyCursor = mesh->polys;
+    for (index = 0; index < mesh->count; index++) {
+        s32 polyFlags = *(s32 *)*polyCursor;
+        PolyType *cmdType = &gDrawCmdTable[polyFlags & 7];
+        if (skipFlags[index] == 0 && (polyFlags & 6) == wantedType) {
+            return index;
         }
-        *arg3 += pt->size;
+        *polyCursor += cmdType->size;
     }
     return -1U;
 }

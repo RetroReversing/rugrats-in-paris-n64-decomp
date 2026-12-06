@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_80003130 (matched), with its names changed by decompdecomp */
+/* identical to noopCallback (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_800396A8(void) {
+/* Empty audio callback; does nothing. */ void func_800396A8(void) {
 
 }
 

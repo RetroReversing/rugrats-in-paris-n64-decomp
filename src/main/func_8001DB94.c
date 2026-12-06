@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003FFE4();
-s32 func_8003E754();
+s32 runSceneGroupEntry();
+s32 setSoundChannelMode();
 extern char D_8005E964[];
 extern u16 D_800BFEB2;
-extern s32 D_800C01D0;
-extern u8 D_80117891;
+extern s32 gLoopSoundPlayerId;
+extern u8 gLoopSoundChannel;
 
-void func_8001DB94(s32 arg0) {
-    s32 temp_v0_2;
-    void *temp_v0;
+/* If no loop sound is playing, starts the sound described by table entry entryIndex and records its id in gLoopSoundPlayerId. */ void func_8001DB94(s32 entryIndex) {
+    s32 soundId;
+    void *entry;
 
-    if (D_800C01D0 == -1) {
-        temp_v0 = (arg0 * 0xC) + D_8005E964;
-        temp_v0_2 = func_8003FFE4((s32) D_800BFEB2, (s32) M2C_FIELD(temp_v0, u16 *, 6), M2C_FIELD(temp_v0, s32 *, 8), 0);
-        D_800C01D0 = temp_v0_2;
-        func_8003E754(D_80117891, 0, temp_v0_2, 0);
+    if (gLoopSoundPlayerId == -1) {
+        entry = (entryIndex * 0xC) + D_8005E964;
+        soundId = runSceneGroupEntry((s32) D_800BFEB2, (s32) M2C_FIELD(entry, u16 *, 6), M2C_FIELD(entry, s32 *, 8), 0);
+        gLoopSoundPlayerId = soundId;
+        setSoundChannelMode(gLoopSoundChannel, 0, soundId, 0);
     }
 }
 

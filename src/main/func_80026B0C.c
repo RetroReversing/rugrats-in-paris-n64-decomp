@@ -18,23 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800272B8(void *, M2C_UNK *);           /* extern */
-extern void *D_8011BE30;
+M2C_UNK heapInsertFreeBlock(void *, M2C_UNK *);           /* extern */
+extern void *gHeapRegions;
 
+/* Moves every block on each heap region's pending list (offset 0x10) into its free list via heapInsertFreeBlock. */
 void func_80026B0C(void) {
-    M2C_UNK *temp_a1;
-    void *var_s0;
+    M2C_UNK *block;
+    void *region;
 
-    var_s0 = D_8011BE30;
-    if (var_s0 != NULL) {
+    region = gHeapRegions;
+    if (region != NULL) {
         do {
-            while (M2C_FIELD(var_s0, M2C_UNK **, 0x10) != NULL) {
-                temp_a1 = M2C_FIELD(var_s0, M2C_UNK **, 0x10);
-                M2C_FIELD(var_s0, M2C_UNK **, 0x10) = (M2C_UNK *) *temp_a1;
-                func_800272B8(var_s0, temp_a1);
+            while (M2C_FIELD(region, M2C_UNK **, 0x10) != NULL) {
+                block = M2C_FIELD(region, M2C_UNK **, 0x10);
+                M2C_FIELD(region, M2C_UNK **, 0x10) = (M2C_UNK *) *block;
+                heapInsertFreeBlock(region, block);
             }
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0);
-        } while (var_s0 != NULL);
+            region = M2C_FIELD(region, M2C_UNK **, 0);
+        } while (region != NULL);
     }
 }
 

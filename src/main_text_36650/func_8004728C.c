@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80244CCC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003050C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -25,11 +25,11 @@ typedef struct {
     s8 level;
 } TwineAudioControlState;
 
-void func_80042698(u32 *);
-void func_800426A8(u32 *, s32);
+void shiftSampleLength8(u32 *);
+void scaleSampleLengthByRate(u32 *, s32);
 
 /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. */
-s32 func_8004728C(TwineAudioControlState *state, TwineAudioControl *config) {
+/* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state. The length is shifted by 8 when config bit 8 is set, otherwise scaled by the voice rate. */ /* Applies a packed audio control config (repeat, level, loop midpoint) and sample length to the voice state; the length is first scaled by the voice rate. */ s32 func_8004728C(TwineAudioControlState *state, TwineAudioControl *config) {
     u32 sampleLength;
     u32 control, repeatByte;
     s8 levelByte, repeatCount;
@@ -41,9 +41,9 @@ s32 func_8004728C(TwineAudioControlState *state, TwineAudioControl *config) {
     }
     sampleLength = config->resource.halfword;
     if ((config->resource.word >> 8) & 1) {
-        func_80042698(&sampleLength);
+        shiftSampleLength8(&sampleLength);
     } else {
-        func_800426A8(&sampleLength, (s32)state);
+        scaleSampleLengthByRate(&sampleLength, (s32)state);
     }
     if (sampleLength != 0) {
         state->length = sampleLength;

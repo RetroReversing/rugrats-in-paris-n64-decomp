@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D4AC(s32 arg0, s32 arg1) {
-    return M2C_FIELD(((arg1 * 4) + arg0), s32 *, 0x30);
+/* Returns the debris handle stored at word index in the 0x30 array of a debris state. */ s32 func_8002D4AC(s32 state, s32 index) {
+    return M2C_FIELD(((index * 4) + state), s32 *, 0x30);
 }

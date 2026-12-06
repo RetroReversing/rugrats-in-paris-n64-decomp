@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8001A564(void *arg0) {
-    s32 var_a1;
-    s32 var_a2;
-    void *var_v1;
+/* Returns the first object slot (stride 0x18, starting at offset 0xB8) whose word at +4 is zero, or NULL if all 8 are in use. */ void *func_8001A564(void *objBase) {
+    s32 slotIndex;
+    s32 slotOffset;
+    void *slotPtr;
 
-    var_a1 = 0;
-    var_a2 = 0xB8;
-    var_v1 = arg0;
+    slotIndex = 0;
+    slotOffset = 0xB8;
+    slotPtr = objBase;
 loop_1:
-    if (M2C_FIELD(var_v1, s32 *, 0xBC) != 0) {
-        var_a2 += 0x18;
-        var_a1 += 1;
-        var_v1 += 0x18;
-        if (var_a1 >= 8) {
+    if (M2C_FIELD(slotPtr, s32 *, 0xBC) != 0) {
+        slotOffset += 0x18;
+        slotIndex += 1;
+        slotPtr += 0x18;
+        if (slotIndex >= 8) {
             return NULL;
         }
         goto loop_1;
     }
-    return arg0 + var_a2;
+    return objBase + slotOffset;
 }
 

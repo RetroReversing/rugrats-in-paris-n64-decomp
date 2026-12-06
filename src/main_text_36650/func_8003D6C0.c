@@ -1,8 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8023D4F0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to reset_timed_sequence in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003D6C0 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 time; s32 value; } Ev;
 typedef struct {
     u8 pad[0x118];
@@ -18,47 +15,48 @@ typedef struct {
     u8 pad3[0xFC2 - 0xF78];
     u16 scale;   /* 0xFC2 */
 } Seq;
-void func_80039CB0(s32, u8, Seq *);
+void setSlotDuration(s32, u8, Seq *);
 extern u8 D_80072EA7;
-extern Seq *D_80072EAC;
-extern s32 D_80085650;
-extern s32 D_8011B8F0;
+extern Seq *gSequenceState;
+extern s32 gSeqTempo;
+extern s32 gAudioOutputRate;
 
-/* Rewinds the sequence player to the event list, fires events already due at this base time, then recomputes the output position and half-step values from the current tempo. */ void func_8003D6C0(s32 base) {
-    Ev *event;
-    u32 v;
-    s32 tempoScale;
-    u32 hi;
-    u32 end;
+/* Rewinds the sequence player to the start of its event list, fires every event already due at the given base time, then recomputes the output position and half-step values from the current tempo. */
+void func_8003D6C0(s32 base) {
+    Ev *firstEvent;
+    u32 posScaled;
+    s32 tempoRatio;
+    u32 posHi;
+    u32 noTime;
 
-    event = D_80072EAC->list;
-    if (event != NULL) {
-        D_80072EAC->next = event;
-        D_80072EAC->base = base;
-        D_80072EAC->f70 = 0;
-        if (D_80072EAC->list != NULL && D_80072EAC->next->time != (u32)-1) {
-            end = -1;
+    firstEvent = gSequenceState->list;
+    if (firstEvent != NULL) {
+        gSequenceState->next = firstEvent;
+        gSequenceState->base = base;
+        gSequenceState->f70 = 0;
+        if (gSequenceState->list != NULL && gSequenceState->next->time != (u32)-1) {
+            noTime = -1;
         loop:
-            if ((u32)(D_80072EAC->base + D_80072EAC->half) >= D_80072EAC->next->time) {
-                { s32 val = D_80072EAC->next->value;
-                D_80072EAC->cur = val;
-                func_80039CB0(val, D_80072EA7, D_80072EAC); }
-                D_80072EAC->next = D_80072EAC->next + 1;
-                if (D_80072EAC->next->time != end) {
+            if ((u32)(gSequenceState->base + gSequenceState->half) >= gSequenceState->next->time) {
+                { s32 val = gSequenceState->next->value;
+                gSequenceState->cur = val;
+                setSlotDuration(val, D_80072EA7, gSequenceState); }
+                gSequenceState->next = gSequenceState->next + 1;
+                if (gSequenceState->next->time != noTime) {
                     goto loop;
                 }
             }
         }
-        tempoScale = (D_80085650 << 16) / D_8011B8F0;
+        tempoRatio = (gSeqTempo << 16) / gAudioOutputRate;
         {
-        u32 lowBits = (((D_80072EAC->cur * 0xC00) / 60 * tempoScale) >> 3);
-        u16 scale = D_80072EAC->scale;
-        v = lowBits * scale;
-        lowBits = (v >> 8) & 0xFFFF;
-        v >>= 24;
-        D_80072EAC->hi = v;
-        D_80072EAC->lo = lowBits;
-        D_80072EAC->half = (s32)v >> 1;
+        u32 lowBits = (((gSequenceState->cur * 0xC00) / 60 * tempoRatio) >> 3);
+        u16 scale = gSequenceState->scale;
+        posScaled = lowBits * scale;
+        lowBits = (posScaled >> 8) & 0xFFFF;
+        posScaled >>= 24;
+        gSequenceState->hi = posScaled;
+        gSequenceState->lo = lowBits;
+        gSequenceState->half = (s32)posScaled >> 1;
         }
     }
 }

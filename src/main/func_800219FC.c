@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800219FC(void *arg0, void *arg1) {
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    s32 var_v0;
-    void *temp_v0;
+/* Returns 1 when the list's tracked position lies inside the entry's bounding box, 0 otherwise. */ s32 func_800219FC(void *list, void *entry) {
+    f32 px;
+    f32 pz;
+    f32 py;
+    s32 visible;
+    void *pos;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), M2C_UNK **, 4);
-    temp_fv1 = M2C_FIELD(temp_v0, f32 *, 0);
-    if (M2C_FIELD(arg1, f32 *, 0x20) < temp_fv1) {
+    pos = M2C_FIELD(M2C_FIELD(list, M2C_UNK **, 0x14), M2C_UNK **, 4);
+    px = M2C_FIELD(pos, f32 *, 0);
+    if (M2C_FIELD(entry, f32 *, 0x20) < px) {
         return 0;
     }
-    if (temp_fv1 < M2C_FIELD(arg1, f32 *, 0x14)) {
+    if (px < M2C_FIELD(entry, f32 *, 0x14)) {
         return 0;
     }
-    temp_fv1_2 = M2C_FIELD(temp_v0, f32 *, 8);
-    if (M2C_FIELD(arg1, f32 *, 0x28) < temp_fv1_2) {
+    pz = M2C_FIELD(pos, f32 *, 8);
+    if (M2C_FIELD(entry, f32 *, 0x28) < pz) {
         return 0;
     }
-    if (temp_fv1_2 < M2C_FIELD(arg1, f32 *, 0x1C)) {
+    if (pz < M2C_FIELD(entry, f32 *, 0x1C)) {
         return 0;
     }
-    temp_fv1_3 = M2C_FIELD(temp_v0, f32 *, 4);
-    if (M2C_FIELD(arg1, f32 *, 0x24) < temp_fv1_3) {
+    py = M2C_FIELD(pos, f32 *, 4);
+    if (M2C_FIELD(entry, f32 *, 0x24) < py) {
         return 0;
     }
-    var_v0 = 0;
-    if (!(temp_fv1_3 < M2C_FIELD(arg1, f32 *, 0x18))) {
-        var_v0 = 1;
+    visible = 0;
+    if (!(py < M2C_FIELD(entry, f32 *, 0x18))) {
+        visible = 1;
     }
-    return var_v0;
+    return visible;
 }
 

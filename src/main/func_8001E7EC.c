@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80023060(s32, s32, s32, s32);          /* extern */
-extern s32 D_800BCB78;
-extern s32 D_80117720;
+M2C_UNK buildLookAtMatrix(s32, s32, s32, s32);          /* extern */
+extern s32 gViewMatrix;
+extern s32 gActiveView;
 
-void func_8001E7EC(s32 *arg0) {
-    s32 temp_s0;
+/* If the slot holds a view, rebuilds gViewMatrix as a look-at matrix from its eye, target and up vectors and makes it the active view. */ void func_8001E7EC(s32 *viewSlot) {
+    s32 view;
 
-    temp_s0 = *arg0;
-    if (temp_s0 != 0) {
-        func_80023060(temp_s0, temp_s0 + 0xC, temp_s0 + 0x18, D_800BCB78);
-        D_80117720 = temp_s0;
+    view = *viewSlot;
+    if (view != 0) {
+        buildLookAtMatrix(view, view + 0xC, view + 0x18, gViewMatrix);
+        gActiveView = view;
     }
 }

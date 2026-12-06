@@ -17,43 +17,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_80021F10(s32, s32, f32, f32, s32); /* matched callee */
-M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
-extern void *D_80117818;
-extern s32 D_8011781C;
-extern s16 D_8011B8DA;
-extern M2C_UNK func_8000B0D0;
-extern M2C_UNK func_8000B350;
-extern M2C_UNK func_8000B360;
+void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
+M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
+extern void *gActiveMenu;
+extern s32 gMenuSelected;
+extern s16 gMenuSlot;
+extern M2C_UNK resetSpriteState;
+extern M2C_UNK setSpriteDimmed;
+extern M2C_UNK clearSpriteDimmed;
 
-void func_800125CC(void) {
-    M2C_UNK *var_a1;
-    s32 temp_a0;
-    s32 var_a0;
-    s32 var_s0;
+/* On first open, spawns the three menu sprites (ids 0xFE02-0xFE04) and resets them; then dims every item except the selected one, which is un-dimmed. */ void func_800125CC(void) {
+    M2C_UNK *callback;
+    s32 spriteId;
+    s32 id;
+    s32 index;
 
-    var_s0 = 0;
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        D_8011B8DA = -1;
-        func_80021F10(0xFE02, 0x1D00000A, 30.0f, 29.0f, 0);
-        func_80021F10(0xFE03, 0x1D00000B, 48.0f, 84.0f, 0);
-        func_80021F10(0xFE04, 0x1D00000C, 34.0f, 146.0f, 0);
+    index = 0;
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        gMenuSlot = -1;
+        spawnSpritePos(0xFE02, 0x1D00000A, 30.0f, 29.0f, 0);
+        spawnSpritePos(0xFE03, 0x1D00000B, 48.0f, 84.0f, 0);
+        spawnSpritePos(0xFE04, 0x1D00000C, 34.0f, 146.0f, 0);
         do {
-            func_80021F90((var_s0 + 0xFE02) & 0xFFFF, &func_8000B0D0);
-            var_s0 += 1;
-        } while ((u32) (var_s0 & 0xFFFF) < 3U);
-        var_s0 = 0;
+            applyToObjectsById((index + 0xFE02) & 0xFFFF, &resetSpriteState);
+            index += 1;
+        } while ((u32) (index & 0xFFFF) < 3U);
+        index = 0;
     }
     do {
-        temp_a0 = var_s0 + 0xFE02;
-        if (D_8011781C == (var_s0 & 0xFFFF)) {
-            var_a1 = &func_8000B360;
-            var_a0 = temp_a0 & 0xFFFF;
+        spriteId = index + 0xFE02;
+        if (gMenuSelected == (index & 0xFFFF)) {
+            callback = &clearSpriteDimmed;
+            id = spriteId & 0xFFFF;
         } else {
-            var_a0 = temp_a0 & 0xFFFF;
-            var_a1 = &func_8000B350;
+            id = spriteId & 0xFFFF;
+            callback = &setSpriteDimmed;
         }
-        var_s0 += 1;
-        func_80021F90(var_a0, var_a1);
-    } while ((u32) (var_s0 & 0xFFFF) < 3U);
+        index += 1;
+        applyToObjectsById(id, callback);
+    } while ((u32) (index & 0xFFFF) < 3U);
 }

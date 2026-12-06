@@ -1,7 +1,5 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-/* Draft from identical target func_80024E0C, retargeted and judged independently. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,57 +17,58 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024F8C();                                /* extern */
-s32 func_800251A4(void **);                         /* extern */
-s32 func_80025264(void *);                          /* extern */
-M2C_UNK func_800252A8(u16 **, s32 *);               /* extern */
-M2C_UNK func_8002537C();                            /* extern */
-M2C_UNK func_800256B0(M2C_UNK);                     /* extern */
-M2C_UNK (*func_800257A4(u16))(s32, u16 *, s32 *);   /* extern */
-s32 func_80026690(s32);                             /* extern */
-extern s32 D_800BECA8;
-extern s32 D_80112370;
-extern s32 D_8011BEE8;
-extern s32 D_8011F7D0;
-extern s32 D_8011FD64;
+s32 beginStreamRead();                                /* extern */
+s32 readStreamChunk(void **);                         /* extern */
+s32 isValidDbHeader(void *);                          /* extern */
+M2C_UNK readChunkHeader(u16 **, s32 *);               /* extern */
+M2C_UNK consumeSfxChunk();                            /* extern */
+M2C_UNK releaseStreamBuffers(M2C_UNK);                     /* extern */
+M2C_UNK (*findChunkHandler(u16))(s32, u16 *, s32 *);   /* extern */
+s32 allocChunkData(s32);                             /* extern */
+extern s32 gStreamFlags;
+extern s32 gStreamErrorFlag;
+extern s32 gStaticChunkBuf;
+extern s32 gStreamHandle;
+extern s32 gStreamBufBlock;
 
-s32 func_80024C8C(s32 arg0, s32 *arg1, s32 *arg2) {
-    void *sp10;
-    u16 *sp14;
-    s32 sp18;
-    M2C_UNK (*temp_v0)(s32, u16 *, s32 *);
-    s32 var_s0;
+/* Starts the sound cue with the given id: reads its header, runs each chunk through the handler for its type, then reports the result in outVoice/outStatus. */
+s32 func_80024C8C(s32 cueId, s32 *outVoice, s32 *outStatus) {
+    void *cueHeader;
+    u16 *chunk;
+    s32 chunkSize;
+    M2C_UNK (*chunkHandler)(s32, u16 *, s32 *);
+    s32 remaining;
 
-    do { sp14 = NULL;
-    if (!(func_80024F8C() & 0xFF) || (D_8011F7D0 = arg0, ((func_800251A4(&sp10) & 0xFF) == 0)) || !(func_80025264(sp10) & 0xFF)) {
-        if (arg2 != NULL) {
-            *arg2 = D_80112370;
+    do { chunk = NULL;
+    if (!(beginStreamRead() & 0xFF) || (gStreamHandle = cueId, ((readStreamChunk(&cueHeader) & 0xFF) == 0)) || !(isValidDbHeader(cueHeader) & 0xFF)) {
+        if (outStatus != NULL) {
+            *outStatus = gStreamErrorFlag;
         }
-        func_800256B0(1);
+        releaseStreamBuffers(1);
         return 0;
     }
-    var_s0 = M2C_FIELD(sp10, s32 *, 8);
-    var_s0--;
-    if (D_800BECA8 & 1) {
-        D_8011BEE8 = func_80026690(M2C_FIELD(sp10, s32 *, 0xC));
+    remaining = M2C_FIELD(cueHeader, s32 *, 8);
+    remaining--;
+    if (gStreamFlags & 1) {
+        gStaticChunkBuf = allocChunkData(M2C_FIELD(cueHeader, s32 *, 0xC));
     }
-    if (var_s0 != -1) {
+    if (remaining != -1) {
         do {
-            func_800252A8(&sp14, &sp18);
-            temp_v0 = func_800257A4(*sp14);
-            if (temp_v0 != NULL) {
-                temp_v0(sp18, sp14, arg2);
+            readChunkHeader(&chunk, &chunkSize);
+            chunkHandler = findChunkHandler(*chunk);
+            if (chunkHandler != NULL) {
+                chunkHandler(chunkSize, chunk, outStatus);
             }
-            func_8002537C();
-            var_s0 -= 1;
-        } while (var_s0 != -1);
+            consumeSfxChunk();
+            remaining -= 1;
+        } while (remaining != -1);
     }
-    if (!(D_800BECA8 & 1) && (M2C_FIELD(sp10, s32 *, 4) & 1)) {
-        func_800256B0(1);
+    if (!(gStreamFlags & 1) && (M2C_FIELD(cueHeader, s32 *, 4) & 1)) {
+        releaseStreamBuffers(1);
         return 1;
     }
-    func_800256B0(0);
-    *arg1 = D_8011FD64; } while (0);
+    releaseStreamBuffers(0);
+    *outVoice = gStreamBufBlock; } while (0);
     return 1;
 }
 

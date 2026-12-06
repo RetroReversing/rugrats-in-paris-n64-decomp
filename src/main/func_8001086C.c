@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D2D4(void *); /* matched callee */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
-s32 func_800288B0();                                /* extern */
+void menuSetRoot(void *); /* matched callee */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
+s32 getConnectedPadMask();                                /* extern */
 extern M2C_UNK D_8005CADC;
 extern u8 D_80066D60;
-extern void *D_80117818;
-extern M2C_UNK func_8000B234;
+extern void *gActiveMenu;
+extern M2C_UNK initCursorSprite;
 
-void func_8001086C(void) {
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        D_80066D60 = func_800288B0() & 1;
+/* Per-frame menu update. While the menu is not in flag 4, it refreshes D_80066D60 from getConnectedPadMask. When that flag is clear it spawns the cursor sprite list. When it is set and the menu has flag 1, it sets the menu root. */ void func_8001086C(void) {
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        D_80066D60 = getConnectedPadMask() & 1;
     }
     if (D_80066D60 == 0) {
-        if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-            func_8000E370(&D_8005CADC, 0x180);
-            func_80021F90(0x180, &func_8000B234);
+        if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+            spawnSpriteList(&D_8005CADC, 0x180);
+            applyToObjectsById(0x180, &initCursorSprite);
         }
-    } else if (M2C_FIELD(D_80117818, s32 *, 8) & 1) {
-        func_8000D2D4(M2C_FIELD(D_80117818, M2C_UNK **, 0x14));
+    } else if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {
+        menuSetRoot(M2C_FIELD(gActiveMenu, M2C_UNK **, 0x14));
     }
 }

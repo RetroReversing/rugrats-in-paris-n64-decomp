@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024E0C();
-void *func_800277D0();
-extern char D_8005AB20[];
-extern char D_8005AB38[];
-extern char D_8005AC58[];
-extern s8 D_800C1DB8;
-extern s32 func_8000A948;
+s32 startSfxCueAlt();
+void *createEffectTask();
+extern char gBlinkCueIds[];
+extern char gBlinkSpriteIds[];
+extern char gBlinkFrameIds[];
+extern s8 gBlinkRequest;
+extern s32 runBlinkLoop;
 
-void func_8000A868(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp20;
-    s32 sp24;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_v1;
-    u8 temp_s2;
-    void *temp_v0;
+/* Starts the character's blink sound cue, spawns a blink effect task and records its sprite and frame ids. */ void func_8000A868(s32 charIdx, s32 state, s32 variant) {
+    s32 cueVoice;
+    s32 cueStatus;
+    s32 blinkIdx;
+    s32 charSlot;
+    s32 spriteId;
+    u8 frameId;
+    void *effectTask;
 
-    temp_s1 = arg0 & 0xFFFF;
-    func_80024E0C(*(u32 *)(D_8005AB20 + (temp_s1 * 4)), &sp20, &sp24);
-    temp_s0 = ((arg1 & 0xFFFF) * 0x12) + (temp_s1 * 3) + (arg2 & 0xFFFF);
-    temp_v1 = *(u32 *)(D_8005AB38 + (temp_s0 * 4));
-    temp_s2 = *(D_8005AC58 + temp_s0);
-    temp_v0 = M2C_FIELD(func_800277D0(&func_8000A948, 0, temp_s1 | 0xEB1C0000, 0xC8, 0x800, 0, 0), s32 **, 0x24);
-    M2C_FIELD(temp_v0, s32 *, 0) = (s32) (temp_s1 + 1);
-    M2C_FIELD(temp_v0, s32 *, 4) = temp_v1;
-    M2C_FIELD(temp_v0, s32 *, 8) = (s32) temp_s2;
-    D_800C1DB8 = 0;
+    charSlot = charIdx & 0xFFFF;
+    startSfxCueAlt(*(u32 *)(gBlinkCueIds + (charSlot * 4)), &cueVoice, &cueStatus);
+    blinkIdx = ((state & 0xFFFF) * 0x12) + (charSlot * 3) + (variant & 0xFFFF);
+    spriteId = *(u32 *)(gBlinkSpriteIds + (blinkIdx * 4));
+    frameId = *(gBlinkFrameIds + blinkIdx);
+    effectTask = M2C_FIELD(createEffectTask(&runBlinkLoop, 0, charSlot | 0xEB1C0000, 0xC8, 0x800, 0, 0), s32 **, 0x24);
+    M2C_FIELD(effectTask, s32 *, 0) = (s32) (charSlot + 1);
+    M2C_FIELD(effectTask, s32 *, 4) = spriteId;
+    M2C_FIELD(effectTask, s32 *, 8) = (s32) frameId;
+    gBlinkRequest = 0;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80239244 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800367E4 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80039760(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-extern s32 D_800695FC;
+M2C_UNK computeVoiceGains(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+extern s32 gAudioVoices;
 
-void func_80039414(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
-    s32 temp_a1;
+/* Computes gains for one audio voice record (0x68 bytes each) and stores the results in its gain fields. */ void func_80039414(s32 voiceIndex, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
+    s32 voice;
 
-    temp_a1 = D_800695FC + (arg0 * 0x68);
-    func_80039760(temp_a1 + 0x42, temp_a1 + 0x40, arg1, arg2, arg3, temp_a1 + 0x44, arg4, temp_a1 + 0x46);
+    voice = gAudioVoices + (voiceIndex * 0x68);
+    computeVoiceGains(voice + 0x42, voice + 0x40, arg1, arg2, arg3, voice + 0x44, arg4, voice + 0x46);
 }

@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026D18(s32, s32);                    /* extern */
-extern s32 D_800C1DC8;
+M2C_UNK heapRegionAlloc(s32, s32);                    /* extern */
+extern s32 gLastHeapRegion;
 
-void func_80026690(s32 arg0) {
-    func_80026D18(D_800C1DC8, arg0);
+/* Allocates a chunk of size bytes from the most recent heap region. */ void func_80026690(s32 size) {
+    heapRegionAlloc(gLastHeapRegion, size);
 }

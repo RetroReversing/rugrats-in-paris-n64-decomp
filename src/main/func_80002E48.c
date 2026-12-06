@@ -1,31 +1,31 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80024AE0();
-s32 func_800257F0();
-s32 func_80025950();
-s32 func_800260A0();
-s32 func_8002675C();
-s32 func_800269AC();
-s32 func_800276C0();
-s32 func_80027DD0();
+s32 resetStreamState();
+s32 initSlotFlags();
+s32 initEntryPoolSlots();
+s32 maybeRegisterUpdateCallback();
+s32 pushHeapRegion();
+s32 enterHeapRegion();
+s32 initTaskPool();
+s32 initEntryPool();
 extern char D_8005A2A0[];
-extern s32 D_800C1E3C;
+extern s32 gMainHeap;
 extern char D_80152B00[];
 extern char D_803B5000[];
 
-s32 func_80002E48(void) {
-    s32 temp_v0;
+/* Boot-time setup: claims the MAIN heap region and stores it in gMainHeap, then initialises the entry and task pools that the game uses. */ s32 func_80002E48(void) {
+    s32 heap;
 
-    func_800257F0(1, 1);
-    temp_v0 = func_8002675C(D_80152B00, D_803B5000 - (s32) &D_80152B00, 0, "MAIN", 0xA00, 0);
-    D_800C1E3C = temp_v0;
-    func_800269AC(temp_v0);
-    func_80025950(0x40);
-    func_800260A0(1);
-    func_80027DD0(0xA, D_8005A2A0);
-    func_80024AE0();
-    func_800276C0(0x4B);
+    initSlotFlags(1, 1);
+    heap = pushHeapRegion(D_80152B00, D_803B5000 - (s32) &D_80152B00, 0, "MAIN", 0xA00, 0);
+    gMainHeap = heap;
+    enterHeapRegion(heap);
+    initEntryPoolSlots(0x40);
+    maybeRegisterUpdateCallback(1);
+    initEntryPool(0xA, D_8005A2A0);
+    resetStreamState();
+    initTaskPool(0x4B);
     return 1;
 }
 

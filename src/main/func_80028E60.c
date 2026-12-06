@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800247D0(M2C_UNK *, s32, s32);         /* extern */
-s32 func_8005385C(void *);                          /* extern */
-extern M2C_UNK D_800BEB20;
+M2C_UNK addResourceRequest(M2C_UNK *, s32, s32);         /* extern */
+s32 parseDecimalInt(void *);                          /* extern */
+extern M2C_UNK gResourceRequestQueue;
 
-s32 func_80028E60(s32 arg0, void *arg1, s32 *arg2) {
-    if (M2C_FIELD(arg1, u8 *, 8) != 0) {
-        func_800247D0(&D_800BEB20, func_8005385C(arg1 + 8), arg0);
+/* Resource handler for type 0x26 entries: if the entry's text field is non-empty, queues a request for the decimal id it holds, then stores resourceArg to *outArg. */ s32 func_80028E60(s32 resourceArg, void *entry, s32 *outArg) {
+    if (M2C_FIELD(entry, u8 *, 8) != 0) {
+        addResourceRequest(&gResourceRequestQueue, parseDecimalInt(entry + 8), resourceArg);
     }
-    *arg2 = arg0;
+    *outArg = resourceArg;
     return 1;
 }

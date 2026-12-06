@@ -5,45 +5,45 @@ typedef struct {
 } Quat;
 
 u8 func_800230D0(Quat *);
-f32 func_8002405C(Quat *, Quat *);
-f32 func_8004C250(f32);
-f64 func_80053358(f64);
+f32 quatDot(Quat *, Quat *);
+f32 cosRad(f32);
+f64 libmAcos(f64);
 
-void func_80023BE8(Quat *arg0, Quat *arg1, f32 arg2, Quat *arg3) {
-    Quat q1;
+/* Spherically interpolates from quaternion "from" to "to" by t (0..1) into out, taking the shorter arc. */
+void func_80023BE8(Quat *from, Quat *to, f32 t, Quat *out) {
+    Quat toAdjusted;
     f32 dot;
-    f32 s0, s1;
-    f32 eps;
+    f32 scaleFrom, scaleTo;
+    f32 epsilon;
 
-    if (!func_800230D0(arg0) | !func_800230D0(arg1)) {
+    if (!func_800230D0(from) | !func_800230D0(to)) {
         return;
     }
-    eps = 0.001f;
-    dot = func_8002405C(arg0, arg1);
+    epsilon = 0.001f;
+    dot = quatDot(from, to);
     if (dot < 0.0) {
-        q1.x = -arg1->x;
-        q1.y = -arg1->y;
-        q1.z = -arg1->z;
-        q1.w = -arg1->w;
+        toAdjusted.x = -to->x;
+        toAdjusted.y = -to->y;
+        toAdjusted.z = -to->z;
+        toAdjusted.w = -to->w;
         dot = -dot;
     } else {
-        q1.x = arg1->x;
-        q1.y = arg1->y;
-        q1.z = arg1->z;
-        q1.w = arg1->w;
+        toAdjusted.x = to->x;
+        toAdjusted.y = to->y;
+        toAdjusted.z = to->z;
+        toAdjusted.w = to->w;
     }
-    if ((f32)(1.0 - dot) > eps) {
-        f32 omega = func_80053358(dot);
-        f32 sinom = func_8004C250(omega);
-        s0 = func_8004C250((1.0 - arg2) * omega) / sinom;
-        s1 = func_8004C250(arg2 * omega) / sinom;
+    if ((f32)(1.0 - dot) > epsilon) {
+        f32 omega = libmAcos(dot);
+        f32 sinOmega = cosRad(omega);
+        scaleFrom = cosRad((1.0 - t) * omega) / sinOmega;
+        scaleTo = cosRad(t * omega) / sinOmega;
     } else {
-        s0 = 1.0 - arg2;
-        s1 = arg2;
+        scaleFrom = 1.0 - t;
+        scaleTo = t;
     }
-    arg3->x = s0 * arg0->x + s1 * q1.x;
-    arg3->y = s0 * arg0->y + s1 * q1.y;
-    arg3->z = s0 * arg0->z + s1 * q1.z;
-    arg3->w = s0 * arg0->w + s1 * q1.w;
+    out->x = scaleFrom * from->x + scaleTo * toAdjusted.x;
+    out->y = scaleFrom * from->y + scaleTo * toAdjusted.y;
+    out->z = scaleFrom * from->z + scaleTo * toAdjusted.z;
+    out->w = scaleFrom * from->w + scaleTo * toAdjusted.w;
 }
-

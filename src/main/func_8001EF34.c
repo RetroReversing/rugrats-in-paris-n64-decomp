@@ -18,38 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80022520(void *); /* matched callee */
-void *func_8001F0C0();                              /* extern */
-M2C_UNK func_8001F2C4(s16 *);                       /* extern */
-s16 *func_80026690(s32);                            /* extern */
-s32 func_8002C9E0(void *);                          /* extern */
-void *func_8002D32C(s32 *);                         /* extern */
+void setIdentityMtx(void *); /* matched callee */
+void *allocPoolNode();                              /* extern */
+M2C_UNK resetSkeletonPose(s16 *);                       /* extern */
+s16 *allocChunkData(s32);                            /* extern */
+s32 allocEntryRecord(void *);                          /* extern */
+void *getModelSkeleton(s32 *);                         /* extern */
 
-void *func_8001EF34(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s16 *temp_v0_3;
-    void *temp_v0;
-    void *temp_v0_2;
+/* Takes an instance from the pool and fills in its model, parent and owner, optional entry record, identity matrix, and a reset skeleton pose when the model has one. */ void *func_8001EF34(s32 *model, s32 parent, s32 owner, s32 flags) {
+    s16 *bones;
+    void *inst;
+    void *skel;
 
-    temp_v0 = func_8001F0C0();
-    M2C_FIELD(temp_v0, s32 *, 0) = arg2;
-    M2C_FIELD(temp_v0, s32 **, 4) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 8) = arg1;
-    if (arg3 & 1) {
-        M2C_FIELD(temp_v0, s32 *, 0xC) = func_8002C9E0(temp_v0);
+    inst = allocPoolNode();
+    M2C_FIELD(inst, s32 *, 0) = owner;
+    M2C_FIELD(inst, s32 **, 4) = model;
+    M2C_FIELD(inst, s32 *, 8) = parent;
+    if (flags & 1) {
+        M2C_FIELD(inst, s32 *, 0xC) = allocEntryRecord(inst);
     } else {
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+        M2C_FIELD(inst, s32 *, 0xC) = 0;
     }
-    func_80022520(temp_v0 + 0x14);
-    M2C_FIELD(temp_v0, s16 **, 0x10) = NULL;
-    if (arg0 != NULL) {
-        if (*arg0 & 0x10000000) {
-            temp_v0_2 = func_8002D32C(arg0);
-            temp_v0_3 = func_80026690((M2C_FIELD(temp_v0_2, u16 *, 2) * 0xA4) + 0x14);
-            M2C_FIELD(temp_v0, s16 **, 0x10) = temp_v0_3;
-            *temp_v0_3 = 0;
-            M2C_FIELD(M2C_FIELD(temp_v0, s16 **, 0x10), M2C_UNK **, 8) = temp_v0_2;
-            func_8001F2C4(M2C_FIELD(temp_v0, s16 **, 0x10));
+    setIdentityMtx(inst + 0x14);
+    M2C_FIELD(inst, s16 **, 0x10) = NULL;
+    if (model != NULL) {
+        if (*model & 0x10000000) {
+            skel = getModelSkeleton(model);
+            bones = allocChunkData((M2C_FIELD(skel, u16 *, 2) * 0xA4) + 0x14);
+            M2C_FIELD(inst, s16 **, 0x10) = bones;
+            *bones = 0;
+            M2C_FIELD(M2C_FIELD(inst, s16 **, 0x10), M2C_UNK **, 8) = skel;
+            resetSkeletonPose(M2C_FIELD(inst, s16 **, 0x10));
         }
     }
-    return temp_v0;
+    return inst;
 }

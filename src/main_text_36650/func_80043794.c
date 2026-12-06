@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80083EB0 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8024294C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -19,18 +19,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800737A0[];
-extern char D_80073820[];
+extern char gBankSlotMap[];
+extern char gGlobalSlotMap[];
 
-void func_80043794(s32 arg0, s32 arg1, s8 arg2) {
-    s32 bank = (u8)arg1;
-    if (bank != 0xFF) {
-        char *base = D_800737A0;
-        u8 column = arg0;
-        char *p = (char *)((bank << 4) + (s32)base);
-        *(p + column) = arg2;
+/* Writes one byte of the slot lookup map: the per-bank map when bankId is not 255, otherwise the global map. */ void func_80043794(s32 slot, s32 bankId, s8 value) {
+    s32 bankIndex = (u8)bankId;
+    if (bankIndex != 0xFF) {
+        char *bankMap = gBankSlotMap;
+        u8 slotIndex = slot;
+        char *entry = (char *)((bankIndex << 4) + (s32)bankMap);
+        *(entry + slotIndex) = value;
     } else {
-        D_80073820[(u8)arg0] = arg2;
+        gGlobalSlotMap[(u8)slot] = value;
     }
 }
 

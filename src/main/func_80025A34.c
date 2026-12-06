@@ -18,18 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(M2C_UNK);                       /* extern */
-extern void *D_800BCCA4;
+void *allocChunkData(M2C_UNK);                       /* extern */
+extern void *gUpdateHandlerList;
 
-s32 func_80025A34(s8 arg0, s32 arg1) {
-    void *temp_a0;
-    void *temp_v0;
+/* Pushes a 12-byte handler node {next, handler, kind} onto the front of gUpdateHandlerList. Returns 1. */
+s32 func_80025A34(s8 kind, s32 handler) {
+    void *node;
+    void *oldHead;
 
-    temp_v0 = func_80026690(0xC);
-    M2C_FIELD(temp_v0, s8 *, 8) = arg0;
-    temp_a0 = D_800BCCA4;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-    D_800BCCA4 = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_a0;
+    node = allocChunkData(0xC);
+    M2C_FIELD(node, s8 *, 8) = kind;
+    oldHead = gUpdateHandlerList;
+    M2C_FIELD(node, s32 *, 4) = handler;
+    gUpdateHandlerList = node;
+    M2C_FIELD(node, M2C_UNK **, 0) = oldHead;
     return 1;
 }
+

@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800281F8(s32); /* matched callee */
-s32 func_80026690(s32);                             /* extern */
-s32 func_800280C4(s32, s32, M2C_UNK);               /* extern */
-extern s32 D_800BEBE4;
-extern s32 D_80112370;
-extern s32 D_8011B8C4;
-extern s32 D_8011FD64;
+s32 getStreamFileSize(s32); /* matched callee */
+s32 allocChunkData(s32);                             /* extern */
+s32 streamReadChunk(s32, s32, M2C_UNK);               /* extern */
+extern s32 gStreamBytesLeft;
+extern s32 gStreamErrorFlag;
+extern s32 gStreamPos;
+extern s32 gStreamBufBlock;
 
-s32 func_8002510C(s32 arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+/* Reads an entire stream file into a newly allocated chunk buffer and points the stream cursor at it. Returns 1 on success; on failure sets gStreamErrorFlag and returns 0. */ s32 func_8002510C(s32 streamIndex) {
+    s32 fileSize;
+    s32 buf;
 
-    temp_v0 = func_800281F8(arg0);
-    if (temp_v0 > 0) {
-        temp_v0_2 = func_80026690(temp_v0);
-        D_8011FD64 = temp_v0_2;
-        if ((func_800280C4(arg0, temp_v0_2, 0) & 0xFF) == 1) {
-            D_800BEBE4 = temp_v0;
-            D_8011B8C4 = D_8011FD64;
+    fileSize = getStreamFileSize(streamIndex);
+    if (fileSize > 0) {
+        buf = allocChunkData(fileSize);
+        gStreamBufBlock = buf;
+        if ((streamReadChunk(streamIndex, buf, 0) & 0xFF) == 1) {
+            gStreamBytesLeft = fileSize;
+            gStreamPos = gStreamBufBlock;
             return 1;
         }
     }
-    D_80112370 = 1;
+    gStreamErrorFlag = 1;
     return 0;
 }

@@ -21,40 +21,40 @@ typedef struct {
     f32 heading;
 } Obj;
 
-void func_8001A5A0(Obj *);
-void func_8001A740(f32 *);
-f32 func_800242EC(Vec3f *);
+void updateObjSpeedAndHeading(Obj *);
+void wrapAngle(f32 *);
+f32 vec3Length(Vec3f *);
 f64 func_800536D0(f64, f64);
-extern f32 D_800C0110;
+extern f32 gTimeStep;
 
-void func_8001A2BC(Obj *arg0) {
+/* Integrates an object's velocity and angular velocity into its position and rotation for one frame, then derives its speed and heading. */ void func_8001A2BC(Obj *arg0) {
     arg0->prev = arg0->cur;
-    func_8001A5A0(arg0);
+    updateObjSpeedAndHeading(arg0);
     if (arg0->vel.x != 0.0f) {
-        arg0->cur.pos.x += arg0->vel.x * D_800C0110;
+        arg0->cur.pos.x += arg0->vel.x * gTimeStep;
     }
     if (arg0->vel.y != 0.0f) {
-        arg0->cur.pos.y += arg0->vel.y * D_800C0110;
+        arg0->cur.pos.y += arg0->vel.y * gTimeStep;
     }
     if (arg0->vel.z != 0.0f) {
-        arg0->cur.pos.z += arg0->vel.z * D_800C0110;
+        arg0->cur.pos.z += arg0->vel.z * gTimeStep;
     }
     if (arg0->avel.x != 0.0f) {
-        arg0->cur.rot.x += arg0->avel.x * D_800C0110;
+        arg0->cur.rot.x += arg0->avel.x * gTimeStep;
     }
     if (arg0->avel.y != 0.0f) {
-        arg0->cur.rot.y += arg0->avel.y * D_800C0110;
+        arg0->cur.rot.y += arg0->avel.y * gTimeStep;
     }
     if (arg0->avel.z != 0.0f) {
-        arg0->cur.rot.z += arg0->avel.z * D_800C0110;
+        arg0->cur.rot.z += arg0->avel.z * gTimeStep;
     }
-    func_8001A740(&arg0->cur.rot.x);
-    func_8001A740(&arg0->cur.rot.y);
-    func_8001A740(&arg0->cur.rot.z);
-    arg0->speed = func_800242EC(&arg0->vel);
+    wrapAngle(&arg0->cur.rot.x);
+    wrapAngle(&arg0->cur.rot.y);
+    wrapAngle(&arg0->cur.rot.z);
+    arg0->speed = vec3Length(&arg0->vel);
     if (arg0->speed > 0.0f) {
         arg0->heading = func_800536D0(arg0->vel.x, arg0->vel.z);
-        func_8001A740(&arg0->heading);
+        wrapAngle(&arg0->heading);
     } else {
         arg0->heading = arg0->cur.rot.y;
     }

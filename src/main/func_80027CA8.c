@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80027CA8(void *arg0, void *arg1, void *arg2) {
-    s32 temp_a2;
-    s32 var_a0;
-    s32 var_v1;
+/* Sort-order test for insertSortedNode: true when newNode's task priority is after prevNode's and at or before nextNode's (a NULL prev or next means the start or end of the list). */ /* Sort-order test for insertSortedNode: true when newNode's task priority is at or after prevNode's and before nextNode's (a NULL prev or next means the start or end of the list). */ s32 func_80027CA8(void *nextNode, void *prevNode, void *newNode) {
+    s32 newPrio;
+    s32 nextPrio;
+    s32 prevPrio;
 
-    temp_a2 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), s32 *, 0xC);
-    if (arg0 == NULL) {
-        var_a0 = 0x7FFFFFFF;
+    newPrio = M2C_FIELD(M2C_FIELD(newNode, M2C_UNK **, 4), s32 *, 0xC);
+    if (nextNode == NULL) {
+        nextPrio = 0x7FFFFFFF;
     } else {
-        var_a0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s32 *, 0xC);
+        nextPrio = M2C_FIELD(M2C_FIELD(nextNode, M2C_UNK **, 4), s32 *, 0xC);
     }
-    var_v1 = -1;
-    if (arg1 != NULL) {
-        var_v1 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 4), s32 *, 0xC);
+    prevPrio = -1;
+    if (prevNode != NULL) {
+        prevPrio = M2C_FIELD(M2C_FIELD(prevNode, M2C_UNK **, 4), s32 *, 0xC);
     }
-    return (var_a0 >= temp_a2) & (var_v1 < temp_a2);
+    return (nextPrio >= newPrio) & (prevPrio < newPrio);
 }
 

@@ -21,79 +21,79 @@ typedef struct {
     u32 data_size;
 } Task;
 
-void func_80050F10(void);
-void func_8004CC70(void);
-void func_8002B1A8(void *);
-void func_8004C9D0(s32);
+void resetRspPc(void);
+void writeSpStatusBit400(void);
+void startGfxTask(void *);
+void writeRdpStatus(s32);
 u64 osGetTime(void);
 
-extern s32 D_800606E0;
-extern s32 *D_800606C0;
-extern s32 *D_800606C4;
-extern volatile s32 D_800606CC;
-extern volatile s32 D_800606D0;
-extern volatile s32 D_800606D4;
+extern s32 frameSkipFlag;
+extern s32 *gGfxPumpParam;
+extern s32 *gGfxPendingTask;
+extern volatile s32 gDlLastSlot;
+extern volatile s32 gDlSlotIndex;
+extern volatile s32 pendingFrameBuffer;
 extern s32 D_800606E8;
 extern u8 D_800606EC;
-extern Task D_800BCC20;
-extern u64 D_800C0D90;
-extern u64 D_8011BE88;
-extern SlotA D_8011BE38[2];
-extern SlotB D_8011F9C0[2];
+extern Task gGfxTask;
+extern u64 lastFrameTime;
+extern u64 gPrevFrameTimeStamp;
+extern SlotA gDlSlots[2];
+extern SlotB frameBuffers[2];
 
-void func_8002AEBC(void) {
-    s32 *p;
-    s32 i;
-    u64 t;
-    u32 *gfx;
+/* Advances the graphics task queue once per frame: starts a pending task, or claims a free display-list buffer for the last filled slot and submits it. */ void func_8002AEBC(void) {
+    s32 *pendingTask;
+    s32 bufSlot;
+    u64 now;
+    u32 *dl;
 
-    if (D_800606E0 != 0) {
-        func_80050F10();
+    if (frameSkipFlag != 0) {
+        resetRspPc();
         return;
     }
-    if (D_800606C4 != NULL) {
+    if (gGfxPendingTask != NULL) {
         return;
     }
-    p = D_800606C0;
-    if (p != NULL) {
-        D_800606C4 = p;
-        D_800606C0 = NULL;
-        if (D_800606D0 >= 0) {
+    pendingTask = gGfxPumpParam;
+    if (pendingTask != NULL) {
+        gGfxPendingTask = pendingTask;
+        gGfxPumpParam = NULL;
+        if (gDlSlotIndex >= 0) {
             D_800606E8 = 1;
             D_800606EC = 0;
-            func_8004CC70();
+            writeSpStatusBit400();
             return;
         }
         D_800606EC = 1;
-        func_8002B1A8(p);
+        startGfxTask(pendingTask);
         return;
     }
     if (D_800606E8 != 0) {
         D_800606E8 = 0;
-        func_8002B1A8(&D_800BCC20);
+        startGfxTask(&gGfxTask);
         return;
     }
-    if (D_800606D4 < 0 && D_800606D0 < 0 && D_800606CC >= 0) {
-        for (i = 0; i < 2; i++) {
-            if (D_8011F9C0[i].flag != 0) {
-                D_8011F9C0[i].flag = 0;
-                D_800606D0 = D_800606CC;
-                D_800606D4 = i;
-                D_800606CC = -1;
-                D_800BCC20.unk4 = 0;
-                D_800BCC20.data_ptr = D_8011BE38[D_800606D0].ptr;
-                D_800BCC20.data_size = D_8011BE38[D_800606D0].size;
-                gfx = D_8011BE38[D_800606D0].ptr;
+    if (pendingFrameBuffer < 0 && gDlSlotIndex < 0 && gDlLastSlot >= 0) {
+        for (bufSlot = 0; bufSlot < 2; bufSlot++) {
+            if (frameBuffers[bufSlot].flag != 0) {
+                frameBuffers[bufSlot].flag = 0;
+                gDlSlotIndex = gDlLastSlot;
+                pendingFrameBuffer = bufSlot;
+                gDlLastSlot = -1;
+                gGfxTask.unk4 = 0;
+                gGfxTask.data_ptr = gDlSlots[gDlSlotIndex].ptr;
+                gGfxTask.data_size = gDlSlots[gDlSlotIndex].size;
+                dl = gDlSlots[gDlSlotIndex].ptr;
                 {
-                    s32 d4 = D_800606D4;
-                    gfx[0] = 0xDB060004;
-                    gfx[1] = D_8011F9C0[d4].buf - 0x80000000;
+                    s32 bufIndex = pendingFrameBuffer;
+                    dl[0] = 0xDB060004;
+                    dl[1] = frameBuffers[bufIndex].buf - 0x80000000;
                 }
-                func_8004C9D0(0x3C0);
-                func_8002B1A8(&D_800BCC20);
-                t = osGetTime();
-                D_800C0D90 = t;
-                D_8011BE88 = t;
+                writeRdpStatus(0x3C0);
+                startGfxTask(&gGfxTask);
+                now = osGetTime();
+                lastFrameTime = now;
+                gPrevFrameTimeStamp = now;
                 break;
             }
         }

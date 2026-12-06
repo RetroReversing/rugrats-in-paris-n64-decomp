@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80240C34 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003AF74 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -27,64 +27,64 @@ extern char D_80073624[];
 extern u8 D_8007379C;
 
 typedef struct { unsigned char pad[56]; int value; } __repair_field_38;
-void func_800418A4(void *arg0, f32 arg1) {
+/* Adds an entry to a sound group: finds or creates the group for the entry's key, then inserts the entry into the group's list, kept sorted by sortKey */ void func_800418A4(void *entry, f32 sortKey) {
 int __repair_literal;
 
-    s32 *var_a0;
-    s32 *var_a2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_a1;
-    s32 var_v0;
-    s32 var_v1;
+    s32 *prev;
+    s32 *node;
+    s32 entryOffset;
+    s32 tailOffset;
+    s32 groupIndex;
+    s32 groupOffset;
+    s32 keyOffset;
 
-    var_a1 = 0;
+    groupIndex = 0;
 __repair_literal = 0;
 
     if ((s32) D_80073294 > __repair_literal) {
-        s32 key = ((__repair_field_38 *)arg0)->value;
+        s32 key = ((__repair_field_38 *)entry)->value;
         s32 count = D_80073294;
-        var_v1 = 0;
+        keyOffset = 0;
         for (;;) {
-            if (key != *((s32 *)((s8 *)D_80073114 + var_v1))) {
-                var_a1 += 1;
-                var_v1 += 0xC;
-                if (var_a1 < count) {
+            if (key != *((s32 *)((s8 *)D_80073114 + keyOffset))) {
+                groupIndex += 1;
+                keyOffset += 0xC;
+                if (groupIndex < count) {
                     continue;
                 }
             }
             break;
         }
     }
-    if (var_a1 == D_80073294) {
-        temp_v0 = var_a1 * 0xC;
-        *((s32 *)((s8 *)D_80073118 + temp_v0)) = 0;
-        *((s32 *)((s8 *)D_8007311C + temp_v0)) = 0;
+    if (groupIndex == D_80073294) {
+        entryOffset = groupIndex * 0xC;
+        *((s32 *)((s8 *)D_80073118 + entryOffset)) = 0;
+        *((s32 *)((s8 *)D_8007311C + entryOffset)) = 0;
         D_80073294 += 1;
-        *((s32 *)((s8 *)D_80073114 + temp_v0)) = ((__repair_field_38 *)arg0)->value;
+        *((s32 *)((s8 *)D_80073114 + entryOffset)) = ((__repair_field_38 *)entry)->value;
     }
-    var_v0 = var_a1 * 2;
-    var_a2 = *((s32 *)((s8 *)D_8007311C + ((var_v0 + var_a1) * 4)));
-    var_a0 = 0;
-    if (var_a2 != 0) {
+    groupOffset = groupIndex * 2;
+    node = *((s32 *)((s8 *)D_8007311C + ((groupOffset + groupIndex) * 4)));
+    prev = 0;
+    if (node != 0) {
 loop_7:
-        if (!(arg1 < M2C_FIELD(var_a2, f32 *, 4))) {
-            var_a0 = var_a2;
-            var_a2 = M2C_FIELD(var_a2, s32 **, 0);
-            if (var_a2 != NULL) {
+        if (!(sortKey < M2C_FIELD(node, f32 *, 4))) {
+            prev = node;
+            node = M2C_FIELD(node, s32 **, 0);
+            if (node != NULL) {
                 goto loop_7;
             }
         }
     }
-    if (var_a0 == NULL) {
-        *((s32 *)((s8 *)D_8007311C + (var_a1 * 0xC))) = (D_8007379C * 0xC) + D_8007361C;
+    if (prev == NULL) {
+        *((s32 *)((s8 *)D_8007311C + (groupIndex * 0xC))) = (D_8007379C * 0xC) + D_8007361C;
     } else {
-        *var_a0 = (D_8007379C * 0xC) + D_8007361C;
+        *prev = (D_8007379C * 0xC) + D_8007361C;
     }
-    temp_v0_2 = D_8007379C * 0xC;
-    *((s32 *)((s8 *)D_8007361C + temp_v0_2)) = var_a2;
-    *((s32 *)((s8 *)D_80073624 + temp_v0_2)) = arg0;
+    tailOffset = D_8007379C * 0xC;
+    *((s32 *)((s8 *)D_8007361C + tailOffset)) = node;
+    *((s32 *)((s8 *)D_80073624 + tailOffset)) = entry;
     D_8007379C += 1;
-    *((f32 *)((s8 *)D_80073620 + temp_v0_2)) = arg1;
+    *((f32 *)((s8 *)D_80073620 + tailOffset)) = sortKey;
 }
 

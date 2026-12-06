@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,40 +18,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80026140(M2C_UNK *arg0, M2C_UNK *arg1, s32 arg2, s32 *arg3) {
-    M2C_UNK *var_v1;
-    s32 temp;
+/* Links node into the intrusive list rooted at head, using the first word of each node as its link.
+ * mode bit 0 pushes node at the front (or onto the chain at node), bit 1 appends it at the tail,
+ * and bit 2 walks to the end of node's own chain. Sets *outFailed when neither bit 0 nor 1 is set. */
+s32 func_80026140(M2C_UNK *head, M2C_UNK *node, s32 mode, s32 *outFailed) {
+    M2C_UNK *cursor;
+    s32 pushFront;
 
-    temp = arg2 & 1;
-    if (temp) {
-        if (arg2 & 4) {
-            var_v1 = arg1;
-            if (*arg1 != NULL) {
+    pushFront = mode & 1;
+    if (pushFront) {
+        if (mode & 4) {
+            cursor = node;
+            if (*node != NULL) {
                 do {
-                    var_v1 = *var_v1;
-                } while (*var_v1 != NULL);
+                    cursor = *cursor;
+                } while (*cursor != NULL);
             }
-            *var_v1 = *arg0;
+            *cursor = *head;
         } else {
-            *arg1 = *arg0;
+            *node = *head;
         }
-        *arg0 = arg1;
+        *head = node;
         return 1;
     }
-    var_v1 = arg0;
-    if (arg2 & 2) {
-        if (*var_v1 != NULL) {
+    cursor = head;
+    if (mode & 2) {
+        if (*cursor != NULL) {
             do {
-                var_v1 = *var_v1;
-            } while (*var_v1 != NULL);
+                cursor = *cursor;
+            } while (*cursor != NULL);
         }
-        if ((arg2 & 4) == 0) {
-            *arg1 = NULL;
+        if ((mode & 4) == 0) {
+            *node = NULL;
         }
-        *var_v1 = arg1;
+        *cursor = node;
         return 1;
     }
-    *arg3 = 1;
+    *outFailed = 1;
     return 0;
 }
-

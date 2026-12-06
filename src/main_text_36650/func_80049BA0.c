@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800336A4 in Battle for Naboo (local match library) (matched), with its names changed by decompdecomp */
 /* identical to validateSoundHandle in Indiana Jones (local match library) (matched), with its names changed by decompdecomp */
@@ -19,14 +19,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800458A8();                                /* extern */
+s32 soundResolveHandle();                                /* extern */
 
-s32 func_80049BA0(s32 arg0) {
-    s32 var_v0;
+/* Returns the handle unchanged if it resolves to a live sound entry, otherwise -1. */ s32 func_80049BA0(s32 handle) {
+    s32 result;
 
-    var_v0 = arg0;
-    if (func_800458A8() == -1) { goto __repair_guard_body; }
-return var_v0;
+    result = handle;
+    if (soundResolveHandle() == -1) { goto __repair_guard_body; }
+return result;
 __repair_guard_body: {
         return -1;
     }

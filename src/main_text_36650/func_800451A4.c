@@ -1,37 +1,36 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to lookupSortedEntry in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002E424 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800982B4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 a; u16 b; } Pair982B4;
-extern Pair982B4 D_8007E180[];
-extern s32 D_80078CA0;
-extern s32 D_80078CA4;
-extern s16 D_80078CAC;
-extern s32 *D_80078CB0;
-extern u8 D_8007E980[];
-s32 *func_800425D0(void *, void *, s32, s32, void *);
-void func_800455AC(void);
+extern Pair982B4 gSortedBuckets[];
+extern s32 gSoundBucketEntryBase;
+extern s32 gSoundBucketIndex;
+extern s16 gSoundSearchKey;
+extern s32 *gSoundSearchResult;
+extern u8 gSortedEntries[];
+s32 *binarySearchRecords(void *, void *, s32, s32, void *);
+s32 compareSoundRecordKey(void *, void *);
 
-s32 func_800451A4(s16 arg0) {
-    u32 idx = (u16)arg0 >> 6;
-    s16 *p;
-    s32 *r;
-    s32 b;
+/* Looks up the sound record for id: picks the bucket id >> 6, binary-searches its sorted entries for id,
+ * and returns the record's first word, or 0 if the bucket is empty or the id is not found. */
+s32 func_800451A4(s16 id)
+{
+    u32 bucket = (u16)id >> 6;
+    s16 *key;
+    s32 *record;
+    s32 entryBase;
 
-    D_80078CA4 = idx;
-    if (D_8007E180[idx].a != 0) {
-        b = D_8007E180[idx].b;
-        p = &D_80078CAC;
-        *p = arg0;
-        D_80078CA0 = b;
-        r = func_800425D0((u8 *)p - 4, &D_8007E980[b * 8], D_8007E180[idx].a, 8, func_800455AC);
-        D_80078CB0 = r;
-        if (r == NULL) {
+    gSoundBucketIndex = bucket;
+    if (gSortedBuckets[bucket].a != 0) {
+        entryBase = gSortedBuckets[bucket].b;
+        key = &gSoundSearchKey;
+        *key = id;
+        gSoundBucketEntryBase = entryBase;
+        record = binarySearchRecords((u8 *)key - 4, &gSortedEntries[entryBase * 8], gSortedBuckets[bucket].a, 8, compareSoundRecordKey);
+        gSoundSearchResult = record;
+        if (record == NULL) {
             return 0;
         }
-        return *r;
+        return *record;
     }
     return 0;
 }
-

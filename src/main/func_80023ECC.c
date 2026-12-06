@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* identical to func_8002428C (matched), with its names changed by decompdecomp */
+/* identical to scaleFloatArrayAlt (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80023ECC(f32 *arg0, f32 arg1, s32 arg2) {
+/* Multiplies each of the first count floats in values by scale. */ void func_80023ECC(f32 *values, f32 scale, s32 count) {
     u8 __repair_frame[8];
-    char *var_a0;
-    s32 var_v1;
+    char *cursor;
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-    if (arg2 > 0) {
+    cursor = values;
+    i = 0;
+    if (count > 0) {
         do {
-            var_v1 += 1;
-            *(f32 *)var_a0 *= arg1;
-            var_a0 += 4;
-        } while (var_v1 < arg2);
+            i += 1;
+            *(f32 *)cursor *= scale;
+            cursor += 4;
+        } while (i < count);
     }
 }
 

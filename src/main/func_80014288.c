@@ -4,68 +4,68 @@ typedef struct { u8 pad[8]; s32 flags; } Menu;
 typedef struct { u8 pad[0x118]; f32 x; f32 y; } Sprite;
 typedef struct { s32 f0; u8 pad[32]; } Slot_800C014C;
 
-void func_8000D2D4(void *);
-void func_80021BEC(Sprite *, s16);
-Sprite *func_80021F10(u16, s32, f32, f32, s32);
+void menuSetRoot(void *);
+void setSpriteLayer(Sprite *, s16);
+Sprite *spawnSpritePos(u16, s32, f32, f32, s32);
 extern s32 D_8005A228[];
-extern s32 D_8005D1AC;
-extern Slot_800C014C D_800C014C[];
-extern u16 D_800C0740[4][4];
-extern Menu *D_80117818;
-extern s16 D_80117888;
+extern s32 gRootMenu;
+extern Slot_800C014C gButtonsPressed[];
+extern u16 gMenuChoices[4][4];
+extern Menu *gActiveMenu;
+extern s16 gMenuTimer;
 extern s16 D_8011BE90[];
-extern struct { u8 value; } D_8011F818;
+extern struct { u8 value; } gNumPlayers;
 
+/* Round-results screen: totals each player's scores, spawns a sprite for every player tied for the top score, and after 120 frames triggers the exit once the timer hits 600 or a player's flag 0x400 is set. */
 void func_80014288(void) {
-    s16 winners[4];
-    s16 scores[4];
+    s16 winnerIds[4];
+    s16 playerScores[4];
     s16 i, j;
-    s16 best = 0;
-    s16 count;
+    s16 topScore = 0;
+    s16 winnerCount;
 
-    if (!(D_80117818->flags & 4)) {
+    if (!(gActiveMenu->flags & 4)) {
         for (i = 0; i < 4; i++) {
-            scores[i] = 0;
+            playerScores[i] = 0;
         }
         for (i = 0; i < 4; i++) {
-            for (j = 0; j < D_8011F818.value; j++) {
-                scores[j] += D_800C0740[i][j];
+            for (j = 0; j < gNumPlayers.value; j++) {
+                playerScores[j] += gMenuChoices[i][j];
             }
         }
-        for (i = 0; i < D_8011F818.value; i++) {
-            if (scores[i] > best) {
-                best = scores[i];
+        for (i = 0; i < gNumPlayers.value; i++) {
+            if (playerScores[i] > topScore) {
+                topScore = playerScores[i];
             }
         }
-        count = 0;
-        for (i = 0; i < D_8011F818.value; i++) {
-            if (scores[i] == best) {
-                winners[count] = D_8011BE90[i];
-                count++;
+        winnerCount = 0;
+        for (i = 0; i < gNumPlayers.value; i++) {
+            if (playerScores[i] == topScore) {
+                winnerIds[winnerCount] = D_8011BE90[i];
+                winnerCount++;
             }
         }
         {
-            f32 start_x = 160 - ((count - 1) * 45) / 2;
-            for (i = 0; i < count; i++) {
-                Sprite *sp = func_80021F10(0xFE02 + i, D_8005A228[winners[i]], 0.0f, 0.0f, 0);
-                func_80021BEC(sp, 0x190);
-                sp->y = 140.0f;
-                sp->x = start_x + (f32)(i * 45);
+            f32 startX = 160 - ((winnerCount - 1) * 45) / 2;
+            for (i = 0; i < winnerCount; i++) {
+                Sprite *winnerSprite = spawnSpritePos(0xFE02 + i, D_8005A228[winnerIds[i]], 0.0f, 0.0f, 0);
+                setSpriteLayer(winnerSprite, 0x190);
+                winnerSprite->y = 140.0f;
+                winnerSprite->x = startX + (f32)(i * 45);
             }
         }
-        D_80117888 = 0;
+        gMenuTimer = 0;
     }
-    D_80117888++;
-    if (D_80117888 > 120) {
-        if (D_80117888 == 600) {
-            func_8000D2D4(&D_8005D1AC);
+    gMenuTimer++;
+    if (gMenuTimer > 120) {
+        if (gMenuTimer == 600) {
+            menuSetRoot(&gRootMenu);
         } else {
-            for (i = 0; i < D_8011F818.value; i++) {
-                if (D_800C014C[i].f0 & 0x400) {
-                    func_8000D2D4(&D_8005D1AC);
+            for (i = 0; i < gNumPlayers.value; i++) {
+                if (gButtonsPressed[i].f0 & 0x400) {
+                    menuSetRoot(&gRootMenu);
                 }
             }
         }
     }
 }
-

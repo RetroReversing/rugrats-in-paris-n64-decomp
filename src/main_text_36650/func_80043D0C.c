@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80242E3C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002CF8C in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,32 +17,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80043D0C(s32 arg0) {
-    s32 temp_v0;
-    s32 var_a0;
+/* Maps some sound indices to their alias indices; other values pass through, and the result is masked to 8 bits. */ s32 func_80043D0C(s32 soundIndex) {
+    s32 low;
+    s32 mapped;
 
-    var_a0 = arg0;
-    temp_v0 = var_a0 & 0xFF;
-    switch (temp_v0) {
+    mapped = soundIndex;
+    low = mapped & 0xFF;
+    switch (low) {
     case 0x80:
-        var_a0 = 0x80;
+        mapped = 0x80;
         break;
     case 0x81:
-        var_a0 = 0x82;
+        mapped = 0x82;
         break;
     case 0x82:
-        var_a0 = 0xA0;
+        mapped = 0xA0;
         break;
     case 0x83:
-        var_a0 = 0xA1;
+        mapped = 0xA1;
         break;
     case 0x84:
-        var_a0 = 0x83;
+        mapped = 0x83;
         break;
     case 0x85:
-        var_a0 = 0x84;
+        mapped = 0x84;
         break;
     }
-    return var_a0 & 0xFF;
+    return mapped & 0xFF;
 }
 

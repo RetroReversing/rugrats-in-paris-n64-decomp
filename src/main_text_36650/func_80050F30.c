@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8007F1F0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AFAD0 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
@@ -39,25 +39,25 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s8 D_800BEB74;
-extern s8 D_800BEB75;
-extern s8 D_800BEB76;
-extern s8 D_800BEB77;
-extern s8 D_800BEB78;
+extern s8 gPiDom2Latency;
+extern s8 gPiDom2PageSize;
+extern s8 gPiDom2Release;
+extern s8 gPiDom2PulseWidth;
 extern s8 D_8011772C;
-extern s8 D_8011772D;
-extern s8 D_8011772E;
-extern s8 D_8011772F;
-extern s8 D_80117730;
+extern s8 gPiDom1Latency;
+extern s8 gPiDom1PageSize;
+extern s8 gPiDom1Release;
+extern s8 gPiDom1PulseWidth;
 
-void func_80050F30(void) {
+/* Saves the PI bus timing registers (cartridge DOM1 and DOM2) into globals, after setting two state bytes to 7. */ void func_80050F30(void) {
     D_8011772C = 7;
     D_800BEB74 = 7;
-    D_8011772D = (s8) *(volatile u32 *)0xA4600014;
-    D_80117730 = (s8) *(volatile u32 *)0xA4600018;
-    D_8011772E = (s8) *(volatile u32 *)0xA460001C;
-    D_8011772F = (s8) *(volatile u32 *)0xA4600020;
-    D_800BEB75 = (s8) *(volatile u32 *)0xA4600024;
-    D_800BEB78 = (s8) *(volatile u32 *)0xA4600028;
-    D_800BEB76 = (s8) *(volatile u32 *)0xA460002C;
-    D_800BEB77 = (s8) *(volatile u32 *)0xA4600030;
+    gPiDom1Latency = (s8) *(volatile u32 *)0xA4600014;
+    gPiDom1PulseWidth = (s8) *(volatile u32 *)0xA4600018;
+    gPiDom1PageSize = (s8) *(volatile u32 *)0xA460001C;
+    gPiDom1Release = (s8) *(volatile u32 *)0xA4600020;
+    gPiDom2Latency = (s8) *(volatile u32 *)0xA4600024;
+    gPiDom2PulseWidth = (s8) *(volatile u32 *)0xA4600028;
+    gPiDom2PageSize = (s8) *(volatile u32 *)0xA460002C;
+    gPiDom2Release = (s8) *(volatile u32 *)0xA4600030;
 }

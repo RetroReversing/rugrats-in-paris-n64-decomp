@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001723C(void *arg0, void *arg1) {
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    s32 var_v0;
+/* Returns 1 when point lies inside box (inclusive on every face), otherwise 0. Box layout is min x/y/z at offsets 0/4/8 and max x/y/z at 0xC/0x10/0x14. */ s32 func_8001723C(void *point, void *box) {
+    f32 x;
+    f32 z;
+    f32 y;
+    s32 inside;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0);
-    var_v0 = 0;
-    if (!(M2C_FIELD(arg1, f32 *, 0xC) < temp_fv1) && !(temp_fv1 < M2C_FIELD(arg1, f32 *, 0))) {
-        temp_fv1_2 = M2C_FIELD(arg0, f32 *, 8);
-        if (!(M2C_FIELD(arg1, f32 *, 0x14) < temp_fv1_2) && !(temp_fv1_2 < M2C_FIELD(arg1, f32 *, 8))) {
-            temp_fv1_3 = M2C_FIELD(arg0, f32 *, 4);
-            if (!(M2C_FIELD(arg1, f32 *, 0x10) < temp_fv1_3) && !(temp_fv1_3 < M2C_FIELD(arg1, f32 *, 4))) {
-                var_v0 = 1;
+    x = M2C_FIELD(point, f32 *, 0);
+    inside = 0;
+    if (!(M2C_FIELD(box, f32 *, 0xC) < x) && !(x < M2C_FIELD(box, f32 *, 0))) {
+        z = M2C_FIELD(point, f32 *, 8);
+        if (!(M2C_FIELD(box, f32 *, 0x14) < z) && !(z < M2C_FIELD(box, f32 *, 8))) {
+            y = M2C_FIELD(point, f32 *, 4);
+            if (!(M2C_FIELD(box, f32 *, 0x10) < y) && !(y < M2C_FIELD(box, f32 *, 4))) {
+                inside = 1;
             }
         }
     }
-    return var_v0;
+    return inside;
 }
 

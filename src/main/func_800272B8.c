@@ -12,51 +12,51 @@ typedef struct {
     Node *head;
 } Heap;
 
-void func_800272A8(Node **, Node *);
+void nodePoolPush(Node **, Node *);
 
-void func_800272B8(Heap *arg0, Node *arg1) {
-    if (arg0->head == NULL) {
-        arg1->next = NULL;
-        arg0->head = arg1;
+/* Inserts a freed block into the heap's address-sorted free list, merging it with adjacent free blocks and returning absorbed nodes to the pool. */ void func_800272B8(Heap *heap, Node *block) {
+    if (heap->head == NULL) {
+        block->next = NULL;
+        heap->head = block;
         return;
     }
 
-    if (arg0->head->addr > arg1->addr) {
-        Node *head = arg0->head;
-        arg1->next = head;
-        arg0->head = arg1;
-        if (arg1->addr + arg1->size == head->addr) {
-            arg1->next = head->next;
-            arg1->size += head->size;
-            func_800272A8(&arg0->pool, head);
+    if (heap->head->addr > block->addr) {
+        Node *head = heap->head;
+        block->next = head;
+        heap->head = block;
+        if (block->addr + block->size == head->addr) {
+            block->next = head->next;
+            block->size += head->size;
+            nodePoolPush(&heap->pool, head);
         }
     } else {
-        Node *cur = arg0->head;
+        Node *cur = heap->head;
         while (cur->next != NULL) {
             Node *next = cur->next;
-            if (arg1->addr < next->addr) {
-                arg1->next = next;
-                cur->next = arg1;
-                if (arg1->addr + arg1->size == next->addr) {
-                    arg1->next = next->next;
-                    arg1->size += next->size;
-                    func_800272A8(&arg0->pool, next);
+            if (block->addr < next->addr) {
+                block->next = next;
+                cur->next = block;
+                if (block->addr + block->size == next->addr) {
+                    block->next = next->next;
+                    block->size += next->size;
+                    nodePoolPush(&heap->pool, next);
                 }
-                if (cur->addr + cur->size == arg1->addr) {
-                    cur->next = arg1->next;
-                    cur->size += arg1->size;
-                    func_800272A8(&arg0->pool, arg1);
+                if (cur->addr + cur->size == block->addr) {
+                    cur->next = block->next;
+                    cur->size += block->size;
+                    nodePoolPush(&heap->pool, block);
                 }
                 return;
             }
             cur = next;
         }
-        if (cur->addr + cur->size == arg1->addr) {
-            cur->size += arg1->size;
-            func_800272A8(&arg0->pool, arg1);
+        if (cur->addr + cur->size == block->addr) {
+            cur->size += block->size;
+            nodePoolPush(&heap->pool, block);
         } else {
-            cur->next = arg1;
-            arg1->next = NULL;
+            cur->next = block;
+            block->next = NULL;
         }
     }
 }

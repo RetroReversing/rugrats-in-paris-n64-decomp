@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,42 +18,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D2D4(s32);                         /* extern */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_8005C4E0;
-extern u16 D_800BEB1C;
-extern void *D_80117818;
-extern s16 D_8011BE34;
-extern M2C_UNK func_8000B234;
+M2C_UNK menuSetRoot(s32);                         /* extern */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
+extern M2C_UNK gCursorSpriteDefs;
+extern u16 gMenuFlags;
+extern void *gActiveMenu;
+extern s16 gMenuIdleTimer;
+extern M2C_UNK initCursorSprite;
 
-void func_80010630(void) {
-    s16 temp_v0;
-    s32 temp_v1;
-    u16 var_v0_1;
-    u16 var_v0_2;
+/* Runs the menu cursor blink: starts it when the menu's flag 0x4 is clear, counts down under flag 0x1, then returns to the parent menu. */ void func_80010630(void) {
+    s16 blinkTimer;
+    s32 menuFlags;
+    u16 newMenuFlags;
+    u16 clearedMenuFlags;
 
-    temp_v1 = M2C_FIELD(D_80117818, s32 *, 8);
-    if (!(temp_v1 & 4)) {
-        func_8000E370(&D_8005C4E0, 0x180);
-        func_80021F90(0x180, &func_8000B234);
-        D_8011BE34 = 0xC8;
-        var_v0_1 = D_800BEB1C | 2;
+    menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
+    if (!(menuFlags & 4)) {
+        spawnSpriteList(&gCursorSpriteDefs, 0x180);
+        applyToObjectsById(0x180, &initCursorSprite);
+        gMenuIdleTimer = 0xC8;
+        newMenuFlags = gMenuFlags | 2;
 
-        D_800BEB1C = var_v0_1;
+        gMenuFlags = newMenuFlags;
     } else {
-        if (temp_v1 & 1) {
-            if (D_8011BE34 > 0) {
-                temp_v0 = D_8011BE34 - 1;
-                D_8011BE34 = temp_v0;
-                if ((temp_v0 << 0x10) == 0) {
-                    func_80021CB4(0x180);
+        if (menuFlags & 1) {
+            if (gMenuIdleTimer > 0) {
+                blinkTimer = gMenuIdleTimer - 1;
+                gMenuIdleTimer = blinkTimer;
+                if ((blinkTimer << 0x10) == 0) {
+                    freeObjectsById(0x180);
                 }
             } else {
-                func_8000D2D4(M2C_FIELD(D_80117818, s32 *, 0x14));
-                var_v0_2 = D_800BEB1C & 0xFFFD;
-                { D_800BEB1C = var_v0_2; return; }
+                menuSetRoot(M2C_FIELD(gActiveMenu, s32 *, 0x14));
+                clearedMenuFlags = gMenuFlags & 0xFFFD;
+                { gMenuFlags = clearedMenuFlags; return; }
             }
         }
     }

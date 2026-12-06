@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008BFF8 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in libmAcos in TWINE (matched), with its names changed by decompdecomp */
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 libmAsin(f64);
-f64 func_80055700(s32, const char *, f64, f64, f64);
+f64 libmMathError(s32, const char *, f64, f64, f64);
 extern f64 D_80066B68;
 extern f64 D_80066B70;
 extern f64 D_80066B78;
 
 extern char D_80066B60[];
-/* acos(x) = pi/2 - asin(x); reports a libm domain error if x is outside [-1, 1]. */ f64 func_80053358(f64 x) {
+/* Computes acos(x) as pi/2 minus asin(x), reporting a domain error when x is outside [-1, 1]. */ /* acos(x) = pi/2 - asin(x); reports a libm domain error if x is outside [-1, 1]. */ f64 func_80053358(f64 x) {
     f64 result;
     s32 aboveMax;
     s32 belowMin;
@@ -39,7 +39,7 @@ extern char D_80066B60[];
     if ((aboveMax | belowMin) == 0) {
         result = D_80066B78 - libmAsin(x);
     } else {
-        result = func_80055700(1, D_80066B60, x, 0.0, 0.0);
+        result = libmMathError(1, D_80066B60, x, 0.0, 0.0);
     }
     return result;
 }

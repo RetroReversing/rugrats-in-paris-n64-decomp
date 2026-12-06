@@ -18,64 +18,64 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_8001A740();
-f32 func_800242EC();
-s32 func_8002432C();
+void wrapAngle();
+f32 vec3Length();
+s32 vec3Normalize();
 f64 func_800536D0(f64, f64);                        /* extern */
 
-void func_8001A5A0(void *arg0) {
-    f32 sp10[3];
-    char *var_v1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    f32 var_fv1;
-    u32 var_a0;
+/* Updates an object's speed and heading from its velocity vector, clamping speed and per-axis velocity limits. */ void func_8001A5A0(void *obj) {
+    f32 dir[3];
+    char *comp;
+    f32 speed;
+    f32 maxComp;
+    f32 curSpeed;
+    f32 compAbs;
+    u32 i;
 
-    temp_fv0 = func_800242EC(arg0 + 0xA0);
-    M2C_FIELD(arg0, f32 *, 0x180) = temp_fv0;
-    if (temp_fv0 > 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x184) = (f32) func_800536D0((f64) M2C_FIELD(arg0, f32 *, 0xA0), (f64) M2C_FIELD(arg0, f32 *, 0xA8));
-        func_8001A740(arg0 + 0x184);
+    speed = vec3Length(obj + 0xA0);
+    M2C_FIELD(obj, f32 *, 0x180) = speed;
+    if (speed > 0.0f) {
+        M2C_FIELD(obj, f32 *, 0x184) = (f32) func_800536D0((f64) M2C_FIELD(obj, f32 *, 0xA0), (f64) M2C_FIELD(obj, f32 *, 0xA8));
+        wrapAngle(obj + 0x184);
     } else {
-        M2C_FIELD(arg0, f32 *, 0x184) = (f32) M2C_FIELD(arg0, f32 *, 0x78);
+        M2C_FIELD(obj, f32 *, 0x184) = (f32) M2C_FIELD(obj, f32 *, 0x78);
     }
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x180);
-    if (M2C_FIELD(arg0, f32 *, 0x178) < temp_fv1) {
-        func_8002432C(arg0 + 0xA0, sp10);
-        M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (sp10[0] * M2C_FIELD(arg0, f32 *, 0x178));
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (sp10[1] * M2C_FIELD(arg0, f32 *, 0x178));
-        M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (sp10[2] * M2C_FIELD(arg0, f32 *, 0x178));
-        M2C_FIELD(arg0, f32 *, 0x180) = (f32) M2C_FIELD(arg0, f32 *, 0x178);
+    curSpeed = M2C_FIELD(obj, f32 *, 0x180);
+    if (M2C_FIELD(obj, f32 *, 0x178) < curSpeed) {
+        vec3Normalize(obj + 0xA0, dir);
+        M2C_FIELD(obj, f32 *, 0xA0) = (f32) (dir[0] * M2C_FIELD(obj, f32 *, 0x178));
+        M2C_FIELD(obj, f32 *, 0xA4) = (f32) (dir[1] * M2C_FIELD(obj, f32 *, 0x178));
+        M2C_FIELD(obj, f32 *, 0xA8) = (f32) (dir[2] * M2C_FIELD(obj, f32 *, 0x178));
+        M2C_FIELD(obj, f32 *, 0x180) = (f32) M2C_FIELD(obj, f32 *, 0x178);
         goto block_7;
     }
-    var_v1 = arg0 + 0xAC;
-    if (temp_fv1 < 5.0f) {
-        M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0xA4) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0x180) = 0.0f;
+    comp = obj + 0xAC;
+    if (curSpeed < 5.0f) {
+        M2C_FIELD(obj, f32 *, 0xA0) = 0.0f;
+        M2C_FIELD(obj, f32 *, 0xA4) = 0.0f;
+        M2C_FIELD(obj, f32 *, 0xA8) = 0.0f;
+        M2C_FIELD(obj, f32 *, 0x180) = 0.0f;
 block_7:
-        var_v1 = arg0 + 0xAC;
+        comp = obj + 0xAC;
     }
-    var_a0 = 0;
+    i = 0;
     do {
-        var_fv1 = *(f32 *)var_v1;
-        if (var_fv1 < 0.0f) {
-            var_fv1 = -var_fv1;
+        compAbs = *(f32 *)comp;
+        if (compAbs < 0.0f) {
+            compAbs = -compAbs;
         }
-        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x17C);
-        if (temp_fv0_2 < var_fv1) {
-            var_fv1 = temp_fv0_2;
-        } else if (var_fv1 < 0.0017453291f) {
-            var_fv1 = 0.0f;
+        maxComp = M2C_FIELD(obj, f32 *, 0x17C);
+        if (maxComp < compAbs) {
+            compAbs = maxComp;
+        } else if (compAbs < 0.0017453291f) {
+            compAbs = 0.0f;
         }
-        if (*(f32 *)var_v1 < 0.0f) {
-            var_fv1 = -var_fv1;
+        if (*(f32 *)comp < 0.0f) {
+            compAbs = -compAbs;
         }
-        *(f32 *)var_v1 = var_fv1;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 3U);
+        *(f32 *)comp = compAbs;
+        i += 1;
+        comp += 4;
+    } while (i < 3U);
 }
 

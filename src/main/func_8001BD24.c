@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80028B80(M2C_UNK *);                       /* extern */
+s32 initGbPak(M2C_UNK *);                       /* extern */
 
-s32 func_8001BD24(void) {
-    u8 sp10[0x68];
+/* Returns 1 if the Game Boy (GB) pak initialises successfully, 0 otherwise. */ s32 func_8001BD24(void) {
+    u8 pakInfo[0x68];
 
-    return func_80028B80(sp10) == 0;
+    return initGbPak(pakInfo) == 0;
 }
 

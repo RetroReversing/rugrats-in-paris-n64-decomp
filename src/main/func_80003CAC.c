@@ -18,55 +18,55 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_80020540(s32); /* matched callee */
-s32 func_800205BC(s32); /* matched callee */
-s32 func_80020578(M2C_UNK, M2C_UNK);                /* extern */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+s32 randomSymmetric(s32); /* matched callee */
+s32 rollPercent(s32); /* matched callee */
+s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern f64 D_80063B58;
 extern f64 D_80063B60;
-extern s32 D_8011F7D8;
+extern s32 gMenuStateBlock;
 
-void func_80003CAC(void *arg0, s32 arg1, s16 arg2, s16 arg3) {
-    f32 temp_fv0;
-    f64 temp_fs0;
-    f64 temp_fv1;
-    s32 var_s1;
+/* Spawns count debris objects scattered around origin, each with a random scale, fall speed and colour set chosen by colorStyle. */ void func_80003CAC(void *origin, s32 count, s16 yOffset, s16 colorStyle) {
+    f32 scale;
+    f64 unitScale;
+    f64 fallSpeed;
+    s32 i;
     s32 var_v0;
-    void *temp_v0;
+    void *debris;
 
-    if (D_8011F7D8 & 4) {
+    if (gMenuStateBlock & 4) {
         
-var_s1 = 0;
-if (var_s1 < (arg1 & 0xFFFF)) {
-    temp_fs0 = D_80063B58;
-    for (; var_s1 < (arg1 & 0xFFFF); var_s1 += 1) {
+i = 0;
+if (i < (count & 0xFFFF)) {
+    unitScale = D_80063B58;
+    for (; i < (count & 0xFFFF); i += 1) {
 
-                    temp_v0 = func_8001FDBC(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
-                    if (temp_v0 != NULL) {
-                        func_80020578(0x3C, 0x5A);
-                        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) (M2C_FIELD(arg0, f32 *, 0) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
-                        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) (M2C_FIELD(arg0, f32 *, 4) + (f32) arg2);
-                        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) (M2C_FIELD(arg0, f32 *, 8) + ((f32) ((f64) func_80020540(0x23) * temp_fs0) / 100.0f));
-                        temp_fv0 = (f32) func_80020578(0x1E, 0x32) / 100.0f;
-                        M2C_FIELD(temp_v0, f32 *, 0xE4) = temp_fv0;
-                        M2C_FIELD(temp_v0, f32 *, 0xE0) = temp_fv0;
-                        if (func_800205BC(0x32) & 0xFF) {
-                            if (arg3 == 0) {
-                                M2C_FIELD(temp_v0, s32 *, 0x10C) = 0x80707010;
+                    debris = spawnEffectObject(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
+                    if (debris != NULL) {
+                        randomRange(0x3C, 0x5A);
+                        M2C_FIELD(debris, f32 *, 0xA4) = (f32) (M2C_FIELD(origin, f32 *, 0) + ((f32) ((f64) randomSymmetric(0x23) * unitScale) / 100.0f));
+                        M2C_FIELD(debris, f32 *, 0xA8) = (f32) (M2C_FIELD(origin, f32 *, 4) + (f32) yOffset);
+                        M2C_FIELD(debris, f32 *, 0xAC) = (f32) (M2C_FIELD(origin, f32 *, 8) + ((f32) ((f64) randomSymmetric(0x23) * unitScale) / 100.0f));
+                        scale = (f32) randomRange(0x1E, 0x32) / 100.0f;
+                        M2C_FIELD(debris, f32 *, 0xE4) = scale;
+                        M2C_FIELD(debris, f32 *, 0xE0) = scale;
+                        if (rollPercent(0x32) & 0xFF) {
+                            if (colorStyle == 0) {
+                                M2C_FIELD(debris, s32 *, 0x10C) = 0x80707010;
                             } else {
-                                M2C_FIELD(temp_v0, s32 *, 0x10C) = 0x80801010;
+                                M2C_FIELD(debris, s32 *, 0x10C) = 0x80801010;
                             }
                         } else {
-                            M2C_FIELD(temp_v0, s32 *, 0x10C) = 0x80808080;
+                            M2C_FIELD(debris, s32 *, 0x10C) = 0x80808080;
                         }
-                        M2C_FIELD(temp_v0, f32 *, 0xF4) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
-                        M2C_FIELD(temp_v0, f32 *, 0xF8) = (f32) ((f32) ((f64) func_80020578(0, 3) * temp_fs0) / 100.0f);
-                        M2C_FIELD(temp_v0, f32 *, 0xFC) = (f32) ((f32) ((f64) func_80020540(1) * temp_fs0) / 100.0f);
-                        temp_fv1 = (f64) func_80020540(0x14) * D_80063B60;
-                        M2C_FIELD(temp_v0, s16 *, 0x12A) = 0x11;
-                        M2C_FIELD(temp_v0, s8 *, 0x11C) = -7;
-                        M2C_FIELD(temp_v0, f32 *, 0x104) = -2.048f;
-                        M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv1;
+                        M2C_FIELD(debris, f32 *, 0xF4) = (f32) ((f32) ((f64) randomSymmetric(1) * unitScale) / 100.0f);
+                        M2C_FIELD(debris, f32 *, 0xF8) = (f32) ((f32) ((f64) randomRange(0, 3) * unitScale) / 100.0f);
+                        M2C_FIELD(debris, f32 *, 0xFC) = (f32) ((f32) ((f64) randomSymmetric(1) * unitScale) / 100.0f);
+                        fallSpeed = (f64) randomSymmetric(0x14) * D_80063B60;
+                        M2C_FIELD(debris, s16 *, 0x12A) = 0x11;
+                        M2C_FIELD(debris, s8 *, 0x11C) = -7;
+                        M2C_FIELD(debris, f32 *, 0x104) = -2.048f;
+                        M2C_FIELD(debris, f32 *, 0xEC) = (f32) fallSpeed;
                     }
     }
 }

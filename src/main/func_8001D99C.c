@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-s32 func_8003FCC4(void);
-void func_80049C4C(void);
+s32 popAndUnloadSceneGroup(void);
+void stopAudioIfReady(void);
 void waitForAnyDataBankFlag(void);
-void func_800269F4(s32);
+void heapFree(s32);
 
 typedef struct {
     s32 f0;
@@ -29,41 +29,41 @@ typedef struct {
     u8 pad[0xC];
 } Entry2;
 
-extern s32 D_8005E960;
-extern Slot D_8005E96C[];
-extern Entry2 D_800604A0[10];
-extern s32 D_800BFEB0;
-extern s32 D_800C0C6C;
-extern Entry *D_8011B8F4;
+extern s32 gScenePushCount;
+extern Slot gSceneSlots[];
+extern Entry2 gGlobalSlots[10];
+extern s32 gCurrentSceneId;
+extern s32 gSfxVoiceId;
+extern Entry *gCurrentSceneEntry;
 
+/* Unloads the current scene: waits for data, pops pushed scene groups, releases the handles in the scene's slots and in gGlobalSlots, then resets the scene and sfx ids. */
 void func_8001D99C(void) {
     s32 i;
 
     waitForAnyDataBankFlag();
-    func_80049C4C();
-    while (D_8005E960 != 0) {
-        func_8003FCC4();
-        D_8005E960--;
+    stopAudioIfReady();
+    while (gScenePushCount != 0) {
+        popAndUnloadSceneGroup();
+        gScenePushCount--;
     }
-    if (D_8011B8F4 != NULL) {
-        if (D_8011B8F4->count > 0) {
-            Item *it = D_8011B8F4->items;
-            for (i = 0; i < D_8011B8F4->count; i++, it++) {
-                if (D_8005E96C[it->idx].f0 != 0) {
-                    func_800269F4(D_8005E96C[it->idx].f0);
-                    D_8005E96C[it->idx].f0 = 0;
+    if (gCurrentSceneEntry != NULL) {
+        if (gCurrentSceneEntry->count > 0) {
+            Item *it = gCurrentSceneEntry->items;
+            for (i = 0; i < gCurrentSceneEntry->count; i++, it++) {
+                if (gSceneSlots[it->idx].f0 != 0) {
+                    heapFree(gSceneSlots[it->idx].f0);
+                    gSceneSlots[it->idx].f0 = 0;
                 }
             }
         }
-        D_8011B8F4 = NULL;
+        gCurrentSceneEntry = NULL;
     }
     for (i = 0; i < 10; i++) {
-        if (D_800604A0[i].val != 0) {
-            func_800269F4(D_800604A0[i].val);
-            D_800604A0[i].val = 0;
+        if (gGlobalSlots[i].val != 0) {
+            heapFree(gGlobalSlots[i].val);
+            gGlobalSlots[i].val = 0;
         }
     }
-    D_800BFEB0 = -1;
-    D_800C0C6C = -1;
+    gCurrentSceneId = -1;
+    gSfxVoiceId = -1;
 }
-

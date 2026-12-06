@@ -18,91 +18,90 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_80020540(s32); /* matched callee */
-s32 func_80020578(s32, s32); /* matched callee */
-void func_800278F8(s32); /* matched callee */
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+s32 randomSymmetric(s32); /* matched callee */
+s32 randomRange(s32, s32); /* matched callee */
+void waitFrames(s32); /* matched callee */
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
 extern s32 D_8005A38C;
-extern void *D_80117824;
-extern s32 D_8011F7D8;
-extern s32 func_80004AE0;
+extern void *gCurrentTask;
+extern s32 gMenuStateBlock;
+extern s32 advanceEffectOffsets;
 
+/* Spawns exhaust and dust particles at the player's vehicle: two side puffs each frame, and a dust cloud every fourth frame. */
 void func_80006020(void) {
-    f32 temp_load_1;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs0_3;
-    f32 temp_fs1;
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f64 temp_fv0_4;
-    s16 temp_v0_2;
-    u16 var_s2;
-    s32 var_s3;
-    void *temp_s1;
-    void *temp_v0;
-    void *temp_v0_3;
+    f32 headingOffset;
+    f32 cosH;
+    f32 sinH;
+    f32 vehicleHeading;
+    f32 vehicleY;
+    f32 scale;
+    f32 spread;
+    f32 dustScale;
+    f64 angle;
+    s16 lifetime;
+    u16 i;
+    s32 frame;
+    void *vehicle;
+    void *effect;
+    void *dust;
 
-    var_s3 = 0;
-    if (D_8011F7D8 & 4) {
-        temp_s1 = (*(s32 **)((s8 *)D_80117824 + 0x24));
+    frame = 0;
+    if (gMenuStateBlock & 4) {
+        vehicle = (*(s32 **)((s8 *)gCurrentTask + 0x24));
         while (1) {
-        for (var_s2 = 0; var_s2 < 2; var_s2++) {
-            temp_v0 = func_8001FDBC(0x1FF, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
-            if (temp_v0 != NULL) {
-                (*(s32 **)((s8 *)temp_v0 + 0xA0)) = &D_8005A38C;
-                temp_fv0 = (f32) func_80020578(0x578, 0x708) / 100.0f;
-                (*(f32 *)((s8 *)temp_v0 + 0xE4)) = temp_fv0;
-                (*(f32 *)((s8 *)temp_v0 + 0xE0)) = temp_fv0;
-                temp_fs0 = (f32) ((f64) func_80020540(0x55) * 0.017453291681077746);
-                temp_fs0_2 = func_8004C250((*(f32 *)((s8 *)temp_s1 + 0xC)) + temp_fs0);
-                temp_fs1 = func_8004B770((*(f32 *)((s8 *)temp_s1 + 0xC)) + temp_fs0);
-                temp_fv0_2 = (f32) ((f64) func_80020578(0x5A, 0x64) * 256.0) / 100.0f;
-                (*(f32 *)((s8 *)temp_v0 + 0xA4)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0)) + (temp_fv0_2 * temp_fs0_2));
-                (*(f32 *)((s8 *)temp_v0 + 0xA8)) = (f32) (*(f32 *)((s8 *)temp_s1 + 4));
-                temp_load_1 = (*(f32 *)((s8 *)temp_s1 + 8));
-                (*(f32 *)((s8 *)temp_v0 + 0xF4)) = 0.0f;
-                (*(f32 *)((s8 *)temp_v0 + 0xAC)) = (f32) (temp_load_1 + (temp_fv0_2 * temp_fs1));
-                temp_fv0_3 = (f32) ((f64) func_80020578(3, 5) * 256.0) / 100.0f;
-                (*(f32 *)((s8 *)temp_v0 + 0xFC)) = 0.0f;
-                (*(f32 *)((s8 *)temp_v0 + 0xF8)) = temp_fv0_3;
-                temp_fv0_4 = (f64) func_80020540(0xA) * 0.017453291681077746;
-                (*(s32 *)((s8 *)temp_v0 + 0x10C)) = 0x80508050;
-                (*(f32 *)((s8 *)temp_v0 + 0xEC)) = (f32) temp_fv0_4;
-                temp_v0_2 = func_80020578(9, 0xE);
-                (*(s16 *)((s8 *)temp_v0 + 0x12A)) = temp_v0_2;
-                (*(s8 *)((s8 *)temp_v0 + 0x11C)) = (s8) -(0x80 / (s32) (temp_v0_2 & 0xFFFF));
+        for (i = 0; i < 2; i++) {
+            effect = spawnEffectObject(0x1FF, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
+            if (effect != NULL) {
+                (*(s32 **)((s8 *)effect + 0xA0)) = &D_8005A38C;
+                scale = (f32) randomRange(0x578, 0x708) / 100.0f;
+                (*(f32 *)((s8 *)effect + 0xE4)) = scale;
+                (*(f32 *)((s8 *)effect + 0xE0)) = scale;
+                headingOffset = (f32) ((f64) randomSymmetric(0x55) * 0.017453291681077746);
+                cosH = cosRad((*(f32 *)((s8 *)vehicle + 0xC)) + headingOffset);
+                sinH = sinRad((*(f32 *)((s8 *)vehicle + 0xC)) + headingOffset);
+                spread = (f32) ((f64) randomRange(0x5A, 0x64) * 256.0) / 100.0f;
+                (*(f32 *)((s8 *)effect + 0xA4)) = (f32) ((*(f32 *)((s8 *)vehicle + 0)) + (spread * cosH));
+                (*(f32 *)((s8 *)effect + 0xA8)) = (f32) (*(f32 *)((s8 *)vehicle + 4));
+                vehicleY = (*(f32 *)((s8 *)vehicle + 8));
+                (*(f32 *)((s8 *)effect + 0xF4)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xAC)) = (f32) (vehicleY + (spread * sinH));
+                dustScale = (f32) ((f64) randomRange(3, 5) * 256.0) / 100.0f;
+                (*(f32 *)((s8 *)effect + 0xFC)) = 0.0f;
+                (*(f32 *)((s8 *)effect + 0xF8)) = dustScale;
+                angle = (f64) randomSymmetric(0xA) * 0.017453291681077746;
+                (*(s32 *)((s8 *)effect + 0x10C)) = 0x80508050;
+                (*(f32 *)((s8 *)effect + 0xEC)) = (f32) angle;
+                lifetime = randomRange(9, 0xE);
+                (*(s16 *)((s8 *)effect + 0x12A)) = lifetime;
+                (*(s8 *)((s8 *)effect + 0x11C)) = (s8) -(0x80 / (s32) (lifetime & 0xFFFF));
             }
         }
-        if (!(var_s3 & 3)) {
-            temp_v0_3 = func_8001FDBC(0x1FF, 0x78, 0.0f, 0.0f, 0.0f, 0x445);
-            if (temp_v0_3 != NULL) {
-                (*(u16 *)((s8 *)temp_v0_3 + 0x12A)) = 0xAU;
-                (*(f32 *)((s8 *)temp_v0_3 + 0xE4)) = 17.0f;
-                (*(f32 *)((s8 *)temp_v0_3 + 0xE0)) = 17.0f;
-                (*(s8 *)((s8 *)temp_v0_3 + 0x11C)) = (s8) -(0x40 / (s32) (*(u16 *)((s8 *)temp_v0_3 + 0x12A)));
-                temp_ft1 = (*(f32 *)((s8 *)temp_s1 + 0xC));
-                (*(s32 *)((s8 *)temp_v0_3 + 0x10C)) = 0x40508050;
-                (*(f32 *)((s8 *)temp_v0_3 + 0xE8)) = (f32) temp_ft1;
-                temp_fs0_2 = func_8004C250((*(f32 *)((s8 *)temp_s1 + 0xC)));
-                temp_fs1 = func_8004B770((*(f32 *)((s8 *)temp_s1 + 0xC)));
-                (*(f32 *)((s8 *)temp_v0_3 + 0xA4)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0)) + (temp_fs0_2 * 384.0f));
-                (*(f32 *)((s8 *)temp_v0_3 + 0xA8)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 4)) + 0.0f);
-                (*(f32 *)((s8 *)temp_v0_3 + 0xAC)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 8)) + (temp_fs1 * 384.0f));
-                (*(f32 *)((s8 *)temp_v0_3 + 0xF4)) = (f32) (temp_fs0_2 * 7.68f);
-                (*(f32 *)((s8 *)temp_v0_3 + 0xFC)) = (f32) (temp_fs1 * 7.68f);
-                (*(f32 *)((s8 *)temp_v0_3 + 0x100)) = (f32) (temp_fs0_2 * 5.12f);
-                (*(f32 *)((s8 *)temp_v0_3 + 0x108)) = (f32) (temp_fs1 * 5.12f);
-                (*(s32 **)((s8 *)temp_v0_3 + 0x90)) = &func_80004AE0;
+        if (!(frame & 3)) {
+            dust = spawnEffectObject(0x1FF, 0x78, 0.0f, 0.0f, 0.0f, 0x445);
+            if (dust != NULL) {
+                (*(u16 *)((s8 *)dust + 0x12A)) = 0xAU;
+                (*(f32 *)((s8 *)dust + 0xE4)) = 17.0f;
+                (*(f32 *)((s8 *)dust + 0xE0)) = 17.0f;
+                (*(s8 *)((s8 *)dust + 0x11C)) = (s8) -(0x40 / (s32) (*(u16 *)((s8 *)dust + 0x12A)));
+                vehicleHeading = (*(f32 *)((s8 *)vehicle + 0xC));
+                (*(s32 *)((s8 *)dust + 0x10C)) = 0x40508050;
+                (*(f32 *)((s8 *)dust + 0xE8)) = (f32) vehicleHeading;
+                cosH = cosRad((*(f32 *)((s8 *)vehicle + 0xC)));
+                sinH = sinRad((*(f32 *)((s8 *)vehicle + 0xC)));
+                (*(f32 *)((s8 *)dust + 0xA4)) = (f32) ((*(f32 *)((s8 *)vehicle + 0)) + (cosH * 384.0f));
+                (*(f32 *)((s8 *)dust + 0xA8)) = (f32) ((*(f32 *)((s8 *)vehicle + 4)) + 0.0f);
+                (*(f32 *)((s8 *)dust + 0xAC)) = (f32) ((*(f32 *)((s8 *)vehicle + 8)) + (sinH * 384.0f));
+                (*(f32 *)((s8 *)dust + 0xF4)) = (f32) (cosH * 7.68f);
+                (*(f32 *)((s8 *)dust + 0xFC)) = (f32) (sinH * 7.68f);
+                (*(f32 *)((s8 *)dust + 0x100)) = (f32) (cosH * 5.12f);
+                (*(f32 *)((s8 *)dust + 0x108)) = (f32) (sinH * 5.12f);
+                (*(s32 **)((s8 *)dust + 0x90)) = &advanceEffectOffsets;
             }
         }
-        func_800278F8(1);
-        var_s3 += 1;
+        waitFrames(1);
+        frame += 1;
         }
     }
 }

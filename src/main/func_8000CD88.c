@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3f_xy_dist(void *, void *); /* matched callee */
-M2C_UNK func_8001E0FC(s32, s16);                    /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-extern M2C_UNK D_800BFE60;
-extern void *D_80117824;
+f32 vec3DistanceBetween(void *, void *); /* matched callee */
+M2C_UNK setSfxSlotVolume(s32, s16);                    /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+extern M2C_UNK gEffectOriginX;
+extern void *gCurrentTask;
 
-void func_8000CD88(void) {
-    f32 unset_f0;
-    f32 temp_ft0;
-    f32 temp_fv1;
-    s32 var_a1;
-    void *temp_s0;
-    M2C_UNK *temp;
+/* Each frame, fades a positional SFX's volume by its distance from the listener (gEffectOriginX), then waits 10 frames. Loops forever. */ void func_8000CD88(void) {
+    f32 dist;
+    f32 nearDist;
+    f32 farDist;
+    s32 volume;
+    void *sfx;
+    M2C_UNK *sfxData;
 
-    temp = M2C_FIELD(D_80117824, M2C_UNK **, 0x24);
-    temp_s0 = temp;
+    sfxData = M2C_FIELD(gCurrentTask, M2C_UNK **, 0x24);
+    sfx = sfxData;
 for (;;)
 {
-    unset_f0 = vec3f_xy_dist(temp_s0 + 4, &D_800BFE60);
-    temp_fv1 = M2C_FIELD(temp_s0, f32 *, 0x18);
-    var_a1 = 0;
-    if (!(temp_fv1 < unset_f0)) {
-        temp_ft0 = M2C_FIELD(temp_s0, f32 *, 0x14);
-        var_a1 = 0x7F;
-        if (!(unset_f0 <= temp_ft0)) {
-            var_a1 = (s32) (((temp_fv1 - unset_f0) * 127.0f) / (temp_fv1 - temp_ft0));
+    dist = vec3DistanceBetween(sfx + 4, &gEffectOriginX);
+    farDist = M2C_FIELD(sfx, f32 *, 0x18);
+    volume = 0;
+    if (!(farDist < dist)) {
+        nearDist = M2C_FIELD(sfx, f32 *, 0x14);
+        volume = 0x7F;
+        if (!(dist <= nearDist)) {
+            volume = (s32) (((farDist - dist) * 127.0f) / (farDist - nearDist));
         }
     }
-    func_8001E0FC(M2C_FIELD(temp_s0, s32 *, 0), (s16) var_a1);
-    func_800278F8(0xA);
+    setSfxSlotVolume(M2C_FIELD(sfx, s32 *, 0), (s16) volume);
+    waitFrames(0xA);
     continue;
 break;
 }

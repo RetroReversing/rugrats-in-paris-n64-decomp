@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_802392B0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036850 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800695FC;
+extern s32 gAudioVoices;
 
-void func_80039480(s32 arg0) {
+/* Clears the state of one voice in gAudioVoices and flags its 0x61 byte when it was active. */ void func_80039480(s32 voiceIndex) {
 
-    if (((u8 (*)[0x68]) D_800695FC)[arg0][0x0] != 0) {
-        ((u8 (*)[0x68]) D_800695FC)[arg0][0x0] = 0;
-        ((s8 (*)[0x68]) D_800695FC)[arg0][0x61] = 1;
+    if (((u8 (*)[0x68]) gAudioVoices)[voiceIndex][0x0] != 0) {
+        ((u8 (*)[0x68]) gAudioVoices)[voiceIndex][0x0] = 0;
+        ((s8 (*)[0x68]) gAudioVoices)[voiceIndex][0x61] = 1;
     }
 }
 

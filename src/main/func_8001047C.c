@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BEB44;
+extern s32 gSpriteDefaultState;
 
-void func_8001047C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x150) = (s32) D_800BEB44;
-    M2C_FIELD(arg0, u16 *, 0x158) = (u16) (M2C_FIELD(arg0, u16 *, 0x158) | 5);
+/* Resets a sprite's state word from gSpriteDefaultState and sets flag bits 0 and 2 in its flags. */ void func_8001047C(void *sprite) {
+    M2C_FIELD(sprite, s32 *, 0x150) = (s32) gSpriteDefaultState;
+    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 5);
 }
 

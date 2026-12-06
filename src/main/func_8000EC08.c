@@ -18,54 +18,54 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D194(void *); /* matched callee */
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-M2C_UNK func_8000D3D8(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000E370(M2C_UNK *, M2C_UNK);          /* extern */
+void unlinkNextNode(void *); /* matched callee */
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
+M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_800119AC(s32, void *, M2C_UNK);        /* extern */
-s32 func_8001BC20(void *);                          /* extern */
-M2C_UNK func_80021F90(s32, M2C_UNK *);              /* extern */
-extern M2C_UNK D_8005B000;
-extern M2C_UNK D_8005CB24;
+s32 memCardDeleteResultToMsg(void *);                          /* extern */
+M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
+extern M2C_UNK gMemCardMenu;
+extern M2C_UNK gMenuPanelSpriteDefs;
 extern M2C_UNK D_8005CBE4;
 extern M2C_UNK D_8005CC08;
-extern s32 D_800BF248;
-extern s32 D_800C0C7C;
-extern s32 D_800C1E38;
-extern void *D_80117818;
-extern M2C_UNK D_801188B0;
-extern s32 D_801192C8[];
-extern M2C_UNK func_8000B1F4;
+extern s32 gTransitionSpeed;
+extern s32 gMenuIntroTimer;
+extern s32 gMenuItemIndex;
+extern void *gActiveMenu;
+extern M2C_UNK gMenuItemRecords;
+extern s32 gMenuItemSlotMap[];
+extern M2C_UNK setSpriteTintBlue;
 
-void func_8000EC08(void) {
-    M2C_UNK *var_a0;
-    s32 temp_v0;
+/* Per-frame menu intro: on first entry it spawns the menu sprites, shows the selected item and starts a countdown; afterwards it counts gMenuIntroTimer down and fires the transition when it reaches zero. */ void func_8000EC08(void) {
+    M2C_UNK *unusedPtr;
+    s32 timerLeft;
 
-    if (!(M2C_FIELD(D_80117818, s32 *, 8) & 4)) {
-        func_8000E370(&D_8005CB24, 0x180);
-        func_800119AC(D_800C1E38, (D_801192C8[D_800C1E38] << 5) + (u8 *)&D_801188B0, 0x32);
-        func_80021F90((D_800C1E38 + 0x104) & 0xFFFF, &func_8000B1F4);
-        if (func_8001BC20((D_801192C8[D_800C1E38] << 5) + (u8 *)&D_801188B0) == 0)
+    if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
+        spawnSpriteList(&gMenuPanelSpriteDefs, 0x180);
+        func_800119AC(gMenuItemIndex, (gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords, 0x32);
+        applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintBlue);
+        if (memCardDeleteResultToMsg((gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords) == 0)
         {
-          func_8000D3D8(&D_8005CBE4);
+          spawnMenuSprites(&D_8005CBE4);
         }
         else
         {
-          func_8000D3D8(&D_8005CC08);
+          spawnMenuSprites(&D_8005CC08);
         }
-        func_8000D194(D_80117818);
-        D_800C0C7C = 0x168;
+        unlinkNextNode(gActiveMenu);
+        gMenuIntroTimer = 0x168;
         return;
     }
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005B000);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMemCardMenu);
     }
-    if (D_800C0C7C > 0) {
-        temp_v0 = D_800C0C7C - D_800BF248;
-        D_800C0C7C = temp_v0;
-        if (temp_v0 <= 0) {
-            func_8000D38C((s32) &D_8005B000);
+    if (gMenuIntroTimer > 0) {
+        timerLeft = gMenuIntroTimer - gTransitionSpeed;
+        gMenuIntroTimer = timerLeft;
+        if (timerLeft <= 0) {
+            popMenuToNode((s32) &gMemCardMenu);
         }
     }
 }

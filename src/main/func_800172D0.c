@@ -18,40 +18,41 @@ typedef struct {
     Vec3f *normals;
 } Mesh;
 
-f32 func_8001873C(Vec3f *, Vec3f *, Vec3f *);
-Face *func_8002D34C(Face *);
+f32 pointPlaneDistance(Vec3f *, Vec3f *, Vec3f *);
+Face *getRecordByKind(Face *);
 
-s32 func_800172D0(Vec3f *arg0, Mesh *arg1, Vec3f *arg2, s32 arg3) {
-    Vec3f pt;
-    Vec3f *normal = arg1->normals;
-    Face *face = arg1->faces;
-    Vec3f *verts = arg1->verts;
-    u32 i;
+/* Tests a point against a mesh's face planes: mode 1 fails on the first face the point is in front of, mode 0 on the first it is behind. On failure it writes that face's normal to outNormal and returns 0; otherwise returns 1. */
+s32 func_800172D0(Vec3f *point, Mesh *mesh, Vec3f *outNormal, s32 mode) {
+    Vec3f localPoint;
+    Vec3f *faceNormal = mesh->normals;
+    Face *face = mesh->faces;
+    Vec3f *vertArray = mesh->verts;
+    u32 faceIndex;
 
-    pt.x = arg0->x;
-    pt.y = arg0->y;
-    pt.z = arg0->z;
-    if (arg3 == 1) {
-        for (i = 0; i < arg1->count; i++) {
-            if (func_8001873C(&pt, normal, &verts[face->idx]) > 0.0f) {
-                arg2->x = normal->x;
-                arg2->y = normal->y;
-                arg2->z = normal->z;
+    localPoint.x = point->x;
+    localPoint.y = point->y;
+    localPoint.z = point->z;
+    if (mode == 1) {
+        for (faceIndex = 0; faceIndex < mesh->count; faceIndex++) {
+            if (pointPlaneDistance(&localPoint, faceNormal, &vertArray[face->idx]) > 0.0f) {
+                outNormal->x = faceNormal->x;
+                outNormal->y = faceNormal->y;
+                outNormal->z = faceNormal->z;
                 return 0;
             }
-            face = func_8002D34C(face);
-            normal++;
+            face = getRecordByKind(face);
+            faceNormal++;
         }
-    } else if (arg3 == 0) {
-        for (i = 0; i < arg1->count; i++) {
-            if (func_8001873C(&pt, normal, &verts[face->idx]) < 0.0f) {
-                arg2->x = normal->x;
-                arg2->y = normal->y;
-                arg2->z = normal->z;
+    } else if (mode == 0) {
+        for (faceIndex = 0; faceIndex < mesh->count; faceIndex++) {
+            if (pointPlaneDistance(&localPoint, faceNormal, &vertArray[face->idx]) < 0.0f) {
+                outNormal->x = faceNormal->x;
+                outNormal->y = faceNormal->y;
+                outNormal->z = faceNormal->z;
                 return 0;
             }
-            face = func_8002D34C(face);
-            normal++;
+            face = getRecordByKind(face);
+            faceNormal++;
         }
     }
     return 1;

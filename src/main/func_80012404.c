@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 * func_8000D8D8(u8 *, u8 *); /* matched callee */
-extern M2C_UNK D_8005BA94;
-extern void *D_80117818;
-extern u8 D_8011F938;
+u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
+extern M2C_UNK gListLabelTable;
+extern void *gActiveMenu;
+extern u8 gSelectedListEntry;
 
-void func_80012404(void) {
-    func_8000D8D8(M2C_FIELD(D_80117818, s32 *, 0x48) + 7, *(&D_8005BA94 + D_8011F938));
+/* Copies the label of the selected list entry to the end of the active menu's text buffer. */ void func_80012404(void) {
+    strcpyToEnd(M2C_FIELD(gActiveMenu, s32 *, 0x48) + 7, *(&gListLabelTable + gSelectedListEntry));
 }
 

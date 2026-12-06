@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025FEC(s32 *);                   /* extern */
+s32 updateNode(s32 *);                   /* extern */
 
-s32 func_80025F98(s32 *arg0) {
-    s32 *var_a0;
-    s32 *var_s0;
+/* Updates each node in a sibling list (next pointer at offset 0), skipping nodes whose flags at offset 0xC have bit 0 set. */ s32 func_80025F98(s32 *firstNode) {
+    s32 *current;
+    s32 *node;
 
-    var_s0 = arg0;
-    if (var_s0 != NULL) {
+    node = firstNode;
+    if (node != NULL) {
         do {
-var_a0 = var_s0;
-            var_s0 = *var_s0;
-            if (!((*(s32 *)((s8 *)var_a0 + 0xC)) & 1)) {
-                func_80025FEC(var_a0);
+current = node;
+            node = *node;
+            if (!((*(s32 *)((s8 *)current + 0xC)) & 1)) {
+                updateNode(current);
             }
-        } while (var_s0 != NULL);
+        } while (node != NULL);
     }
     return 1;
 }

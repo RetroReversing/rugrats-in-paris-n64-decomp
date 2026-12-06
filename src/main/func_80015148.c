@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015044();                            /* extern */
-M2C_UNK func_8001D734(u8);                          /* extern */
-M2C_UNK func_8001D99C();                            /* extern */
-M2C_UNK func_8001E230();                            /* extern */
-extern s32 D_800C0144;
-extern u8 D_8011F816;
+M2C_UNK adjustMenuItemValue();                            /* extern */
+M2C_UNK enterScene(u8);                          /* extern */
+M2C_UNK resetSceneState();                            /* extern */
+M2C_UNK stopAllSfx();                            /* extern */
+extern s32 gButtonsHeld;
+extern u8 gSfxLabelIndex;
 
-void func_80015148(void) {
-    if (D_800C0144 & 0x400) {
-        func_8001E230();
-        func_8001D99C();
-        func_8001D734(D_8011F816);
+/* If D-pad down (0x400) is held, stops sound, resets scene state and enters the scene in gSfxLabelIndex; otherwise adjusts the selected menu item. */ /* Start button (0x400) leaves the menu for the scene in gSfxLabelIndex; otherwise adjusts the selected menu item. */ void func_80015148(void) {
+    if (gButtonsHeld & 0x400) {
+        stopAllSfx();
+        resetSceneState();
+        enterScene(gSfxLabelIndex);
         return;
     }
-    func_80015044();
+    adjustMenuItemValue();
 }

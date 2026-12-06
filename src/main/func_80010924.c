@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000D38C(s32); /* matched callee */
-s32 func_8001B604(void); /* matched callee */
-extern M2C_UNK D_8005CF60;
-extern s32 D_800C014C;
-extern void *D_80117818;
+void popMenuToNode(s32); /* matched callee */
+s32 isMemCardPlugged(void); /* matched callee */
+extern M2C_UNK gMenuRootNode;
+extern s32 gButtonsPressed;
+extern void *gActiveMenu;
 
-void func_80010924(void) {
-    if ((D_800C014C & 0x400) && (M2C_FIELD(D_80117818, s32 *, 8) & 8)) {
-        func_8000D38C((s32) &D_8005CF60);
+/* Returns to the root menu node when Start is pressed on a menu with flag 8 set, or when the input poll isMemCardPlugged reports nothing. */ void func_80010924(void) {
+    if ((gButtonsPressed & 0x400) && (M2C_FIELD(gActiveMenu, s32 *, 8) & 8)) {
+        popMenuToNode((s32) &gMenuRootNode);
     }
-    if (!(func_8001B604() & 0xFF)) {
-        func_8000D38C((s32) &D_8005CF60);
+    if (!(isMemCardPlugged() & 0xFF)) {
+        popMenuToNode((s32) &gMenuRootNode);
     }
 }

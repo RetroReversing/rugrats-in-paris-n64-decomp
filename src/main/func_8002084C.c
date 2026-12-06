@@ -18,18 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020D28(s32); /* matched callee */
-void *func_80020D04();                              /* extern */
-extern void *D_801176D0;
+s32 lightNodeIndex(s32); /* matched callee */
+void *allocLightNode();                              /* extern */
+extern void *gLightList;
 
-void func_8002084C(s32 arg0) {
-    void *temp_v0;
-    void *temp_v1;
+/* Takes a node from the free light pool, stores lightId in it, and pushes it onto the front of gLightList. */ void func_8002084C(s32 lightId) {
+    void *node;
+    void *oldHead;
 
-    temp_v0 = func_80020D04();
-    temp_v1 = D_801176D0;
-    M2C_FIELD(temp_v0, s32 *, 4) = arg0;
-    D_801176D0 = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_v1;
-    func_80020D28((s32) temp_v0);
+    node = allocLightNode();
+    oldHead = gLightList;
+    M2C_FIELD(node, s32 *, 4) = lightId;
+    gLightList = node;
+    M2C_FIELD(node, M2C_UNK **, 0) = oldHead;
+    lightNodeIndex((s32) node);
 }

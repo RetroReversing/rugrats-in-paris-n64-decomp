@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026140(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
-s32 func_80026518(void *, void *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8002D45C(s32, s32);                    /* extern */
-extern M2C_UNK D_800BF250;
+M2C_UNK listInsertNode(M2C_UNK *, void *, M2C_UNK, M2C_UNK *); /* extern */
+s32 removeFromList(void *, void *, M2C_UNK, M2C_UNK *); /* extern */
+M2C_UNK releaseSlotBlock(s32, s32);                    /* extern */
+extern M2C_UNK gChunkPoolFree;
 
-void func_800211F0(void *arg0, void *arg1) {
+/* Detaches a handle from the two lists in its slot and moves it to the free list when it was linked in one of them. */ void func_800211F0(void *slot, void *handle) {
     M2C_UNK sp10;
 
-    func_8002D45C(M2C_FIELD(arg1, s32 *, 0x58), M2C_FIELD(arg0, s32 *, 0x10));
-    if ((func_80026518(arg0 + 4, arg1, 1, &sp10) & 0xFF) || (func_80026518(arg0 + 0xC, arg1, 1, &sp10) & 0xFF)) {
-        func_80026140(&D_800BF250, arg1, 1, &sp10);
+    releaseSlotBlock(M2C_FIELD(handle, s32 *, 0x58), M2C_FIELD(slot, s32 *, 0x10));
+    if ((removeFromList(slot + 4, handle, 1, &sp10) & 0xFF) || (removeFromList(slot + 0xC, handle, 1, &sp10) & 0xFF)) {
+        listInsertNode(&gChunkPoolFree, handle, 1, &sp10);
     }
 }

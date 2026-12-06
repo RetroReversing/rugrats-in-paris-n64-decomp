@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_800925F4_code_8006A944 in Rogue Squadron (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80239478 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
@@ -18,16 +18,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 (*D_800855FC)(s32, s32);
+extern s32 (*gRomToRamFn)(s32, s32);
 
-s32 func_80039648(s32 arg0) {
-    s32 temp_v0;
-    s32 var_a1;
+/* Returns addr unchanged when it is already a KSEG0/KSEG1 address; otherwise converts it through gRomToRamFn. */ s32 func_80039648(s32 addr) {
+    s32 segment;
+    s32 result;
 
-    var_a1 = arg0;
-    temp_v0 = var_a1 & 0xFF000000;
-    if ((temp_v0 != 0x80000000) & (temp_v0 != 0xB0000000)) {
-        var_a1 = D_800855FC(var_a1, var_a1);
+    result = addr;
+    segment = result & 0xFF000000;
+    if ((segment != 0x80000000) & (segment != 0xB0000000)) {
+        result = gRomToRamFn(result, result);
     }
-    return var_a1;
+    return result;
 }

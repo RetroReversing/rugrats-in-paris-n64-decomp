@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8005A334;
-extern M2C_UNK func_8000AA88;
+extern M2C_UNK actorHandleLandingOrTrigger;
 
-void func_8000AC20(void *arg0) {
-    f32 temp_fv1;
+/* Advances the actor's 0.1 per-frame timer, mirrors it into the second timer field, and after it passes 1.0 switches the actor to its drop state with a -7.68 vertical speed. */ void func_8000AC20(void *actor) {
+    f32 timer;
 
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0xE0) + 0.1f;
-    M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv1;
-    M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv1;
-    if (M2C_FIELD(arg0, f32 *, 0xE0) > 1.0f) {
-        M2C_FIELD(arg0, M2C_UNK **, 0xA0) = &D_8005A334;
-        M2C_FIELD(arg0, M2C_UNK **, 0x90) = &func_8000AA88;
-        M2C_FIELD(arg0, f32 *, 0x104) = -7.68f;
+    timer = M2C_FIELD(actor, f32 *, 0xE0) + 0.1f;
+    M2C_FIELD(actor, f32 *, 0xE0) = timer;
+    M2C_FIELD(actor, f32 *, 0xE4) = timer;
+    if (M2C_FIELD(actor, f32 *, 0xE0) > 1.0f) {
+        M2C_FIELD(actor, M2C_UNK **, 0xA0) = &D_8005A334;
+        M2C_FIELD(actor, M2C_UNK **, 0x90) = &actorHandleLandingOrTrigger;
+        M2C_FIELD(actor, f32 *, 0x104) = -7.68f;
     }
 }

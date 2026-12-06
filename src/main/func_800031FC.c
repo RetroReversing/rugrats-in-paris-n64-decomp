@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,44 +17,44 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-s32 func_80027C4C(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-extern u16 D_8011F7F6;
+void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+s32 findTaskByMaskedId(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+extern u16 gMenuChoice;
 extern u16 D_8011F7F8;
 extern s8 gSfxVariant;
-extern M2C_UNK func_8000949C;
+extern M2C_UNK runTitleScreen;
 
-void func_800031FC(s32 arg0, s32 arg1) {
+/* Adds delta to the menu counter (gMenuChoice, capped at 999) or, when the low half of mode is set, to D_8011F7F8, and may spawn a title effect first. */
+void func_800031FC(s32 delta, s32 mode) {
     u64 scratch;
-    u16 temp_v0;
+    u16 newValue;
 
-    if (func_80027C4C(0x11C5E1, -1, 0) == 0) {
+    if (findTaskByMaskedId(0x11C5E1, -1, 0) == 0) {
         if ((gSfxVariant != 0x11) & (gSfxVariant != 7)) {
             if ((u32) ((unsigned char)(gSfxVariant - 0x23)) >= 2U) {
-                *M2C_FIELD(func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;
+                *M2C_FIELD(createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;
                 goto block_4;
             }
         } else {
 block_4:
         }
     }
-    if ((arg1 & 0xFFFF) == 0) {
+    if ((mode & 0xFFFF) == 0) {
 {
-u16 *held_D_8011F7F6 = &D_8011F7F6;
-temp_v0 = (*held_D_8011F7F6) + arg0;
-        (*held_D_8011F7F6) = temp_v0;
+u16 *counter = &gMenuChoice;
+newValue = (*counter) + delta;
+        (*counter) = newValue;
 }
-        if ((u32) (temp_v0 & 0xFFFF) >= 0x3E8U) {
+        if ((u32) (newValue & 0xFFFF) >= 0x3E8U) {
 {
-u16 *held_D_8011F7F6 = &D_8011F7F6;
-(*held_D_8011F7F6) = 0x3E7;
+u16 *counter = &gMenuChoice;
+(*counter) = 0x3E7;
 }
         }
     } else {
 {
-u16 *held_D_8011F7F8 = &D_8011F7F8;
-(*held_D_8011F7F8) += arg0;
+u16 *counter = &D_8011F7F8;
+(*counter) += delta;
 }
     }
 }
-

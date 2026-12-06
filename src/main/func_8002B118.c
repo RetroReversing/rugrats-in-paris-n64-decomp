@@ -18,33 +18,34 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80049FCC(void); /* matched callee */
-void func_80050F10(void); /* matched callee */
+void haltAudioForReset(void); /* matched callee */
+void resetRspPc(void); /* matched callee */
 void osViBlack(s32); /* matched callee */
 void osViSetMode(void *); /* matched callee */
 M2C_UNK osStopThread(M2C_UNK *);                    /* extern */
-extern s32 D_80000300;
-extern s32 D_800606E0;
-extern M2C_UNK D_80061760;
-extern M2C_UNK D_800617B0;
-extern M2C_UNK D_80061800;
+extern s32 osTvType;
+extern s32 frameSkipFlag;
+extern M2C_UNK viModeNtsc;
+extern M2C_UNK viModePal;
+extern M2C_UNK viModeMpal;
 extern M2C_UNK D_801194C0;
 
+/* Stops the game thread and blanks the display with the TV-standard video mode before a reset. */
 void func_8002B118(void) {
-    M2C_UNK *var_a0;
+    void *mode;
 
-    func_80049FCC();
-    if (D_80000300 == 1) {
-        var_a0 = &D_80061760;
+    haltAudioForReset();
+    if (osTvType == 1) {
+        mode = &viModeNtsc;
     } else {
-        var_a0 = &D_800617B0;
-        if (D_80000300 == 2) {
-            var_a0 = &D_80061800;
+        mode = &viModePal;
+        if (osTvType == 2) {
+            mode = &viModeMpal;
         }
     }
-    osViSetMode(var_a0);
+    osViSetMode(mode);
     osViBlack(1);
-    D_800606E0 = 1;
+    frameSkipFlag = 1;
     osStopThread(&D_801194C0);
-    func_80050F10();
+    resetRspPc();
 }

@@ -17,27 +17,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8001FDBC(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_80020540(s32); /* matched callee */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+s32 randomSymmetric(s32); /* matched callee */
 extern M2C_UNK D_8005A38C;
 extern f64 D_80063B68;
 
-void func_80004C88(void *arg0, f32 arg1) {
-    f64 temp_fv0;
-    void *temp_v0;
+/* Spawns a short-lived effect at pos with the given scale and a random spin, if the spawn succeeds. */ void func_80004C88(void *pos, f32 scale) {
+    f64 spin;
+    void *effect;
 
-    temp_v0 = func_8001FDBC(0x5488, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 0xA0) = &D_8005A38C;
-        M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) M2C_FIELD(arg0, f32 *, 0);
-        M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(arg0, f32 *, 4);
-        M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(arg0, f32 *, 8);
-        temp_fv0 = (f64) func_80020540(0xA) * D_80063B68;
-        M2C_FIELD(temp_v0, s16 *, 0x12A) = 0xA;
-        M2C_FIELD(temp_v0, f32 *, 0xE4) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0xE0) = arg1;
-        M2C_FIELD(temp_v0, s32 *, 0x10C) = 0x80303030;
-        M2C_FIELD(temp_v0, s8 *, 0x11C) = -0xC;
-        M2C_FIELD(temp_v0, f32 *, 0xEC) = (f32) temp_fv0;
+    effect = spawnEffectObject(0x5488, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
+    if (effect != NULL) {
+        M2C_FIELD(effect, M2C_UNK **, 0xA0) = &D_8005A38C;
+        M2C_FIELD(effect, f32 *, 0xA4) = (f32) M2C_FIELD(pos, f32 *, 0);
+        M2C_FIELD(effect, f32 *, 0xA8) = (f32) M2C_FIELD(pos, f32 *, 4);
+        M2C_FIELD(effect, f32 *, 0xAC) = (f32) M2C_FIELD(pos, f32 *, 8);
+        spin = (f64) randomSymmetric(0xA) * D_80063B68;
+        M2C_FIELD(effect, s16 *, 0x12A) = 0xA;
+        M2C_FIELD(effect, f32 *, 0xE4) = scale;
+        M2C_FIELD(effect, f32 *, 0xE0) = scale;
+        M2C_FIELD(effect, s32 *, 0x10C) = 0x80303030;
+        M2C_FIELD(effect, s8 *, 0x11C) = -0xC;
+        M2C_FIELD(effect, f32 *, 0xEC) = (f32) spin;
     }
 }

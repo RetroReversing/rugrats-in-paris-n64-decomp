@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_8023D76C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to ReleaseSoundEntity in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003D93C in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to releaseSoundEntity in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct SndNode { struct SndNode *next; struct SndNode *prev; s32 h; } SndNode;
 
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
     u8 padFEF[9];
 } EntSnd;
 
-extern EntSnd D_8006AEE4[];
+extern EntSnd gSequencePlayers[];
 
 static inline s32 find_snd(s32 id) {
     u32 i = 0;
@@ -37,66 +37,66 @@ static inline s32 find_snd(s32 id) {
     s32 off = 0;
 
     for (; i < 8; i++, off += sizeof(EntSnd)) {
-        if (*((u8 *)&D_8006AEE4[0].busy + off) == 0 && *(s32 *)((u8 *)&D_8006AEE4[0].id + off) == key) {
+        if (*((u8 *)&gSequencePlayers[0].busy + off) == 0 && *(s32 *)((u8 *)&gSequencePlayers[0].id + off) == key) {
             return i | (id & 0x80000000);
         }
     }
     return -1;
 }
 
-extern SndNode *D_8006AEE0;
-void func_800465F8(s32);
+extern SndNode *gFreeNodeList;
+void stopSoundHandle(s32);
 
-/* Releases a sound entity slot: deactivates it, stops its two playing lists, and moves those lists onto the free list. */ void func_8003D93C(s32 entity_id) {
+/* Releases a sound entity slot: deactivates it, stops its two playing lists, and moves those lists onto the free list. A handle with the high bit set only sets the entry's flag 0x8. */ /* Releases a sound entity slot: deactivates it, stops its two playing lists, and moves those lists onto the free list. */ void func_8003D93C(s32 entId) {
     SndNode *node;
     EntSnd *ent;
-    EntSnd *ent_ptr;
-    SndNode *tail;
+    EntSnd *entFree;
+    SndNode *listTail;
 
-    entity_id = find_snd(entity_id);
-    if (entity_id == -1) {
+    entId = find_snd(entId);
+    if (entId == -1) {
         return;
     }
-    if (entity_id >= 0) {
-        if (D_8006AEE4[entity_id].active != 0 && D_8006AEE4[entity_id].busy == 0) {
-            ent = &D_8006AEE4[entity_id];
-            D_8006AEE4[entity_id].active = 0;
+    if (entId >= 0) {
+        if (gSequencePlayers[entId].active != 0 && gSequencePlayers[entId].busy == 0) {
+            ent = &gSequencePlayers[entId];
+            gSequencePlayers[entId].active = 0;
             for (node = ent->listF78; node != NULL; node = node->next) {
-                func_800465F8(node->h);
+                stopSoundHandle(node->h);
             }
             for (node = ent->listF7C; node != NULL; node = node->next) {
-                func_800465F8(node->h);
+                stopSoundHandle(node->h);
             }
-            ent_ptr = &D_8006AEE4[entity_id];
-            tail = ent_ptr->listF78;
-            if (tail != NULL) {
-                while (tail->next != NULL) {
-                    tail = tail->next;
+            entFree = &gSequencePlayers[entId];
+            listTail = entFree->listF78;
+            if (listTail != NULL) {
+                while (listTail->next != NULL) {
+                    listTail = listTail->next;
                 }
-                if (D_8006AEE0 != NULL) {
-                    tail->next = D_8006AEE0;
-                    D_8006AEE0->prev = tail;
+                if (gFreeNodeList != NULL) {
+                    listTail->next = gFreeNodeList;
+                    gFreeNodeList->prev = listTail;
                 }
-                D_8006AEE0 = ent_ptr->listF78;
-                ent_ptr->listF78 = NULL;
+                gFreeNodeList = entFree->listF78;
+                entFree->listF78 = NULL;
             }
-            tail = ent_ptr->listF7C;
-            if (tail != NULL) {
-                while (tail->next != NULL) {
-                    tail = tail->next;
+            listTail = entFree->listF7C;
+            if (listTail != NULL) {
+                while (listTail->next != NULL) {
+                    listTail = listTail->next;
                 }
-                if (D_8006AEE0 != NULL) {
-                    tail->next = D_8006AEE0;
-                    D_8006AEE0->prev = tail;
+                if (gFreeNodeList != NULL) {
+                    listTail->next = gFreeNodeList;
+                    gFreeNodeList->prev = listTail;
                 }
-                D_8006AEE0 = ent_ptr->listF7C;
-                ent_ptr->listF7C = NULL;
+                gFreeNodeList = entFree->listF7C;
+                entFree->listF7C = NULL;
             }
         }
     } else {
-        entity_id &= 0x7FFFFFFF;
-        if (D_8006AEE4[entity_id].active != 0 && D_8006AEE4[entity_id].busy == 0) {
-            D_8006AEE4[entity_id].flags |= 8;
+        entId &= 0x7FFFFFFF;
+        if (gSequencePlayers[entId].active != 0 && gSequencePlayers[entId].busy == 0) {
+            gSequencePlayers[entId].flags |= 8;
         }
     }
 }

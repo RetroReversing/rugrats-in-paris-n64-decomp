@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015434();                            /* extern */
-extern f32 D_8011BEE4;
+M2C_UNK updateSpriteFall();                            /* extern */
+extern f32 gBackdropDepth;
 
 typedef struct {
     char pad0[0x108];
@@ -30,11 +30,11 @@ typedef struct {
     u16 m158;
 } Rec_func_800166DC_arg0;
 
-void func_800166DC(void *arg0) {
-    func_80015434();
-    (((Rec_func_800166DC_arg0 *) arg0)->m158) = (u16) ((((Rec_func_800166DC_arg0 *) arg0)->m158) | 0x300);
-    if ((((Rec_func_800166DC_arg0 *) arg0)->m120) == D_8011BEE4) {
-        (((Rec_func_800166DC_arg0 *) arg0)->m108) = 0;
+/* Runs the sprite fall step, flags the sprite, and clears its counter once it reaches the backdrop depth. */ void func_800166DC(void *sprite) {
+    updateSpriteFall();
+    (((Rec_func_800166DC_arg0 *) sprite)->m158) = (u16) ((((Rec_func_800166DC_arg0 *) sprite)->m158) | 0x300);
+    if ((((Rec_func_800166DC_arg0 *) sprite)->m120) == gBackdropDepth) {
+        (((Rec_func_800166DC_arg0 *) sprite)->m108) = 0;
     }
 }
 

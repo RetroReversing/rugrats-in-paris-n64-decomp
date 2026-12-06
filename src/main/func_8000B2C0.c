@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021BEC();
+s32 setSpriteLayer();
 
-void func_8000B2C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, f32 *, 0x118) += 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x11C) += 1.0f;
-    func_80021BEC(arg0, (M2C_FIELD(arg0, u16 *, 0x15C) + 1) & 0xFFFF);
+/* Clears the sprite's 0x150 field, nudges its position by 1 on each axis and bumps its layer by one. */ void func_8000B2C0(void *sprite) {
+    M2C_FIELD(sprite, s32 *, 0x150) = 0;
+    M2C_FIELD(sprite, f32 *, 0x118) += 1.0f;
+    M2C_FIELD(sprite, f32 *, 0x11C) += 1.0f;
+    setSpriteLayer(sprite, (M2C_FIELD(sprite, u16 *, 0x15C) + 1) & 0xFFFF);
 }
 

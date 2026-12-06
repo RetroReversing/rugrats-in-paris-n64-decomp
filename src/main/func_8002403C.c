@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80023F6C();                            /* extern */
+M2C_UNK normalizeVec3InPlace();                            /* extern */
 
-void func_8002403C(void) {
-    func_80023F6C();
+/* Forwards to normalizeVec3InPlace; the vec pointer is whatever the caller left in $a0. */ void func_8002403C(void) {
+    normalizeVec3InPlace();
 }

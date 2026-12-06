@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_80060814;
 
-M2C_UNK *func_80039754(void) {
+/* Returns the base address of the audio pitch-ratio table (semitone steps as floats). */ M2C_UNK *func_80039754(void) {
     return &D_80060814;
 }
 

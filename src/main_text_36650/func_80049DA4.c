@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* identical to func_80235A84 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033024 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038FC4();                            /* extern */
-M2C_UNK func_8003900C();                            /* extern */
-M2C_UNK func_8003BE5C(s32, s32, s32);               /* extern */
-extern u8 D_80060E50;
+M2C_UNK workerLockAcquire();                            /* extern */
+M2C_UNK workerLockRelease();                            /* extern */
+M2C_UNK setSlotGroupRamp(s32, s32, s32);               /* extern */
+extern u8 gAudioReady;
 
-void func_80049DA4(s32 arg0, s32 arg1, s32 arg2) {
-    if (D_80060E50 != 0) {
-        func_80038FC4();
-        func_8003BE5C(arg0 & 0xFF, arg1 & 0xFFFF, arg2 & 0xFF);
-        func_8003900C();
+/* Starts a sound-slot volume ramp under the worker lock if audio is ready. */ void func_80049DA4(s32 targetVolume, s32 frameCount, s32 slotGroup) {
+    if (gAudioReady != 0) {
+        workerLockAcquire();
+        setSlotGroupRamp(targetVolume & 0xFF, frameCount & 0xFFFF, slotGroup & 0xFF);
+        workerLockRelease();
     }
 }

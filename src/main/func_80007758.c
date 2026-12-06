@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_8000E370();
-s32 func_80021F90();
-extern s32 func_8000B2C0;
+s32 spawnSpriteList();
+s32 applyToObjectsById();
+extern s32 advanceSpriteLayer;
 
-void func_80007758(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 temp_s0;
-    s32 temp_s1;
+/* Spawns sprite lists for firstSpriteId and the next id, runs advanceSpriteLayer on the first group and onSecondSprite (if given) on the second. */ void func_80007758(s32 spriteList, s32 firstSpriteId, s32 *onSecondSprite) {
+    s32 firstId;
+    s32 secondId;
 
-    temp_s0 = arg1 & 0xFFFF;
-    func_8000E370(arg0, temp_s0);
-    func_80021F90(temp_s0, &func_8000B2C0);
-    temp_s1 = (arg1 + 1) & 0xFFFF;
-    func_8000E370(arg0, temp_s1);
-    if (arg2 != NULL) {
-        func_80021F90(temp_s1, arg2);
+    firstId = firstSpriteId & 0xFFFF;
+    spawnSpriteList(spriteList, firstId);
+    applyToObjectsById(firstId, &advanceSpriteLayer);
+    secondId = (firstSpriteId + 1) & 0xFFFF;
+    spawnSpriteList(spriteList, secondId);
+    if (onSecondSprite != NULL) {
+        applyToObjectsById(secondId, onSecondSprite);
     }
 }
 

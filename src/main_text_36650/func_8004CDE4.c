@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8009D074 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800C2A64 in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */
@@ -12,19 +12,19 @@ extern char D_80067C70[];
 extern char D_800677A8[];
 extern char D_800B6FF8[];
 
-extern s32 D_80061700;
-extern char D_8011FD68[];
-extern char D_80084250[];
+extern s32 gSiAccessLockInited;
+extern char gSiAccessLockQueue[];
+extern char gSiAccessLockMsgBuf[];
 
-void func_8004CDE4(void)
+/* libultra: creates the SI access message queue on first use, then waits until the SI bus is free. */ void func_8004CDE4(void)
 {
-    s32 sp10;
+    s32 msg;
 
-    if (D_80061700 == 0) {
-        D_80061700 = 1;
-        osCreateMesgQueue(D_8011FD68, D_80084250, 1);
-        osSendMesg(D_8011FD68, 0, 0);
+    if (gSiAccessLockInited == 0) {
+        gSiAccessLockInited = 1;
+        osCreateMesgQueue(gSiAccessLockQueue, gSiAccessLockMsgBuf, 1);
+        osSendMesg(gSiAccessLockQueue, 0, 0);
     }
-    osRecvMesg(D_8011FD68, &sp10, 1);
+    osRecvMesg(gSiAccessLockQueue, &msg, 1);
 }
 

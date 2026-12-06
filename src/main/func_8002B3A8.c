@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_b59054884619d3e95e3b.h"
+#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_800190EC in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK D_8011B8F8;
 
-void func_8002B3A8(void) {
+/* Blocks until a message arrives on D_8011B8F8 and discards it. */ void func_8002B3A8(void) {
     M2C_UNK sp10;
 
     osRecvMesg(&D_8011B8F8, &sp10, 1);
