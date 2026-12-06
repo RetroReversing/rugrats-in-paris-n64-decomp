@@ -22,7 +22,7 @@ extern u8 D_8011F817;
 extern s8 D_8011F818;
 extern char D_8011F819[];
 extern s8 D_8011F938;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_80002FB4(void) {
     s32 var_a0;
@@ -42,7 +42,7 @@ void func_80002FB4(void) {
     D_8011F814 = 0;
     D_8011F815 = 0;
     D_8011F816 = 0;
-    D_8011F939 = 0;
+    gSfxVariant = 0;
     D_8011F7E0 = 0;
     D_8011F7E4 = 0;
     D_8011F7EC = 0;

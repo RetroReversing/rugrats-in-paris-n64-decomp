@@ -22,7 +22,7 @@ M2C_UNK func_800075C8(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80007758(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_80021D18(M2C_UNK);                     /* extern */
 M2C_UNK func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 extern M2C_UNK func_8000949C;
 extern M2C_UNK func_8000B1B4;
 
@@ -31,7 +31,7 @@ void func_800077DC(s32 arg0, M2C_UNK arg1) {
     func_80007758(arg1, 0x301, &func_8000B1B4);
     func_800075C8(arg0, 0x64, 8, 0);
     func_80021D18(0x300);
-    if (((D_8011F939 != 0x11) & (D_8011F939 != 7)) && ((u32) ((unsigned char)(D_8011F939 - 0x23)) >= 2U)) {
+    if (((gSfxVariant != 0x11) & (gSfxVariant != 7)) && ((u32) ((unsigned char)(gSfxVariant - 0x23)) >= 2U)) {
         func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0, 0);
     }
 }

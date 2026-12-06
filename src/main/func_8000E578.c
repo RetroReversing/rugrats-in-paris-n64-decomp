@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8000D358(void); /* matched callee */
-M2C_UNK func_8001DC84(M2C_UNK);                     /* extern */
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
 extern M2C_UNK (*D_800BEB18)(s32, s32, s32);
 extern s32 D_800C0144;
 extern s32 D_800C014C;
@@ -66,7 +66,7 @@ s32 func_8000E578(void *arg0, s32 arg1) {
                     var_a0 = 0x1A;
                 }
                 {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
             }
@@ -84,7 +84,7 @@ return 1;
                     var_a0 = 0x17;
                 }
                 {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
             }
@@ -95,7 +95,7 @@ return 1;
                 M2C_FIELD(temp_t0, void (**)(s32), 0x28)(-1);
                 var_a0 = 0x18;
                 {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
             }
@@ -106,7 +106,7 @@ return 1;
                 M2C_FIELD(temp_t0, void (**)(s32), 0x28)(1);
                 var_a0 = 0x19;
                 {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
             }
@@ -117,7 +117,7 @@ return 1;
                 M2C_FIELD(temp_t0, void (**)(s32), 0x28)(-1);
                 var_a0 = 0x18;
                 {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
             }
@@ -127,7 +127,7 @@ return 1;
             M2C_FIELD(temp_t0, void (**)(s32), 0x28)(1);
             var_a0 = 0x19;
             {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
         }
@@ -141,7 +141,7 @@ block_28:
                     temp_v1();
                     var_a0 = 2;
                     {
-func_8001DC84(var_a0);
+playSfx(var_a0);
 return 1;
 }
                 }
@@ -157,7 +157,7 @@ return 0;
             D_8011B8C2 = 1;
             var_a0 = 1;
 
-            func_8001DC84(var_a0);
+            playSfx(var_a0);
             return 1;
         }
         {

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80015044(s32);                         /* extern */
-M2C_UNK func_8001DC84(u8);                          /* extern */
+M2C_UNK playSfx(u8);                          /* extern */
 M2C_UNK func_8001E230();                            /* extern */
 extern s32 D_800C0144;
 extern u8 D_8011F814;
@@ -27,7 +27,7 @@ extern u8 D_8011F814;
 void func_800150E4(s32 arg0) {
     if (D_800C0144 & 0x400) {
         func_8001E230();
-        func_8001DC84(D_8011F814);
+        playSfx(D_8011F814);
         return;
     }
     func_8001E230();

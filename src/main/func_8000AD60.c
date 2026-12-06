@@ -22,7 +22,7 @@ s32 func_80020578();
 void func_800278F8();
 s32 func_8000AC94();
 extern u16 D_8005A688;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_8000AD60(void) {
     u16 *__base_D_8005A688;
@@ -41,10 +41,10 @@ void func_8000AD60(void) {
 
     __base_D_8005A688 = &D_8005A688;
     var_a0 = __base_D_8005A688; do { } while (0);
-    if ((*__base_D_8005A688) != D_8011F939) {
+    if ((*__base_D_8005A688) != gSfxVariant) {
         do {
             var_a0 += 0xC;
-        } while (*(u16 *)var_a0 != D_8011F939);
+        } while (*(u16 *)var_a0 != gSfxVariant);
     }
     temp_s4 = (u16) M2C_FIELD(var_a0, u16 *, 2);
     temp_s6 = M2C_FIELD(var_a0, u16 *, 4);

@@ -37068,7 +37068,17 @@
   "func_80126FA8_raw_slot_05": 2148691880,
   "func_80127188_raw_slot_05": 2148692360,
   "func_801278EC_raw_slot_05": 2148694252,
-  "func_80127944_raw_slot_05": 2148694340
+  "func_80127944_raw_slot_05": 2148694340,
+  "clearTrackUnk14": 2147589316,
+  "applyEntityTracks": 2147589888,
+  "integrateObjMotion": 2147590844,
+  "playSfx": 2147605636,
+  "playSfxVolume": 2147605796,
+  "allocSoundEntity": 2147730448,
+  "gSfxVariant": 2148661561,
+  "updateEntityFrame": 2148672428,
+  "playVariantSfx": 2148679288,
+  "playVariantVoiceSfx": 2148679400
  },
  "tools": {
   "gcc-2.7.2-kmc": {

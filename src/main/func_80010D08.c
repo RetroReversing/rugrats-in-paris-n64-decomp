@@ -67,7 +67,7 @@ extern u8 D_8011F810;
 extern u8 D_8011F811;
 extern u8 D_8011F817;
 extern char D_8011F819[];
-extern u8 D_8011F939;
+extern u8 gSfxVariant;
 extern s8 D_8011F93A;
 
 void func_80010D08(void) {
@@ -147,7 +147,7 @@ return;
             D_8011F811 = D_800BE96D;
             D_8011F817 = D_800BE96E;
             D_8011F7F4 = D_800BE950;
-            D_8011F939 = D_800BEA8D;
+            gSfxVariant = D_800BEA8D;
             D_8011F7F8 = D_800BE952;
             D_8011F7E0 = D_800BE940;
             D_8011F7E4 = D_800BE944;

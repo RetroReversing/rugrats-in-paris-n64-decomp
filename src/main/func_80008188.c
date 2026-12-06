@@ -23,7 +23,7 @@ float func_8004C250(float); /* matched callee */
 M2C_UNK func_800031FC(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80007DCC(M2C_UNK, void *);             /* extern */
 M2C_UNK func_80007F44(M2C_UNK, void *);             /* extern */
-M2C_UNK func_8001DC84(M2C_UNK);                     /* extern */
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK func_8001FE4C(void *);                      /* extern */
 extern s32 D_800BF248;
 
@@ -37,12 +37,12 @@ void func_80008188(void *arg0) {
     M2C_FIELD(temp_s0, f32 *, 0x10) -= M2C_FIELD(temp_s0, f32 *, 0x14) * (f32) D_800BF248;
     M2C_FIELD(temp_s0, f32 *, 0) = temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0) - (M2C_FIELD(temp_s0, f32 *, 8) * (f32) D_800BF248); if (temp_fv0 <= 0.0f) {
         if (M2C_FIELD(temp_s0, u16 *, 0x24) == 0) {
-            func_8001DC84(0xD);
+            playSfx(0xD);
             func_80007F44(0xE, arg0 + 0xA4);
             var_a1 = 0;
           func_800031FC(1, var_a1);
         } else {
-            func_8001DC84(6);
+            playSfx(6);
             func_80007DCC(0xA, arg0 + 0xA4);
             var_a1 = 1;
           func_800031FC(1, var_a1);

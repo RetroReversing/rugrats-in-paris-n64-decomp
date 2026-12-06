@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DC84(s32);                             /* extern */
+s32 playSfx(s32);                             /* extern */
 
 s32 func_800011E8(void *arg0, s32 **arg1) {
     s32 *temp_v0;
@@ -27,7 +27,7 @@ s32 func_800011E8(void *arg0, s32 **arg1) {
     temp_v0 = *arg1;
     temp_s0 = *temp_v0 * 4;
     *arg1 = (s8 *) temp_v0 + 4;
-    *(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x20C)) = func_8001DC84(*(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x208)));
+    *(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x20C)) = playSfx(*(s32 *)(temp_s0 + M2C_FIELD(arg0, s32 *, 0x208)));
     return 0;
 }
 

@@ -23,7 +23,7 @@ M2C_UNK func_8001D8E8(u16);                         /* extern */
 M2C_UNK func_80024C8C(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 void *func_801203F0(s8);                            /* extern */
 extern u16 D_8011F7F4;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 extern void *D_80121430;
 
 typedef struct {
@@ -40,7 +40,7 @@ void func_8001B054(void) {
     M2C_UNK sp14;
     void *temp_v0;
 
-    temp_v0 = func_801203F0(D_8011F939);
+    temp_v0 = func_801203F0(gSfxVariant);
     D_80121430 = temp_v0;
     func_8000B528((((Rec_func_8001B054_temp_v0 *) temp_v0)->m8));
     func_80024C8C((((Rec_func_8001B054_D_80121430 *) D_80121430)->m4), &sp10, &sp14);

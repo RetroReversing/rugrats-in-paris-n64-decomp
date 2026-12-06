@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001DD24(s32, s16);                        /* extern */
+s32 playSfxVolume(s32, s16);                        /* extern */
 f32 vec3f_xy_dist(M2C_UNK, M2C_UNK *);              /* extern */
 extern M2C_UNK D_800BFE60;
 
@@ -32,7 +32,7 @@ s32 func_8000C88C(s32 arg0, M2C_UNK arg1, f32 arg2, f32 arg3) {
     if (!(arg3 < temp_fv0))
     {
         if (temp_fv0 <= arg2) { var_a1 = 0x7F; } else { var_a1 = (s32) (((arg3 - temp_fv0) * 127.0f) / (arg3 - arg2)); }
-        var_v0 = func_8001DD24(arg0, (s16) var_a1);
+        var_v0 = playSfxVolume(arg0, (s16) var_a1);
     }
     return var_v0;
 }

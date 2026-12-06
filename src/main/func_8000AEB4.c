@@ -12,7 +12,7 @@ extern s32 D_800C014C;
 extern s16 D_8011B8DA;
 extern u8 D_8011F35C;
 extern struct { s32 value; } D_8011F7DC;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 extern s8 D_8011F93A;
 extern void func_8000B234(void);
 extern void func_8000B350(void);
@@ -21,7 +21,7 @@ extern void func_8000B360(void);
 void func_8000AEB4(void) {
     D_8011F35C = 0;
     do {
-        u16 prev = D_8011F939;
+        u16 prev = gSfxVariant;
         do {
             func_800278F8(1);
         } while (D_8011F7DC.value & 0x100);
@@ -52,7 +52,7 @@ void func_8000AEB4(void) {
                 i++;
             } while ((D_8011F35C == 0) & (i < 5));
             if (D_8011F35C != 0) break;
-        } while (!(prev != D_8011F939 && D_8011F939 != 0x25));
+        } while (!(prev != gSfxVariant && gSfxVariant != 0x25));
     } while (D_8011F35C == 0);
     D_8011B8DA = -1;
     D_8011F93A = -1;

@@ -28,7 +28,7 @@ extern s32 D_800C0C80;
 extern s16 D_8011B8DA;
 extern u16 D_8011F7F6;
 extern u8 D_8011F818;
-extern u8 D_8011F939;
+extern u8 gSfxVariant;
 extern s8 D_8011F93A;
 extern s32 func_80001F34;
 
@@ -46,15 +46,15 @@ void func_8000BF64(void) {
     s32 temp_v1;
     u8 temp_a0;
 
-    temp_a0 = D_8011F939;
+    temp_a0 = gSfxVariant;
 {
 s8 *held_D_8011F93A = &D_8011F93A;
 temp_v1 = (*held_D_8011F93A);
     (*held_D_8011F93A) = (s8) temp_a0;
 }
-    D_8011F939 = (u8) temp_v1;
+    gSfxVariant = (u8) temp_v1;
     if (temp_v1 == -1) {
-        D_8011F939 = temp_a0;
+        gSfxVariant = temp_a0;
         if (D_8011B8DA >= 0) {
             var_a2 = 0;
             if ((u32) (temp_a0 - 0x14) < 9U) {

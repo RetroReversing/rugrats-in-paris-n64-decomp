@@ -22,7 +22,7 @@ void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* ext
 s32 func_80027C4C(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 extern u16 D_8011F7F6;
 extern u16 D_8011F7F8;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 extern M2C_UNK func_8000949C;
 
 void func_800031FC(s32 arg0, s32 arg1) {
@@ -30,8 +30,8 @@ void func_800031FC(s32 arg0, s32 arg1) {
     u16 temp_v0;
 
     if (func_80027C4C(0x11C5E1, -1, 0) == 0) {
-        if ((D_8011F939 != 0x11) & (D_8011F939 != 7)) {
-            if ((u32) ((unsigned char)(D_8011F939 - 0x23)) >= 2U) {
+        if ((gSfxVariant != 0x11) & (gSfxVariant != 7)) {
+            if ((u32) ((unsigned char)(gSfxVariant - 0x23)) >= 2U) {
                 *M2C_FIELD(func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;
                 goto block_4;
             }

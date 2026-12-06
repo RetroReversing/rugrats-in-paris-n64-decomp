@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000D3D8(M2C_UNK *);                   /* extern */
-M2C_UNK func_8001DC84(M2C_UNK, u16 *);              /* extern */
+M2C_UNK playSfx(M2C_UNK, u16 *);              /* extern */
 extern M2C_UNK D_8005C3F8;
 extern void *D_80117818;
 extern s32 D_8011BE78;
@@ -41,13 +41,13 @@ void func_80010498(void) {
           s32 var_v0_1;
             var_a1 = &D_8011F7F8;
             *var_a1 = *var_a1 - D_8011BE78;
-          func_8001DC84(var_a0, var_a1);
+          playSfx(var_a0, var_a1);
         } else {
             __base_D_8011F7F6 = &D_8011F7F6;
             var_a1 = __base_D_8011F7F6;
             do { var_a0 = 0xC2; } while (0);
             *var_a1 = (*__base_D_8011F7F6) - D_8011BE78;
-          func_8001DC84(var_a0, var_a1);
+          playSfx(var_a0, var_a1);
         }
         
         func_8000D3D8(&D_8005C3F8);

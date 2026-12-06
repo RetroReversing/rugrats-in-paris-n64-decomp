@@ -21,14 +21,14 @@ extern f32 m2c_fbits;
 M2C_UNK func_80006C64(s32, s32, f32, M2C_UNK, s32); /* extern */
 M2C_UNK func_80006EB4(void *, M2C_UNK);             /* extern */
 M2C_UNK func_8001FE4C(void *);                      /* extern */
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_80007130(void *arg0) {
     M2C_UNK var_a1;
 
     func_80006C64(arg0 + 0xA4, M2C_FIELD(arg0, s32 *, 0x94) + 0x40, 51.2f, 3, M2C_FIELD(arg0, s32 *, 0x10C) & 0xFFFFFF);
     if (M2C_FIELD(arg0, f32 *, 0xF8) < 25.6f) {
-        if (D_8011F939 == 0x11) {
+        if (gSfxVariant == 0x11) {
             var_a1 = 0xA;
           func_80006EB4(arg0, var_a1);
         } else {

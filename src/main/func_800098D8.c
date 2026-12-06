@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 void *func_80021F10(s32, s32, f32, f32, s32);
-void func_8001DD24(s32, s32);
+void playSfxVolume(s32, s32);
 void func_80021C0C(void *);
 void func_80021F90(u16, void *);
 void func_800278F8(s32);
@@ -16,7 +16,7 @@ void func_800098D8(void) {
     u32 i;
 
     func_800278F8(0xA);
-    func_8001DD24(7, 0x5A);
+    playSfxVolume(7, 0x5A);
     s2 = *(u32 **)(D_80117824 + 0x24);
     p = func_80021F10(0xFFFE, 0x1E000127, 100.0f, 100.0f, 5);
     *(u16 *)(p + 0x15C) = 0x44C;

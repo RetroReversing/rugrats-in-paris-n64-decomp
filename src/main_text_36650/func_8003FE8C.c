@@ -7,7 +7,7 @@ extern s16 D_80072EC0;
 extern char *D_80072EC4[];
 void func_80038FC4(void);
 void func_8003900C(void);
-s32 func_8003C410();
+s32 allocSoundEntity();
 /* Finds the scene group with groupId on the stack, locates the entry matching entryId and starts its sound entity (taking the worker lock unless skipLock). Returns -1 if not found. */ s32 func_8003FE8C(u16 groupId, u16 entryId, s32 param2, s32 param3, u8 skipLock)
 {
   s32 groupIndex;
@@ -37,7 +37,7 @@ s32 func_8003C410();
           {
             if (curEntryId == entryId)
             {
-if (skipLock) { result = func_8003C410(a, b, entry, param2, param3); } else { func_80038FC4(); result = func_8003C410(a, b, entry, param2, param3); func_8003900C(); } return result;
+if (skipLock) { result = allocSoundEntity(a, b, entry, param2, param3); } else { func_80038FC4(); result = allocSoundEntity(a, b, entry, param2, param3); func_8003900C(); } return result;
             }
             entry += 0x84;
             curEntryId = *((u16 *) entry);

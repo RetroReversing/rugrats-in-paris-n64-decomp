@@ -24,7 +24,7 @@ extern M2C_UNK D_8005B994;
 extern M2C_UNK D_8005BA7C;
 extern void *D_80117818;
 extern u16 D_8011F7F4;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_80012330(void) {
     void *temp_s0;
@@ -33,7 +33,7 @@ void func_80012330(void) {
         func_8001DB94(0xA);
     }
     temp_s0 = D_80117818;
-    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x18) + 7, *(&D_8005B994 + D_8011F939));
+    func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x18) + 7, *(&D_8005B994 + gSfxVariant));
     func_8000D8D8(M2C_FIELD(temp_s0, s32 *, 0x30) + 8, *(&D_8005BA7C + D_8011F7F4));
 }
 

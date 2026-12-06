@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001DB94(M2C_UNK);                     /* extern */
-M2C_UNK func_8001DC84(M2C_UNK);                     /* extern */
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK func_80021F90(M2C_UNK, M2C_UNK *);          /* extern */
 extern void *D_800BEC1C;
 extern s32 D_800C014C;
@@ -62,7 +62,7 @@ void func_800120FC(void) {
             (((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF);
         }
         if (D_800C014C & 0x401) {
-            func_8001DC84(2);
+            playSfx(2);
             func_80021F90(0x101, &func_8000B360);
             (((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) = (u16) ((((Rec_func_800120FC_D_800BEC1C *) D_800BEC1C)->m158) & 0xFFDF);
             M2C_FIELD(((D_8011781C * 0x18) + D_80117818), M2C_UNK (**)(s32), 0x28)(D_8011781C);

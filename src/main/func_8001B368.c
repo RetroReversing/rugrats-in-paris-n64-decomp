@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK D_8005D900;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_8001B368(void) {
     M2C_UNK *var_v1;
 
     var_v1 = &D_8005D900;
     while (1) {
-        if (M2C_FIELD(var_v1, s32 *, 0) != D_8011F939) {
+        if (M2C_FIELD(var_v1, s32 *, 0) != gSfxVariant) {
             var_v1 += 2;
         } else {
             break;
         }
     }
-    M2C_FIELD(var_v1, M2C_UNK (**)(s8), 4)(D_8011F939);
+    M2C_FIELD(var_v1, M2C_UNK (**)(s8), 4)(gSfxVariant);
 }
 

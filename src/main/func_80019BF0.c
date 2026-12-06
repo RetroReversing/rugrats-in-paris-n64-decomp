@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80019CC4(s32); /* matched callee */
+void clearTrackUnk14(s32); /* matched callee */
 typedef struct {
     char pad0[0x178];
     s32 m178;
@@ -37,6 +37,6 @@ void func_80019BF0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     } else {
         (((Rec_func_80019BF0_arg0 *) arg0)->m190) = (1.0f);
     }
-    func_80019CC4((s32) arg0);
+    clearTrackUnk14((s32) arg0);
 }
 

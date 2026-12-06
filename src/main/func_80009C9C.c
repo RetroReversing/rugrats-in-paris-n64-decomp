@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 func_800031FC();
 s32 func_80004420(void *, f32, f32, f32, f32 *, f32, f32, f32); /* extern */
 s32 func_80007F44();
-s32 func_8001DC84();
+s32 playSfx();
 s32 func_8001DDF0();
 s32 func_8001FE4C();
 extern void *D_8009E928;
@@ -79,7 +79,7 @@ void func_80009C9C(void *arg0) {
     if (temp_s2 != NULL) {
         temp_s3 = arg0 + 0xA4;
         if (func_80004420(temp_s2, 192.0f, 51.2f, 51.2f, temp_s3, 76.8f, 25.6f, 25.6f) & 0xFF) {
-            func_8001DC84(0x1B);
+            playSfx(0x1B);
             func_8001DDF0(D_8011F7F4, 0xE);
             func_800031FC(1, 0);
             sp20[0] = M2C_FIELD(temp_s2, f32 *, 0x68);

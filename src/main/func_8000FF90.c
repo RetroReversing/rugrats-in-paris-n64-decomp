@@ -24,7 +24,7 @@ extern u8 D_801176D8;
 extern Menu *D_80117818;
 extern s32 D_8011781C;
 extern struct { s32 flags; } D_8011F7DC;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 extern u8 D_8011FD45;
 extern void func_8000EA50(void);
 
@@ -34,8 +34,8 @@ s32 func_8000FF90(void) {
 
     switch (D_801176D8) {
         case 0:
-            if (D_8011F939 == 0 || D_8011F939 == 1 || D_8011F939 == 2 || D_8011F939 == 3 ||
-                D_8011F939 == 4 || D_8011F939 == 0x25 || D_8011F939 == 5 || D_8011F939 == 6) {
+            if (gSfxVariant == 0 || gSfxVariant == 1 || gSfxVariant == 2 || gSfxVariant == 3 ||
+                gSfxVariant == 4 || gSfxVariant == 0x25 || gSfxVariant == 5 || gSfxVariant == 6) {
                 D_80117818 = &D_8005AF9C;
                 func_80021D18(0x3100);
             } else {

@@ -11,14 +11,14 @@ extern s32 D_800C0164;
 extern s32 D_800C0188;
 extern s32 D_800C01AC;
 extern u8 D_8011F818;
-extern s8 D_8011F939;
+extern s8 gSfxVariant;
 
 void func_800151E0(void) {
     if (D_800C0144 & 0x400) {
         switch (D_8011F818) {
             case 1:
                 if (D_800C0140 & 0x100000) {
-                    D_8011F939 = 0x39;
+                    gSfxVariant = 0x39;
                 }
                 func_80010578();
                 break;

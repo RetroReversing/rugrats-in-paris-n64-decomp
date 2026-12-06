@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001DC84(M2C_UNK);                     /* extern */
+M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK func_8001FE4C(void *);                      /* extern */
 void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 extern M2C_UNK func_8000416C;
@@ -45,7 +45,7 @@ void func_800033C0(void *arg0) {
     {
       if (M2C_FIELD(temp_a0, u16 *, 0xC) == 1)
       {
-        func_8001DC84(0x5C);
+        playSfx(0x5C);
         temp_v1 = M2C_FIELD(func_800277D0(&func_8000416C, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
         M2C_FIELD(temp_v1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0xA4);
         M2C_FIELD(temp_v1, f32 *, 4) = -25.6f;
