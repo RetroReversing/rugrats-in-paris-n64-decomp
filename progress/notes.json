@@ -2092,14 +2092,6 @@
   "score_after": 420
  },
  {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795962163.536275,
-  "score_before": 681,
-  "score_after": 530
- },
- {
   "function": "initSlotFlags",
   "text": "Profile probe: this saved C scores 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -3114,14 +3106,6 @@
   "created_at": 1795965434.857404,
   "score_before": 435,
   "score_after": 320
- },
- {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795965437.55042,
-  "score_before": 520,
-  "score_after": 430
  },
  {
   "function": "readIndexedCursorInverse",
@@ -6234,14 +6218,6 @@
   "created_at": 1795991079.8652952,
   "score_before": 260,
   "score_after": 100
- },
- {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795991088.9754581,
-  "score_before": 520,
-  "score_after": 430
  },
  {
   "function": "initSlotFlags",
@@ -9472,5 +9448,29 @@
   "created_at": 1796480407.24701,
   "score_before": 1336,
   "score_after": 245
+ },
+ {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795962163.536275,
+  "score_before": 681,
+  "score_after": 530
+ },
+ {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795965437.55042,
+  "score_before": 520,
+  "score_after": 430
+ },
+ {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991088.9754581,
+  "score_before": 520,
+  "score_after": 430
  }
 ]

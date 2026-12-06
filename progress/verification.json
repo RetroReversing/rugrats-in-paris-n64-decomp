@@ -104069,6 +104069,94 @@
    "vram": 2147652704,
    "unit": "local_source_1129576399715",
    "mode": "rom"
+  },
+  "isPakPlugged": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796583070.535459,
+   "attempt_id": 1129576434499,
+   "source_sha256": "036a053e6f00e87b39ed46be0ad40724475f1ec5640dd084c2700f38d1109bc2",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 731,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576399700",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "5a2c055f02bed69d683f75e3ecdbd3bd42fdc60d6b762572150c104f4a665396",
+   "relocations_sha256": "9badc3aef898eacd93a1f0ed9c45c69168814aa19b486700518c9fc6b09765cf",
+   "vram": 2147649916,
+   "unit": "local_source_1129576399700",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -105530,7 +105618,8 @@
   "155b47d29ae4a3a03ed165a838f636ca4034c4f117bbddca7da5182f4511b5bc": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nM2C_UNK freeSprite(s32);\nM2C_UNK freeObjectsById(M2C_UNK);\nM2C_UNK forEachSprite(M2C_UNK *);\nvoid *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);\ns32 findTaskByMaskedId(M2C_UNK, M2C_UNK, M2C_UNK);\nextern s32 gMenuCursor;\nextern s8 gTitleRestart;\nextern M2C_UNK runTitleScreen;\nextern M2C_UNK setSpriteLayerOffsetDown;\ntypedef struct { s32 a; s32 b; s32 c; } S_AM; extern S_AM *gActiveMenu;\ntypedef struct { s8 v; } S_SFX; extern S_SFX gSfxVariant;\nextern s8 D_8011FD45;\nextern s8 gMenuState;\ntypedef struct { s32 v; } S_BH; extern S_BH gButtonsHeld;\ntypedef struct { s32 v; } S_BP; extern S_BP gButtonsPressed;\n\nvoid func_8000EAA0(void) {\n    freeSprite(gMenuCursor);\n    freeObjectsById(0xFE02);\n    forEachSprite(&setSpriteLayerOffsetDown);\n    gActiveMenu->c = 0;\n    D_8011FD45 = 0;\n    gMenuState = 2;\n    gButtonsHeld.v = 0;\n    gButtonsPressed.v = 0;\n    if (((gSfxVariant.v != 0x11) & (gSfxVariant.v != 7)) && ((u32) ((unsigned char)(gSfxVariant.v - 0x23)) >= 2U)) {\n        if (findTaskByMaskedId(0x11C5E1, -1, 0) == 0) {\n            *M2C_FIELD(createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;\n            return;\n        }\n        gTitleRestart = 1;\n    }\n}\n",
   "e678e8a1440c8bde3390e0fb782f4467815dafabb2366cd526cbe85d3e6f59ed": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *gScriptNodeList;\n\nstatic inline int repair_nonzero(int value) { return value != 0; }\nvoid func_80020210(void) {\n    u8 __repair_frame[8];\n    s32 var_a3;\n    s32 var_t2;\n    s32 var_t3;\n    s32 var_t4;\n    u16 temp_v1;\n    u8 *var_a2;\n    u8 *var_t0;\n    u8 temp_a0;\n    s32 temp_a1;\n    u8 temp_v0;\n    u8 var_a0;\n    s32 mask;\n    void *var_t1;\n\n    var_t1 = gScriptNodeList;\n    if (var_t1 != NULL) {\n        do {\n            temp_v1 = M2C_FIELD(var_t1, u16 *, 0x124);\n            if (temp_v1 & 0x40) {\n                var_t4 = 1;\n                if (temp_v1 & 0x80) {\n                    var_t4 = 4;\n                }\n      do { var_t2 = 0; } while (0);\n                if (var_t4 != 0) {\n      var_t3 = 0x10C;\n                    do {\n                        var_a2 = var_t1 + var_t3;\n                        var_t0 = var_t1 + 0x11C;\n                        var_a3 = 0;\nfor (;;)\n{\n                        var_a0 = *var_a2;\n                        temp_a0 = var_a0;\n                        temp_v0 = *var_t0;\n                        temp_a1 = temp_v0 + temp_a0;\n                        var_a0 = temp_a1;\n                        if ((s8) temp_v0 < 0) {\n                            mask = -((u32) (temp_a0 & 0xFF) >= (u32) (var_a0 & 0xFF)); var_a0 = temp_a1 & mask;\n                        } else if ((u32) (temp_a0 & 0xFF) > (u32) (var_a0 & 0xFF)) {\n                            var_a0 = 0xFF;\n                        }\n                        *var_a2 = var_a0;\n                        var_a2 += 1;\n                        var_t0 += 1;\n                        var_a3 += 1;\n                        if (var_a3 < 4) {\n                            continue;\n                        }\nbreak;\n}\n                        var_t2 += 1;\n                        var_t3 += 4;\n                    } while (var_t2 < var_t4);\n                }\n                M2C_FIELD(var_t1, u16 *, 0x124) = (u16) (M2C_FIELD(var_t1, u16 *, 0x124) | 0x300);\n            }\n            var_t1 = M2C_FIELD(var_t1, M2C_UNK **, 0);\n        } while (var_t1 != NULL);\n    }\n}\n",
   "fad8ab2f697a4e37bf0e608065d63e43147edfb824da00c0aebd556d56eb6523": "typedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n} Vec3;\n\nvoid transformAabbCorners(void *, u8);\nvoid collectOverlapSlots(void *, s32);\nvoid copyOrBuildMtx(s32, void *, void *);\nvoid transformBoxAabb(void *, s32, void *, void *);\nvoid segmentHitsEntity(void *, s32 *, void *, void *, f32 *);\n\ns32 func_8011E494(void *arg0, f32 arg1) {\n    s32 spA8;\n    Vec3 sp18;\n    Vec3 sp28;\n    f32 sp38[3];\n    Vec3 sp48[8];\n    s32 ret;\n\n    if (*(s32 *)((s8 *)arg0 + 0x28) != 0) {\n        ret = 0;\n    } else {\n        *(s32 *)((s8 *)arg0 + 0x1B0) = 0;\n        *(f32 *)((s8 *)arg0 + 0x1A8) = 25.6f;\n        *(f32 *)((s8 *)arg0 + 0x1AC) = 25.6f;\n        *(f32 *)((s8 *)arg0 + 0x1B4) = -25.6f;\n        *(f32 *)((s8 *)arg0 + 0x1B8) = -25.6f;\n        *(f32 *)((s8 *)arg0 + 0x1BC) = *(f32 *)((s8 *)arg0 + 0x70) - arg1;\n        copyOrBuildMtx(0, (s8 *)arg0 + 0x68, (void *)(*(s32 *)((s8 *)arg0 + 4) + 0x14));\n        transformBoxAabb((s8 *)arg0 + 0x1A8, *(s32 *)((s8 *)arg0 + 4) + 0x14, (s8 *)arg0 + 0x1C0, sp48);\n        transformAabbCorners(arg0, 0U);\n        collectOverlapSlots(arg0, 0);\n        spA8 = 0;\n        segmentHitsEntity(arg0, &spA8, &sp28, &sp18, sp38);\n        if (spA8 == 0) {\n            return 0;\n        }\n        *(s32 *)((s8 *)arg0 + 0x28) = 1;\n        *(f32 *)((s8 *)arg0 + 0x68) += sp38[0];\n        *(f32 *)((s8 *)arg0 + 0x6C) += sp38[1];\n        *(f32 *)((s8 *)arg0 + 0x70) += sp38[2];\n        ret = 1;\n    }\n    return ret;\n}\n",
-  "9488b415773a0a5e75dbd52bfe12f0a7f042380fcccb2d58d56d259db120f7a3": "void addResourceRequest(void *, s32, s32);\ns32 rebaseTableOffsets(s32, s32);\ns32 parseDecimalInt(void *);\nextern u8 assetSubTableHead[];\n\ns32 func_80029460(s32 arg0, void *arg1, s32 *arg2) {\n    s32 hdr;\n    s32 base;\n    s32 v;\n    s32 tmp;\n    u32 i;\n    if (*((u8 *)arg1 + 8) != 0) {\n        addResourceRequest(assetSubTableHead, parseDecimalInt((u8 *)arg1 + 8), arg0);\n    }\n    i = 0;\n    (void)&tmp;\n    hdr = arg0;\n    base = arg0;\n    if (*(s32 *)arg0 != 0) {\n        do {\n            v = base + *(s32 *)(arg0 + i * 4 + 4);\n            *(s32 *)(arg0 + i * 4 + 4) = v;\n            rebaseTableOffsets(base, v);\n            i += 1;\n        } while (i < *(u32 *)hdr);\n    }\n    *(u16 *)((u8 *)arg1 + 2) &= 0xFFFE;\n    *arg2 = arg0;\n    return 1;\n}\n"
+  "9488b415773a0a5e75dbd52bfe12f0a7f042380fcccb2d58d56d259db120f7a3": "void addResourceRequest(void *, s32, s32);\ns32 rebaseTableOffsets(s32, s32);\ns32 parseDecimalInt(void *);\nextern u8 assetSubTableHead[];\n\ns32 func_80029460(s32 arg0, void *arg1, s32 *arg2) {\n    s32 hdr;\n    s32 base;\n    s32 v;\n    s32 tmp;\n    u32 i;\n    if (*((u8 *)arg1 + 8) != 0) {\n        addResourceRequest(assetSubTableHead, parseDecimalInt((u8 *)arg1 + 8), arg0);\n    }\n    i = 0;\n    (void)&tmp;\n    hdr = arg0;\n    base = arg0;\n    if (*(s32 *)arg0 != 0) {\n        do {\n            v = base + *(s32 *)(arg0 + i * 4 + 4);\n            *(s32 *)(arg0 + i * 4 + 4) = v;\n            rebaseTableOffsets(base, v);\n            i += 1;\n        } while (i < *(u32 *)hdr);\n    }\n    *(u16 *)((u8 *)arg1 + 2) &= 0xFFFE;\n    *arg2 = arg0;\n    return 1;\n}\n",
+  "036a053e6f00e87b39ed46be0ad40724475f1ec5640dd084c2700f38d1109bc2": "s32 osPfsIsPlug(void *, u8 *);\nextern u32 gPadMesgQueue;\ns32 isPakPlugged(void) {\n    u8 sp10;\n    if (osPfsIsPlug(&gPadMesgQueue, &sp10) == 0) {\n        if (sp10 & 1) return 1;\n    }\n    return 0;\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
