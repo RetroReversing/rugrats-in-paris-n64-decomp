@@ -8676,14 +8676,6 @@
   "score_after": 295
  },
  {
-  "function": "func_8012B1F4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 5187 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796480418.7032268,
-  "score_before": 5187,
-  "score_after": 1640
- },
- {
   "function": "spawnDebrisPiece",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -9098,14 +9090,6 @@
   "created_at": 1796481397.758629,
   "score_before": 1163,
   "score_after": 1012
- },
- {
-  "function": "func_8012B1F4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796482152.361193,
-  "score_before": 4117,
-  "score_after": 1640
  },
  {
   "function": "spawnDebrisPiece",
@@ -9562,5 +9546,21 @@
   "created_at": 1796585739.6475039,
   "score_before": 1441,
   "score_after": 1441
+ },
+ {
+  "function": "func_8012B1F4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 5187 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796480418.7032268,
+  "score_before": 5187,
+  "score_after": 1640
+ },
+ {
+  "function": "func_8012B1F4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796482152.361193,
+  "score_before": 4117,
+  "score_after": 1640
  }
 ]
