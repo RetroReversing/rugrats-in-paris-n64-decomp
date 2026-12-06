@@ -40,6 +40,7 @@ void func_801223C0(void *arg0, void *arg1, void *arg2) {
     s32 temp_v1_2;
     s32 var_v0;
     void *temp_s0;
+    void *pl;
 
     if (M2C_FIELD(arg1, s32 *, 0x14) == 2) {
         spawnDustBurst(arg0 + 0x68, M2C_FIELD(arg0, f32 *, 0x78), 0xA);
@@ -59,23 +60,24 @@ void func_801223C0(void *arg0, void *arg1, void *arg2) {
             func_80122838(arg0, arg1);
         } else if (temp_v1 == 3) {
             M2C_FIELD(arg1, s32 *, 0x14) = 1;
-            temp_fv1 = M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0x70);
+            pl = M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC);
+            temp_fv1 = M2C_FIELD(pl, f32 *, 0x70);
             if (temp_fv1 < M2C_FIELD(arg0, f32 *, 0x70)) {
-                temp_fv1_2 = M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0x68);
+                temp_fv1_2 = M2C_FIELD(pl, f32 *, 0x68);
                 if (temp_fv1_2 >= 0.0f) {
-                    var_fv0 = temp_fv1_2 + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA0) + 76.8f;
+                    var_fv0 = temp_fv1_2 + M2C_FIELD(pl, f32 *, 0xA0) + 76.8f;
                 } else {
-                    var_fv0 = (temp_fv1_2 + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA0)) - 76.8f;
+                    var_fv0 = (temp_fv1_2 + M2C_FIELD(pl, f32 *, 0xA0)) - 76.8f;
                 }
                 M2C_FIELD(arg1, f32 *, 0x2C) = var_fv0;
-                M2C_FIELD(arg1, f32 *, 0x34) = (f32) (M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0x70) + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA8));
+                M2C_FIELD(arg1, f32 *, 0x34) = (f32) (M2C_FIELD(pl, f32 *, 0x70) + M2C_FIELD(pl, f32 *, 0xA8));
             } else {
-                M2C_FIELD(arg1, f32 *, 0x34) = (f32) ((temp_fv1 + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA8)) - 384.0f);
-                temp_fv1_3 = M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0x68);
+                M2C_FIELD(arg1, f32 *, 0x34) = (f32) ((temp_fv1 + M2C_FIELD(pl, f32 *, 0xA8)) - 384.0f);
+                temp_fv1_3 = M2C_FIELD(pl, f32 *, 0x68);
                 if (temp_fv1_3 >= 0.0f) {
-                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) ((temp_fv1_3 + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA0)) - 256.0f);
+                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) ((temp_fv1_3 + M2C_FIELD(pl, f32 *, 0xA0)) - 256.0f);
                 } else {
-                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) (temp_fv1_3 + M2C_FIELD(M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC), f32 *, 0xA0) + 256.0f);
+                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) (temp_fv1_3 + M2C_FIELD(pl, f32 *, 0xA0) + 256.0f);
                 }
             }
         } else if (temp_v1 == 5) {
@@ -149,11 +151,11 @@ block_45:
                     var_fv1 = 0.1f;
                 }
             }
-            if (!(temp_fs0 > 0.0f)) {
+            if (temp_fs0 > 0.0f) {
+                M2C_FIELD(arg2, f32 *, 0x14) = (f32) -var_fv1;
+            } else {
                 M2C_FIELD(arg2, f32 *, 0x14) = var_fv1;
-                return;
             }
-            M2C_FIELD(arg2, f32 *, 0x14) = (f32) -var_fv1;
             return;
         }
         if (temp_v1_2 == 1) {

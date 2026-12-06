@@ -106512,6 +106512,94 @@
    "vram": 2148670208,
    "unit": "local_source_1129576400522",
    "mode": "rom"
+  },
+  "func_801223C0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796587271.884613,
+   "attempt_id": 1129576434648,
+   "source_sha256": "cdd3d6957a566fa757c09133ee2bbc8dc54100b0f84fa411aef00942d582d836",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 757,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400532",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "eac00d3d7643b03d91c0177c611dc92541bc06c560c8083fe99a8291cc9feab9",
+   "relocations_sha256": "2ccb8bb58915269f33eb81e984fa79ffeb1ff757253891c2b0bba053fc007ee2",
+   "vram": 2148672448,
+   "unit": "local_source_1129576400532",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -108001,7 +108089,8 @@
   "ab6c77b59a8a36b307c87cdb5efe6f77190355790a16b8d1e8e85fea2ea04d8a": "f64 mathAtan(f64);\nf64 libmMathError(s32, char *, f64, f64, f64);\n\nf64 func_800536D0(f64 y, f64 x) {\n    f64 v;\n\n    if ((x == 0.0) & (y == 0.0)) {\n        return libmMathError(1, \"atan2\", x, y, 0.0);\n    }\n    if (x == 0.0) {\n        return (y > 0.0) ? 1.5707963267948966 : -1.5707963267948966;\n    }\n    v = mathAtan(y / x);\n    if (x > 0.0) {\n        return v;\n    }\n    if (y == 0.0) {\n        return 3.141592653589793;\n    }\n    if (y > 0.0) {\n        return v + 3.141592653589793;\n    }\n    return v - 3.141592653589793;\n}\n",
   "624441115ceb7bf45da44200b4087c791a4fee17ba40bd8d9044e6ceb0b2cad0": "f32 getItemHeight(void *, f32 *);\n\nf32 func_8000D940(s32 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {\n    f32 sp10;\n    f32 temp_fs2;\n    f32 var_fs0;\n    f32 var_fs1;\n    u32 var_s0;\n    void *temp_a0;\n    void *temp_v1;\n    s32 flags;\n\n    temp_v1 = (void *)(((arg1 + (arg3 * arg2)) * 4) + arg0);\n    flags = *(s32 *)((s8 *)temp_v1 + 4);\n    do {\n        var_fs1 = 0.0f;\n        var_fs0 = 0.0f;\n    } while (0);\n    if (!(flags & 0x20)) {\n        return (f32) *(s32 *)((s8 *)temp_v1 + 0xC);\n    }\n    temp_fs2 = (f32) *(s32 *)((s8 *)((arg1 * 4) + arg0) + 0xC);\n    for (var_s0 = 0; var_s0 < arg4; var_s0++) {\n        if (var_s0 == arg3) {\n            var_fs1 = var_fs0;\n        }\n        temp_a0 = (void *)(((arg1 * 4) + arg0) + ((var_s0 * arg2) * 4));\n        if (*(s32 *)((s8 *)temp_a0 + 4) & 0x20) {\n            var_fs0 += getItemHeight(temp_a0, &sp10);\n            var_fs0 += sp10;\n        }\n    }\n    var_fs0 -= sp10;\n    return (temp_fs2 - (var_fs0 / 2.0f)) + var_fs1;\n}\n",
   "92aa9659ea23ade5a6c7d7bef86345b30a29a7bc8ae13aebd96d948dd561cbc0": "double libmMathError(int, char *, double, double, double);\n\ndouble sqrt( double x ) {\n    DoubleBits root;\n    DoubleBits m;\n    FloatBits  mf;\n    FloatBits  est;\n    float      y;\n    int        e;\n    int        rootExp;\n    u32        expBits;\n    int        i;\n\n    m.d = x;\n    root.d = x;\n    if ( (int)root.w.hi < 0 ) {\n        return libmMathError( 1 , \"sqrt\", x, 0.0, 0.0 );\n    }\n    e = ( root.w.hi >> 20 ) & 0x7FF;\n    if ( e == 0 ) {\n        return 0.0;\n    }\n    e -= 0x3FF ;\n    root.w.hi = ( root.w.hi & 0x800FFFFF  ) | 0x3FD00000;\n    y = root.d;\n    est.f = y;\n    est.w = ( est.w & 0xC07FFFFF  ) | 0x3D000000;\n    if ( e & 1 ) {\n        e--;\n        rootExp = e >> 1;\n        est.f = y + est.f + 0.4375;\n        m.w.hi = ( m.w.hi & 0x800FFFFF  ) | 0x3FE00000;\n    } else {\n        rootExp = e >> 1;\n        est.f = y - est.f + 0.28125;\n        m.w.hi = ( m.w.hi & 0x800FFFFF  ) | 0x3FD00000;\n    }\n    mf.f = m.d;\n    est.f = est.f + mf.f / est.f;\n    expBits = est.w & 0x3F800000 ;\n    est.w = ( est.w & 0xC07FFFFF  ) | ( ( expBits - 0x00800000  ) & 0x3F800000  );\n    root.d = est.f;\n    for ( i = 0; i < 2; i++ ) {\n        root.d = root.d + m.d / root.d;\n        expBits = root.w.hi & 0x7FF00000 ;\n        root.w.hi = ( root.w.hi & 0x800FFFFF  ) | ( ( expBits - 0x00100000  ) & 0x7FF00000  );\n    }\n    root.w.hi = ( root.w.hi & 0x800FFFFF  ) | ( ( ( rootExp + 0x3FF  ) & 0x7FF ) << 20 );\n    return root.d;\n}\n",
-  "8d7758658a0da6a34d2314591a89dca639b3b37fb61be9c600b001a44de4b253": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK gResourceRequestList;\n\nvoid startSfxCueFromTable(s32, u16, u16);\nvoid playSfxTableCue(s32, s32, s32);\nvoid startCharBlink(s32, s32, s32);\nvoid startSfxCueDiscard(s32);\nvoid loadSfxBank(s32);\nvoid *getChainLinkValue(void *, s32);\ns32 startSfxCueAlt(s32, s32 *, s32 *);\nM2C_UNK buildRenderDisplayList(void *, s32, s32);\n\nvoid func_80121B00(s32 arg0) {\n    s32 sp10;\n    s32 sp14;\n    void *ptr;\n\n    if (arg0 == 6) {\n        startSfxCueDiscard(0x73);\n        startSfxCueDiscard(0x75);\n        startSfxCueAlt(0x72, &sp10, &sp14);\n        startSfxCueAlt(0x74, &sp10, &sp14);\n    } else {\n        playSfxTableCue(arg0 & 0xFFFF, 3, 1);\n        playSfxTableCue(arg0 & 0xFFFF, 3, 2);\n        startSfxCueFromTable(arg0 & 0xFFFF, 3U, 1U);\n        startSfxCueFromTable(arg0 & 0xFFFF, 3U, 2U);\n        startCharBlink(arg0 & 0xFFFF, 3, 1);\n    }\n    loadSfxBank(arg0);\n    ptr = getChainLinkValue(&gResourceRequestList, arg0 + 1);\n    M2C_FIELD(ptr, s32 *, 0) |= 1;\n    M2C_FIELD(ptr, s32 *, 0) |= 0x04000000;\n    M2C_FIELD(ptr, f32 *, 0x14) = -85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x18) = 76.8f;\n    M2C_FIELD(ptr, f32 *, 0x1C) = -128.0f;\n    M2C_FIELD(ptr, f32 *, 0x20) = 85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x24) = 256.0f;\n    M2C_FIELD(ptr, f32 *, 0x28) = 128.0f;\n    M2C_FIELD(ptr, f32 *, 0x10) = 128.0f;\n    buildRenderDisplayList(ptr, arg0 + 1, arg0 + 1);\n    ptr = getChainLinkValue(&gResourceRequestList, arg0 + 0x65);\n    M2C_FIELD(ptr, f32 *, 0x14) = -85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x18) = 76.8f;\n    M2C_FIELD(ptr, f32 *, 0x1C) = -128.0f;\n    M2C_FIELD(ptr, f32 *, 0x20) = 85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x24) = 256.0f;\n    M2C_FIELD(ptr, f32 *, 0x28) = 128.0f;\n    M2C_FIELD(ptr, f32 *, 0x10) = 128.0f;\n    M2C_FIELD(ptr, s32 *, 0) |= 1;\n    M2C_FIELD(ptr, s32 *, 0) |= 0x04000000;\n    buildRenderDisplayList(ptr, arg0 + 0x65, arg0 + 0x65);\n}\n"
+  "8d7758658a0da6a34d2314591a89dca639b3b37fb61be9c600b001a44de4b253": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK gResourceRequestList;\n\nvoid startSfxCueFromTable(s32, u16, u16);\nvoid playSfxTableCue(s32, s32, s32);\nvoid startCharBlink(s32, s32, s32);\nvoid startSfxCueDiscard(s32);\nvoid loadSfxBank(s32);\nvoid *getChainLinkValue(void *, s32);\ns32 startSfxCueAlt(s32, s32 *, s32 *);\nM2C_UNK buildRenderDisplayList(void *, s32, s32);\n\nvoid func_80121B00(s32 arg0) {\n    s32 sp10;\n    s32 sp14;\n    void *ptr;\n\n    if (arg0 == 6) {\n        startSfxCueDiscard(0x73);\n        startSfxCueDiscard(0x75);\n        startSfxCueAlt(0x72, &sp10, &sp14);\n        startSfxCueAlt(0x74, &sp10, &sp14);\n    } else {\n        playSfxTableCue(arg0 & 0xFFFF, 3, 1);\n        playSfxTableCue(arg0 & 0xFFFF, 3, 2);\n        startSfxCueFromTable(arg0 & 0xFFFF, 3U, 1U);\n        startSfxCueFromTable(arg0 & 0xFFFF, 3U, 2U);\n        startCharBlink(arg0 & 0xFFFF, 3, 1);\n    }\n    loadSfxBank(arg0);\n    ptr = getChainLinkValue(&gResourceRequestList, arg0 + 1);\n    M2C_FIELD(ptr, s32 *, 0) |= 1;\n    M2C_FIELD(ptr, s32 *, 0) |= 0x04000000;\n    M2C_FIELD(ptr, f32 *, 0x14) = -85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x18) = 76.8f;\n    M2C_FIELD(ptr, f32 *, 0x1C) = -128.0f;\n    M2C_FIELD(ptr, f32 *, 0x20) = 85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x24) = 256.0f;\n    M2C_FIELD(ptr, f32 *, 0x28) = 128.0f;\n    M2C_FIELD(ptr, f32 *, 0x10) = 128.0f;\n    buildRenderDisplayList(ptr, arg0 + 1, arg0 + 1);\n    ptr = getChainLinkValue(&gResourceRequestList, arg0 + 0x65);\n    M2C_FIELD(ptr, f32 *, 0x14) = -85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x18) = 76.8f;\n    M2C_FIELD(ptr, f32 *, 0x1C) = -128.0f;\n    M2C_FIELD(ptr, f32 *, 0x20) = 85.3248f;\n    M2C_FIELD(ptr, f32 *, 0x24) = 256.0f;\n    M2C_FIELD(ptr, f32 *, 0x28) = 128.0f;\n    M2C_FIELD(ptr, f32 *, 0x10) = 128.0f;\n    M2C_FIELD(ptr, s32 *, 0) |= 1;\n    M2C_FIELD(ptr, s32 *, 0) |= 0x04000000;\n    buildRenderDisplayList(ptr, arg0 + 0x65, arg0 + 0x65);\n}\n",
+  "cdd3d6957a566fa757c09133ee2bbc8dc54100b0f84fa411aef00942d582d836": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nf32 aimActorAtTarget(void *, void *); /* matched callee */\nvoid spawnDustBurst(void *, f32, s32); /* matched callee */\nf32 approxXZDistance(void *, void *); /* matched callee */\nM2C_UNK func_80122838(void *, void *);              /* extern */\nM2C_UNK func_80122CF4(void *, void *);              /* extern */\nextern M2C_UNK gPlayerActor;\nextern s32 gFrameCounter;\nextern s32 gMenuStateBlock;\n\nvoid func_801223C0(void *arg0, void *arg1, void *arg2) {\n    f32 unset_f0;\n    f32 temp_fs0;\n    f32 temp_ft0;\n    f32 temp_fv1;\n    f32 temp_fv1_2;\n    f32 temp_fv1_3;\n    f32 var_fv0;\n    f32 var_fv1;\n    s32 temp_v0;\n    s32 temp_v0_2;\n    s32 temp_v1;\n    s32 temp_v1_2;\n    s32 var_v0;\n    void *temp_s0;\n    void *pl;\n\n    if (M2C_FIELD(arg1, s32 *, 0x14) == 2) {\n        spawnDustBurst(arg0 + 0x68, M2C_FIELD(arg0, f32 *, 0x78), 0xA);\n        temp_v0 = M2C_FIELD(arg1, s32 *, 0x20) - 1;\n        M2C_FIELD(arg1, s32 *, 0x20) = temp_v0;\n        if (temp_v0 <= 0) {\n            if (M2C_FIELD(arg0, s32 *, 0x1E8) > 0) {\n                M2C_FIELD(arg1, s32 *, 0x14) = 0;\n                return;\n            }\n            M2C_FIELD(arg1, s32 *, 0x14) = 3;\n        }\n    } else {\n        M2C_FIELD(arg0, s32 *, 0x190) = 0;\n        temp_v1 = M2C_FIELD(arg1, s32 *, 0);\n        if (temp_v1 == 0) {\n            func_80122838(arg0, arg1);\n        } else if (temp_v1 == 3) {\n            M2C_FIELD(arg1, s32 *, 0x14) = 1;\n            pl = M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC);\n            temp_fv1 = M2C_FIELD(pl, f32 *, 0x70);\n            if (temp_fv1 < M2C_FIELD(arg0, f32 *, 0x70)) {\n                temp_fv1_2 = M2C_FIELD(pl, f32 *, 0x68);\n                if (temp_fv1_2 >= 0.0f) {\n                    var_fv0 = temp_fv1_2 + M2C_FIELD(pl, f32 *, 0xA0) + 76.8f;\n                } else {\n                    var_fv0 = (temp_fv1_2 + M2C_FIELD(pl, f32 *, 0xA0)) - 76.8f;\n                }\n                M2C_FIELD(arg1, f32 *, 0x2C) = var_fv0;\n                M2C_FIELD(arg1, f32 *, 0x34) = (f32) (M2C_FIELD(pl, f32 *, 0x70) + M2C_FIELD(pl, f32 *, 0xA8));\n            } else {\n                M2C_FIELD(arg1, f32 *, 0x34) = (f32) ((temp_fv1 + M2C_FIELD(pl, f32 *, 0xA8)) - 384.0f);\n                temp_fv1_3 = M2C_FIELD(pl, f32 *, 0x68);\n                if (temp_fv1_3 >= 0.0f) {\n                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) ((temp_fv1_3 + M2C_FIELD(pl, f32 *, 0xA0)) - 256.0f);\n                } else {\n                    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) (temp_fv1_3 + M2C_FIELD(pl, f32 *, 0xA0) + 256.0f);\n                }\n            }\n        } else if (temp_v1 == 5) {\n            func_80122CF4(arg0, arg1);\n        }\n        if (M2C_FIELD(arg1, s32 *, 0) == 4) {\n            M2C_FIELD(arg1, s32 *, 0x14) = -1;\n        }\n        if (!(gMenuStateBlock & 2) || (temp_v0_2 = M2C_FIELD(arg1, s32 *, 0x14), (((~temp_v0_2 == 0) | (temp_v0_2 == 3)) != 0))) {\n            M2C_FIELD(arg2, f32 *, 0x14) = 0.0f;\n            M2C_FIELD(arg2, s32 *, 4) = 0;\n            return;\n        }\n        temp_s0 = arg1 + 0x2C;\n        unset_f0 = aimActorAtTarget(arg0, temp_s0);\n        temp_fs0 = unset_f0;\n        temp_ft0 = approxXZDistance(arg0 + 0x68, temp_s0);\n        if (temp_fs0 < 0.0f) {\n            if (-temp_fs0 < 0.008726646f) {\n            goto block_27;\n        }\n            else {\n                goto block_28;\n            }}\n        if (temp_fs0 < 0.008726646f) {\nblock_27:\n            M2C_FIELD(arg2, f32 *, 0x14) = 0.0f;\n            M2C_FIELD(arg1, s32 *, 0x14) = 1;\n        } else {\nblock_28:\n            M2C_FIELD(arg1, s32 *, 0x14) = 0;\n            M2C_FIELD(arg2, s32 *, 4) = 0;\n            if (!(temp_ft0 > 768.0f)) {\n                if (temp_ft0 > 512.0f) {\n                    var_v0 = gFrameCounter & 1;\n                } else {\n                    var_v0 = gFrameCounter & 3;\n                }\n                if (var_v0 == 0) {\n                    goto block_33;\n                }\n            } else {\nblock_33:\n                M2C_FIELD(arg2, s32 *, 4) = 0x400;\n            }\n        }\n        temp_v1_2 = M2C_FIELD(arg1, s32 *, 0x14);\n        if (temp_v1_2 == 0) {\n            if (temp_fs0 < 0.0f) {\n                if (-temp_fs0 >= 0.06981317f) {\n                    goto block_39;\n                }\n                goto block_40;\n            }\n            if (temp_fs0 >= 0.06981317f) {\nblock_39:\n                var_fv1 = 1.0f;\n            } else {\nblock_40:\n                if (temp_fs0 < 0.0f) {\n                    if (-temp_fs0 >= 0.034906585f) {\n                        goto block_44;\n                    }\n                    goto block_45;\n                }\n                if (temp_fs0 >= 0.034906585f) {\nblock_44:\n                    var_fv1 = 0.25f;\n                } else {\nblock_45:\n                    var_fv1 = 0.1f;\n                }\n            }\n            if (temp_fs0 > 0.0f) {\n                M2C_FIELD(arg2, f32 *, 0x14) = (f32) -var_fv1;\n            } else {\n                M2C_FIELD(arg2, f32 *, 0x14) = var_fv1;\n            }\n            return;\n        }\n        if (temp_v1_2 == 1) {\n            M2C_FIELD(arg2, s32 *, 4) = 0x400;\n        }\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
