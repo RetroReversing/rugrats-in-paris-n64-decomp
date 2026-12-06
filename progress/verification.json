@@ -108178,6 +108178,94 @@
    "vram": 2148664844,
    "unit": "local_source_1129576400648",
    "mode": "rom"
+  },
+  "func_80123130": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796589292.591997,
+   "attempt_id": 1129576434697,
+   "source_sha256": "89bdfebf81e8fb8c1f3d002f829d966df55aca61645933030c6d24aaf15e1bf5",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 776,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400545",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "b6623fcff6f3148f559ba62d61036af9733fba12f6cf7175bce6a48989f09a39",
+   "relocations_sha256": "c0f1484ce25e81f6a776df18d1434d17f84a50fc7418e34ae2f6c7c7232461d6",
+   "vram": 2148675888,
+   "unit": "local_source_1129576400545",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -109686,7 +109774,8 @@
   "c1fbf0701b27f26c9b30a48dc9dc32bf225a5b1b2ef1508a33905fb8167e2f55": "typedef struct { f32 m[16]; } Mtx64;\ntypedef struct { f32 x, y, z; } V3;\nextern Mtx64 D_801279D8;\nvoid clearTrackUnk14();\nvoid scaleObjectAxes();\nf64 libmAcos(f64);\nvoid transformAabbCorners();\nvoid collectOverlapSlots();\ns32 setSfxVolumeByDistance(s32, void *, f32, f32);\nvoid transformBoxAabb();\nvoid segmentHitsEntity();\nvoid addOwnerSlotEntry(void *, f32, f32, s32);\nvoid applyEntityTracks();\nvoid integrateObjMotion();\nvoid copyOrBuildMtx();\nvoid multiplyMtx4();\n\nvoid func_8012694C(u8 *arg0, s32 *arg1, s32 arg2) {\n    V3 a;\n    V3 b;\n    char box[0x60];\n    V3 hit;\n    Mtx64 m1;\n    Mtx64 m2;\n    s32 hitFlag;\n    f32 dot, cross, c, ang, f;\n\n    hitFlag = 0;\n    m1 = D_801279D8;\n    applyEntityTracks(arg0);\n    integrateObjMotion(arg0);\n    scaleObjectAxes(arg0);\n    clearTrackUnk14(arg0);\n    copyOrBuildMtx(0, arg0 + 0x68, *(s32 *)(arg0 + 4) + 0x14);\n    if (arg2 == 1) {\n        m2 = *(Mtx64 *)(*(s32 *)(arg0 + 4) + 0x14);\n        multiplyMtx4(&m1, &m2, *(s32 *)(arg0 + 4) + 0x14);\n    }\n    transformAabbCorners(arg0, 0);\n    transformBoxAabb(arg0 + 0x1A8, *(s32 *)(arg0 + 4) + 0x14, arg0 + 0x1C0, box);\n    collectOverlapSlots(arg0, 0);\n    segmentHitsEntity(arg0, &hitFlag, &a, &hit, &b);\n    if (hitFlag != 0) {\n        setSfxVolumeByDistance(0x2E, arg0 + 0x68, 256.0f, 5120.0f);\n        dot = *(f32 *)(arg0 + 0xA0) * hit.x + *(f32 *)(arg0 + 0xA8) * hit.z;\n        if (dot < 0.0f) {\n            f = *(f32 *)(arg0 + 0x180);\n            dot = dot / f;\n            ang = -dot * f;\n            ang = ang * 1.75f;\n            f = (f32) libmAcos((f64) dot);\n            cross = *(f32 *)(arg0 + 0xA0) * hit.z - hit.x * *(f32 *)(arg0 + 0xA8);\n            if (cross < 0.0f) {\n                f = f + *(f32 *)(arg0 + 0x184);\n            } else {\n                f = *(f32 *)(arg0 + 0x184) - f;\n            }\n            addOwnerSlotEntry(arg0, ang, f, 1);\n            *(f32 *)(arg0 + 0x68) += b.x;\n            *(f32 *)(arg0 + 0x6C) += b.y;\n            *(f32 *)(arg0 + 0x70) += b.z;\n            copyOrBuildMtx(0, arg0 + 0x68, *(s32 *)(arg0 + 4) + 0x14);\n            if (arg2 == 1) {\n                m2 = *(Mtx64 *)(*(s32 *)(arg0 + 4) + 0x14);\n                multiplyMtx4(&m1, &m2, *(s32 *)(arg0 + 4) + 0x14);\n            }\n            transformAabbCorners(arg0, 0);\n            transformBoxAabb(arg0 + 0x1A8, *(s32 *)(arg0 + 4) + 0x14, arg0 + 0x1C0, box);\n            arg1[3] = 0x13;\n        }\n    }\n}\n",
   "c9a798f4eee17d89c7df3358ba76b14801e3b4ec5b7eb627c5629af422d34f15": "extern char D_80085598[];\nextern f64 D_80061C58[];\nextern f64 D_80061CA0[];\ns32 roundDigitString(s8 *arg0, s32 arg1, s32 arg2);\nf64 libmModf(f64 arg0, f64 *arg2);\n\ntypedef union {\n    f64 d;\n    u32 w[2];\n} DBits;\n\nchar *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {\n    DBits bits;\n    volatile f64 x;\n    f64 ip;\n    f64 ten;\n    s32 exp10;\n    s32 bit;\n    s32 n;\n    s32 i;\n    char *p;\n\n    exp10 = 0;\n    bit = 0x100;\n    *sign = 0;\n    n = ndigit;\n    if (ndigit >= 20) {\n        ndigit = 20;\n        n = 19;\n    }\n    bits.d = value;\n    switch (bits.w[0] & 0x7FF00000) {\n    case 0:\n        p = D_80085598;\n        for (i = 0; i < ndigit; i++) {\n            *p++ = '0';\n        }\n        *decpt = 1;\n        return D_80085598;\n    case 0x7FF00000:\n        *decpt = 0x7FFFFFFF;\n        if ((bits.w[0] & 0xFFFFF) || bits.w[1]) {\n            __builtin_memcpy(D_80085598, \"NAN\", 4);\n            *sign = 0;\n            return D_80085598;\n        }\n        __builtin_memcpy(D_80085598, \"INF\", 4);\n        return D_80085598;\n    }\n    if (value < 0.0) {\n        value = -value;\n        *sign = 1;\n    }\n    if (value >= 1.0) {\n        for (i = 8; i >= 0; i--) {\n            if (value >= D_80061C58[i]) {\n                value *= D_80061CA0[i];\n                exp10 += bit;\n            }\n            bit >>= 1;\n        }\n    } else {\n        for (i = 8; i >= 0; i--) {\n            if (value < D_80061CA0[i]) {\n                value *= D_80061C58[i];\n                exp10 -= bit;\n            }\n            bit >>= 1;\n        }\n        value *= 10.0;\n        exp10--;\n    }\n    x = value;\nagain:\n    if (x >= 10.0) {\n        x *= 0.1;\n        exp10++;\n        goto again;\n    }\n    if (x < 1.0) {\n        x *= 10.0;\n        exp10--;\n        goto again;\n    }\n    p = D_80085598;\n    ten = 10.0;\n    do {\n        x = libmModf(x, &ip) * ten;\n        *p++ = (s32)ip + '0';\n    } while (--n >= 0);\n    if (ndigit >= 20) {\n        *decpt = exp10 + 1;\n    } else {\n        *decpt = roundDigitString(D_80085598, exp10, ndigit) + 1;\n    }\n    return D_80085598;\n}\n",
   "0ad7150c702e66c001c368535a45c72adaf41cd2e9841f3b4b4e17f38d773df9": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid transformAabbCorners(void *, u8);\nvoid collectOverlapSlots(void *, s32);\nvoid setUniformScaleMtx(f32 *, f32);\nvoid transformBoxAabb(void *, s32, void *, void *);\nvoid segmentHitsEntity(void *, s32 *, void *, void *, void *);\nvoid clearTrackUnk14(s32);\nvoid addOwnerSlotEntry(void *, f32, f32, s32);\nvoid applyEntityTracks(void *);\nvoid integrateObjMotion(void *);\nvoid scaleObjectAxes(void *);\nvoid copyOrBuildMtx(s32, void *, void *);\nf32 vec3Length(void *);\nfloat sinRad(float);\nfloat cosRad(float);\nf64 libmAcos(f64);\nM2C_UNK multiplyMtx4(f32 *, s32, s32);\nf64 func_800536D0(f64, f64);\nextern void *gLinkedPair[2];\n\nvoid func_80122C7C_raw_slot_01(void *arg0) {\n    f32 sp18[3];\n    f32 sp28[3];\n    f32 sp38[3];\n    f32 sp48[24];\n    f32 spA8[3];\n    f32 spB8[16];\n    s32 spF8;\n    f32 temp_fs0;\n    f32 temp_fs1;\n    f32 temp_ft0;\n    f32 temp_fv1;\n    f32 temp_fv1_own;\n    s32 temp_a1;\n    void *var_s0;\n\n    spF8 = 0;\n    applyEntityTracks(arg0);\n    integrateObjMotion(arg0);\n    scaleObjectAxes(arg0);\n    clearTrackUnk14((s32) arg0);\n    setUniformScaleMtx(spB8, 0.7f);\n    copyOrBuildMtx(0, (s8 *) arg0 + 0x68, (void *)(M2C_FIELD(arg0, s32 *, 4) + 0x14));\n    temp_a1 = M2C_FIELD(arg0, s32 *, 4) + 0x14;\n    multiplyMtx4(spB8, temp_a1, temp_a1);\n    transformAabbCorners(arg0, 0U);\n    transformBoxAabb((s8 *) arg0 + 0x1A8, M2C_FIELD(arg0, s32 *, 4) + 0x14, (s8 *) arg0 + 0x1C0, sp48);\n    collectOverlapSlots(arg0, 0);\n    segmentHitsEntity(arg0, &spF8, sp18, spA8, sp28);\n    if (spF8 != 0) {\n        temp_ft0 = (M2C_FIELD(arg0, f32 *, 0xA0) * spA8[0]) + (M2C_FIELD(arg0, f32 *, 0xA8) * spA8[2]);\n        if (temp_ft0 < 0.0f) {\n            temp_fv1 = M2C_FIELD(arg0, f32 *, 0x180);\n            if (temp_fv1 > 0.0f) {\n                temp_ft0 = temp_ft0 / temp_fv1;\n                temp_fs0 = -temp_ft0 * temp_fv1;\n                temp_fv1_own = (f32) libmAcos((f64) temp_ft0);\n                if (((M2C_FIELD(arg0, f32 *, 0xA0) * spA8[2]) - (spA8[0] * M2C_FIELD(arg0, f32 *, 0xA8))) < 0.0f) {\n                    temp_fv1_own += M2C_FIELD(arg0, f32 *, 0x184);\n                } else {\n                    temp_fv1_own = M2C_FIELD(arg0, f32 *, 0x184) - temp_fv1_own;\n                }\n                addOwnerSlotEntry(arg0, temp_fs0, temp_fv1_own, 1);\n            }\n            M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg0, f32 *, 0x68) + sp28[0];\n            M2C_FIELD(arg0, f32 *, 0x6C) = M2C_FIELD(arg0, f32 *, 0x6C) + sp28[1];\n            M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(arg0, f32 *, 0x70) + sp28[2];\n        }\n    }\n    var_s0 = gLinkedPair[0];\n    if (arg0 == var_s0) {\n        var_s0 = gLinkedPair[1];\n    }\n    if (var_s0 != NULL) {\n        sp38[0] = M2C_FIELD(arg0, f32 *, 0x68) - M2C_FIELD(var_s0, f32 *, 0x68);\n        sp38[1] = 0.0f;\n        sp38[2] = M2C_FIELD(arg0, f32 *, 0x70) - M2C_FIELD(var_s0, f32 *, 0x70);\n        temp_fs0 = vec3Length(sp38);\n        temp_fs1 = (f32) func_800536D0((f64) sp38[0], (f64) sp38[2]);\n        if (temp_fs0 < 1228.8f) {\n            M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(var_s0, f32 *, 0x68) + (cosRad(temp_fs1) * 1241.6f);\n            M2C_FIELD(arg0, f32 *, 0x70) = M2C_FIELD(var_s0, f32 *, 0x70) + (sinRad(temp_fs1) * 1241.6f);\n        }\n    }\n}\n",
-  "08df196fc03db84e060d0f82f79958ba5e9467b0284f3024f2a545739bbe32fa": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid setActorAnimation(void *, u16, s32);\nvoid setLoopSoundLevel(s32);\nvoid setSpriteLayer(void *, s16);\ns32 freeSprite(void *);\nvoid *spawnSpritePos(s32, s32, f32, f32, s32);\nvoid waitFrames(s32);\nvoid endCurrentTask(void);\ns32 setSfxVolumeByDistance(s32, void *, f32, f32);\n\nextern void *D_8009E92C[];\nextern s32 gTransitionSpeed;\nextern void *gCurrentTask;\nextern s32 gSpriteSequenceFlags;\nextern u8 D_80122078[];\nextern u8 D_8012208C[];\nextern u8 D_801221C0[];\nextern s32 D_80122220[];\nextern f64 D_80122260;\nextern f64 D_80122268;\nextern s32 D_80122274;\n\nvoid func_8012060C_raw_slot_02(void) {\n    u32 idx;\n    s32 timer;\n    void *entry;\n    void *actor;\n    void *sprite;\n    s32 x_int;\n    s32 y_int;\n    f64 x_d;\n    f64 y_d;\n    f32 x_f;\n    s32 flags;\n\n    idx = *M2C_FIELD(gCurrentTask, u32 **, 0x24);\n    entry = D_80122078 + idx * 0x30;\n    timer = M2C_FIELD(entry, s32 *, 4);\n    actor = D_8009E92C[idx];\n    D_80122274 &= ~D_80122220[idx];\n    setLoopSoundLevel(D_80122274);\n    x_int = ((idx / 3) * 0xF0) + 0x28;\n    x_d = (f64)x_int;\n    if (x_int < 0) {\n        x_d += D_80122260;\n    }\n    x_f = (f32)x_d;\n    y_int = ((idx % 3) * 0x28) + 0x3C;\n    y_d = (f64)y_int;\n    if (y_int < 0) {\n        y_d += D_80122268;\n    }\n    sprite = spawnSpritePos(0x2222, 0x6D, x_f, (f32)y_d, 0);\n    flags = M2C_FIELD(entry, s32 *, 0x2C);\n    M2C_FIELD(sprite, void **, 0x114) = D_801221C0;\n    M2C_FIELD(sprite, s32 *, 0x150) = flags | 0x80000000;\n    setSpriteLayer(sprite, 0x320);\n    setActorAnimation(actor, M2C_FIELD(entry, u16 *, 0xE), 1);\n    do {\n        waitFrames(1);\n        if (!(gSpriteSequenceFlags & 0x100)) {\n            timer -= gTransitionSpeed;\n        } else {\n            M2C_FIELD(sprite, s8 *, 0x150) = 0x40;\n            M2C_FIELD(sprite, u16 *, 0x158) |= 4;\n        }\n    } while (timer > 0);\n    D_80122274 |= D_80122220[idx];\n    setLoopSoundLevel(D_80122274);\n    freeSprite(sprite);\n    setSfxVolumeByDistance(0x5F, D_8012208C + idx * 0x30, 256.0f, 768.0f);\n    setActorAnimation(actor, M2C_FIELD(entry, u16 *, 0x12), 1);\n    endCurrentTask();\n}\n"
+  "08df196fc03db84e060d0f82f79958ba5e9467b0284f3024f2a545739bbe32fa": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid setActorAnimation(void *, u16, s32);\nvoid setLoopSoundLevel(s32);\nvoid setSpriteLayer(void *, s16);\ns32 freeSprite(void *);\nvoid *spawnSpritePos(s32, s32, f32, f32, s32);\nvoid waitFrames(s32);\nvoid endCurrentTask(void);\ns32 setSfxVolumeByDistance(s32, void *, f32, f32);\n\nextern void *D_8009E92C[];\nextern s32 gTransitionSpeed;\nextern void *gCurrentTask;\nextern s32 gSpriteSequenceFlags;\nextern u8 D_80122078[];\nextern u8 D_8012208C[];\nextern u8 D_801221C0[];\nextern s32 D_80122220[];\nextern f64 D_80122260;\nextern f64 D_80122268;\nextern s32 D_80122274;\n\nvoid func_8012060C_raw_slot_02(void) {\n    u32 idx;\n    s32 timer;\n    void *entry;\n    void *actor;\n    void *sprite;\n    s32 x_int;\n    s32 y_int;\n    f64 x_d;\n    f64 y_d;\n    f32 x_f;\n    s32 flags;\n\n    idx = *M2C_FIELD(gCurrentTask, u32 **, 0x24);\n    entry = D_80122078 + idx * 0x30;\n    timer = M2C_FIELD(entry, s32 *, 4);\n    actor = D_8009E92C[idx];\n    D_80122274 &= ~D_80122220[idx];\n    setLoopSoundLevel(D_80122274);\n    x_int = ((idx / 3) * 0xF0) + 0x28;\n    x_d = (f64)x_int;\n    if (x_int < 0) {\n        x_d += D_80122260;\n    }\n    x_f = (f32)x_d;\n    y_int = ((idx % 3) * 0x28) + 0x3C;\n    y_d = (f64)y_int;\n    if (y_int < 0) {\n        y_d += D_80122268;\n    }\n    sprite = spawnSpritePos(0x2222, 0x6D, x_f, (f32)y_d, 0);\n    flags = M2C_FIELD(entry, s32 *, 0x2C);\n    M2C_FIELD(sprite, void **, 0x114) = D_801221C0;\n    M2C_FIELD(sprite, s32 *, 0x150) = flags | 0x80000000;\n    setSpriteLayer(sprite, 0x320);\n    setActorAnimation(actor, M2C_FIELD(entry, u16 *, 0xE), 1);\n    do {\n        waitFrames(1);\n        if (!(gSpriteSequenceFlags & 0x100)) {\n            timer -= gTransitionSpeed;\n        } else {\n            M2C_FIELD(sprite, s8 *, 0x150) = 0x40;\n            M2C_FIELD(sprite, u16 *, 0x158) |= 4;\n        }\n    } while (timer > 0);\n    D_80122274 |= D_80122220[idx];\n    setLoopSoundLevel(D_80122274);\n    freeSprite(sprite);\n    setSfxVolumeByDistance(0x5F, D_8012208C + idx * 0x30, 256.0f, 768.0f);\n    setActorAnimation(actor, M2C_FIELD(entry, u16 *, 0x12), 1);\n    endCurrentTask();\n}\n",
+  "89bdfebf81e8fb8c1f3d002f829d966df55aca61645933030c6d24aaf15e1bf5": "\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid spawnTrailPuffs(void *, s32); /* matched callee */\nvoid spawnObjSlotAlt(void *, f32, s32); /* matched callee */\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nfloat cosRad(float); /* matched callee */\nM2C_UNK func_80123484_raw_slot_05(void *, f32);                 /* extern */\nextern f32 gTimeStep;\nextern u8 gMenuActiveSlots;\n\nvoid func_80123130(void *arg0, void *arg1, s32 arg2) {\n    f32 temp_fs0;\n    f32 temp_ft0;\n    f32 var_fs0;\n    f32 var_fs1;\n    f32 var_fs1_2;\n    f32 var_fs2;\n    f32 var_ft0;\n    s32 temp_a1;\n    s32 temp_v1;\n\n    var_fs2 = 0.0f;\n    var_fs1 = 0.0f;\n    var_ft0 = 0.0f;\n    if (M2C_FIELD(arg1, s32 *, 0) & 0x10000) {\n        var_ft0 = M2C_FIELD(arg1, f32 *, 0x14);\n        if (arg2 == 1) {\n            var_fs1 = 1.5707963f * var_ft0;\n        } else {\n            var_fs1 = (((f32) gMenuActiveSlots * 0.052359875f) + 1.5707963f) * var_ft0;\n        }\n        var_fs1 = -var_fs1;\n    }\n    if (var_fs1 == 0.0f) {\n        temp_v1 = M2C_FIELD(arg1, s32 *, 4);\n        if (temp_v1 & 0x80) {\n            var_ft0 = 1.0f;\n            var_fs1 = -1.5707963f;\n        } else if (temp_v1 & 0x40) {\n            var_ft0 = -1.0f;\n            var_fs1 = 1.5707963f;\n        }\n    }\n    func_80123484_raw_slot_05(arg0, var_ft0);\n    if (var_fs1 != 0.0f) {\n        spawnObjSlotAlt(arg0, var_fs1, 1);\n        var_fs1 = var_fs1 * gTimeStep;\n        var_fs0 = var_fs1 / 2.0f;\n        var_fs1 = var_fs0;\n        if (var_fs0 < 0.0f) {\n            var_fs0 = -var_fs0;\n        }\n        temp_ft0 = M2C_FIELD(arg0, f32 *, 0x180) * cosRad(var_fs0);\n        var_fs0 = 1.5707963f - var_fs0;\n        var_fs0 = 3.1415925f - var_fs0;\n        if (var_fs1 < 0.0f) {\n            var_fs0 = M2C_FIELD(arg0, f32 *, 0x78) - var_fs0;\n        } else {\n            var_fs0 = var_fs0 + M2C_FIELD(arg0, f32 *, 0x78);\n        }\n        addOwnerSlotEntry(arg0, 2.0f * temp_ft0, var_fs0, 1);\n    }\n    temp_a1 = M2C_FIELD(arg1, s32 *, 4);\n    if (temp_a1 & 0x400) {\n        if (arg2 == 1) {\n            var_fs2 = 1280.0f;\n        } else {\n            var_fs2 = ((f32) gMenuActiveSlots * 51.2f) + 1280.0f;\n        }\n    } else if (temp_a1 & 0x800) {\n        if (arg2 == 1) {\n            var_fs2 = 1280.0f;\n        } else {\n            var_fs2 = ((f32) gMenuActiveSlots * 51.2f) + 1280.0f;\n        }\n        var_fs2 = -var_fs2;\n    }\n    if (var_fs2 != 0.0f) {\n        addOwnerSlotEntry(arg0, var_fs2, 0.0f, 0x10000);\n        spawnTrailPuffs(arg0, 1);\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
