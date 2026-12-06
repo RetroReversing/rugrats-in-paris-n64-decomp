@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796590520.101517,
- "revision": 4760,
+ "saved_at": 1796590787.095266,
+ "revision": 4762,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -12355,6 +12355,19 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "346828:2147827404": {
+   "vram": 2147827404,
+   "function": "convertNumberToDigits",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O1"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -13066,7 +13079,8 @@
   "local_source_1129576400370": "common_local_source_1129576400370.h",
   "local_source_1129576400538": "common_local_source_1129576400538.h",
   "local_source_1129576400410": "common_local_source_1129576400410.h",
-  "local_source_1129576400357": "common_local_source_1129576400357.h"
+  "local_source_1129576400357": "common_local_source_1129576400357.h",
+  "local_source_1129576400312": "common_local_source_1129576400312.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -20111,8 +20125,8 @@
   },
   "convertNumberToDigits": {
    "vram": 2147827404,
-   "best_score": 3767,
-   "best_by": "permuter"
+   "matched_by": "manual-c6b874e559e74c75",
+   "readable": false
   },
   "formatNumberToBuffer": {
    "vram": 2147828196,
@@ -44398,7 +44412,7 @@
    "address": 2148671324,
    "size": 560,
    "kind": "func",
-   "unit": "raw_slot_04_04"
+   "unit": "local_source_1129576400655"
   },
   {
    "name": "func_80122054_raw_slot_08",
