@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,23 +15,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { f32 x, y, z; } Vec3;
+
 f32 approxXZDistance(void *, void *); /* matched callee */
 void * findTaskByMaskedId(s32, s32, void **); /* matched callee */
 void predictActorXZ(void *, f32, void *); /* matched callee */
 f32 vec3DistanceBetween(void *, void *); /* matched callee */
 s32 func_80122F84(void *);                          /* extern */
 extern f32 gTimeStep;
-extern M2C_UNK runGroundPuff;
+extern M2C_UNK D_80127208;
 
 void func_80122CF4(void *arg0, void *arg1) {
     f32 unset_f0;
-    M2C_UNK32 sp10;
-    s32 sp14;
-    M2C_UNK32 sp18;
+    Vec3 sp10;
     f32 temp_fv0;
     f32 var_fs0;
     f32 var_fv0;
     s32 var_s5;
+    s32 var_s6;
     u32 var_s3;
     void **var_s0;
     void *temp_s1;
@@ -41,8 +41,9 @@ void func_80122CF4(void *arg0, void *arg1) {
     void *temp_v1_2;
     void *var_s7;
 
-    var_s3 = -1U;
     var_s7 = NULL;
+    var_s3 = -1U;
+    var_s6 = 0;
     var_s5 = 0;
     if (M2C_FIELD(arg0, s32 *, 0x1E8) == 0) {
         M2C_FIELD(arg1, u32 *, 0x14) = 3U;
@@ -60,7 +61,7 @@ void func_80122CF4(void *arg0, void *arg1) {
         if (var_s0 != NULL) {
             do {
                 temp_v1 = M2C_FIELD(var_s0, M2C_UNK **, 4);
-                if (*M2C_FIELD(temp_v1, s32 **, 4) != &runGroundPuff) {
+                if (*M2C_FIELD(temp_v1, s32 **, 4) != &D_80127208) {
                     temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 0x24);
                     temp_v1_2 = M2C_FIELD(temp_v0, M2C_UNK **, 8);
                     temp_s1 = M2C_FIELD(temp_v0, M2C_UNK **, 4);
@@ -73,10 +74,9 @@ void func_80122CF4(void *arg0, void *arg1) {
                         if (var_fs0 < temp_fv0) {
                             var_fs0 = temp_fv0;
                             var_s3 = 3;
-                            sp10 = M2C_FIELD(temp_s1, M2C_UNK32 *, 0x68);
-                            sp14 = M2C_FIELD(temp_s1, s32 *, 0x6C);
-                            sp18 = M2C_FIELD(temp_s1, M2C_UNK32 *, 0x70);
+                            sp10 = M2C_FIELD(temp_s1, Vec3 *, 0x68);
                             var_s7 = temp_s1;
+                            var_s6 = 0;
                             var_s5 = M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 4), s32 *, 8);
                         }
                         var_s0 = findTaskByMaskedId(0x40000, -0x10000, var_s0);
@@ -89,12 +89,12 @@ void func_80122CF4(void *arg0, void *arg1) {
         if (var_s3 != -1U) {
             M2C_FIELD(arg1, f32 *, 0x5C) = var_fs0;
             M2C_FIELD(arg1, u32 *, 0x10) = var_s3;
-            M2C_FIELD(arg1, M2C_UNK32 *, 0x2C) = sp10;
+            M2C_FIELD(arg1, f32 *, 0x2C) = sp10.x;
+            M2C_FIELD(arg1, f32 *, 0x34) = sp10.z;
             M2C_FIELD(arg1, u32 *, 0x14) = 0U;
             M2C_FIELD(arg1, M2C_UNK **, 0x28) = var_s7;
             M2C_FIELD(arg1, s32 *, 0x18) = var_s5;
-            M2C_FIELD(arg1, s32 *, 0x1C) = 0;
-            M2C_FIELD(arg1, M2C_UNK32 *, 0x34) = sp18;
+            M2C_FIELD(arg1, s32 *, 0x1C) = var_s6;
             return;
         }
         if ((u32) M2C_FIELD(arg1, u32 *, 0x10) < 2U) {
