@@ -105820,6 +105820,94 @@
    "vram": 2148676740,
    "unit": "local_source_1129576400547",
    "mode": "rom"
+  },
+  "func_80120EDC_raw_slot_00": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
+   "recorded_at": 1796586663.732887,
+   "attempt_id": 1129576434568,
+   "source_sha256": "64963b98a43a06bd3ed5022d5c24205e9610fe47ec72fe35a5319efdf27920c8",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 750,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400635",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "4719c9d6e5cb426af349f4cc6df6749c62c5151d9099a33a95bc988a286fdc12",
+   "relocations_sha256": "82ed90e2cff72c7458d6d0b1586d7ff76e7a1ad55e5feda5c7e61c37be1a7f99",
+   "vram": 2148667100,
+   "unit": "local_source_1129576400635",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -107301,7 +107389,8 @@
   "3b33a237bab285e73d787c82c82322962b3488e99cfb56b27c00f1f93902ef61": "float cosRad(float); /* matched callee */\nfloat sinRad(float); /* matched callee */\nextern s16 D_80125AE6;\nextern s16 gLinkedOnGround;\n\ntypedef struct {\n    u8 pad0[4];\n    void *unk4;\n    u8 pad8[0x18];\n    s32 unk20;\n    u8 pad24[0x54];\n    f32 unk78;\n    u8 pad7C[0x24];\n    f32 unkA0;\n    f32 unkA4;\n    f32 unkA8;\n} ActorArg0;\n\ns32 func_8012B1F4(ActorArg0 *arg0, s32 *arg1) {\n    f32 temp_fv0;\n    u16 temp_a0;\n\n    temp_a0 = *(u16 *)((s8 *)(*(void **)((s8 *)arg0->unk4 + 0x10)) + 6);\n    arg0->unk20 = 0;\n    if ((s16) temp_a0 < 2) {\n        arg0->unkA0 = (f32) (cosRad(arg0->unk78) * 230.4f);\n        temp_fv0 = sinRad(arg0->unk78) * 230.4f;\n        arg0->unkA4 = 1356.8f;\n        arg0->unkA8 = temp_fv0;\n    } else if ((s16) temp_a0 < 0xB) {\n        arg0->unkA0 = 0.0f;\n        arg0->unkA8 = 0.0f;\n        if (gLinkedOnGround != 0) {\n            arg0->unk20 = 1;\n        }\n    } else if ((s16) temp_a0 < 0x11) {\n        if (gLinkedOnGround == 0) {\n            *arg1 -= 8;\n            return 1;\n        }\n        return 0;\n    } else if ((s16) temp_a0 >= 0x11 && (s16) temp_a0 < 0x1D) {\n        if (D_80125AE6 != 0) {\n            arg0->unk20 = 1;\n        } else {\n            arg0->unkA0 = 0.0f;\n            arg0->unkA8 = 0.0f;\n            arg0->unk20 = 0;\n            *arg1 -= 8;\n            return 1;\n        }\n    } else {\n        arg0->unk20 = 0;\n    }\n    return 0;\n}\n",
   "b1a470b760b7c9187a4f90658299b72319ffde36215404d7bae5c1e4bf078ae3": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\ns8 *writeDecimalInt(s8 *buf, s32 value, s32 minDigits);\nvoid spawnSpriteList(s32 *spriteList, s32 slotValue);\nvoid decodeTextChars(u8 *src, s32 maxLen, u8 *dst);\nvoid applyToObjectsById(s32 objectId, void (*callback)(void *));\n\ntypedef struct {\n    s8 *buf;\n    s32 unk4;\n    s32 unk8;\n    s32 y;\n} SpriteDef;\n\nextern SpriteDef D_8005CB58[3];\nextern void setSpriteTintMauve(void *);\n\nvoid func_800119AC(s32 arg0, u32 *arg1, s32 arg2) {\n    s32 digits = 1;\n    s32 val;\n\n    decodeTextChars((u8 *)arg1 + 0xE, 0x10, (u8 *)D_8005CB58[0].buf);\n    decodeTextChars((u8 *)arg1 + 0xA, 1, (u8 *)D_8005CB58[1].buf);\n    val = (u32)*arg1 >> 8;\n    while (val >= 10) {\n        val /= 10;\n        digits++;\n    }\n    writeDecimalInt(D_8005CB58[2].buf, (u32)*arg1 >> 8, digits);\n    D_8005CB58[0].y = arg2;\n    D_8005CB58[1].y = arg2;\n    D_8005CB58[2].y = arg2;\n    spawnSpriteList((s32 *)D_8005CB58, (arg0 + 0x104) & 0xFFFF);\n    applyToObjectsById((arg0 + 0x104) & 0xFFFF, setSpriteTintMauve);\n}\n",
   "cc53c9893455f9a70fb80f169f822a5c0e57d238a89c4f9e2b81b5312a556173": "f32 resolveRuleWeight(u8 *, s32);\ns32 getPendingEntryByte14(s32);\nextern s32 D_8005B8E0[];\n\nf32 func_8000DBC8(u8 *arg0, s32 arg1) {\n    f32 var_fs0;\n    f32 var_fv0;\n    s32 temp_s4;\n    s32 *temp_s5;\n    s32 idx;\n    u8 var_a0;\n    s32 ch;\n    s32 i;\n    u8 temp_v1_3;\n\n    idx = arg1 & 0xF;\n    temp_s5 = (s32 *)D_8005B8E0[idx * 6];\n    temp_s4 = D_8005B8E0[idx * 6 + 1];\n    var_fs0 = 0.0f;\n    if (*arg0 != 0) {\n        i = 0;\n        do {\n            var_a0 = arg0[i];\n            ch = var_a0 & 0xFF;\n            if (ch == 0x20) {\n                var_fv0 = (f32)D_8005B8E0[idx * 6 + 2];\n            } else {\n                var_a0 = var_a0 - 0x21;\n                if (ch == 0x5F) {\n                    i += 1;\n                    var_a0 = arg0[i] + 0x3E;\n                }\n                if ((arg1 & 0x1000) && ((temp_v1_3 = arg0[i], (((u32)(temp_v1_3 - 0x30) < 0xAU) != 0)) || ((u32)(temp_v1_3 - 0x41) < 0x1AU) || (((u32)(temp_v1_3 - 0x61) < 0x1AU) != 0))) {\n                    var_fv0 = (f32)D_8005B8E0[idx * 6 + 5];\n                } else {\n                    var_fv0 = (f32)(getPendingEntryByte14(temp_s5[var_a0]) & 0xFFFF);\n                }\n            }\n            var_fs0 += var_fv0;\n            if (arg0[i + 1] != 0) {\n                var_fs0 += resolveRuleWeight(&arg0[i], temp_s4);\n            }\n            i += 1;\n        } while (arg0[i] != 0);\n    }\n    return var_fs0;\n}\n",
-  "d3c88fb5b34b87a97e6d532698300914ca7e2e2c582618e601ee67ac7b82fcb9": "typedef struct Sub1F210 {\n    u16 u0;\n    u16 count;\n} Sub1F210;\n\ntypedef struct Obj1F210 {\n    u16 u0;\n    u16 u2;\n    s16 u4;\n    s16 u6;\n    Sub1F210 *sub;\n    u16 *uC;\n    s32 u10;\n    u8 items[1];\n} Obj1F210;\n\ntypedef struct Inner4 {\n    u8 pad0[0x10];\n    Obj1F210 *u10;\n} Inner4;\n\ntypedef struct Arg0 {\n    u8 pad0[4];\n    Inner4 *u4;\n    u8 pad8[0x1C];\n    s32 u24;\n} Arg0;\n\nu32 packNibblePair(s32, s32);\nu16 *getAssetSubItem(s32, s32);\ns32 initTrackSet(u16 *, Obj1F210 *, s32);\n\nvoid func_80123484(Arg0 *arg0, f32 arg1) {\n    u16 *anim1;\n    u16 *anim2;\n    u16 *desired;\n    u16 *other;\n    Obj1F210 *track;\n    u16 *cur;\n    s32 target;\n\n    anim1 = getAssetSubItem(packNibblePair(arg0->u24, 7), 0x70008);\n    anim2 = getAssetSubItem(packNibblePair(arg0->u24, 7), 0x70009);\n    target = (s32)((f32)(*anim1 - 1) * (arg1 < 0.0f ? -arg1 : arg1));\n    track = arg0->u4->u10;\n    cur = track->uC;\n    if (arg1 < 0.0f) {\n        desired = anim1;\n        other = anim2;\n    } else if (arg1 > 0.0f) {\n        desired = anim2;\n        other = anim1;\n    } else {\n        if ((cur == anim1) | (cur == anim2)) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(cur, track, track->u6 - 1);\n        }\n        return;\n    }\n    if (cur == 0) {\n        initTrackSet(desired, track, 0);\n    } else if (cur == desired) {\n        if (track->u6 < target) {\n            track->u0 &= ~9;\n            initTrackSet(cur, track, track->u6 + 1);\n        } else if (track->u6 > target) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(cur, track, track->u6 - 1);\n        } else {\n            track->u0 |= 1;\n        }\n    } else if (cur == other) {\n        track->u0 = (track->u0 & ~1) | 8;\n        initTrackSet(other, track, track->u6 - 1);\n    }\n}\n"
+  "d3c88fb5b34b87a97e6d532698300914ca7e2e2c582618e601ee67ac7b82fcb9": "typedef struct Sub1F210 {\n    u16 u0;\n    u16 count;\n} Sub1F210;\n\ntypedef struct Obj1F210 {\n    u16 u0;\n    u16 u2;\n    s16 u4;\n    s16 u6;\n    Sub1F210 *sub;\n    u16 *uC;\n    s32 u10;\n    u8 items[1];\n} Obj1F210;\n\ntypedef struct Inner4 {\n    u8 pad0[0x10];\n    Obj1F210 *u10;\n} Inner4;\n\ntypedef struct Arg0 {\n    u8 pad0[4];\n    Inner4 *u4;\n    u8 pad8[0x1C];\n    s32 u24;\n} Arg0;\n\nu32 packNibblePair(s32, s32);\nu16 *getAssetSubItem(s32, s32);\ns32 initTrackSet(u16 *, Obj1F210 *, s32);\n\nvoid func_80123484(Arg0 *arg0, f32 arg1) {\n    u16 *anim1;\n    u16 *anim2;\n    u16 *desired;\n    u16 *other;\n    Obj1F210 *track;\n    u16 *cur;\n    s32 target;\n\n    anim1 = getAssetSubItem(packNibblePair(arg0->u24, 7), 0x70008);\n    anim2 = getAssetSubItem(packNibblePair(arg0->u24, 7), 0x70009);\n    target = (s32)((f32)(*anim1 - 1) * (arg1 < 0.0f ? -arg1 : arg1));\n    track = arg0->u4->u10;\n    cur = track->uC;\n    if (arg1 < 0.0f) {\n        desired = anim1;\n        other = anim2;\n    } else if (arg1 > 0.0f) {\n        desired = anim2;\n        other = anim1;\n    } else {\n        if ((cur == anim1) | (cur == anim2)) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(cur, track, track->u6 - 1);\n        }\n        return;\n    }\n    if (cur == 0) {\n        initTrackSet(desired, track, 0);\n    } else if (cur == desired) {\n        if (track->u6 < target) {\n            track->u0 &= ~9;\n            initTrackSet(cur, track, track->u6 + 1);\n        } else if (track->u6 > target) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(cur, track, track->u6 - 1);\n        } else {\n            track->u0 |= 1;\n        }\n    } else if (cur == other) {\n        track->u0 = (track->u0 & ~1) | 8;\n        initTrackSet(other, track, track->u6 - 1);\n    }\n}\n",
+  "64963b98a43a06bd3ed5022d5c24205e9610fe47ec72fe35a5319efdf27920c8": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid * getTableItem();\ns32 initTrackSet();\nu32 randomIndex();\nvoid * createEffectTask();\nvoid updatePeakValue(f32); /* matched callee */\nextern s32 D_80123BEC;\nextern void *D_80123BF0;\nextern s32 spawnEffectSequenceTask;\n\nvoid func_80120EDC_raw_slot_00(void *arg0, s32 *arg1) {\n    s32 temp_v0;\n    void *temp_v1;\n\n    temp_v0 = D_80123BEC - 1;\n    D_80123BEC = temp_v0;\n    if (temp_v0 == 0) {\n        initTrackSet(getTableItem(D_80123BF0, 0x10002U), M2C_FIELD(M2C_FIELD(arg0, s32 **, 4), s32 **, 0x10), 0);\n        temp_v1 = M2C_FIELD(createEffectTask(&spawnEffectSequenceTask, 0, 0, 0xFA, 0x800, 0, 0), s32 **, 0x24);\n        M2C_FIELD(temp_v1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x68);\n        M2C_FIELD(temp_v1, f32 *, 4) = 140.8f;\n        M2C_FIELD(temp_v1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0x70);\n        M2C_FIELD(temp_v1, s32 *, 0x18) = 0x20;\n        M2C_FIELD(temp_v1, s32 *, 0x1C) = 3;\n        M2C_FIELD(temp_v1, s32 *, 0x20) = 5;\n        M2C_FIELD(temp_v1, s32 *, 0x14) = 0;\n        M2C_FIELD(temp_v1, s32 *, 0x24) = 0x303080;\n        M2C_FIELD(temp_v1, f32 *, 0xC) = 384.0f;\n        M2C_FIELD(temp_v1, f32 *, 0x10) = 12.8f;\n        *arg1 = 0x14;\n        updatePeakValue(51.2f);\n        D_80123BEC = randomIndex(0x64) + 0x5A;\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

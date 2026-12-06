@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +17,7 @@ extern f32 m2c_fbits;
 
 void * getTableItem();
 s32 initTrackSet();
-void randomIndex();
+u32 randomIndex();
 void * createEffectTask();
 void updatePeakValue(f32); /* matched callee */
 extern s32 D_80123BEC;
@@ -26,7 +25,6 @@ extern void *D_80123BF0;
 extern s32 spawnEffectSequenceTask;
 
 void func_80120EDC_raw_slot_00(void *arg0, s32 *arg1) {
-    s32 unset_v0;
     s32 temp_v0;
     void *temp_v1;
 
@@ -37,6 +35,7 @@ void func_80120EDC_raw_slot_00(void *arg0, s32 *arg1) {
         temp_v1 = M2C_FIELD(createEffectTask(&spawnEffectSequenceTask, 0, 0, 0xFA, 0x800, 0, 0), s32 **, 0x24);
         M2C_FIELD(temp_v1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0x68);
         M2C_FIELD(temp_v1, f32 *, 4) = 140.8f;
+        M2C_FIELD(temp_v1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0x70);
         M2C_FIELD(temp_v1, s32 *, 0x18) = 0x20;
         M2C_FIELD(temp_v1, s32 *, 0x1C) = 3;
         M2C_FIELD(temp_v1, s32 *, 0x20) = 5;
@@ -44,10 +43,8 @@ void func_80120EDC_raw_slot_00(void *arg0, s32 *arg1) {
         M2C_FIELD(temp_v1, s32 *, 0x24) = 0x303080;
         M2C_FIELD(temp_v1, f32 *, 0xC) = 384.0f;
         M2C_FIELD(temp_v1, f32 *, 0x10) = 12.8f;
-        M2C_FIELD(temp_v1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 0x70);
         *arg1 = 0x14;
         updatePeakValue(51.2f);
-        randomIndex(0x64);
-        D_80123BEC = unset_v0 + 0x5A;
+        D_80123BEC = randomIndex(0x64) + 0x5A;
     }
 }
