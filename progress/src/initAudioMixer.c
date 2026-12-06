@@ -6,98 +6,98 @@ extern const char D_80066610[];
 extern f64 D_80066628;
 extern s32 D_80069608;
 extern s32 D_8006960C;
-extern s32 D_80069650;
-extern s32 D_80069658;
-extern s32 D_8006965C;
+extern s32 gAudioStream;
+extern s32 gStreamBuffer;
+extern s32 gStreamBufferSize;
 extern u16 D_80069688;
 extern s32 (*D_800855F0)(s32 *);
-extern s32 D_80085650;
-extern s32 D_800BFEB4;
+extern s32 gSeqTempo;
+extern s32 gAudioStateBlockData;
 extern s8 D_800BFEB8;
 extern volatile char D_800BFEB9;
 extern u8 D_800BFFBA[];
-extern s32 D_8011BE70;
-extern s32 D_8011FD84;
+extern s32 gDataBankUpdateHook;
+extern s32 gDmaQueueReady;
 extern s32 updateAudioFrame;
-extern s32 (*D_80085600)(s32, s32, s32);
-extern s8 D_80069635;
+extern s32 (*gAudioAlloc)(s32, s32, s32);
+extern s8 gAudioFlushPending;
 inline static u32 *inline_fn(u32 *arg0)
 {
   return arg0;
 }
 
 /* Initializes the audio mixer: voices, rate buffer, optional stream buffer, frame timing and the mixer version string copy. */
-void initAudioMixer(u32 *sampleRatePtr, s32 maxVoices, s32 streamBufferMs, s32 rateBufferMode)
+/* Initializes the audio mixer: voice table, rate buffer, optional stream buffer, per-frame block counts and the mixer version string copy. */ /* Initializes the audio mixer: voice table, rate buffer, optional stream buffer, per-frame block counts and the mixer version string copy. */ void initAudioMixer(u32 *sampleRatePtr, s32 maxVoices, s32 streamBufferMs, s32 rateBufferMode)
 {
-  f32 temp_fv1;
-  f64 var_ft0;
+  f32 blocksPerTickF;
+  f64 rateDouble;
   s32 streamSamples;
   s32 temp_a2_2;
-  s32 temp_s0;
-  s32 temp_v0;
+  s32 voices;
+  s32 scratch;
   s32 __repair_temp_v0_1;
-  s32 var_a1;
+  s32 voicesU16;
   s32 i;
   u32 rate;
-  s32 first;
+  s32 firstChar;
   s32 voiceCount;
-  s32 var_v0;
-  s32 var_v0_2;
-  s32 framesPerTick;
+  s32 alignedSamples;
+  s32 unusedV0;
+  s32 blocksPerVideoFrame;
   voiceCount = maxVoices;
   if (((u32) (voiceCount & 0xFFFF)) >= 0x21U)
   {
     voiceCount = 0x20;
   }
-  D_80069635 = 0;
-  temp_s0 = voiceCount & 0xFFFF;
-  audioInitVoices(temp_s0, *inline_fn(sampleRatePtr));
-  var_a1 = (u16) temp_s0;
-  audioSetupRateBuffer(var_a1, *sampleRatePtr, rateBufferMode & 0xFF);
-  temp_v0 = *sampleRatePtr;
+  gAudioFlushPending = 0;
+  voices = voiceCount & 0xFFFF;
+  audioInitVoices(voices, *inline_fn(sampleRatePtr));
+  voicesU16 = (u16) voices;
+  audioSetupRateBuffer(voicesU16, *sampleRatePtr, rateBufferMode & 0xFF);
+  scratch = *sampleRatePtr;
   streamSamples = streamBufferMs & 0xFFFF;
   if (streamSamples != 0)
   {
     {s32 n; u32 s; u32 p; 
-    streamSamples = ((u32) temp_v0 * streamSamples) / 1000;
-    D_80069650 = 0;
-    temp_v0 = (u32) streamSamples / 192;
-    var_v0 = temp_v0 * 192;
-    temp_v0 = (s32) D_80085600;
-    s = var_v0 + 192;
-    D_8006965C = s;
-    D_80069658 = ((s32 (*)(s32, s32, s32)) temp_v0)(s * 2, 0, s);
+    streamSamples = ((u32) scratch * streamSamples) / 1000;
+    gAudioStream = 0;
+    scratch = (u32) streamSamples / 192;
+    alignedSamples = scratch * 192;
+    scratch = (s32) gAudioAlloc;
+    s = alignedSamples + 192;
+    gStreamBufferSize = s;
+    gStreamBuffer = ((s32 (*)(s32, s32, s32)) scratch)(s * 2, 0, s);
     }
   }
   else
   {
-    D_80069658 = 0;
+    gStreamBuffer = 0;
   }
   D_80069688 = 0xFFFF;
-  D_8011FD84 = 0;
-  D_8011BE70 = 0;
+  gDmaQueueReady = 0;
+  gDataBankUpdateHook = 0;
   D_800855F0(&updateAudioFrame);
   __repair_temp_v0_1 = *sampleRatePtr;
-  var_ft0 = (f64) __repair_temp_v0_1;
+  rateDouble = (f64) __repair_temp_v0_1;
   if (__repair_temp_v0_1 < 0)
   {
-    var_ft0 += D_80066628;
+    rateDouble += D_80066628;
   }
-  temp_fv1 = ((((f32) var_ft0) * 0.016666668f) * 0.0052083335f) + 0.5f;
-  framesPerTick = (u32) temp_fv1;
-  var_v0 = framesPerTick * 2;
-  D_8006960C = framesPerTick;
-  D_80069608 = framesPerTick;
-  D_80085650 = (var_v0 + framesPerTick) << 6;
+  blocksPerTickF = ((((f32) rateDouble) * 0.016666668f) * 0.0052083335f) + 0.5f;
+  blocksPerVideoFrame = (u32) blocksPerTickF;
+  alignedSamples = blocksPerVideoFrame * 2;
+  D_8006960C = blocksPerVideoFrame;
+  D_80069608 = blocksPerVideoFrame;
+  gSeqTempo = (alignedSamples + blocksPerVideoFrame) << 6;
   rate = *sampleRatePtr;
-  first = D_80066610[0];
+  firstChar = D_80066610[0];
   D_800BFEB9 = 0x10;
   D_800BFEB8 = 1;
-  D_800BFEB4 = rate;
+  gAudioStateBlockData = rate;
   /*__repair_loop_weight*/do { i = 0; } while (0);
-  if (first != 0) {
+  if (firstChar != 0) {
     do {
-      if (D_80069658) {
+      if (gStreamBuffer) {
         D_800BFFBA[i & 0xFF] = (u8) D_80066610[i & 0xFF];
         i += 1;
       } else {

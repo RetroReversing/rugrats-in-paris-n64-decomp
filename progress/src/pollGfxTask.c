@@ -1,0 +1,56 @@
+typedef struct {
+    u32 *ptr;
+    u32 size;
+    u8 flag;
+    u8 pad[3];
+} SlotA;
+
+void resetRspPc(void);
+s32 osSendMesg(void *, void *, s32);
+s32 osSpTaskYielded(void *);
+u64 osGetTime(void);
+void startGfxTask(void *);
+void requestGfxPump(void);
+
+extern s32 frameSkipFlag;
+extern void *gGfxPendingTask;
+extern volatile s32 gDlSlotIndex;
+extern volatile s32 D_800606E8;
+extern u8 D_800606EC;
+extern s32 D_8011B8F8;
+extern s32 gGfxTask;
+extern SlotA gDlSlots[2];
+extern u64 gFrameTimeStamp;
+extern u64 gPrevFrameTimeStamp;
+extern f32 gFrameRate;
+
+/* Polls the graphics task each frame: finishes or waits on the pending display list, updates the frame-rate estimate, and starts the next frame when idle. */
+void pollGfxTask(void) {
+    if (frameSkipFlag != 0) {
+        resetRspPc();
+        return;
+    }
+    if (gGfxPendingTask != NULL) {
+        if (D_800606EC != 0) {
+            gGfxPendingTask = NULL;
+            osSendMesg(&D_8011B8F8, NULL, 0);
+            requestGfxPump();
+            return;
+        }
+        if (osSpTaskYielded(&gGfxTask) == 0) {
+            D_800606E8 = 0;
+            gDlSlots[gDlSlotIndex].flag = 1;
+            gDlSlotIndex = -1;
+            gFrameTimeStamp = osGetTime();
+            gFrameRate = 1000000.0f / (f32)(((gFrameTimeStamp - gPrevFrameTimeStamp) * 64ULL) / 3000ULL);
+        }
+        startGfxTask(gGfxPendingTask);
+        D_800606EC = 1;
+        return;
+    }
+    gDlSlots[gDlSlotIndex].flag = 1;
+    gDlSlotIndex = -1;
+    gFrameTimeStamp = osGetTime();
+    gFrameRate = 1000000.0f / (f32)(((gFrameTimeStamp - gPrevFrameTimeStamp) * 64ULL) / 3000ULL);
+    requestGfxPump();
+}

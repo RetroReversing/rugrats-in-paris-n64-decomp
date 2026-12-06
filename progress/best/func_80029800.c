@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800247D0(M2C_UNK *, s32, u32 *);       /* extern */
-s32 func_80024844(M2C_UNK *, s32);                  /* extern */
-M2C_UNK func_80029AD0(void *, s32);                 /* extern */
-s32 func_8005385C(void *);                          /* extern */
+M2C_UNK addResourceRequest(M2C_UNK *, s32, u32 *);       /* extern */
+s32 getChainLinkValue(M2C_UNK *, s32);                  /* extern */
+M2C_UNK stepTransformIndex(void *, s32);                 /* extern */
+s32 parseDecimalInt(void *);                          /* extern */
 extern M2C_UNK D_800C0D7C;
-extern M2C_UNK D_8011BF08;
+extern M2C_UNK gSpawnRequestList;
 
 s32 func_80029800(u32 *arg0, void *arg1_in, u32 **arg2) {
   void * arg1;
@@ -45,22 +45,23 @@ s32 func_80029800(u32 *arg0, void *arg1_in, u32 **arg2) {
     if (M2C_FIELD(arg1, u8 *, 8) != 0) {
         do
         {
-          var_s0 = func_8005385C(arg1 + 8);
+          var_s0 = parseDecimalInt(arg1 + 8);
         }
         while (0);
-        do { do { func_800247D0(&D_800C0D7C, var_s0, arg0); } while (0); } while (0);
+        do { do { addResourceRequest(&D_800C0D7C, var_s0, arg0); } while (0); } while (0);
     }
-    temp_s2 = func_80024844(&D_8011BF08, var_s0) + 4;
+    temp_s2 = getChainLinkValue(&gSpawnRequestList, var_s0) + 4;
     if (temp_s5 != 0) {
         key = temp_s2;
         var_s0_2 = arg0 + 4;
         loop_goto_1:
         {
             var_s1 += 1;
-            temp_a0 = (s32)*var_s0_2 + (s32)arg0;
+            temp_a0 = (s32)*var_s0_2;
+            temp_a0 += (s32)arg0;
             *var_s0_2 = temp_a0;/*__repair_call_balance*/if(var_s0){
-            do { do { func_80029AD0(temp_a0, key); } while (0); } while (0);}else{
-            func_80029AD0(temp_a0, key);}
+            do { do { stepTransformIndex(temp_a0, key); } while (0); } while (0);}else{
+            stepTransformIndex(temp_a0, key);}
         }
         do { var_s0_2 += 1; if (var_s1 < temp_s5)
         {

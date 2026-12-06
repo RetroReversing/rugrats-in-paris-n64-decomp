@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000DB00(u8 *, s32);                       /* extern */
-s32 func_80031510(s32);                             /* extern */
+f32 resolveRuleWeight(u8 *, s32);                       /* extern */
+s32 getPendingEntryByte14(s32);                             /* extern */
 extern M2C_UNK D_8005B8E0;
 extern M2C_UNK D_8005B8E4;
 
@@ -65,12 +65,12 @@ f32 func_8000DBC8(u8 *arg0, s32 arg1) {
                 if ((arg1 & 0x1000) && ((temp_v1_3 = *var_s0, (((u32) (temp_v1_3 - 0x30) < 0xAU) != 0)) || ((u32) (temp_v1_3 - 0x41) < 0x1AU) || (var_v0 = var_a0 & 0xFF, (((u32) (temp_v1_3 - 0x61) < 0x1AU) != 0)))) {
                     var_fv0 = *(f32 *)(s32 *)(temp_v1 + (&D_8005B8E0 + 0x14));
                 } else {
-                    var_fv0 = (f32) (func_80031510(*(s32 *)((var_v0 * 4) + temp_s5)) & 0xFFFF);
+                    var_fv0 = (f32) (getPendingEntryByte14(*(s32 *)((var_v0 * 4) + temp_s5)) & 0xFFFF);
                 }
             }
             var_fs0 += var_fv0;
             if (M2C_FIELD(var_s0, u8 *, 1) != 0) {
-                var_fs0 += func_8000DB00(var_s0, temp_s4);
+                var_fs0 += resolveRuleWeight(var_s0, temp_s4);
             }
             var_s0 += 1;
             dead_count_1++;

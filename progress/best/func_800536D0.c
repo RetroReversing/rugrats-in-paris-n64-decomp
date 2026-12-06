@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_800535B8(f64);                             /* extern */
-f64 func_80055700(M2C_UNK, M2C_UNK *, M2C_UNK, f64, f64, s32, s32); /* extern */
+f64 mathAtan(f64);                             /* extern */
+f64 libmMathError(M2C_UNK, M2C_UNK *, M2C_UNK, f64, f64, s32, s32); /* extern */
 extern f64 D_80066BB0;
 extern f64 D_80066BB8;
 extern f64 D_80066BC0;
@@ -26,8 +26,10 @@ extern f64 D_80066BC8;
 extern f64 D_80066BD0;
 
 f64 func_800536D0(f64 arg0, f64 arg1) {
+    s32 once_0;
     f64 temp_fv0;
     f64 var_fv0;
+f64 __repair_phase_var_fv0;
     s32 var_v0;
     s32 var_v1;
 
@@ -35,22 +37,27 @@ f64 func_800536D0(f64 arg0, f64 arg1) {
     if (arg1 != 0.0) {
         var_v0 = 0;
     }
+for (;;)
+{
     var_v1 = 1;
     if (arg0 != 0.0) {
         var_v1 = 0;
-    } } while (0);
+    do { once_0 = 0; } while (0); if (once_0) continue;
+    }
+break;
+} } while (0);
     if (var_v0 & var_v1) {
-        return func_80055700(1, "atan2", 0.0, arg1, arg0, 0, 0);
+        return libmMathError(1, "atan2", 0.0, arg1, arg0, 0, 0);
     }
     if (arg1 == 0.0) {
-        var_fv0 = D_80066BB0;
+        do { var_fv0 = D_80066BB0; } while (0);
         if (arg0 > 0.0) {
             return D_80066BB8;
         }
         /* Duplicate return node #15. Try simplifying control flow for better match */
         return var_fv0;
     }
-    temp_fv0 = func_800535B8(arg0 / arg1);
+    temp_fv0 = mathAtan(arg0 / arg1);
     do { var_fv0 = temp_fv0; } while (0);
     if (!(arg1 > 0.0)) {
         if (arg0 == 0.0) {
@@ -59,10 +66,10 @@ f64 func_800536D0(f64 arg0, f64 arg1) {
         if (!(arg0 > 0.0)) {
             return temp_fv0 - D_80066BC8;
         }
-        do { var_fv0 = D_80066BD0;
- var_fv0 += temp_fv0; } while (0);
+        do { do { __repair_phase_var_fv0 = D_80066BD0; } while (0);
+ __repair_phase_var_fv0 += temp_fv0; } while (0);
         /* Duplicate return node #15. Try simplifying control flow for better match */
-        return var_fv0;
+        return __repair_phase_var_fv0;
     }
     return var_fv0;
 }

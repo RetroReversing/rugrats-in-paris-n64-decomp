@@ -17,6 +17,13 @@ typedef volatile u32 vu32;
 typedef volatile s32 vs32;
 typedef int s32_bool;
 
+/* One row of gItemSizeTable, indexed by the low 4 bits of an item's flags. */
+typedef struct ItemSize {
+    s32 width;
+    s32 height;
+    u8 pad8[0x10];
+} ItemSize;
+
 #define NULL ((void *)0)
 #define TRUE 1
 #define FALSE 0

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001E670();     /* extern */
-s32 func_8002D4C0();           /* extern */
-extern s32 D_800C0D78;
+s32 boxVisibleWithDepth();     /* extern */
+s32 updateMirroredCoord();           /* extern */
+extern s32 gSkippedObjCount;
 extern s32 D_8011788C;
 
 void func_800215D4(s32 *arg0, s32 **arg1) {
@@ -33,8 +33,8 @@ void func_800215D4(s32 *arg0, s32 **arg1) {
             temp_s1 = *var_s2;
             temp_s0 = (*(s32 **)((s8 *)temp_s1 + 0x58));
             do { do { if ((temp_s0 != NULL) && !((*(s32 *)((s8 *)temp_s1 + 4)) & 1) && !((*(s32 *)((s8 *)temp_s0 + 0)) & 0x80000000)) {
-                temp_s0_2 = func_8001E670(temp_s0 + 0x14, (s8 *) temp_s1 + 0x10, (*(s32 *)((s8 *)temp_s0 + 0x2C)) + 0x14, (s8 *) temp_s1 + 0x18);
-                func_8002D4C0(temp_s1, temp_s0, var_s2);
+                temp_s0_2 = boxVisibleWithDepth(temp_s0 + 0x14, (s8 *) temp_s1 + 0x10, (*(s32 *)((s8 *)temp_s0 + 0x2C)) + 0x14, (s8 *) temp_s1 + 0x18);
+                updateMirroredCoord(temp_s1, temp_s0, var_s2);
                 if (temp_s0_2 & 0xFF) {
                     var_s2 = temp_s1;
                     (*(s32 *)((s8 *)var_s2 + 4)) = (s32) ((*(s32 *)((s8 *)temp_s1 + 4)) | 0x10000);
@@ -54,5 +54,5 @@ void func_800215D4(s32 *arg0, s32 **arg1) {
             } } while (0); } while (0);
         } while (*var_s2 != NULL);
     }
-    D_800C0D78 = D_8011788C;
+    gSkippedObjCount = D_8011788C;
 }

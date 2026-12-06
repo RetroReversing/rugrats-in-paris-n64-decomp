@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80120800();                               /* extern */
 M2C_UNK func_80120850();                               /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-M2C_UNK func_8002798C();                            /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK endCurrentTask();                            /* extern */
 extern s32 D_801213F8;
 extern s32 D_801213FC;
 extern M2C_UNK D_80121410;
 extern f32 D_80121418;
-extern s32 D_80121430;
+extern s32 gMenuItemTable;
 
 void func_80138DBC(void) {
     f32 sp10;
@@ -39,8 +39,8 @@ f32 __repair_sp28_1;
     f32 temp_fv1;
     void *temp_a0;
 
-    __repair_rows: {
-    temp_a0 = D_80121430 + (((D_801213F8 * 4) + D_801213FC) * 0xC);
+    {
+    temp_a0 = gMenuItemTable + (((D_801213F8 * 4) + D_801213FC) * 0xC);
     sp20 = M2C_FIELD(&D_80121410, f32 *, 0);
     sp28 = D_80121418;
     { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); (void)&temp_fv0;
@@ -57,7 +57,6 @@ f32 __repair_sp28_1;
     (void)&sp38;
     sp38 = ((s32) temp_fv0_2 - (s32) D_80121418) / 12.0f;
     }
-if (0) goto __repair_rows;
 for (;;)
 {
     do { (void)&temp_fv1;
@@ -82,10 +81,10 @@ for (;;)
     }
     M2C_FIELD(&D_80121410, f32 *, 0) = sp20;
     M2C_FIELD(&D_80121410, f32 *, 8) = sp28;
-    func_800278F8(1);
+    waitFrames(1);
     if ((sp20 == sp10)) {
         if ((sp28 == sp18)) {
-            func_8002798C();
+            endCurrentTask();
             return;
         }
     }

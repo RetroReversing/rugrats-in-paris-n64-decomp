@@ -16,38 +16,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80003138(M2C_UNK *);                   /* extern */
-M2C_UNK func_80007758(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8001DC84(); /* extern */
-void *func_8001FDBC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32, s32); /* extern */
-s32 func_8002050C(s32);                             /* extern */
-s32 func_800205BC(M2C_UNK);                         /* extern */
-M2C_UNK func_80021D18(M2C_UNK);                     /* extern */
-M2C_UNK func_80022B40(M2C_UNK *, M2C_UNK *, f32 *); /* extern */
-f32 func_800242EC(f32 *);                           /* extern */
-void *func_80026690(M2C_UNK);                       /* extern */
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800278F8(M2C_UNK);                     /* extern */
-s32 func_80027C4C(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+void aimEffectMtxAtTarget(s32); /* matched callee */
+void allocChunkData(s32); /* matched callee */
+void * createEffectTask(void *, s32, s32, s32, s32, s32, s32); /* matched callee */
+void * findTaskByMaskedId(s32, s32, void **); /* matched callee */
+void freeSpritesByGroup(s32); /* matched callee */
+s32 playSfx(s32); /* matched callee */
+u32 randomIndex(s32); /* matched callee */
+s32 rollPercent(s32); /* matched callee */
+void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
+void spawnSpriteGroup(s32, s32, s32 *); /* matched callee */
+void transformPointByMtx(void *, void *, void *); /* matched callee */
+f32 vec3Length(void *, void *); /* matched callee */
+void waitFrames(s32); /* matched callee */
 f64 func_800536D0(f64, f64);                        /* extern */
 extern M2C_UNK D_80058758;
 extern M2C_UNK D_8005877C;
 extern M2C_UNK D_800587A0;
 extern M2C_UNK D_8005A3E8;
-extern M2C_UNK D_8005A464;
 extern f64 D_80063C28;
-extern M2C_UNK D_800BFE60;
 extern f32 D_800BFE80;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
-extern s8 D_8011F939;
-extern M2C_UNK func_8000798C;
-extern M2C_UNK func_80008188;
-extern M2C_UNK func_8000949C;
-extern M2C_UNK func_8000B1B4;
+extern s32 setSpriteTintGreen;
+extern M2C_UNK gEffectOriginX;
+extern s8 gSfxVariant;
+extern M2C_UNK gSparkFrameList;
+extern M2C_UNK runTitleScreen;
+extern M2C_UNK updateOrbitEffect;
+extern M2C_UNK updateSparkParticle;
 
 void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
     s32 sp20[16];
+    s32 unset_a1;
+    s32 unset_v0;
     M2C_UNK sp60;
     f32 sp120[3];
     M2C_UNK sp130;
@@ -59,7 +61,6 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
     M2C_UNK *var_a2;
     M2C_UNK *var_a2_2;
     M2C_UNK *var_s0_2;
-    M2C_UNK var_a0_2;
     f32 temp_fs0;
     f32 temp_fs1_2;
     f32 temp_fs2;
@@ -72,11 +73,8 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
     s32 *var_v1;
     s32 temp_a0;
     s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_a1_2;
     s32 temp_a3;
-    s32 temp_s0;
-    s32 temp_v0_5;
+    s32 var_a0_2;
     s32 var_fp;
     s32 var_s0_3;
     s32 var_s1;
@@ -84,8 +82,10 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
     s32 var_s5;
     s32 var_v0;
     s32 var_v0_2;
+    u32 temp_s0;
     u32 temp_s6;
     u32 temp_v0_3;
+    u32 temp_v0_5;
     u32 var_s0;
     u32 var_s1_2;
     u32 var_s1_3;
@@ -106,10 +106,10 @@ void func_800082C8(void *arg1, s32 arg2, u32 arg3) {
 
     var_s0 = arg3;
     var_fp = arg2;
-    if (func_80027C4C(0x11C5E1, -1, 0) == 0) {
-        if ((D_8011F939 != 0x11) & (D_8011F939 != 7)) {
-            if ((u32) ((D_8011F939 - 0x23) & 0xFF) >= 2U) {
-                func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0, 0);
+    if (findTaskByMaskedId(0x11C5E1, -1, NULL) == NULL) {
+        if ((gSfxVariant != 0x11) & (gSfxVariant != 7)) {
+            if ((u32) ((gSfxVariant - 0x23) & 0xFF) >= 2U) {
+                createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0, 0);
             }
         }
     }
@@ -144,17 +144,17 @@ block_15:
             var_a0 = &D_8005877C;
         }
     }
-    func_80007758(var_a0, 0x301, &func_8000B1B4);
+    spawnSpriteGroup((s32) var_a0, 0x301, &setSpriteTintGreen);
     temp_fv1 = (f32) ((var_fp & 0xFFFF) - 1) * 30.72f;
     if (D_800BFE80 == -1.0f) {
         var_fs0 = -(temp_fv1 / 2.0f);
     } else {
         var_fs0 = temp_fv1 / 2.0f;
     }
-    func_80003138(&sp130);
+    aimEffectMtxAtTarget((s32) &sp130);
     var_v0 = var_fp & 0xFFFF;
     if (sp186 == 1) {
-        func_8001DC84(3);
+        playSfx(3);
         var_v0 = var_fp & 0xFFFF;
     }
     var_s1 = 0;
@@ -163,7 +163,7 @@ block_15:
         var_s2 = &sp20[0];
         var_s0_2 = &sp60;
         do {
-            temp_v0 = func_8001FDBC(0xFEEB, 0x1F000028, 0, 0, 0.0f, 0);
+            temp_v0 = spawnEffectObject(0xFEEB, 0x1F000028, 0.0f, 0.0f, 0.0f, 0);
             *var_s2 = temp_v0;
             if (sp186 == 0) {
                 var_v0_2 = 0x1F000036;
@@ -190,20 +190,20 @@ block_15:
             M2C_FIELD(var_s0_2, f32 *, 0) = var_fv0_2;
             if (D_800BFE80 == -1.0f) {
                 M2C_FIELD(var_s0_2, f32 *, 4) = 46.08f;
-            } else if (D_8011F939 == 0x10) {
+            } else if (gSfxVariant == 0x10) {
                 M2C_FIELD(var_s0_2, f32 *, 4) = -122.88f;
             } else {
                 M2C_FIELD(var_s0_2, f32 *, 4) = -46.08f;
             }
             M2C_FIELD(var_s0_2, f32 *, 8) = 256.0f;
-            func_80022B40(&sp130, var_s0_2, sp170);
-            M2C_FIELD(*var_s2, f32 *, 0xA4) = (f32) (M2C_FIELD(&D_800BFE60, f32 *, 0) + sp170[0]);
-            M2C_FIELD(*var_s2, f32 *, 0xA8) = (f32) (M2C_FIELD(&D_800BFE60, f32 *, 4) + sp170[1]);
-            M2C_FIELD(*var_s2, f32 *, 0xAC) = (f32) (M2C_FIELD(&D_800BFE60, f32 *, 8) + sp170[2]);
+            transformPointByMtx(&sp130, var_s0_2, sp170);
+            M2C_FIELD(*var_s2, f32 *, 0xA4) = (f32) (M2C_FIELD(&gEffectOriginX, f32 *, 0) + sp170[0]);
+            M2C_FIELD(*var_s2, f32 *, 0xA8) = (f32) (M2C_FIELD(&gEffectOriginX, f32 *, 4) + sp170[1]);
+            M2C_FIELD(*var_s2, f32 *, 0xAC) = (f32) (M2C_FIELD(&gEffectOriginX, f32 *, 8) + sp170[2]);
             if (sp186 == 0) {
-                func_8001DC84(0xF);
+                playSfx(0xF);
             }
-            func_800278F8(3);
+            waitFrames(3);
             var_s2 += 4;
             var_s1 += 1;
             var_s0_2 += 0xC;
@@ -214,9 +214,9 @@ block_15:
     var_s1_2 = 0;
     if (temp_v0_3 != 0) {
         do {
-            if (func_800205BC(0xF) & 0xFF) {
-                temp_s0 = func_8002050C(temp_a0_2 - 1);
-                temp_t0 = M2C_FIELD(func_800277D0(&func_8000798C, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
+            if (rollPercent(0xF) & 0xFF) {
+                temp_s0 = randomIndex(temp_a0_2 - 1);
+                temp_t0 = M2C_FIELD(createEffectTask(&updateSparkParticle, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
                 var_a2 = &sp130;
                 var_a3 = temp_t0;
                 do {
@@ -228,18 +228,17 @@ block_15:
                     var_a3 += 0x10;
                 } while (var_a2 != sp170);
                 temp_v0_4 = (temp_s0 * 0xC) + &sp20[0];
-                temp_a1 = M2C_FIELD(temp_v0_4, s32 *, 0x48);
                 M2C_FIELD(temp_t0, s32 *, 0x44) = (s32) M2C_FIELD(temp_v0_4, s32 *, 0x40);
                 M2C_FIELD(temp_t0, s32 *, 0x48) = (s32) M2C_FIELD(temp_v0_4, s32 *, 0x44);
-                M2C_FIELD(temp_t0, s32 *, 0x4C) = temp_a1;
+                M2C_FIELD(temp_t0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_v0_4, s32 *, 0x48);
                 M2C_FIELD(temp_t0, M2C_UNK **, 0x40) = (void *) (&sp20[0])[temp_s0];
-                func_8001DC84(4, temp_a1, var_a2, var_a3);
+                playSfx(4);
             }
-            func_800278F8(1);
+            waitFrames(1);
             var_s1_2 += 1;
         } while (var_s1_2 < temp_v0_3);
     }
-    func_800278F8(0xF);
+    waitFrames(0xF);
     var_s2_2 = 4;
     var_s5 = 0;
     var_s1_3 = 0;
@@ -249,17 +248,17 @@ block_15:
     sp19C = (temp_s6 * 4) + 0x1A;
     do {
         if (((var_s2_2 & 0xFFFF) == 4) && (var_s1_3 < temp_s6)) {
-            func_8001DC84(0x13);
+            playSfx(0x13);
             temp_v1 = *var_s4;
             var_s4 += 4;
             var_s1_3 += 1;
             var_s2_2 = 0;
             M2C_FIELD(temp_v1, M2C_UNK **, 0xA0) = &D_8005A3E8;
         }
-        if (func_800205BC(0x1E) & 0xFF) {
-            temp_v0_5 = func_8002050C(temp_s6 - 1);
+        if (rollPercent(0x1E) & 0xFF) {
+            temp_v0_5 = randomIndex(temp_s6 - 1);
             if (M2C_FIELD((&sp20[0])[temp_v0_5], s32 *, 0xA0) == 0) {
-                temp_t0_2 = M2C_FIELD(func_800277D0(&func_8000798C, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
+                temp_t0_2 = M2C_FIELD(createEffectTask(&updateSparkParticle, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
                 var_a2_2 = &sp130;
                 var_a3_2 = temp_t0_2;
                 do {
@@ -271,27 +270,26 @@ block_15:
                     var_a3_2 += 0x10;
                 } while (var_a2_2 != sp194);
                 temp_v0_6 = (temp_v0_5 * 0xC) + &sp20[0];
-                temp_a1_2 = M2C_FIELD(temp_v0_6, s32 *, 0x48);
                 M2C_FIELD(temp_t0_2, s32 *, 0x44) = (s32) M2C_FIELD(temp_v0_6, s32 *, 0x40);
                 M2C_FIELD(temp_t0_2, s32 *, 0x48) = (s32) M2C_FIELD(temp_v0_6, s32 *, 0x44);
-                M2C_FIELD(temp_t0_2, s32 *, 0x4C) = temp_a1_2;
+                M2C_FIELD(temp_t0_2, s32 *, 0x4C) = (s32) M2C_FIELD(temp_v0_6, s32 *, 0x48);
                 M2C_FIELD(temp_t0_2, M2C_UNK **, 0x40) = (void *) (&sp20[0])[temp_v0_5];
-                func_8001DC84(4, temp_a1_2, var_a2_2, var_a3_2);
+                playSfx(4);
             }
         }
-        func_800278F8(1);
+        waitFrames(1);
         var_s5 += 1;
         var_s2_2 += 1;
     } while ((var_s5 & 0xFFFF) < sp19C);
-    func_80021D18(0x300);
-    func_800278F8(0xF);
+    freeSpritesByGroup(0x300);
+    waitFrames(0xF);
     if (arg1 != NULL) {
         var_a0_2 = 0xE;
         if (sp186 == 1) {
             var_a0_2 = 5;
         }
         var_s1_4 = 0;
-        func_8001DC84(var_a0_2);
+        playSfx(var_a0_2);
         var_s0_3 = 0 * 4;
         if (var_fp & 0xFFFF) {
             do {
@@ -299,11 +297,12 @@ block_15:
                 sp120[1] = 0;
                 sp120[0] = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(*temp_s0_2, f32 *, 0xA4);
                 sp120[2] = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(*temp_s0_2, f32 *, 0xAC);
-                temp_fs2 = func_800242EC(sp120);
+                temp_fs2 = vec3Length(sp120, unset_a1);
                 temp_fs0 = M2C_FIELD(arg1, f32 *, 4) - M2C_FIELD(*temp_s0_2, f32 *, 0xA8);
                 temp_fs1_2 = (f32) func_800536D0((f64) sp120[0], (f64) sp120[2]);
-                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0xA0) = &D_8005A464;
-                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x94) = func_80026690(0x28);
+                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0xA0) = &gSparkFrameList;
+                allocChunkData(0x28);
+                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x94) = (void *) unset_v0;
                 temp_v0_7 = M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x94);
                 M2C_FIELD(temp_v0_7, u16 *, 0x24) = sp186;
                 M2C_FIELD(temp_v0_7, f32 *, 0) = temp_fs2;
@@ -316,11 +315,11 @@ block_15:
                 M2C_FIELD(temp_v0_7, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 4);
                 var_s1_4 += 1;
                 M2C_FIELD(temp_v0_7, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 8);
-                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x90) = &func_80008188;
-                func_800278F8(5);
+                M2C_FIELD(*temp_s0_2, M2C_UNK **, 0x90) = &updateOrbitEffect;
+                waitFrames(5);
                 var_s0_3 = var_s1_4 * 4;
             } while (var_s1_4 < (u32) (var_fp & 0xFFFF));
         }
-        func_800278F8(0x4B);
+        waitFrames(0x4B);
     }
 }

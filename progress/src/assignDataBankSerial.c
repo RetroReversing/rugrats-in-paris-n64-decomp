@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800680E0[];
-extern u8 D_80068104[];
+extern u8 gDataBankReady[];
+extern u8 gDataBankSlots[];
 extern s32 D_80069330;
 
-/* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ s32 assignDataBankSerial(s32 slotIndex) {
-    u8 *__base_D_800E2CC0;
+/* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ /* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ s32 assignDataBankSerial(s32 slotIndex) {
+    u8 *bankState;
     
 s32 __repair_phase_temp_a0;
 s32 __repair_phase___repair_phase_temp_a0;
@@ -28,29 +28,29 @@ s32 __repair_phase___repair_phase_temp_a0;
     u32 scanIndex;
 
     for (;;) {
-s32 __block___repair_phase_temp_a0;
-u32 __block_var_v1;
-s32 cache;
+s32 scanOffset;
+u32 slotsChecked;
+s32 currentSerial;
 
-        __block_var_v1 = 0;
+        slotsChecked = 0;
 loop_2:
         ;
-        cache = D_80069330;
-        __block___repair_phase_temp_a0 = 0;
+        currentSerial = D_80069330;
+        scanOffset = 0;
         for (;;) {
-            if ((*((__base_D_800E2CC0 = D_800680E0) + __block___repair_phase_temp_a0) == 0) || (__block_var_v1 == slotIndex) || (*(s32 *)(D_80068104 + __block___repair_phase_temp_a0) != cache)) {
-                __block_var_v1 += 1;
-                __block___repair_phase_temp_a0 += 0x1228;
-                if (__block_var_v1 < 2U) {
+            if ((*((bankState = gDataBankReady) + scanOffset) == 0) || (slotsChecked == slotIndex) || (*(s32 *)(gDataBankSlots + scanOffset) != currentSerial)) {
+                slotsChecked += 1;
+                scanOffset += 0x1228;
+                if (slotsChecked < 2U) {
                     continue;
                 }
             }
             break;
         }
-        if (__block_var_v1 != 2) {
+        if (slotsChecked != 2) {
             __repair_phase___repair_phase_temp_a0 = D_80069330 + 1;
             D_80069330 = __repair_phase___repair_phase_temp_a0;
-            __block_var_v1 = 0;
+            slotsChecked = 0;
             if (__repair_phase___repair_phase_temp_a0 == -1) {
                 D_80069330 = 0;
                 continue;
@@ -60,11 +60,11 @@ loop_2:
         break;
     }
     __repair_phase_temp_a0 = slotIndex * 0x1228;
-    *(s32 *)(D_80068104 + __repair_phase_temp_a0) = D_80069330;
+    *(s32 *)(gDataBankSlots + __repair_phase_temp_a0) = D_80069330;
     nextSerial = D_80069330 + 1;
     D_80069330 = nextSerial;
     if (nextSerial == -1) {
         D_80069330 = 0;
     }
-    return *(s32 *)(D_80068104 + __repair_phase_temp_a0);
+    return *(s32 *)(gDataBankSlots + __repair_phase_temp_a0);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Advances the stream state byte from 2 to 3; other states are left alone. */ void advanceStreamStateToThree(void *stream) {
+/* Advances the stream state byte at offset 0x11DD from 2 to 3; other states are left alone. */ /* Advances the stream state byte from 2 to 3; other states are left alone. */ void advanceStreamStateToThree(void *stream) {
     if (M2C_FIELD(stream,const  const s8 *, 0x11DD) == 2) {
         M2C_FIELD(stream, s8 *, 0x11DD) = 3;
     }

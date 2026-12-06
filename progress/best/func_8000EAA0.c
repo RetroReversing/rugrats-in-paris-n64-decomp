@@ -16,36 +16,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021C0C(s32);                         /* extern */
-M2C_UNK func_80021CB4(M2C_UNK);                     /* extern */
-M2C_UNK func_80022010(M2C_UNK *);                   /* extern */
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-s32 func_80027C4C(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-extern s32 D_800BEC1C;
-extern s32 D_800C0144;
-extern s32 D_800C014C;
-extern s8 D_801176D8;
-extern void *D_80117818;
-extern s8 D_8011F939;
-extern s8 D_8011F968;
+M2C_UNK freeSprite(s32);                         /* extern */
+M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
+M2C_UNK forEachSprite(M2C_UNK *);                   /* extern */
+void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+s32 findTaskByMaskedId(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+extern s32 gMenuCursor;
+extern s32 gButtonsHeld;
+extern s32 gButtonsPressed;
+extern s8 gMenuState;
+extern void *gActiveMenu;
+extern s8 gSfxVariant;
+extern s8 gTitleRestart;
 extern s8 D_8011FD45;
-extern M2C_UNK func_8000949C;
-extern M2C_UNK func_8000EA78;
+extern M2C_UNK runTitleScreen;
+extern M2C_UNK setSpriteLayerOffsetDown;
 
 void func_8000EAA0(void) {
-    func_80021C0C(D_800BEC1C);
-    func_80021CB4(0xFE02);
-    func_80022010(&func_8000EA78);
-    M2C_FIELD(D_80117818, s32 *, 8) = 0;
+    freeSprite(gMenuCursor);
+    freeObjectsById(0xFE02);
+    forEachSprite(&setSpriteLayerOffsetDown);
+    M2C_FIELD(gActiveMenu, s32 *, 8) = 0;
     D_8011FD45 = 0;
-    D_801176D8 = 2;
-    D_800C0144 = 0;
-    D_800C014C = 0;
-    if (((D_8011F939 != 0x11) & (D_8011F939 != 7)) && ((u32) ((unsigned char)(D_8011F939 - 0x23)) >= 2U)) {
-        if (func_80027C4C(0x11C5E1, -1, 0) == 0) {
-            *M2C_FIELD(func_800277D0(&func_8000949C, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;
+    gMenuState = 2;
+    gButtonsHeld = 0;
+    gButtonsPressed = 0;
+    if (((gSfxVariant != 0x11) & (gSfxVariant != 7)) && ((u32) ((unsigned char)(gSfxVariant - 0x23)) >= 2U)) {
+        if (findTaskByMaskedId(0x11C5E1, -1, 0) == 0) {
+            *M2C_FIELD(createEffectTask(&runTitleScreen, 0, 0x11C5E1, 0xFA, 0x800, 0x10, 0), s32 **, 0x24) = 0;
             return;
         }
-        D_8011F968 = 1;
+        gTitleRestart = 1;
     }
 }

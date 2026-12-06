@@ -40,12 +40,14 @@ void func_80028F04(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
     s32 var_t0_6;
     s32 var_t2;
     s32 var_t6;
+    s32 var_t6_a;
+    s32 var_t6_b;
     s32 var_t6_2;
     s32 var_t7;
     s32 var_v0;
     s32 var_v1;
-    u16 temp_t1;
-    u16 temp_t4;
+    s32 temp_t1 ;
+    s32 temp_t4 ;
     u16 var_a2;
     u16 var_a2_2;
     u16 var_a2_3;
@@ -131,7 +133,7 @@ void func_80028F04(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
         var_t5_2 = var_t5 << var_v1;
         if (temp_a1 >= 0xD) {
             temp_t0_2 = temp_a1 - 0xD;
-            var_v1_2 = *(s32 *)((temp_t0_2 * 2) + sp4);
+            var_v1_2 = ((u16 *)sp4)[temp_t0_2];
             var_a1_2 = 0;
             if (var_t6_2 < (s32) var_v1_2) {
                 var_a1_2 = var_t5_2 >> (0x20 - var_v1_2);
@@ -141,10 +143,13 @@ void func_80028F04(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
                 var_v1_2 -= var_t6_2;
                 var_t6_2 = 0x20;
             }
-            var_t6 = var_t6_2 - var_v1_2;
+            var_t6_a = var_t6_2 - var_v1_2;
             var_t5 = var_t5_2 << var_v1_2;
             var_a1_3 = (var_a1_2 | (var_t5_2 >> (0x20 - var_v1_2))) + *(s32 *)((temp_t0_2 * 4) + (temp_v1 + 0x5C));
-            var_s1 = (var_s1 - 1) - var_a1_3;
+            {
+                s32 span = var_s1 - 1;
+                var_s1 = span - var_a1_3;
+            }
             if (var_a1_3 >= 0) {
                 var_v0_2 = var_a3 + temp_t0;
                 do {
@@ -162,17 +167,17 @@ void func_80028F04(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
                 } while (var_a1_3 >= 0);
             }
         } else {
-            var_a2 = *(s32 *)((temp_a1 * 2) + temp_s6);
+            var_a2 = ((u16 *)temp_s6)[temp_a1];
             var_a1_4 = 0;
             if (var_t6_2 < (s32) var_a2) {
                 var_a2 -= var_t6_2;
                 var_t6_2 = 0x20;
-                var_a1_4 = var_t5_2 >> (0x20 - *(s32 *)((temp_a1 * 2) + temp_s6));
+                var_a1_4 = var_t5_2 >> (0x20 - ((u16 *)temp_s6)[temp_a1]);
                 var_t5_2 = var_s0;
                 var_s0 = *(u32 *)var_t8;
                 var_t8 += 4;
             }
-            var_t6 = var_t6_2 - var_a2;
+            var_t6_b = var_t6_2 - var_a2;
             var_t5 = var_t5_2 << var_a2;
             var_a2_2 = temp_t4;
             var_a1_5 = 0;

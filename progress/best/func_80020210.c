@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800C0C68;
+extern void *gScriptNodeList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 void func_80020210(void) {
@@ -34,7 +34,7 @@ void func_80020210(void) {
     u8 var_a0;
     void *var_t1;
 
-    var_t1 = D_800C0C68;
+    var_t1 = gScriptNodeList;
     if (var_t1 != NULL) {
         do {
             temp_v1 = M2C_FIELD(var_t1, u16 *, 0x124);

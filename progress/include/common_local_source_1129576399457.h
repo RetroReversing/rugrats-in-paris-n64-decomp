@@ -21,3 +21,9 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Sprite object: only the layer field is known so far (offset 0x15C). */
+typedef struct Sprite {
+    char pad0[0x15C];
+    s16 layer; /* 0x15C */
+} Sprite;

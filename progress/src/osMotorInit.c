@@ -68,7 +68,7 @@ static __inline__ void __osMakeMotorData(int channel, OSPifRam *mdata) {
 
 /* Initialises the motor pak on a controller: selects the bank, reads the
  * identity block and, if the pak is not already set up, writes the motor data. */
-s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
+/* Initialises the motor pak on a controller: selects the bank, reads the identity block and, if the pak is not already set up, writes the motor data. */ s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
     s32 ret;
     u8 temp[32];
 

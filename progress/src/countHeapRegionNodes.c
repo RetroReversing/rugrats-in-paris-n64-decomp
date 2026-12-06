@@ -1,0 +1,15 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Counts the nodes in a heap region list, following each node's next pointer until NULL. */ s32 countHeapRegionNodes(s32 *head) {
+    s32 *node;
+    s32 count;
+
+    node = head;
+    count = 0;
+    if (node != NULL) {
+        do {
+            node = (s32 *) *node;
+            count += 1;
+        } while (node != NULL);
+    }
+    return count;
+}

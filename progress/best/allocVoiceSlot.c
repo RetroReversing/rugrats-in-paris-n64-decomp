@@ -1,10 +1,10 @@
-/* Partial candidate from function #657129998487 in project #153; rechecked locally. */
+/* Partial candidate from function #296352744114 in project #69; rechecked locally. */
 inline static s32 __repair_inline(s32 a)
 {
   return a;
 }
 
-extern u8 D_80085814;
+extern u8 gVoiceFreeHead;
 extern u8 D_800BC990;
 extern u8 D_800BCB7C;
 extern u8 D_800BEC21[];
@@ -13,18 +13,18 @@ extern u16 D_80109B1C;
 extern char D_8010A51A[];
 extern u8 D_8011BE1C;
 extern u8 D_8011BF14;
-extern char D_8011BF3C[];
+extern char gVoiceFlags[];
 extern char D_8011BF40[];
 extern char D_8011BF46[];
 extern u8 D_8011BF64[];
 extern char D_8011BFD2[];
 extern u8 D_8011BFD5[];
-extern u8 D_8011F624;
+extern u8 gVoiceLastIndex;
 extern u8 D_8011F626;
-extern char D_8011FC78[];
+extern char gVoiceLinks[];
 extern char D_8011FC79[];
 extern char D_8011FC7A[];
-extern u8 D_8011FD44;
+extern u8 gVoiceCount;
 inline static int inline_fn(s32 arg0)
 {
   return arg0 * 0x1A0;
@@ -54,13 +54,14 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 var_v0_7;
   s32 var_v0_8;
   s32 var_v0_9;
-  u16 var_t2;
+  s32 var_t2;
   u16 var_t2_2;
   u32 temp_a1;
   u32 temp_a2;
   register unsigned short var_a1;
   register u32 var_t0;
   s32 temp_t0_3;
+  s32 temp_t0_3_2;
   s32 var_t0_2;
   u8 var_t0_3;
   u8 var_t0_4;
@@ -85,22 +86,22 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     var_t8 = 0;
     if (var_v0 == 0)
     {
-      var_t8 = var_v1 < ((u8) D_8011FD44);
+      var_t8 = var_v1 < ((u8) gVoiceCount);
     }
     temp_a0 = 0;
     if (((u32) (arg1 & 0xFF)) < var_v1)
     {
       var_t2 = D_80109B1C;
       var_t1 = -1U;
-      if ((var_t2 & 0xFFFF) != 0xFFFF)
+      if ((((u16) var_t2) & 0xFFFF) != 0xFFFF)
       {
-        var_t0 = var_t2 & 0xFFFF;
+        var_t0 = ((u16) var_t2) & 0xFFFF;
         for (;;)
         {
           if ((((u32) (arg0 & 0xFF)) >= var_t0) & ((~var_t1) == 0))
           {
             var_t0_2 = *(D_8010957D + var_t0);
-            var_v0_2 = var_t2 * 4;
+            var_v0_2 = ((u16) var_t2) * 4;
             if (((s32) var_t0_2) != 0xFF)
             {
               {
@@ -118,7 +119,7 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                     temp_a0 += 1;
                     if ((!(var_t8 & 0xFF)) || ((var_v0_4 = var_t0_2 * 4, (*(D_8011BF64 + temp_v1)) == (arg3 & 0xFF))))
                     {
-                      if (!((*((u32 *) (D_8011BF3C + temp_v1))) & 2))
+                      if (!((*((u32 *) (gVoiceFlags + temp_v1))) & 2))
                       {
                         if ((var_t1 == (-1U)) || ((var_v0_4 = var_t0_2 * 4, (((u32) (*((u32 *) (D_8011BF40 + temp_v1)))) < ((u32) (*((u32 *) (D_8011BF40 + inline_fn(var_t1)))))) != 0)))
                         {
@@ -143,12 +144,12 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                 var_t0_2 = __repair_inline(*(D_800BEC21 + var_v0_4));
               }
               while (var_t0_2 != 0xFF);
-              var_v0_2 = var_t2 * 4;
+              var_v0_2 = ((u16) var_t2) * 4;
             }
             var_t2 = *((u16 *) (D_8010A51A + var_v0_2));
-            var_v0_8 = var_t2 & 0xFFFF;
+            var_v0_8 = ((u16) var_t2) & 0xFFFF;
             var_t0 = var_v0_8;
-            if ((var_t2 & 0xFFFF) != 0xFFFF)
+            if ((((u16) var_t2) & 0xFFFF) != 0xFFFF)
             {
               continue;
             }
@@ -161,16 +162,16 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       if (temp_a0 < temp_t0)
       {
         __repair_phase_temp_a0 = arg1 & 0xFF;
-        if ((var_t2 & 0xFFFF) != 0xFFFF)
+        if ((((u16) var_t2) & 0xFFFF) != 0xFFFF)
         {
           var_v0_6 = ((unsigned) temp_a0) < temp_t0;
           for (;;)
           {
             if (var_v0_6)
             {
-              var_v0_7 = var_t2 & 0xFFFF;
+              var_v0_7 = ((u16) var_t2) & 0xFFFF;
               var_t0_3 = *(D_8010957D + var_v0_7);
-              var_v0_7 = var_t2 * 4;
+              var_v0_7 = ((u16) var_t2) * 4;
               if (var_t0_3 != 0xFF)
               {
                 var_v0_8 = var_t0_3 * 2;
@@ -190,11 +191,11 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                 {
                   goto __repair_rows;
                 }
-                var_v0_7 = var_t2 * 4;
+                var_v0_7 = ((u16) var_t2) * 4;
               }
               var_t2 = *((u16 *) (D_8010A51A + var_v0_7));
               var_v0_6 = temp_a0 < temp_t0;
-              if (var_t2 == 0xFFFF)
+              if (((u16) var_t2) == 0xFFFF)
               {
                 var_v0_5 = arg1 & 0xFF;
                 goto block_36;
@@ -220,12 +221,12 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     var_t8 = var_t8 & 0xFF;
 
     var_t1 = -1U;
-    if ((D_80085814 != 0xFF) & (!var_t8))
+    if ((gVoiceFreeHead != 0xFF) & (!var_t8))
     {
       if (1)
       {
       }
-      var_t1 = D_80085814;
+      var_t1 = gVoiceFreeHead;
       goto block_57;
     }
     temp_a2 = arg0 & 0xFF;
@@ -252,7 +253,7 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
                 {
                   if ((!var_t8) || ((var_v0_12 = var_t0_4 * 4, (*(D_8011BF64 + temp_a0)) == (arg3 & 0xFF))))
                   {
-                    if (!((*((u32 *) (D_8011BF3C + temp_a0))) & 2))
+                    if (!((*((u32 *) (gVoiceFlags + temp_a0))) & 2))
                     {
                       if ((var_t1 == (-1U)) || ((var_v0_12 = var_t0_4 * 4, (((u32) (*((u32 *) (D_8011BF40 + inline_fn(var_t1))))) > ((u32) (*((u32 *) (D_8011BF40 + temp_a0))))) != 0)))
                       {
@@ -306,31 +307,24 @@ char allocVoiceSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
           {
             if ((*((u16 *) (D_8011FC7A + __repair_phase___repair_phase_temp_a0))) == 1)
             {
-              temp_a0_2 = __repair_phase___repair_phase_temp_a0 + D_8011FC78;
-              temp_t0_3 = *((u8 *) (((char *) temp_a0_2) + 0));
-              if (temp_t0_3 != 0xFF)
+              temp_a0_2 = __repair_phase___repair_phase_temp_a0 + gVoiceLinks;
+              temp_t0_3_2 = *((u8 *) (((char *) temp_a0_2) + 0));
+              if (temp_t0_3_2 != 0xFF)
               {
-                *(D_8011FC79 + (temp_t0_3 * 4)) = *((u8 *) (((char *) temp_a0_2) + 1));
+                *(D_8011FC79 + (temp_t0_3_2 * 4)) = *((u8 *) (((char *) temp_a0_2) + 1));
               }
               else
               {
-                D_80085814 = *((u8 *) (1 + ((char *) temp_a0_2)));
+                gVoiceFreeHead = *((u8 *) (1 + ((char *) temp_a0_2)));
               }
-              if (var_t8 || D_8011F626)
+              temp_t0_3_2 = *((u8 *) (((char *) temp_a0_2) + 1));
+              if (temp_t0_3_2 != 0xFF)
               {
-                temp_t0_3 = *((u8 *) (((char *) temp_a0_2) + 1));
+                *(gVoiceLinks + (temp_t0_3_2 * 4)) = *((u8 *) (((char *) temp_a0_2) + 0));
               }
-              else
+              if (!(var_t1 != gVoiceLastIndex))
               {
-                temp_t0_3 = *((u8 *) (((char *) temp_a0_2) + 1));
-              }
-              if (temp_t0_3 != 0xFF)
-              {
-                *(D_8011FC78 + (temp_t0_3 * 4)) = *((u8 *) (((char *) temp_a0_2) + 0));
-              }
-              if (!(var_t1 != D_8011F624))
-              {
-                D_8011F624 = *((u8 *) (((char *) temp_a0_2) + 0));
+                gVoiceLastIndex = *((u8 *) (((char *) temp_a0_2) + 0));
                 *((s16 *) (((char *) temp_a0_2) + 2)) = 0;
               }
               else

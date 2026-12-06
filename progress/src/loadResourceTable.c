@@ -1,0 +1,66 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+s32 addResourceRequest();
+u32 *getChainLinkValue();
+s32 parseDecimalInt();
+extern char D_80085818[];
+extern char D_800C05F0[];
+
+/* Resource handler for type 0x62: parses the request's file index, queues a load if one is given, then converts each table entry's 64-byte-unit offsets into pointers and clears the request's pending flag. */ s32 loadResourceTable(s32 dest, void *request, s32 *outTable) {
+    s32 *item;
+    s32 fileIndex;
+    u32 *table;
+    u32 count;
+    u32 entryIndex;
+    u32 itemIndex;
+    void *entry;
+    s32 unusedAdd;
+    s32 pad[4];
+
+    fileIndex = 0;
+    if (M2C_FIELD(request, u8 *, 8) != 0) {
+        fileIndex = parseDecimalInt(request + 8);
+        addResourceRequest(D_800C05F0, fileIndex, dest);
+    }
+    table = getChainLinkValue(D_80085818, fileIndex);
+    count = *table;
+    entry = dest + 4;
+    entryIndex = 0;
+    { s8 *base = (s8 *)table + 4;
+    itemIndex = (count * 8); item = entry + itemIndex;
+    if (count != 0) {
+        do {
+            itemIndex = 0;
+            M2C_FIELD(entry, s32 **, 4) = item;
+            if (M2C_FIELD(entry, u32 *, 0) != 0) {
+                do {
+                    *item = (s32) (base + (*item << 6));
+                    itemIndex += 1;
+                    item += 1;
+                } while (itemIndex < (u32) M2C_FIELD(entry, u32 *, 0));
+            }
+            entryIndex += 1;
+            entry += 8;
+        } while (entryIndex < count);
+    }
+    M2C_FIELD(request, u16 *, 2) &= 0xFFFE;
+    *outTable = dest;
+    return 1;
+}
+}

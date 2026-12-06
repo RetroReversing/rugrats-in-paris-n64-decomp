@@ -2,7 +2,7 @@
 /* identical to advanceLoopPosition in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-f64 func_80039C44();
+f64 truncToU32Float();
 extern f64 D_800665B0;
 extern f64 D_800665B8;
 extern f64 D_800665C0;
@@ -12,91 +12,91 @@ extern f64 D_800665D8;
 extern f64 D_800665E0;
 extern f64 D_800665E8;
 
-/* Advances a looping position by speed*frames, wrapping in the loop range or clamping at the end. */ void advanceLoopPosition(void *obj, s32 frames) {
-    register f64 posNext;
-    f64 step;
-    f64 pos;
-    f64 wraps;
-    s32 endRaw;
-    f64 loopEnd;
-    f64 loopEndF;
-    f64 loopLenF;
-    register f64 loopLenCF;
-    f64 startF;
-    f64 endF;
-    f64 lastFrameF;
-    s32 frameCount;
-    s32 loopEndRaw;
-    s32 loopEndRawB;
-    s32 loopLenC;
-    s32 startRaw;
-    f64 newPos;
-    s32 lastFrame;
-    s32 loopLen;
-    s32 loopLenB;
+/* Advances a looping animation position by speed * frames, wrapping inside the loop range or clamping at the last frame. */ /* Advances a looping position by speed*frames, wrapping in the loop range or clamping at the end. */ void advanceLoopPosition(void *anim, s32 frameDelta) {
+    register f64 nextPos2;
+    f64 advance;
+    f64 curPos;
+    f64 wrapCount;
+    s32 endFrame;
+    f64 loopEndF64;
+    f64 loopEndFloat;
+    f64 loopLengthF;
+    register f64 loopLengthCF;
+    f64 startFrameF;
+    f64 endFrameF;
+    f64 lastFrameIdxF;
+    s32 frames;
+    s32 loopEndFrame;
+    s32 loopEndFrameB;
+    s32 loopLengthC;
+    s32 startFrame;
+    f64 nextPos;
+    s32 lastFrameIdx;
+    s32 loopLength;
+    s32 loopLengthB;
 
-    loopLen = (*(s32 *)((char *)(obj) + 0x38));
-    frameCount = frames & 0xFFFF;
-    step = (f64) ((*(u16 *)((char *)(obj) + 4)) * frameCount) * D_800665B0;
-    if ((loopLen) && (((*(u8 *)((char *)(obj) + 1)) != 0) || ((*(s32 *)((char *)(obj) + 0x3C)) == 0))) {
-        loopEndRaw = (*(s32 *)((char *)(obj) + 0x34)) + loopLen;
-        loopEnd = (f64) loopEndRaw;
-        if (loopEndRaw < 0) {
-            loopEnd += D_800665B8;
+    loopLength = (*(s32 *)((char *)(anim) + 0x38));
+    frames = frameDelta & 0xFFFF;
+    advance = (f64) ((*(u16 *)((char *)(anim) + 4)) * frames) * D_800665B0;
+    if ((loopLength) && (((*(u8 *)((char *)(anim) + 1)) != 0) || ((*(s32 *)((char *)(anim) + 0x3C)) == 0))) {
+        loopEndFrame = (*(s32 *)((char *)(anim) + 0x34)) + loopLength;
+        loopEndF64 = (f64) loopEndFrame;
+        if (loopEndFrame < 0) {
+            loopEndF64 += D_800665B8;
         }
-        if (func_80039C44(*(f64 *)((char *)obj + 8)) <= loopEnd) {
-            loopLenB = (*(s32 *)((char *)(obj) + 0x38));
-            loopEndRawB = (*(s32 *)((char *)(obj) + 0x34)); loopEndRawB += loopLenB;
-            loopEndF = (f64) loopEndRawB;
-            if (0 > loopEndRawB) {
-                loopEndF += D_800665C0;
+        if (truncToU32Float(*(f64 *)((char *)anim + 8)) <= loopEndF64) {
+            loopLengthB = (*(s32 *)((char *)(anim) + 0x38));
+            loopEndFrameB = (*(s32 *)((char *)(anim) + 0x34)); loopEndFrameB += loopLengthB;
+            loopEndFloat = (f64) loopEndFrameB;
+            if (0 > loopEndFrameB) {
+                loopEndFloat += D_800665C0;
             }
-            pos = (*(f64 *)((char *)(obj) + 8));
-            newPos = pos + step;
-            if (newPos < loopEndF) {
-                (*(f64 *)((char *)(obj) + 8)) = newPos;
+            curPos = (*(f64 *)((char *)(anim) + 8));
+            nextPos = curPos + advance;
+            if (nextPos < loopEndFloat) {
+                (*(f64 *)((char *)(anim) + 8)) = nextPos;
                 return;
             } else {
-                loopLenF = (f64) loopLenB;
-                step = step - (loopEndF - pos);
-                if (loopLenB < 0) {
-                    loopLenF += D_800665C8;
+                loopLengthF = (f64) loopLengthB;
+                advance = advance - (loopEndFloat - curPos);
+                if (loopLengthB < 0) {
+                    loopLengthF += D_800665C8;
                 }
-                wraps = func_80039C44(step / loopLenF);
-                loopLenC = (*(s32 *)((char *)(obj) + 0x38));
-                loopLenCF = (f64) (s32)loopLenC;
-                if (0 > loopLenC) {
-                    loopLenCF += D_800665D0;
+                wrapCount = truncToU32Float(advance / loopLengthF);
+                loopLengthC = (*(s32 *)((char *)(anim) + 0x38));
+                loopLengthCF = (f64) (s32)loopLengthC;
+                if (0 > loopLengthC) {
+                    loopLengthCF += D_800665D0;
                 }
-                step -= wraps * loopLenCF;
-                startRaw = (*(s32 *)((char *)(obj) + 0x34));
-                startF = (f64) startRaw;
-                if (startRaw < 0) {
-                    startF += D_800665D8;
+                advance -= wrapCount * loopLengthCF;
+                startFrame = (*(s32 *)((char *)(anim) + 0x34));
+                startFrameF = (f64) startFrame;
+                if (startFrame < 0) {
+                    startFrameF += D_800665D8;
                 }
-                (*(f64 *)((char *)(obj) + 8)) = (f64) (startF + step);
+                (*(f64 *)((char *)(anim) + 8)) = (f64) (startFrameF + advance);
                 return;
             }
         }
         goto block_19;
     }
 block_19:
-    endRaw = (*(s32 *)((char *)(obj) + 0x30));
-    endF = (f64) endRaw;
-    posNext = (*(f64 *)((char *)(obj) + 8)) + step;
-    if (0 > endRaw) {
-        endF += D_800665E0;
+    endFrame = (*(s32 *)((char *)(anim) + 0x30));
+    endFrameF = (f64) endFrame;
+    nextPos2 = (*(f64 *)((char *)(anim) + 8)) + advance;
+    if (0 > endFrame) {
+        endFrameF += D_800665E0;
     }
-    lastFrame = endRaw - 1;
-    if (posNext >= endF) {
-        lastFrameF = (f64) lastFrame;
-        if (0 > lastFrame) {
-            lastFrameF += D_800665E8;
+    lastFrameIdx = endFrame - 1;
+    if (nextPos2 >= endFrameF) {
+        lastFrameIdxF = (f64) lastFrameIdx;
+        if (0 > lastFrameIdx) {
+            lastFrameIdxF += D_800665E8;
         }
-        (*(f64 *)((char *)(obj) + 8)) = lastFrameF;
+        (*(f64 *)((char *)(anim) + 8)) = lastFrameIdxF;
         return;
     }
-    (*(f64 *)((char *)(obj) + 8)) = posNext;
+    (*(f64 *)((char *)(anim) + 8)) = nextPos2;
 }
 
 

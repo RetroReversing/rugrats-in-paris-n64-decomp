@@ -5,56 +5,56 @@ extern void bzero(void *, s32);
 extern s32 osAiSetNextBuffer(s32, s32);
 extern void osWritebackDCache(s32, s32);
 extern s32 osRecvMesg(void *, u8 **, s32);
-extern u8 D_80069564[24];
-extern s32 D_80069590[24];
-extern volatile u8 D_800695F0;
-extern u32 D_800695F4;
-extern u8 D_800695F8;
-extern volatile u16 D_800695FA;
-extern s32 (*D_80085600)(s32, s32);
-extern u8 D_800BCCA0;
+extern u8 gAudioMsgQueue[24];
+extern s32 gAudioBufferRing[24];
+extern volatile u8 gAudioRingIndex;
+extern u32 gStreamRateScale;
+extern u8 gAudioHaltFlag;
+extern volatile u16 gAudioRingCount;
+extern s32 (*gAudioAlloc)(s32, s32);
+extern u8 gAudioHighRate;
 
-/* Audio worker thread: allocates a ring of 0x300-byte buffers and advances it on each queued message until shutdown */ void audioSilenceThread(void) {
-    u8 *msg;
-    s32 *prevBuf;
-    s32 *nextBuf;
+/* Audio worker thread: allocates a ring of 0x300-byte buffers and advances it on each queued message until shutdown. */ /* Audio worker thread: allocates a ring of 0x300-byte buffers and advances it on each queued message until shutdown */ void audioSilenceThread(void) {
+    u8 *message;
+    s32 *prevBuffer;
+    s32 *nextBuffer;
     s32 i;
     s32 ringCount;
     u32 bufferCount;
-    u8 quit;
+    u8 shouldQuit;
 
-    bufferCount = (-(D_800BCCA0 != 0) & 0x18) | 0x10;
-    D_800695FA = bufferCount;
-    if (D_800695F4 < 0x5623U) {
-        D_800695FA = bufferCount >> 1;
+    bufferCount = (-(gAudioHighRate != 0) & 0x18) | 0x10;
+    gAudioRingCount = bufferCount;
+    if (gStreamRateScale < 0x5623U) {
+        gAudioRingCount = bufferCount >> 1;
     }
-    D_80069590[0] = D_80085600(D_800695FA * 0x300, 0x80);
-    ringCount = *(u16 *)&D_800695FA;
+    gAudioBufferRing[0] = gAudioAlloc(gAudioRingCount * 0x300, 0x80);
+    ringCount = *(u16 *)&gAudioRingCount;
     i = 1;
     if (i < ringCount) {
-        s32 ringLimit = ringCount;
+        s32 ringEnd = ringCount;
         do {
-            D_80069590[i] = D_80069590[i - 1] + 0x300;
+            gAudioBufferRing[i] = gAudioBufferRing[i - 1] + 0x300;
             i++;
-        } while (i < ringLimit);
+        } while (i < ringEnd);
     }
-    bzero((void *)D_80069590[0], D_800695FA * 0x300);
-    quit = 0;
-    osWritebackDCache(D_80069590[0], D_800695FA * 0x300);
-    D_800695F0 = 0;
-    osAiSetNextBuffer(D_80069590[0], 0x300);
+    bzero((void *)gAudioBufferRing[0], gAudioRingCount * 0x300);
+    shouldQuit = 0;
+    osWritebackDCache(gAudioBufferRing[0], gAudioRingCount * 0x300);
+    gAudioRingIndex = 0;
+    osAiSetNextBuffer(gAudioBufferRing[0], 0x300);
     do {
-        osRecvMesg(D_80069564, &msg, 1);
-        if (!D_800695F8) {
-            switch (*msg) {
+        osRecvMesg(gAudioMsgQueue, &message, 1);
+        if (!gAudioHaltFlag) {
+            switch (*message) {
             case 1:
-                D_800695F0 = (D_800695F0 + 1) % (s32)D_800695FA;
-                osAiSetNextBuffer(D_80069590[D_800695F0], 0x300);
+                gAudioRingIndex = (gAudioRingIndex + 1) % (s32)gAudioRingCount;
+                osAiSetNextBuffer(gAudioBufferRing[gAudioRingIndex], 0x300);
                 break;
             case 255:
-                quit = 1;
+                shouldQuit = 1;
                 break;
             }
         }
-    } while (!quit);
+    } while (!shouldQuit);
 }

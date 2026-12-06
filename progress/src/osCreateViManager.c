@@ -73,7 +73,7 @@ typedef struct OSThread_s {
 extern void     osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
 extern void     osStartThread(OSThread *);
 extern void     osSetThreadPri(OSThread *, OSPri);
-extern OSPri    func_8004CF50(OSThread *);
+extern OSPri    osGetThreadPri(OSThread *);
 
 typedef void *OSMesg;
 
@@ -91,7 +91,7 @@ typedef u32 OSEvent;
 extern void     osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
 
 typedef u32 OSIntMask;
-extern u32      func_8004A400(void);
+extern u32      __osDisableInt(void);
 extern void     __osRestoreInt(u32);
 
 typedef struct {
@@ -139,10 +139,10 @@ static void viMgrMain(void* arg);
 
 /* Creates the VI retrace manager thread once. It raises its own priority to
    pri if needed while the thread is set up, then restores it. */
-void osCreateViManager(OSPri pri) {
-    u32 saved_mask;
-    OSPri old_pri;
-    OSPri my_pri;
+/* Creates the VI retrace manager thread once, raising the caller's priority while it is set up */ void osCreateViManager(OSPri pri) {
+    u32 savedMask;
+    OSPri oldPri;
+    OSPri myPri;
 
     if (__osViDevMgr.active) {
         return;
@@ -160,15 +160,15 @@ void osCreateViManager(OSPri pri) {
     viCounterMsg.hdr.retQueue = 0 ;
     osSetEventMesg(7 , &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3 , &viEventQueue, &viCounterMsg);
-    old_pri = -1;
-    my_pri = func_8004CF50(0 );
+    oldPri = -1;
+    myPri = osGetThreadPri(0 );
 
-    if (my_pri < pri) {
-        old_pri = my_pri;
+    if (myPri < pri) {
+        oldPri = myPri;
         osSetThreadPri(0 , pri);
     }
 
-    saved_mask = func_8004A400();
+    savedMask = __osDisableInt();
     __osViDevMgr.active = 1 ;
     __osViDevMgr.thread = &viThreadStorage.thread;
     __osViDevMgr.cmdQueue = &viEventQueue;
@@ -179,9 +179,9 @@ void osCreateViManager(OSPri pri) {
     osCreateThread(&viThreadStorage.thread, 0, viMgrMain, &__osViDevMgr, &viThreadStack[4096 ], pri);
     __osViInit();
     osStartThread(&viThreadStorage.thread);
-    __osRestoreInt(saved_mask);
+    __osRestoreInt(savedMask);
 
-    if (old_pri != -1) {
-        osSetThreadPri(0 , old_pri);
+    if (oldPri != -1) {
+        osSetThreadPri(0 , oldPri);
     }
 }

@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osYieldThread();                            /* extern */
-extern u8 D_80069635;
-extern M2C_UNK (*D_800855EC)();
+extern u8 gAudioFlushPending;
+extern M2C_UNK (*gAudioFlushCallback)();
 
-void flushWorkerCallback(void) {
-    if (D_80069635 != 0) {
-        D_800855EC();
+/* Runs the pending audio flush callback, if one is queued, then yields the thread and clears the pending flag. */ void flushWorkerCallback(void) {
+    if (gAudioFlushPending != 0) {
+        gAudioFlushCallback();
         osYieldThread();
-        D_80069635 = 0;
+        gAudioFlushPending = 0;
     }
 }

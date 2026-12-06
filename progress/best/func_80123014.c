@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800212A8(void *); /* matched callee */
-void * func_80027C4C(s32, s32, void **); /* matched callee */
-s32 func_8002D4AC(s32, s32); /* matched callee */
+s32 isFlagBit0Set(void *); /* matched callee */
+void * findTaskByMaskedId(s32, s32, void **); /* matched callee */
+s32 getDebrisHandle(s32, s32); /* matched callee */
 s32 func_80123014(void *arg0) {
     s32 var_v0;
     s32 var_v0_2;
@@ -28,41 +28,57 @@ s32 func_80123014(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
 
-    var_v0 = 1;
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x10) >= 2U) {
-        temp_v0 = func_80027C4C(M2C_FIELD(arg0, s32 *, 0x18), -1, NULL);
-        if (temp_v0 != NULL) {
+    if ((u32) M2C_FIELD(arg0, u32 *, 0x10) >= 2U)
+    {
+        temp_v0 = findTaskByMaskedId(M2C_FIELD(arg0, s32 *, 0x18), -1, NULL);
+        if (temp_v0 != NULL)
+        {
+            temp_v1_2 = temp_v0;
             temp_a0 = M2C_FIELD(arg0, u32 *, 0x10);
-            if (temp_a0 == 2) {
+            if (temp_a0 == 2)
+            {
                 temp_v1 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x1C) * 4) + M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), s32 *, 0x24));
-                if (temp_v1 != NULL) {
-                    var_v0_2 = func_800212A8(func_8002D4AC(M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 4), s32 *, 0xC), 0)) & 0xFF;
+                if (temp_v1 != NULL)
+                {
+                    var_v0_2 = isFlagBit0Set(getDebrisHandle(M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 4), s32 *, 0xC), 0)) & 0xFF;
                     goto block_9;
                 }
                 goto block_10;
             }
             var_v0 = 1;
-            if (temp_a0 == 3) {
-                temp_v0_2 = (M2C_FIELD(arg0, s32 *, 0x1C) * 4) + M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), s32 *, 0x24);
-                if (M2C_FIELD(temp_v0_2, s32 *, 0x14) != 0) {
+            if (temp_a0 == 3)
+            {
+                temp_v0_2 = (M2C_FIELD(arg0, s32 *, 0x1C) * 4) + M2C_FIELD(M2C_FIELD(temp_v1_2, M2C_UNK **, 4), s32 *, 0x24);
+                if (M2C_FIELD(temp_v0_2, s32 *, 0x14) != 0)
+                {
                     temp_v1_2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x3C);
-                    var_v0 = 0;
-                    if (temp_v1_2 != NULL) {
+                    if (temp_v1_2 != NULL)
+                    {
+                        var_v0 = 0;
                         var_v0_2 = M2C_FIELD(temp_v1_2, u16 *, 0x124) & 0x20;
 block_9:
                         var_v0 = 1;
-                        if (var_v0_2 != 0) {
+                        if (var_v0_2 != 0)
+                        {
                             goto block_10;
                         }
                     }
-                } else {
+                }
+                else
+                {
                     goto block_10;
                 }
             }
-        } else {
+        }
+        else
+        {
 block_10:
             var_v0 = 0;
         }
+    }
+    else
+    {
+      var_v0 = 1;
     }
     return var_v0;
 }

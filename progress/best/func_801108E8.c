@@ -16,37 +16,43 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80000A3C(void *, s16, s32); /* matched callee */
-s32 func_8001DDF0(s32, s32); /* matched callee */
-void func_8002050C(s32); /* matched callee */
-s32 func_800205BC(s32); /* matched callee */
-s32 func_80120774(void *);                             /* extern */
-s32 func_8012077C();                            /* extern */
-extern void *D_8009E928;
+void setActorAnimation(void *, s16, s32); /* matched callee */
+extern void *gLinkedPair;
 
 s32 func_801108E8(void *arg0) {
     s16 temp_v1;
+    s16 var_a1;
 
-    M2C_FIELD(D_8009E928, u16 *, 0x1A) = (u16) (M2C_FIELD(D_8009E928, u16 *, 0x1A) | 8);
+    M2C_FIELD(gLinkedPair, u16 *, 0x1A) = (u16) (M2C_FIELD(gLinkedPair, u16 *, 0x1A) | 8);
     temp_v1 = M2C_FIELD(arg0, s16 *, 2);
     if (temp_v1 != 0x2500) {
         if (temp_v1 < 0x2501) {
             if (temp_v1 != 0x2200) {
+                var_a1 = 0;
                 if (temp_v1 != 0x2300) {
-                    return func_8012077C(0);
+
+                } else {
+                    goto block_13;
                 }
-                func_80000A3C(D_8009E928, 0, 1);
-                return 0;
+            } else {
+                var_a1 = 0x1300;
+                goto block_13;
             }
-            return func_80120774(D_8009E928);
-        }
-        if (temp_v1 != 0x2600) {
+        } else if (temp_v1 != 0x2600) {
             if (temp_v1 != 0x2700) {
-                return func_8012077C();
+
+            } else {
+                var_a1 = 0xC00;
+                goto block_13;
             }
-            return func_80120774(D_8009E928);
+        } else {
+            var_a1 = 0xB00;
+            goto block_13;
         }
-        return func_80120774(D_8009E928);
+    } else {
+block_13:
+        var_a1 = 0xA00;
+        setActorAnimation(gLinkedPair, var_a1, 1);
     }
-    return func_80120774(D_8009E928);
+    return 0;
 }

@@ -1,0 +1,36 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK setSpriteLayer(void *, s32);                 /* extern */
+
+/* Resets a sprite's depth to its default of 1024, sets flags 5 at 0x158, applies the depth as the sprite layer and clears byte 0x150. */
+void resetSpriteLayer(void *sprite) {
+    f32 depth;
+    s32 layer;
+
+    M2C_FIELD(sprite, f32 *, 0x120) = 1024.0f;
+    M2C_FIELD(sprite, u16 *, 0x158) = (u16) (M2C_FIELD(sprite, u16 *, 0x158) | 5);
+    depth = M2C_FIELD(sprite, f32 *, 0x120);
+    if (!(depth >= 2.1474836e9f)) {
+        layer = (s32) depth;
+    } else {
+        layer = (s32) (depth - 2.1474836e9f); layer = layer | 0x80000000;
+    }
+    setSpriteLayer(sprite, layer & 0xFFFF);
+    M2C_FIELD(sprite, s8 *, 0x150) = 0;
+}

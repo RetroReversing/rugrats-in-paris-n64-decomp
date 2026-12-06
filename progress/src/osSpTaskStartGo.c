@@ -33,13 +33,13 @@
 /* identical to func_80192E9C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80033DAC in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osSpTaskStartGo in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_80052600(void);
-void func_80052630(u32 value);
+s32 spDeviceBusy(void);
+void writeSpStatus(u32 value);
 
 /* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */
-void osSpTaskStartGo(void) {
+/* Starts the RSP: waits until it is no longer halted or busy, then writes 0x125 to SP_STATUS. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (func_80052600() != 0);
-    func_80052630(0x125);
+    } while (spDeviceBusy() != 0);
+    writeSpStatus(0x125);
 }

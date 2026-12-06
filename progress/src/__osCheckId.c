@@ -36,7 +36,7 @@ s32 bcmp(void *, s32 *, s32);
  * Returns 0 if it matches, 2 if it does not, or the read error code. */
 s32 __osCheckId(void *pfs)
 {
-    s32 idBuf[8];
+    s32 idPage[8];
     s32 err;
 
     if (*(u8 *)((char *) pfs + 0x65) != 0) {
@@ -48,15 +48,15 @@ s32 __osCheckId(void *pfs)
             return err;
         }
     }
-    err = __osContRamRead(*(s32 *)((char *) pfs + 4), *(s32 *)((char *) pfs + 8), 1, idBuf);
+    err = __osContRamRead(*(s32 *)((char *) pfs + 4), *(s32 *)((char *) pfs + 8), 1, idPage);
     if (err != 0) {
         if (err != 2) {
             return err;
         }
-        err = __osContRamRead(*(s32 *)((char *) pfs + 4), *(s32 *)((char *) pfs + 8), 1, idBuf);
+        err = __osContRamRead(*(s32 *)((char *) pfs + 4), *(s32 *)((char *) pfs + 8), 1, idPage);
         if (err != 0) {
             return err;
         }
     }
-    return (bcmp((char *) pfs + 0xC, idBuf, 0x20) != 0) * 2;
+    return (bcmp((char *) pfs + 0xC, idPage, 0x20) != 0) * 2;
 }

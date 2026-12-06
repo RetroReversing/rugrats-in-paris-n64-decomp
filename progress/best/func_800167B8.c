@@ -17,41 +17,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80022070(s32); /* matched callee */
-void func_800278F8(s32); /* matched callee */
-s32 func_80016684();                                /* extern */
-void *func_800277D0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK func_80016730;
+s32 hasSpriteWithId(s32); /* matched callee */
+void waitFrames(s32); /* matched callee */
+s32 scanSpriteListForBackdrop();                                /* extern */
+void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern M2C_UNK settleSpritesMatchingTask;
 
 void func_800167B8(void) {
     s32 var_s0;
     s16 var_v0;
 
-    if (func_80022070(0x1FE) & 0xFF)
+    if (hasSpriteWithId(0x1FE) & 0xFF)
     {
-        *M2C_FIELD(func_800277D0(&func_80016730, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FE;
-        func_800278F8(6);
+        *M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FE;
+        waitFrames(6);
     }
-    if (func_80022070(0x1FD) & 0xFF)
+    if (hasSpriteWithId(0x1FD) & 0xFF)
     {
-        *M2C_FIELD(func_800277D0(&func_80016730, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FD;
-        func_800278F8(6);
+        *M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FD;
+        waitFrames(6);
     }
-    if (func_80022070(0x1FF) & 0xFF)
+    if (hasSpriteWithId(0x1FF) & 0xFF)
     {
-        *M2C_FIELD(func_800277D0(&func_80016730, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FF;
-        { func_800278F8(6); }
+        *M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = 0x1FF;
+        { waitFrames(6); }
     }
     var_s0 = 0x101;
  do
  {
    {
-          if (func_80022070(var_s0 & 0xFFFF) & 0xFF)
+          if (hasSpriteWithId(var_s0 & 0xFFFF) & 0xFF)
           {
               {
                 {
-     *M2C_FIELD(func_800277D0(&func_80016730, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = (s32) var_s0;
-                func_800278F8(6);
+     *M2C_FIELD(createEffectTask(&settleSpritesMatchingTask, 0, 0, 0xC3, 0x80, 0x80, 0), s32 **, 0x24) = (s32) var_s0;
+                waitFrames(6);
                 }
               }
               var_v0 = var_s0 + 1;
@@ -68,9 +68,9 @@ do { } while (0);
       }
  } while (var_v0 < 0x1FE);
 loop_10:
-    if (func_80016684() & 0xFF)
+    if (scanSpriteListForBackdrop() & 0xFF)
     {
-        func_800278F8(1);
+        waitFrames(1);
         goto loop_10;
     }
 }

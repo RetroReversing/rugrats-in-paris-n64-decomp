@@ -1,0 +1,37 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 dmaReadRom(s32, s32, s32, s32, u8 *); /* matched callee */
+extern u8 D_800C01D8;
+extern s32 gStreamErrorFlag;
+extern M2C_UNK D_80117898;
+
+/* Reads size bytes from the stream's current position into dest over DMA, after checking the request is aligned and in range; sets gStreamErrorFlag on failure. */ s32 readStreamEntry(void *stream, s32 dest, s32 size) {
+    s32 streamPos;
+
+    streamPos = M2C_FIELD(stream, s32 *, 0xC);
+    if ((M2C_FIELD(stream, s32 *, 8) >= (size + streamPos)) && !(size & 1)) {
+        if (dest & 7) {
+            goto block_6;
+        }
+        return dmaReadRom(M2C_FIELD(stream, s32 *, 0x10) + streamPos, dest, size, (s32) &D_80117898, &D_800C01D8) & 0xFF;
+    }
+block_6:
+    gStreamErrorFlag = 8;
+    return 0;
+}

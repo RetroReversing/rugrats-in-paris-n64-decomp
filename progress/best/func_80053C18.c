@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 
 u64 func_80055B50();
 u32 func_80055B70();
-extern s32 D_80085590;
-extern u8 D_801172B0;
+extern s32 gDigitChars;
+extern u8 gFreeListHead;
 
 u8 *func_80053C18(u64 arg0, u32 arg1, s32 arg2) {
   u64 __repair_entry_var_s2;
@@ -33,7 +33,7 @@ do { } while (0);
 
     var_s2 = arg0;
     var_s3 = arg1;
-    var_s4 = &D_801172B0;
+    var_s4 = &gFreeListHead;
     temp = arg2 >> 0x1F;
     temp_s6 = temp;
     do {
@@ -42,7 +42,7 @@ loop_1:
         temp_v1 = (u32) func_80055B70(var_s2, var_s3, temp_s6, arg2);
         do { sp10 = temp_v1;
         var_s4 -= 1;
-        { u8 __repair_narrow = *(u8 *)(temp_v1 + D_80085590); *(u8 *)var_s4 = __repair_narrow; }
+        { u8 __repair_narrow = *(u8 *)(temp_v1 + gDigitChars); *(u8 *)var_s4 = __repair_narrow; }
         do { do { do { temp_ret = func_80055B50(__repair_entry_var_s2, var_s3, temp_s6, arg2); } while (0); } while (0); } while (0);
         var_s2 = temp_ret;
         temp_s6 = (u32) temp_ret;

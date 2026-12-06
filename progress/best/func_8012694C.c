@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80019CC4();
-void func_8001A498();
-f64 func_80053358(f64); /* matched callee */
-s32 func_80000580();
-s32 func_80000888();
-s32 func_8000C88C(s32, s32, f32, f32);
-s32 func_80016E90();
-s32 func_80018990();
-s32 func_80019E24(void *, f32, f32, s32);   /* extern */
-s32 func_80019F00();
-s32 func_8001A2BC();
-s32 func_8001EC50();
-s32 func_8002286C();
+void clearTrackUnk14();
+void scaleObjectAxes();
+f64 libmAcos(f64); /* matched callee */
+s32 transformAabbCorners();
+s32 collectOverlapSlots();
+s32 setSfxVolumeByDistance(s32, s32, f32, f32);
+s32 transformBoxAabb();
+s32 segmentHitsEntity();
+s32 addOwnerSlotEntry(void *, f32, f32, s32);   /* extern */
+s32 applyEntityTracks();
+s32 integrateObjMotion();
+s32 copyOrBuildMtx();
+s32 multiplyMtx4();
 extern char D_801279D8[];
 
 void func_8012694C(void *arg0, void *arg1, s32 arg2) {
@@ -41,7 +41,7 @@ void func_8012694C(void *arg0, void *arg1, s32 arg2) {
     s32 sp18;
     s32 temp_copy;
     f32 sp28[3];
-    char sp38[0x60];
+    char sp38[0x68];
     f32 sp98;
     s32 spA8;
     s32 spE8;
@@ -53,7 +53,6 @@ void func_8012694C(void *arg0, void *arg1, s32 arg2) {
     f32 temp_ft0;
     f32 temp_ft0_2;
     f32 temp_fv1;
-    f32 var_fv1;
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -75,11 +74,11 @@ void func_8012694C(void *arg0, void *arg1, s32 arg2) {
         var_a3 += 0x10;
     }
 if (var_a2 != (__base_D_801279D8 + 0x40)) goto __repair_rows;
-    func_80019F00(arg0, temp_a1, var_a2, var_a3);
-    func_8001A2BC(arg0);
-    func_8001A498(arg0);
-    func_80019CC4((s32) arg0);
-    func_8001EC50(0, arg0 + 0x68, (*(s32 *)((s8 *)arg0 + 4)) + 0x14);
+    applyEntityTracks(arg0, temp_a1, var_a2, var_a3);
+    integrateObjMotion(arg0);
+    scaleObjectAxes(arg0);
+    clearTrackUnk14((s32) arg0);
+    copyOrBuildMtx(0, arg0 + 0x68, (*(s32 *)((s8 *)arg0 + 4)) + 0x14);
     if (arg2 == 1) {
         s32 temp_a1_a1;
         temp_a1_a1 = (*(s32 *)((s8 *)arg0 + 4));
@@ -97,30 +96,30 @@ if (var_a2 != (__base_D_801279D8 + 0x40)) goto __repair_rows;
             (*(s32 *)((s8 *)var_a3_2 + 0xC)) = __repair_store_3;
             var_a3_2 += 0x10;
         } if (var_a2_2 != (temp_a1_a1 + 0x54)) { goto loop_1; }
-        func_8002286C(&spA8, &spE8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, var_a3_2);
+        multiplyMtx4(&spA8, &spE8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, var_a3_2);
     }
-    func_80000580(arg0, 0);
-    func_80016E90(arg0 + 0x1A8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, arg0 + 0x1C0, sp38);
-    func_80000888(arg0, 0);
-    func_80018990(arg0, &sp128, &sp18, &sp98, sp28);
+    transformAabbCorners(arg0, 0);
+    transformBoxAabb(arg0 + 0x1A8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, arg0 + 0x1C0, sp38);
+    collectOverlapSlots(arg0, 0);
+    segmentHitsEntity(arg0, &sp128, &sp18, &sp98, sp28);
     if (sp128 != 0) {
-        func_8000C88C(0x2E, arg0 + 0x68, 256.0f, 5120.0f);
+        setSfxVolumeByDistance(0x2E, arg0 + 0x68, 256.0f, 5120.0f);
         temp_ft0 = ((*(f32 *)((s8 *)arg0 + 0xA0)) * sp98) + ((*(f32 *)((s8 *)arg0 + 0xA8)) * arg2);
         do { do { limit = 0.0f; } while (0); } while (0);
         if (temp_ft0 < limit) {
             temp_fv1 = (*(f32 *)((s8 *)arg0 + 0x180));
             temp_ft0_2 = temp_ft0 / temp_fv1;
-            temp_fv1 = (f32) func_80053358((f64) temp_ft0_2);
+            temp_fv1 = (f32) libmAcos((f64) temp_ft0_2);
             if ((((*(f32 *)((s8 *)arg0 + 0xA0)) * arg2) - ((*(f32 *)((s8 *)arg0 + 0xA8)) * sp98)) < 0.0f) {
-                var_fv1 = temp_fv1 + (*(f32 *)((s8 *)arg0 + 0x184));
+                temp_ft0 = temp_fv1 + (*(f32 *)((s8 *)arg0 + 0x184));
             } else {
-                var_fv1 = (*(f32 *)((s8 *)arg0 + 0x184)) - temp_fv1;
+                temp_ft0 = (*(f32 *)((s8 *)arg0 + 0x184)) - temp_fv1;
             }
-            do { do { do { func_80019E24(arg0, -temp_ft0_2 * temp_fv1 * 1.75f, var_fv1, 1); } while (0); } while (0); } while (0);
+            do { do { do { addOwnerSlotEntry(arg0, -temp_fv1 * temp_ft0_2 * 1.75f, temp_ft0, 1); } while (0); } while (0); } while (0);
             (*(f32 *)((s8 *)arg0 + 0x68)) += sp28[0];
             (*(f32 *)((s8 *)arg0 + 0x6C)) += sp28[1];
             (*(f32 *)((s8 *)arg0 + 0x70)) += sp28[2];
-            func_8001EC50(0, arg0 + 0x68, (*(s32 *)((s8 *)arg0 + 4)) + 0x14);
+            copyOrBuildMtx(0, arg0 + 0x68, (*(s32 *)((s8 *)arg0 + 4)) + 0x14);
             if (arg2 == 1) {
                 temp_a1 = (*(s32 *)((s8 *)arg0 + 4));
                 var_a3_3 = &spE8;
@@ -137,10 +136,10 @@ if (var_a2 != (__base_D_801279D8 + 0x40)) goto __repair_rows;
                     var_a3_3 += 0x10;
                 }
 if (var_a2_2 != (temp_a1 + 0x54)) goto __repair_rows_;
-                func_8002286C(&spA8, &spE8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, var_a3_3);
+                multiplyMtx4(&spA8, &spE8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, var_a3_3);
             }
-            func_80000580(arg0, 0);
-            func_80016E90(arg0 + 0x1A8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, arg0 + 0x1C0, sp38);
+            transformAabbCorners(arg0, 0);
+            transformBoxAabb(arg0 + 0x1A8, (*(s32 *)((s8 *)arg0 + 4)) + 0x14, arg0 + 0x1C0, sp38);
             (*(s32 *)((s8 *)arg1 + 0xC)) = 0x13;
         }
     }

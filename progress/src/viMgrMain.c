@@ -39,22 +39,22 @@ typedef struct {
     OSMesgQueue *evtQueue;
 } OSDevMgr;
 
-extern u16 D_80084260; extern u32 D_800BECAC,D_8009E924; extern u64 D_800C1DB0;
-void *func_80052B30(void); void __osViSwapContext(void); u32 osGetCount(void); void __osTimerInterrupt(void); void osRecvMesg(OSMesgQueue *,void*,s32);void osSendMesg(OSMesgQueue *,OSMesg,s32);
+extern u16 viRetraceCountdown; extern u32 viRetraceTotal,viLastTimerCount; extern u64 viTimerElapsed;
+void *viGetCurrentContext(void); void __osViSwapContext(void); u32 osGetCount(void); void __osTimerInterrupt(void); void osRecvMesg(OSMesgQueue *,void*,s32);void osSendMesg(OSMesgQueue *,OSMesg,s32);
 
 /* VI manager thread. Blocks on the event queue; each VI retrace (message 13)
-   applies the pending context and counts down the frame countdown D_80084260,
+   applies the pending context and counts down the frame countdown viRetraceCountdown,
    notifying the current context's queue when it reaches zero. Timer messages
    (14) go to the OS timer code. */
-void viMgrMain(void *mgr_arg){
- OSDevMgr *mgr;
- u16 *msg=NULL; s32 first=0; u32 count; __OSViContext *ctx; OSDevMgr *q;
- mgr = mgr_arg;
- D_80084260 = ((__OSViContext *)func_80052B30())->retraceCount; if(!D_80084260)D_80084260=1;
- first=0;
- q=mgr;
- for(;;){osRecvMesg(q->evtQueue,&msg,1);switch(*msg){case 13:
- __osViSwapContext(); if(--D_80084260==0){ctx=func_80052B30();if(ctx->msgq)osSendMesg(ctx->msgq,ctx->msg,0);D_80084260=ctx->retraceCount;}
- D_800BECAC++;if(first){first=0;count=osGetCount();D_800C1DB0=count;}
- count=D_8009E924;D_8009E924=osGetCount();count=D_8009E924-count;D_800C1DB0+=count;break;
+/* VI manager thread: waits for VI retrace and timer messages, advances the retrace countdown and frame timing */ void viMgrMain(void *mgr_arg){
+ OSDevMgr *devMgr;
+ u16 *msg=NULL; s32 firstFrame=0; u32 ticks; __OSViContext *ctx; OSDevMgr *mgrCopy;
+ devMgr = mgr_arg;
+ viRetraceCountdown = ((__OSViContext *)viGetCurrentContext())->retraceCount; if(!viRetraceCountdown)viRetraceCountdown=1;
+ firstFrame=0;
+ mgrCopy=devMgr;
+ for(;;){osRecvMesg(mgrCopy->evtQueue,&msg,1);switch(*msg){case 13:
+ __osViSwapContext(); if(--viRetraceCountdown==0){ctx=viGetCurrentContext();if(ctx->msgq)osSendMesg(ctx->msgq,ctx->msg,0);viRetraceCountdown=ctx->retraceCount;}
+ viRetraceTotal++;if(firstFrame){firstFrame=0;ticks=osGetCount();viTimerElapsed=ticks;}
+ ticks=viLastTimerCount;viLastTimerCount=osGetCount();ticks=viLastTimerCount-ticks;viTimerElapsed+=ticks;break;
  case 14:__osTimerInterrupt();break;}}}

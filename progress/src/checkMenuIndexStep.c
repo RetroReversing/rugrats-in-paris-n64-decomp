@@ -1,0 +1,21 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 gMenuItemCount;
+
+/* Returns index if it is still on the menu after a step in direction (-1 up, 1 down), or -1 if the step leaves it. */ s32 checkMenuIndexStep(s32 index, s32 direction) {
+    s32 result;
+
+    if (direction == -1) {
+        result = index;
+        if (index < 0) {
+            return -1;
+        }
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return result;
+    }
+    direction = -1;
+    if (index == gMenuItemCount) {
+        return direction;
+    }
+    
+    return (index);
+}

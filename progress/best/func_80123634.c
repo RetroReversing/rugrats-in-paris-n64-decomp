@@ -16,21 +16,47 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80000580(void *, u8); /* matched callee */
-void func_80000888(void *, s32); /* matched callee */
-void func_80019CC4(s32); /* matched callee */
-void func_80019E24(void *, f32, f32, s32); /* matched callee */
-void func_8001A2BC(void *); /* matched callee */
-void func_8001A498(void *); /* matched callee */
-void func_8001EC50(s32, void *, void *); /* matched callee */
-u32 func_8001F0F0(s32, s32); /* matched callee */
-void func_8001F1DC(s32, s32); /* matched callee */
-s32 func_8001F210(s32, void *, s32); /* matched callee */
-f64 func_80053358(f64); /* matched callee */
-M2C_UNK func_8000C88C(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80016E90(void *, void *, void *, M2C_UNK *); /* extern */
-M2C_UNK func_80018990(void *, s32 *, M2C_UNK *, f32 *, f32 *); /* extern */
-M2C_UNK func_80019F00();                            /* extern */
+void transformAabbCorners(void *, u8); /* matched callee */
+void collectOverlapSlots(void *, s32); /* matched callee */
+void clearTrackUnk14(s32); /* matched callee */
+void addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */
+void integrateObjMotion(void *); /* matched callee */
+void scaleObjectAxes(void *); /* matched callee */
+void copyOrBuildMtx(s32, void *, void *); /* matched callee */
+u32 packNibblePair(s32, s32); /* matched callee */
+void getAssetSubItem(s32, s32); /* matched callee */
+s32 initTrackSet(s32, void *, s32); /* matched callee */
+f64 libmAcos(f64); /* matched callee */
+M2C_UNK setSfxVolumeByDistance(M2C_UNK, void *, f32, f32); /* extern */
+M2C_UNK transformBoxAabb(void *, void *, void *, M2C_UNK *); /* extern */
+M2C_UNK segmentHitsEntity(void *, s32 *, M2C_UNK *, f32 *, f32 *); /* extern */
+M2C_UNK applyEntityTracks();                            /* extern */
+
+typedef struct {
+    char pad0[0x4];
+    void *m4;
+    char pad8[0x1C];
+    s32 m24;
+    char pad28[0x40];
+    f32 m68;
+    f32 m6C;
+    f32 m70;
+    char pad74[0x2C];
+    f32 mA0;
+    char padA4[0x4];
+    f32 mA8;
+    char padAC[0xD4];
+    f32 m180;
+    f32 m184;
+    char pad188[0x60];
+    s32 m1E8;
+} Rec_func_80123634_arg0;
+typedef struct {
+    char pad0[0xC];
+    s32 mC;
+    char pad10[0x4];
+    s32 m14;
+} Rec_func_80123634_arg1;
 
 void func_80123634(void *arg0, void *arg1) {
     s32 spA0;
@@ -51,68 +77,68 @@ void func_80123634(void *arg0, void *arg1) {
     u32 var_a0_2;
 
     spA8 = 0;
-    func_80019F00();
-    func_8001A2BC(arg0);
-    func_8001A498(arg0);
-    func_80019CC4((s32) arg0);
-    func_8001EC50(0, arg0 + 0x68, M2C_FIELD(arg0, M2C_UNK **, 4) + 0x14);
-    func_80000580(arg0, 0U);
-    func_80016E90(arg0 + 0x1A8, M2C_FIELD(arg0, M2C_UNK **, 4) + 0x14, arg0 + 0x1C0, &sp38);
-    func_80000888(arg0, 0);
-    func_80018990(arg0, &spA8, &sp18, &sp98, sp28);
+    applyEntityTracks();
+    integrateObjMotion(arg0);
+    scaleObjectAxes(arg0);
+    clearTrackUnk14((s32) arg0);
+    copyOrBuildMtx(0, arg0 + 0x68, (((Rec_func_80123634_arg0 *) arg0)->m4) + 0x14);
+    transformAabbCorners(arg0, 0U);
+    transformBoxAabb(arg0 + 0x1A8, (((Rec_func_80123634_arg0 *) arg0)->m4) + 0x14, arg0 + 0x1C0, &sp38);
+    collectOverlapSlots(arg0, 0);
+    segmentHitsEntity(arg0, &spA8, &sp18, &sp98, sp28);
     if (spA8 != 0) {
-        if (M2C_FIELD(arg1, s32 *, 0x14) == 2) {
-            if (M2C_FIELD(arg0, s32 *, 0x1E8) > 0) {
-                M2C_FIELD(arg1, s32 *, 0x14) = 0;
+        if ((((Rec_func_80123634_arg1 *) arg1)->m14) == 2) {
+            if ((((Rec_func_80123634_arg0 *) arg0)->m1E8) > 0) {
+                (((Rec_func_80123634_arg1 *) arg1)->m14) = 0;
             } else {
-                M2C_FIELD(arg1, s32 *, 0x14) = 3;
+                (((Rec_func_80123634_arg1 *) arg1)->m14) = 3;
             }
         }
-        temp_fs0 = (M2C_FIELD(arg0, f32 *, 0xA0) * sp98) + (M2C_FIELD(arg0, f32 *, 0xA8) * spA0);
+        temp_fs0 = ((((Rec_func_80123634_arg0 *) arg0)->mA0) * sp98) + ((((Rec_func_80123634_arg0 *) arg0)->mA8) * spA0);
         var_s1 = 0;
         if (temp_fs0 < 0.0f) {
-            temp_fv1 = M2C_FIELD(arg0, f32 *, 0x180);
+            temp_fv1 = (((Rec_func_80123634_arg0 *) arg0)->m180);
             temp_fs0_2 = temp_fs0 / temp_fv1;
-            *M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s16 **, 0x10) = 0;
+            *M2C_FIELD((((Rec_func_80123634_arg0 *) arg0)->m4), s16 **, 0x10) = 0;
             if (temp_fs0_2 <= -0.707f) {
-                func_8001F1DC(func_8001F0F0(M2C_FIELD(arg0, s32 *, 0x24), 7), 0x70001);
-                func_8001F210(unset_v0, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s16 **, 0x10), 0);
+                getAssetSubItem(packNibblePair((((Rec_func_80123634_arg0 *) arg0)->m24), 7), 0x70001);
+                initTrackSet(unset_v0, M2C_FIELD((((Rec_func_80123634_arg0 *) arg0)->m4), s16 **, 0x10), 0);
                 var_a0 = 0x2D;
             } else if (!(temp_fs0_2 >= 0.707f)) {
                 var_s1 = 1;
                 var_a0 = 0x2F;
             } else {
-                func_8001F1DC(func_8001F0F0(M2C_FIELD(arg0, s32 *, 0x24), 7), 0x70000);
-                func_8001F210(unset_v0, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s16 **, 0x10), 0);
+                getAssetSubItem(packNibblePair((((Rec_func_80123634_arg0 *) arg0)->m24), 7), 0x70000);
+                initTrackSet(unset_v0, M2C_FIELD((((Rec_func_80123634_arg0 *) arg0)->m4), s16 **, 0x10), 0);
                 var_a0 = 0x2D;
             }
-            func_8000C88C(var_a0, arg0 + 0x68, 0x43800000, 0x45A00000);
-            temp_fs0_3 = (f32) func_80053358((f64) temp_fs0_2);
-            if (((M2C_FIELD(arg0, f32 *, 0xA0) * spA0) - (sp98 * M2C_FIELD(arg0, f32 *, 0xA8))) < 0.0f) {
-                var_fs0 = temp_fs0_3 + M2C_FIELD(arg0, f32 *, 0x184);
+            setSfxVolumeByDistance(var_a0, arg0 + 0x68, 256.0f, 5120.0f);
+            temp_fs0_3 = (f32) libmAcos((f64) temp_fs0_2);
+            if ((((((Rec_func_80123634_arg0 *) arg0)->mA0) * spA0) - (sp98 * (((Rec_func_80123634_arg0 *) arg0)->mA8))) < 0.0f) {
+                var_fs0 = temp_fs0_3 + (((Rec_func_80123634_arg0 *) arg0)->m184);
                 if (var_s1 & 0xFF) {
-                    var_a0_2 = func_8001F0F0(M2C_FIELD(arg0, s32 *, 0x24), 7);
+                    var_a0_2 = packNibblePair((((Rec_func_80123634_arg0 *) arg0)->m24), 7);
                     var_a1 = 0x70003;
                     goto block_18;
                 }
             } else {
-                var_fs0 = M2C_FIELD(arg0, f32 *, 0x184) - temp_fs0_3;
+                var_fs0 = (((Rec_func_80123634_arg0 *) arg0)->m184) - temp_fs0_3;
                 if (var_s1 & 0xFF) {
-                    var_a0_2 = func_8001F0F0(M2C_FIELD(arg0, s32 *, 0x24), 7);
+                    var_a0_2 = packNibblePair((((Rec_func_80123634_arg0 *) arg0)->m24), 7);
                     var_a1 = 0x70002;
 block_18:
-                    func_8001F1DC((s32) var_a0_2, var_a1);
-                    func_8001F210(unset_v0, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), s16 **, 0x10), 0);
+                    getAssetSubItem((s32) var_a0_2, var_a1);
+                    initTrackSet(unset_v0, M2C_FIELD((((Rec_func_80123634_arg0 *) arg0)->m4), s16 **, 0x10), 0);
                 }
             }
-            func_80019E24(arg0, -temp_fs0_2 * temp_fv1 * 1.75f, var_fs0, 1);
-            M2C_FIELD(arg0, f32 *, 0x68) = (f32) (M2C_FIELD(arg0, f32 *, 0x68) + sp28[0]);
-            M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (M2C_FIELD(arg0, f32 *, 0x6C) + sp28[1]);
-            M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) + sp28[2]);
-            func_8001EC50(0, arg0 + 0x68, M2C_FIELD(arg0, M2C_UNK **, 4) + 0x14);
-            func_80000580(arg0, 0U);
-            func_80016E90(arg0 + 0x1A8, M2C_FIELD(arg0, M2C_UNK **, 4) + 0x14, arg0 + 0x1C0, &sp38);
-            M2C_FIELD(arg1, s32 *, 0xC) = 0x13;
+            addOwnerSlotEntry(arg0, -temp_fs0_2 * temp_fv1 * 1.75f, var_fs0, 1);
+            (((Rec_func_80123634_arg0 *) arg0)->m68) = (f32) ((((Rec_func_80123634_arg0 *) arg0)->m68) + sp28[0]);
+            (((Rec_func_80123634_arg0 *) arg0)->m6C) = (f32) ((((Rec_func_80123634_arg0 *) arg0)->m6C) + sp28[1]);
+            (((Rec_func_80123634_arg0 *) arg0)->m70) = (f32) ((((Rec_func_80123634_arg0 *) arg0)->m70) + sp28[2]);
+            copyOrBuildMtx(0, arg0 + 0x68, (((Rec_func_80123634_arg0 *) arg0)->m4) + 0x14);
+            transformAabbCorners(arg0, 0U);
+            transformBoxAabb(arg0 + 0x1A8, (((Rec_func_80123634_arg0 *) arg0)->m4) + 0x14, arg0 + 0x1C0, &sp38);
+            (((Rec_func_80123634_arg1 *) arg1)->mC) = 0x13;
         }
     }
 }

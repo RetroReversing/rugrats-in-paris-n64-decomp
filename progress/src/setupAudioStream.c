@@ -23,59 +23,59 @@ typedef struct
 } D891A8;
 void bzero(void *, s32);
 void osWritebackDCache(void *, s32);
-void func_80038FC4(void);
-void func_8003900C(void);
-extern u32 D_800695F4;
-extern void *D_80069650;
-extern s32 D_80069654;
-extern void *D_80069658;
-extern void *(*D_80085600)(s32, s32);
-/* Builds a 0x48-byte audio stream descriptor from params (sample counts scaled to the output rate, 192-aligned) and publishes it as the current stream under the worker lock. */ void setupAudioStream(S891A8 *params)
+void workerLockAcquire(void);
+void workerLockRelease(void);
+extern u32 gStreamRateScale;
+extern void *gAudioStream;
+extern s32 gAudioStreamOffset;
+extern void *gStreamBuffer;
+extern void *(*gAudioAlloc)(s32, s32);
+/* Builds an audio stream descriptor from the given params, scaling sample counts to the output rate, and publishes it as the current stream under the worker lock. */ /* Builds a 0x48-byte audio stream descriptor from params (sample counts scaled to the output rate, 192-aligned) and publishes it as the current stream under the worker lock. */ void setupAudioStream(S891A8 *params)
 {
   u32 rate;
   u32 size;
-  s32 bytes;
-  D891A8 *desc;
+  s32 bufBytes;
+  D891A8 *streamDesc;
   u32 i;
-  if (D_80069658 != NULL)
+  if (gStreamBuffer != NULL)
   {
-    u32 scaled = params->rate * D_800695F4;
-    rate = scaled / 1000;
+    u32 scaledRate = params->rate * gStreamRateScale;
+    rate = scaledRate / 1000;
     rate = ((rate / 192) * 192) + 192;
-    desc = D_80085600(0x48, 0);
-    bytes = rate * 2;
-    desc->buf = D_80069658;
-    bzero(D_80069658, bytes);
-    osWritebackDCache(desc->buf, bytes);
-    desc->size = rate;
-    desc->pan = params->pan << 8;
-    desc->count = params->count;
+    streamDesc = gAudioAlloc(0x48, 0);
+    bufBytes = rate * 2;
+    streamDesc->buf = gStreamBuffer;
+    bzero(gStreamBuffer, bufBytes);
+    osWritebackDCache(streamDesc->buf, bufBytes);
+    streamDesc->size = rate;
+    streamDesc->pan = params->pan << 8;
+    streamDesc->count = params->count;
     for (i = 0; i < params->count; i++)
     {
-      desc->lens[i] = (rate = (short) (((D_800695F4 * params->lens[i]) / 1000) + 3)) & 0xFFFC;
-      desc->vol[i] = params->vol[i] << 8;
+      streamDesc->lens[i] = (rate = (short) (((gStreamRateScale * params->lens[i]) / 1000) + 3)) & 0xFFFC;
+      streamDesc->vol[i] = params->vol[i] << 8;
     }
 
     if (params->mode == 1)
     {
       for (i = 0; i < 4; i++)
       {
-        desc->env[i] = params->env[i];
+        streamDesc->env[i] = params->env[i];
       }
 
     }
     else
     {
-      desc->env[0] = 0;
-      desc->env[1] = 0;
-      desc->env[2] = 0;
-      desc->env[3] = 0x7FFF;
+      streamDesc->env[0] = 0;
+      streamDesc->env[1] = 0;
+      streamDesc->env[2] = 0;
+      streamDesc->env[3] = 0x7FFF;
     }
-    osWritebackDCache(desc, 0x48);
-    func_80038FC4();
-    D_80069654 = 0;
-    D_80069650 = desc;
-    func_8003900C();
+    osWritebackDCache(streamDesc, 0x48);
+    workerLockAcquire();
+    gAudioStreamOffset = 0;
+    gAudioStream = streamDesc;
+    workerLockRelease();
   }
 }
 

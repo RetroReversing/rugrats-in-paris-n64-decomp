@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000D8F8(void *, f32 *);                   /* extern */
+f32 getItemHeight(void *, f32 *);                   /* extern */
 
 f32 func_8000D940(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
+  u32 __repair_entry_temp_v1_2;
     f32 sp10;
     f32 temp_fs2;
     f32 var_fs0;
     f32 var_fs1;
     s32 temp_a1;
     s32 temp_a2;
-    s32 temp_a3;
     s32 var_s1;
     u32 temp_v1_2;
     u32 var_s0;
@@ -34,10 +34,10 @@ f32 func_8000D940(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     void *temp_v1;
 
     {
-    temp_a3 = arg3 & 0xFFFF;
+    arg3 &= 0xFFFF;
     temp_a2 = arg2 & 0xFFFF;
     temp_a1 = arg1 & 0xFFFF;
-    temp_v1 = ((temp_a1 + (temp_a3 * temp_a2)) * 4) + arg0;
+    temp_v1 = ((temp_a1 + (arg3 * temp_a2)) * 4) + arg0;
     do { var_fs1 = 0.0f; var_fs0 = 0.0f; } while (0);
     }
     if (!(M2C_FIELD(temp_v1, s32 *, 4) & 0x20)) {
@@ -45,22 +45,23 @@ f32 func_8000D940(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     }
     temp_v0 = (temp_a1 * 4) + arg0;
     temp_fs2 = (f32) M2C_FIELD(temp_v0, s32 *, 0xC);
-    temp_v1_2 = arg4 & 0xFFFF;
+    do { temp_v1_2 = arg4 & 0xFFFF;
     if (temp_v1_2 != 0) {
+        __repair_entry_temp_v1_2 = temp_v1_2;
         var_s0 = 0;
         var_s1 = 0;
         __repair_rows: {
-            if (var_s0 == temp_a3) {
+            if (var_s0 == arg3) {
                 var_fs1 = var_fs0;
             }
             temp_a0 = temp_v0 + (var_s1 * 4);
             if (M2C_FIELD(temp_a0, s32 *, 4) & 0x20) {
-                var_fs0 = var_fs0 + func_8000D8F8(temp_a0, &sp10) + sp10;
+                var_fs0 = var_fs0 + getItemHeight(temp_a0, &sp10) + sp10;
             }
             var_s0 += 1;
             var_s1 += temp_a2;
         }
-if (var_s0 < temp_v1_2) goto __repair_rows;
-    }
+if (var_s0 < __repair_entry_temp_v1_2) goto __repair_rows;
+    } } while (0);
     return (temp_fs2 - (((s32) var_fs0 - (s32) sp10) / 2.0f)) + var_fs1;
 }

@@ -16,49 +16,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-s32 func_8012031C(u16);                                /* extern */
-s32 func_80120344();                                /* extern */
-s32 func_80120348(u16);                                /* extern */
-extern M2C_UNK func_80125678;
+float cosRad(float); /* matched callee */
+float sinRad(float); /* matched callee */
+extern s16 D_80125AE6;
+extern s16 gLinkedOnGround;
 
 s32 func_8012B1F4(void *arg0, s32 *arg1) {
+    f32 temp_fv0;
     u16 temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0x10), u16 *, 6);
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     if ((s16) temp_a0 < 2) {
-        M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (func_8004C250(M2C_FIELD(arg0, f32 *, 0x78)) * 230.4f);
-        func_8004B770(M2C_FIELD(arg0, f32 *, 0x78));
+        M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (cosRad(M2C_FIELD(arg0, f32 *, 0x78)) * 230.4f);
+        temp_fv0 = sinRad(M2C_FIELD(arg0, f32 *, 0x78)) * 230.4f;
         M2C_FIELD(arg0, f32 *, 0xA4) = 1356.8f;
-        return func_80120344();
+        M2C_FIELD(arg0, f32 *, 0xA8) = temp_fv0;
+        goto block_15;
     }
     if ((s16) temp_a0 < 0xB) {
         M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
-        M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-        if (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0) {
-            return func_8012031C(temp_a0);
+        M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
+        if (gLinkedOnGround != 0) {
+            goto block_12;
         }
-        /* Duplicate return node #20. Try simplifying control flow for better match */
-        return 0;
+        goto block_15;
     }
     if ((s16) temp_a0 < 0x11) {
-        if (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0) {
-            return func_80120348(temp_a0);
+        if (gLinkedOnGround != 0) {
+            return 0;
         }
-        /* Duplicate return node #18. Try simplifying control flow for better match */
-        return func_80120348(temp_a0);
+        goto block_14;
     }
     if ((u32) (temp_a0 - 0x11) >= 0xCU) {
         M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        goto block_15;
+    }
+    if (D_80125AE6 != 0) {
+block_12:
+        M2C_FIELD(arg0, s32 *, 0x20) = 1;
+block_15:
         return 0;
     }
-    if (M2C_FIELD(&func_80125678, s16 *, 0x46E) != 0) {
-        return func_80120344(temp_a0);
-    }
     M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
+    M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    return func_80120348(temp_a0);
+block_14:
+    *arg1 -= 8;
+    return 1;
 }

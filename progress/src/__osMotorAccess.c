@@ -40,18 +40,18 @@ typedef struct {
       u8 datacrc;
 } __OSContRamReadFormat;
 
-extern u8 D_80119690;
+extern u8 gContLastReadDone;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 __osSiRawStartDma(s32, void *);
-void func_8004CDE4(void);
-void func_8004CE50(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
 /* Runs one rumble-pak command on the channel's 32-byte block. flag is the fill byte:
    0 switches the motor off (expects CRC 0), anything else switches it on (expects CRC
    0xEB). Returns 0 on success, 4 if the CRC is wrong, 5 if no pak is plugged in. */
-/* Runs one rumble-pak command on the channel's 32-byte block, switching the motor on or off. */ s32 __osMotorAccess(OSPfs *controller, s32 fillByte) {
-    int i;
+/* Runs one rumble-pak command on the channel's 32-byte block, switching the motor on (fillByte nonzero) or off (fillByte 0). Returns 0 on success, 4 on a bad CRC, 5 if no pak is plugged in. */ /* Runs one rumble-pak command on the channel's 32-byte block, switching the motor on or off. */ s32 __osMotorAccess(OSPfs *controller, s32 fillByte) {
+    int byteIndex;
     s32 ret;
     u8 *block = (u8 *)&__MotorDataBuf[controller->channel];
 
@@ -59,15 +59,15 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         return 5;
     }
 
-    func_8004CDE4();
+    __osSiGetAccess();
     __MotorDataBuf[controller->channel].pifstatus = 1;
     block += controller->channel;
 
-    for (i = 0; i < 32; i++) {
-        ((__OSContRamReadFormat *)block)->data[i] = fillByte;
+    for (byteIndex = 0; byteIndex < 32; byteIndex++) {
+        ((__OSContRamReadFormat *)block)->data[byteIndex] = fillByte;
     }
 
-    D_80119690 = 0xfe;
+    gContLastReadDone = 0xfe;
     __osSiRawStartDma(1, &__MotorDataBuf[controller->channel]);
     osRecvMesg(controller->queue, 0, 1);
     ret = __osSiRawStartDma(0, &__MotorDataBuf[controller->channel]);
@@ -86,7 +86,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         }
     }
 
-    func_8004CE50();
+    __osSiRelAccess();
 
     return ret;
 }

@@ -1,0 +1,45 @@
+typedef struct {
+    void *buf;
+    u8 flag;
+    u8 pad[3];
+} SlotB;
+
+void resetRspPc(void);
+void osDpGetCounters(void *);
+u64 osGetTime(void);
+void osViSetMode(void *);
+void osViSetSpecialFeatures(u32);
+void osViBlack(u8);
+void osViSwapBuffer(void *);
+void requestGfxPump(void);
+
+extern s32 frameSkipFlag;
+extern s32 D_801171A0;
+extern u64 D_80112390;
+extern u64 lastFrameTime;
+extern f32 frameRate;
+extern u8 viResetPending;
+extern s32 gViMode;
+extern SlotB frameBuffers[2];
+extern volatile s32 pendingFrameBuffer;
+extern volatile s32 shownFrameBuffer;
+
+/* Ends the frame: updates the frame rate, applies a pending VI reset, swaps the pending frame buffer onto the screen, then runs the post-frame hook. */ void finishFrame(void) {
+    if (frameSkipFlag != 0) {
+        resetRspPc();
+        return;
+    }
+    osDpGetCounters(&D_801171A0);
+    D_80112390 = osGetTime();
+    frameRate = 1000000.0f / (f32)(((D_80112390 - lastFrameTime) * 64ULL) / 3000ULL);
+    if (viResetPending != 0) {
+        viResetPending = 0;
+        osViSetMode(&gViMode);
+        osViSetSpecialFeatures(0xAA);
+        osViBlack(0);
+    }
+    osViSwapBuffer(frameBuffers[pendingFrameBuffer].buf);
+    shownFrameBuffer = pendingFrameBuffer;
+    pendingFrameBuffer = -1;
+    requestGfxPump();
+}

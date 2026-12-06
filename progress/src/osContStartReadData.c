@@ -20,29 +20,29 @@
 /* identical to func_8001A9D0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072C90 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osContStartReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-extern char D_800BE8D0[];
-extern u8 D_80119690;
+extern char gContPifRam[];
+extern u8 gContLastReadDone;
 s32 osRecvMesg(s32, s32, s32);
-void func_8004CDE4(void);
-void func_8004CE50(void);
+void __osSiGetAccess(void);
+void __osSiRelAccess(void);
 void __osPackReadData(void);
 s32 __osSiRawStartDma(s32, void *);
 
 /* Starts a controller read: if the last PIF command was not a button read, sends the
    packed command first and waits for the reply. Then starts the PIF read DMA and
    returns its result. Holds the PIF lock for the whole sequence. */
-s32 osContStartReadData(s32 mq)
+/* Starts a controller read: if the last PIF command was not a button read, sends the packed command first and waits for the reply. Then starts the PIF read DMA and returns its result. Holds the PIF lock for the whole sequence. */ s32 osContStartReadData(s32 msgQueue)
 {
-    s32 ret;
+    s32 result;
 
-    func_8004CDE4();
-    if (D_80119690 != 1) {
+    __osSiGetAccess();
+    if (gContLastReadDone != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, D_800BE8D0);
-        osRecvMesg(mq, 0, 1);
+        __osSiRawStartDma(1, gContPifRam);
+        osRecvMesg(msgQueue, 0, 1);
     }
-    ret = __osSiRawStartDma(0, D_800BE8D0);
-    D_80119690 = 1;
-    func_8004CE50();
-    return ret;
+    result = __osSiRawStartDma(0, gContPifRam);
+    gContLastReadDone = 1;
+    __osSiRelAccess();
+    return result;
 }

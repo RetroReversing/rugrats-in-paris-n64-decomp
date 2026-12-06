@@ -16,20 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80000A3C(void *, s16, s32); /* matched callee */
-s32 func_8001DDF0(s32, s32); /* matched callee */
-float func_8004B770(float); /* matched callee */
-float func_8004C250(float); /* matched callee */
-M2C_UNK func_80124828(s16);                            /* extern */
-M2C_UNK func_80124854(s16);                            /* extern */
-M2C_UNK func_801248D4();                               /* extern */
-M2C_UNK func_801249A8();                               /* extern */
-M2C_UNK func_80124A14();                               /* extern */
-M2C_UNK func_80124A90();                /* extern */
-M2C_UNK func_80124BA0(void *);                         /* extern */
-M2C_UNK func_8000C358(void *, f32, f32, f32 *, f32 *, s32); /* extern */
-extern s32 D_8011F7DC;
-extern M2C_UNK func_80125678;
+void setActorAnimation(void *, s16, s32); /* matched callee */
+void computeSteerHeading(void *, f32, f32, f32 *, f32 *, u8); /* matched callee */
+s32 playSfxFromBank(s32, s32); /* matched callee */
+float sinRad(float); /* matched callee */
+float cosRad(float); /* matched callee */
+extern s32 gSpriteSequenceFlags;
+extern s16 D_80125AE6;
+extern s16 D_80125AEA;
+extern s16 gLinkedOnGround;
+extern u16 D_80125AF0;
 
 void func_8012F66C(void *arg0, void *arg1) {
     f32 sp18;
@@ -42,157 +38,164 @@ void func_8012F66C(void *arg0, void *arg1) {
     s16 temp_a0;
     s16 temp_a0_2;
     s16 temp_a0_3;
+    s16 temp_v1_2;
     s16 temp_v1_3;
-    s16 temp_v1_4;
+    s16 var_a1;
+    s16 var_a1_2;
     s32 temp_v1;
-    s32 temp_v1_2;
     s32 var_v0;
+    s32 var_v0_2;
     s32 var_v1;
     u16 temp_v0;
 
     var_fs0 = 0.0f;
-    if (!(D_8011F7DC & 0x100)) {
+    if (!(gSpriteSequenceFlags & 0x100)) {
         temp_a0 = M2C_FIELD(arg0, s16 *, 2);
-        if (((temp_a0 != 0x900) & (temp_a0 != 0xB00)) && ((temp_a0 != 0xC00) & (temp_a0 != 0x600)) && ((temp_a0 != 0xE00) & (temp_a0 != 0xF00)) && ((temp_a0 != 0x1000) & (temp_a0 != 0x1100)) && (M2C_FIELD(&func_80125678, s16 *, 0x472) == 0) && (temp_a0 != 0xA00)) {
+        if (((temp_a0 != 0x900) & (temp_a0 != 0xB00)) && ((temp_a0 != 0xC00) & (temp_a0 != 0x600)) && ((temp_a0 != 0xE00) & (temp_a0 != 0xF00)) && ((temp_a0 != 0x1000) & (temp_a0 != 0x1100)) && (D_80125AEA == 0) && (temp_a0 != 0xA00)) {
             if ((M2C_FIELD(arg1, s32 *, 0) & 0x10000) && ((M2C_FIELD(arg1, f32 *, 0x14) != 0.0f) || (M2C_FIELD(arg1, f32 *, 0x18) != 0.0f))) {
-                func_8000C358(arg0, M2C_FIELD(arg1, f32 *, 0x14), M2C_FIELD(arg1, f32 *, 0x18), &sp18, &sp1C, 0);
-                func_801248D4();
-                return;
-            }
-            temp_v1 = M2C_FIELD(arg1, s32 *, 4);
-            var_fv0 = 0.0f;
-            var_fv1 = 0.0f;
-            if (temp_v1 & 0x20) {
-                func_80124828(temp_a0);
-                return;
-            }
-            if (temp_v1 & 0x10) {
-                var_fv0 = 1.0f;
-            }
-            temp_v1_2 = M2C_FIELD(arg1, s32 *, 4);
-            if (!(temp_v1_2 & 0x80)) {
-                if (temp_v1_2 & 0x40) {
-                    var_fv1 = -1.0f;
+                computeSteerHeading(arg0, M2C_FIELD(arg1, f32 *, 0x14), M2C_FIELD(arg1, f32 *, 0x18), &sp18, &sp1C, 0U);
+                var_fs0 = sp18 * 640.0f;
+                M2C_FIELD(arg0, f32 *, 0x78) = sp1C;
+            } else {
+                temp_v1 = M2C_FIELD(arg1, s32 *, 4);
+                var_fv0 = 0.0f;
+                var_fv1 = 0.0f;
+                if (temp_v1 & 0x20) {
+                    var_fv0 = -1.0f;
+                    var_v0 = temp_v1 & 0x80;
+                } else {
+                    if (temp_v1 & 0x10) {
+                        var_fv0 = 1.0f;
+                    }
+                    var_v0 = M2C_FIELD(arg1, s32 *, 4) & 0x80;
                 }
-                var_v0 = 1;
+                if (var_v0 == 0) {
+                    if (M2C_FIELD(arg1, s32 *, 4) & 0x40) {
+                        var_fv1 = -1.0f;
+                    }
+                } else {
+                    var_fv1 = 1.0f;
+                }
+                var_v0_2 = 1;
                 if (var_fv1 == 0.0f) {
-                    var_v0 = 0;
+                    var_v0_2 = 0;
                 }
                 var_v1 = 1;
                 if (var_fv0 == 0.0f) {
                     var_v1 = 0;
                 }
-                if ((var_v0 | var_v1) != 0) {
+                if ((var_v0_2 | var_v1) != 0) {
                     var_fs0 = 640.0f;
-                    func_8000C358(arg0, var_fv1, var_fv0, &sp18, &sp1C, 0);
+                    computeSteerHeading(arg0, var_fv1, var_fv0, &sp18, &sp1C, 0U);
                     M2C_FIELD(arg0, f32 *, 0x78) = sp1C;
                 }
-                M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (var_fs0 * func_8004C250(M2C_FIELD(arg0, f32 *, 0x78)));
-                M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (var_fs0 * func_8004B770(M2C_FIELD(arg0, f32 *, 0x78)));
-                goto block_31;
             }
-            func_80124854(temp_a0);
-            return;
+            M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (var_fs0 * cosRad(M2C_FIELD(arg0, f32 *, 0x78)));
+            M2C_FIELD(arg0, f32 *, 0xA8) = (f32) (var_fs0 * sinRad(M2C_FIELD(arg0, f32 *, 0x78)));
         }
-block_31:
         if (M2C_FIELD(arg1, s32 *, 0) & 0x10000) {
             temp_ft0 = M2C_FIELD(arg1, f32 *, 0x14);
             if (!(temp_ft0 > 0.4f)) {
                 temp_fv0 = M2C_FIELD(arg1, f32 *, 0x18);
                 if (!(temp_fv0 > 0.4f) && !(temp_ft0 < -0.4f) && !(temp_fv0 < -0.4f)) {
-                    goto block_36;
+                    goto block_34;
                 }
-                /* Duplicate return node #38. Try simplifying control flow for better match */
-                M2C_FIELD(&func_80125678, s16 *, 0x46E) = 1;
-                func_801249A8();
-                return;
+                goto block_36;
             }
-            goto block_37;
+            goto block_35;
         }
-block_36:
+block_34:
         if (M2C_FIELD(arg1, s32 *, 4) & 0xF0) {
-block_37:
-            M2C_FIELD(&func_80125678, s16 *, 0x46E) = 1;
-            func_801249A8();
-            return;
+block_35:
+block_36:
+            D_80125AE6 = 1;
+        } else {
+            D_80125AE6 = 0;
         }
-        M2C_FIELD(&func_80125678, s16 *, 0x46E) = 0;
         if (var_fs0 != 0.0f) {
             if (var_fs0 < 0.0f) {
                 if (-var_fs0 < 320.0f) {
-                    func_80124A14();
-                    return;
+                    goto block_43;
                 }
-                goto block_49;
+                goto block_45;
             }
             if (var_fs0 < 320.0f) {
-                temp_v1_3 = M2C_FIELD(arg0, s16 *, 2);
-                if (((temp_v1_3 == 0x200) | (temp_v1_3 == 0)) != 0) {
-                    func_80124A90(arg0);
-                    return;
+block_43:
+                temp_v1_2 = M2C_FIELD(arg0, s16 *, 2);
+                if (((temp_v1_2 == 0x200) | (temp_v1_2 == 0)) != 0) {
+                    setActorAnimation(arg0, 0x300, 0);
+                    goto block_52_end;
                 }
-                goto block_58;
+                goto block_53;
             }
-block_49:
-            temp_v1_4 = M2C_FIELD(arg0, s16 *, 2);
-            if (temp_v1_4 == 0x300) {
-                func_80124A90(arg0);
-                return;
+block_45:
+            temp_v1_3 = M2C_FIELD(arg0, s16 *, 2);
+            if (temp_v1_3 == 0x300) {
+                setActorAnimation(arg0, 0x200, 0);
+                goto block_52_end;
             }
-            if (temp_v1_4 == 0) {
-                func_80124A90(arg0, 0x100);
-                return;
+            if (temp_v1_3 == 0) {
+                setActorAnimation(arg0, 0x100, 0);
+                goto block_52_end;
             }
-            goto block_66;
+            goto block_60;
         }
         temp_a0_2 = M2C_FIELD(arg0, s16 *, 2);
         if ((((temp_a0_2 == 0x100) | (temp_a0_2 == 0x200)) != 0) || (temp_a0_2 == 0x300)) {
-            func_80000A3C(arg0, 0, 0);
+            var_a1 = 0;
+block_52:
+            setActorAnimation(arg0, var_a1, 0);
         }
-block_58:
+block_52_end:;
+block_53:
         if (M2C_FIELD(arg0, s16 *, 2) == 0) {
-            if ((M2C_FIELD(arg1, s32 *, 0xC) & 0x800) && (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0)) {
-                func_8001DDF0(1, 0x2B);
-                func_80000A3C(arg0, 0x600, 0);
+            if ((M2C_FIELD(arg1, s32 *, 0xC) & 0x800) && (gLinkedOnGround != 0)) {
+                playSfxFromBank(1, 0x2B);
+                setActorAnimation(arg0, 0x600, 0);
             }
             if (M2C_FIELD(arg1, s32 *, 0xC) & 0x400) {
-                if (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0) {
-                    func_8001DDF0(1, 0x2B);
-                    func_80124BA0(arg0);
-                    return;
+                if (gLinkedOnGround != 0) {
+                    playSfxFromBank(1, 0x2B);
+                    setActorAnimation(arg0, 0xB00, 0);
+                    goto block_68_end;
                 }
-                goto block_75;
+                goto block_70;
             }
-            goto block_74;
+            goto block_69;
+            goto block_72;
         }
-block_66:
+block_60:
         temp_a0_3 = M2C_FIELD(arg0, s16 *, 2);
         if ((((temp_a0_3 == 0x200) | (temp_a0_3 == 0x100)) != 0) || (temp_a0_3 == 0x300)) {
-            if ((M2C_FIELD(arg1, s32 *, 0xC) & 0x800) && (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0)) {
-                func_8001DDF0(1, 0x2B);
-                func_80000A3C(arg0, 0x500, 0);
+            if ((M2C_FIELD(arg1, s32 *, 0xC) & 0x800) && (gLinkedOnGround != 0)) {
+                playSfxFromBank(1, 0x2B);
+                setActorAnimation(arg0, 0x500, 0);
             }
             if (M2C_FIELD(arg1, s32 *, 0xC) & 0x400) {
-                if (M2C_FIELD(&func_80125678, s16 *, 0x474) != 0) {
-                    func_8001DDF0(1, 0x2B);
-                    func_80000A3C(arg0, 0x900, 0);
-                    goto block_74;
+                if (gLinkedOnGround != 0) {
+                    playSfxFromBank(1, 0x2B);
+                    var_a1_2 = 0x900;
+block_68:
+                    setActorAnimation(arg0, var_a1_2, 0);
+block_68_end:;
+                    goto block_69;
                 }
-                goto block_75;
+                goto block_70;
             }
-block_74:
-            if (M2C_FIELD(&func_80125678, s16 *, 0x474) == 0) {
-block_75:
-                temp_v0 = M2C_FIELD(&func_80125678, u16 *, 0x478) + 1;
-                M2C_FIELD(&func_80125678, u16 *, 0x478) = temp_v0;
+block_69:
+            if (gLinkedOnGround == 0) {
+block_70:
+                temp_v0 = D_80125AF0 + 1;
+                D_80125AF0 = temp_v0;
                 if ((s16) temp_v0 >= 6) {
-                    func_8001DDF0(1, 0x2B);
-                    func_80000A3C(arg0, 0xA00, 0);
+                    playSfxFromBank(1, 0x2B);
+                    setActorAnimation(arg0, 0xA00, 0);
                 }
             }
-            if (M2C_FIELD(&func_80125678, s16 *, 0x472) != 0) {
-                func_8001DDF0(1, 0x2F);
-                func_80000A3C(arg0, 0xE00, 0);
+block_72:
+            if (D_80125AEA != 0) {
+                playSfxFromBank(1, 0x2F);
+                setActorAnimation(arg0, 0xE00, 0);
             }
         }
     }

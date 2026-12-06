@@ -37,16 +37,16 @@ static inline static u16 inline_fn(u16 *arg0)
  * read back to verify), then rebuilds the block from the source record at src
  * and writes it four times to the key slots 1, 3, 4 and 6. dst receives the
  * block. Returns 0 on success or an error code. */
-s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
+/* Repairs a controller pak's ID block for the bank at pfs: finds a free bank, writes the inverted block and rebuilds it from src into dst. */ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
 {
-  u8 blockA[0x20];
-  u8 blockB[0x20];
-  u8 *new_var2;
-  u16 new_var;
-  s32 bank;
+  u8 idBlock[0x20];
+  u8 readBack[0x20];
+  u8 *idBlockEnd;
+  u16 srcByte;
+  s32 bankIdx;
   s32 n;
-  s32 v;
-  s16 keys[4];
+  s32 err;
+  s16 keySlots[4];
   *((s32 *) dst) = -1;
   *(((s32 *) dst) - -1) = osGetCount();
   {
@@ -61,39 +61,39 @@ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
     ((s32 *) dst)[4] = t0;
     ((s32 *) dst)[5] = t1;
   }
-  bank = 0;
-  if (pfs->unk_65 && (v = __osPfsSelectBank(pfs, 0)))
+  bankIdx = 0;
+  if (pfs->unk_65 && (err = __osPfsSelectBank(pfs, 0)))
   {
-    return v;
+    return err;
   }
   do
   {
-    if (v = __osPfsSelectBank(pfs, bank & 0xFF))
+    if (err = __osPfsSelectBank(pfs, bankIdx & 0xFF))
     {
-      return v;
+      return err;
     }
-    if (v = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockA))
+    if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, idBlock))
     {
-      return v;
+      return err;
     }
-    blockA[0] = (u8) (bank | 0x80);
+    idBlock[0] = (u8) (bankIdx | 0x80);
     for (n = 1; n < 0x20; n++)
     {
-      blockA[n] = (u8) (~blockA[n]);
+      idBlock[n] = (u8) (~idBlock[n]);
     }
 
-    if (v = __osContRamWrite(pfs->unk_04, pfs->unk_08, 0, blockA, 0))
+    if (err = __osContRamWrite(pfs->unk_04, pfs->unk_08, 0, idBlock, 0))
     {
-      return v;
+      return err;
     }
-    if (v = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockB))
+    if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, readBack))
     {
-      return v;
+      return err;
     }
     n = 0;
     while (n < 0x20)
     {
-      if (blockB[n] != blockA[n])
+      if (readBack[n] != idBlock[n])
       {
         break;
       }
@@ -104,31 +104,31 @@ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
     {
       break;
     }
-      if (bank > 0)
+      if (bankIdx > 0)
       {
-        if (v = __osPfsSelectBank(pfs, 0))
+        if (err = __osPfsSelectBank(pfs, 0))
         {
-          return v;
+          return err;
         }
-        if (v = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockA))
+        if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, idBlock))
         {
-          return v;
+          return err;
         }
-        if (blockA[0] != 0x80)
+        if (idBlock[0] != 0x80)
         {
           break;
         }
       }
-      bank++;
-    if (bank >= 0x3E)
+      bankIdx++;
+    if (bankIdx >= 0x3E)
     {
       break;
     }
   }
   while (1);
-  if (pfs->unk_65 && (v = __osPfsSelectBank(pfs, 0)))
+  if (pfs->unk_65 && (err = __osPfsSelectBank(pfs, 0)))
   {
-    return v;
+    return err;
   }
   {
     u16 tv0;
@@ -142,19 +142,19 @@ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
     tv0 = ((u16 *) src)[0xC];
     a2p = (u16 *) (((u8 *) dst) + 0x1E);
     a0p = (u16 *) dst;
-    tv1 = (u16) (bank > 0);
-    ((u8 *) dst)[0x1A] = (u8) bank;
+    tv1 = (u16) (bankIdx > 0);
+    ((u8 *) dst)[0x1A] = (u8) bankIdx;
     tv0 = (u16) (tv0 & 0xFFFE);
     tv1 = (u16) (tv1 | tv0);
     ((u16 *) dst)[0xC] = tv1;
-    new_var = (u16) ((u8 *) src)[0x1B];
-    tv0 = new_var;
+    srcByte = (u16) ((u8 *) src)[0x1B];
+    tv0 = srcByte;
     a1p = (u16 *) (((u8 *) dst) + 0x1C);
     a3p = a1p;
     *((u16 *) (((u8 *) dst) + 0x1E)) = 0;
     *a1p = 0;
     ((u8 *) dst)[0x1B] = (u8) tv0;
-    new_var2 = (u8 *) a3p;
+    idBlockEnd = (u8 *) a3p;
     do
     {
       word = inline_fn(a0p);
@@ -166,27 +166,27 @@ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
       acc += (u16) (~word);
       *a2p = acc;
     }
-    while (((u8 *) a0p) < new_var2);
+    while (((u8 *) a0p) < idBlockEnd);
   }
-  keys[0] = 1;
-  keys[1] = 3;
-  keys[2] = 4;
-  keys[3] = 6;
+  keySlots[0] = 1;
+  keySlots[1] = 3;
+  keySlots[2] = 4;
+  keySlots[3] = 6;
   for (n = 0; n < 4; n++)
   {
-    if (v = __osContRamWrite(pfs->unk_04, pfs->unk_08, (u16) keys[n], (u8 *) dst, 1))
+    if (err = __osContRamWrite(pfs->unk_04, pfs->unk_08, (u16) keySlots[n], (u8 *) dst, 1))
     {
-      return v;
+      return err;
     }
   }
 
-  if (v = __osContRamRead(pfs->unk_04, pfs->unk_08, 1, blockA))
+  if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 1, idBlock))
   {
-    return v;
+    return err;
   }
   for (n = 0; n < 0x20; n++)
   {
-    if (blockA[n] != ((u8 *) dst)[n])
+    if (idBlock[n] != ((u8 *) dst)[n])
     {
       return 11;
     }

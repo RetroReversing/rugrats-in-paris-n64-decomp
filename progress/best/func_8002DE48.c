@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002F734(void **, s32, s32);           /* extern */
-extern void *D_80066ED8;
-extern s32 D_80066EDC;
+M2C_UNK gfxSetRenderMode(void **, s32, s32);           /* extern */
+extern void *gRenderModeTable;
+extern s32 gRenderModeIndex;
 
 typedef struct {
     s32 m0;
@@ -113,17 +113,17 @@ u32 __repair_phase_var_s1;
             var_s0 |= ((((Rec_func_8002DE48_var_s3 *) (arg1 + __repair_phase_var_s1 * 4))->mD) << 0x10);
             var_s0 |= (((((Rec_func_8002DE48_var_s3 *) (arg1 + __repair_phase_var_s1 * 4))->mE) << 8));
             if ((((Rec_func_8002DE48_arg1 *) arg1)->m0) & 0x02000000) {
-                var_a1 = (((Rec_func_8002DE48_D_80066ED8 *) D_80066ED8)->m10);
-                var_a2 = (((Rec_func_8002DE48_D_80066ED8 *) D_80066ED8)->m14);
+                var_a1 = (((Rec_func_8002DE48_D_80066ED8 *) gRenderModeTable)->m10);
+                var_a2 = (((Rec_func_8002DE48_D_80066ED8 *) gRenderModeTable)->m14);
                 (((Rec_func_8002DE48_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002DE48_arg0 *) arg0)->m0) | 0x02000000);
                 var_s0 = var_s0 | 0x7F;
             } else {
-                { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0 = (void *) __repair_sum; }
+                { s32 __repair_sum; __repair_sum = (gRenderModeIndex * 8) + (s32) gRenderModeTable; temp_v0 = (void *) __repair_sum; }
                 { void *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); var_a1 = (((Rec_func_8002DE48_temp_v0 *) __fence_temp_v0)->m0); }
                 var_a2 = (((Rec_func_8002DE48_temp_v0 *) temp_v0)->m4);
                 var_s0 = var_s0 | 0xFF;
             }
-            { do { func_8002F734(arg2, var_a1, var_a2); } while (0); }
+            { do { gfxSetRenderMode(arg2, var_a1, var_a2); } while (0); }
             temp_v1 = *arg2;
             *arg2 = temp_v1 + 8;
             (((Rec_func_8002DE48_temp_v1 *) temp_v1)->m4) = var_s0;
@@ -151,18 +151,18 @@ u32 __repair_phase_var_s1;
         var_s0 |= ((((Rec_func_8002DE48_var_s3_2 *) (arg1 + var_s1 * 4))->mD) << 0x10);
         var_s0 |= (((((Rec_func_8002DE48_var_s3_2 *) (arg1 + var_s1 * 4))->mE) << 8));
         if ((((Rec_func_8002DE48_arg1 *) arg1)->m0) & 0x02000000) {
-            var_a1_2 = (((Rec_func_8002DE48_D_80066ED8 *) D_80066ED8)->m10);
-            var_a2_2 = (((Rec_func_8002DE48_D_80066ED8 *) D_80066ED8)->m14);
+            var_a1_2 = (((Rec_func_8002DE48_D_80066ED8 *) gRenderModeTable)->m10);
+            var_a2_2 = (((Rec_func_8002DE48_D_80066ED8 *) gRenderModeTable)->m14);
             (((Rec_func_8002DE48_arg0 *) arg0)->m0) = (s32) ((((Rec_func_8002DE48_arg0 *) arg0)->m0) | 0x02000000);
             var_s0 = var_s0 | 0x7F;
         } else {
-            { s32 __repair_sum; __repair_sum = (D_80066EDC * 8) + (s32) D_80066ED8; temp_v0_3 = (void *) __repair_sum; }
+            { s32 __repair_sum; __repair_sum = (gRenderModeIndex * 8) + (s32) gRenderModeTable; temp_v0_3 = (void *) __repair_sum; }
             { void *__fence_temp_v0_3; do { __fence_temp_v0_3 = temp_v0_3; } while (0); var_a1_2 = (((Rec_func_8002DE48_temp_v0_3 *) __fence_temp_v0_3)->m0); }
             var_a2_2 = (((Rec_func_8002DE48_temp_v0_3 *) temp_v0_3)->m4);
             var_s0 = var_s0 | 0xFF;
         }/*__repair_call_balance*/if(var_s1){
-        func_8002F734(arg2, var_a1_2, var_a2_2);}else{
-        func_8002F734(arg2, var_a1_2, var_a2_2);}
+        gfxSetRenderMode(arg2, var_a1_2, var_a2_2);}else{
+        gfxSetRenderMode(arg2, var_a1_2, var_a2_2);}
         temp_a0_2 = *arg2;
         temp_v1_3 = var_s1 * 2;
         *arg2 = temp_a0_2 + 8;

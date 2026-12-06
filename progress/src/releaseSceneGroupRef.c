@@ -1,0 +1,32 @@
+typedef struct { s32 data; u16 id; u16 pad; u16 ref; u16 pad2; } Entry;
+typedef struct { u16 id; u16 a; u16 b; u16 c; u16 d; u16 e; } Entry2;
+extern s32 gLoadedGroupCount;
+extern Entry gLoadedGroups[];
+extern Entry2 gLoadedGroupIds[];
+void workerLockAcquire(void);
+void workerLockRelease(void);
+
+/* Drops one reference to the loaded scene group with the given id; removes the group from the table when no references remain. Returns 1 if removed. */
+s32 releaseSceneGroupRef(u16 groupId) {
+    s32 groupSlot;
+    s32 shiftSlot;
+
+    workerLockAcquire();
+    for (groupSlot = 0; groupSlot < gLoadedGroupCount; groupSlot++) {
+        if (gLoadedGroupIds[groupSlot].id == groupId) {
+            break;
+        }
+    }
+    if (groupSlot != gLoadedGroupCount) {
+        if (--gLoadedGroups[groupSlot].ref == 0) {
+            for (shiftSlot = groupSlot + 1; shiftSlot < gLoadedGroupCount; shiftSlot++) {
+                gLoadedGroups[shiftSlot - 1] = gLoadedGroups[shiftSlot];
+            }
+            gLoadedGroupCount--;
+            workerLockRelease();
+            return 1;
+        }
+    }
+    workerLockRelease();
+    return 0;
+}

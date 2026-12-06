@@ -1,0 +1,88 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+void queueMainMenu();
+s32 createEffectTask();
+extern u8 D_8005C16C[];
+extern s16 D_80085658[];
+extern s16 gPlayerIndex;
+extern s32 D_800C00E8;
+extern s32 D_800C0C80;
+extern s16 gMenuSlot;
+extern u16 gMenuChoice;
+extern u8 gNumPlayers;
+extern u8 gSfxVariant;
+extern s8 D_8011F93A;
+extern s32 func_80001F34;
+
+extern u16 gMenuChoices[][4];
+
+/* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ /* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ void recordMenuChoice(void) {
+    s32 *__base_D_800C0C80;
+    s16 nextPlayer;
+    s32 *slotCounter;
+    s32 *src;
+    s32 *dst;
+    s32 value;
+    s32 slotCount;
+    s32 i;
+    s32 storedSfxVariant;
+    u8 prevSfxVariant;
+
+    prevSfxVariant = gSfxVariant;
+{
+s8 *held_D_8011F93A = &D_8011F93A;
+storedSfxVariant = (*held_D_8011F93A);
+    (*held_D_8011F93A) = (s8) prevSfxVariant;
+}
+    gSfxVariant = (u8) storedSfxVariant;
+    if (storedSfxVariant == -1) {
+        gSfxVariant = prevSfxVariant;
+        if (gMenuSlot >= 0) {
+            i = 0;
+            if ((u32) (prevSfxVariant - 0x14) < 9U) {
+                src = &D_800C00E8;
+                __base_D_800C0C80 = &D_800C0C80;
+                dst = (void *) (((gPlayerIndex * 0x24)) + (s32) __base_D_800C0C80);
+                do {
+                    value = *src;
+                    src += 1;
+                    i += 1;
+                    *dst = value;
+                    dst += 1;
+                } while (i < 9);
+            }
+            gMenuChoices[gMenuSlot][gPlayerIndex] = gMenuChoice;
+            nextPlayer = gPlayerIndex + 1;
+            gPlayerIndex = nextPlayer;
+            if (nextPlayer >= (s32) gNumPlayers) {
+                slotCounter = (D_80085658[gMenuSlot] * 4) + D_8005C16C;
+                slotCount = *slotCounter;
+                gPlayerIndex = 0;
+                if ((u32) (slotCount - 0x14) < 8U) {
+                    *slotCounter = slotCount + 1;
+                } else {
+                    gMenuSlot += 1;
+                }
+            }
+        }
+        queueMainMenu();
+        return;
+    }
+    createEffectTask(&func_80001F34, 0, 0, 0xFF, 0x800, 0x80, 1);
+}

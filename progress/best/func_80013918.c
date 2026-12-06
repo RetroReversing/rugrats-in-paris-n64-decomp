@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,48 +14,49 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_8000D2D4();
-void func_8000D358();
-s32 func_8001DC84();
-void func_8002050C();
+void menuSetRoot();
+void menuGoBack();
+void placePlayerCursor();
+s32 playSfx();
+void randomIndex();
+void * createEffectTask();
+void * findTaskByMaskedId();
 u16 func_800130D0();
-s32 func_8001364C();
-s32 func_80021F90();
-void *func_800277D0();
-s32 func_80027C4C();
+s32 applyToObjectsById();
 extern s32 D_8005C17C;
 extern char D_8005D128[];
 extern s16 D_80085658;
-extern s16 D_800BE8C0;
-extern s32 D_800C014C;
-extern char D_800C0740[];
-extern u8 D_800C1DB9;
-extern s8 D_8011B8C2;
-extern u16 D_8011B8C8;
-extern s16 D_8011B8DA;
+extern s16 gPlayerIndex;
+extern s32 gButtonsPressed;
+extern char gMenuChoices[];
+extern u8 gPlayerInputLock;
+extern s8 gMenuRunState;
+extern u16 gPlayerCursorIds;
+extern s16 gMenuSlot;
 extern char D_8011BE90[];
 extern s32 D_8011F7E0;
-extern u16 D_8011F7F4;
-extern s16 D_8011F7F6;
+extern u16 gSelectedSfxSlot;
+extern s16 gMenuChoice;
 extern s16 D_8011F7FA;
-extern u8 D_8011F817;
-extern u8 D_8011F818;
-extern char D_8011F819[];
-extern s32 func_8000B350;
-extern s32 func_8000B360;
-extern s32 func_800135EC;
-extern s32 func_800135FC;
-extern s32 func_8001360C;
-extern s32 func_8001361C;
-extern s32 func_800136E4;
-extern s32 func_800137F0;
+extern u8 gMenuActiveSlots;
+extern u8 gNumPlayers;
+extern char gPickupTimers[];
+extern s32 setSpriteDimmed;
+extern s32 clearSpriteDimmed;
+extern s32 setSpriteDrawCommand;
+extern s32 setSpriteDrawCommandPlayer2;
+extern s32 setSpriteDrawCommandPlayer3;
+extern s32 setSpriteDrawCommandPlayer4;
+extern s32 pulsePlayerCursors;
+extern s32 pulseSelectedItems;
 
 void func_80013918(void) {
     u8 sp[256];
     s32 unset_v0;
     s32 *var_a1_4;
-    s32 *var_v1_4;
+    char *var_v1_4;
     s32 var_a1;
     s32 var_a1_2;
     s32 var_a1_3;
@@ -78,25 +78,27 @@ void func_80013918(void) {
     char *var_s6;
     u16 temp_s7;
     u16 var_s2;
-    u32 var_a1_5;
     u32 var_s1;
     u32 var_s1_2;
     u32 var_s1_3;
     u32 var_s1_4;
     u32 var_s1_5;
-    u32 var_v1_3;
     char *var_s5;
     u8 temp_v0;
+    u16 temp;
 
     var_s1 = 0;
-    if (D_8011F818 != 0) {
+    do {
         var_s3 = 0;
-        var_s6 = &D_8011B8C8;
+    } while (0);
+    if (gNumPlayers != 0) {
+        var_s6 = &gPlayerCursorIds;
         var_fp = 0;
-        var_s5 = &D_800C1DB9;
-        var_s4 = &D_800C014C;
+        var_s5 = &gPlayerInputLock;
+        var_s4 = &gButtonsPressed;
 loop_2:
-        var_s2 = *(u16 *)var_s6;
+        temp = *(u16 *)var_s6;
+        var_s2 = temp;
         var_s0 = 0;
         temp_s7 = var_s2;
         if (*(u8 *)var_s5 == 0) {
@@ -152,8 +154,8 @@ block_20:
                             var_s0 = 0x19;
                             var_s2 = func_800130D0(var_a0, var_a1_2);
                         } else if (temp_v1_2 & 0x400) {
-                            func_8001DC84(2);
-                            *M2C_FIELD(func_800277D0(&func_800136E4, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0), u32 **, 0x24) = var_s1;
+                            playSfx(2);
+                            *M2C_FIELD(createEffectTask(&pulsePlayerCursors, 0, -0x0BCCDDEF, 0xC3, 0x800, 0x80, 0), u32 **, 0x24) = var_s1;
                             *(u8 *)var_s5 = 1;
                             *(D_8011BE90 + var_fp) = M2C_FIELD((sp + ((s32) (var_s2 << 0x10) >> 0xF)), u16 *, 0x20);
                         }
@@ -163,42 +165,43 @@ block_20:
         }
         var_v1 = var_s2 << 0x10;
         if (*(s32 *)var_s4 & 0x800) {
-            func_8001DC84(1);
+            playSfx(1);
             if (*(u8 *)var_s5 == 0) {
-                func_8000D358();
-                D_8011B8C2 = 1;
+                menuGoBack();
+                gMenuRunState = 1;
                 return;
             }
-            *M2C_FIELD(func_800277D0(&func_800137F0, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0), u32 **, 0x24) = var_s1;
+            *M2C_FIELD(createEffectTask(&pulseSelectedItems, 0, -0x0BCCDDEF, 0xC3, 0x800, 0x80, 0), u32 **, 0x24) = var_s1;
             var_v1 = var_s2 << 0x10;
             goto block_27;
         }
 block_27:
         if ((var_v1 >> 0x10) != (s16) temp_s7) {
-            func_8001DC84(var_s0);
+            playSfx(var_s0);
             *(u16 *)var_s6 = var_s2;
-            func_8001364C(var_s3 >> 0x10);
-            func_80021F90((temp_s7 - 0x1F5) & 0xFFFF, &func_8000B350);
+            placePlayerCursor((s16) (var_s3 >> 0x10));
+            applyToObjectsById((temp_s7 - 0x1F5) & 0xFFFF, &setSpriteDimmed);
             temp_s0 = (var_s2 - 0x1F5) & 0xFFFF;
-            func_80021F90(temp_s0, &func_8000B360);
-            if (var_s1 != 1) {
-                if (var_s1 != 0) {
-                    if (var_s1 != 2) {
-                        var_a0_2 = (var_s2 - 0x1F5) & 0xFFFF;
-                        var_a1_4 = &func_8001361C;
-                    } else {
-                        var_a1_4 = &func_8001360C;
-                        var_a0_2 = temp_s0;
-                    }
-                } else {
-                    var_a1_4 = &func_800135EC;
+            applyToObjectsById(temp_s0, &clearSpriteDimmed);
+            switch (var_s1) {
+                case 0:
+                    var_a1_4 = &setSpriteDrawCommand;
                     var_a0_2 = temp_s0;
-                }
-            } else {
-                var_a1_4 = &func_800135FC;
-                var_a0_2 = temp_s0;
+                    break;
+                case 1:
+                    var_a1_4 = &setSpriteDrawCommandPlayer2;
+                    var_a0_2 = temp_s0;
+                    break;
+                case 2:
+                    var_a1_4 = &setSpriteDrawCommandPlayer3;
+                    var_a0_2 = temp_s0;
+                    break;
+                default:
+                    var_a0_2 = (var_s2 - 0x1F5) & 0xFFFF;
+                    var_a1_4 = &setSpriteDrawCommandPlayer4;
+                    break;
             }
-            func_80021F90(var_a0_2, var_a1_4);
+            applyToObjectsById(var_a0_2, var_a1_4);
         }
         var_s3 += 0x10000;
         var_s6 += 2;
@@ -206,7 +209,7 @@ block_27:
         var_s5 += 1;
         var_s1 += 1;
         var_s4 += 0x24;
-        if (var_s1 >= (u8) D_8011F818) {
+        if (var_s1 >= (u8) gNumPlayers) {
             goto block_38;
         }
         goto loop_2;
@@ -214,33 +217,33 @@ block_27:
 block_38:
     var_v1_2 = 1;
     var_s1_2 = 0;
-    if (D_8011F818 != 0) {
+    if (gNumPlayers != 0) {
         do {
-            temp_v0 = (&D_800C1DB9)[var_s1_2];
+            temp_v0 = (&gPlayerInputLock)[var_s1_2];
             var_s1_2 += 1;
             var_v1_2 &= -(temp_v0 != 0);
-        } while (var_s1_2 < (u8) D_8011F818);
+        } while (var_s1_2 < (u8) gNumPlayers);
     }
-    if ((var_v1_2 & 0xFF) && (func_80027C4C(0xF4332211, -1, 0) == 0)) {
-        func_8001DC84(0x1F);
+    if ((var_v1_2 & 0xFF) && (findTaskByMaskedId(-0x0BCCDDEF, -1, NULL) == NULL)) {
+        playSfx(0x1F);
         var_s1_3 = 0;
         var_s0_2 = &D_80085658;
         do {
 loop_44:
-            func_8002050C(0xA);
+            randomIndex(0xA);
             temp_a1 = unset_v0;
             var_a2 = 0;
             if (var_s1_3 != 0) {
-                var_v1_3 = 0;
+                var_s1_2 = 0;
                 if (var_s1_3 != 0) {
                     var_a0_3 = &D_80085658;
                     do {
                         if (*(s16 *)var_a0_3 == temp_a1) {
                             var_a2 = 1;
                         }
-                        var_v1_3 += 1;
+                        var_s1_2 += 1;
                         var_a0_3 += 2;
-                    } while (var_v1_3 < var_s1_3);
+                    } while (var_s1_2 < var_s1_3);
                 }
             }
             if (var_a2 & 0xFF) {
@@ -250,34 +253,34 @@ loop_44:
             var_s1_3 += 1;
             var_s0_2 += 2;
         } while (var_s1_3 < 4U);
-        D_8011B8DA = 0;
-        D_800BE8C0 = 0;
-        var_a1_5 = 0;
-        if (D_8011F818 != 0) {
+        gMenuSlot = 0;
+        gPlayerIndex = 0;
+        var_s1_2 = 0;
+        if (gNumPlayers != 0) {
             var_s1_4 = 0;
             do {
-                var_v1_4 = D_800C0740;
+                var_v1_4 = gMenuChoices;
 loop_55:
-                *(s32 *)((var_a1_5 * 2) + var_v1_4) = 0;
+                *(s32 *)((var_s1_2 * 2) + var_v1_4) = 0;
                 var_s1_4 += 1;
                 var_v1_4 += 8;
                 if (var_s1_4 < 4U) {
                     goto loop_55;
                 }
-                var_a1_5 += 1;
+                var_s1_2 += 1;
                 var_s1_4 = 0;
-            } while (var_a1_5 < (u8) D_8011F818);
+            } while (var_s1_2 < (u8) gNumPlayers);
         }
         var_s1_5 = 0;
         D_8005C17C = 0x14;
         D_8011F7E0 = -1;
-        D_8011F7F6 = 0;
-        D_8011F7FA = 0x19 - D_8011F817;
-        D_8011F7F4 = *(D_8011BE90 + (D_800BE8C0 * 2));
+        gMenuChoice = 0;
+        gSelectedSfxSlot = *(u16 *)(D_8011BE90 + (gPlayerIndex * 2));
+        D_8011F7FA = 0x19 - gMenuActiveSlots;
         do {
-            *(D_8011F819 + var_s1_5) = 0;
+            *(gPickupTimers + var_s1_5) = 0;
             var_s1_5 += 1;
         } while (var_s1_5 < 0x11EU);
-        func_8000D2D4(D_8005D128);
+        menuSetRoot(D_8005D128);
     }
 }

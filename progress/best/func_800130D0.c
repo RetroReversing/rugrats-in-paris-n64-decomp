@@ -24,8 +24,8 @@ extern M2C_UNK D_80065DE0;
 extern M2C_UNK D_80065DF8;
 extern M2C_UNK D_80065E10;
 extern M2C_UNK D_80065E28;
-extern M2C_UNK D_8011B8C8;
-extern u8 D_8011F818;
+extern M2C_UNK gPlayerCursorIds;
+extern u8 gNumPlayers;
 
 s16 func_800130D0(s16 arg0, s16 arg1) {
     u8 sp[256];
@@ -140,7 +140,7 @@ s16 func_800130D0(s16 arg0, s16 arg1) {
     spB8 = M2C_UNALIGNED32(M2C_FIELD(&D_80065E28, M2C_UNK *, 0x10));
     spBC = M2C_UNALIGNED32(M2C_FIELD(&D_80065E28, M2C_UNK *, 0x14));
     var_t1 = 0;
-    temp_v0 = *(&D_8011B8C8 + (arg0 * 2));
+    temp_v0 = *(&gPlayerCursorIds + (arg0 * 2));
     temp_t3 = (temp_v0 * 4) + sp;
     var_v0_2 = (u32) arg1 < 7U;
 loop_1:
@@ -175,17 +175,17 @@ loop_1:
     var_t2 = 0;
     if ((s16) temp_a3 != -1) {
         var_v1 = 0;
-        if ((s32) D_8011F818 > 0) {
+        if ((s32) gNumPlayers > 0) {
             var_v0_4 = 0 << 0x10;
             do {
                 temp_v0_3 = var_v0_4 >> 0x10;
-                if ((temp_v0_3 != arg0) && (*(s32 *)((temp_v0_3 * 2) + &D_8011B8C8) == (s16) temp_a3)) {
+                if ((temp_v0_3 != arg0) && (*(s32 *)((temp_v0_3 * 2) + &gPlayerCursorIds) == (s16) temp_a3)) {
                     var_t2 = 1;
                 }
                 temp_v0_2 = var_v1 + 1;
                 var_v1 = temp_v0_2;
                 var_v0_4 = var_v1 << 0x10;
-            } while (temp_v0_2 < (s32) D_8011F818);
+            } while (temp_v0_2 < (s32) gNumPlayers);
         }
         temp_v0_4 = var_t1 + 1;
         if (!(var_t2 & 0xFF) || (var_t1 = temp_v0_4, var_v0_2 = (u32) arg1 < 7U, ((temp_v0_4 < 2) == 0))) {

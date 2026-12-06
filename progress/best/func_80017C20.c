@@ -16,29 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800242EC(void *, void *); /* matched callee */
-void * func_8002D34C(s32 *); /* matched callee */
-s32 func_80017620(s32 *, void *, s32, void *, s32 *); /* extern */
-s32 func_80018784(s32 *, s32, void *, void *);      /* extern */
-
+s32 intersectSegmentPlane(void *, void *, void *, void *, void *); /* matched callee */
+s32 pointInPolygon(void *, void *, void *, void *); /* matched callee */
+f32 vec3Length(void *, void *); /* matched callee */
+void * getRecordByKind(s32 *); /* matched callee */
 s32 func_80017C20(void *arg0) {
-    s32 unset_a1;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp18;
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
+    f32 temp_load;
+    s32 sp1C ; s32 unset_a1 ;
+    s32 sp18 ; s32 sp20 ;
+    s32 sp2C ; s32 sp28 ;
+    s32 sp34 ; s32 sp30 ;
+    s32 sp3C ; s32 sp38 ;
     void *sp44;
     void *sp4C;
     s32 sp54;
-    s32 sp5C;
+    void *sp5C;
     void *sp64;
-    s32 sp6C;
-    s32 sp74;
+    s32 sp6C ; s32 sp74 ;
     s32 sp7C;
     void *sp84;
     s32 *sp8C;
@@ -47,12 +41,9 @@ s32 func_80017C20(void *arg0) {
     s32 *temp_a0;
     s32 *temp_v0;
     s32 *var_s5;
-    s32 temp_t0;
-    s32 temp_v1;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
+    s32 temp_v1 ; s32 temp_t0 ;
+    s32 var_s2 ; s32 var_s0 ;
+    s32 var_v0_2 ; s32 var_v0 ;
     u32 temp_fp;
     u32 var_a0;
     u32 var_s7;
@@ -70,13 +61,13 @@ s32 func_80017C20(void *arg0) {
     temp_t0_2 = M2C_FIELD(arg0, M2C_UNK **, 8);
     sp64 = temp_t0_2;
     temp_a0 = M2C_FIELD(arg0, s32 **, 0x18);
-    sp5C = M2C_FIELD(temp_t0_2, s32 *, 0x38);
+    sp5C = M2C_FIELD(temp_t0_2, M2C_UNK **, 0x38);
     if (temp_a0 == NULL) {
         var_s5 = M2C_FIELD(sp64, s32 **, 0x3C);
-        var_s4 = M2C_FIELD(sp64, M2C_UNK **, 0x40);
+        temp_t0_2 = M2C_FIELD(sp64, M2C_UNK **, 0x40);
         var_a0 = 0;
     } else {
-        temp_v0 = func_8002D34C(temp_a0);
+        temp_v0 = getRecordByKind(temp_a0);
         var_a0 = M2C_FIELD(arg0, u32 *, 0x1C) + 1;
         M2C_FIELD(arg0, u32 *, 0x1C) = var_a0;
         var_s5 = temp_v0;
@@ -126,7 +117,7 @@ block_11:
                         sp38 = M2C_FIELD(var_s1, s32 *, 0x10);
                         sp3C = M2C_FIELD(var_s1, s32 *, 0x14);
                         var_s1 += 0xC;
-                        var_v0_2 = func_80017620(&sp28, var_s4, sp5C + (M2C_FIELD(var_s5, u16 *, 4) * 0xC), sp4C, sp8C);
+                        var_v0_2 = intersectSegmentPlane(&sp28, var_s4, sp5C + (M2C_FIELD(var_s5, u16 *, 4) * 0xC), sp4C, sp8C);
                     } else {
                         sp28 = sp34;
                         sp2C = sp38;
@@ -134,10 +125,10 @@ block_11:
                         sp34 = M2C_FIELD(var_s1, s32 *, 0);
                         sp38 = M2C_FIELD(var_s1, s32 *, 4);
                         sp3C = M2C_FIELD(var_s1, s32 *, 8);
-                        var_v0_2 = func_80017620(&sp28, var_s4, sp5C + (M2C_FIELD(var_s5, u16 *, 4) * 0xC), sp4C, sp8C);
+                        var_v0_2 = intersectSegmentPlane(&sp28, var_s4, sp5C + (M2C_FIELD(var_s5, u16 *, 4) * 0xC), sp4C, sp8C);
                     }
-                    if ((var_v0_2 & 0xFF) && (func_80018784(var_s5, sp5C, sp4C, var_s4) & 0xFF)) {
-                        temp_fv0 = func_800242EC(sp8C, unset_a1);
+                    if ((var_v0_2 & 0xFF) && (pointInPolygon(var_s5, sp5C, sp4C, var_s4) & 0xFF)) {
+                        temp_fv0 = vec3Length(sp8C, unset_a1);
                         if (!(temp_fv0 < var_fs1)) {
                             var_fs1 = temp_fv0;
                             if (M2C_FIELD(var_s4, f32 *, 0) != 0.0f) {
@@ -151,8 +142,9 @@ block_11:
                             }
                             M2C_FIELD(arg0, s32 *, 0x24) = var_s0;
                             M2C_FIELD(arg0, s32 **, 0x18) = var_s5;
+                            temp_load = M2C_FIELD(var_s4, f32 *, 0);
                             M2C_FIELD(arg0, u32 *, 0x1C) = var_s7;
-                            M2C_FIELD(arg0, f32 *, 0x44) = (f32) M2C_FIELD(var_s4, f32 *, 0);
+                            M2C_FIELD(arg0, f32 *, 0x44) = (f32) temp_load;
                             M2C_FIELD(arg0, s32 *, 0x48) = (s32) M2C_FIELD(var_s4, s32 *, 4);
                             M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(var_s4, s32 *, 8);
                             M2C_FIELD(arg0, s32 *, 0x38) = sp18;
@@ -174,7 +166,7 @@ block_34:
             var_s7 += 1;
             var_s6 += 0xC;
             var_s4 += 0xC;
-            var_s5 = func_8002D34C(var_s5);
+            var_s5 = getRecordByKind(var_s5);
             if (var_s7 >= (u32) M2C_FIELD(sp64, u32 *, 0x30)) {
                 goto block_35;
             }

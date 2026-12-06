@@ -16,19 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800031FC(s32, s32); /* matched callee */
-void func_80007F44(u16, f32 *); /* matched callee */
-s32 func_8001DC84(s32); /* matched callee */
-s32 func_8001FE4C(void *); /* matched callee */
-s32 func_8000457C(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80121838();                            /* extern */
-M2C_UNK func_8012194C();                            /* extern */
-extern M2C_UNK D_8009E928;
+s32 freeEffectObject(void *); /* matched callee */
+void addPlayerCounter(s32, s32); /* matched callee */
+s32 boxesOverlap(void *, void *, f32, f32, f32); /* matched callee */
+void spawnSparkBurst(u16, f32 *); /* matched callee */
+s32 playSfx(s32); /* matched callee */
+extern M2C_UNK gLinkedPair;
 
 void func_8011BE40(void *arg0) {
     f32 sp18[3];
-    f32 temp_f0;
-    f32 var_f2;
+    f32 temp_fv0;
+    f32 temp_fv0_2;
+    f32 var_fv1;
     u16 temp_v0;
     u16 temp_v0_2;
     u32 temp_v0_3;
@@ -36,15 +35,14 @@ void func_8011BE40(void *arg0) {
     void *temp_v0_4;
 
     temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x94);
-    if (func_8000457C(M2C_FIELD(&D_8009E928, s32 *, 4), arg0 + 0xA4, 0x42B33333, 0x41CCCCCD, 0x41CCCCCD) & 0xFF) {
-        func_8001DC84(0x1B);
-        func_800031FC(1, 0);
+    if (boxesOverlap(M2C_FIELD(&gLinkedPair, M2C_UNK **, 4), arg0 + 0xA4, 89.6f, 25.6f, 25.6f) & 0xFF) {
+        playSfx(0x1B);
+        addPlayerCounter(1, 0);
         sp18[0] = M2C_FIELD(arg0, f32 *, 0xA4);
         sp18[1] = M2C_FIELD(arg0, f32 *, 0xA8) + 51.2f;
         sp18[2] = M2C_FIELD(arg0, f32 *, 0xAC);
-        func_80007F44(0xCU, sp18);
-        func_80121838();
-        return;
+        spawnSparkBurst(0xCU, sp18);
+        goto block_4;
     }
     temp_v0 = M2C_FIELD(temp_s1, u16 *, 4);
     temp_v0_2 = temp_v0 - 1;
@@ -52,32 +50,33 @@ void func_8011BE40(void *arg0) {
         M2C_FIELD(temp_s1, u16 *, 4) = temp_v0_2;
         temp_v0_3 = temp_v0_2 & 0xFFFF;
         if (temp_v0_3 == 0) {
-            func_8001FE4C(M2C_FIELD(temp_s1, M2C_UNK **, 0));
-            func_8001FE4C(arg0);
-            func_8012194C();
+block_4:
+            freeEffectObject(M2C_FIELD(temp_s1, M2C_UNK **, 0));
+            freeEffectObject(arg0);
             return;
         }
         if (temp_v0_3 < 0xAU) {
-            M2C_FIELD(arg0, f32 *, 0xE0) = (f32) (M2C_FIELD(arg0, f32 *, 0xE0) - 0.2f);
-            func_8012194C();
+            temp_fv0 = M2C_FIELD(arg0, f32 *, 0xE0) - 0.2f;
+            M2C_FIELD(arg0, f32 *, 0xE0) = temp_fv0;
+            M2C_FIELD(arg0, f32 *, 0xE4) = temp_fv0;
         }
     } else {
         if (M2C_FIELD(arg0, f32 *, 0xA8) < 261.12f) {
-            temp_f0 = -(M2C_FIELD(arg0, f32 *, 0xF8) / 3.0f);
+            temp_fv0_2 = -(M2C_FIELD(arg0, f32 *, 0xF8) / 3.0f);
             M2C_FIELD(arg0, f32 *, 0xA8) = 261.12f;
-            M2C_FIELD(arg0, f32 *, 0xF8) = temp_f0;
-            if (temp_f0 < 5.12f) {
+            M2C_FIELD(arg0, f32 *, 0xF8) = temp_fv0_2;
+            if (temp_fv0_2 < 5.12f) {
                 M2C_FIELD(arg0, s32 *, 0x104) = 0;
                 M2C_FIELD(arg0, f32 *, 0xF8) = 0.0f;
                 M2C_FIELD(temp_s1, u16 *, 4) = 0x78U;
             }
         }
-        var_f2 = (1536.0f - M2C_FIELD(arg0, f32 *, 0xA8)) / 950.0f;
-        if (var_f2 < 0.001f) {
-            var_f2 = 0.001f;
+        var_fv1 = (1536.0f - M2C_FIELD(arg0, f32 *, 0xA8)) / 950.0f;
+        if (var_fv1 < 0.001f) {
+            var_fv1 = 0.001f;
         }
         temp_v0_4 = M2C_FIELD(temp_s1, M2C_UNK **, 0);
-        M2C_FIELD(temp_v0_4, f32 *, 0xE4) = var_f2;
-        M2C_FIELD(temp_v0_4, f32 *, 0xE0) = var_f2;
+        M2C_FIELD(temp_v0_4, f32 *, 0xE4) = var_fv1;
+        M2C_FIELD(temp_v0_4, f32 *, 0xE0) = var_fv1;
     }
 }

@@ -25,7 +25,7 @@ s32 __osProbeTLB(s32);
 
 /* Converts a virtual address to physical. KSEG0 and KSEG1 (0x80000000-0xBFFFFFFF) are
  * unmapped and just lose their top bits; anything else goes through the TLB lookup. */
-s32 osVirtualToPhysical(s32 vaddr)
+/* Converts a virtual address to physical. KSEG0 and KSEG1 are unmapped and just lose their top bits; anything else goes through the TLB lookup. */ s32 osVirtualToPhysical(s32 vaddr)
 {
   if ((u32) (vaddr - 0x80000000) > 0x1FFFFFFFU)
   {

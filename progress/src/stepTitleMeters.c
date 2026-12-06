@@ -1,0 +1,41 @@
+void spawnTitleMeter(s32, u16, f32, f32);
+int abs(int);
+extern u16 gMenuChoice;
+extern u16 D_8011F7F8;
+
+/* Moves two title-screen meter values one step (a quarter of the gap, at least 1) toward their targets, redrawing each that changes; returns 1 if either moved. */ s32 stepTitleMeters(u16 *valueA, u16 *valueB, f32 posYB, f32 posYA) {
+    s16 step;
+    s32 changed;
+
+    step = abs(gMenuChoice - *valueA);
+    changed = 0;
+    if (step != 0) {
+        step >>= 2;
+        if (step == 0) step = 1;
+    }
+    if (*valueA < gMenuChoice) {
+        *valueA += step;
+        spawnTitleMeter(0x8A00, *valueA, 244.0f, posYA + -8.0f);
+        changed = 1;
+    } else if (*valueA > gMenuChoice) {
+        *valueA -= step;
+        spawnTitleMeter(0x8A00, *valueA, 244.0f, posYA + -8.0f);
+        changed = 1;
+    }
+
+    step = abs(D_8011F7F8 - *valueB);
+    if (step != 0) {
+        step >>= 2;
+        if (step == 0) step = 1;
+    }
+    if (*valueB < D_8011F7F8) {
+        *valueB += step;
+        spawnTitleMeter(0x8900, *valueB, 64.0f, posYB + -8.0f);
+        changed = 1;
+    } else if (*valueB > D_8011F7F8) {
+        *valueB -= step;
+        spawnTitleMeter(0x8900, *valueB, 64.0f, posYB + -8.0f);
+        changed = 1;
+    }
+    return changed;
+}

@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80022520();
-s32 func_80022DD4(s32 *, f32);              /* extern */
-void *func_80026690();
-s32 func_800269AC();
-s32 func_80026A80();
-f32 func_8002B578();
-s32 func_80030008();
-void *func_800315B0();
-s32 func_80032314();
+void setIdentityMtx();
+s32 rotateRollMtx(s32 *, f32);              /* extern */
+void *allocChunkData();
+s32 enterHeapRegion();
+s32 heapReleaseBlock();
+f32 getFrustumNear();
+s32 popSecondaryNodeById();
+void *getPendingFreeEntry();
+s32 isImageOverTileLimit();
 s32 func_80032364();
 s32 guMtxF2L();
-extern s32 D_800606C8;
-extern s32 D_800C1E30;
-extern void *D_8011B8EC;
-extern u8 D_8011BD38;
-extern void *D_8011BE80;
-extern f32 D_8011BEE4;
+extern s32 gDlCurrentSlot;
+extern s32 gSpriteHeap;
+extern void *gDlWritePtr;
+extern u8 gBackdropEnabled;
+extern void *gSpriteList;
+extern f32 gBackdropDepth;
 
 void func_800315F8(void) {
     s32 sp10;
@@ -114,16 +114,16 @@ void func_800315F8(void) {
     void *var_s2;
     void *var_v1_2;
 
-    if (D_8011BD38 != 0) {
-        temp_v0 = func_800269AC(D_800C1E30);
-        temp_v1 = D_8011B8EC;
-        var_s2 = D_8011BE80;
-        D_8011B8EC = temp_v1 + 8;
+    if (gBackdropEnabled != 0) {
+        temp_v0 = enterHeapRegion(gSpriteHeap);
+        temp_v1 = gDlWritePtr;
+        var_s2 = gSpriteList;
+        gDlWritePtr = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-        D_8011B8EC = temp_v1 + 0x10;
-        D_8011B8EC = temp_v1 + 0x18;
-        D_8011B8EC = temp_v1 + 0x20;
-        D_8011B8EC = temp_v1 + 0x28;
+        gDlWritePtr = temp_v1 + 0x10;
+        gDlWritePtr = temp_v1 + 0x18;
+        gDlWritePtr = temp_v1 + 0x20;
+        gDlWritePtr = temp_v1 + 0x28;
         M2C_FIELD(temp_v1, s32 *, 0x24) = 0x8000;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 8) = 0xE3000A01;
@@ -133,7 +133,7 @@ void func_800315F8(void) {
         M2C_FIELD(temp_v1, s32 *, 0x18) = 0xE3001201;
         M2C_FIELD(temp_v1, s32 *, 0x1C) = 0;
         M2C_FIELD(temp_v1, s32 *, 0x20) = 0xE3001001;
-        D_8011B8EC = temp_v1 + 0x30;
+        gDlWritePtr = temp_v1 + 0x30;
         M2C_FIELD(temp_v1, s32 *, 0x28) = 0xE3000C00;
         M2C_FIELD(temp_v1, s32 *, 0x2C) = 0;
         sp5C = temp_v0;
@@ -143,7 +143,7 @@ void func_800315F8(void) {
                 temp_a3 = M2C_FIELD(var_s2, u16 *, 0x158);
                 if (!(temp_a3 & 0x20)) {
                     if (temp_a3 & 0x300) {
-                        temp_s1 = var_s2 + ((D_800606C8 << 6) + 8);
+                        temp_s1 = var_s2 + ((gDlCurrentSlot << 6) + 8);
                         if (temp_a3 & 0x80) {
                             temp_t0 = M2C_FIELD(var_s2, u8 *, 0x150);
                             temp_v1_2 = temp_t0 & 0xFF;
@@ -183,7 +183,7 @@ void func_800315F8(void) {
                             M2C_FIELD(temp_s1, s8 *, 0x3E) = (s8) var_a0;
                             M2C_FIELD(temp_s1, u8 *, 0x3F) = var_v1;
                             temp_fv1 = (f32) -(s32) M2C_FIELD(var_s2, f32 *, 0x120);
-                            temp_ft0 = -D_8011BEE4;
+                            temp_ft0 = -gBackdropDepth;
                             temp_fv0 = (s32) (M2C_FIELD(var_s2, f32 *, 0x118) - 160.0f);
                             temp_s4 = temp_fv0 + M2C_FIELD(var_s2, u16 *, 0x15E);
                             temp_fv0_2 = (s32) (120.0f - M2C_FIELD(var_s2, f32 *, 0x11C));
@@ -205,15 +205,15 @@ void func_800315F8(void) {
                             M2C_FIELD(temp_s1, s16 *, 0x30) = (s16) temp_fv0;
                             M2C_FIELD(temp_s1, s16 *, 0x32) = temp_s5;
                             M2C_FIELD(temp_s1, s16 *, 0x34) = (s16) var_s0;
-                            func_80022520(&sp10);
-                            func_80022DD4(&sp10, M2C_FIELD(var_s2, f32 *, 0x12C));
-                            guMtxF2L(&sp10, var_s2 + ((D_800606C8 << 6) + 0x88));
+                            setIdentityMtx(&sp10);
+                            rotateRollMtx(&sp10, M2C_FIELD(var_s2, f32 *, 0x12C));
+                            guMtxF2L(&sp10, var_s2 + ((gDlCurrentSlot << 6) + 0x88));
                             if ((M2C_FIELD(var_s2, u16 *, 0x158) & 0x300) == 0x300) {
                                 temp_a0 = M2C_FIELD(var_s2, s32 **, 4);
                                 if (temp_a0 != NULL) {
-                                    func_80026A80(temp_a0);
+                                    heapReleaseBlock(temp_a0);
                                 }
-                                temp_v0_5 = func_80026690(0x60);
+                                temp_v0_5 = allocChunkData(0x60);
                                 M2C_FIELD(var_s2, s32 **, 4) = temp_v0_5;
                                 if (temp_v0_5 != NULL) {
                                     temp_s0 = temp_v0_5 + 8;
@@ -250,8 +250,8 @@ void func_800315F8(void) {
                         } else {
                             temp_a0_2 = M2C_FIELD(var_s2, s32 *, 0x110);
                             if (temp_a0_2 != 0) {
-                                temp_v0_6 = func_800315B0(temp_a0_2);
-                                if ((func_80032314(temp_v0_6) & 0xFF) || ((M2C_FIELD(var_s2, f32 *, 0x12C) == 0.0f) && (M2C_FIELD(var_s2, f32 *, 0x124) == 1.0f) && (M2C_FIELD(var_s2, f32 *, 0x128) == 1.0f) && (M2C_FIELD(var_s2, f32 *, 0x120) == D_8011BEE4))) {
+                                temp_v0_6 = getPendingFreeEntry(temp_a0_2);
+                                if ((isImageOverTileLimit(temp_v0_6) & 0xFF) || ((M2C_FIELD(var_s2, f32 *, 0x12C) == 0.0f) && (M2C_FIELD(var_s2, f32 *, 0x124) == 1.0f) && (M2C_FIELD(var_s2, f32 *, 0x128) == 1.0f) && (M2C_FIELD(var_s2, f32 *, 0x120) == gBackdropDepth))) {
                                     func_80032364(var_s2, temp_v0_6);
                                     goto block_81;
                                 }
@@ -331,7 +331,7 @@ void func_800315F8(void) {
                                 temp_s4_2 = (s32) (var_ft1 + ((f32) M2C_FIELD(temp_v0_6, u8 *, 0x14) * M2C_FIELD(var_s2, f32 *, 0x124)));
                                 temp_s5_2 = (s32) (var_ft2 - ((f32) M2C_FIELD(temp_v0_6, u8 *, 0x15) * M2C_FIELD(var_s2, f32 *, 0x128)));
                                 M2C_FIELD(temp_s1, s16 *, 0) = (s16) temp_fv0_3;
-                                if (temp_fs0 == func_8002B578((s8) var_a0_2, (s8) var_a1_2, var_a2_2)) {
+                                if (temp_fs0 == getFrustumNear((s8) var_a0_2, (s8) var_a1_2, var_a2_2)) {
                                     var_s0_3 = (s32) (temp_fs0 - 1.0f);
                                 }
                                 M2C_FIELD(temp_s1, s16 *, 2) = (s16) temp_ft1;
@@ -367,19 +367,19 @@ void func_800315F8(void) {
                                     M2C_FIELD(temp_s1, s16 *, 0x3A) = -0x10;
                                     M2C_FIELD(temp_s1, s16 *, 0x1A) = (s16) (s32) (((f32) M2C_FIELD(temp_v0_6, u8 *, 0x15) - 0.5f) * 32.0f);
                                 }
-                                func_80022520(&sp10);
-                                func_80022DD4(&sp10, M2C_FIELD(var_s2, f32 *, 0x12C));
+                                setIdentityMtx(&sp10);
+                                rotateRollMtx(&sp10, M2C_FIELD(var_s2, f32 *, 0x12C));
                                 if (M2C_FIELD(var_s2, u16 *, 0x158) & 0x400) {
                                     sp40 = M2C_FIELD(var_s2, f32 *, 0x118) - 160.0f;
                                     sp44 = 120.0f - M2C_FIELD(var_s2, f32 *, 0x11C);
                                 }
-                                guMtxF2L(&sp10, var_s2 + ((D_800606C8 << 6) + 0x88));
+                                guMtxF2L(&sp10, var_s2 + ((gDlCurrentSlot << 6) + 0x88));
                                 if ((M2C_FIELD(var_s2, u16 *, 0x158) & 0x300) == 0x300) {
                                     temp_a0_3 = M2C_FIELD(var_s2, s32 **, 4);
                                     if (temp_a0_3 != NULL) {
-                                        func_80026A80(temp_a0_3);
+                                        heapReleaseBlock(temp_a0_3);
                                     }
-                                    temp_v0_13 = func_80026690(0xA0);
+                                    temp_v0_13 = allocChunkData(0xA0);
                                     M2C_FIELD(var_s2, s32 **, 4) = temp_v0_13;
                                     if (temp_v0_13 != NULL) {
                                         temp_s0_5 = temp_v0_13 + 8;
@@ -411,10 +411,10 @@ void func_800315F8(void) {
                                         temp_a0_4 = M2C_FIELD(var_s2, u32 *, 0x154);
                                         temp_s0_10 = var_s0_4 + 8;
                                         if (temp_a0_4 == -1U) {
-                                            func_80030008((u8) M2C_FIELD(var_s2, s32 *, 0x110), &sp50, temp_s0_5, 0xE3001201);
+                                            popSecondaryNodeById((u8) M2C_FIELD(var_s2, s32 *, 0x110), &sp50, temp_s0_5, 0xE3001201);
                                             var_v0_5 = M2C_FIELD(var_s2, u16 *, 0x112);
                                         } else {
-                                            func_80030008((u8) (temp_a0_4 >> 0x18), &sp50, temp_s0_5, 0xE3001201);
+                                            popSecondaryNodeById((u8) (temp_a0_4 >> 0x18), &sp50, temp_s0_5, 0xE3001201);
                                             var_v0_5 = M2C_FIELD(var_s2, u16 *, 0x156);
                                         }
                                         temp_v1_4 = &sp50[var_v0_5];
@@ -452,16 +452,16 @@ block_80:
                     } else {
 block_81:
                         if (M2C_FIELD(var_s2, s32 **, 4) != NULL) {
-                            temp_a1 = D_8011B8EC;
-                            M2C_FIELD(var_s2, u16 *, 0x158) &= ~(0x100 << D_800606C8);
+                            temp_a1 = gDlWritePtr;
+                            M2C_FIELD(var_s2, u16 *, 0x158) &= ~(0x100 << gDlCurrentSlot);
                             M2C_FIELD(temp_a1, s32 *, 0) = 0xDB06000C;
                             M2C_FIELD(temp_a1, s32 *, 8) = 0xDB060010;
-                            M2C_FIELD(temp_a1, s32 *, 0xC) = (s32) ((var_s2 + ((D_800606C8 << 6) + 0x88)) - 0x80000000);
-                            M2C_FIELD(temp_a1, s32 *, 4) = (s32) ((var_s2 + ((D_800606C8 << 6) + 8)) - 0x80000000);
+                            M2C_FIELD(temp_a1, s32 *, 0xC) = (s32) ((var_s2 + ((gDlCurrentSlot << 6) + 0x88)) - 0x80000000);
+                            M2C_FIELD(temp_a1, s32 *, 4) = (s32) ((var_s2 + ((gDlCurrentSlot << 6) + 8)) - 0x80000000);
                             M2C_FIELD(temp_a1, s32 *, 0x10) = 0xDE000000;
-                            D_8011B8EC = temp_a1 + 8;
-                            D_8011B8EC = temp_a1 + 0x10;
-                            D_8011B8EC = temp_a1 + 0x18;
+                            gDlWritePtr = temp_a1 + 8;
+                            gDlWritePtr = temp_a1 + 0x10;
+                            gDlWritePtr = temp_a1 + 0x18;
                             M2C_FIELD(temp_a1, s32 *, 0x14) = (s32) (M2C_FIELD(var_s2, s32 **, 4) - 0x80000000);
                         }
                     }
@@ -469,6 +469,6 @@ block_81:
                 var_s2 = M2C_FIELD(var_s2, s32 **, 0);
             } while (var_s2 != NULL);
         }
-        func_800269AC(sp5C);
+        enterHeapRegion(sp5C);
     }
 }

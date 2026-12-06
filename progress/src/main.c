@@ -1,25 +1,25 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80050FE8();
-void osStartThread(void *); /* matched callee */
-s32 func_800265E0();
-s32 func_800512C0();
+void osInitialize();
+void osStartThread(void *);
 s32 osAiSetFrequency();
 s32 osCreateThread();
-extern s32 D_800606E0;
-extern s32 D_800606E4;
+void noopMainInitHook(void);
+void resetHeapState(void);
+extern s32 frameSkipFlag;
+extern s32 gVsyncFrames;
 extern s32 D_800606E8;
-extern char D_801176D0[];
-extern char D_80119308[];
-extern s32 func_8002A628;
+extern char gLightList[];
+extern char bootThread[];
+extern s32 bootSystem;
 
+/* Entry point: clears boot globals, initialises the OS and audio rate, then starts the boot thread. */
 void main(void) {
-    D_800606E0 = 0;
-    D_800606E4 = 0;
+    frameSkipFlag = 0;
+    gVsyncFrames = 0;
     D_800606E8 = 0;
-    func_80050FE8();
-    func_800512C0();
+    osInitialize();
+    noopMainInitHook();
     osAiSetFrequency(0xAC44);
-    func_800265E0();
-    osCreateThread(D_80119308, 1, &func_8002A628, 0, D_801176D0, 0);
-    osStartThread(D_80119308);
+    resetHeapState();
+    osCreateThread(bootThread, 1, &bootSystem, 0, gLightList, 0);
+    osStartThread(bootThread);
 }

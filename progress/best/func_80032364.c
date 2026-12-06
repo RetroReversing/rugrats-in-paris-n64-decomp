@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80026690(s32);                           /* extern */
-M2C_UNK func_80026A80(void *);                      /* extern */
-M2C_UNK func_80030008(u8, void ***);                /* extern */
+void *allocChunkData(s32);                           /* extern */
+M2C_UNK heapReleaseBlock(void *);                      /* extern */
+M2C_UNK popSecondaryNodeById(u8, void ***);                /* extern */
 
 void func_80032364(void *arg0, void *arg1) {
     void **sp10;
@@ -147,9 +147,9 @@ void func_80032364(void *arg0, void *arg1) {
     if ((M2C_FIELD(arg0, u16 *, 0x158) & 0x300) == 0x300) {
         temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 4);
         if (temp_a0 != NULL) {
-            func_80026A80(temp_a0);
+            heapReleaseBlock(temp_a0);
         }
-        temp_v0_2 = func_80026690(((var_s7 * 0xA) + 0xC) * 8);
+        temp_v0_2 = allocChunkData(((var_s7 * 0xA) + 0xC) * 8);
         M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0_2;
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE7000000;
@@ -157,10 +157,10 @@ void func_80032364(void *arg0, void *arg1) {
             temp_a0_2 = M2C_FIELD(arg0, u32 *, 0x154);
             temp_s0 = temp_v0_2 + 8;
             if (temp_a0_2 == -1U) {
-                func_80030008(M2C_FIELD(arg0, u8 *, 0x110), &sp10);
+                popSecondaryNodeById(M2C_FIELD(arg0, u8 *, 0x110), &sp10);
                 var_v0 = M2C_FIELD(arg0, u16 *, 0x112);
             } else {
-                func_80030008((u8) (temp_a0_2 >> 0x18), &sp10);
+                popSecondaryNodeById((u8) (temp_a0_2 >> 0x18), &sp10);
                 var_v0 = M2C_FIELD(arg0, u16 *, 0x156);
             }
             temp_v1 = &sp10[var_v0];

@@ -21,3 +21,9 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Debris group hung off an actor at +0x24: three rows of slot handles, `count` columns in use. */
+typedef struct DebrisGroup {
+    void *slots[3][5];
+    s32 count;
+} DebrisGroup;

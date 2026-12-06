@@ -1,0 +1,97 @@
+typedef struct 
+{
+  u16 value;
+  u16 pad;
+} BucketField;
+typedef struct 
+{
+  u16 value;
+  u16 pad[3];
+} EntryField;
+typedef struct 
+{
+  u32 first;
+  u32 second;
+} TableEntry;
+void workerLockAcquire(void);
+void workerLockRelease(void);
+extern s32 gSortedEntryCount;
+extern BucketField gSortedBuckets[];
+extern BucketField D_8007E182[];
+extern EntryField D_8007E984[];
+extern EntryField D_8007E986[];
+extern TableEntry gSortedEntries[];
+/* Drops one reference to the entry with this id; at zero, removes it from the sorted table and shifts bucket starts down. */
+s32 releaseEntryRef(s32 entryId)
+{
+  f64 pad[2];
+  u32 key;
+  u32 bucket;
+  s32 slot;
+  s32 bucketSize;
+  s32 bucketBase;
+  s32 entryIdx;
+  u16 refs;
+  TableEntry *srcEntry;
+  TableEntry *dstEntry;
+  TableEntry *entries;
+  BucketField *bucketPtr;
+  s32 offset;
+  s32 nextStart;
+  workerLockAcquire();
+  key = entryId & 0xffff;
+  bucket = key >> 6;
+  bucketSize = gSortedBuckets[bucket].value;
+  if (bucketSize != 0)
+  {
+    bucketBase = D_8007E182[bucket].value;
+    slot = 0;
+    if (!(unsigned short)bucketSize) goto done;
+    scanLoop: if (D_8007E984[bucketBase + slot].value == key) goto foundSlot;
+    if (++slot < bucketSize) goto scanLoop;
+    foundSlot: ;
+    if (slot < gSortedBuckets[bucket].value)
+    {
+      entryIdx = bucketBase + slot;
+      refs = D_8007E986[entryIdx].value;
+ do { entries = gSortedEntries; } while (0);
+      refs--;
+      D_8007E986[entryIdx].value = refs;
+      if (refs == 0)
+      {
+        TableEntry *prev = entries - 1;
+        slot = entryIdx + 1;
+        if (slot < gSortedEntryCount)
+        {
+          dstEntry = prev + slot;
+          srcEntry = entries + slot;
+          do
+          {
+            *dstEntry = *srcEntry;
+            dstEntry++;
+            slot++;
+            srcEntry++;
+          }
+          while (slot < gSortedEntryCount);
+        }
+        bucketPtr = gSortedBuckets;
+        offset = 0;
+        do
+        {
+          nextStart = ((BucketField *) (((char *) D_8007E182) + offset))->value;
+          if (bucketBase < nextStart)
+          {
+            bucketPtr->pad = nextStart - 1;
+          }
+          offset += 4;
+          bucketPtr++;
+        }
+        while (offset < 0x800);
+        gSortedBuckets[bucket].value--;
+        gSortedEntryCount--;
+      }
+    }
+  }
+done: workerLockRelease();
+  return 0;
+}

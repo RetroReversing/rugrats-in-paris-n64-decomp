@@ -13,27 +13,27 @@
 /* adapted from similar verified C in osContStartQuery in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s32 __osPackRequestData(s32);
 extern s32 osRecvMesg(s32, s32, s32);
-extern s32 func_8004CDE4();
-extern s32 func_8004CE50();
+extern s32 __osSiGetAccess();
+extern s32 __osSiRelAccess();
 extern s32 __osSiRawStartDma(s32, void *);
-extern u8 D_800BE8D0[];
-extern u8 D_80119690;
+extern u8 gContPifRam[];
+extern u8 gContLastReadDone;
 
-/* Starts a controller status query on the message queue mq. If D_80119690 is set, it first
+/* Starts a controller status query on the message queue mq. If gContLastReadDone is set, it first
  * packs and writes a request to PIF RAM and waits for the reply on mq. Then it reads the
- * PIF RAM result, clears D_80119690, and returns the read's status. */
-s32 osContStartQuery(s32 mq)
+ * PIF RAM result, clears gContLastReadDone, and returns the read's status. */
+/* Starts a controller status query on msgQueue: if gContLastReadDone is set, it first sends a request to PIF RAM and waits for the reply, then reads the PIF RAM result and clears gContLastReadDone. */ s32 osContStartQuery(s32 msgQueue)
 {
     s32 result;
 
-    func_8004CDE4();
-    if (D_80119690 != 0) {
+    __osSiGetAccess();
+    if (gContLastReadDone != 0) {
         __osPackRequestData(0);
-        __osSiRawStartDma(1, D_800BE8D0);
-        osRecvMesg(mq, 0, 1);
+        __osSiRawStartDma(1, gContPifRam);
+        osRecvMesg(msgQueue, 0, 1);
     }
-    result = __osSiRawStartDma(0, D_800BE8D0);
-    D_80119690 = 0;
-    func_8004CE50();
+    result = __osSiRawStartDma(0, gContPifRam);
+    gContLastReadDone = 0;
+    __osSiRelAccess();
     return result;
 }

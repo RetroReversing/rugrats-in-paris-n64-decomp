@@ -1,0 +1,100 @@
+typedef struct 
+{
+  u8 pad0[0x2e];
+  u8 group;
+  u8 pad2f[0x34];
+  u8 slot;
+} Voice;
+typedef struct 
+{
+  u8 previous;
+  u8 next;
+  u16 used;
+} SlotLinks;
+typedef struct 
+{
+  u16 index;
+  u16 pad;
+} IndexLink;
+extern SlotLinks D_800BEC20[];
+extern u8 gVoiceLookupTable[];
+extern u16 D_80117724;
+extern IndexLink D_8011B928[];
+extern IndexLink D_8011B92A[];
+extern void unlinkVoiceFromGroup(void *);
+/* Moves a voice slot to the front of its group's list, adding the group to the sorted list of non-empty groups if needed. */
+void linkVoiceIntoGroup(Voice *voice, s32 groupId)
+{
+  u32 slot = voice->slot;
+  SlotLinks *links = &D_800BEC20[slot];
+  u16 firstGroup;
+  u16 newGroup;
+  u16 insertKey;
+  u16 prevGroup;
+  u16 curGroup;
+  u8 oldHeadSlot;
+  if (links->used == 1)
+  {
+    if (voice->group == ((u8) groupId))
+    {
+      return;
+    }
+    unlinkVoiceFromGroup(voice);
+  }
+  links->used = 1;
+  links->previous = 0xFF;
+  oldHeadSlot = gVoiceLookupTable[(u8) groupId];
+  links->next = oldHeadSlot;
+  if (oldHeadSlot != 0xFF)
+  {
+    D_800BEC20[gVoiceLookupTable[(u8) groupId]].previous = slot;
+  }
+  else
+  {
+    firstGroup = D_80117724;
+    if (firstGroup != 0xFFFF)
+    {
+      newGroup = (u8) groupId;
+      if (newGroup >= firstGroup)
+      {
+curGroup = firstGroup;
+insertKey = newGroup;
+        for (;;)
+        {
+          if (insertKey >= curGroup)
+          {
+            prevGroup = curGroup;
+            curGroup = D_8011B928[curGroup].index;
+            if (curGroup != 0xFFFF)
+            {
+              continue;
+            }
+          }
+          break;
+        }
+        D_8011B928[prevGroup].index = insertKey;
+        D_8011B92A[(u8) groupId].index = prevGroup;
+        D_8011B928[(u8) groupId].index = curGroup;
+        if (curGroup != 0xFFFF)
+        {
+          D_8011B92A[curGroup].index = insertKey;
+        }
+      }
+      else
+      {
+        D_8011B928[(u8) groupId].index = firstGroup;
+        D_8011B92A[(u8) groupId].index = 0xFFFF;
+        D_8011B92A[firstGroup].index = newGroup;
+        D_80117724 = newGroup;
+      }
+    }
+    else
+    {
+      D_8011B928[(u8) groupId].index = 0xFFFF;
+      D_8011B92A[(u8) groupId].index = 0xFFFF;
+      D_80117724 = (u8) groupId;
+    }
+  }
+  gVoiceLookupTable[(u8) groupId] = slot;
+  voice->group = (u8) groupId;
+}

@@ -1,0 +1,46 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 queueLookAtViewEvent(s32, s32); /* matched callee */
+s32 initDebrisOwnerEntry(void *, s32); /* matched callee */
+extern u8 gDebrisOwner[];
+extern M2C_UNK D_800BCC7C;
+extern M2C_UNK gEffectOriginX;
+extern M2C_UNK D_800BFE78;
+extern M2C_UNK D_800BFE7C;
+extern M2C_UNK D_800BFE80;
+extern M2C_UNK D_800BFE84;
+extern M2C_UNK gWobbleObj;
+
+/* Initializes debris slot slot: stores its position, links it to the effect origin and object record, and sets up its owner entry. */ void initDebrisSlot(s32 slot, s32 x, s32 y, s32 z) {
+    s32 slotOff;
+    s32 ownerOff;
+    s32 objOff;
+    s32 objStride;
+
+    objStride = slot * 0x6C;
+    objOff = objStride;
+    slotOff = slot * 0x28;
+    *(s32 *)((u8 *)&D_800BFE78 + slotOff) = x;
+    *(s32 *)((u8 *)&D_800BFE7C + slotOff) = y;
+    *(s32 *)((u8 *)&D_800BFE80 + slotOff) = z;
+    *(s32 *)((u8 *)&gWobbleObj + objOff) = slotOff + (u8 *)&gEffectOriginX;
+    *(s32 *)((u8 *)&D_800BFE84 + slotOff) = queueLookAtViewEvent((s32) (objOff + (u8 *)&gWobbleObj), slot);
+    ownerOff = slot * 0x18;
+    *(s32 *)((u8 *)&D_800BCC7C + ownerOff) = initDebrisOwnerEntry(ownerOff + gDebrisOwner, slot);
+}

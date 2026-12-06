@@ -1,6 +1,0 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_8011FD84;
-
-void func_8004A168(void) {
-    D_8011FD84 = 0;
-}

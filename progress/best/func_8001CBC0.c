@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030008(s32, s32 *); /* matched callee */
-s32 func_800315B0(u32); /* matched callee */
-extern s32 D_80066DF0;
-extern s32 D_80066DF4;
-extern u32 D_80066DF8;
-extern s32 D_80066DFC;
-extern u8 D_80066E40;
-extern s32 *D_8011B8EC;
+s32 popSecondaryNodeById(s32, s32 *); /* matched callee */
+s32 getPendingFreeEntry(u32); /* matched callee */
+extern s32 gIrisX;
+extern s32 gIrisY;
+extern u32 gIrisWidth;
+extern s32 gIrisHeight;
+extern u8 gFadeAlpha;
+extern s32 *gDlWritePtr;
 
 typedef struct {
     s32 m0;
@@ -208,15 +208,15 @@ s32 func_8001CBC0(void) {
     s32 var_v1_7;
     s32 var_v1_8;
 
-    temp_v0 = D_8011B8EC;
-    D_8011B8EC = temp_v0 + 8;
-    D_8011B8EC = temp_v0 + 0x10;
-    D_8011B8EC = temp_v0 + 0x18;
+    temp_v0 = gDlWritePtr;
+    gDlWritePtr = temp_v0 + 8;
+    gDlWritePtr = temp_v0 + 0x10;
+    gDlWritePtr = temp_v0 + 0x18;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m14) = -1;
-    D_8011B8EC = temp_v0 + 0x20;
-    D_8011B8EC = temp_v0 + 0x28;
-    D_8011B8EC = temp_v0 + 0x30;
-    D_8011B8EC = temp_v0 + 0x38;
+    gDlWritePtr = temp_v0 + 0x20;
+    gDlWritePtr = temp_v0 + 0x28;
+    gDlWritePtr = temp_v0 + 0x30;
+    gDlWritePtr = temp_v0 + 0x38;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m34) = 0x2000;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m0) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m4) = 0;
@@ -230,17 +230,17 @@ s32 func_8001CBC0(void) {
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m28) = 0xE3000C00;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m2C) = 0;
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m30) = 0xE3001201;
-    D_8011B8EC = temp_v0 + 0x40;
-    (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m3C) = (s32) (D_80066E40 | ~0xFF);
+    gDlWritePtr = temp_v0 + 0x40;
+    (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m3C) = (s32) (gFadeAlpha | ~0xFF);
     (((Rec_func_8001CBC0_temp_v0 *) temp_v0)->m38) = 0xFA00FFFF;
-    func_80030008(0x1E, &sp10);
+    popSecondaryNodeById(0x1E, &sp10);
     temp_a0 = sp10;
-    temp_a1 = D_8011B8EC;
+    temp_a1 = gDlWritePtr;
     sp10 = temp_a0 + 0x4C0;
-    D_8011B8EC = temp_a1 + 8;
+    gDlWritePtr = temp_a1 + 8;
     (((Rec_func_8001CBC0_temp_a1 *) temp_a1)->m0) = 0xDE000000;
-    temp_s3 = (s32) (D_80066DF8 + ((u32) D_80066DF8 >> 0x1F)) >> 1;
-    temp_s4 = (s32) D_80066DFC / 2;
+    temp_s4 = (s32) gIrisHeight / 2;
+    temp_s3 = (s32) (gIrisWidth + ((u32) gIrisWidth >> 0x1F)) >> 1;
     (((Rec_func_8001CBC0_temp_a1 *) temp_a1)->m4) = (s32) (M2C_FIELD((((Rec_func_8001CBC0_temp_a0 *) temp_a0)->m4C0), s32 *, 0xC) - 0x80000000);
     if (((temp_s3 == 0) | (temp_s4 == 0)) != 0) {
         return 1;
@@ -248,21 +248,21 @@ s32 func_8001CBC0(void) {
     temp_lo = 0x10000 / temp_s3;
     temp_s3_2 = temp_s3 * 4;
     temp_lo_2 = 0xC000 / temp_s4;
-    temp_v0_2 = func_800315B0(0x1E000130U);
-    temp_a2 = D_8011B8EC;
+    temp_v0_2 = getPendingFreeEntry(0x1E000130U);
+    temp_a2 = gDlWritePtr;
     temp_s4_2 = temp_s4 * 4;
-    temp_s2 = D_80066DF0 * 4;
+    temp_s2 = gIrisX * 4;
     (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->m0) = 0xDE000000;
-    temp_s1 = D_80066DF4 * 4;
-    D_8011B8EC = temp_a2 + 8;
+    temp_s1 = gIrisY * 4;
+    gDlWritePtr = temp_a2 + 8;
     temp_t1 = temp_a2 + 0x18;
     temp_a0_2 = temp_s2 + temp_s3_2;
-    D_8011B8EC = temp_a2 + 0x10;
+    gDlWritePtr = temp_a2 + 0x10;
     temp_v1 = temp_s1 + temp_s4_2;
-    temp_a3 = D_80066DF0 * 4;
-    (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->m14) = (s32) (((temp_s2 & ((s32) ~temp_a3 >> 0x1F) & 0xFFC) << 0xC) | (temp_s1 & ((s32) ~(s16) (D_80066DF4 * 4) >> 0x1F) & 0xFFC));
-    D_8011B8EC = temp_t1;
-    D_8011B8EC = temp_a2 + 0x20;
+    temp_a3 = gIrisX * 4;
+    (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->m14) = (s32) (((temp_s2 & ((s32) ~temp_a3 >> 0x1F) & 0xFFC) << 0xC) | (temp_s1 & ((s32) ~(s16) (gIrisY * 4) >> 0x1F) & 0xFFC));
+    gDlWritePtr = temp_t1;
+    gDlWritePtr = temp_a2 + 0x20;
     (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->mC) = 0;
     (((Rec_func_8001CBC0_temp_a2 *) temp_a2)->m10) = (s32) (((temp_a0_2 & ((s32) ~temp_a0_2 >> 0x1F) & 0xFFF) << 0xC) | ((temp_v1 & ((s32) ~temp_v1 >> 0x1F) & 0xFFF) | 0xE4000000));
@@ -280,9 +280,7 @@ s32 func_8001CBC0(void) {
     } else {
         var_a0 = 0;
     }
-    if (!(D_80066DF4 & 0x20000000)) {
-        (((Rec_func_8001CBC0_temp_t1 *) temp_t1)->m4) = var_a0;
-    } else {
+    if (gIrisY & 0x20000000) {
         if ((s16) temp_lo_2 < 0) {
             var_v0_2 = (s32) (temp_s1 * (s16) temp_lo_2) >> 7;
             var_v1_2 = (s32) ~var_v0_2 >> 0x1F;
@@ -291,26 +289,28 @@ s32 func_8001CBC0(void) {
             var_v1_2 = -(var_v0_2 < 1);
         }
         (((Rec_func_8001CBC0_temp_t1 *) temp_t1)->m4) = (s32) (var_a0 | (-(var_v0_2 & var_v1_2) & 0xFFFF));
+    } else {
+        (((Rec_func_8001CBC0_temp_t1 *) temp_t1)->m4) = var_a0;
     }
-    temp_a1_2 = D_8011B8EC;
-    D_8011B8EC = temp_a1_2 + 8;
+    temp_a1_2 = gDlWritePtr;
+    gDlWritePtr = temp_a1_2 + 8;
     (((Rec_func_8001CBC0_temp_a1_2 *) temp_a1_2)->m0) = 0xF1000000;
     (((Rec_func_8001CBC0_temp_a1_2 *) temp_a1_2)->m4) = (s32) ((temp_lo << 0x10) | (temp_lo_2 & 0xFFFF));
-    D_8011B8EC = temp_a1_2 + 0x10;
+    gDlWritePtr = temp_a1_2 + 0x10;
     (((Rec_func_8001CBC0_temp_a1_2 *) temp_a1_2)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_2 *) temp_a1_2)->mC) = 0;
-    temp_v0_3 = func_800315B0(0x1E000131U);
-    temp_a1_3 = D_8011B8EC;
+    temp_v0_3 = getPendingFreeEntry(0x1E000131U);
+    temp_a1_3 = gDlWritePtr;
     temp_s2_2 = temp_s2 + temp_s3_2;
     (((Rec_func_8001CBC0_temp_a1_3 *) temp_a1_3)->m0) = 0xDE000000;
     temp_a0_3 = temp_s2_2 + temp_s3_2;
-    D_8011B8EC = temp_a1_3 + 8;
+    gDlWritePtr = temp_a1_3 + 8;
     temp_a3_2 = temp_a1_3 + 0x18;
-    D_8011B8EC = temp_a1_3 + 0x10;
+    gDlWritePtr = temp_a1_3 + 0x10;
     temp_v1_2 = temp_s1 + temp_s4_2;
     (((Rec_func_8001CBC0_temp_a1_3 *) temp_a1_3)->m10) = (s32) (((temp_a0_3 & ((s32) ~temp_a0_3 >> 0x1F) & 0xFFF) << 0xC) | ((temp_v1_2 & ((s32) ~temp_v1_2 >> 0x1F) & 0xFFF) | 0xE4000000));
-    D_8011B8EC = temp_a3_2;
-    D_8011B8EC = temp_a1_3 + 0x20;
+    gDlWritePtr = temp_a3_2;
+    gDlWritePtr = temp_a1_3 + 0x20;
     (((Rec_func_8001CBC0_temp_a1_3 *) temp_a1_3)->m18) = 0xE1000000;
     (((Rec_func_8001CBC0_temp_a1_3 *) temp_a1_3)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_3 *) temp_a1_3)->mC) = 0;
@@ -328,9 +328,7 @@ s32 func_8001CBC0(void) {
     } else {
         var_a0_2 = 0;
     }
-    if (!(D_80066DF4 & 0x20000000)) {
-        (((Rec_func_8001CBC0_temp_a3_2 *) temp_a3_2)->m4) = var_a0_2;
-    } else {
+    if (gIrisY & 0x20000000) {
         if ((s16) temp_lo_2 < 0) {
             var_v0_4 = (s32) (temp_s1 * (s16) temp_lo_2) >> 7;
             var_v1_4 = (s32) ~var_v0_4 >> 0x1F;
@@ -339,27 +337,29 @@ s32 func_8001CBC0(void) {
             var_v1_4 = -(var_v0_4 < 1);
         }
         (((Rec_func_8001CBC0_temp_a3_2 *) temp_a3_2)->m4) = (s32) (var_a0_2 | (-(var_v0_4 & var_v1_4) & 0xFFFF));
+    } else {
+        (((Rec_func_8001CBC0_temp_a3_2 *) temp_a3_2)->m4) = var_a0_2;
     }
-    temp_a1_4 = D_8011B8EC;
-    D_8011B8EC = temp_a1_4 + 8;
+    temp_a1_4 = gDlWritePtr;
+    gDlWritePtr = temp_a1_4 + 8;
     (((Rec_func_8001CBC0_temp_a1_4 *) temp_a1_4)->m0) = 0xF1000000;
     (((Rec_func_8001CBC0_temp_a1_4 *) temp_a1_4)->m4) = (s32) ((temp_lo << 0x10) | (temp_lo_2 & 0xFFFF));
-    D_8011B8EC = temp_a1_4 + 0x10;
+    gDlWritePtr = temp_a1_4 + 0x10;
     (((Rec_func_8001CBC0_temp_a1_4 *) temp_a1_4)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_4 *) temp_a1_4)->mC) = 0;
-    temp_v0_4 = func_800315B0(0x1E000132U);
-    temp_a1_5 = D_8011B8EC;
-    temp_s2_3 = D_80066DF0 * 4;
+    temp_v0_4 = getPendingFreeEntry(0x1E000132U);
+    temp_a1_5 = gDlWritePtr;
+    temp_s2_3 = gIrisX * 4;
     (((Rec_func_8001CBC0_temp_a1_5 *) temp_a1_5)->m0) = 0xDE000000;
-    temp_s1_2 = (D_80066DF4 * 4) + temp_s4_2;
-    D_8011B8EC = temp_a1_5 + 8;
+    temp_s1_2 = (gIrisY * 4) + temp_s4_2;
+    gDlWritePtr = temp_a1_5 + 8;
     temp_t0 = temp_a1_5 + 0x18;
     temp_a0_4 = temp_s2_3 + temp_s3_2;
-    D_8011B8EC = temp_a1_5 + 0x10;
+    gDlWritePtr = temp_a1_5 + 0x10;
     temp_v1_3 = temp_s1_2 + temp_s4_2;
-    temp_a2_2 = D_80066DF0 * 4;
-    D_8011B8EC = temp_t0;
-    D_8011B8EC = temp_a1_5 + 0x20;
+    temp_a2_2 = gIrisX * 4;
+    gDlWritePtr = temp_t0;
+    gDlWritePtr = temp_a1_5 + 0x20;
     (((Rec_func_8001CBC0_temp_a1_5 *) temp_a1_5)->m18) = 0xE1000000;
     (((Rec_func_8001CBC0_temp_a1_5 *) temp_a1_5)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_5 *) temp_a1_5)->mC) = 0;
@@ -390,25 +390,25 @@ s32 func_8001CBC0(void) {
         }
         (((Rec_func_8001CBC0_temp_t0 *) temp_t0)->m4) = (s32) (var_a0_3 | (-(var_v0_6 & var_v1_6) & 0xFFFF));
     }
-    temp_a1_6 = D_8011B8EC;
-    D_8011B8EC = temp_a1_6 + 8;
+    temp_a1_6 = gDlWritePtr;
+    gDlWritePtr = temp_a1_6 + 8;
     (((Rec_func_8001CBC0_temp_a1_6 *) temp_a1_6)->m0) = 0xF1000000;
     (((Rec_func_8001CBC0_temp_a1_6 *) temp_a1_6)->m4) = (s32) ((temp_lo << 0x10) | (temp_lo_2 & 0xFFFF));
-    D_8011B8EC = temp_a1_6 + 0x10;
+    gDlWritePtr = temp_a1_6 + 0x10;
     (((Rec_func_8001CBC0_temp_a1_6 *) temp_a1_6)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_6 *) temp_a1_6)->mC) = 0;
-    temp_v0_5 = func_800315B0(0x1E000133U);
-    temp_a1_7 = D_8011B8EC;
+    temp_v0_5 = getPendingFreeEntry(0x1E000133U);
+    temp_a1_7 = gDlWritePtr;
     temp_s2_4 = temp_s2_3 + temp_s3_2;
     (((Rec_func_8001CBC0_temp_a1_7 *) temp_a1_7)->m0) = 0xDE000000;
     temp_a0_5 = temp_s2_4 + temp_s3_2;
-    D_8011B8EC = temp_a1_7 + 8;
+    gDlWritePtr = temp_a1_7 + 8;
     temp_a3_3 = temp_a1_7 + 0x18;
-    D_8011B8EC = temp_a1_7 + 0x10;
+    gDlWritePtr = temp_a1_7 + 0x10;
     temp_v1_4 = temp_s1_2 + temp_s4_2;
     (((Rec_func_8001CBC0_temp_a1_7 *) temp_a1_7)->m10) = (s32) (((temp_a0_5 & ((s32) ~temp_a0_5 >> 0x1F) & 0xFFF) << 0xC) | ((temp_v1_4 & ((s32) ~temp_v1_4 >> 0x1F) & 0xFFF) | 0xE4000000));
-    D_8011B8EC = temp_a3_3;
-    D_8011B8EC = temp_a1_7 + 0x20;
+    gDlWritePtr = temp_a3_3;
+    gDlWritePtr = temp_a1_7 + 0x20;
     (((Rec_func_8001CBC0_temp_a1_7 *) temp_a1_7)->m18) = 0xE1000000;
     (((Rec_func_8001CBC0_temp_a1_7 *) temp_a1_7)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_7 *) temp_a1_7)->mC) = 0;
@@ -438,11 +438,11 @@ s32 func_8001CBC0(void) {
         }
         (((Rec_func_8001CBC0_temp_a3_3 *) temp_a3_3)->m4) = (s32) (var_a0_4 | (-(var_v0_8 & var_v1_8) & 0xFFFF));
     }
-    temp_a1_8 = D_8011B8EC;
-    D_8011B8EC = temp_a1_8 + 8;
+    temp_a1_8 = gDlWritePtr;
+    gDlWritePtr = temp_a1_8 + 8;
     (((Rec_func_8001CBC0_temp_a1_8 *) temp_a1_8)->m0) = 0xF1000000;
     (((Rec_func_8001CBC0_temp_a1_8 *) temp_a1_8)->m4) = (s32) ((temp_lo << 0x10) | (temp_lo_2 & 0xFFFF));
-    D_8011B8EC = temp_a1_8 + 0x10;
+    gDlWritePtr = temp_a1_8 + 0x10;
     (((Rec_func_8001CBC0_temp_a1_8 *) temp_a1_8)->m8) = 0xE7000000;
     (((Rec_func_8001CBC0_temp_a1_8 *) temp_a1_8)->mC) = 0;
     return 1;

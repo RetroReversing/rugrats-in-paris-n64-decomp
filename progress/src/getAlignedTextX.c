@@ -1,0 +1,41 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+f32 func_8000DBC8(s32, s32);                        /* extern */
+
+/* Returns the x position for a text item, from its anchor x and alignment flags: 0x10 centers the text on the anchor and 0x40 right-aligns it. Stores the measured text width in widthOut. */ f32 getAlignedTextX(void *item, f32 *widthOut) {
+    f32 width;
+    f32 x;
+    f32 xRight;
+    s32 flags;
+
+    flags = M2C_FIELD(item, s32 *, 4);
+    width = func_8000DBC8(M2C_FIELD(item, s32 *, 0), flags);
+    *widthOut = width;
+    if (flags & 0x10) {
+        x = (f32) M2C_FIELD(item, s32 *, 8) - (width / 2.0f);
+        return (f32) (s32) x;
+    }
+    if (flags & 0x40) {
+        goto repair_exit;
+    }
+    return (f32) M2C_FIELD(item, s32 *, 8);
+repair_exit:
+    xRight = (f32) M2C_FIELD(item, s32 *, 8) - width;
+        return (f32) (s32) xRight;
+}

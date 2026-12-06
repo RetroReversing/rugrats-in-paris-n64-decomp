@@ -15,35 +15,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800425D0();
-extern s16 D_80078D00;
-extern s32 D_80082980;
+s32 binarySearchRecords();
+extern s16 gSoundRecordKey;
+extern s32 gWorkerEntryCount;
 extern char D_80082986[];
 extern char D_80082988[];
-extern s32 func_800455EC;
+extern s32 compareSoundRecordId;
 
-/* Searches each sound bank's sorted records for soundId; returns the record or 0. */ s32 findSoundRecord(s16 soundId) {
+/* Searches each sound bank's sorted records for soundId and returns the matching record, or 0 if no bank has it. */ /* Searches each sound bank's sorted records for soundId; returns the record or 0. */ s32 findSoundRecord(s16 soundId) {
 int __repair_literal;
 
-    s32 byteOffset;
+    s32 bankByteOffset;
     s32 bankIndex;
     s32 foundRecord;
 
-    D_80078D00 = soundId;
+    gSoundRecordKey = soundId;
     bankIndex = 0;
 __repair_literal = 0;
 
-    if (D_80082980 > __repair_literal) {
-        s32 *callback = &func_800455EC;
-        byteOffset = 0;
+    if (gWorkerEntryCount > __repair_literal) {
+        s32 *callback = &compareSoundRecordId;
+        bankByteOffset = 0;
         for (;;) {
-            foundRecord = func_800425D0(&D_80078D00, *(s32 *)(D_80082988 + byteOffset), *(u16 *)(D_80082986 + byteOffset), 0xC, callback);
+            foundRecord = binarySearchRecords(&gSoundRecordKey, *(s32 *)(D_80082988 + bankByteOffset), *(u16 *)(D_80082986 + bankByteOffset), 0xC, callback);
             bankIndex += 1;
             if (foundRecord != 0) {
                 break;
             }
-            byteOffset += 8;
-            if (bankIndex >= D_80082980) {
+            bankByteOffset += 8;
+            if (bankIndex >= gWorkerEntryCount) {
                 goto block_4;
             }
         }

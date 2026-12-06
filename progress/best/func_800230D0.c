@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002854C(f32, s32 *);              /* extern */
+s32 debugPrintf(f32, s32 *);              /* extern */
 f64 sqrt(f64);                                      /* extern */
 extern s32 D_800662F0;
 extern f64 D_80066308;
@@ -32,13 +32,15 @@ s32 func_800230D0(void *arg0) {
     f64 temp_fv0;
     f64 temp_fv1;
     f64 var_fa0;
+    f32 temp;
 
     do {
-    temp_fs2 = (*(f32 *)((s8 *)arg0 + 0xC));
+    do { temp_fs2 = (*(f32 *)((s8 *)arg0 + 0xC)); } while (0);
     temp_fs3 = (*(f32 *)((s8 *)arg0 + 4));
-    temp_fs1 = (*(volatile f32 *)((s8 *)arg0 + 8));
-    temp_fs0 = (*(volatile f32 *)((s8 *)arg0 + 0));
-    temp_fv0 = (f64) (((temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0)) + ((temp_fs3 * temp_fs3) + (temp_fs1 * temp_fs1)));
+    do { do { do { temp_fs1 = (*(volatile f32 *)((s8 *)arg0 + 8)); } while (0); } while (0); } while (0);
+    do { do { do { temp_fs0 = (*(volatile f32 *)((s8 *)arg0 + 0)); } while (0); } while (0); } while (0);
+    temp = temp_fs1 * temp_fs1;
+    temp_fv0 = (f64) (((temp_fs2 * temp_fs2) + (temp_fs0 * temp_fs0)) + ((temp_fs3 * temp_fs3) + temp));
     } while (0);
     var_fa0 = sqrt(temp_fv0);
     temp_fa0 = (f32) var_fa0;
@@ -62,6 +64,6 @@ return 1;
         (*(f32 *)((s8 *)arg0 + 8)) = (f32) (temp_fs1 / temp_fa0);
         return 1;
     }
-    func_8002854C(temp_fa0, &D_800662F0);
+    debugPrintf(temp_fa0, &D_800662F0);
     return 0;
 }
