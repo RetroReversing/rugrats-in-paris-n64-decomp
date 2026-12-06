@@ -11967,8 +11967,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -12621,6 +12620,7 @@
   "local_source_1129576400479": "common_local_source_1129576400479.h",
   "local_source_1129576400480": "common_local_source_1129576400480.h",
   "local_source_1129576400492": "common_local_source_1129576400492.h",
+  "local_source_1129576400509": "common_local_source_1129576400509.h",
   "local_source_1129576400540": "common_local_source_1129576400540.h",
   "local_source_1129576400543": "common_local_source_1129576400543.h",
   "local_source_1129576400544": "common_local_source_1129576400544.h",
@@ -12652,8 +12652,7 @@
   "local_source_1129576400641": "common_local_source_1129576400641.h",
   "local_source_1129576400644": "common_local_source_1129576400644.h",
   "local_source_1129576400651": "common_local_source_1129576400651.h",
-  "local_source_1129576400660": "common_local_source_1129576400660.h",
-  "local_source_1129576400509": "common_local_source_1129576400509.h"
+  "local_source_1129576400660": "common_local_source_1129576400660.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21249,6 +21248,7 @@
   "spawnRacerPairEffect": "local_source_1129576400426",
   "freeOwnerDebrisAlt": "local_source_1129576400469",
   "releaseDebrisOwner": "local_source_1129576400406",
+  "func_801213C8": "local_source_1129576400509",
   "setRotationXMtx": "local_source_1129576400459",
   "setRotationYMtx": "local_source_1129576400460",
   "freeAllDebrisSlots": "local_source_1129576400625",
@@ -49093,7 +49093,7 @@
   },
   {
    "address": 2148661236,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
