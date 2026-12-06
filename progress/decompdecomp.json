@@ -12659,6 +12659,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "588024:2148691032": {
+   "vram": 2148691032,
+   "function": "func_80126C58",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -13395,7 +13409,8 @@
   "local_source_1129576400654": "common_local_source_1129576400654.h",
   "local_source_1129576399223": "common_local_source_1129576399223.h",
   "local_source_1129576398993": "common_local_source_1129576398993.h",
-  "local_source_1129576399796": "common_local_source_1129576399796.h"
+  "local_source_1129576399796": "common_local_source_1129576399796.h",
+  "local_source_1129576400358": "common_local_source_1129576400358.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21365,8 +21380,8 @@
   },
   "func_80126C58": {
    "vram": 2148691032,
-   "best_score": 11386,
-   "best_by": "autopilot"
+   "matched_by": "manual-67fbb2541a1c4d46",
+   "readable": false
   },
   "runTripleSpriteSequence": {
    "vram": 2148691880,
