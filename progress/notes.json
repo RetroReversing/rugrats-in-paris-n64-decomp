@@ -8540,22 +8540,6 @@
   "score_after": 60
  },
  {
-  "function": "updateLinkedGroundStage",
-  "text": "Compiler detection: func_80124D40_raw_slot_07's saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 180 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1796480389.848296,
-  "score_before": 180,
-  "score_after": 20
- },
- {
-  "function": "updateLinkedGroundStage",
-  "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480390.538111,
-  "score_before": 180,
-  "score_after": 20
- },
- {
   "function": "setMenuCounterFromSlots",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 1715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9213,37 +9197,12 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:ee59965796540274d8e131ae51a570fa7e1f36e8c2276dbc3b10fa77e4315936"
  },
  {
-  "function": "updateLinkedGroundStage",
-  "text": "Boundary: the body starts with c.eq.s $f0,$f2 reading float registers nothing in it sets (unset_f0/unset_f2 in every draft). This is the tail of a preceding function (raw slot), not a function entry. Verdict: boundary; fix in Review function boundaries rather than matching with uninitialised locals. (coord-m7)",
-  "by": "manual-6bfc93e21771404e",
-  "created_at": 1796496918.2627032,
-  "score_before": 180,
-  "score_after": 180
- },
- {
-  "function": "updateLinkedGroundStage",
-  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: reads $f0/$f2 set by the previous function",
-  "by": "manual-6bfc93e21771404e",
-  "created_at": 1796496921.61691,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "debugPrintf",
   "text": "Target is the 2-insn stub `j func_8004C528; nop` with no frame: a sibling jump into the empty varargs print stub. No N64 compiler here (KMC 2.7.2, 2.8.1, SN, IDO) emits a sibling-call j: a C call gives a frame+jal, goto self gives j self (150), computed goto gives lui/addiu/jr. Hand-written assembly; set_aside proposed.",
   "by": "manual-fa421832cc9d471a",
   "created_at": 1796497871.900362,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "updateLinkedGroundStage",
-  "text": "Boundary: body starts c.eq.s $f0,$f2 with $f0/$f2 set only by the 3 words before it (0x80124D34 lwc1 $f0,0xA0($a0); mtc1 $zero,$f2; nop). The real function starts at 0x80124D34 or earlier (j func_80124D84 at 0x80124D2C also enters this tail). Matching with uninitialised locals is not faithful; propose_change join_previous refused (no unique adjacent piece). Fix in Review function boundaries.",
-  "by": "manual-fa421832cc9d471a",
-  "created_at": 1796497939.563144,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:3a6fdd5f03fca4cef838403349ef9eaccd1d610ea9904cdf774b8342fe5b4a7d"
  },
  {
   "function": "updateEntryVisibility",
@@ -10408,5 +10367,46 @@
   "created_at": 1796589036.44601,
   "score_before": 225,
   "score_after": 225
+ },
+ {
+  "function": "updateLinkedGroundStage",
+  "text": "Compiler detection: func_80124D40_raw_slot_07's saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 180 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796480389.848296,
+  "score_before": 180,
+  "score_after": 20
+ },
+ {
+  "function": "updateLinkedGroundStage",
+  "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480390.538111,
+  "score_before": 180,
+  "score_after": 20
+ },
+ {
+  "function": "updateLinkedGroundStage",
+  "text": "Boundary: the body starts with c.eq.s $f0,$f2 reading float registers nothing in it sets (unset_f0/unset_f2 in every draft). This is the tail of a preceding function (raw slot), not a function entry. Verdict: boundary; fix in Review function boundaries rather than matching with uninitialised locals. (coord-m7)",
+  "by": "manual-6bfc93e21771404e",
+  "created_at": 1796496918.2627032,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "updateLinkedGroundStage",
+  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: reads $f0/$f2 set by the previous function",
+  "by": "manual-6bfc93e21771404e",
+  "created_at": 1796496921.61691,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "updateLinkedGroundStage",
+  "text": "Boundary: body starts c.eq.s $f0,$f2 with $f0/$f2 set only by the 3 words before it (0x80124D34 lwc1 $f0,0xA0($a0); mtc1 $zero,$f2; nop). The real function starts at 0x80124D34 or earlier (j func_80124D84 at 0x80124D2C also enters this tail). Matching with uninitialised locals is not faithful; propose_change join_previous refused (no unique adjacent piece). Fix in Review function boundaries.",
+  "by": "manual-fa421832cc9d471a",
+  "created_at": 1796497939.563144,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:3a6fdd5f03fca4cef838403349ef9eaccd1d610ea9904cdf774b8342fe5b4a7d"
  }
 ]
