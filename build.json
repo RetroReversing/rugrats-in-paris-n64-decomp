@@ -19283,6 +19283,61 @@
    "timeout": 20,
    "vram": 2147517128,
    "function": "func_800082C8"
+  },
+  "86820:2147567396": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147567396,
+   "function": "func_80014724"
+  },
+  "170756:2147651332": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147651332,
+   "function": "func_80028F04"
+  },
+  "202228:2147682804": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147682804,
+   "function": "func_800309F4"
+  },
+  "348304:2147828880": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O1"
+   ],
+   "timeout": 20,
+   "vram": 2147828880,
+   "function": "func_80054490"
   }
  },
  "gp": 0,
@@ -22683,7 +22738,11 @@
    "seg": "main",
    "vram": 2147567396,
    "rom": 86820,
-   "asm": "asm/nonmatchings/main/func_80014724.s"
+   "asm": "asm/nonmatchings/main/func_80014724.s",
+   "c": "src/main/func_80014724.c",
+   "own": {
+    ".rodata": 2147901208
+   }
   },
   {
    "name": "func_80015044",
@@ -27376,7 +27435,9 @@
    "seg": "main",
    "vram": 2147651332,
    "rom": 170756,
-   "asm": "asm/nonmatchings/main/func_80028F04.s"
+   "asm": "asm/nonmatchings/main/func_80028F04.s",
+   "c": "src/main/func_80028F04.c",
+   "own": {}
   },
   {
    "name": "func_80029460",
@@ -28369,7 +28430,9 @@
    "seg": "main",
    "vram": 2147682804,
    "rom": 202228,
-   "asm": "asm/nonmatchings/main/func_800309F4.s"
+   "asm": "asm/nonmatchings/main/func_800309F4.s",
+   "c": "src/main/func_800309F4.c",
+   "own": {}
   },
   {
    "name": "func_80031334",
@@ -32685,7 +32748,11 @@
    "seg": "main_text_36650",
    "vram": 2147828880,
    "rom": 348304,
-   "asm": "asm/nonmatchings/main_text_36650/func_80054490.s"
+   "asm": "asm/nonmatchings/main_text_36650/func_80054490.s",
+   "c": "src/main_text_36650/func_80054490.c",
+   "own": {
+    ".rodata": 2147904552
+   }
   },
   {
    "name": "func_80055130",
