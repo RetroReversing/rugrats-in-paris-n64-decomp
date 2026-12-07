@@ -5,7 +5,7 @@ typedef struct {
     f32 w;
 } Quat;
 
-void func_800238E8(Quat *q1, Quat *q2, Quat *out) {
+void quatMultiply(Quat *q1, Quat *q2, Quat *out) {
     f32 A, B, C, D, E, F, G, H;
     A = (q1->x + q1->z) * (q2->x + q2->y);
     B = (q1->x - q1->z) * (q2->x - q2->y);

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605671.1316411,
- "revision": 4961,
+ "saved_at": 1796605691.848983,
+ "revision": 4962,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15485,7 +15485,7 @@
   },
   "148712:2147629288": {
    "vram": 2147629288,
-   "function": "func_800238E8",
+   "function": "quatMultiply",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15572,8 +15572,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "573732:2148676740": {
    "vram": 2148676740,
@@ -20236,7 +20235,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800238E8": {
+  "quatMultiply": {
    "vram": 2147629288,
    "matched_by": "manual-efd45e02ee274a1f",
    "readable": false
@@ -25329,7 +25328,7 @@
   "eulerToQuat": "local_source_1129576399497",
   "addVec4": "local_source_1129576399499",
   "subVec4": "local_source_1129576399500",
-  "func_800238E8": "local_source_1129576399501",
+  "quatMultiply": "local_source_1129576399501",
   "quatLerpShortPath": "local_source_1129576399502",
   "quatSlerp": "local_source_1129576399503",
   "addToFloatArray": "local_source_1129576399505",
@@ -29603,7 +29602,7 @@
    "status": "open"
   },
   {
-   "name": "func_800238E8",
+   "name": "quatMultiply",
    "vram": 2147629288,
    "size": 368,
    "status": "open"
@@ -39568,6 +39567,12 @@
    "name": "subVec4",
    "address": 2147629204,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "quatMultiply",
+   "address": 2147629288,
+   "size": 368,
    "kind": "func"
   },
   {

@@ -46266,7 +46266,7 @@
    "unit": "local_source_1129576399500",
    "mode": "rom"
   },
-  "func_800238E8": {
+  "quatMultiply": {
    "format": 1,
    "verdict": "exact",
    "abi": {
