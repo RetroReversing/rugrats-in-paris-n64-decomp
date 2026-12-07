@@ -16509,6 +16509,20 @@
    "timeout": 20,
    "function": "func_80121DBC_raw_slot_00",
    "vram": 2148670908
+  },
+  "120768:2147601344": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "function": "func_8001CBC0",
+   "vram": 2147601344
   }
  },
  "instructions": "",
@@ -19616,8 +19630,8 @@
   },
   "func_8001CBC0": {
    "vram": 2147601344,
-   "best_score": 37702,
-   "best_by": "permuter"
+   "matched_by": "manual-5c30c194bd094123",
+   "readable": false
   },
   "initSoundAndSceneState": {
    "vram": 2147604144,

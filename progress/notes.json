@@ -9874,15 +9874,6 @@
   "score_after": 525
  },
  {
-  "function": "func_8001CBC0",
-  "text": "Not attempted in depth (2788 bytes, 697 insns; saved best 37692 from m2c draft). Iris-wipe display-list builder: four near-identical quad blocks (getPendingFreeEntry 0x1E000130..133), each with Gfx-style word writes (0xDE/0xE4/0xE1/0xF1), clamp x&~(x>>31) and s16 mul>>7 helpers. Next step: restore saved_best, write one block as a macro for gSPDisplayList-style writes (gDlWritePtr++ per word), expand 4 times.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595382.084125,
-  "score_before": 69710,
-  "score_after": 69710,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:74f203d816b35a9011629ba2693321b4d922435d1250c725488d92c708f0b0cc"
- },
- {
   "function": "func_80032364",
   "text": "Can't get closer in this session: 740-insn display-list builder, only m2c draft (saved best 54618) with ~100 temps; session budget insufficient for a rewrite. Texture-load builder (chunks of <=0x800 bytes TMEM, loop emitting 0xE6/F4/E7/F2/E4/E1/F1 words, flip flags 8/0x10 in arg0+0x158). Next step: restore saved_best, define word-emit macro (*p++ = x) and clamp-to-zero helper, match loop body first.",
   "by": "claude-sonnet-10",
@@ -10434,5 +10425,14 @@
   "created_at": 1796614598.657803,
   "score_before": 35054,
   "score_after": 35054
+ },
+ {
+  "function": "func_8001CBC0",
+  "text": "Not attempted in depth (2788 bytes, 697 insns; saved best 37692 from m2c draft). Iris-wipe display-list builder: four near-identical quad blocks (getPendingFreeEntry 0x1E000130..133), each with Gfx-style word writes (0xDE/0xE4/0xE1/0xF1), clamp x&~(x>>31) and s16 mul>>7 helpers. Next step: restore saved_best, write one block as a macro for gSPDisplayList-style writes (gDlWritePtr++ per word), expand 4 times.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595382.084125,
+  "score_before": 69710,
+  "score_after": 69710,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:74f203d816b35a9011629ba2693321b4d922435d1250c725488d92c708f0b0cc"
  }
 ]
