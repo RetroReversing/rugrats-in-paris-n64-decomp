@@ -1,220 +1,136 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3f;
 
-s32 allocZeroedChunk(void); /* matched callee */
-void transformAabbCorners(void *, u8); /* matched callee */
-void setActorAnimation(void *, s16, s32); /* matched callee */
-void getJointMatrix(void *, void *, s32, void *); /* matched callee */
-void transformBoxAabb(void *, s32, void *, void *); /* matched callee */
-s32 findPolyEdgeHit(void *, void *, void *, u32 *, u32 *); /* matched callee */
-s32 playSfx(s32); /* matched callee */
-void copyOrBuildMtx(s32, void *, void *); /* matched callee */
-void * newModelInstance(s32 *, s32, s32, s32); /* matched callee */
-void waitFrames(s32); /* matched callee */
-void endCurrentTask(void); /* matched callee */
-M2C_UNK func_80004FB0(f32 *, f32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_801205E0_raw_slot_01(void *, u16);     /* extern */
-extern M2C_UNK gLinkedActors;
-extern void *gCurrentTask;
+s32 allocZeroedChunk(void);
+void transformAabbCorners(void *, u8);
+void setActorAnimation(void *, u16, s32);
+void getJointMatrix(void *, void *, s32, void *);
+void transformBoxAabb(void *, s32, void *, void *);
+s32 findPolyEdgeHit(void *, void *, void *, u32 *, u32 *);
+s32 playSfx(s32);
+void copyOrBuildMtx(s32, void *, void *);
+void *newModelInstance(s32 *, s32, s32, s32);
+void waitFrames(s32);
+void endCurrentTask(void);
+void func_80004FB0(f32 *, f32, s32, s32);
+void func_801205E0_raw_slot_01(void *, u16);
+extern u8 *gLinkedActors[2];
+extern u8 *gCurrentTask;
 extern u8 gMenuActiveSlots;
-extern M2C_UNK D_801257F0;
-extern M2C_UNK gSparkOffsetA;
-extern M2C_UNK gSparkOffsetB;
-extern M2C_UNK D_80127C88;
-extern M2C_UNK D_80127C94;
+extern u8 *D_801257F0[];
+extern Vec3f gSparkOffsetA;
+extern Vec3f gSparkOffsetB;
+extern Vec3f D_80127C88;
+extern Vec3f D_80127C94;
 extern u16 gMenuItemWidthA;
 extern u16 gMenuItemWidthB;
-extern M2C_UNK runLinkedPairTask;
+extern struct { u8 pad[0x164]; u16 animB[10]; u16 animA[1]; } runLinkedPairTask;
 
 void func_80111FB0(void) {
-    s32 spF8;
-    s32 spFC;
-    s32 sp100;
-    s32 sp18[5];
-    M2C_UNK sp88;
-    f32 spB8;
-    f32 spBC;
-    f32 spC0;
-    M2C_UNK spC8;
-    s32 sp108;
-    s32 sp10C;
-    s32 sp110;
-    s32 sp118[4];
-    s32 sp128[4];
-    s32 sp138[4];
-    u32 sp148;
-    u32 sp14C;
-    f32 var_fs0;
-    f32 var_fs1;
-    s32 *temp_v0;
-    s32 *var_a3;
-    s32 *var_a3_2;
-    s32 temp_s1;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 *temp_v1;
-    u16 *temp_v1_2;
-    s32 var_a1 ;
-    s32 var_a1_2 ;
-    u32 temp_s4;
-    void *temp_s1_2;
-    void *temp_s3;
-    void *var_s0;
-    s32 temp;
+    f32 hitPoint[3];
+    f32 corners[8][3];
+    u8 box[0x30];
+    f32 pos[3];
+    f32 mtx[4][4];
+    Vec3f offA;
+    Vec3f offB;
+    Vec3f offC;
+    Vec3f offD;
+    u32 edge0, edge1;
+    f32 diff;
+    f32 angle;
+    u8 *actor;
+    u32 kind;
+    u8 *obj;
+    u8 *other;
+    u16 i;
+    u8 ok;
 
-    do {
-    temp = M2C_FIELD(&gSparkOffsetA, s32 *, 0);
-    sp108 = temp;
-    sp10C = M2C_FIELD(&gSparkOffsetA, s32 *, 4);
-    sp110 = M2C_FIELD(&gSparkOffsetA, s32 *, 8);
-    __builtin_memcpy(sp118, &gSparkOffsetB, 12);
-    __builtin_memcpy(sp128, &D_80127C88, 12);
-    __builtin_memcpy(sp138, &D_80127C94, 12);
-    temp_v0 = M2C_FIELD(gCurrentTask, s32 **, 0x24);
-    temp_s3 = M2C_FIELD(temp_v0, M2C_UNK **, 0);
-    temp_s4 = M2C_FIELD(temp_v0, u32 *, 4);
-    } while (0);
-    temp_s1 = allocZeroedChunk();
-    M2C_FIELD(temp_s1, M2C_UNK **, 4) = newModelInstance(NULL, 0, 0, 0);
-    *M2C_FIELD(gCurrentTask, s32 **, 0x24) = temp_s1;
-    M2C_FIELD(temp_s1, s32 *, 0x194) = 4;
-    M2C_FIELD(temp_s1, M2C_UNK **, 0x198) = &sp88;
-    M2C_FIELD(temp_s1, f32 *, 0x78) = (f32) M2C_FIELD(temp_s3, f32 *, 0x78);
-    M2C_FIELD(temp_s1, s32 *, 0x19C) = 0;
-    M2C_FIELD(temp_s1, f32 *, 0x68) = (f32) M2C_FIELD(temp_s3, f32 *, 0x68);
-    M2C_FIELD(temp_s1, f32 *, 0x6C) = (f32) M2C_FIELD(temp_s3, f32 *, 0x6C);
-    M2C_FIELD(temp_s1, f32 *, 0x70) = (f32) M2C_FIELD(temp_s3, f32 *, 0x70);
-    M2C_FIELD(temp_s1, f32 *, 0x1A8) = -256.0f;
-    M2C_FIELD(temp_s1, f32 *, 0x1AC) = 25.6f;
-    M2C_FIELD(temp_s1, f32 *, 0x1B0) = 768.0f;
-    M2C_FIELD(temp_s1, f32 *, 0x1B4) = 256.0f;
-    M2C_FIELD(temp_s1, f32 *, 0x1B8) = 2816.0f;
-    M2C_FIELD(temp_s1, f32 *, 0x1BC) = 1152.0f;
-    copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14);
-    var_s0 = M2C_FIELD(&gLinkedActors, M2C_UNK **, 0);
-    var_fs1 = 0.0f;
-    var_s2 = 0;
-    if (temp_s3 == var_s0) {
-        var_s0 = M2C_FIELD(&gLinkedActors, M2C_UNK **, 4);
+    offA = gSparkOffsetA;
+    offB = gSparkOffsetB;
+    offC = D_80127C88;
+    offD = D_80127C94;
+    actor = **(u8 ***)(gCurrentTask + 0x24);
+    kind = (*(u32 **)(gCurrentTask + 0x24))[1];
+    obj = (u8 *)allocZeroedChunk();
+    *(void **)(obj + 4) = newModelInstance(NULL, 0, 0, 0);
+    **(u8 ***)(gCurrentTask + 0x24) = obj;
+    *(s32 *)(obj + 0x194) = 4;
+    *(void **)(obj + 0x198) = box;
+    *(s32 *)(obj + 0x19C) = 0;
+    *(f32 *)(obj + 0x68) = *(f32 *)(actor + 0x68);
+    *(f32 *)(obj + 0x6C) = *(f32 *)(actor + 0x6C);
+    *(f32 *)(obj + 0x70) = *(f32 *)(actor + 0x70);
+    *(f32 *)(obj + 0x78) = *(f32 *)(actor + 0x78);
+    *(f32 *)(obj + 0x1A8) = -256.0f;
+    *(f32 *)(obj + 0x1AC) = 25.6f;
+    *(f32 *)(obj + 0x1B0) = 768.0f;
+    *(f32 *)(obj + 0x1B4) = 256.0f;
+    *(f32 *)(obj + 0x1B8) = 2816.0f;
+    *(f32 *)(obj + 0x1BC) = 1152.0f;
+    copyOrBuildMtx(0, obj + 0x68, *(u8 **)(obj + 4) + 0x14);
+    other = gLinkedActors[0];
+    angle = 0.0f;
+    if (actor == other) {
+        other = gLinkedActors[1];
     }
-loop_3:
-    transformAabbCorners((void *) temp_s1, 0U);
-    transformBoxAabb(temp_s1 + 0x1A8, (s32) (M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14), temp_s1 + 0x1C0, &sp18[4]);
-    if (findPolyEdgeHit((void *) temp_s1, var_s0, sp18, &sp148, &sp14C) & 0xFF) {
-        var_fs0 = M2C_FIELD(temp_s3, f32 *, 0x78) - M2C_FIELD(var_s0, f32 *, 0x78);
-        temp_s1_2 = *((M2C_UNK *)((s8 *)&D_801257F0 + (M2C_FIELD(var_s0, s32 *, 0x1EC) * 4)));
-        if (var_fs0 > 3.1415925f) {
-            do {
-                var_fs0 -= 6.283185f;
-            } while (var_fs0 > 3.1415925f);
-        }
-        if (var_fs0 <= -3.1415925f) {
-            do {
-                var_fs0 += 6.283185f;
-            } while (var_fs0 <= -3.1415925f);
-        }
-        if ((gMenuItemWidthA == 0) && (var_s0 == M2C_FIELD(&gLinkedActors, M2C_UNK **, 0))) {
-            var_v1 = 0;
-            goto block_13;
-        }
-        var_v0 = 1 & 0xFF;
-        if (gMenuItemWidthB == 0) {
-            var_v1 = 1 & -((s32) var_s0 == (s32) M2C_FIELD(&gLinkedActors, M2C_UNK **, 0));
-block_13:
-            var_v0 = var_v1 & 0xFF;
-        }
-        if (var_v0 != 0) {
-            if (var_s0 == M2C_FIELD(&gLinkedActors, M2C_UNK **, 0)) {
-                var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x178 + (gMenuActiveSlots * 2)));
-            } else {
-                var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x164 + (gMenuActiveSlots * 2)));
+    for (i = 0; i < 3; i++) {
+        transformAabbCorners(obj, 0);
+        transformBoxAabb(obj + 0x1A8, (s32)(*(u8 **)(obj + 4) + 0x14), obj + 0x1C0, corners);
+        if (findPolyEdgeHit(obj, other, hitPoint, &edge0, &edge1) & 0xFF) {
+            diff = *(f32 *)(actor + 0x78) - *(f32 *)(other + 0x78);
+            obj = D_801257F0[*(s32 *)(other + 0x1EC)];
+            while (diff > 3.1415925f) diff -= 6.283185f;
+            while (diff <= -3.1415925f) diff += 6.283185f;
+            ok = 1;
+            if (gMenuItemWidthA == 0 && other == gLinkedActors[0]) {
+                ok = 0;
+            } else if (gMenuItemWidthB == 0 && other != gLinkedActors[0]) {
+                ok = 0;
             }
-            func_801205E0_raw_slot_01(var_s0, var_a1);
-            var_v0_2 = 1;
-            if (!(var_fs0 <= -1.0471975f)) {
-                var_v0_2 = 0;
-            }
-            var_v1_2 = 1;
-            if (!(var_fs0 >= 1.0471975f)) {
-                var_v1_2 = 0;
-            }
-            if ((var_v0_2 | var_v1_2) != 0) {
-                M2C_FIELD(var_s0, u16 *, 0x1A) = (u16) (M2C_FIELD(var_s0, u16 *, 0x1A) | 8);
-                temp_v1 = M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 4), u16 **, 0x10);
-                *temp_v1 &= 0xFFF7;
-                var_a1_2 = M2C_FIELD(temp_s1_2, u16 *, 0x42);
-            } else {
-                M2C_FIELD(var_s0, u16 *, 0x1A) = (u16) (M2C_FIELD(var_s0, u16 *, 0x1A) | 8);
-                temp_v1_2 = M2C_FIELD(M2C_FIELD(var_s0, M2C_UNK **, 4), u16 **, 0x10);
-                *temp_v1_2 &= 0xFFF7;
-                var_a1_2 = M2C_FIELD(temp_s1_2, u16 *, 0x46);
-            }
-            setActorAnimation(var_s0, (s16) var_a1_2, 1);
-            M2C_FIELD(var_s0, u16 *, 0x1A) = (u16) (M2C_FIELD(var_s0, u16 *, 0x1A) | 1);
-        }
-        if (temp_s4 != 0xE) {
-            if (temp_s4 < 0xFU) {
-                if (temp_s4 != 0xB) {
-
+            if (ok) {
+                if (other == gLinkedActors[0]) {
+                    func_801205E0_raw_slot_01(other, runLinkedPairTask.animA[gMenuActiveSlots]);
                 } else {
-                    var_a2 = 0xB;
-                    var_a3 = sp128;
-                    goto block_36;
+                    func_801205E0_raw_slot_01(other, runLinkedPairTask.animB[gMenuActiveSlots]);
                 }
-            } else if (temp_s4 != 0x16) {
-                if (temp_s4 != 0x19) {
-
+                if (diff <= -1.0471975f || diff >= 1.0471975f) {
+                    *(u16 *)(other + 0x1A) |= 8;
+                    **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
+                    setActorAnimation(other, *(u16 *)(obj + 0x42), 1);
                 } else {
-                    var_a2_2 = 0x19;
-                    var_a3_2 = sp118;
-                    goto block_38;
+                    *(u16 *)(other + 0x1A) |= 8;
+                    **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
+                    setActorAnimation(other, *(u16 *)(obj + 0x46), 1);
                 }
-            } else {
-                var_a3 = &sp108;
-                var_a2 = 0x16;
-block_36:
-                getJointMatrix(temp_s3, &spC8, var_a2, var_a3);
-                var_fs1 = 1.5707963f;
+                *(u16 *)(other + 0x1A) |= 1;
             }
-        } else {
-            var_a2_2 = 0xE;
-            var_a3_2 = sp138;
-block_38:
-            getJointMatrix(temp_s3, &spC8, var_a2_2, var_a3_2);
-            var_fs1 = -1.5707963f;
+            switch (kind) {
+            case 0x16:
+                getJointMatrix(actor, mtx, 0x16, &offA);
+                angle = 1.5707963f;
+                break;
+            case 0x19:
+                getJointMatrix(actor, mtx, 0x19, &offB);
+                angle = -1.5707963f;
+                break;
+            case 0xB:
+                getJointMatrix(actor, mtx, 0xB, &offC);
+                angle = 1.5707963f;
+                break;
+            case 0xE:
+                getJointMatrix(actor, mtx, 0xE, &offD);
+                angle = -1.5707963f;
+                break;
+            }
+            pos[0] = mtx[3][0];
+            pos[1] = mtx[3][1];
+            pos[2] = mtx[3][2];
+            playSfx(0x93);
+            func_80004FB0(pos, *(f32 *)(actor + 0x78) + angle, 9, 3);
+            *(s32 *)(gLinkedActors[1] + 0x1F4) = 0;
+            break;
         }
-        spB8 = spF8;
-        spBC = spFC;
-        spC0 = sp100;
-        playSfx(0x93);
-        func_80004FB0(&spB8, M2C_FIELD(temp_s3, f32 *, 0x78) + var_fs1, 9, 3);
-        M2C_FIELD(M2C_FIELD(&gLinkedActors, M2C_UNK **, 4), s32 *, 0x1F4) = 0;
-    } else {
         waitFrames(1);
-        var_s2 += 1;
-        if ((u32) (var_s2 & 0xFFFF) < 3U) {
-            goto loop_3;
-        }
     }
     endCurrentTask();
 }

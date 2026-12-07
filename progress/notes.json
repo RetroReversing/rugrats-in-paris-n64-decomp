@@ -2092,6 +2092,14 @@
   "score_after": 420
  },
  {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795962163.536275,
+  "score_before": 681,
+  "score_after": 530
+ },
+ {
   "function": "initSlotFlags",
   "text": "Profile probe: this saved C scores 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3114,6 +3122,14 @@
   "created_at": 1795965434.857404,
   "score_before": 435,
   "score_after": 320
+ },
+ {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795965437.55042,
+  "score_before": 520,
+  "score_after": 430
  },
  {
   "function": "readIndexedCursorInverse",
@@ -6282,6 +6298,14 @@
   "created_at": 1795991079.8652952,
   "score_before": 260,
   "score_after": 100
+ },
+ {
+  "function": "isPakPlugged",
+  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991088.9754581,
+  "score_before": 520,
+  "score_after": 430
  },
  {
   "function": "initSlotFlags",
@@ -10008,7 +10032,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  },
  {
-  "function": "func_80121D04",
+  "function": "runLinkedActorTask",
   "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
   "by": "claude-sonnet-10",
   "created_at": 1796594806.510175,
@@ -10384,29 +10408,5 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795962163.536275,
-  "score_before": 681,
-  "score_after": 530
- },
- {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795965437.55042,
-  "score_before": 520,
-  "score_after": 430
- },
- {
-  "function": "isPakPlugged",
-  "text": "Profile probe: this saved C scores 430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795991088.9754581,
-  "score_before": 520,
-  "score_after": 430
  }
 ]

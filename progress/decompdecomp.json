@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606523.113819,
- "revision": 5001,
+ "saved_at": 1796606542.3222332,
+ "revision": 5003,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15353,8 +15353,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "173056:2147653632": {
    "vram": 2147653632,
@@ -16231,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "661296:2148664304": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "findEntryByKey",
-   "vram": 2148664304
   }
  },
  "instructions": "",
@@ -16982,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_10_00": "common_raw_slot_10_00.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24441,10 +24425,10 @@
    "matched_by": "manual-3f110896be1c45b2",
    "readable": true
   },
-  "func_8012957C": {
+  "tickSignalCounter": {
    "vram": 2148669692,
    "matched_by": "manual-caeca3eb4eab47f1",
-   "readable": false
+   "readable": true
   },
   "updateRowBoundedMotion": {
    "vram": 2148669728,
@@ -24546,7 +24530,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80121D04": {
+  "runLinkedActorTask": {
    "vram": 2148670724,
    "matched_by": "manual-99bfc165437f4a08",
    "readable": false
@@ -24558,8 +24542,8 @@
   },
   "func_80111FB0": {
    "vram": 2148670848,
-   "best_score": 8415,
-   "best_by": "permuter"
+   "best_score": 100,
+   "best_by": "manual-6a581aa6cd794106"
   },
   "func_80121DAC_raw_slot_06": {
    "vram": 2148670892,
@@ -35042,7 +35026,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012957C",
+   "name": "tickSignalCounter",
    "vram": 2148669692,
    "size": 36,
    "status": "open"
@@ -35168,7 +35152,7 @@
    "status": "open"
   },
   {
-   "name": "func_80121D04",
+   "name": "runLinkedActorTask",
    "vram": 2148670724,
    "size": 1684,
    "status": "open"
@@ -48686,6 +48670,12 @@
    "kind": "func"
   },
   {
+   "name": "tickSignalCounter",
+   "address": 2148669692,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "func_80121920_raw_slot_06",
    "address": 2148669728,
    "size": 696,
@@ -48919,6 +48909,12 @@
    "name": "tiltObjectDown",
    "address": 2148670600,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "runLinkedActorTask",
+   "address": 2148670724,
+   "size": 1684,
    "kind": "func"
   },
   {
@@ -54663,7 +54659,7 @@
   },
   {
    "address": 2148662600,
-   "type": "u8[]",
+   "type": "u32",
    "source": "match"
   },
   {
