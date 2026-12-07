@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604375.4261792,
- "revision": 4916,
+ "saved_at": 1796604408.691394,
+ "revision": 4918,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15961,7 +15961,7 @@
   },
   "106944:2147587520": {
    "vram": 2147587520,
-   "function": "func_800195C0",
+   "function": "sweepEntityAgainstSectors",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15987,7 +15987,7 @@
   },
   "584632:2148687640": {
    "vram": 2148687640,
-   "function": "func_80125F18",
+   "function": "runLinkedPairTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16009,8 +16009,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "637340:2148671612": {
    "vram": 2148671612,
@@ -16218,8 +16217,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "288776:2147769352": {
    "vram": 2147769352,
@@ -19002,10 +19000,10 @@
    "matched_by": "manual-75cad5fc09f64c5f",
    "readable": true
   },
-  "func_800195C0": {
+  "sweepEntityAgainstSectors": {
    "vram": 2147587520,
    "matched_by": "manual-016f07be036a4e6b",
-   "readable": false
+   "readable": true
   },
   "collectEntityMeshHits": {
    "vram": 2147588352,
@@ -24922,10 +24920,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80125F18": {
+  "runLinkedPairTask": {
    "vram": 2148687640,
    "matched_by": "manual-603e7fa2375741f0",
-   "readable": false
+   "readable": true
   },
   "func_80126250": {
    "vram": 2148688464,
@@ -25180,7 +25178,7 @@
   "findTopSurfaceHit": "local_source_1129576399252",
   "findPolyEdgeHit": "local_source_1129576399253",
   "traceEntityCollision": "local_source_1129576399254",
-  "func_800195C0": "local_source_1129576399255",
+  "sweepEntityAgainstSectors": "local_source_1129576399255",
   "collectEntityMeshHits": "local_source_1129576399256",
   "spawnObjSlot": "local_source_1129576399259",
   "spawnObjSlotAlt": "local_source_1129576399260",
@@ -25676,7 +25674,7 @@
   "spawnPositionedEffect": "local_source_1129576400355",
   "noopCallback130794": "local_source_1129576400614",
   "freeEffectItems": "local_source_1129576400554",
-  "func_80125F18": "local_source_1129576400556",
+  "runLinkedPairTask": "local_source_1129576400556",
   "func_8012694C": "local_source_1129576400357",
   "runLinkedBumpTask": "local_source_1129576400358",
   "runTripleSpriteSequence": "local_source_1129576400558",
@@ -28122,7 +28120,7 @@
    "status": "open"
   },
   {
-   "name": "func_800195C0",
+   "name": "sweepEntityAgainstSectors",
    "vram": 2147587520,
    "size": 832,
    "status": "open"
@@ -35634,7 +35632,7 @@
    "status": "open"
   },
   {
-   "name": "func_80125F18",
+   "name": "runLinkedPairTask",
    "vram": 2148687640,
    "size": 824,
    "status": "open"
@@ -38069,6 +38067,12 @@
    "name": "traceEntityCollision",
    "address": 2147586736,
    "size": 784,
+   "kind": "func"
+  },
+  {
+   "name": "sweepEntityAgainstSectors",
+   "address": 2147587520,
+   "size": 832,
    "kind": "func"
   },
   {
@@ -49348,6 +49352,12 @@
    "kind": "func"
   },
   {
+   "name": "runLinkedPairTask",
+   "address": 2148687640,
+   "size": 824,
+   "kind": "func"
+  },
+  {
    "name": "func_8012694C_raw_slot_05",
    "address": 2148690252,
    "size": 780,
@@ -52229,7 +52239,7 @@
   },
   {
    "address": 2148133160,
-   "type": "s32",
+   "type": "ObjChunk *[]",
    "source": "match"
   },
   {
@@ -52314,7 +52324,7 @@
   },
   {
    "address": 2148256872,
-   "type": "s32",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -53299,7 +53309,7 @@
   },
   {
    "address": 2148628516,
-   "type": "s8 *",
+   "type": "u8 *",
    "source": "match"
   },
   {

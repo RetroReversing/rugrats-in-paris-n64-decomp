@@ -39,7 +39,7 @@ extern M2C_UNK D_80127C88;
 extern M2C_UNK D_80127C94;
 extern u16 gMenuItemWidthA;
 extern u16 gMenuItemWidthB;
-extern M2C_UNK func_80125F18;
+extern M2C_UNK runLinkedPairTask;
 
 void func_80111FB0(void) {
     s32 spF8;
@@ -145,9 +145,9 @@ block_13:
         }
         if (var_v0 != 0) {
             if (var_s0 == M2C_FIELD(&gLinkedPair, M2C_UNK **, 0)) {
-                var_a1 = *((M2C_UNK *)((s8 *)&func_80125F18 + 0x178 + (gMenuActiveSlots * 2)));
+                var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x178 + (gMenuActiveSlots * 2)));
             } else {
-                var_a1 = *((M2C_UNK *)((s8 *)&func_80125F18 + 0x164 + (gMenuActiveSlots * 2)));
+                var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x164 + (gMenuActiveSlots * 2)));
             }
             func_801205E0_raw_slot_01(var_s0, var_a1);
             var_v0_2 = 1;

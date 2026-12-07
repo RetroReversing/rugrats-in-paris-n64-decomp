@@ -37,7 +37,7 @@ extern s8 D_80127DF6;
 extern s16 D_80127DFC;
 extern s32 updateSpriteFadeLife;
 extern s32 resetSpriteStateAndFlags;
-extern s32 func_80125F18;
+extern s32 runLinkedPairTask;
 
 typedef struct {
     char pad0[0x4];
@@ -90,7 +90,7 @@ void func_801251C0_raw_slot_01(void) {
 
     waitFrames(0x28);
     var_s1 = 0;
-    (((Rec_func_801251C0_raw_slot_01_D_800BEC10 *) gCachedResourceList)->m4) = (s32 *) (&func_80125F18 + 0x18C);
+    (((Rec_func_801251C0_raw_slot_01_D_800BEC10 *) gCachedResourceList)->m4) = (s32 *) (&runLinkedPairTask + 0x18C);
     D_8011B8C0 = 0xA;
     D_8011B8D8 = 0U;
     gMenuFlags |= 2;

@@ -46,7 +46,7 @@ void spawnObjSlotAlt3(void *, f32, s32);
 void scaleObjectAxes(void *);
 void copyOrBuildMtx(s32, void *, void *);
 f32 vec3Length(void *);
-void func_800195C0(void *, Query *);
+void sweepEntityAgainstSectors(void *, Query *);
 void applyEntityTracks(void *);
 void integrateObjMotion(void *);
 u8 func_80122494(void);
@@ -79,7 +79,7 @@ extern struct {
         entity->worldAabb.max.z = entity->localAabb.max.z + entity->pos.z;
         collectOverlapSlots(entity, 0);
         gSweepQuery.flags = 0x10;
-        func_800195C0(entity, &gSweepQuery);
+        sweepEntityAgainstSectors(entity, &gSweepQuery);
         if (gSweepQuery.hit != 0) {
             if (gSweepQuery.mesh != D_801254DC.unk28) {
                 entity->pos.x += gSweepQuery.norm.x;
@@ -104,7 +104,7 @@ extern struct {
             }
         }
         contactQuery.flags = 0x40;
-        func_800195C0(entity, &contactQuery);
+        sweepEntityAgainstSectors(entity, &contactQuery);
         if (contactQuery.hit != 0) {
             entity->pos.x += contactQuery.norm.x;
             entity->pos.y += contactQuery.norm.y;

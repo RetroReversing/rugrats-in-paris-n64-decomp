@@ -1235,7 +1235,7 @@
 <g><title>traceEntityCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800195C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sweepEntityAgainstSectors: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>collectEntityMeshHits: {&#x27;matched&#x27;: 1}</title>
@@ -4982,7 +4982,7 @@
 <g><title>freeOwnerDebrisC: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80125F18: {&#x27;matched&#x27;: 1}</title>
+<g><title>runLinkedPairTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80126250: {&#x27;attempt&#x27;: 1}</title>

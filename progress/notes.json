@@ -1757,6 +1757,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:957f9c939805d2dbc41f906688545347ab78494da7404fc6a09500d0ee131b0f"
  },
  {
+  "function": "runLinkedBumpTask",
+  "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953498.702925,
+  "score_before": 10608,
+  "score_after": 8548,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:572fc115f4fc58cf72dd2a19892b27bf84dd83eced396e463db7e82e595d0d47"
+ },
+ {
   "function": "gameMain",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7469 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8594 under its own settings (the saved C: 6439); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8851,7 +8860,7 @@
   "score_after": 2305
  },
  {
-  "function": "func_80125F18",
+  "function": "runLinkedPairTask",
   "text": "Profile probe: this saved C scores 4712 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 5672 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480490.506721,
@@ -8859,7 +8868,7 @@
   "score_after": 4712
  },
  {
-  "function": "func_800195C0",
+  "function": "sweepEntityAgainstSectors",
   "text": "Profile probe: this saved C scores 3486 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480494.158918,
@@ -9846,6 +9855,15 @@
   "score_after": 20946
  },
  {
+  "function": "runLinkedBumpTask",
+  "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593229.047835,
+  "score_before": 11386,
+  "score_after": 6724,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
+ },
+ {
   "function": "runTrailActorTask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
   "by": "claude-sonnet-10",
@@ -10374,23 +10392,5 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "runLinkedBumpTask",
-  "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953498.702925,
-  "score_before": 10608,
-  "score_after": 8548,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:572fc115f4fc58cf72dd2a19892b27bf84dd83eced396e463db7e82e595d0d47"
- },
- {
-  "function": "runLinkedBumpTask",
-  "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593229.047835,
-  "score_before": 11386,
-  "score_after": 6724,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
  }
 ]
