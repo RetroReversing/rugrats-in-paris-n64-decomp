@@ -15275,7 +15275,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "95160:2147575736": {
    "function": "runSpriteSettleTasks",
