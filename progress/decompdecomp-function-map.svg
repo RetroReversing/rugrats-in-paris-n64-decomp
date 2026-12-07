@@ -4754,7 +4754,7 @@
 <g><title>func_80121D04: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80121D48_raw_slot_04: {&#x27;matched&#x27;: 1}</title>
+<g><title>claimSteerOverlapEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80111FB0: {&#x27;attempt&#x27;: 1}</title>

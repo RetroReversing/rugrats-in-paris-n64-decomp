@@ -2,7 +2,7 @@ typedef struct { f32 f[12]; } Box_80123130;
 extern u8 spawnDebrisAtFixedPos[];
 extern Box_80123130 updateVehicleSteer[];
 
-void func_80121D48_raw_slot_04(void *arg0, void *arg1) {
+void claimSteerOverlapEffect(void *arg0, void *arg1) {
     u16 i;
     void *e;
     s32 idx;

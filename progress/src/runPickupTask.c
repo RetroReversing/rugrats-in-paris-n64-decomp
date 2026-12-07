@@ -15,7 +15,7 @@ void waitFrames(s32);
 void endCurrentTask(void);
 void emitSparkBurst(u16, void *, void *);
 s32 func_80120C10_raw_slot_04(void *, void *);
-void func_80121D48_raw_slot_04(void *, void *);
+void claimSteerOverlapEffect(void *, void *);
 Obj *claimOverlappingEffect(void *, void *);
 extern s32 gSparkFrameList, D_8008582C, D_80120AB0;
 extern void *gPlayerActor[];
@@ -78,7 +78,7 @@ void runPickupTask(void) {
             emitSparkBurst(0x20, &pickup->x, taskArgs);
             break;
         }
-        func_80121D48_raw_slot_04(taskArgs, pickup);
+        claimSteerOverlapEffect(taskArgs, pickup);
         waitFrames(1);
     }
     if (taskArgs->fx) freeEffectObject(taskArgs->fx);

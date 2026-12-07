@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605137.1177018,
- "revision": 4938,
+ "saved_at": 1796605151.9172978,
+ "revision": 4940,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15867,8 +15867,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "587244:2148690252": {
    "vram": 2148690252,
@@ -16049,8 +16048,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "490900:2148674788": {
    "vram": 2148674788,
@@ -16158,7 +16156,7 @@
   },
   "553560:2148670792": {
    "vram": 2148670792,
-   "function": "func_80121D48_raw_slot_04",
+   "function": "claimSteerOverlapEffect",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24055,7 +24053,7 @@
   "sqrt": {
    "vram": 2147832496,
    "matched_by": "manual-a93d76f1b27e4c10",
-   "readable": false
+   "readable": true
   },
   "strcpy": {
    "vram": 2147833040,
@@ -24537,7 +24535,7 @@
    "matched_by": "manual-99bfc165437f4a08",
    "readable": false
   },
-  "func_80121D48_raw_slot_04": {
+  "claimSteerOverlapEffect": {
    "vram": 2148670792,
    "matched_by": "manual-b37c5d79f9204a65",
    "readable": false
@@ -25623,7 +25621,7 @@
   "spawnJointSparkVolleys": "local_source_1129576400437",
   "func_8010E048": "local_source_1129576400413",
   "tiltObjectDown": "local_source_1129576400581",
-  "func_80121D48_raw_slot_04": "local_source_1129576400654",
+  "claimSteerOverlapEffect": "local_source_1129576400654",
   "freeObjectDebris": "local_source_1129576400403",
   "claimOverlappingEffect": "local_source_1129576400655",
   "freePlayerDebris": "local_source_1129576400368",
@@ -35166,7 +35164,7 @@
    "status": "open"
   },
   {
-   "name": "func_80121D48_raw_slot_04",
+   "name": "claimSteerOverlapEffect",
    "vram": 2148670792,
    "size": 532,
    "status": "open"
@@ -48619,7 +48617,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80121D48_raw_slot_04",
+   "name": "claimSteerOverlapEffect",
    "address": 2148670792,
    "size": 532,
    "kind": "func",
