@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605926.734005,
- "revision": 4965,
+ "saved_at": 1796605953.7176352,
+ "revision": 4966,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15430,8 +15430,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "346136:2147826712": {
    "vram": 2147826712,
@@ -15469,8 +15468,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "582012:2148685020": {
    "vram": 2148685020,
@@ -15539,7 +15537,7 @@
   },
   "605844:2148663860": {
    "vram": 2148663860,
-   "function": "func_8012B1F4",
+   "function": "updateLaunchPhase",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16232,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "554652:2148671884": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runDebrisTask",
-   "vram": 2148671884
   }
  },
  "instructions": "",
@@ -16983,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_04_04": "common_raw_slot_04_04.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24187,10 +24170,10 @@
    "best_score": 8605,
    "best_by": "claude-sonnet-10"
   },
-  "func_8012B1F4": {
+  "updateLaunchPhase": {
    "vram": 2148663860,
    "matched_by": "manual-1eeeb226ad06478e",
-   "readable": false
+   "readable": true
   },
   "func_80138A90": {
    "vram": 2148664304,
@@ -24602,10 +24585,10 @@
    "matched_by": "manual-ff477c50cfcd423b",
    "readable": true
   },
-  "func_8012218C_raw_slot_04": {
+  "runDebrisTask": {
    "vram": 2148671884,
-   "best_score": 900,
-   "best_by": "manual-3a2c622f5d4b4581"
+   "matched_by": "manual-3a2c622f5d4b4581",
+   "readable": true
   },
   "spawnEffectTaskWithParam": {
    "vram": 2148672244,
@@ -24985,11 +24968,6 @@
   "setSpriteLayerAboveMid": {
    "vram": 2148694340,
    "matched_by": "autopilot",
-   "readable": true
-  },
-  "runDebrisTask": {
-   "vram": 2148671884,
-   "matched_by": "manual-3a2c622f5d4b4581",
    "readable": true
   }
  },
@@ -25581,7 +25559,7 @@
   "measureLinkedPairDistance": "local_source_1129576400591",
   "sumWeightsForAllIds": "local_source_1129576400348",
   "func_8012B0F8": "local_source_1129576400595",
-  "func_8012B1F4": "local_source_1129576400596",
+  "updateLaunchPhase": "local_source_1129576400596",
   "updateTaskWaitState": "local_source_1129576400464",
   "animateMenuItemSlide": "local_source_1129576400416",
   "rollObjFlag": "local_source_1129576400600",
@@ -34742,7 +34720,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012B1F4",
+   "name": "updateLaunchPhase",
    "vram": 2148663860,
    "size": 300,
    "status": "open"
@@ -35246,7 +35224,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012218C_raw_slot_04",
+   "name": "runDebrisTask",
    "vram": 2148671884,
    "size": 1408,
    "status": "open"
@@ -48012,6 +47990,12 @@
    "kind": "func"
   },
   {
+   "name": "updateLaunchPhase",
+   "address": 2148663860,
+   "size": 300,
+   "kind": "func"
+  },
+  {
    "name": "func_801203F0_raw_slot_10",
    "address": 2148664304,
    "size": 64,
@@ -48869,7 +48853,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012218C_raw_slot_04",
+   "name": "runDebrisTask",
    "address": 2148671884,
    "size": 1408,
    "kind": "func"
@@ -49288,6 +49272,36 @@
    "address": 2148676752,
    "size": 268,
    "kind": "func"
+  },
+  {
+   "name": "gDebrisTarget",
+   "address": 2148676916,
+   "size": 0,
+   "kind": "func"
+  },
+  {
+   "name": "gDebrisInFlight",
+   "address": 2148676929,
+   "size": 0,
+   "kind": "func"
+  },
+  {
+   "name": "gDebrisCounter",
+   "address": 2148676934,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gDebrisSeqTable",
+   "address": 2148676936,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gDebrisSlots",
+   "address": 2148676944,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "splashSetBaseId",
@@ -49986,6 +50000,16 @@
   {
    "address": 2147854584,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2147854944,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2147854968,
+   "type": "f32[][3]",
    "source": "match"
   },
   {
@@ -52500,7 +52524,7 @@
   },
   {
    "address": 2148030508,
-   "type": "char[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -52525,7 +52549,7 @@
   },
   {
    "address": 2148133160,
-   "type": "M2C_UNK",
+   "type": "Actor *",
    "source": "match"
   },
   {
@@ -53595,7 +53619,7 @@
   },
   {
    "address": 2148628516,
-   "type": "u8 *",
+   "type": "Task *",
    "source": "match"
   },
   {
@@ -54521,6 +54545,16 @@
   {
    "address": 2148668432,
    "type": "Vec3f",
+   "source": "match"
+  },
+  {
+   "address": 2148676934,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2148676944,
+   "type": "Actor *[]",
    "source": "match"
   },
   {

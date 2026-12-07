@@ -1658,6 +1658,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:de22cebf159f379bfedb570c933637ab8e962c56aba54a8588183e6f33eb8b50"
  },
  {
+  "function": "formatExponentDigits",
+  "text": "Profile probe: this saved C scores 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953481.785953,
+  "score_before": 940,
+  "score_after": 485,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:107f5812d59e75e8e4b8a9625760b958c451f419472b7e2ef6346a3182658bc0"
+ },
+ {
   "function": "emitTrailSegment",
   "text": "Profile probe: this saved C scores 3350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5403,6 +5412,14 @@
   "score_after": 385
  },
  {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982165.348521,
+  "score_before": 980,
+  "score_after": 820
+ },
+ {
   "function": "allocSpriteSlot",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5825,6 +5842,14 @@
   "created_at": 1795984347.8257961,
   "score_before": 955,
   "score_after": 795
+ },
+ {
+  "function": "formatExponentDigits",
+  "text": "Profile probe: this saved C scores 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984349.596481,
+  "score_before": 890,
+  "score_after": 435
  },
  {
   "function": "quatToMatrix",
@@ -7065,6 +7090,14 @@
   "created_at": 1795996006.255122,
   "score_before": 815,
   "score_after": 385
+ },
+ {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795996041.302888,
+  "score_before": 980,
+  "score_after": 820
  },
  {
   "function": "compareMemory",
@@ -8627,6 +8660,14 @@
   "score_after": 526
  },
  {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480416.90673,
+  "score_before": 980,
+  "score_after": 820
+ },
+ {
   "function": "func_800230D0",
   "text": "Profile probe: this saved C scores 295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8635,7 +8676,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8012B1F4",
+  "function": "updateLaunchPhase",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 5187 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480418.7032268,
@@ -9059,7 +9100,7 @@
   "score_after": 1012
  },
  {
-  "function": "func_8012B1F4",
+  "function": "updateLaunchPhase",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796482152.361193,
@@ -9973,7 +10014,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
  },
  {
-  "function": "func_8012218C_raw_slot_04",
+  "function": "runDebrisTask",
   "text": "Not worked beyond review (stub compile only; saved best 9294 kept). try_local_repairs fails here: 'multiple ROM overlays cover 0x80123534'. m2c draft has pointer/int mixups; needs struct typing for the effect object (+0xA4..AC, +0xE0..E8) and actor (+0x68..70, +0x1E8), then a while-loop restructure of the loop_1 section. Target frame 0x170.",
   "by": "claude-sonnet-10",
   "created_at": 1796594626.318829,
@@ -10359,46 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "formatExponentDigits",
-  "text": "Profile probe: this saved C scores 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953481.785953,
-  "score_before": 940,
-  "score_after": 485,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:107f5812d59e75e8e4b8a9625760b958c451f419472b7e2ef6346a3182658bc0"
- },
- {
-  "function": "formatExponentDigits",
-  "text": "Profile probe: this saved C scores 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984349.596481,
-  "score_before": 890,
-  "score_after": 435
- },
- {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982165.348521,
-  "score_before": 980,
-  "score_after": 820
- },
- {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795996041.302888,
-  "score_before": 980,
-  "score_after": 820
- },
- {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480416.90673,
-  "score_before": 980,
-  "score_after": 820
  }
 ]
