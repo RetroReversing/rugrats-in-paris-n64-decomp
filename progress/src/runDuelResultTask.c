@@ -34,24 +34,24 @@ extern s32 gSpriteSequenceFlags;
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 
-void func_801218F0(void) {
-    f32 sp10[3];
-    s32 i;
-    void *temp_s1;
-    void *temp_s3;
-    void *temp_s4;
+/* Task for the end of a two-racer duel: spins the turn angle, then plays the win or lose sprite and sfx and records the menu choice. */ void runDuelResultTask(void) {
+    f32 winPos[3];
+    s32 frame;
+    void *self;
+    void *partner;
+    void *selfEffect;
 
-    temp_s3 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
-    temp_s1 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
+    partner = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
+    self = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
     {
         s32 *flags = &gSpriteSequenceFlags;
         *flags |= 0x100;
     }
-    temp_s4 = M2C_FIELD(temp_s1, M2C_UNK **, 0x1EC);
+    selfEffect = M2C_FIELD(self, M2C_UNK **, 0x1EC);
 
-    for (i = 29; i != -1; i--) {
+    for (frame = 29; frame != -1; frame--) {
         turnAngle -= 0.10471975f;
-        M2C_FIELD(temp_s1, f32 *, 0x78) += 0.10471975f;
+        M2C_FIELD(self, f32 *, 0x78) += 0.10471975f;
         waitFrames(1);
     }
 
@@ -59,17 +59,17 @@ void func_801218F0(void) {
         waitFrames(1);
     }
 
-    sp10[0] = M2C_FIELD(temp_s1, f32 *, 0x68);
-    sp10[1] = M2C_FIELD(temp_s1, f32 *, 0x6C) + 256.0f;
-    sp10[2] = M2C_FIELD(temp_s1, f32 *, 0x70);
+    winPos[0] = M2C_FIELD(self, f32 *, 0x68);
+    winPos[1] = M2C_FIELD(self, f32 *, 0x6C) + 256.0f;
+    winPos[2] = M2C_FIELD(self, f32 *, 0x70);
 
-    if (M2C_FIELD(temp_s1, s32 *, 0x1E8) > M2C_FIELD(temp_s3, s32 *, 0x1E8)) {
+    if (M2C_FIELD(self, s32 *, 0x1E8) > M2C_FIELD(partner, s32 *, 0x1E8)) {
         spawnSpriteGroup((s32) &D_80058D9C, 0x301, &setSpriteTintGreen);
-        i = (s32)&gControllers;
-        waitSpriteFrames((void *)i, 0x64, 8U, 0);
+        frame = (s32)&gControllers;
+        waitSpriteFrames((void *)frame, 0x64, 8U, 0);
         freeSpritesByGroup(0x300);
-        playSfxFromBank(M2C_FIELD(temp_s4, s32 *, 8), 0x1C);
-        func_800082C8((M2C_UNK *)i, sp10, 6, 1);
+        playSfxFromBank(M2C_FIELD(selfEffect, s32 *, 8), 0x1C);
+        func_800082C8((M2C_UNK *)frame, winPos, 6, 1);
     } else {
         playSfxFromBank(6, 0x1C);
         spawnSpriteGroup((s32) &D_80058DD0, 0x301, &setSpriteTintDefault);

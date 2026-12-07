@@ -1712,6 +1712,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:202f49185a50db4dc3544b294f0aef508cb08e34cd36789ef39300a757b7c3b5"
  },
  {
+  "function": "sqrt",
+  "text": "Profile probe: this saved C scores 9578 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11053 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953495.791992,
+  "score_before": 11053,
+  "score_after": 9578,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:2db0e252182892ed6fc317c58f983875492f339bc76611b9c3fe61056e50adee"
+ },
+ {
   "function": "isBoxVisible",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6100 under its own settings (the saved C: 4030); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7411,6 +7420,14 @@
   "score_after": 270
  },
  {
+  "function": "sqrt",
+  "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796000542.494024,
+  "score_before": 5563,
+  "score_after": 150
+ },
+ {
   "function": "updateAnimBlend",
   "text": "Profile probe: this saved C scores 1877 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2137 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8755,12 +8772,20 @@
   "score_after": 2264
  },
  {
-  "function": "func_801218F0",
+  "function": "runDuelResultTask",
   "text": "Profile probe: this saved C scores 3818 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480441.788998,
   "score_before": 4278,
   "score_after": 3818
+ },
+ {
+  "function": "sqrt",
+  "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480443.065962,
+  "score_before": 3493,
+  "score_after": 150
  },
  {
   "function": "runRaceResultTask",
@@ -9115,7 +9140,7 @@
   "score_after": 2130
  },
  {
-  "function": "func_801218F0",
+  "function": "runDuelResultTask",
   "text": "Profile probe: this saved C scores 2099 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2599 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796483763.1442199,
@@ -9588,7 +9613,7 @@
   "score_after": 1441
  },
  {
-  "function": "func_801218F0",
+  "function": "runDuelResultTask",
   "text": "Matched under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (same profile as all 11 nearest matched neighbours). Note: match uses cross-block reuse of loop counter i to hold (s32)&gControllers in the if-branch (where target already keeps &gControllers in $s0) so global-alloc gives i 10 refs instead of 7 (crossing floor_log2(8)=3) and allocates i to $s0 and temp_s1 to $s1.",
   "by": "manual-3f110896be1c45b2",
   "created_at": 1796587804.999963,
@@ -9762,6 +9787,15 @@
   "created_at": 1796590738.807727,
   "score_before": 2410,
   "score_after": 2410
+ },
+ {
+  "function": "claimSteerOverlapEffect",
+  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796590897.281423,
+  "score_before": 7157,
+  "score_after": 6502,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
  },
  {
   "function": "func_80121DAC_raw_slot_06",
@@ -10366,39 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "sqrt",
-  "text": "Profile probe: this saved C scores 9578 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11053 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953495.791992,
-  "score_before": 11053,
-  "score_after": 9578,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:2db0e252182892ed6fc317c58f983875492f339bc76611b9c3fe61056e50adee"
- },
- {
-  "function": "sqrt",
-  "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796000542.494024,
-  "score_before": 5563,
-  "score_after": 150
- },
- {
-  "function": "sqrt",
-  "text": "Profile probe: this saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480443.065962,
-  "score_before": 3493,
-  "score_after": 150
- },
- {
-  "function": "claimSteerOverlapEffect",
-  "text": "Best 6502 (from 11220). Structure: loop u16 i<8 over table at spawnDebrisAtFixedPos+0xC0; skip if null/[0x28]!=0/[0xA8]>0; AABB overlap tests on x(0x68), y(0x6C), z(0x70) vs box p=func_80123130+a0[4]*0x30 using 25.6/38.4/102.4; sets [0x28]=1,[0x1E8]=2,[0x70]=zt. Using `!((a<b)|(c<d))==0` non-short-circuit form helped (7157->6502). Remaining: target keeps 4 FP constants (0,25.6,38.4,102.4) in f20-f26 hoisted before loop (frame 0x20, sdc1 x4) and computes all box temps before first compare; mine hoists fewer. Tried constants in locals and ox/oy/oz temps: no gain. Next step: try computing all of x0,x1,y0,y1,zb,zt plus o's lo/hi (o68-25.6 etc.) as locals before the first test, with the 3 tests as separate `&` of negated compares.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796590897.281423,
-  "score_before": 7157,
-  "score_after": 6502,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:577e276fe5b875cc68e21e19a9e2a31e3ad90ee899413e1335d280459328112c"
  }
 ]

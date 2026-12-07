@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605165.206487,
- "revision": 4941,
+ "saved_at": 1796605173.5459998,
+ "revision": 4943,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15660,8 +15660,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "567200:2148670208": {
    "vram": 2148670208,
@@ -15768,7 +15767,7 @@
   },
   "566672:2148669680": {
    "vram": 2148669680,
-   "function": "func_801218F0",
+   "function": "runDuelResultTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16166,8 +16165,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "93520:2147574096": {
    "vram": 2147574096,
@@ -24422,10 +24420,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801218F0": {
+  "runDuelResultTask": {
    "vram": 2148669680,
    "matched_by": "manual-3f110896be1c45b2",
-   "readable": false
+   "readable": true
   },
   "func_8012957C": {
    "vram": 2148669692,
@@ -25603,7 +25601,7 @@
   "func_8011BE40": "local_source_1129576400633",
   "spawnSplashAndFree": "local_source_1129576400409",
   "freeAttachedDebris": "local_source_1129576400576",
-  "func_801218F0": "local_source_1129576400519",
+  "runDuelResultTask": "local_source_1129576400519",
   "updateRowBoundedMotion": "local_source_1129576400579",
   "spawnSplashBurst": "local_source_1129576400410",
   "spawnSparkDropEffect": "local_source_1129576400472",
@@ -35022,7 +35020,7 @@
    "status": "open"
   },
   {
-   "name": "func_801218F0",
+   "name": "runDuelResultTask",
    "vram": 2148669680,
    "size": 528,
    "status": "open"
@@ -48395,6 +48393,12 @@
    "kind": "func"
   },
   {
+   "name": "runDuelResultTask",
+   "address": 2148669680,
+   "size": 528,
+   "kind": "func"
+  },
+  {
    "name": "func_801218FC_raw_slot_06",
    "address": 2148669692,
    "size": 36,
@@ -52325,7 +52329,7 @@
   },
   {
    "address": 2148133160,
-   "type": "Obj *[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -54015,7 +54019,7 @@
   },
   {
    "address": 2148661212,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
