@@ -9864,14 +9864,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
  },
  {
-  "function": "runTrailActorTask",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593233.8545,
-  "score_before": 9721,
-  "score_after": 9721
- },
- {
   "function": "func_80133828",
   "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
   "by": "claude-sonnet-10",
@@ -10270,14 +10262,6 @@
   "score_after": 20946
  },
  {
-  "function": "runTrailActorTask",
-  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595899.683198,
-  "score_before": 2125,
-  "score_after": 2125
- },
- {
   "function": "func_80133828",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
   "by": "claude-sonnet-10",
@@ -10392,5 +10376,21 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "runTrailActorTask",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593233.8545,
+  "score_before": 9721,
+  "score_after": 9721
+ },
+ {
+  "function": "runTrailActorTask",
+  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595899.683198,
+  "score_before": 2125,
+  "score_after": 2125
  }
 ]
