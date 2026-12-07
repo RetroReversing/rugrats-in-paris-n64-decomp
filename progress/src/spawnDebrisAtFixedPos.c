@@ -23,7 +23,7 @@ s32 processSpawnRequests(s32, s32, s32);   /* extern */
 s32 copyOrBuildMtx(s32, s32, void *);        /* extern */
 s32 getModelSkeleton(s32 *);                           /* extern */
 extern s32 gDebrisOwner;
-extern s32 func_80130394;
+extern s32 steerAroundObstacles;
 
 extern u8 gSpawnRequestList[];
 typedef struct {
@@ -42,7 +42,7 @@ void spawnDebrisAtFixedPos(void) {
 
     processSpawnRequests(0xBB8, 0x13, 0x13);
     {
-        s8 *state = (s8 *) &func_80130394;
+        s8 *state = (s8 *) &steerAroundObstacles;
         (*(s32 ***)((s8 *)state + 0xDC)) = (s32 **) (getChainLinkValue(gSpawnRequestList, 0xBB8) + 4);
         (*(s32 *)((s8 *)state + 0xE4)) = allocZeroedChunk();
         dataEntry = *(*(s32 ***)((s8 *)state + 0xDC));

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604625.437502,
- "revision": 4921,
+ "saved_at": 1796604664.8451898,
+ "revision": 4923,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15715,7 +15715,7 @@
   },
   "191048:2147671624": {
    "vram": 2147671624,
-   "function": "func_8002DE48",
+   "function": "emitTriDisplayList",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15892,8 +15892,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "506700:2148674684": {
    "vram": 2148674684,
@@ -15975,7 +15974,7 @@
   },
   "626740:2148684756": {
    "vram": 2148684756,
-   "function": "func_80130394",
+   "function": "steerAroundObstacles",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -21676,7 +21675,7 @@
    "matched_by": "manual-cf7f5c3573f7422d",
    "readable": true
   },
-  "func_8002DE48": {
+  "emitTriDisplayList": {
    "vram": 2147671624,
    "matched_by": "manual-3022c182904a4499",
    "readable": false
@@ -24881,10 +24880,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80130394": {
+  "steerAroundObstacles": {
    "vram": 2148684756,
    "matched_by": "manual-d9fb9ffed5454f6e",
-   "readable": false
+   "readable": true
   },
   "freeActorDebris": {
    "vram": 2148684872,
@@ -25505,7 +25504,7 @@
   "readTextureTableEntry": "local_source_1129576399788",
   "emitTriangleCmds": "local_source_1129576399789",
   "buildQuadPackets": "local_source_1129576399790",
-  "func_8002DE48": "local_source_1129576399791",
+  "emitTriDisplayList": "local_source_1129576399791",
   "buildQuadDisplayList": "local_source_1129576399792",
   "emitShadedTriangle": "local_source_1129576399795",
   "emitShadedQuad": "local_source_1129576399796",
@@ -25669,7 +25668,7 @@
   "updateObjPhysics": "local_source_1129576400609",
   "spawnProjectile": "local_source_1129576400611",
   "spawnDebrisPiece": "local_source_1129576400352",
-  "func_80130394": "local_source_1129576400612",
+  "steerAroundObstacles": "local_source_1129576400612",
   "freeActorDebris": "local_source_1129576400553",
   "func_801254DC": "local_source_1129576400354",
   "spawnPositionedEffect": "local_source_1129576400355",
@@ -31343,7 +31342,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002DE48",
+   "name": "emitTriDisplayList",
    "vram": 2147671624,
    "size": 708,
    "status": "open"
@@ -35585,7 +35584,7 @@
    "status": "open"
   },
   {
-   "name": "func_80130394",
+   "name": "steerAroundObstacles",
    "vram": 2148684756,
    "size": 756,
    "status": "open"
@@ -41224,6 +41223,12 @@
    "name": "buildQuadPackets",
    "address": 2147670908,
    "size": 716,
+   "kind": "func"
+  },
+  {
+   "name": "emitTriDisplayList",
+   "address": 2147671624,
+   "size": 708,
    "kind": "func"
   },
   {
@@ -49264,6 +49269,12 @@
   },
   {
    "name": "func_801253D4_raw_slot_07",
+   "address": 2148684756,
+   "size": 756,
+   "kind": "func"
+  },
+  {
+   "name": "steerAroundObstacles",
    "address": 2148684756,
    "size": 756,
    "kind": "func"

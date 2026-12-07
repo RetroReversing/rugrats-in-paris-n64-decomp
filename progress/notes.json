@@ -1748,6 +1748,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:bccac3d4f0f87264936bdb9b10415c2770eaaf06f3e204a94f516a6b2cc593e1"
  },
  {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 7728 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11741 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953498.701761,
+  "score_before": 11741,
+  "score_after": 7728,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:957f9c939805d2dbc41f906688545347ab78494da7404fc6a09500d0ee131b0f"
+ },
+ {
   "function": "runLinkedBumpTask",
   "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7627,6 +7636,14 @@
   "score_after": 5019
  },
  {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 3565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4972 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796008844.074103,
+  "score_before": 4972,
+  "score_after": 3565
+ },
+ {
   "function": "finishDisplayList",
   "text": "Profile probe: this saved C scores 6875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 7675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8803,7 +8820,7 @@
   "score_after": 630
  },
  {
-  "function": "func_8002DE48",
+  "function": "emitTriDisplayList",
   "text": "Profile probe: this saved C scores 1100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480453.6209111,
@@ -8811,7 +8828,7 @@
   "score_after": 1100
  },
  {
-  "function": "func_80130394",
+  "function": "steerAroundObstacles",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3649 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 5612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480457.60463,
@@ -8833,6 +8850,14 @@
   "created_at": 1796480469.24416,
   "score_before": 7198,
   "score_after": 2889
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 2305 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3767 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480482.924314,
+  "score_before": 3767,
+  "score_after": 2305
  },
  {
   "function": "runLinkedPairTask",
@@ -10367,30 +10392,5 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 7728 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11741 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953498.701761,
-  "score_before": 11741,
-  "score_after": 7728,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:957f9c939805d2dbc41f906688545347ab78494da7404fc6a09500d0ee131b0f"
- },
- {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 3565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4972 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796008844.074103,
-  "score_before": 4972,
-  "score_after": 3565
- },
- {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 2305 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3767 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480482.924314,
-  "score_before": 3767,
-  "score_after": 2305
  }
 ]

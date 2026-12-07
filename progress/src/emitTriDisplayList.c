@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x10]; s32 m10; s32 m14; } RM;
 typedef struct { s32 a; s32 b; } RMEnt;
 extern void gfxSetRenderMode(void **, s32, s32);
 
-void func_8002DE48(Obj *obj, Tri *triIn, void **dlIn) {
+void emitTriDisplayList(Obj *obj, Tri *triIn, void **dlIn) {
     void **dl = dlIn;
     Tri *tri = triIn;
     u32 i;
