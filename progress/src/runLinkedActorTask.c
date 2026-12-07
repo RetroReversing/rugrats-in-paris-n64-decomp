@@ -47,7 +47,7 @@ void updateActorAim(Obj *, Ctl *, void *);
 void func_80123130(Obj *, void *, int);
 void func_80123634(Obj *, Ctl *);
 
-void runLinkedActorTask(void) {
+/* Task body: spawns a linked actor from a source record, then loops each frame updating its camera, SFX and effect until the task is killed. */ void runLinkedActorTask(void) {
     char sp28[0x30];
     Src *s4;
     Obj *o;

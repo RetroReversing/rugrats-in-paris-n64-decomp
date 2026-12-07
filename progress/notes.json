@@ -10032,15 +10032,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  },
  {
-  "function": "runLinkedActorTask",
-  "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594806.510175,
-  "score_before": 17083,
-  "score_after": 10900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:82f0d1f911c3eff7788c0ead639751363e73cbe1d3552aa58a3520bb88fba02a"
- },
- {
   "function": "func_80121DAC_raw_slot_06",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-5: boundary (start 16 bytes late, real entry 0x80121D9C), already documented by earlier notes; skipped without compiling.",
   "by": "manual-67fbb2541a1c4d46",
@@ -10408,5 +10399,14 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "runLinkedActorTask",
+  "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594806.510175,
+  "score_before": 17083,
+  "score_after": 10900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:82f0d1f911c3eff7788c0ead639751363e73cbe1d3552aa58a3520bb88fba02a"
  }
 ]
