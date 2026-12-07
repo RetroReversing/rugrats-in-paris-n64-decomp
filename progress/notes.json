@@ -8947,14 +8947,6 @@
   "score_after": 5055
  },
  {
-  "function": "func_801251C0_raw_slot_01",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 18296 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480591.094649,
-  "score_before": 18296,
-  "score_after": 12003
- },
- {
   "function": "updateMenuItemFocus",
   "text": "Profile probe: this saved C scores 6190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9089,14 +9081,6 @@
   "created_at": 1796484845.624691,
   "score_before": 6714,
   "score_after": 4976
- },
- {
-  "function": "func_801251C0_raw_slot_01",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 17966 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796485063.507724,
-  "score_before": 17966,
-  "score_after": 12003
  },
  {
   "function": "updateMenuItemFocus",
@@ -9794,15 +9778,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
  },
  {
-  "function": "func_801251C0_raw_slot_01",
-  "text": "Not worked this session (310 insns, saved best 11198, jump-table switch in a script interpreter). Restore get_candidate(base=\"saved_best\"). Next step: rewrite the m2c switch with a typed script cursor (u32 *pc) and case bodies sharing a common 'D_8011B8C0 = v' tail.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594235.989358,
-  "score_before": 18611,
-  "score_after": 18611,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
- },
- {
   "function": "allocVoiceSlot",
   "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
   "by": "claude-sonnet-10",
@@ -9974,14 +9949,6 @@
   "created_at": 1796595957.074712,
   "score_before": 14119,
   "score_after": 14119
- },
- {
-  "function": "func_801251C0_raw_slot_01",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; 310-insn script interpreter switch, saved best ~11198. Next step: rewrite with typed cursor (s32 *pc) local, case bodies sharing common 'D_8011B8C0 = v' tail.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595983.427132,
-  "score_before": 11198,
-  "score_after": 11198
  },
  {
   "function": "allocVoiceSlot",
@@ -10434,5 +10401,63 @@
   "score_before": 51120,
   "score_after": 51120,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 18296 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480591.094649,
+  "score_before": 18296,
+  "score_after": 12003
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 17966 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796485063.507724,
+  "score_before": 17966,
+  "score_after": 12003
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "Not worked this session (310 insns, saved best 11198, jump-table switch in a script interpreter). Restore get_candidate(base=\"saved_best\"). Next step: rewrite the m2c switch with a typed script cursor (u32 *pc) and case bodies sharing a common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594235.989358,
+  "score_before": 18611,
+  "score_after": 18611,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; 310-insn script interpreter switch, saved best ~11198. Next step: rewrite with typed cursor (s32 *pc) local, case bodies sharing common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595983.427132,
+  "score_before": 11198,
+  "score_after": 11198
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "opus-rip-25: saved best (score 1) is the exact C: every instruction matches; the 1 is only the jump table at D_80127D48, which this app build cannot read (raw-slot bank data). decompdecomp PR #5890 (merged) maps a slot bank's own data; with it the same source judges 0 byte-identical (table checked against the ROM). Recheck it after the app restarts on that commit; do not rewrite. Key edits: address-named scalars D_800BEC14 / D_8011B8D8 instead of gCachedResourceList+4 / __osBaseCounter+4 (struct/offset forms get hoisted), u8[] table read *(s32*)(T + k*0x18), staged n = *q before the case-2 sum (decomp-repair binary_operand_load_first, #2743).",
+  "by": "manual-7cefea0db2214a9f",
+  "created_at": 1796610150.377296,
+  "score_before": 17246,
+  "score_after": 1,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Already exact in isolation; waits for an app restart (jump table in slot bank). Not worked by this session.",
+  "by": "manual-979620cab9014ba3",
+  "created_at": 1796610237.289451,
+  "score_before": 1,
+  "score_after": 1
+ },
+ {
+  "function": "func_801251C0_raw_slot_01",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped by instruction: saved source is already exact (0) in isolation; the recorded score waits for an app restart (jump table in a slot-loaded bank).",
+  "by": "manual-d82e03a62dab423d",
+  "created_at": 1796613096.959509,
+  "score_before": 1,
+  "score_after": 1
  }
 ]
