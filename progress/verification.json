@@ -27580,10 +27580,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "6f876ad3f26eb1cec13c646c5cefe7fa1ad8c22b4ea36cd25c349217995a4ab3",
-   "recorded_at": 1796604699.9585972,
-   "attempt_id": 1129576435541,
-   "source_sha256": "1d28100138817236307206a70a5077731823287fdcd431b057d755818b35b10a",
+   "symbols_sha256": "5836bedd225a024fd58a0c56c00a7e64c534e39aaf2f0d36a1aa6012a6d96406",
+   "recorded_at": 1796604771.002142,
+   "attempt_id": 1129576435572,
+   "source_sha256": "43ace3c8501d3c53a15aa953de4acb7bbe7fc4c1895d504a622932bc9bad859f",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 718,
    "compiler": {
@@ -27623,7 +27623,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -27632,22 +27632,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -112482,7 +112466,8 @@
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
   "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK func_801254DC;\n\ns32 func_80120938_raw_slot_08(void *arg0) {\n    f32 b; f32 a; f32 x; f32 k; f32 t;\n    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;\n    M2C_FIELD(&func_801254DC, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, x, b, 1);\n    M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
-  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n"
+  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n",
+  "43ace3c8501d3c53a15aa953de4acb7bbe7fc4c1895d504a622932bc9bad859f": "typedef struct {\n    f32 x, y, z;\n} Vec3;\n\ntypedef struct {\n    u16 kind;\n    u16 pad;\n    u16 vert;\n} Face;\n\ntypedef struct {\n    u8 pad[0x30];\n    u32 count;\n    u8 pad2[4];\n    Vec3 *verts;\n    Face *faces;\n    Vec3 *norms;\n} Mesh;\n\ntypedef struct {\n    Vec3 *verts;\n    s32 count;\n    Mesh *mesh;\n    Vec3 delta;\n    Face *face;\n    u32 index;\n    u32 flags;\n    s32 hit;\n    s32 hit_count;\n    Vec3 pos;\n    Vec3 point;\n    Vec3 norm;\n} Query;\n\nu8 intersectSegmentPlane(Vec3 *, Vec3 *, Vec3 *, Vec3 *, Vec3 *);\nu8 pointInPolygon(Face *, Vec3 *, Vec3 *, Vec3 *);\nf32 vec3Length(Vec3 *);\nFace *getRecordByKind(Face *);\n\nu8 findMeshFaceHit(Query *query) {\n    Vec3 *segPts;\n    Vec3 *queryPos;\n    s32 segCount;\n    Vec3 *meshVerts;\n    Mesh *mesh;\n    Vec3 hitPos;\n    Vec3 seg[2];\n    f32 bestDist = 0.0f;\n    f32 hitDist;\n    Face *face;\n    Vec3 *faceNormal;\n    u32 faceIndex;\n    u32 startIndex;\n    u32 queryFlags;\n    s32 faceKind;\n    s32 hitBits;\n    s32 i;\n\n    segCount = query->count;\n    if (segCount < 2) {\n        return 0;\n    }\n    mesh = query->mesh;\n    meshVerts = mesh->verts;\n    if (query->face == NULL) {\n        face = mesh->faces;\n        faceNormal = mesh->norms;\n        startIndex = 0;\n    } else {\n        face = getRecordByKind(query->face);\n        startIndex = ++query->index;\n        faceNormal = &mesh->norms[startIndex];\n    }\n    queryFlags = query->flags;\n    segPts = query->verts;\n    queryPos = &query->pos;\n    for (faceIndex = startIndex; faceIndex < mesh->count; faceIndex++, faceNormal++, face = getRecordByKind(face)) {\n        faceKind = face->kind & 0x1F;\n        hitBits = 0;\n        if (queryFlags & 0xF0) {\n            hitBits = (((queryFlags >> 6) & 1) & (faceKind == 4)) << 6;\n            if (((queryFlags >> 4) & 1) & (faceKind == 1)) {\n                hitBits |= 0x10;\n            }\n            if (hitBits == 0) {\n                continue;\n            }\n        }\n        if ((queryFlags & 0x800) && faceNormal->x * query->delta.x + faceNormal->y * query->delta.y + faceNormal->z * query->delta.z > 0.0f) {\n            continue;\n        }\n        if (queryFlags & 0x100) {\n            seg[1] = segPts[segCount - 1];\n        }\n        for (i = 0; i < segCount; i++) {\n            if (queryFlags & 0x100) {\n                seg[0] = seg[1];\n                seg[1] = segPts[i];\n            } else {\n                seg[0] = segPts[i];\n                seg[1] = segPts[i + 1];\n                i++;\n            }\n            if (intersectSegmentPlane(seg, faceNormal, &meshVerts[face->vert], queryPos, &hitPos)\n                && pointInPolygon(face, meshVerts, queryPos, faceNormal)) {\n                hitDist = vec3Length(&hitPos);\n                if (!(hitDist < bestDist)) {\n                    bestDist = hitDist;\n                    if (faceNormal->x != 0.0f) {\n                        hitBits |= 1;\n                    }\n                    if (faceNormal->y != 0.0f) {\n                        hitBits |= 2;\n                    }\n                    if (faceNormal->z != 0.0f) {\n                        hitBits |= 4;\n                    }\n                    query->hit = hitBits;\n                    query->face = face;\n                    query->index = faceIndex;\n                    query->norm = *faceNormal;\n                    query->point = hitPos;\n                }\n            }\n        }\n        if (hitBits & 7) {\n            return 1;\n        }\n    }\n    query->hit = 0;\n    query->face = NULL;\n    return 0;\n}"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

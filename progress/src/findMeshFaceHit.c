@@ -37,97 +37,97 @@ u8 pointInPolygon(Face *, Vec3 *, Vec3 *, Vec3 *);
 f32 vec3Length(Vec3 *);
 Face *getRecordByKind(Face *);
 
-u8 findMeshFaceHit(Query *q) {
-    Vec3 *pts;
-    Vec3 *pos;
-    s32 count;
-    Vec3 *verts;
+u8 findMeshFaceHit(Query *query) {
+    Vec3 *segPts;
+    Vec3 *queryPos;
+    s32 segCount;
+    Vec3 *meshVerts;
     Mesh *mesh;
-    Vec3 hit;
+    Vec3 hitPos;
     Vec3 seg[2];
-    f32 best = 0.0f;
-    f32 dist;
+    f32 bestDist = 0.0f;
+    f32 hitDist;
     Face *face;
-    Vec3 *norm;
-    u32 index;
-    u32 start;
-    u32 flags;
-    s32 kind;
-    s32 hitflags;
+    Vec3 *faceNormal;
+    u32 faceIndex;
+    u32 startIndex;
+    u32 queryFlags;
+    s32 faceKind;
+    s32 hitBits;
     s32 i;
 
-    count = q->count;
-    if (count < 2) {
+    segCount = query->count;
+    if (segCount < 2) {
         return 0;
     }
-    mesh = q->mesh;
-    verts = mesh->verts;
-    if (q->face == NULL) {
+    mesh = query->mesh;
+    meshVerts = mesh->verts;
+    if (query->face == NULL) {
         face = mesh->faces;
-        norm = mesh->norms;
-        start = 0;
+        faceNormal = mesh->norms;
+        startIndex = 0;
     } else {
-        face = getRecordByKind(q->face);
-        start = ++q->index;
-        norm = &mesh->norms[start];
+        face = getRecordByKind(query->face);
+        startIndex = ++query->index;
+        faceNormal = &mesh->norms[startIndex];
     }
-    flags = q->flags;
-    pts = q->verts;
-    pos = &q->pos;
-    for (index = start; index < mesh->count; index++, norm++, face = getRecordByKind(face)) {
-        kind = face->kind & 0x1F;
-        hitflags = 0;
-        if (flags & 0xF0) {
-            hitflags = (((flags >> 6) & 1) & (kind == 4)) << 6;
-            if (((flags >> 4) & 1) & (kind == 1)) {
-                hitflags |= 0x10;
+    queryFlags = query->flags;
+    segPts = query->verts;
+    queryPos = &query->pos;
+    for (faceIndex = startIndex; faceIndex < mesh->count; faceIndex++, faceNormal++, face = getRecordByKind(face)) {
+        faceKind = face->kind & 0x1F;
+        hitBits = 0;
+        if (queryFlags & 0xF0) {
+            hitBits = (((queryFlags >> 6) & 1) & (faceKind == 4)) << 6;
+            if (((queryFlags >> 4) & 1) & (faceKind == 1)) {
+                hitBits |= 0x10;
             }
-            if (hitflags == 0) {
+            if (hitBits == 0) {
                 continue;
             }
         }
-        if ((flags & 0x800) && norm->x * q->delta.x + norm->y * q->delta.y + norm->z * q->delta.z > 0.0f) {
+        if ((queryFlags & 0x800) && faceNormal->x * query->delta.x + faceNormal->y * query->delta.y + faceNormal->z * query->delta.z > 0.0f) {
             continue;
         }
-        if (flags & 0x100) {
-            seg[1] = pts[count - 1];
+        if (queryFlags & 0x100) {
+            seg[1] = segPts[segCount - 1];
         }
-        for (i = 0; i < count; i++) {
-            if (flags & 0x100) {
+        for (i = 0; i < segCount; i++) {
+            if (queryFlags & 0x100) {
                 seg[0] = seg[1];
-                seg[1] = pts[i];
+                seg[1] = segPts[i];
             } else {
-                seg[0] = pts[i];
-                seg[1] = pts[i + 1];
+                seg[0] = segPts[i];
+                seg[1] = segPts[i + 1];
                 i++;
             }
-            if (intersectSegmentPlane(seg, norm, &verts[face->vert], pos, &hit)
-                && pointInPolygon(face, verts, pos, norm)) {
-                dist = vec3Length(&hit);
-                if (!(dist < best)) {
-                    best = dist;
-                    if (norm->x != 0.0f) {
-                        hitflags |= 1;
+            if (intersectSegmentPlane(seg, faceNormal, &meshVerts[face->vert], queryPos, &hitPos)
+                && pointInPolygon(face, meshVerts, queryPos, faceNormal)) {
+                hitDist = vec3Length(&hitPos);
+                if (!(hitDist < bestDist)) {
+                    bestDist = hitDist;
+                    if (faceNormal->x != 0.0f) {
+                        hitBits |= 1;
                     }
-                    if (norm->y != 0.0f) {
-                        hitflags |= 2;
+                    if (faceNormal->y != 0.0f) {
+                        hitBits |= 2;
                     }
-                    if (norm->z != 0.0f) {
-                        hitflags |= 4;
+                    if (faceNormal->z != 0.0f) {
+                        hitBits |= 4;
                     }
-                    q->hit = hitflags;
-                    q->face = face;
-                    q->index = index;
-                    q->norm = *norm;
-                    q->point = hit;
+                    query->hit = hitBits;
+                    query->face = face;
+                    query->index = faceIndex;
+                    query->norm = *faceNormal;
+                    query->point = hitPos;
                 }
             }
         }
-        if (hitflags & 7) {
+        if (hitBits & 7) {
             return 1;
         }
     }
-    q->hit = 0;
-    q->face = NULL;
+    query->hit = 0;
+    query->face = NULL;
     return 0;
 }
