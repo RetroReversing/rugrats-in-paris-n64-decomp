@@ -10060,15 +10060,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
  },
  {
-  "function": "buildRenderDisplayList",
-  "text": "Only a stub was compiled this session; saved best 7845 (m2c draft) unchanged. 490-insn target with repeated display-list emit blocks. Next step: restore saved_best and rewrite using a Gfx* cursor (u32 w0,w1; *gp++ pattern) held in a local, passing &gp to drawModelPass.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595030.601215,
-  "score_before": 48800,
-  "score_after": 48800,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:99aa39ce6e8d2229a53110d97445f3e599ad48bebf7a75bf820ef11405736ed0"
- },
- {
   "function": "func_80125678",
   "text": "Can't get closer this session: 510-insn target, only a stub compiled; saved best 19623 unchanged. Next step: restore saved_best, type the object struct (0x68 pos, 0xA0 vel, 0x1A8 aabb, 0x1E8 flag) and split init/update loops using the gLinkedPair 4-entry scan.",
   "by": "claude-sonnet-10",
@@ -10408,5 +10399,14 @@
   "score_before": 7514,
   "score_after": 0,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4b91202d6cae0c53130a58ba5b111427e4f7a88c880c0ffcf1f9a8e116a7bdc3"
+ },
+ {
+  "function": "buildRenderDisplayList",
+  "text": "Only a stub was compiled this session; saved best 7845 (m2c draft) unchanged. 490-insn target with repeated display-list emit blocks. Next step: restore saved_best and rewrite using a Gfx* cursor (u32 w0,w1; *gp++ pattern) held in a local, passing &gp to drawModelPass.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595030.601215,
+  "score_before": 48800,
+  "score_after": 48800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:99aa39ce6e8d2229a53110d97445f3e599ad48bebf7a75bf820ef11405736ed0"
  }
 ]
