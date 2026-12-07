@@ -1004,10 +1004,10 @@
 <g><title>refreshReadyPanels: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001290C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnPlayerCountTitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012AEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMenuSpriteStates: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initMenuWidgets: {&#x27;matched&#x27;: 1}</title>

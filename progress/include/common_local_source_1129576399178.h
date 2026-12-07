@@ -95,3 +95,11 @@ typedef struct MenuFrame {
     s32 selected;            /* 0x00 */
     struct MenuFrame *parent; /* 0x04 */
 } MenuFrame;
+
+/* One text item: the string, its alignment flags (0x10 centers on x, 0x40 right-aligns), and its anchor position. */
+typedef struct TextItem {
+    u8  *text;           /* 0x00 */
+    u32  flags;          /* 0x04 */
+    s32  x;              /* 0x08 */
+    s32  y;              /* 0x0C */
+} TextItem;

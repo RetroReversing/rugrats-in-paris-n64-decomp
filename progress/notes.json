@@ -1631,7 +1631,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:54004fed87804063dcc37b6d8b2bf1c6d05e0a71e92b62b11773847a7d7c750d"
  },
  {
-  "function": "func_8001290C",
+  "function": "spawnPlayerCountTitle",
   "text": "Profile probe: this saved C scores 4630 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 6544 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795953473.782799,
@@ -6044,7 +6044,7 @@
   "score_after": 1154
  },
  {
-  "function": "func_80012AEC",
+  "function": "updateMenuSpriteStates",
   "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 1385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795985925.0310972,
@@ -6180,7 +6180,7 @@
   "score_after": 130
  },
  {
-  "function": "func_80012AEC",
+  "function": "updateMenuSpriteStates",
   "text": "Profile probe: this saved C scores 555 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 1115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986752.349809,
@@ -6212,7 +6212,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8001290C",
+  "function": "spawnPlayerCountTitle",
   "text": "Profile probe: this saved C scores 3112 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795987183.100194,
@@ -7324,7 +7324,7 @@
   "score_after": 724
  },
  {
-  "function": "func_8001290C",
+  "function": "spawnPlayerCountTitle",
   "text": "Profile probe: this saved C scores 1790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795999408.890937,
@@ -8754,6 +8754,14 @@
   "created_at": 1796480435.1184928,
   "score_before": 2870,
   "score_after": 1960
+ },
+ {
+  "function": "updateSparkDrop",
+  "text": "Profile probe: this saved C scores 1130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480438.615044,
+  "score_before": 1420,
+  "score_after": 1130
  },
  {
   "function": "loadCharacterCueAssets",
@@ -10392,13 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "updateSparkDrop",
-  "text": "Profile probe: this saved C scores 1130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480438.615044,
-  "score_before": 1420,
-  "score_after": 1130
  }
 ]

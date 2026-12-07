@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605370.438593,
- "revision": 4949,
+ "saved_at": 1796605472.9794319,
+ "revision": 4952,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15455,8 +15455,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "139732:2147620308": {
    "vram": 2147620308,
@@ -15499,7 +15498,7 @@
   },
   "79596:2147560172": {
    "vram": 2147560172,
-   "function": "func_80012AEC",
+   "function": "updateMenuSpriteStates",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15729,7 +15728,7 @@
   },
   "79116:2147559692": {
    "vram": 2147559692,
-   "function": "func_8001290C",
+   "function": "spawnPlayerCountTitle",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -18616,15 +18615,15 @@
    "matched_by": "manual-74e761e121284448",
    "readable": true
   },
-  "func_8001290C": {
+  "spawnPlayerCountTitle": {
    "vram": 2147559692,
    "matched_by": "manual-1795389a3a8d43bd",
-   "readable": false
+   "readable": true
   },
-  "func_80012AEC": {
+  "updateMenuSpriteStates": {
    "vram": 2147560172,
    "matched_by": "manual-bf0ca402da0c4d3d",
-   "readable": false
+   "readable": true
   },
   "initMenuWidgets": {
    "vram": 2147560644,
@@ -25138,8 +25137,8 @@
   "setRootMenu": "local_source_1129576399175",
   "updateMenuSpriteSelection": "local_source_1129576399176",
   "refreshReadyPanels": "local_source_1129576399177",
-  "func_8001290C": "local_source_1129576399178",
-  "func_80012AEC": "local_source_1129576399179",
+  "spawnPlayerCountTitle": "local_source_1129576399178",
+  "updateMenuSpriteStates": "local_source_1129576399179",
   "initMenuWidgets": "local_source_1129576399180",
   "refreshMenuSlots": "local_source_1129576399181",
   "placePlayerCursor": "local_source_1129576399189",
@@ -27659,13 +27658,13 @@
    "status": "open"
   },
   {
-   "name": "func_8001290C",
+   "name": "spawnPlayerCountTitle",
    "vram": 2147559692,
    "size": 480,
    "status": "open"
   },
   {
-   "name": "func_80012AEC",
+   "name": "updateMenuSpriteStates",
    "vram": 2147560172,
    "size": 472,
    "status": "open"
@@ -37651,6 +37650,18 @@
    "kind": "func"
   },
   {
+   "name": "spawnPlayerCountTitle",
+   "address": 2147559692,
+   "size": 480,
+   "kind": "func"
+  },
+  {
+   "name": "updateMenuSpriteStates",
+   "address": 2147560172,
+   "size": 472,
+   "kind": "func"
+  },
+  {
    "name": "initMenuWidgets",
    "address": 2147560644,
    "size": 676,
@@ -44449,6 +44460,24 @@
    "kind": "data"
   },
   {
+   "name": "gPlayerCountTitle",
+   "address": 2147846228,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerCountTitleX",
+   "address": 2147846236,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerCountTitleY",
+   "address": 2147846240,
+   "size": 100,
+   "kind": "data"
+  },
+  {
    "name": "gSparkColors",
    "address": 2147853072,
    "size": 36,
@@ -44566,6 +44595,12 @@
    "name": "gMenuStateLabels",
    "address": 2147859172,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerCountLabels",
+   "address": 2147859176,
+   "size": 20,
    "kind": "data"
   },
   {
@@ -49705,7 +49740,7 @@
   },
   {
    "address": 2147846228,
-   "type": "u8 *",
+   "type": "TextItem",
    "source": "match"
   },
   {
@@ -49985,7 +50020,7 @@
   },
   {
    "address": 2147859176,
-   "type": "M2C_UNK",
+   "type": "u8 *[]",
    "source": "match"
   },
   {

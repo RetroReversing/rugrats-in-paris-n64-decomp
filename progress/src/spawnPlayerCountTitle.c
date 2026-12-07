@@ -24,35 +24,37 @@ void freeObjectsById(s32); /* matched callee */
 void * spawnSpriteFull(s32, f32, f32, s32, u16, u16, u8, u8, u8); /* matched callee */
 M2C_UNK refreshReadyPanels();                            /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
-extern u8 *D_80058854;
-extern s32 D_8005885C;
-extern s32 D_80058860;
-extern M2C_UNK D_8005BAE8;
+extern TextItem gPlayerCountTitle;
+extern s32 gPlayerCountTitleX;
+extern s32 gPlayerCountTitleY;
+extern u8 *gPlayerCountLabels[];
 extern u8 gNumPlayers;
 extern s32 setSpriteTintBlue;
 extern M2C_UNK advanceSpriteLayer;
 
-void func_8001290C(void) {
-    u8 **__base_D_80058854;
-    u16 id = 0xFE15;
-    f32 sp28;
-    f32 temp_fv0;
+/* Rebuilds the player-count title in sprite ids 0xFE15-0xFE1E: the label for gNumPlayers is copied into the title
+ * text, centered at the top of the screen, with a backing box, and then the ready panels are refreshed. */
+void spawnPlayerCountTitle(void) {
+    TextItem *title;
+    f32 titleWidth;
+    f32 titleX;
+    u16 firstId = 0xFE15;
     u16 i;
 
-    for (i = 0xFE15; i < id + 10; i++) {
+    for (i = 0xFE15; i < firstId + 10; i++) {
         freeObjectsById(i);
     }
-    __base_D_80058854 = &D_80058854;
-    strcpyToEnd((*__base_D_80058854), *(&D_8005BAE8 + gNumPlayers));
-    D_8005885C = 0xA0;
-    D_80058860 = 0x6E;
-    spawnSpriteGroup((s32) __base_D_80058854, id, &setSpriteTintBlue);
-    id += 2;
-    temp_fv0 = getAlignedTextX(__base_D_80058854, &sp28);
-    spawnSpriteFull(id, temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0U, 0U, 0U);
-    applyToObjectsById(id, &advanceSpriteLayer);
-    spawnSpriteFull((u16)(id + 1), temp_fv0, 122.0f, 0, (u16) ((s32) sp28 & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
-    id += 2;
-    setSpriteLayer(spawnSpriteFull(id, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
+    title = &gPlayerCountTitle;
+    strcpyToEnd(title->text, gPlayerCountLabels[gNumPlayers]);
+    gPlayerCountTitleX = 0xA0;
+    gPlayerCountTitleY = 0x6E;
+    spawnSpriteGroup((s32) title, firstId, &setSpriteTintBlue);
+    firstId += 2;
+    titleX = getAlignedTextX(title, &titleWidth);
+    spawnSpriteFull(firstId, titleX, 122.0f, 0, (u16) ((s32) titleWidth & 0xFFFF), 2U, 0U, 0U, 0U);
+    applyToObjectsById(firstId, &advanceSpriteLayer);
+    spawnSpriteFull((u16)(firstId + 1), titleX, 122.0f, 0, (u16) ((s32) titleWidth & 0xFFFF), 2U, 0xA0U, 0xA0U, 0xFFU);
+    firstId += 2;
+    setSpriteLayer(spawnSpriteFull(firstId, 20.0f, 105.0f, 4, 0x118U, 0x5AU, 0U, 0U, 0U), 0x190);
     refreshReadyPanels();
 }
