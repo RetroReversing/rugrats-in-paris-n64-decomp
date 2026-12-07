@@ -9865,15 +9865,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
  },
  {
-  "function": "func_80028F04",
-  "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594522.767972,
-  "score_before": 23595,
-  "score_after": 22735,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
- },
- {
   "function": "runDebrisTask",
   "text": "Not worked beyond review (stub compile only; saved best 9294 kept). try_local_repairs fails here: 'multiple ROM overlays cover 0x80123534'. m2c draft has pointer/int mixups; needs struct typing for the effect object (+0xA4..AC, +0xE0..E8) and actor (+0x68..70, +0x1E8), then a while-loop restructure of the loop_1 section. Target frame 0x170.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10417,14 @@
   "score_before": 30062,
   "score_after": 29367,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
+ },
+ {
+  "function": "func_80028F04",
+  "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594522.767972,
+  "score_before": 23595,
+  "score_after": 22735,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
  }
 ]
