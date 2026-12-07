@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606183.204949,
- "revision": 4981,
+ "saved_at": 1796606208.39193,
+ "revision": 4983,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15305,7 +15305,7 @@
   },
   "134672:2147615248": {
    "vram": 2147615248,
-   "function": "func_80020210",
+   "function": "applyScriptNodeColorDeltas",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15392,8 +15392,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "146640:2147627216": {
    "vram": 2147627216,
@@ -19761,10 +19760,10 @@
    "matched_by": "manual-f3e39442b9864d03",
    "readable": true
   },
-  "func_80020210": {
+  "applyScriptNodeColorDeltas": {
    "vram": 2147615248,
    "matched_by": "manual-ed9abfc915a7493c",
-   "readable": false
+   "readable": true
   },
   "updateEffectList": {
    "vram": 2147615468,
@@ -25267,7 +25266,7 @@
   "applyToScriptNodesById": "local_source_1129576399404",
   "applyToScriptNodesInGroup": "local_source_1129576399405",
   "stepScriptNodes": "local_source_1129576399406",
-  "func_80020210": "local_source_1129576399407",
+  "applyScriptNodeColorDeltas": "local_source_1129576399407",
   "updateEffectList": "local_source_1129576399408",
   "runScriptNodeCallbacks": "local_source_1129576399409",
   "runScriptFrameLoop": "local_source_1129576399410",
@@ -29033,7 +29032,7 @@
    "status": "open"
   },
   {
-   "name": "func_80020210",
+   "name": "applyScriptNodeColorDeltas",
    "vram": 2147615248,
    "size": 220,
    "status": "open"
@@ -39034,6 +39033,12 @@
    "name": "stepScriptNodes",
    "address": 2147614972,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "applyScriptNodeColorDeltas",
+   "address": 2147615248,
+   "size": 220,
    "kind": "func"
   },
   {

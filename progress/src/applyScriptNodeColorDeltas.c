@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 extern void *gScriptNodeList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
-void func_80020210(void) {
+/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
     u8 __repair_frame[8];
     s32 var_a3;
     s32 var_t2;
     s32 var_t3;
     s32 var_t4;
-    u16 temp_v1;
+    u16 flags;
     u8 *var_a2;
     u8 *var_t0;
     u8 temp_a0;
@@ -33,23 +33,23 @@ void func_80020210(void) {
     u8 temp_v0;
     u8 var_a0;
     s32 mask;
-    void *var_t1;
+    void *node;
 
-    var_t1 = gScriptNodeList;
-    if (var_t1 != NULL) {
+    node = gScriptNodeList;
+    if (node != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_t1, u16 *, 0x124);
-            if (temp_v1 & 0x40) {
+            flags = M2C_FIELD(node, u16 *, 0x124);
+            if (flags & 0x40) {
                 var_t4 = 1;
-                if (temp_v1 & 0x80) {
+                if (flags & 0x80) {
                     var_t4 = 4;
                 }
       do { var_t2 = 0; } while (0);
                 if (var_t4 != 0) {
       var_t3 = 0x10C;
                     do {
-                        var_a2 = var_t1 + var_t3;
-                        var_t0 = var_t1 + 0x11C;
+                        var_a2 = node + var_t3;
+                        var_t0 = node + 0x11C;
                         var_a3 = 0;
 for (;;)
 {
@@ -76,9 +76,9 @@ break;
                         var_t3 += 4;
                     } while (var_t2 < var_t4);
                 }
-                M2C_FIELD(var_t1, u16 *, 0x124) = (u16) (M2C_FIELD(var_t1, u16 *, 0x124) | 0x300);
+                M2C_FIELD(node, u16 *, 0x124) = (u16) (M2C_FIELD(node, u16 *, 0x124) | 0x300);
             }
-            var_t1 = M2C_FIELD(var_t1, M2C_UNK **, 0);
-        } while (var_t1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+        } while (node != NULL);
     }
 }
