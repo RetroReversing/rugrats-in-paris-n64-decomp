@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796603965.975678,
- "revision": 4910,
+ "saved_at": 1796604026.9885702,
+ "revision": 4912,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16022,8 +16022,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "548108:2148665340": {
    "vram": 2148665340,
@@ -16231,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "549956:2148667188": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runPickupTask",
-   "vram": 2148667188
   }
  },
  "instructions": "",
@@ -16982,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_04_03": "common_raw_slot_04_03.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24856,10 +24840,10 @@
    "best_score": 11771,
    "best_by": ""
   },
-  "func_801243B0_raw_slot_01": {
+  "runTrailActorTask": {
    "vram": 2148680624,
    "matched_by": "manual-8e0ee87a557a4e2d",
-   "readable": false
+   "readable": true
   },
   "updatePlayerInput": {
    "vram": 2148681388,
@@ -35546,7 +35530,7 @@
    "status": "open"
   },
   {
-   "name": "func_801243B0_raw_slot_01",
+   "name": "runTrailActorTask",
    "vram": 2148680624,
    "size": 924,
    "status": "open"
@@ -49152,7 +49136,7 @@
    "kind": "func"
   },
   {
-   "name": "func_801243B0_raw_slot_01",
+   "name": "runTrailActorTask",
    "address": 2148680624,
    "size": 924,
    "kind": "func"
