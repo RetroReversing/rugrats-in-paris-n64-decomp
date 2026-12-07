@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606141.170107,
- "revision": 4977,
+ "saved_at": 1796606167.831102,
+ "revision": 4979,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15327,8 +15327,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "172128:2147652704": {
    "vram": 2147652704,
@@ -15525,7 +15524,7 @@
   },
   "565352:2148668360": {
    "vram": 2148668360,
-   "function": "func_801213C8",
+   "function": "startCharacterChoiceCues",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24366,10 +24365,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801213C8": {
+  "startCharacterChoiceCues": {
    "vram": 2148668360,
    "matched_by": "manual-b5ea02807450443c",
-   "readable": false
+   "readable": true
   },
   "setRotationXMtx": {
    "vram": 2148668380,
@@ -25592,7 +25591,7 @@
   "freeOwnerDebrisAlt": "local_source_1129576400469",
   "setSteerAnimationAlt": "local_source_1129576400650",
   "releaseDebrisOwner": "local_source_1129576400406",
-  "func_801213C8": "local_source_1129576400509",
+  "startCharacterChoiceCues": "local_source_1129576400509",
   "setRotationXMtx": "local_source_1129576400459",
   "setRotationYMtx": "local_source_1129576400460",
   "runRaceResultTask": "local_source_1129576400514",
@@ -34955,7 +34954,7 @@
    "status": "open"
   },
   {
-   "name": "func_801213C8",
+   "name": "startCharacterChoiceCues",
    "vram": 2148668360,
    "size": 232,
    "status": "open"
@@ -48448,6 +48447,12 @@
    "kind": "func"
   },
   {
+   "name": "startCharacterChoiceCues",
+   "address": 2148668360,
+   "size": 232,
+   "kind": "func"
+  },
+  {
    "name": "func_801213DC_raw_slot_02",
    "address": 2148668380,
    "size": 88,
@@ -49824,6 +49829,12 @@
    "name": "gEffectIdCounter",
    "address": 2148694560,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gChoiceCharIndices",
+   "address": 2148694596,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -54706,6 +54717,11 @@
   {
    "address": 2148694560,
    "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2148694596,
+   "type": "u32[3]",
    "source": "match"
   },
   {
