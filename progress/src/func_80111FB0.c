@@ -1,4 +1,5 @@
 typedef struct { f32 x, y, z; } Vec3f;
+typedef struct { u8 pad0[4]; void *model; } ObjHead;
 
 s32 allocZeroedChunk(void);
 void transformAabbCorners(void *, u8);
@@ -42,6 +43,7 @@ void func_80111FB0(void) {
     u32 kind;
     u8 *obj;
     u8 *other;
+    u8 *anims;
     u16 i;
     u8 ok;
 
@@ -52,7 +54,7 @@ void func_80111FB0(void) {
     actor = **(u8 ***)(gCurrentTask + 0x24);
     kind = (*(u32 **)(gCurrentTask + 0x24))[1];
     obj = (u8 *)allocZeroedChunk();
-    *(void **)(obj + 4) = newModelInstance(NULL, 0, 0, 0);
+    ((ObjHead *)obj)->model = newModelInstance(NULL, 0, 0, 0);
     **(u8 ***)(gCurrentTask + 0x24) = obj;
     *(s32 *)(obj + 0x194) = 4;
     *(void **)(obj + 0x198) = box;
@@ -78,7 +80,7 @@ void func_80111FB0(void) {
         transformBoxAabb(obj + 0x1A8, (s32)(*(u8 **)(obj + 4) + 0x14), obj + 0x1C0, corners);
         if (findPolyEdgeHit(obj, other, hitPoint, &edge0, &edge1) & 0xFF) {
             diff = *(f32 *)(actor + 0x78) - *(f32 *)(other + 0x78);
-            obj = D_801257F0[*(s32 *)(other + 0x1EC)];
+            anims = D_801257F0[*(s32 *)(other + 0x1EC)];
             while (diff > 3.1415925f) diff -= 6.283185f;
             while (diff <= -3.1415925f) diff += 6.283185f;
             ok = 1;
@@ -96,13 +98,14 @@ void func_80111FB0(void) {
                 if (diff <= -1.0471975f || diff >= 1.0471975f) {
                     *(u16 *)(other + 0x1A) |= 8;
                     **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
-                    setActorAnimation(other, *(u16 *)(obj + 0x42), 1);
+                    setActorAnimation(other, *(u16 *)(anims + 0x42), 1);
+                    *(u16 *)(other + 0x1A) |= 1;
                 } else {
                     *(u16 *)(other + 0x1A) |= 8;
                     **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
-                    setActorAnimation(other, *(u16 *)(obj + 0x46), 1);
+                    setActorAnimation(other, *(u16 *)(anims + 0x46), 1);
+                    *(u16 *)(other + 0x1A) |= 1;
                 }
-                *(u16 *)(other + 0x1A) |= 1;
             }
             switch (kind) {
             case 0x16:

@@ -8996,14 +8996,6 @@
   "score_after": 7880
  },
  {
-  "function": "func_80111FB0",
-  "text": "Profile probe: this saved C scores 13062 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 14640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480647.984875,
-  "score_before": 14640,
-  "score_after": 13062
- },
- {
   "function": "updateSteeredActor",
   "text": "Profile probe: this saved C scores 1648 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9940,15 +9932,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
  },
  {
-  "function": "func_80111FB0",
-  "text": "Two clean rewrites scored 12352 (shared tail) and 14144 (switch w/ TAIL macro per case), both worse than saved 10623. Target frame 0x180: locals at sp18 (hit buffer, ~0x70), sp88 (box, 0x30), spB8 (pos[3]), spC8 (mtx 0x40), sp108..sp140 (4 V3 offsets at 0x108/0x118/0x128/0x138), sp148/14C (h0,h1). My locals shrank the frame to 0x140/0x178; declare hitbuf[0x70]/box[0x30] sizes to fit. Target tail reloads gCurrentTask 4x.\nclean struct rewrite with shared tail (12352) and with per-case duplicated tail (14144)\nboth worse than 10623; frame size mismatched (0x178 / 0x140 vs 0x180)",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594607.3151739,
-  "score_before": 12352,
-  "score_after": 12352,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
- },
- {
   "function": "runDebrisTask",
   "text": "Not worked beyond review (stub compile only; saved best 9294 kept). try_local_repairs fails here: 'multiple ROM overlays cover 0x80123534'. m2c draft has pointer/int mixups; needs struct typing for the effect object (+0xA4..AC, +0xE0..E8) and actor (+0x68..70, +0x1E8), then a while-loop restructure of the loop_1 section. Target frame 0x170.",
   "by": "claude-sonnet-10",
@@ -10408,5 +10391,22 @@
   "created_at": 1796595952.84237,
   "score_before": 9844,
   "score_after": 9844
+ },
+ {
+  "function": "func_80111FB0",
+  "text": "Profile probe: this saved C scores 13062 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 14640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480647.984875,
+  "score_before": 14640,
+  "score_after": 13062
+ },
+ {
+  "function": "func_80111FB0",
+  "text": "Two clean rewrites scored 12352 (shared tail) and 14144 (switch w/ TAIL macro per case), both worse than saved 10623. Target frame 0x180: locals at sp18 (hit buffer, ~0x70), sp88 (box, 0x30), spB8 (pos[3]), spC8 (mtx 0x40), sp108..sp140 (4 V3 offsets at 0x108/0x118/0x128/0x138), sp148/14C (h0,h1). My locals shrank the frame to 0x140/0x178; declare hitbuf[0x70]/box[0x30] sizes to fit. Target tail reloads gCurrentTask 4x.\nclean struct rewrite with shared tail (12352) and with per-case duplicated tail (14144)\nboth worse than 10623; frame size mismatched (0x178 / 0x140 vs 0x180)",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594607.3151739,
+  "score_before": 12352,
+  "score_after": 12352,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
  }
 ]
