@@ -8812,7 +8812,7 @@
   "score_after": 2491
  },
  {
-  "function": "func_80120F8C_raw_slot_02",
+  "function": "applyTurnInput",
   "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480450.266593,

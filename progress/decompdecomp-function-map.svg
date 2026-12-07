@@ -4640,7 +4640,7 @@
 <g><title>spawnRacerPairEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80120F8C_raw_slot_02: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyTurnInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeOwnerDebrisAlt: {&#x27;matched&#x27;: 1}</title>
@@ -4847,10 +4847,10 @@
 <g><title>func_80133828: {&#x27;attempt&#x27;: 1}</title>
 <rect x="110.000" y="360" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80122C7C_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepLinkedActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80122CE4_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
+<g><title>smoothLinkedEndpoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80122CF4: {&#x27;matched&#x27;: 1}</title>

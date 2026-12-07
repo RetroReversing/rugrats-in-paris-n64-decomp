@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604801.188158,
- "revision": 4929,
+ "saved_at": 1796604846.118565,
+ "revision": 4931,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15702,7 +15702,7 @@
   },
   "532012:2148667276": {
    "vram": 2148667276,
-   "function": "func_80120F8C_raw_slot_02",
+   "function": "applyTurnInput",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15896,7 +15896,7 @@
   },
   "506700:2148674684": {
    "vram": 2148674684,
-   "function": "func_80122C7C_raw_slot_01",
+   "function": "stepLinkedActor",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15957,8 +15957,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "106944:2147587520": {
    "vram": 2147587520,
@@ -16053,7 +16052,7 @@
   },
   "490900:2148674788": {
    "vram": 2148674788,
-   "function": "func_80122CE4_raw_slot_00",
+   "function": "smoothLinkedEndpoints",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24346,10 +24345,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80120F8C_raw_slot_02": {
+  "applyTurnInput": {
    "vram": 2148667276,
    "matched_by": "manual-c6af6dad44164c25",
-   "readable": false
+   "readable": true
   },
   "freeOwnerDebrisAlt": {
    "vram": 2148667476,
@@ -24696,15 +24695,15 @@
    "best_score": 8403,
    "best_by": "permuter"
   },
-  "func_80122C7C_raw_slot_01": {
+  "stepLinkedActor": {
    "vram": 2148674684,
    "matched_by": "manual-5f6376691307479c",
-   "readable": false
+   "readable": true
   },
-  "func_80122CE4_raw_slot_00": {
+  "smoothLinkedEndpoints": {
    "vram": 2148674788,
    "matched_by": "manual-ead4b948f73a4495",
-   "readable": false
+   "readable": true
   },
   "func_80122CF4": {
    "vram": 2148674804,
@@ -25588,7 +25587,7 @@
   "freeLinkedPair": "local_source_1129576400362",
   "func_80120EDC_raw_slot_00": "local_source_1129576400635",
   "spawnRacerPairEffect": "local_source_1129576400426",
-  "func_80120F8C_raw_slot_02": "local_source_1129576400649",
+  "applyTurnInput": "local_source_1129576400649",
   "freeOwnerDebrisAlt": "local_source_1129576400469",
   "func_8012123C_raw_slot_02": "local_source_1129576400650",
   "releaseDebrisOwner": "local_source_1129576400406",
@@ -25643,8 +25642,8 @@
   "updateSteeredActor": "local_source_1129576400450",
   "updateObjTransform": "local_source_1129576400414",
   "func_80122A68_raw_slot_00": "local_source_1129576400638",
-  "func_80122C7C_raw_slot_01": "local_source_1129576400643",
-  "func_80122CE4_raw_slot_00": "local_source_1129576400639",
+  "stepLinkedActor": "local_source_1129576400643",
+  "smoothLinkedEndpoints": "local_source_1129576400639",
   "func_80122CF4": "local_source_1129576400538",
   "updateCounterSprite": "local_source_1129576400451",
   "resetCdSpriteGroup": "local_source_1129576400374",
@@ -34931,7 +34930,7 @@
    "status": "open"
   },
   {
-   "name": "func_80120F8C_raw_slot_02",
+   "name": "applyTurnInput",
    "vram": 2148667276,
    "size": 688,
    "status": "open"
@@ -35357,13 +35356,13 @@
    "status": "open"
   },
   {
-   "name": "func_80122C7C_raw_slot_01",
+   "name": "stepLinkedActor",
    "vram": 2148674684,
    "size": 680,
    "status": "open"
   },
   {
-   "name": "func_80122CE4_raw_slot_00",
+   "name": "smoothLinkedEndpoints",
    "vram": 2148674788,
    "size": 672,
    "status": "open"
@@ -48220,7 +48219,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80120F8C_raw_slot_02",
+   "name": "applyTurnInput",
    "address": 2148667276,
    "size": 688,
    "kind": "func"
@@ -48920,13 +48919,13 @@
    "kind": "func"
   },
   {
-   "name": "func_80122C7C_raw_slot_01",
+   "name": "stepLinkedActor",
    "address": 2148674684,
    "size": 680,
    "kind": "func"
   },
   {
-   "name": "func_80122CE4_raw_slot_00",
+   "name": "smoothLinkedEndpoints",
    "address": 2148674788,
    "size": 672,
    "kind": "func"

@@ -22,7 +22,7 @@ f64 atan2(f64, f64);                        /* extern */
 extern void *gLinkedPair;
 extern void *D_80123BE8;
 
-void func_80122CE4_raw_slot_00(void *arg0, void *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, void *arg6) {
+/* Eases two rig endpoints toward positions set by the angle from the linked partner to the target actor, closing a quarter of the gap each frame; with no target, it just snaps them to the saved positions. */ void smoothLinkedEndpoints(void *endA, void *endB, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, void *rig) {
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fs0_3;
@@ -42,51 +42,51 @@ void func_80122CE4_raw_slot_00(void *arg0, void *arg1, f32 *arg2, f32 *arg3, f32
     f32 temp_fv1_3;
 
     if (D_80123BE8 == NULL) {
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) *arg2;
-        M2C_FIELD(arg0, f32 *, 0xAC) = (f32) *arg3;
-        M2C_FIELD(arg1, f32 *, 0xA4) = (f32) *arg4;
-        M2C_FIELD(arg1, f32 *, 0xAC) = (f32) *arg5;
+        M2C_FIELD(endA, f32 *, 0xA4) = (f32) *arg2;
+        M2C_FIELD(endA, f32 *, 0xAC) = (f32) *arg3;
+        M2C_FIELD(endB, f32 *, 0xA4) = (f32) *arg4;
+        M2C_FIELD(endB, f32 *, 0xAC) = (f32) *arg5;
         return;
     }
     temp_fs2 = (f32) atan2((f64) (M2C_FIELD(D_80123BE8, f32 *, 0x68) - M2C_FIELD(gLinkedPair, f32 *, 0x68)), (f64) (M2C_FIELD(D_80123BE8, f32 *, 0x70) - M2C_FIELD(gLinkedPair, f32 *, 0x70)));
-    temp_fs1 = M2C_FIELD(arg6, f32 *, 0) + 537.6f;
-    temp_fs4 = temp_fs1 + (M2C_FIELD(arg6, f32 *, 0x10) * cosRad(temp_fs2));
-    temp_fs0 = M2C_FIELD(arg6, f32 *, 4) + 716.8f;
-    temp_fs5 = temp_fs0 + (M2C_FIELD(arg6, f32 *, 0x10) * sinRad(temp_fs2));
-    temp_fs0_2 = M2C_FIELD(arg6, f32 *, 0x18) + 537.6f;
-    temp_fs3 = temp_fs0_2 + (M2C_FIELD(arg6, f32 *, 0x28) * cosRad(temp_fs2));
-    temp_fs0_3 = M2C_FIELD(arg6, f32 *, 0x1C) + 716.8f;
-    temp_fs0_4 = temp_fs0_3 + (M2C_FIELD(arg6, f32 *, 0x28) * sinRad(temp_fs2));
+    temp_fs1 = M2C_FIELD(rig, f32 *, 0) + 537.6f;
+    temp_fs4 = temp_fs1 + (M2C_FIELD(rig, f32 *, 0x10) * cosRad(temp_fs2));
+    temp_fs0 = M2C_FIELD(rig, f32 *, 4) + 716.8f;
+    temp_fs5 = temp_fs0 + (M2C_FIELD(rig, f32 *, 0x10) * sinRad(temp_fs2));
+    temp_fs0_2 = M2C_FIELD(rig, f32 *, 0x18) + 537.6f;
+    temp_fs3 = temp_fs0_2 + (M2C_FIELD(rig, f32 *, 0x28) * cosRad(temp_fs2));
+    temp_fs0_3 = M2C_FIELD(rig, f32 *, 0x1C) + 716.8f;
+    temp_fs0_4 = temp_fs0_3 + (M2C_FIELD(rig, f32 *, 0x28) * sinRad(temp_fs2));
     temp_ft1 = *arg2;
     temp_ft0 = (temp_fs4 - temp_ft1) / 4.0f;
     if (temp_ft0 != 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0xA4) = (f32) (temp_ft1 + temp_ft0);
+        M2C_FIELD(endA, f32 *, 0xA4) = (f32) (temp_ft1 + temp_ft0);
     } else {
-        M2C_FIELD(arg0, f32 *, 0xA4) = temp_fs4;
+        M2C_FIELD(endA, f32 *, 0xA4) = temp_fs4;
     }
     temp_ft0_2 = *arg3;
     temp_fv1 = (temp_fs5 - temp_ft0_2) / 4.0f;
     if (temp_fv1 != 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0xAC) = (f32) (temp_ft0_2 + temp_fv1);
+        M2C_FIELD(endA, f32 *, 0xAC) = (f32) (temp_ft0_2 + temp_fv1);
     } else {
-        M2C_FIELD(arg0, f32 *, 0xAC) = temp_fs5;
+        M2C_FIELD(endA, f32 *, 0xAC) = temp_fs5;
     }
     temp_ft0_3 = *arg4;
     temp_fv1_2 = (temp_fs3 - temp_ft0_3) / 4.0f;
     if (temp_fv1_2 != 0.0f) {
-        M2C_FIELD(arg1, f32 *, 0xA4) = (f32) (temp_ft0_3 + temp_fv1_2);
+        M2C_FIELD(endB, f32 *, 0xA4) = (f32) (temp_ft0_3 + temp_fv1_2);
     } else {
-        M2C_FIELD(arg1, f32 *, 0xA4) = temp_fs3;
+        M2C_FIELD(endB, f32 *, 0xA4) = temp_fs3;
     }
     temp_ft0_4 = *arg5;
     temp_fv1_3 = (temp_fs0_4 - temp_ft0_4) / 4.0f;
     if (temp_fv1_3 != 0.0f) {
-        M2C_FIELD(arg1, f32 *, 0xAC) = (f32) (temp_ft0_4 + temp_fv1_3);
+        M2C_FIELD(endB, f32 *, 0xAC) = (f32) (temp_ft0_4 + temp_fv1_3);
     } else {
-        M2C_FIELD(arg1, f32 *, 0xAC) = temp_fs0_4;
+        M2C_FIELD(endB, f32 *, 0xAC) = temp_fs0_4;
     }
-    *arg2 = M2C_FIELD(arg0, f32 *, 0xA4);
-    *arg3 = M2C_FIELD(arg0, f32 *, 0xAC);
-    *arg4 = M2C_FIELD(arg1, f32 *, 0xA4);
-    *arg5 = M2C_FIELD(arg1, f32 *, 0xAC);
+    *arg2 = M2C_FIELD(endA, f32 *, 0xA4);
+    *arg3 = M2C_FIELD(endA, f32 *, 0xAC);
+    *arg4 = M2C_FIELD(endB, f32 *, 0xA4);
+    *arg5 = M2C_FIELD(endB, f32 *, 0xAC);
 }

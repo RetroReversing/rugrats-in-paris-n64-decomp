@@ -58,7 +58,7 @@ s32 getModelSkeleton(void *);
 s32 updateAnimTrack(void *);
 s32 fillBytes(void *, s32, s32);
 s32 func_801209BC_raw_slot_01(s8 *, s16 *, u16);
-s32 func_80122C7C_raw_slot_01(s8 *, s32);
+s32 stepLinkedActor(s8 *, s32);
 s32 func_80123C40_raw_slot_01(s8 *, s16 *, u16 *, s16 *, void *);
 extern s32 gLinkedPair;
 extern s32 gDebrisOwner;
@@ -148,7 +148,7 @@ void runTrailActorTask(void) {
     actor->m20C = &D_80127D70;
     setActorAnimation(actor, F(animEntry, u16 *, 2), 1);
     do {
-        func_80122C7C_raw_slot_01(actor, kind);
+        stepLinkedActor(actor, kind);
         if (!(gSpriteSequenceFlags & 0x100)) {
             func_80123C40_raw_slot_01(actor, &trailLen, &trailTag, &trailPhase, animEntry);
             func_801209BC_raw_slot_01(actor, &trailLen, trailTag);
