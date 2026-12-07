@@ -53,6 +53,7 @@ void func_8000B7C8(void) {
     s32 h2;
     s32 *p;
     s32 *slot;
+    s32 *tbl;
     s32 *q;
     s32 pad[4];
     s32 k;
@@ -61,25 +62,30 @@ void func_8000B7C8(void) {
     s32 h;
     s32 o34;
     s32 o28;
+    s32 neg;
+    u8 *dbr;
 
     gTransitionTimer = 0;
     freePendingBlockLists(0);
+    i = 0;
     freeSpriteList();
     freeScriptNodeList();
     freeAllLights();
+    neg = -1;
+    dbr = (u8 *)gDebrisOwner;
     gMenuFlags &= ~4;
     stopAllSfx();
-    resetSceneState();
     o28 = 0;
     o34 = 0;
+    resetSceneState();
     o18 = 0;
-    for (i = 0; i < 2; i++) {
+    for (; i < 2; i++) {
         releaseBackdropTaskSlot(i);
         h = *(s32 *)((u8 *)D_800BCC74 + o18);
         if (h != 0) {
             k = o18;
             do {
-                releaseSlotHandle((u8 *)gDebrisOwner + k, h);
+                releaseSlotHandle((void *)(k + (s32)dbr), h);
                 h = *(s32 *)((u8 *)D_800BCC74 + k);
             } while (h != 0);
         }
@@ -87,27 +93,27 @@ void func_8000B7C8(void) {
         if (h != 0) {
             k = o18;
             do {
-                releaseSlotHandle((u8 *)gDebrisOwner + k, h);
+                releaseSlotHandle((void *)(k + (s32)dbr), h);
                 h = *(s32 *)((u8 *)D_800BCC6C + k);
             } while (h != 0);
         }
-        if (*(s32 *)((u8 *)D_800BCC7C + o18) != -1) {
+        if (*(s32 *)((u8 *)D_800BCC7C + o18) != neg) {
             releaseEntry(*(s32 *)((u8 *)D_800BCC7C + o18));
-            *(s32 *)((u8 *)D_800BCC7C + o18) = -1;
+            *(s32 *)((u8 *)D_800BCC7C + o18) = neg;
         }
-        if (*(s32 *)((u8 *)D_801177D0 + o34) != -1) {
+        if (*(s32 *)((u8 *)D_801177D0 + o34) != neg) {
             releaseEntry(*(s32 *)((u8 *)D_801177D0 + o34));
-            *(s32 *)((u8 *)D_801177D0 + o34) = -1;
+            *(s32 *)((u8 *)D_801177D0 + o34) = neg;
         }
-        slot = gSlotEventHandles;
-        slot += i;
-        if (*slot != -1) {
+        m = (u32)gSlotEventHandles;
+        slot = (s32 *)m + i;
+        if (*slot != neg) {
             releaseEntry(*slot);
-            *slot = -1;
+            *slot = neg;
         }
-        if (*(s32 *)((u8 *)D_800BFE84 + o28) != -1) {
+        if (*(s32 *)((u8 *)D_800BFE84 + o28) != neg) {
             releaseEntry(*(s32 *)((u8 *)D_800BFE84 + o28));
-            *(s32 *)((u8 *)D_800BFE84 + o28) = -1;
+            *(s32 *)((u8 *)D_800BFE84 + o28) = neg;
         }
         o28 += 0x28;
         o34 += 0x34;
