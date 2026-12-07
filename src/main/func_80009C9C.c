@@ -24,7 +24,7 @@ s32 spawnSparkBurst();
 s32 playSfx();
 s32 playSfxFromBank();
 s32 freeEffectObject();
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern s32 gTransitionSpeed;
 extern u16 gSelectedSfxSlot;
 extern u8 gPickupTimers[];
@@ -75,7 +75,7 @@ extern u8 gPickupTimers[];
     }
     }
 
-    target = gLinkedPair;
+    target = gLinkedActors;
     if (target != NULL) {
         targetPos = pickup + 0xA4;
         if (entityOverlapsBox(target, 192.0f, 51.2f, 51.2f, targetPos, 76.8f, 25.6f, 25.6f) & 0xFF) {

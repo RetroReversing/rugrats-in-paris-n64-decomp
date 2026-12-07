@@ -23,35 +23,35 @@ s32 getChainLinkValue(M2C_UNK *, s32);                  /* extern */
 M2C_UNK resolveIndexTables(void *, s32, void **);        /* extern */
 s32 parseDecimalInt(void *);                          /* extern */
 extern u8 D_80085818[];
-extern M2C_UNK D_800C0D7C;
+extern M2C_UNK gResourceRequests;
 
-s32 func_800298F0(u32 *arg0, void *arg1, u32 **arg2) {
-    void *sp10[4];
-    s32 temp_s1;
-    u32 var_s0;
-    u32 temp_s3;
-    void *var_s2;
+/* Resolves each 64-byte part of a loaded resource block's index tables against the handler table, queues a resource request when the descriptor has a numeric id, and returns the block through outBlock. */ s32 func_800298F0(u32 *resBlock, void *entryDesc, u32 **outBlock) {
+    void *partTables[4];
+    s32 handlers;
+    u32 resourceId;
+    u32 partCount;
+    void *partPtr;
 
-    temp_s3 = *arg0;
-    var_s2 = (u32 *) ((s8 *) arg0 + 4);
-    sp10[0] = var_s2 + (temp_s3 << 6);
-    var_s0 = 0;
-    if (M2C_FIELD(arg1, u8 *, 8) != 0) {
-        var_s0 = parseDecimalInt(arg1 + 8);
-        addResourceRequest(D_80085818, var_s0, arg0);
+    partCount = *resBlock;
+    partPtr = (u32 *) ((s8 *) resBlock + 4);
+    partTables[0] = partPtr + (partCount << 6);
+    resourceId = 0;
+    if (M2C_FIELD(entryDesc, u8 *, 8) != 0) {
+        resourceId = parseDecimalInt(entryDesc + 8);
+        addResourceRequest(D_80085818, resourceId, resBlock);
     }
-    temp_s1 = getChainLinkValue(&D_800C0D7C, var_s0);
-    temp_s1 += 4;
-    var_s0 = 0;
-    if (temp_s3 != 0) {
+    handlers = getChainLinkValue(&gResourceRequests, resourceId);
+    handlers += 4;
+    resourceId = 0;
+    if (partCount != 0) {
         do {
-            resolveIndexTables(var_s2, temp_s1, sp10);
-            var_s0 += 1;
-            var_s2 += 0x40;
-        } while (var_s0 < temp_s3);
+            resolveIndexTables(partPtr, handlers, partTables);
+            resourceId += 1;
+            partPtr += 0x40;
+        } while (resourceId < partCount);
     }
-    M2C_FIELD(arg1, u16 *, 2) = (u16) (M2C_FIELD(arg1, u16 *, 2) & 0xFFFE);
-    *arg2 = arg0;
+    M2C_FIELD(entryDesc, u16 *, 2) = (u16) (M2C_FIELD(entryDesc, u16 *, 2) & 0xFFFE);
+    *outBlock = resBlock;
     return 1;
 }
 

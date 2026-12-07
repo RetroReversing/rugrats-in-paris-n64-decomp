@@ -852,7 +852,8 @@
     "-mips3",
     "-mgp32",
     "-mfp32",
-    "-O2"
+    "-O2",
+    "-g"
    ],
    "timeout": 20,
    "vram": 2147495860,
@@ -19239,6 +19240,21 @@
    "timeout": 20,
    "vram": 2147769352,
    "function": "func_80045C08"
+  },
+  "50120:2147530696": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "vram": 2147530696,
+   "function": "func_8000B7C8"
   }
  },
  "gp": 0,
@@ -21195,7 +21211,9 @@
    "seg": "main",
    "vram": 2147530696,
    "rom": 50120,
-   "asm": "asm/nonmatchings/main/func_8000B7C8.s"
+   "asm": "asm/nonmatchings/main/func_8000B7C8.s",
+   "c": "src/main/func_8000B7C8.c",
+   "own": {}
   },
   {
    "name": "func_8000BC68",
@@ -39887,7 +39905,33 @@
   "bounceActorOnHitMtx": 2148690252,
   "runLinkedBumpTask": 2148691032,
   "gIdleTimer": 2148695508,
-  "gLastActionAnim": 2148695512
+  "gLastActionAnim": 2148695512,
+  "applyScriptNodeColorDeltas": 2147615248,
+  "loadSubTableEntry": 2147652704,
+  "relocateResourceBlock": 2147653632,
+  "resolveResourceBlockTables": 2147653872,
+  "isSphereOffScreen": 2147662004,
+  "unsignedToDigitString": 2147826712,
+  "gLinkedActors": 2148133160,
+  "gResourceRequests": 2148273532,
+  "gFreeSlotMask": 2148661232,
+  "updateLaunchVelocity": 2148663608,
+  "findEntryByKey": 2148664304,
+  "findFreeSpriteSlot": 2148664900,
+  "playLinkedActorAnimForState": 2148665016,
+  "spawnQuadHitsSlot": 2148665656,
+  "startCharacterChoiceCues": 2148668360,
+  "gSlotTableDefault": 2148668944,
+  "tickSignalCounter": 2148669692,
+  "runLinkedActorTask": 2148670724,
+  "isAimTargetValid": 2148675460,
+  "isActorTargetValid": 2148675604,
+  "findPlaneSlotContainingActor": 2148677408,
+  "steerActorTowardTarget": 2148678720,
+  "updateLinkedGroundStage": 2148683072,
+  "quadHitsEntity": 2148685020,
+  "gLinkedGroundStage": 2148686568,
+  "gChoiceCharIndices": 2148694596
  },
  "tools": {
   "gcc-2.7.2-kmc": {

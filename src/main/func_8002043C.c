@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK stepScriptNodes();                            /* extern */
-M2C_UNK func_80020210();                            /* extern */
+M2C_UNK applyScriptNodeColorDeltas();                            /* extern */
 M2C_UNK updateEffectList();                            /* extern */
 M2C_UNK runScriptNodeCallbacks();                            /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
@@ -29,7 +29,7 @@ extern u16 gMenuFlags;
 void func_8002043C(void) {
 loop_1:
     if (!(gMenuFlags & 4)) {
-        func_80020210();
+        applyScriptNodeColorDeltas();
         stepScriptNodes();
         updateEffectList();
         runScriptNodeCallbacks();

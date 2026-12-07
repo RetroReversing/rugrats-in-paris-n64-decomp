@@ -3,14 +3,14 @@
 extern char *gDigitChars;
 extern u8 gFreeListHead;
 
-u8 *func_80053C18(u64 value, s32 base) {
-    u8 *cursor = &gFreeListHead;
+/* Writes number in the given radix backwards into the shared scratch buffer ending at gFreeListHead, and returns a pointer to its first digit. */ /* Writes number in the given radix backwards into the shared scratch buffer ending at gFreeListHead, and returns a pointer to its first digit. */ u8 *func_80053C18(u64 number, s32 radix) {
+    u8 *writePos = &gFreeListHead;
     volatile u32 digit;
     do {
-        digit = value % base;
-        *--cursor = gDigitChars[digit];
-        value /= base;
-    } while (value != 0);
-    return cursor;
+        digit = number % radix;
+        *--writePos = gDigitChars[digit];
+        number /= radix;
+    } while (number != 0);
+    return writePos;
 }
 

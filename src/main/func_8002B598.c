@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002B8B4(f32, f32, s32, f32);              /* extern */
+s32 isSphereOffScreen(f32, f32, s32, f32);              /* extern */
 extern f32 D_80085834;
 extern f32 D_800BCCA8;
 
@@ -37,8 +37,8 @@ extern f32 D_800BCCA8;
     }
     visible = 1;
     if (!(zFar >= 0.0f)) {
-        overlapA = func_8002B8B4(D_80085834 / zFar, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius);
-        visible = (((overlapA & 0xFF) != 0) & ((func_8002B8B4(D_80085834 / zNear, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius) & 0xFF) != 0)) ^ 1;
+        overlapA = isSphereOffScreen(D_80085834 / zFar, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius);
+        visible = (((overlapA & 0xFF) != 0) & ((isSphereOffScreen(D_80085834 / zNear, M2C_FIELD(center, f32 *, 0), M2C_FIELD(center, s32 *, 4), radius) & 0xFF) != 0)) ^ 1;
     }
     return visible;
 }

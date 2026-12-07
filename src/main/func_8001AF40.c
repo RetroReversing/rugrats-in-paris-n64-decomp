@@ -27,7 +27,7 @@ M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
 M2C_UNK loadSfxBank(u16);                         /* extern */
 M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 extern u16 gSelectedSfxSlot[];
-extern M2C_UNK func_801254DC;
+extern M2C_UNK quadHitsEntity;
 
 /* Resets the audio state for the first sound slot and starts the matching cues and blink. */ void func_8001AF40(void) {
     M2C_UNK cueOut0;
@@ -38,7 +38,7 @@ extern M2C_UNK func_801254DC;
     startSfxCueFromSecondTable(gSelectedSfxSlot[0], 0, 1);
     startSfxCueFromSecondTable(gSelectedSfxSlot[0], 1, 1);
     startSfxCueFromSecondTable(gSelectedSfxSlot[0], 4, 1);
-    replaceSfxCue(M2C_FIELD(M2C_FIELD(&func_801254DC, M2C_UNK **, 0x34), s32 *, 0x5C), M2C_FIELD(M2C_FIELD(&func_801254DC, M2C_UNK **, 0x34), s32 *, 0x60), 0x3E8);
+    replaceSfxCue(M2C_FIELD(M2C_FIELD(&quadHitsEntity, M2C_UNK **, 0x34), s32 *, 0x5C), M2C_FIELD(M2C_FIELD(&quadHitsEntity, M2C_UNK **, 0x34), s32 *, 0x60), 0x3E8);
     startSfxCueDiscard(0x95);
     startSfxCue(0x94, &cueOut0, &cueOut1);
     startCharBlink(gSelectedSfxSlot[0], 1, 1);

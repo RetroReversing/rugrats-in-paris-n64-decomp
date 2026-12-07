@@ -4,27 +4,27 @@ void addResourceRequest(void *, s32, u32 *);
 s32 *getChainLinkValue(void *, s32);
 void stepTransformIndex(void *, s32 *);
 s32 parseDecimalInt(void *);
-extern s32 D_800C0D7C;
+extern s32 gResourceRequests;
 extern s32 gSpawnRequestList;
 
-s32 func_80029800(u32 *block, void *desc, u32 **outBlock) {
-    u32 count = *block;
-    void **offsets = (void **)((s8 *)block + 4);
+/* Turns a loaded resource block's relative part offsets into pointers, queues a resource request when the descriptor has a numeric id, and hands the block back through outBlock. */ s32 func_80029800(u32 *block, void *desc, u32 **outBlock) {
+    u32 partCount = *block;
+    void **partOffsets = (void **)((s8 *)block + 4);
     u32 i;
-    s32 id = 0;
-    s32 *table;
-    void *object;
+    s32 resourceId = 0;
+    s32 *handlers;
+    void *part;
 
     if (*(u8 *)((s8 *)desc + 8) != 0) {
-        id = parseDecimalInt((s8 *)desc + 8);
-        addResourceRequest(&D_800C0D7C, id, block);
+        resourceId = parseDecimalInt((s8 *)desc + 8);
+        addResourceRequest(&gResourceRequests, resourceId, block);
     }
-    table = getChainLinkValue(&gSpawnRequestList, id);
-    table++;
-    for (i = 0; i < count; i++) {
-        object = (void *)((s32)offsets[i] + (s32)block);
-        offsets[i] = object;
-        stepTransformIndex(object, table);
+    handlers = getChainLinkValue(&gSpawnRequestList, resourceId);
+    handlers++;
+    for (i = 0; i < partCount; i++) {
+        part = (void *)((s32)partOffsets[i] + (s32)block);
+        partOffsets[i] = part;
+        stepTransformIndex(part, handlers);
     }
     *(u16 *)((s8 *)desc + 2) &= ~1;
     *outBlock = block;

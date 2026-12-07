@@ -23,7 +23,7 @@ M2C_UNK playSfxAtDistance(M2C_UNK, M2C_UNK, void *, f32, f32); /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK playSfxFromBank(u16, M2C_UNK);                /* extern */
 extern M2C_UNK D_8005A358;
-extern void *gLinkedPair[];
+extern void *gLinkedActors[];
 extern u16 gSelectedSfxSlot;
 extern s8 gSfxVariant;
 
@@ -53,7 +53,7 @@ extern s8 gSfxVariant;
         M2C_FIELD(actor, s32 *, 0x90) = 0;
         M2C_FIELD(actor, f32 *, 0xA8) = landY; return; }
     }
-    if (entityOverlapsBox(gLinkedPair[0], 192.0f, 51.2f, 51.2f, actor + 0xA4, 25.6f, 25.6f, 25.6f) & 0xFF) {
+    if (entityOverlapsBox(gLinkedActors[0], 192.0f, 51.2f, 51.2f, actor + 0xA4, 25.6f, 25.6f, 25.6f) & 0xFF) {
         triggerSfxId = 0x62;
         if (gSfxVariant == 3) {
             triggerSfxId = 0x27;
@@ -62,7 +62,7 @@ extern s8 gSfxVariant;
         playSfxFromBank(gSelectedSfxSlot, 0x28);
         M2C_FIELD(actor, f32 *, 0xE4) = 1.8f;
         M2C_FIELD(actor, f32 *, 0xE0) = 1.8f;
-        M2C_FIELD(actor, f32 *, 0xA8) = M2C_FIELD(gLinkedPair[0], f32 *, 0x6C) + 179.2f;
+        M2C_FIELD(actor, f32 *, 0xA8) = M2C_FIELD(gLinkedActors[0], f32 *, 0x6C) + 179.2f;
         M2C_FIELD(actor, M2C_UNK **, 0xA0) = &D_8005A358;
         M2C_FIELD(actor, s32 *, 0xF8) = 0;
         M2C_FIELD(actor, s32 *, 0x104) = 0;

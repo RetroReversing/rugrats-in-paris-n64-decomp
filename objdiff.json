@@ -1704,9 +1704,10 @@
       "name": "main/func_8000B7C8",
       "target_path": "build/asm/nonmatchings/main/func_8000B7C8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/func_8000B7C8.c"
+      },
+      "base_path": "build/src/main/func_8000B7C8.o"
     },
     {
       "name": "main/func_8000BC68",

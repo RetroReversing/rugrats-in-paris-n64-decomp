@@ -2,10 +2,10 @@
 #line 1 "func.c"
 s32 osPfsIsPlug(void *, u8 *);
 extern u32 gPadMesgQueue;
-s32 func_8002897C(void) {
-    u8 sp10;
-    if (osPfsIsPlug(&gPadMesgQueue, &sp10) == 0) {
-        if (sp10 & 1) return 1;
+/* Returns 1 if the controller pak is plugged in (bit 0 of the pfs status byte), else 0. */ s32 func_8002897C(void) {
+    u8 pfsStatus;
+    if (osPfsIsPlug(&gPadMesgQueue, &pfsStatus) == 0) {
+        if (pfsStatus & 1) return 1;
     }
     return 0;
 }

@@ -28,7 +28,7 @@ extern s8 gRenderModeOverride;
 extern u32 *gRenderModeTable;
 extern s32 gRenderModeIndex;
 
-void func_8002CAE4(RenderObj *obj_in, s32 id1, s32 id2) {
+/* Builds the render object's display list once: a main pass, an optional second pass into a second list when flag 0x04000000 is set, then frees the scratch buffer and trims the list to size. */ void func_8002CAE4(RenderObj *obj_in, s32 id1, s32 id2) {
   RenderObj * obj;
     Gfx *gfx;
     s32 a;

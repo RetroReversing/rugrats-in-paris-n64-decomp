@@ -21,67 +21,67 @@ extern f32 m2c_fbits;
 extern void *gScriptNodeList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
-void func_80020210(void) {
+/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void func_80020210(void) {
     u8 __repair_frame[8];
-    s32 var_a3;
-    s32 var_t2;
-    s32 var_t3;
-    s32 var_t4;
-    u16 temp_v1;
-    u8 *var_a2;
-    u8 *var_t0;
-    u8 temp_a0;
-    s32 temp_a1;
-    u8 temp_v0;
-    u8 var_a0;
+    s32 channel;
+    s32 setIndex;
+    s32 colorOff;
+    s32 setCount;
+    u16 flags;
+    u8 *dst;
+    u8 *delta;
+    u8 dstByte;
+    s32 sum;
+    u8 deltaByte;
+    u8 outByte;
     s32 mask;
-    void *var_t1;
+    void *node;
 
-    var_t1 = gScriptNodeList;
-    if (var_t1 != NULL) {
+    node = gScriptNodeList;
+    if (node != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_t1, u16 *, 0x124);
-            if (temp_v1 & 0x40) {
-                var_t4 = 1;
-                if (temp_v1 & 0x80) {
-                    var_t4 = 4;
+            flags = M2C_FIELD(node, u16 *, 0x124);
+            if (flags & 0x40) {
+                setCount = 1;
+                if (flags & 0x80) {
+                    setCount = 4;
                 }
-      do { var_t2 = 0; } while (0);
-                if (var_t4 != 0) {
-      var_t3 = 0x10C;
+      do { setIndex = 0; } while (0);
+                if (setCount != 0) {
+      colorOff = 0x10C;
                     do {
-                        var_a2 = var_t1 + var_t3;
-                        var_t0 = var_t1 + 0x11C;
-                        var_a3 = 0;
+                        dst = node + colorOff;
+                        delta = node + 0x11C;
+                        channel = 0;
 for (;;)
 {
-                        var_a0 = *var_a2;
-                        temp_a0 = var_a0;
-                        temp_v0 = *var_t0;
-                        temp_a1 = temp_v0 + temp_a0;
-                        var_a0 = temp_a1;
-                        if ((s8) temp_v0 < 0) {
-                            mask = -((u32) (temp_a0 & 0xFF) >= (u32) (var_a0 & 0xFF)); var_a0 = temp_a1 & mask;
-                        } else if ((u32) (temp_a0 & 0xFF) > (u32) (var_a0 & 0xFF)) {
-                            var_a0 = 0xFF;
+                        outByte = *dst;
+                        dstByte = outByte;
+                        deltaByte = *delta;
+                        sum = deltaByte + dstByte;
+                        outByte = sum;
+                        if ((s8) deltaByte < 0) {
+                            mask = -((u32) (dstByte & 0xFF) >= (u32) (outByte & 0xFF)); outByte = sum & mask;
+                        } else if ((u32) (dstByte & 0xFF) > (u32) (outByte & 0xFF)) {
+                            outByte = 0xFF;
                         }
-                        *var_a2 = var_a0;
-                        var_a2 += 1;
-                        var_t0 += 1;
-                        var_a3 += 1;
-                        if (var_a3 < 4) {
+                        *dst = outByte;
+                        dst += 1;
+                        delta += 1;
+                        channel += 1;
+                        if (channel < 4) {
                             continue;
                         }
 break;
 }
-                        var_t2 += 1;
-                        var_t3 += 4;
-                    } while (var_t2 < var_t4);
+                        setIndex += 1;
+                        colorOff += 4;
+                    } while (setIndex < setCount);
                 }
-                M2C_FIELD(var_t1, u16 *, 0x124) = (u16) (M2C_FIELD(var_t1, u16 *, 0x124) | 0x300);
+                M2C_FIELD(node, u16 *, 0x124) = (u16) (M2C_FIELD(node, u16 *, 0x124) | 0x300);
             }
-            var_t1 = M2C_FIELD(var_t1, M2C_UNK **, 0);
-        } while (var_t1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+        } while (node != NULL);
     }
 }
 

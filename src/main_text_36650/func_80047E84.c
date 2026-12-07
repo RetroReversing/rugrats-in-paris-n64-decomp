@@ -130,7 +130,7 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
   return 0;
 }
 
-/* Per-tick update for one audio voice: handles start/stop flags, then runs sequence commands (switch on opcode) until one yields or the step budget is spent, and advances the voice timer. */ void func_80047E84(void *arg0, s32 arg1, s32 arg2)
+/* Per-tick update for one audio voice: applies start/stop flags, then runs sequence commands (switch on opcode) until one yields or the step budget is spent, and advances the voice timer. */ /* Per-tick update for one audio voice: handles start/stop flags, then runs sequence commands (switch on opcode) until one yields or the step budget is spent, and advances the voice timer. */ void func_80047E84(void *arg0, s32 arg1, s32 arg2)
 {
 
   union 

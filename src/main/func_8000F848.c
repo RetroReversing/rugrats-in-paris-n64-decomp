@@ -43,7 +43,7 @@ extern char D_8005B108[];
 extern char D_8005B13C[];
 extern char D_8005B1A4[];
 extern char D_8005B2A4[];
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern s32 D_800BE918;
 extern s32 D_800BE920;
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
@@ -68,7 +68,7 @@ extern SaveF7D8 gMenuStateBlock;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
-extern s32 D_8011F7F0;
+extern s32 gFreeSlotMask;
 extern u16 gSelectedSfxSlot;
 extern u16 gMenuChoice;
 extern u16 D_8011F7F8;
@@ -109,13 +109,13 @@ extern u8 gSfxVariant;
         D_800BE940 = D_8011F7E0;
         D_800BE944 = D_8011F7E4;
         D_800BE954 = gMenuChoice;
-        D_800BE924 = *(Hdr24_F848 *)((u8 *)gLinkedPair + 0x68);
+        D_800BE924 = *(Hdr24_F848 *)((u8 *)gLinkedActors + 0x68);
 
 
         D_800BE948 = D_8011F7EC;
 
 
-        D_800BE94C = D_8011F7F0;
+        D_800BE94C = gFreeSlotMask;
         for (i = 0; i < 5; i++) {
             D_800BE93C.unk26[i] = gMenuStateBlock.unk2E[i];
             D_800BE93C.unk1C[i] = gMenuStateBlock.unk24[i];
