@@ -28,59 +28,60 @@ extern s32 spawnDebrisAtFixedPos[];
 extern s16 bounceActorInBox[];
 extern struct { u8 pad[0x6C]; Vec3x v[1]; } func_80123014;
 
+// Task body for a pickup: spawns the pickup, moves it each frame, and on contact adds to the score and plays a sound.
 void runPickupTask(void) {
-    TaskArgs a;
-    TaskArgs *p;
-    Vec3x v0, v1;
-    Obj *o;
-    Obj *hit;
-    u8 *fx = 0;
+    TaskArgs args;
+    TaskArgs *taskArgs;
+    Vec3x offset, hitPos;
+    Obj *pickup;
+    Obj *hitObj;
+    u8 *sparkFx = 0;
 
-    p = *(TaskArgs **)(gCurrentTask + 0x24);
-    a = *p;
-    o = (Obj *)allocZeroedChunk();
-    gPlayerActor[a.idx] = o;
-    o->model = newModelInstance((*(s32 ***)((u8 *)spawnDebrisAtFixedPos + 0xA0))[a.kind], 0, 0, 1);
-    linkEntryRecord(&gDebrisOwner, 0, *(s32 *)((u8 *)o->model + 0xC));
-    p = &a;
-    if (a.idx == 8 && (rollPercent(10) & 0xFF) && *(u16 *)((u8 *)bounceActorInBox + 0x14 + ((u16 *)&D_8008582C)[2] * 2) == 1000) {
-        fx = spawnEffectObject(0xDEAD, 0x1F00001A, 0.0f, 0.0f, 0.0f, 0);
-        *(void **)(fx + 0xA0) = &gSparkFrameList;
-        *(s32 *)(fx + 0x120) = 0x1F000036;
-        *(void **)(fx + 0x90) = releaseLinkedEffect + 0x20;
-        *(f32 *)(fx + 0xE4) = 1.6f;
-        *(f32 *)(fx + 0xE0) = 1.6f;
+    taskArgs = *(TaskArgs **)(gCurrentTask + 0x24);
+    args = *taskArgs;
+    pickup = (Obj *)allocZeroedChunk();
+    gPlayerActor[args.idx] = pickup;
+    pickup->model = newModelInstance((*(s32 ***)((u8 *)spawnDebrisAtFixedPos + 0xA0))[args.kind], 0, 0, 1);
+    linkEntryRecord(&gDebrisOwner, 0, *(s32 *)((u8 *)pickup->model + 0xC));
+    taskArgs = &args;
+    if (args.idx == 8 && (rollPercent(10) & 0xFF) && *(u16 *)((u8 *)bounceActorInBox + 0x14 + ((u16 *)&D_8008582C)[2] * 2) == 1000) {
+        sparkFx = spawnEffectObject(0xDEAD, 0x1F00001A, 0.0f, 0.0f, 0.0f, 0);
+        *(void **)(sparkFx + 0xA0) = &gSparkFrameList;
+        *(s32 *)(sparkFx + 0x120) = 0x1F000036;
+        *(void **)(sparkFx + 0x90) = releaseLinkedEffect + 0x20;
+        *(f32 *)(sparkFx + 0xE4) = 1.6f;
+        *(f32 *)(sparkFx + 0xE0) = 1.6f;
     }
-    v0.x = func_80123014.v[p->idx].x;
-    v0.y = func_80123014.v[p->idx].y;
-    v0.z = func_80123014.v[p->idx].z;
-    **(Obj ***)(gCurrentTask + 0x24) = o;
-    while (!(func_80120C10_raw_slot_04(o, p) & 0xFF)) {
-        copyOrBuildMtx(0, &o->x, (u8 *)o->model + 0x14);
-        if (p->fx) {
-            *(f32 *)((u8 *)p->fx + 0xA4) = o->x + func_80123014.v[p->idx].x;
-            *(f32 *)((u8 *)p->fx + 0xA8) = o->y + func_80123014.v[p->idx].y;
-            *(f32 *)((u8 *)p->fx + 0xAC) = o->z + func_80123014.v[p->idx].z + 2.56f;
+    offset.x = func_80123014.v[taskArgs->idx].x;
+    offset.y = func_80123014.v[taskArgs->idx].y;
+    offset.z = func_80123014.v[taskArgs->idx].z;
+    **(Obj ***)(gCurrentTask + 0x24) = pickup;
+    while (!(func_80120C10_raw_slot_04(pickup, taskArgs) & 0xFF)) {
+        copyOrBuildMtx(0, &pickup->x, (u8 *)pickup->model + 0x14);
+        if (taskArgs->fx) {
+            *(f32 *)((u8 *)taskArgs->fx + 0xA4) = pickup->x + func_80123014.v[taskArgs->idx].x;
+            *(f32 *)((u8 *)taskArgs->fx + 0xA8) = pickup->y + func_80123014.v[taskArgs->idx].y;
+            *(f32 *)((u8 *)taskArgs->fx + 0xAC) = pickup->z + func_80123014.v[taskArgs->idx].z + 2.56f;
         }
-        if (fx) {
-            *(f32 *)(fx + 0xA4) = o->x;
-            *(f32 *)(fx + 0xA8) = o->y + 102.4f;
-            *(f32 *)(fx + 0xAC) = o->z;
+        if (sparkFx) {
+            *(f32 *)(sparkFx + 0xA4) = pickup->x;
+            *(f32 *)(sparkFx + 0xA8) = pickup->y + 102.4f;
+            *(f32 *)(sparkFx + 0xAC) = pickup->z;
         }
-        hit = func_80121F5C_raw_slot_04(p, o);
-        if (hit) {
-            v1.x = hit->x; v1.y = hit->y; v1.z = hit->z;
+        hitObj = func_80121F5C_raw_slot_04(taskArgs, pickup);
+        if (hitObj) {
+            hitPos.x = hitObj->x; hitPos.y = hitObj->y; hitPos.z = hitObj->z;
             playSfxFromBank(gSelectedSfxSlot, 10);
             gPickupScore++;
             setCounterDisplay(gPickupScore & 0xFFFF, 0xA300, 90.0f, 188.0f);
-            if (p->fx) { freeEffectObject(p->fx); p->fx = 0; }
-            func_801207FC_raw_slot_04(0x20, &o->x, p);
+            if (taskArgs->fx) { freeEffectObject(taskArgs->fx); taskArgs->fx = 0; }
+            func_801207FC_raw_slot_04(0x20, &pickup->x, taskArgs);
             break;
         }
-        func_80121D48_raw_slot_04(p, o);
+        func_80121D48_raw_slot_04(taskArgs, pickup);
         waitFrames(1);
     }
-    if (p->fx) freeEffectObject(p->fx);
-    if (fx) freeEffectObject(fx);
+    if (taskArgs->fx) freeEffectObject(taskArgs->fx);
+    if (sparkFx) freeEffectObject(sparkFx);
     endCurrentTask();
 }

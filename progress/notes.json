@@ -9881,15 +9881,6 @@
   "score_after": 1441
  },
  {
-  "function": "runPickupTask",
-  "text": "Structured rewrite reached 8039 (from 10574), revision 34b522dbdc8bbf7fc697. Layout: 0x34-byte task-args struct at sp18 (kind@0, idx@4, fx@0x28), copied from *(gCurrentTask+0x24); object o has model@4, pos xyz@0x68; vec at sp50 and sp60. Model arg is (*(s32***)(spawnDebrisAtFixedPos+0xA0))[kind]; bounce table read is u16 (lhu). Remaining: frame 0x88 vs mine 0x80, target keeps &args in s0 (lw 4($s0)) and o in s1, fx in s2, &o->x in s3; target uses literal 0x80120AB0 for D_80120AB0 (no reloc); my dead vec stores likely dropped. Next step: copy args via a pointer local (TaskArgs *t = &a) and make sp50/sp60 vectors non-dead.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593734.572517,
-  "score_before": 10574,
-  "score_after": 8039,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
- },
- {
   "function": "spawnPanelSprites",
   "text": "Candidate c0bc3ae9 scores 7635 under own profile, 4965 under try_compiler gcc-2.7.2-kmc -O2 -g (profile -g likely closer). Remaining: target frame 0x78 saves $f28 too (more live float temps across calls); mtc1 $a3 reg order. Next step: keep h-1/32+1 float and arg w/h as separate floats live across calls; test with -g profile via suggest. Can't get closer by further tuning this session.",
   "by": "claude-sonnet-10",
@@ -10278,15 +10269,6 @@
   "score_after": 9666
  },
  {
-  "function": "runPickupTask",
-  "text": "Best 8039 (rev 34b522dbdc8bbf7fc697). An extra Vec3x local grew the frame to 0x90 (target 0x88) with no gain. Target is 246 insns vs my 218 and saves s0-s3. It keeps &args in s0 and reloads fields with lw 4($s0), so idx is not cached. Next step: read a.idx only through a pointer to args and recompute the func_80123014 table address (lui/addu) at each use.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595933.902757,
-  "score_before": 8039,
-  "score_after": 8039,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
- },
- {
   "function": "func_8000B7C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. History: do-while with offset vars 23278, for-loop 21228, best saved 9844 (8109 under -O2 -g via try_compiler, not applied). Target uses s0-s6 only, no fp, frame 0x40. Next step: pointer-walking (p += 0x18) in the row loop so table bases aren't hoisted into fp.",
   "by": "claude-sonnet-10",
@@ -10392,5 +10374,23 @@
   "created_at": 1796480515.646189,
   "score_before": 7018,
   "score_after": 5790
+ },
+ {
+  "function": "runPickupTask",
+  "text": "Structured rewrite reached 8039 (from 10574), revision 34b522dbdc8bbf7fc697. Layout: 0x34-byte task-args struct at sp18 (kind@0, idx@4, fx@0x28), copied from *(gCurrentTask+0x24); object o has model@4, pos xyz@0x68; vec at sp50 and sp60. Model arg is (*(s32***)(spawnDebrisAtFixedPos+0xA0))[kind]; bounce table read is u16 (lhu). Remaining: frame 0x88 vs mine 0x80, target keeps &args in s0 (lw 4($s0)) and o in s1, fx in s2, &o->x in s3; target uses literal 0x80120AB0 for D_80120AB0 (no reloc); my dead vec stores likely dropped. Next step: copy args via a pointer local (TaskArgs *t = &a) and make sp50/sp60 vectors non-dead.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593734.572517,
+  "score_before": 10574,
+  "score_after": 8039,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
+ },
+ {
+  "function": "runPickupTask",
+  "text": "Best 8039 (rev 34b522dbdc8bbf7fc697). An extra Vec3x local grew the frame to 0x90 (target 0x88) with no gain. Target is 246 insns vs my 218 and saves s0-s3. It keeps &args in s0 and reloads fields with lw 4($s0), so idx is not cached. Next step: read a.idx only through a pointer to args and recompute the func_80123014 table address (lui/addu) at each use.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595933.902757,
+  "score_before": 8039,
+  "score_after": 8039,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
  }
 ]

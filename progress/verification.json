@@ -110381,10 +110381,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "74d44259f5d5f23b31d27c13f63f86974dc10918a987bd1d9865777655c3ff22",
-   "recorded_at": 1796603265.050544,
-   "attempt_id": 1129576435472,
-   "source_sha256": "4f54ee03ab086169d26043baf3efd6817b041dd78d19ff8140ca76ec2d9c8a56",
+   "symbols_sha256": "0eb4998207fbec1e83ba95c94b358365dda787041546df7c26de861b2dfda404",
+   "recorded_at": 1796603964.611321,
+   "attempt_id": 1129576435511,
+   "source_sha256": "4ee8054b31167ba06c642fff7ba657bc06579a5acb1b35af282b2145a21ee269",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 718,
    "compiler": {
@@ -110424,7 +110424,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -110433,22 +110433,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -112511,7 +112495,8 @@
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
   "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK func_801254DC;\n\ns32 func_80120938_raw_slot_08(void *arg0) {\n    f32 b; f32 a; f32 x; f32 k; f32 t;\n    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;\n    M2C_FIELD(&func_801254DC, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, x, b, 1);\n    M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
-  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n"
+  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n",
+  "4ee8054b31167ba06c642fff7ba657bc06579a5acb1b35af282b2145a21ee269": "typedef struct TaskArgs { s32 kind; s32 idx; s32 pad[8]; void *fx; s32 pad2[2]; } TaskArgs;\ntypedef struct Vec3x { f32 x, y, z; } Vec3x;\ntypedef struct Obj { s32 a; void *model; s32 pad[0x18]; f32 x, y, z; } Obj;\n\ns32 allocZeroedChunk(void);\nvoid setCounterDisplay(s32, u16, f32, f32);\ns32 playSfxFromBank(s32, s32);\nvoid copyOrBuildMtx(s32, void *, void *);\nvoid * newModelInstance(s32 *, s32, s32, s32);\nvoid * spawnEffectObject(s32, s32, f32, f32, f32, s32);\ns32 freeEffectObject(void *);\ns32 rollPercent(s32);\ns32 linkEntryRecord(void *, s32, s32);\nvoid waitFrames(s32);\nvoid endCurrentTask(void);\nvoid func_801207FC_raw_slot_04(u16, void *, void *);\ns32 func_80120C10_raw_slot_04(void *, void *);\nvoid func_80121D48_raw_slot_04(void *, void *);\nObj *func_80121F5C_raw_slot_04(void *, void *);\nextern s32 gSparkFrameList, D_8008582C, D_80120AB0;\nextern void *gPlayerActor[];\nextern s32 gDebrisOwner;\nextern s8 *gCurrentTask;\nextern s32 gPickupScore;\nextern u8 releaseLinkedEffect[];\nextern u16 gSelectedSfxSlot;\nextern s32 spawnDebrisAtFixedPos[];\nextern s16 bounceActorInBox[];\nextern struct { u8 pad[0x6C]; Vec3x v[1]; } func_80123014;\n\n// Task body for a pickup: spawns the pickup, moves it each frame, and on contact adds to the score and plays a sound.\nvoid runPickupTask(void) {\n    TaskArgs args;\n    TaskArgs *taskArgs;\n    Vec3x offset, hitPos;\n    Obj *pickup;\n    Obj *hitObj;\n    u8 *sparkFx = 0;\n\n    taskArgs = *(TaskArgs **)(gCurrentTask + 0x24);\n    args = *taskArgs;\n    pickup = (Obj *)allocZeroedChunk();\n    gPlayerActor[args.idx] = pickup;\n    pickup->model = newModelInstance((*(s32 ***)((u8 *)spawnDebrisAtFixedPos + 0xA0))[args.kind], 0, 0, 1);\n    linkEntryRecord(&gDebrisOwner, 0, *(s32 *)((u8 *)pickup->model + 0xC));\n    taskArgs = &args;\n    if (args.idx == 8 && (rollPercent(10) & 0xFF) && *(u16 *)((u8 *)bounceActorInBox + 0x14 + ((u16 *)&D_8008582C)[2] * 2) == 1000) {\n        sparkFx = spawnEffectObject(0xDEAD, 0x1F00001A, 0.0f, 0.0f, 0.0f, 0);\n        *(void **)(sparkFx + 0xA0) = &gSparkFrameList;\n        *(s32 *)(sparkFx + 0x120) = 0x1F000036;\n        *(void **)(sparkFx + 0x90) = releaseLinkedEffect + 0x20;\n        *(f32 *)(sparkFx + 0xE4) = 1.6f;\n        *(f32 *)(sparkFx + 0xE0) = 1.6f;\n    }\n    offset.x = func_80123014.v[taskArgs->idx].x;\n    offset.y = func_80123014.v[taskArgs->idx].y;\n    offset.z = func_80123014.v[taskArgs->idx].z;\n    **(Obj ***)(gCurrentTask + 0x24) = pickup;\n    while (!(func_80120C10_raw_slot_04(pickup, taskArgs) & 0xFF)) {\n        copyOrBuildMtx(0, &pickup->x, (u8 *)pickup->model + 0x14);\n        if (taskArgs->fx) {\n            *(f32 *)((u8 *)taskArgs->fx + 0xA4) = pickup->x + func_80123014.v[taskArgs->idx].x;\n            *(f32 *)((u8 *)taskArgs->fx + 0xA8) = pickup->y + func_80123014.v[taskArgs->idx].y;\n            *(f32 *)((u8 *)taskArgs->fx + 0xAC) = pickup->z + func_80123014.v[taskArgs->idx].z + 2.56f;\n        }\n        if (sparkFx) {\n            *(f32 *)(sparkFx + 0xA4) = pickup->x;\n            *(f32 *)(sparkFx + 0xA8) = pickup->y + 102.4f;\n            *(f32 *)(sparkFx + 0xAC) = pickup->z;\n        }\n        hitObj = func_80121F5C_raw_slot_04(taskArgs, pickup);\n        if (hitObj) {\n            hitPos.x = hitObj->x; hitPos.y = hitObj->y; hitPos.z = hitObj->z;\n            playSfxFromBank(gSelectedSfxSlot, 10);\n            gPickupScore++;\n            setCounterDisplay(gPickupScore & 0xFFFF, 0xA300, 90.0f, 188.0f);\n            if (taskArgs->fx) { freeEffectObject(taskArgs->fx); taskArgs->fx = 0; }\n            func_801207FC_raw_slot_04(0x20, &pickup->x, taskArgs);\n            break;\n        }\n        func_80121D48_raw_slot_04(taskArgs, pickup);\n        waitFrames(1);\n    }\n    if (taskArgs->fx) freeEffectObject(taskArgs->fx);\n    if (sparkFx) freeEffectObject(sparkFx);\n    endCurrentTask();\n}"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
