@@ -15494,7 +15494,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "79596:2147560172": {
    "vram": 2147560172,
@@ -20238,7 +20239,7 @@
   "quatMultiply": {
    "vram": 2147629288,
    "matched_by": "manual-efd45e02ee274a1f",
-   "readable": false
+   "readable": true
   },
   "quatLerpShortPath": {
    "vram": 2147629656,

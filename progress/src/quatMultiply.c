@@ -5,18 +5,19 @@ typedef struct {
     f32 w;
 } Quat;
 
-void quatMultiply(Quat *q1, Quat *q2, Quat *out) {
-    f32 A, B, C, D, E, F, G, H;
-    A = (q1->x + q1->z) * (q2->x + q2->y);
-    B = (q1->x - q1->z) * (q2->x - q2->y);
-    C = (q1->w + q1->y) * (q2->w - q2->z);
-    D = (q1->w - q1->y) * (q2->w + q2->z);
-    F = (q1->w + q1->x) * (q2->w + q2->x);
-    E = (q1->z - q1->y) * (q2->y - q2->z);
-    G = (q1->x - q1->w) * (q2->y - q2->z);
-    H = (q1->y + q1->z) * (q2->x - q2->w);
-    out->w = E + ((-A - B + (C + D)) / 2.0);
-    out->x = F - ((A + B + (C + D)) / 2.0);
-    out->y = ((A - B) + (C - D)) / 2.0f - G;
-    out->z = ((A - B) - C + D) / 2.0f - H;
+/* Multiplies quaternions a and b into result, using eight partial products. */
+void quatMultiply(Quat *a, Quat *b, Quat *result) {
+    f32 p0, p1, p2, p3, p4, p5, p6, p7;
+    p0 = (a->x + a->z) * (b->x + b->y);
+    p1 = (a->x - a->z) * (b->x - b->y);
+    p2 = (a->w + a->y) * (b->w - b->z);
+    p3 = (a->w - a->y) * (b->w + b->z);
+    p5 = (a->w + a->x) * (b->w + b->x);
+    p4 = (a->z - a->y) * (b->y - b->z);
+    p6 = (a->x - a->w) * (b->y - b->z);
+    p7 = (a->y + a->z) * (b->x - b->w);
+    result->w = p4 + ((-p0 - p1 + (p2 + p3)) / 2.0);
+    result->x = p5 - ((p0 + p1 + (p2 + p3)) / 2.0);
+    result->y = ((p0 - p1) + (p2 - p3)) / 2.0f - p6;
+    result->z = ((p0 - p1) - p2 + p3) / 2.0f - p7;
 }

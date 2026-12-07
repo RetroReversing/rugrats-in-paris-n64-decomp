@@ -5060,14 +5060,6 @@
   "score_after": 725
  },
  {
-  "function": "quatMultiply",
-  "text": "Profile probe: this saved C scores 2840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 4230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795977985.352649,
-  "score_before": 4230,
-  "score_after": 2840
- },
- {
   "function": "updatePlayerReady",
   "text": "Profile probe: this saved C scores 2280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (384 functions of this project were built with it), 3360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5532,14 +5524,6 @@
   "score_after": 986
  },
  {
-  "function": "quatMultiply",
-  "text": "Profile probe: this saved C scores 1035 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982934.630667,
-  "score_before": 1935,
-  "score_after": 1035
- },
- {
   "function": "heapInsertFreeBlock",
   "text": "Profile probe: this saved C scores 1430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (428 functions of this project were built with it), 1590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5882,14 +5866,6 @@
   "created_at": 1795984360.881153,
   "score_before": 1525,
   "score_after": 1365
- },
- {
-  "function": "quatMultiply",
-  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (429 functions of this project were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984379.982715,
-  "score_before": 1407,
-  "score_after": 547
  },
  {
   "function": "spawnRingBurst",
@@ -7194,14 +7170,6 @@
   "created_at": 1795997029.739341,
   "score_before": 920,
   "score_after": 200
- },
- {
-  "function": "quatMultiply",
-  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795997317.505999,
-  "score_before": 1407,
-  "score_after": 547
  },
  {
   "function": "spawnRingBurst",
@@ -8698,14 +8666,6 @@
   "created_at": 1796480419.151551,
   "score_before": 5920,
   "score_after": 1900
- },
- {
-  "function": "quatMultiply",
-  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480427.944224,
-  "score_before": 1407,
-  "score_after": 547
  },
  {
   "function": "measureTextWidth",
@@ -10400,5 +10360,45 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "quatMultiply",
+  "text": "Profile probe: this saved C scores 2840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 4230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795977985.352649,
+  "score_before": 4230,
+  "score_after": 2840
+ },
+ {
+  "function": "quatMultiply",
+  "text": "Profile probe: this saved C scores 1035 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982934.630667,
+  "score_before": 1935,
+  "score_after": 1035
+ },
+ {
+  "function": "quatMultiply",
+  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (429 functions of this project were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984379.982715,
+  "score_before": 1407,
+  "score_after": 547
+ },
+ {
+  "function": "quatMultiply",
+  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795997317.505999,
+  "score_before": 1407,
+  "score_after": 547
+ },
+ {
+  "function": "quatMultiply",
+  "text": "Profile probe: this saved C scores 547 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1407 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480427.944224,
+  "score_before": 1407,
+  "score_after": 547
  }
 ]
