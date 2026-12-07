@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796641970.804412,
- "revision": 5090,
+ "saved_at": 1796642544.461907,
+ "revision": 5096,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16523,6 +16523,23 @@
    "timeout": 20,
    "function": "func_8001CBC0",
    "vram": 2147601344
+  },
+  "218528:2147699104": {
+   "vram": 2147699104,
+   "function": "readAudioFrame",
+   "toolchain": "ido-7.1",
+   "flags": [
+    "-O2",
+    "-mips2",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul",
+    "-woff",
+    "649,838,712"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -17275,7 +17292,8 @@
   "raw_slot_05_02_08DAB0": "common_raw_slot_05_02_08DAB0.h",
   "raw_slot_05_02_08CD0C_1": "common_raw_slot_05_02_08CD0C_1.h",
   "local_source_1129576400315": "common_local_source_1129576400315.h",
-  "raw_slot_00_03": "common_raw_slot_00_03.h"
+  "raw_slot_00_03": "common_raw_slot_00_03.h",
+  "local_source_1129576399858": "common_local_source_1129576399858.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -22320,8 +22338,8 @@
   },
   "readAudioFrame": {
    "vram": 2147699104,
-   "best_score": 71899,
-   "best_by": "claude-sonnet-10"
+   "matched_by": "manual-c5f4164644254b18",
+   "readable": false
   },
   "audioSilenceThread": {
    "vram": 2147704480,

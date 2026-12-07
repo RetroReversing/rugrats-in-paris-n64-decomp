@@ -9944,15 +9944,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  },
  {
-  "function": "readAudioFrame",
-  "text": "u32 array-index fetch made no change (still 71859, frame 0x130 vs target 0xf8; target 960 insns vs 858). Target uses sra/andi 0x3ff/sll 2 per fetch and a 'b' per read, so the RD macro is probably a real inline function or loop rather than if/else. Next step: write RD as a static helper taking a bit-reader state struct on the stack.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595704.016576,
-  "score_before": 71859,
-  "score_after": 71859,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:063d8e7c057bd51dc4884e770063cea7ea4ad850bd80c68e3ec418a5b41562ad"
- },
- {
   "function": "func_80121DAC_raw_slot_06",
   "text": "Boundary problem: the real entry is 0x80121D9C (lui/ori/mtc1 of 25.6f into $f2 sit in the 16 bytes before the claimed start). Already documented. No C can match this extent. Needs a boundary decision.",
   "by": "claude-sonnet-10",
@@ -10434,5 +10425,14 @@
   "score_before": 69710,
   "score_after": 69710,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:74f203d816b35a9011629ba2693321b4d922435d1250c725488d92c708f0b0cc"
+ },
+ {
+  "function": "readAudioFrame",
+  "text": "u32 array-index fetch made no change (still 71859, frame 0x130 vs target 0xf8; target 960 insns vs 858). Target uses sra/andi 0x3ff/sll 2 per fetch and a 'b' per read, so the RD macro is probably a real inline function or loop rather than if/else. Next step: write RD as a static helper taking a bit-reader state struct on the stack.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595704.016576,
+  "score_before": 71859,
+  "score_after": 71859,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:063d8e7c057bd51dc4884e770063cea7ea4ad850bd80c68e3ec418a5b41562ad"
  }
 ]
