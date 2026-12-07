@@ -1,8 +1,8 @@
 extern void memcpy(void *, void *, s32);
 extern u8 gExponentLetter;
-extern s8 gKeepFractionZeros;
+extern s8 gTrimFractionZeros;
 
-/* Writes a value as d.ddd followed by gExponentLetter and a signed exponent; trailing fraction zeros are dropped unless gKeepFractionZeros is set. */ /* Writes a value as d.ddd followed by gExponentLetter and a signed exponent, dropping trailing fraction zeros when gKeepFractionZeros is zero. */ void formatExponentDigits(u8 *digits, s32 digitCount, s32 exponent, s8 *out)
+/* Writes a value as d.ddd followed by gExponentLetter and a signed exponent, dropping trailing fraction zeros when gTrimFractionZeros is zero. */ void formatExponentDigits(u8 *digits, s32 digitCount, s32 exponent, s8 *out)
 {
     s32 fracLen;
     s32 absExp;
@@ -20,7 +20,7 @@ extern s8 gKeepFractionZeros;
     fracLen = digitCount - 1;
     memcpy(cursor, src, fracLen);
     cursor += fracLen;
-    if (gKeepFractionZeros == 0) {
+    if (gTrimFractionZeros == 0) {
         if (cursor[-1] == '0') {
             do {
                 cursor--;

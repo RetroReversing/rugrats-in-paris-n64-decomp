@@ -1658,15 +1658,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:de22cebf159f379bfedb570c933637ab8e962c56aba54a8588183e6f33eb8b50"
  },
  {
-  "function": "formatExponentDigits",
-  "text": "Profile probe: this saved C scores 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953481.785953,
-  "score_before": 940,
-  "score_after": 485,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:107f5812d59e75e8e4b8a9625760b958c451f419472b7e2ef6346a3182658bc0"
- },
- {
   "function": "emitTrailSegment",
   "text": "Profile probe: this saved C scores 3350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5842,14 +5833,6 @@
   "created_at": 1795984347.8257961,
   "score_before": 955,
   "score_after": 795
- },
- {
-  "function": "formatExponentDigits",
-  "text": "Profile probe: this saved C scores 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984349.596481,
-  "score_before": 890,
-  "score_after": 435
  },
  {
   "function": "quatToMatrix",
@@ -10400,5 +10383,22 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "formatExponentDigits",
+  "text": "Profile probe: this saved C scores 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953481.785953,
+  "score_before": 940,
+  "score_after": 485,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:107f5812d59e75e8e4b8a9625760b958c451f419472b7e2ef6346a3182658bc0"
+ },
+ {
+  "function": "formatExponentDigits",
+  "text": "Profile probe: this saved C scores 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984349.596481,
+  "score_before": 890,
+  "score_after": 435
  }
 ]
