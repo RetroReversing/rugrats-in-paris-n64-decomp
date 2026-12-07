@@ -4745,7 +4745,7 @@
 <g><title>spawnJointSparkVolleys: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8010E048: {&#x27;matched&#x27;: 1}</title>
+<g><title>pickNearestWaypoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tiltObjectDown: {&#x27;matched&#x27;: 1}</title>

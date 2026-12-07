@@ -46,7 +46,7 @@ f32 vec3Length(f32 *);                              /* extern */
 M2C_UNK waitFrames(M2C_UNK);                        /* extern */
 extern M2C_UNK splashSetBaseId;
 extern M2C_UNK D_801235C8;
-extern M2C_UNK D_801235E0;
+extern M2C_UNK gWaypointPositions;
 extern M2C_UNK D_801235E4;
 extern M2C_UNK D_801235E8;
 extern M2C_UNK D_80123BC0;
@@ -183,7 +183,7 @@ void func_80121DBC_raw_slot_00(void) {
         M2C_FIELD(temp_v0_3, f32 *, 0x78) = (f32) M2C_FIELD(gLinkedPair, f32 *, 0x78);
     } else {
         temp_v0_6 = temp_v1 * 0xC;
-        M2C_FIELD(temp_v0_3, f32 *, 0x68) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E0 + temp_v0_6));
+        M2C_FIELD(temp_v0_3, f32 *, 0x68) = *(f32 *)((M2C_UNK *)((s8 *)&gWaypointPositions + temp_v0_6));
         M2C_FIELD(temp_v0_3, f32 *, 0x6C) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E4 + temp_v0_6));
         M2C_FIELD(temp_v0_3, f32 *, 0x70) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E8 + temp_v0_6));
         M2C_FIELD(temp_v0_3, f32 *, 0x78) = *(f32 *)((M2C_UNK *)((s8 *)&bounceActorOnHit + 0xE4 + (temp_v1 * 4)));
@@ -306,7 +306,7 @@ block_45:
                     var_s4 = var_s4 + 1 + 1;
                     if (temp_v1_3 == 0xFE) {
                         temp_v0_8 = *var_s4 * 0xC;
-                        sp48 = *((M2C_UNK *)((s8 *)&D_801235E0 + temp_v0_8));
+                        sp48 = *((M2C_UNK *)((s8 *)&gWaypointPositions + temp_v0_8));
                         sp4C = *((M2C_UNK *)((s8 *)&D_801235E4 + temp_v0_8));
                         var_s4 += 1;
                         sp50 = *((M2C_UNK *)((s8 *)&D_801235E8 + temp_v0_8));

@@ -23,20 +23,20 @@ M2C_UNK buildChunkDisplayList(s32 *, s32 *, s32);           /* extern */
 extern M2C_UNK D_385A50;
 extern M2C_UNK gCachedSecondaryList;
 extern M2C_UNK gResourceCacheMsgQueue;
-extern M2C_UNK D_8011FD28;
+extern M2C_UNK gResourceReplyMsg;
 
 /* Loads a secondary resource entry from ROM into a new chunk, builds its display list, and links it into the cached list. */ s32 loadSecondaryResourceEntry(s32 entryIndex) {
     s32 entryInfo[2];
     M2C_UNK insertFailed;
     void *chunk;
 
-    romReadChunk((entryIndex * 8) + (u8 *)&D_385A50, entryInfo, 8, &gResourceCacheMsgQueue, &D_8011FD28);
+    romReadChunk((entryIndex * 8) + (u8 *)&D_385A50, entryInfo, 8, &gResourceCacheMsgQueue, &gResourceReplyMsg);
     chunk = allocChunkData(entryInfo[1] + 0x60);
     M2C_FIELD(chunk, s32 *, 0xC) = (s32) (chunk + 0x18);
     M2C_FIELD(chunk, s32 *, 4) = entryIndex;
     M2C_FIELD(chunk, s32 **, 8) = (s32 *) (chunk + 0x60);
     M2C_FIELD(chunk, s32 *, 0x10) = 0;
-    romReadChunk(entryInfo[0] + (u8 *)&D_385A50, M2C_FIELD(chunk, s32 **, 8), entryInfo[1], &gResourceCacheMsgQueue, &D_8011FD28);
+    romReadChunk(entryInfo[0] + (u8 *)&D_385A50, M2C_FIELD(chunk, s32 **, 8), entryInfo[1], &gResourceCacheMsgQueue, &gResourceReplyMsg);
     buildChunkDisplayList(entryInfo, M2C_FIELD(chunk, s32 **, 8), M2C_FIELD(chunk, s32 *, 0xC));
     listInsertNode(&gCachedSecondaryList, chunk, 1, &insertFailed);
     return (s32) chunk;

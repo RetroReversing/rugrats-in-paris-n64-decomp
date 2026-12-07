@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605627.966954,
- "revision": 4957,
+ "saved_at": 1796605639.5648699,
+ "revision": 4959,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15379,8 +15379,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "572596:2148675604": {
    "vram": 2148675604,
@@ -15755,7 +15754,7 @@
   },
   "486632:2148670520": {
    "vram": 2148670520,
-   "function": "func_8010E048",
+   "function": "pickNearestWaypoint",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15816,8 +15815,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "566160:2148669168": {
    "vram": 2148669168,
@@ -24522,10 +24520,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8010E048": {
+  "pickNearestWaypoint": {
    "vram": 2148670520,
    "matched_by": "manual-ca73ca76f3bb4b45",
-   "readable": false
+   "readable": true
   },
   "tiltObjectDown": {
    "vram": 2148670600,
@@ -25621,7 +25619,7 @@
   "updateObjFrame": "local_source_1129576400479",
   "func_8011E494": "local_source_1129576400480",
   "spawnJointSparkVolleys": "local_source_1129576400437",
-  "func_8010E048": "local_source_1129576400413",
+  "pickNearestWaypoint": "local_source_1129576400413",
   "tiltObjectDown": "local_source_1129576400581",
   "claimSteerOverlapEffect": "local_source_1129576400654",
   "freeObjectDebris": "local_source_1129576400403",
@@ -35142,7 +35140,7 @@
    "status": "open"
   },
   {
-   "name": "func_8010E048",
+   "name": "pickNearestWaypoint",
    "vram": 2148670520,
    "size": 388,
    "status": "open"
@@ -48715,6 +48713,12 @@
    "kind": "func"
   },
   {
+   "name": "pickNearestWaypoint",
+   "address": 2148670520,
+   "size": 388,
+   "kind": "func"
+  },
+  {
    "name": "func_80121C88_raw_slot_06",
    "address": 2148670600,
    "size": 224,
@@ -49224,6 +49228,12 @@
   {
    "name": "splashSetBaseId",
    "address": 2148677040,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gWaypointPositions",
+   "address": 2148677088,
    "size": 0,
    "kind": "data"
   },
@@ -54440,6 +54450,11 @@
   {
    "address": 2148677040,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148677088,
+   "type": "Vec3f[]",
    "source": "match"
   },
   {
