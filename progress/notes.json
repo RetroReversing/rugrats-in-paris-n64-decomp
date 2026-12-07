@@ -8612,14 +8612,6 @@
   "score_after": 245
  },
  {
-  "function": "isActorTargetValid",
-  "text": "Profile probe: this saved C scores 1022 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1178 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480408.599481,
-  "score_before": 1178,
-  "score_after": 1022
- },
- {
   "function": "startCharacterChoiceCues",
   "text": "Profile probe: this saved C scores 1572 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2333 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9090,14 +9082,6 @@
   "created_at": 1796481168.802561,
   "score_before": 1100,
   "score_after": 940
- },
- {
-  "function": "isActorTargetValid",
-  "text": "Profile probe: this saved C scores 1012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1163 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796481397.758629,
-  "score_before": 1163,
-  "score_after": 1012
  },
  {
   "function": "updateLaunchPhase",
@@ -10408,5 +10392,21 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "isActorTargetValid",
+  "text": "Profile probe: this saved C scores 1022 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1178 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480408.599481,
+  "score_before": 1178,
+  "score_after": 1022
+ },
+ {
+  "function": "isActorTargetValid",
+  "text": "Profile probe: this saved C scores 1012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1163 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796481397.758629,
+  "score_before": 1163,
+  "score_after": 1012
  }
 ]
