@@ -9883,15 +9883,6 @@
   "score_after": 525
  },
  {
-  "function": "func_800309F4",
-  "text": "592-insn N64 gfx display-list builder (G_TEXTURE/loadblock/settile words by bpp: low 2 bits of arg0[0] = 1/2/else; 0x70 mask = format). Only raw m2c draft exists (40950, 505 insns vs 592). Target uses a stack-saved s0 and a8-style moves; a rewrite should use a Gfx* cursor (u32 pairs, ++ per command) with the three size branches (4/8/16bpp) as separate blocks, helper loops for log2 of width/height. Not attempted beyond one reorder (no change).\nswapped var_t0/var_t1 init order\nscore unchanged 40950",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595152.031438,
-  "score_before": 40950,
-  "score_after": 40950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:3c99e4933a8687c890ca094aa8dc6abc1a534ae4d7635ea3865104c20bec7dd4"
- },
- {
   "function": "func_8001CBC0",
   "text": "Not attempted in depth (2788 bytes, 697 insns; saved best 37692 from m2c draft). Iris-wipe display-list builder: four near-identical quad blocks (getPendingFreeEntry 0x1E000130..133), each with Gfx-style word writes (0xDE/0xE4/0xE1/0xF1), clamp x&~(x>>31) and s16 mul>>7 helpers. Next step: restore saved_best, write one block as a macro for gSPDisplayList-style writes (gDlWritePtr++ per word), expand 4 times.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10417,14 @@
   "score_before": 23667,
   "score_after": 13231,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:2591b6356261c8eac5fc6d7489a42392ec6764d9106224186c169aba90368b30"
+ },
+ {
+  "function": "func_800309F4",
+  "text": "592-insn N64 gfx display-list builder (G_TEXTURE/loadblock/settile words by bpp: low 2 bits of arg0[0] = 1/2/else; 0x70 mask = format). Only raw m2c draft exists (40950, 505 insns vs 592). Target uses a stack-saved s0 and a8-style moves; a rewrite should use a Gfx* cursor (u32 pairs, ++ per command) with the three size branches (4/8/16bpp) as separate blocks, helper loops for log2 of width/height. Not attempted beyond one reorder (no change).\nswapped var_t0/var_t1 init order\nscore unchanged 40950",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595152.031438,
+  "score_before": 40950,
+  "score_after": 40950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:3c99e4933a8687c890ca094aa8dc6abc1a534ae4d7635ea3865104c20bec7dd4"
  }
 ]
