@@ -106315,10 +106315,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
-   "recorded_at": 1796586597.036673,
-   "attempt_id": 1129576434566,
-   "source_sha256": "d3c88fb5b34b87a97e6d532698300914ca7e2e2c582618e601ee67ac7b82fcb9",
+   "symbols_sha256": "d96078e755824b39372c96b41f65cb37139b929fad2ab21437efdcc58f01b627",
+   "recorded_at": 1796605488.6584032,
+   "attempt_id": 1129576435634,
+   "source_sha256": "7876b4e0578ec04f7ae55df695ace3542a60f567b0f4f6f09bf499b564642078",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 749,
    "compiler": {
@@ -106358,7 +106358,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -106367,22 +106367,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_1129576400547",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -112132,7 +112116,8 @@
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
   "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK func_801254DC;\n\ns32 func_80120938_raw_slot_08(void *arg0) {\n    f32 b; f32 a; f32 x; f32 k; f32 t;\n    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;\n    M2C_FIELD(&func_801254DC, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, x, b, 1);\n    M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
-  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n"
+  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n",
+  "7876b4e0578ec04f7ae55df695ace3542a60f567b0f4f6f09bf499b564642078": "typedef struct Sub1F210 {\n    u16 u0;\n    u16 count;\n} Sub1F210;\n\ntypedef struct Obj1F210 {\n    u16 u0;\n    u16 u2;\n    s16 u4;\n    s16 u6;\n    Sub1F210 *sub;\n    u16 *uC;\n    s32 u10;\n    u8 items[1];\n} Obj1F210;\n\ntypedef struct Inner4 {\n    u8 pad0[0x10];\n    Obj1F210 *u10;\n} Inner4;\n\ntypedef struct Arg0 {\n    u8 pad0[4];\n    Inner4 *u4;\n    u8 pad8[0x1C];\n    s32 u24;\n} Arg0;\n\nu32 packNibblePair(s32, s32);\nu16 *getAssetSubItem(s32, s32);\ns32 initTrackSet(u16 *, Obj1F210 *, s32);\n\n/* Picks the left or right steer animation from the steer input and steps its track toward a frame count\n * scaled by how far the wheel is turned; with no input it winds the current animation back. */\nvoid setSteerAnimation(Arg0 *steer, f32 steerInput) {\n    u16 *leftAnim;\n    u16 *rightAnim;\n    u16 *desiredAnim;\n    u16 *otherAnim;\n    Obj1F210 *track;\n    u16 *currentAnim;\n    s32 targetFrame;\n\n    leftAnim = getAssetSubItem(packNibblePair(steer->u24, 7), 0x70008);\n    rightAnim = getAssetSubItem(packNibblePair(steer->u24, 7), 0x70009);\n    targetFrame = (s32)((f32)(*leftAnim - 1) * (steerInput < 0.0f ? -steerInput : steerInput));\n    track = steer->u4->u10;\n    currentAnim = track->uC;\n    if (steerInput < 0.0f) {\n        desiredAnim = leftAnim;\n        otherAnim = rightAnim;\n    } else if (steerInput > 0.0f) {\n        desiredAnim = rightAnim;\n        otherAnim = leftAnim;\n    } else {\n        if ((currentAnim == leftAnim) | (currentAnim == rightAnim)) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(currentAnim, track, track->u6 - 1);\n        }\n        return;\n    }\n    if (currentAnim == 0) {\n        initTrackSet(desiredAnim, track, 0);\n    } else if (currentAnim == desiredAnim) {\n        if (track->u6 < targetFrame) {\n            track->u0 &= ~9;\n            initTrackSet(currentAnim, track, track->u6 + 1);\n        } else if (track->u6 > targetFrame) {\n            track->u0 = (track->u0 & ~1) | 8;\n            initTrackSet(currentAnim, track, track->u6 - 1);\n        } else {\n            track->u0 |= 1;\n        }\n    } else if (currentAnim == otherAnim) {\n        track->u0 = (track->u0 & ~1) | 8;\n        initTrackSet(otherAnim, track, track->u6 - 1);\n    }\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

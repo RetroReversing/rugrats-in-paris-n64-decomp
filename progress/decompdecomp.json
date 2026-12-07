@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605472.9794319,
- "revision": 4952,
+ "saved_at": 1796605489.122827,
+ "revision": 4953,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15585,7 +15585,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "483212:2148667100": {
    "vram": 2148667100,
@@ -24774,7 +24775,7 @@
   "setSteerAnimation": {
    "vram": 2148676740,
    "matched_by": "manual-85bb2ab78ffa4efd",
-   "readable": false
+   "readable": true
   },
   "spawnDebrisAtFixedPos": {
    "vram": 2148676752,
