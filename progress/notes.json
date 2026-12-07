@@ -5092,7 +5092,7 @@
   "score_after": 3775
  },
  {
-  "function": "func_8000DBC8",
+  "function": "measureTextWidth",
   "text": "Profile probe: this saved C scores 1617 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (385 functions of this project were built with it), 1937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795978164.856928,
@@ -5556,7 +5556,7 @@
   "score_after": 643
  },
  {
-  "function": "func_8000DBC8",
+  "function": "measureTextWidth",
   "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (428 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795983091.967371,
@@ -7220,7 +7220,7 @@
   "score_after": 1430
  },
  {
-  "function": "func_8000DBC8",
+  "function": "measureTextWidth",
   "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795997473.761332,
@@ -8708,7 +8708,7 @@
   "score_after": 547
  },
  {
-  "function": "func_8000DBC8",
+  "function": "measureTextWidth",
   "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480429.037864,

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605639.5648699,
- "revision": 4959,
+ "saved_at": 1796605671.1316411,
+ "revision": 4961,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15563,7 +15563,7 @@
   },
   "59336:2147539912": {
    "vram": 2147539912,
-   "function": "func_8000DBC8",
+   "function": "measureTextWidth",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15763,8 +15763,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "566672:2148669680": {
    "vram": 2148669680,
@@ -18171,10 +18170,10 @@
    "matched_by": "manual-497d99bc7c774ec7",
    "readable": true
   },
-  "func_8000DBC8": {
+  "measureTextWidth": {
    "vram": 2147539912,
    "matched_by": "manual-c6764a6a3e054a6e",
-   "readable": false
+   "readable": true
   },
   "getAlignedTextX": {
    "vram": 2147540292,
@@ -25082,7 +25081,7 @@
   "getItemHeight": "local_source_1129576399085",
   "func_8000D940": "local_source_1129576399086",
   "resolveRuleWeight": "local_source_1129576399088",
-  "func_8000DBC8": "local_source_1129576399089",
+  "measureTextWidth": "local_source_1129576399089",
   "spawnTextSprites": "local_source_1129576399091",
   "setSpriteSlot": "local_source_1129576399092",
   "loadSpriteSet": "local_source_1129576399094",
@@ -27125,7 +27124,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DBC8",
+   "name": "measureTextWidth",
    "vram": 2147539912,
    "size": 380,
    "status": "open"
@@ -37132,6 +37131,12 @@
    "name": "resolveRuleWeight",
    "address": 2147539712,
    "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "measureTextWidth",
+   "address": 2147539912,
+   "size": 380,
    "kind": "func"
   },
   {

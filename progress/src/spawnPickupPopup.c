@@ -5,7 +5,7 @@ s32 spawnSpriteGroup();
 s32 rebuildCounterSprite();
 s8 *writeDecimalInt();
 f32 getItemHeight();
-f32 func_8000DBC8();
+f32 measureTextWidth();
 s32 applyToObjectsById();
 s32 hasSpriteWithId();
 s32 transformPointByMtx();
@@ -55,7 +55,7 @@ void spawnPickupPopup(s32 worldPos, u32 value) {
     strcpy(s, gPopupSuffix);
     x = x + 160.0f;
     y = 120.0f - y;
-    textWidth = func_8000DBC8(s, sz);
+    textWidth = measureTextWidth(s, sz);
     textHeight = getItemHeight(&popup, &heightOut);
     if (x < textWidth / 2.0f + 30.0f) {
         x = textWidth / 2.0f + 30.0f;
