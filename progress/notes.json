@@ -8996,14 +8996,6 @@
   "score_after": 12105
  },
  {
-  "function": "emitTexturedQuad",
-  "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480622.0406551,
-  "score_before": 10260,
-  "score_after": 7880
- },
- {
   "function": "func_80111FB0",
   "text": "Profile probe: this saved C scores 13062 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 14640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9960,15 +9952,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9e33fa3b0af9cb90a3db3d924168d1d20d96c9a1dfba58966c22138696285ba5"
  },
  {
-  "function": "emitTexturedQuad",
-  "text": "Large 1328-byte display-list builder; saved best 7215 unchanged. Local repairs (global wrap, param copy elim, signedness, decl order) gave no gain (\u22657215). Target keeps arg2 in s1 and arg0 in t0; candidate swaps these, suggesting arg1/arg2 roles differ (a1=arg1 in s-reg in candidate). Next step: rewrite from scratch with a Gfx cursor local (Gfx *p = *arg2) per branch, writing back *arg2 = p at the end, and typed structs for arg1 (u16 idx[4]; u8 rgb) and arg3 (f32-scale u8 at 0x14/0x15).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594370.898323,
-  "score_before": 8570,
-  "score_after": 7215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
- },
- {
   "function": "func_80013918",
   "text": "Local repairs: randomIndex returns value (temp_a1 = randomIndex(0xA)) -> 6959. Frame is 0x148 vs target 0x78: the sp[256] local is wrong (target frame is tiny); the sp+idx*2 +0x20 read is likely a real array (e.g. a global/stack u16[]). Gotty m2c draft; needs structured rewrite (per-player loop, button struct stride 0x24).",
   "by": "claude-sonnet-10",
@@ -10384,5 +10367,22 @@
   "created_at": 1796595988.569945,
   "score_before": 6350,
   "score_after": 6350
+ },
+ {
+  "function": "emitTexturedQuad",
+  "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480622.0406551,
+  "score_before": 10260,
+  "score_after": 7880
+ },
+ {
+  "function": "emitTexturedQuad",
+  "text": "Large 1328-byte display-list builder; saved best 7215 unchanged. Local repairs (global wrap, param copy elim, signedness, decl order) gave no gain (\u22657215). Target keeps arg2 in s1 and arg0 in t0; candidate swaps these, suggesting arg1/arg2 roles differ (a1=arg1 in s-reg in candidate). Next step: rewrite from scratch with a Gfx cursor local (Gfx *p = *arg2) per branch, writing back *arg2 = p at the end, and typed structs for arg1 (u16 idx[4]; u8 rgb) and arg3 (f32-scale u8 at 0x14/0x15).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594370.898323,
+  "score_before": 8570,
+  "score_after": 7215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
  }
 ]
