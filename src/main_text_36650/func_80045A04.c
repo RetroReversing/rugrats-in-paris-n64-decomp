@@ -20,7 +20,7 @@ typedef struct
 } IndexLink;
 extern SlotLinks D_800BEC20[];
 extern u8 gVoiceLookupTable[];
-extern u16 D_80117724;
+extern u16 gVoiceScanHead;
 extern IndexLink D_8011B928[];
 extern IndexLink D_8011B92A[];
 extern void unlinkVoiceFromGroup(void *);
@@ -53,7 +53,7 @@ void func_80045A04(Voice *voice, s32 groupId)
   }
   else
   {
-    firstGroup = D_80117724;
+    firstGroup = gVoiceScanHead;
     if (firstGroup != 0xFFFF)
     {
       newGroup = (u8) groupId;
@@ -87,14 +87,14 @@ insertKey = newGroup;
         D_8011B928[(u8) groupId].index = firstGroup;
         D_8011B92A[(u8) groupId].index = 0xFFFF;
         D_8011B92A[firstGroup].index = newGroup;
-        D_80117724 = newGroup;
+        gVoiceScanHead = newGroup;
       }
     }
     else
     {
       D_8011B928[(u8) groupId].index = 0xFFFF;
       D_8011B92A[(u8) groupId].index = 0xFFFF;
-      D_80117724 = (u8) groupId;
+      gVoiceScanHead = (u8) groupId;
     }
   }
   gVoiceLookupTable[(u8) groupId] = slot;

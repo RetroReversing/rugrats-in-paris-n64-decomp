@@ -12,41 +12,41 @@ typedef s32 M2C_UNK32;
 s32 boxVisibleWithDepth(void *, void *, s32, void *);
 void updateMirroredCoord(void *, void *);
 extern s32 gSkippedObjCount;
-extern s32 D_8011788C;
+extern s32 gCullCounter;
 
-void func_800215D4(s32 **arg0, s32 **arg1) {
-    s32 *temp_s1;
-    s32 **var_s2;
-    s32 temp_s0_2;
-    void *temp_s0;
+/* Walks the active object list, moving each object with no owner, a skip flag, or no visible box onto freeList; gSkippedObjCount receives the running cull total. */ void func_800215D4(s32 **activeList, s32 **freeList) {
+    s32 *obj;
+    s32 **cursor;
+    s32 visible;
+    void *owner;
 
-    var_s2 = arg0;
-    if (*var_s2 != NULL) {
+    cursor = activeList;
+    if (*cursor != NULL) {
         do {
-            temp_s1 = *var_s2;
-            temp_s0 = M2C_FIELD(temp_s1, void **, 0x58);
-            if ((temp_s0 == NULL) || (M2C_FIELD(temp_s1, s32 *, 4) & 1) || (M2C_FIELD(temp_s0, s32 *, 0) & 0x80000000)) {
-                M2C_FIELD(temp_s1, s32 *, 4) &= 0xFFFEFFFF;
-                *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);
-                M2C_FIELD(temp_s1, s32 **, 0) = *arg1;
-                *arg1 = temp_s1;
-                D_8011788C += 1;
+            obj = *cursor;
+            owner = M2C_FIELD(obj, void **, 0x58);
+            if ((owner == NULL) || (M2C_FIELD(obj, s32 *, 4) & 1) || (M2C_FIELD(owner, s32 *, 0) & 0x80000000)) {
+                M2C_FIELD(obj, s32 *, 4) &= 0xFFFEFFFF;
+                *cursor = M2C_FIELD(obj, s32 **, 0);
+                M2C_FIELD(obj, s32 **, 0) = *freeList;
+                *freeList = obj;
+                gCullCounter += 1;
                 continue;
             }
-            temp_s0_2 = boxVisibleWithDepth((s8 *)temp_s0 + 0x14, (s8 *)temp_s1 + 0x10, M2C_FIELD(temp_s0, s32 *, 0x2C) + 0x14, (s8 *)temp_s1 + 0x18);
-            updateMirroredCoord(temp_s1, temp_s0);
-            if (!(temp_s0_2 & 0xFF)) {
-                M2C_FIELD(temp_s1, s32 *, 4) &= 0xFFFEFFFF;
-                *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);
-                M2C_FIELD(temp_s1, s32 **, 0) = *arg1;
-                *arg1 = temp_s1;
-                D_8011788C += 1;
+            visible = boxVisibleWithDepth((s8 *)owner + 0x14, (s8 *)obj + 0x10, M2C_FIELD(owner, s32 *, 0x2C) + 0x14, (s8 *)obj + 0x18);
+            updateMirroredCoord(obj, owner);
+            if (!(visible & 0xFF)) {
+                M2C_FIELD(obj, s32 *, 4) &= 0xFFFEFFFF;
+                *cursor = M2C_FIELD(obj, s32 **, 0);
+                M2C_FIELD(obj, s32 **, 0) = *freeList;
+                *freeList = obj;
+                gCullCounter += 1;
                 continue;
             }
-            M2C_FIELD(temp_s1, s32 *, 4) |= 0x10000;
-            var_s2 = (s32 **)temp_s1;
-        } while (*var_s2 != NULL);
+            M2C_FIELD(obj, s32 *, 4) |= 0x10000;
+            cursor = (s32 **)obj;
+        } while (*cursor != NULL);
     }
-    gSkippedObjCount = D_8011788C;
+    gSkippedObjCount = gCullCounter;
 }
 

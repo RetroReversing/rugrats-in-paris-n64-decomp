@@ -26,7 +26,7 @@ typedef struct {
 } Cursor;
 
 f32 getItemHeight(Item *, f32 *);
-f32 func_8000D940(Menu *, u16, u16, u16, u16);
+f32 getStackedItemY(Menu *, u16, u16, u16, u16);
 f32 getAlignedTextX(Item *, f32 *);
 void refreshMenuItem(Menu *, u16);
 void freeObjectsById(u16);
@@ -45,7 +45,7 @@ void func_8000CF10(Menu *menu, u16 itemCount) {
     f32 itemHeight;
     Item *item = &menu->items[gMenuSelected];
     f32 x = getAlignedTextX(item, &itemWidth);
-    f32 y = func_8000D940(menu, 6, 6, gMenuSelected, itemCount);
+    f32 y = getStackedItemY(menu, 6, 6, gMenuSelected, itemCount);
     f32 h = (getItemHeight(item, &itemHeight) + 4.0f) / 40.0f;
     u32 i;
 

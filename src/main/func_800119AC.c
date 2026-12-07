@@ -21,25 +21,25 @@ typedef struct {
     s32 y;
 } SpriteDef;
 
-extern SpriteDef D_8005CB58[3];
+extern SpriteDef gRecordTextSprites[3];
 extern void setSpriteTintMauve(void *);
 
-void func_800119AC(s32 arg0, u32 *arg1, s32 arg2) {
-    s32 digits = 1;
-    s32 val;
+/* Writes a record entry's name, icon letter and score into the three record text sprites at posY, then spawns and tints them. */ void func_800119AC(s32 owner, u32 *record, s32 posY) {
+    s32 digitCount = 1;
+    s32 remaining;
 
-    decodeTextChars((u8 *)arg1 + 0xE, 0x10, (u8 *)D_8005CB58[0].buf);
-    decodeTextChars((u8 *)arg1 + 0xA, 1, (u8 *)D_8005CB58[1].buf);
-    val = (u32)*arg1 >> 8;
-    while (val >= 10) {
-        val /= 10;
-        digits++;
+    decodeTextChars((u8 *)record + 0xE, 0x10, (u8 *)gRecordTextSprites[0].buf);
+    decodeTextChars((u8 *)record + 0xA, 1, (u8 *)gRecordTextSprites[1].buf);
+    remaining = (u32)*record >> 8;
+    while (remaining >= 10) {
+        remaining /= 10;
+        digitCount++;
     }
-    writeDecimalInt(D_8005CB58[2].buf, (u32)*arg1 >> 8, digits);
-    D_8005CB58[0].y = arg2;
-    D_8005CB58[1].y = arg2;
-    D_8005CB58[2].y = arg2;
-    spawnSpriteList((s32 *)D_8005CB58, (arg0 + 0x104) & 0xFFFF);
-    applyToObjectsById((arg0 + 0x104) & 0xFFFF, setSpriteTintMauve);
+    writeDecimalInt(gRecordTextSprites[2].buf, (u32)*record >> 8, digitCount);
+    gRecordTextSprites[0].y = posY;
+    gRecordTextSprites[1].y = posY;
+    gRecordTextSprites[2].y = posY;
+    spawnSpriteList((s32 *)gRecordTextSprites, (owner + 0x104) & 0xFFFF);
+    applyToObjectsById((owner + 0x104) & 0xFFFF, setSpriteTintMauve);
 }
 

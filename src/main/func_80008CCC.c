@@ -1,117 +1,116 @@
 #include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 typedef struct { s32 id; f32 x; f32 y; f32 w; f32 h; } Rec;
-typedef struct { s32 a, b, c, d, e; } Pop;
-extern Pop D_80063C40;
+typedef struct { s32 text; s32 size; s32 x; s32 y; s32 extra; } PopupArgs;
+extern PopupArgs gPopupTemplate;
 s32 spawnSpriteGroup();
 s32 rebuildCounterSprite();
 s8 *writeDecimalInt();
 f32 getItemHeight();
-f32 func_8000DBC8();
+f32 measureTextWidth();
 s32 applyToObjectsById();
 s32 hasSpriteWithId();
 s32 transformPointByMtx();
 f32 getFrustumNear();
 s32 strcpy();
-extern s32 D_8005882C;
+extern s32 gPopupSuffix;
 extern s32 gViewMatrix;
-extern s32 D_800BCB80;
-extern u16 D_800BCB82;
-extern s32 D_800BEB50;
-extern s32 D_800BEB54;
-extern s32 D_800BEB58;
-extern s32 D_800BEB5C;
-extern s32 D_80117828;
-extern Rec D_8011FB8C[];
-extern Rec D_8011FBA0[];
+extern s32 gPopupSpriteId;
+extern u16 gPopupDelayId;
+extern s32 gPopupCountDefault;
+extern s32 gPopupCountSpecial;
+extern s32 gPopupCountGreen;
+extern s32 gPopupCountTeal;
+extern s32 gPickupScore;
+extern Rec gPopupRectsBefore[];
+extern Rec gPopupRects[];
 extern s32 delaySpriteLayer;
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 extern s32 setSpriteTintSpecial;
 extern s32 setSpriteTintTeal;
 
-void func_80008CCC(s32 arg0, u32 arg1) {
-    Pop sp10;
-    f32 sp28[3];
-    s32 sp38;
+// Spawns the "+value" text popup for a pickup at worldPos. Popups are clamped on screen and pushed
+// up or down until they no longer overlap a live popup, and the tint depends on the pickup value.
+void func_80008CCC(s32 worldPos, u32 value) {
+    PopupArgs popup;
+    f32 viewPos[3];
+    s32 heightOut;
     Rec *rec;
     s32 i;
     s32 *p;
-    f32 sx, sy, sw, sh;
+    f32 textWidth, textHeight;
     f32 x, y;
     s8 *s;
-    f32 *q, t2, t1, t0, ry;
-
     s32 sz;
-    sp10 = D_80063C40;
+    popup = gPopupTemplate;
     sz = 0x12;
-    D_80117828 += arg1;
+    gPickupScore += value;
     rebuildCounterSprite();
-    transformPointByMtx(gViewMatrix, arg0, sp28);
-    sw = getFrustumNear() / sp28[2];
-    x = sp28[0] * sw;
-    y = sp28[1] * sw;
-    s = writeDecimalInt(sp10.a, arg1, 1);
+    transformPointByMtx(gViewMatrix, worldPos, viewPos);
+    textWidth = getFrustumNear() / viewPos[2];
+    x = viewPos[0] * textWidth;
+    y = viewPos[1] * textWidth;
+    s = writeDecimalInt(popup.text, value, 1);
     *s = 0x20;
     s++;
-    strcpy(s, D_8005882C);
+    strcpy(s, gPopupSuffix);
     x = x + 160.0f;
     y = 120.0f - y;
-    sw = func_8000DBC8(s, sz);
-    sh = getItemHeight(&sp10, &sp38);
-    if (x < sw / 2.0f + 30.0f) {
-        x = sw / 2.0f + 30.0f;
+    textWidth = measureTextWidth(s, sz);
+    textHeight = getItemHeight(&popup, &heightOut);
+    if (x < textWidth / 2.0f + 30.0f) {
+        x = textWidth / 2.0f + 30.0f;
     }
-    if (290.0f - sw / 2.0f < x) {
-        x = 290.0f - sw / 2.0f;
+    if (290.0f - textWidth / 2.0f < x) {
+        x = 290.0f - textWidth / 2.0f;
     }
-    sp10.c = (s32)x;
-    sp10.d = (s32)y;
-    sp10.b = sz;
-    D_800BCB80 += 2;
-    for (rec = D_8011FBA0, i = 0; i < 10; rec++, i++) {
-        if ((hasSpriteWithId((u16)rec->id) & 0xFF) && !((x - sw / 2.0f) > (rec->x + rec->w / 2.0f)) && !((x + sw / 2.0f) < (rec->x - rec->w / 2.0f))) {
-            if (!((rec->y + sh) < y)) {
-                if (!((y + sh) < rec->y)) {
-                    y = (rec->y - sh) - 1.0f;
-                    rec = D_8011FB8C;
+    popup.x = (s32)x;
+    popup.y = (s32)y;
+    popup.size = sz;
+    gPopupSpriteId += 2;
+    for (rec = gPopupRects, i = 0; i < 10; rec++, i++) {
+        if ((hasSpriteWithId((u16)rec->id) & 0xFF) && !((x - textWidth / 2.0f) > (rec->x + rec->w / 2.0f)) && !((x + textWidth / 2.0f) < (rec->x - rec->w / 2.0f))) {
+            if (!((rec->y + textHeight) < y)) {
+                if (!((y + textHeight) < rec->y)) {
+                    y = (rec->y - textHeight) - 1.0f;
+                    rec = gPopupRectsBefore;
                     i = -1;
-                    sp10.d = (s32)y;
+                    popup.y = (s32)y;
                 }
             }
         }
     }
-    switch (arg1) {
+    switch (value) {
     case 0x19:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintTeal);
-        p = &D_800BEB5C;
+        spawnSpriteGroup(&popup, gPopupSpriteId, &setSpriteTintTeal);
+        p = &gPopupCountTeal;
         break;
     case 0x32:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintSpecial);
-        p = &D_800BEB58;
+        spawnSpriteGroup(&popup, gPopupSpriteId, &setSpriteTintSpecial);
+        p = &gPopupCountSpecial;
         break;
     case 0x4b:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintGreen);
-        p = &D_800BEB54;
+        spawnSpriteGroup(&popup, gPopupSpriteId, &setSpriteTintGreen);
+        p = &gPopupCountGreen;
         break;
     default:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintDefault);
-        p = &D_800BEB50;
+        spawnSpriteGroup(&popup, gPopupSpriteId, &setSpriteTintDefault);
+        p = &gPopupCountDefault;
         break;
     }
     { s32 v; v = *p + 1; do { } while (0); *p = v; }
-    applyToObjectsById(D_800BCB82, &delaySpriteLayer);
-    applyToObjectsById((D_800BCB80 + 1) & 0xFFFF, &delaySpriteLayer);
-    rec = D_8011FBA0;
+    applyToObjectsById(gPopupDelayId, &delaySpriteLayer);
+    applyToObjectsById((gPopupSpriteId + 1) & 0xFFFF, &delaySpriteLayer);
+    rec = gPopupRects;
     for (i = 0; i < 10; rec++, i++) {
         if (!(hasSpriteWithId((u16)rec->id) & 0xFF)) {
-            rec->w = sw;
-            rec->h = sh;
+            rec->w = textWidth;
+            rec->h = textHeight;
             rec->x = x;
             rec->y = y;
-            rec->id = D_800BCB80;
+            rec->id = gPopupSpriteId;
             return;
         }
     }
 }
-

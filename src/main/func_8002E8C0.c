@@ -11,111 +11,112 @@ typedef struct { char pad0[0x10]; s32 tileHi; s32 tileLo; } TileTable;
 typedef struct { s32 w0; s32 w1; } TileSlot;
 typedef struct { char pad0[0x14]; u8 sx; u8 sy; } Scale;
 
-void func_8002E8C0(DrawObj *obj, QuadFlat *quadIn, void **gfxPtr, Scale *scale) {
+// Appends the display-list commands that draw one quad: vertex loads, UV coords scaled
+// by the texture scale, and two triangles. Large objects take the vertex-count path instead.
+void func_8002E8C0(DrawObj *drawObj, QuadFlat *quadIn, void **dlPtr, Scale *uvScale) {
     QuadFlat *quad = quadIn;
-    s32 color;
+    s32 vtxColor;
     u32 i;
-    f32 u, v;
-    s32 vi;
-    Gfx *p, *q1, *q2, *q3, *q4, *q5, *q6, *q7, *q8, *q9, *q10, *q11, *q12;
-    TileSlot *slot;
-    s32 hi, lo;
+    f32 uCoord, vCoord;
+    s32 vInt;
+    Gfx *cmd, *cmdV0, *cmdV1, *cmdV2, *cmdV3, *cmdUv, *cmdTri0, *cmdShade0, *cmdShade1, *cmdShade2, *cmdShade3, *cmdUvAlt, *cmdEnd;
+    TileSlot *renderSlot;
+    s32 tileHi, tileLo;
 
-    if (obj->vtxCount < 0x21U) {
-        color = quad->rgb[0] << 0x18;
-        color |= quad->rgb[1] << 0x10;
-        color |= quad->rgb[2] << 8;
+    if (drawObj->vtxCount < 0x21U) {
+        vtxColor = quad->rgb[0] << 0x18;
+        vtxColor |= quad->rgb[1] << 0x10;
+        vtxColor |= quad->rgb[2] << 8;
         if (quad->flags & 0x02000000) {
-            obj->flags |= 0x02000000;
-            hi = ((TileTable *) gRenderModeTable)->tileHi;
-            lo = ((TileTable *) gRenderModeTable)->tileLo;
-            color |= 0x7F;
-            gfxSetRenderMode(gfxPtr, hi, lo);
+            drawObj->flags |= 0x02000000;
+            tileHi = ((TileTable *) gRenderModeTable)->tileHi;
+            tileLo = ((TileTable *) gRenderModeTable)->tileLo;
+            vtxColor |= 0x7F;
+            gfxSetRenderMode(dlPtr, tileHi, tileLo);
         } else {
-            slot = (TileSlot *) ((gRenderModeIndex * 8) + (s32) gRenderModeTable);
-            hi = slot->w0;
-            lo = slot->w1;
-            gfxSetRenderMode(gfxPtr, hi, lo);
-            color |= 0xFF;
+            renderSlot = (TileSlot *) ((gRenderModeIndex * 8) + (s32) gRenderModeTable);
+            tileHi = renderSlot->w0;
+            tileLo = renderSlot->w1;
+            gfxSetRenderMode(dlPtr, tileHi, tileLo);
+            vtxColor |= 0xFF;
         }
-        q1 = *gfxPtr; *gfxPtr = q1 + 1;
-        q1->w0 = ((quad->idx[0] * 2) & 0xFFFF) | 0x02100000;
-        q1->w1 = color;
-        q2 = *gfxPtr; *gfxPtr = q2 + 1;
-        q2->w0 = ((quad->idx[1] * 2) & 0xFFFF) | 0x02100000;
-        q2->w1 = color;
-        q3 = *gfxPtr; *gfxPtr = q3 + 1;
-        q3->w0 = ((quad->idx[2] * 2) & 0xFFFF) | 0x02100000;
-        q3->w1 = color;
-        q4 = *gfxPtr; *gfxPtr = q4 + 1;
-        q4->w0 = ((quad->idx[3] * 2) & 0xFFFF) | 0x02100000;
-        q4->w1 = color;
+        cmdV0 = *dlPtr; *dlPtr = cmdV0 + 1;
+        cmdV0->w0 = ((quad->idx[0] * 2) & 0xFFFF) | 0x02100000;
+        cmdV0->w1 = vtxColor;
+        cmdV1 = *dlPtr; *dlPtr = cmdV1 + 1;
+        cmdV1->w0 = ((quad->idx[1] * 2) & 0xFFFF) | 0x02100000;
+        cmdV1->w1 = vtxColor;
+        cmdV2 = *dlPtr; *dlPtr = cmdV2 + 1;
+        cmdV2->w0 = ((quad->idx[2] * 2) & 0xFFFF) | 0x02100000;
+        cmdV2->w1 = vtxColor;
+        cmdV3 = *dlPtr; *dlPtr = cmdV3 + 1;
+        cmdV3->w0 = ((quad->idx[3] * 2) & 0xFFFF) | 0x02100000;
+        cmdV3->w1 = vtxColor;
         for (i = 0; i < 4U; i++) {
-            u = (f32) quad->uv[i][0];
-            u = u / 255.0f;
-            v = (f32) quad->uv[i][1];
-            v = v / 255.0f;
-            u = u * (f32) scale->sx;
-            v = v * (f32) scale->sy;
-            u = u - 0.5f;
-            u = u * 32.0f;
-            v = v - 0.5f;
-            v = v * 32.0f;
-            q5 = *gfxPtr; *gfxPtr = q5 + 1;
-            q5->w0 = ((quad->idx[i] * 2) & 0xFFFF) | 0x02140000;
-            { s32 ui; ui = (s32) u; ui <<= 0x10; vi = (s32) v; ui |= vi & 0xFFFF; q5->w1 = ui; }
+            uCoord = (f32) quad->uv[i][0];
+            uCoord = uCoord / 255.0f;
+            vCoord = (f32) quad->uv[i][1];
+            vCoord = vCoord / 255.0f;
+            uCoord = uCoord * (f32) uvScale->sx;
+            vCoord = vCoord * (f32) uvScale->sy;
+            uCoord = uCoord - 0.5f;
+            uCoord = uCoord * 32.0f;
+            vCoord = vCoord - 0.5f;
+            vCoord = vCoord * 32.0f;
+            cmdUv = *dlPtr; *dlPtr = cmdUv + 1;
+            cmdUv->w0 = ((quad->idx[i] * 2) & 0xFFFF) | 0x02140000;
+            { s32 uInt; uInt = (s32) uCoord; uInt <<= 0x10; vInt = (s32) vCoord; uInt |= vInt & 0xFFFF; cmdUv->w1 = uInt; }
         }
-        q6 = *gfxPtr; *gfxPtr = q6 + 1;
-        q6->w0 = (((quad->idx[0] * 2) & 0xFF) << 0x10) | ((quad->idx[1] << 9) & 0xFE00) | ((quad->idx[2] * 2) & 0xFF) | 0x06000000;
-        q6->w1 = (((quad->idx[0] * 2) & 0xFF) << 0x10) | ((quad->idx[2] << 9) & 0xFE00) | ((quad->idx[3] * 2) & 0xFF);
+        cmdTri0 = *dlPtr; *dlPtr = cmdTri0 + 1;
+        cmdTri0->w0 = (((quad->idx[0] * 2) & 0xFF) << 0x10) | ((quad->idx[1] << 9) & 0xFE00) | ((quad->idx[2] * 2) & 0xFF) | 0x06000000;
+        cmdTri0->w1 = (((quad->idx[0] * 2) & 0xFF) << 0x10) | ((quad->idx[2] << 9) & 0xFE00) | ((quad->idx[3] * 2) & 0xFF);
         return;
     }
     i = 0;
     do {
-        u32 nx; u16 idx;
-        p = *gfxPtr;
-        nx = i + 1;
-        *gfxPtr = p + 1;
-        p->w0 = ((nx & 0x7F) * 2) | 0x01001000;
-        idx = quad->idx[i];
-        i = nx;
-        p->w1 = (idx * 0x10) + 0x03000000;
+        u32 nextI; u16 vtxIdx;
+        cmd = *dlPtr;
+        nextI = i + 1;
+        *dlPtr = cmd + 1;
+        cmd->w0 = ((nextI & 0x7F) * 2) | 0x01001000;
+        vtxIdx = quad->idx[i];
+        i = nextI;
+        cmd->w1 = (vtxIdx * 0x10) + 0x03000000;
     } while (i < 4U);
-    color = quad->rgb[0] << 0x18;
-    color |= quad->rgb[1] << 0x10;
-    color |= quad->rgb[2] << 8;
+    vtxColor = quad->rgb[0] << 0x18;
+    vtxColor |= quad->rgb[1] << 0x10;
+    vtxColor |= quad->rgb[2] << 8;
     if (quad->flags & 0x02000000) {
-        obj->flags |= 0x02000000;
-        hi = ((TileTable *) gRenderModeTable)->tileHi;
-        lo = ((TileTable *) gRenderModeTable)->tileLo;
-        color |= 0x7F;
-        gfxSetRenderMode(gfxPtr, hi, lo);
+        drawObj->flags |= 0x02000000;
+        tileHi = ((TileTable *) gRenderModeTable)->tileHi;
+        tileLo = ((TileTable *) gRenderModeTable)->tileLo;
+        vtxColor |= 0x7F;
+        gfxSetRenderMode(dlPtr, tileHi, tileLo);
     } else {
-        slot = (TileSlot *) ((gRenderModeIndex * 8) + (s32) gRenderModeTable);
-        hi = slot->w0;
-        lo = slot->w1;
-        gfxSetRenderMode(gfxPtr, hi, lo);
-        color |= 0xFF;
+        renderSlot = (TileSlot *) ((gRenderModeIndex * 8) + (s32) gRenderModeTable);
+        tileHi = renderSlot->w0;
+        tileLo = renderSlot->w1;
+        gfxSetRenderMode(dlPtr, tileHi, tileLo);
+        vtxColor |= 0xFF;
     }
-    q7 = *gfxPtr; *gfxPtr = q7 + 1; q7->w0 = 0x02100000; q7->w1 = color;
-    q8 = *gfxPtr; *gfxPtr = q8 + 1; q8->w0 = 0x02100002; q8->w1 = color;
-    q9 = *gfxPtr; *gfxPtr = q9 + 1; q9->w0 = 0x02100004; q9->w1 = color;
-    q10 = *gfxPtr; *gfxPtr = q10 + 1; q10->w0 = 0x02100006; q10->w1 = color;
+    cmdShade0 = *dlPtr; *dlPtr = cmdShade0 + 1; cmdShade0->w0 = 0x02100000; cmdShade0->w1 = vtxColor;
+    cmdShade1 = *dlPtr; *dlPtr = cmdShade1 + 1; cmdShade1->w0 = 0x02100002; cmdShade1->w1 = vtxColor;
+    cmdShade2 = *dlPtr; *dlPtr = cmdShade2 + 1; cmdShade2->w0 = 0x02100004; cmdShade2->w1 = vtxColor;
+    cmdShade3 = *dlPtr; *dlPtr = cmdShade3 + 1; cmdShade3->w0 = 0x02100006; cmdShade3->w1 = vtxColor;
     for (i = 0; i < 4U; i++) {
-        u = (f32) quad->uv[i][0];
-            u = u / 255.0f;
-            v = (f32) quad->uv[i][1];
-            v = v / 255.0f;
-            u = u * (f32) scale->sx;
-            v = v * (f32) scale->sy;
-            u = u - 0.5f; u = u * 32.0f;
-            v = v - 0.5f; v = v * 32.0f;
-        q11 = *gfxPtr; *gfxPtr = q11 + 1;
-        q11->w0 = ((i * 2) & 0xFFFF) | 0x02140000;
-        { s32 ui; ui = (s32) u; ui <<= 0x10; vi = (s32) v; ui |= vi & 0xFFFF; q11->w1 = ui; }
+        uCoord = (f32) quad->uv[i][0];
+            uCoord = uCoord / 255.0f;
+            vCoord = (f32) quad->uv[i][1];
+            vCoord = vCoord / 255.0f;
+            uCoord = uCoord * (f32) uvScale->sx;
+            vCoord = vCoord * (f32) uvScale->sy;
+            uCoord = uCoord - 0.5f; uCoord = uCoord * 32.0f;
+            vCoord = vCoord - 0.5f; vCoord = vCoord * 32.0f;
+        cmdUvAlt = *dlPtr; *dlPtr = cmdUvAlt + 1;
+        cmdUvAlt->w0 = ((i * 2) & 0xFFFF) | 0x02140000;
+        { s32 uInt; uInt = (s32) uCoord; uInt <<= 0x10; vInt = (s32) vCoord; uInt |= vInt & 0xFFFF; cmdUvAlt->w1 = uInt; }
     }
-    q12 = *gfxPtr; *gfxPtr = q12 + 1;
-    q12->w0 = 0x06000204;
-    q12->w1 = 0x406;
+    cmdEnd = *dlPtr; *dlPtr = cmdEnd + 1;
+    cmdEnd->w0 = 0x06000204;
+    cmdEnd->w1 = 0x406;
 }
-

@@ -30,7 +30,7 @@ void setSpriteDrawCommand(void);
 void setSpriteDrawCommandPlayer2(void);
 void setSpriteDrawCommandPlayer3(void);
 void setSpriteDrawCommandPlayer4(void);
-void func_80013918(void);
+void updatePlayerMenuSelection(void);
 
 extern Item D_8005C0C0[];
 extern char D_8005C1C0[];
@@ -115,6 +115,6 @@ void func_80013E60(void) {
         }
         gMenuSelected = 0;
         gMenuItemIndex = 0;
-        gMenuNextHandler = func_80013918;
+        gMenuNextHandler = updatePlayerMenuSelection;
     }
 }

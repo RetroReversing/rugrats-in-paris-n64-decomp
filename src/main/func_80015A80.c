@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 void setSpriteLayer(void *, s16); /* matched callee */
 void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
 f32 getItemHeight(s32, M2C_UNK *);                  /* extern */
-f32 func_8000D940(s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+f32 getStackedItemY(s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK getAlignedTextX(s32, f32 *);                  /* extern */
 M2C_UNK freeSprite(void *);                      /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
@@ -61,7 +61,7 @@ int abs(int);
     entryOffset = (entryCount * 0x18) + 0x18;
     entryPtr = entryBase + entryOffset;
     getAlignedTextX(entryPtr, &size);
-    startX = func_8000D940(entryBase, 6, 6, entryCount & 0xFFFF, cellW & 0xFFFF);
+    startX = getStackedItemY(entryBase, 6, 6, entryCount & 0xFFFF, cellW & 0xFFFF);
     extent = getItemHeight(entryPtr, &sp1C);
     banner = spawnSpritePos(0xFF7, 0x1E000126, 0.0f, 0.0f, 0x405);
     if (dirIndex < 0) {

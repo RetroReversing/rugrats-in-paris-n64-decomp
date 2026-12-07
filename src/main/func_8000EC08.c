@@ -23,7 +23,7 @@ void popMenuToNode(s32); /* matched callee */
 s32 isMemCardPlugged(void); /* matched callee */
 M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
 M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800119AC(s32, void *, M2C_UNK);        /* extern */
+M2C_UNK showRecordEntryText(s32, void *, M2C_UNK);        /* extern */
 s32 memCardDeleteResultToMsg(void *);                          /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern M2C_UNK gMemCardMenu;
@@ -44,7 +44,7 @@ extern M2C_UNK setSpriteTintBlue;
 
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
         spawnSpriteList(&gMenuPanelSpriteDefs, 0x180);
-        func_800119AC(gMenuItemIndex, (gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords, 0x32);
+        showRecordEntryText(gMenuItemIndex, (gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords, 0x32);
         applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintBlue);
         if (memCardDeleteResultToMsg((gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords) == 0)
         {

@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void markActiveMenuDirty(void);
 void pushMenuState(void *);
-void func_8001290C(void);
+void spawnPlayerCountTitle(void);
 void adjustMenuItemValue(void);
 extern s32 D_8005D144;
 extern s32 gControllers;
@@ -40,7 +40,7 @@ extern s8 gSfxVariant;
         }
     } else {
         adjustMenuItemValue();
-        func_8001290C();
+        spawnPlayerCountTitle();
     }
 }
 

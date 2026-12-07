@@ -2,37 +2,37 @@
 #line 1 "func.c"
 f32 getItemHeight(void *, f32 *);
 
-f32 func_8000D940(s32 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
-    f32 sp10;
-    f32 temp_fs2;
-    f32 var_fs0;
-    f32 var_fs1;
-    u32 var_s0;
-    void *temp_a0;
-    void *temp_v1;
-    s32 flags;
+/* Returns the y position of item selected in a column of count items, centred on the first item's y; only items with flag 0x20 take up height. */ f32 func_8000D940(s32 items, u16 first, u16 stride, u16 selected, u16 count) {
+    f32 gap;
+    f32 firstY;
+    f32 stackHeight;
+    f32 selectedOffset;
+    u32 i;
+    void *row;
+    void *item;
+    s32 itemFlags;
 
-    temp_v1 = (void *)(((arg1 + (arg3 * arg2)) * 4) + arg0);
-    flags = *(s32 *)((s8 *)temp_v1 + 4);
+    item = (void *)(((first + (selected * stride)) * 4) + items);
+    itemFlags = *(s32 *)((s8 *)item + 4);
     do {
-        var_fs1 = 0.0f;
-        var_fs0 = 0.0f;
+        selectedOffset = 0.0f;
+        stackHeight = 0.0f;
     } while (0);
-    if (!(flags & 0x20)) {
-        return (f32) *(s32 *)((s8 *)temp_v1 + 0xC);
+    if (!(itemFlags & 0x20)) {
+        return (f32) *(s32 *)((s8 *)item + 0xC);
     }
-    temp_fs2 = (f32) *(s32 *)((s8 *)((arg1 * 4) + arg0) + 0xC);
-    for (var_s0 = 0; var_s0 < arg4; var_s0++) {
-        if (var_s0 == arg3) {
-            var_fs1 = var_fs0;
+    firstY = (f32) *(s32 *)((s8 *)((first * 4) + items) + 0xC);
+    for (i = 0; i < count; i++) {
+        if (i == selected) {
+            selectedOffset = stackHeight;
         }
-        temp_a0 = (void *)(((arg1 * 4) + arg0) + ((var_s0 * arg2) * 4));
-        if (*(s32 *)((s8 *)temp_a0 + 4) & 0x20) {
-            var_fs0 += getItemHeight(temp_a0, &sp10);
-            var_fs0 += sp10;
+        row = (void *)(((first * 4) + items) + ((i * stride) * 4));
+        if (*(s32 *)((s8 *)row + 4) & 0x20) {
+            stackHeight += getItemHeight(row, &gap);
+            stackHeight += gap;
         }
     }
-    var_fs0 -= sp10;
-    return (temp_fs2 - (var_fs0 / 2.0f)) + var_fs1;
+    stackHeight -= gap;
+    return (firstY - (stackHeight / 2.0f)) + selectedOffset;
 }
 

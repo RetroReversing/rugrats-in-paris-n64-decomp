@@ -25,9 +25,9 @@ s32 clearAudioVoices();
 s32 resetAudioListHeads();
 s32 resetAudioResourceTables();
 extern s8 gAudioReady;
-extern s8 D_800BC990;
-extern s8 D_800BCB7C;
-extern s8 D_8011F626;
+extern s8 gTransientVoiceLimit;
+extern s8 gKeptVoiceLimit;
+extern s8 gVoiceAllocDisabled;
 extern u8 gVoiceCount;
 
 /* Sets up the audio driver with at most 32 voices; if the hardware init succeeds it finishes the audio state setup and marks audio ready. Returns the hardware init result. */ s32 func_80042710(s32 workArea, u8 voiceRequest, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
@@ -40,15 +40,15 @@ extern u8 gVoiceCount;
     } else {
         gVoiceCount = 0x20;
     }
-    D_800BCB7C = arg3;
-    D_800BC990 = arg2;
+    gKeptVoiceLimit = arg3;
+    gTransientVoiceLimit = arg2;
     initResult = initAudioHardware(&workArea, gVoiceCount, arg4, arg5);
     if (initResult == 0) {
         __repair_arg0 = workArea;
         resetSceneGroupCount();
         resetAudioResourceTables();
         audioInitNodePool();
-        D_8011F626 = 0;
+        gVoiceAllocDisabled = 0;
         audioInitState(__repair_arg0);
         clearAudioVoices();
         resetAudioListHeads();

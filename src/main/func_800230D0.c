@@ -9,30 +9,30 @@ typedef struct {
 
 void debugPrintf(char *, ...);
 f64 sqrt(f64);
-extern char D_800662F0[];
-extern f64 D_80066308;
-extern f64 D_80066310;
+extern char gNormalizeFailedMsg[];
+extern f64 gQuatEpsilon;
+extern f64 gQuatEpsilonNeg;
 
-s32 func_800230D0(Quat *quat) {
+/* Scales a quaternion to unit length in place; returns 0 without changing it if its length is near zero. */ s32 func_800230D0(Quat *quat) {
     f32 x, z, w, y;
-    f32 ww;
-    f32 len;
+    f32 wSquared;
+    f32 length;
 
     w = quat->w;
     y = quat->y;
     z = quat->z;
     x = quat->x;
-    ww = w * w;
-    len = (y * y + z * z) + (ww + x * x);
-    len = sqrt(len);
-    if (len < D_80066308 && len > D_80066310) {
-        debugPrintf(D_800662F0);
+    wSquared = w * w;
+    length = (y * y + z * z) + (wSquared + x * x);
+    length = sqrt(length);
+    if (length < gQuatEpsilon && length > gQuatEpsilonNeg) {
+        debugPrintf(gNormalizeFailedMsg);
         return 0;
     }
-    quat->w = w / len;
-    quat->x = x / len;
-    quat->y = y / len;
-    quat->z = z / len;
+    quat->w = w / length;
+    quat->x = x / length;
+    quat->y = y / length;
+    quat->z = z / length;
     return 1;
 }
 

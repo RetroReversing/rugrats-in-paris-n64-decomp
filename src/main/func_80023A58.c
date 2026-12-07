@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 typedef struct Quat { f32 x, y, z, w; } Quat;
-extern u8 func_800230D0(Quat *);
+extern u8 normalizeQuat(Quat *);
 
 /* Linearly interpolates between two quaternions, flipping the target's sign when the dot product is negative so the blend takes the short path; writes the result to out */ void func_80023A58(Quat *from, Quat *to, f32 t, Quat *out) {
     Quat toAdjusted;
-    u8 fromValid = func_800230D0(from);
-    u8 toValid = func_800230D0(to);
+    u8 fromValid = normalizeQuat(from);
+    u8 toValid = normalizeQuat(to);
     if (!fromValid | !toValid) {
         return;
     }

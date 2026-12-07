@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
 M2C_UNK refreshReadyPanels();                            /* extern */
-M2C_UNK func_8001290C(void);                         /* extern */
+M2C_UNK spawnPlayerCountTitle(void);                         /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern void *gActiveMenu;
 extern u8 gNumPlayers;
@@ -27,13 +27,13 @@ extern M2C_UNK resetSpriteState;
 extern M2C_UNK setSpriteDimmed;
 extern M2C_UNK clearSpriteDimmed;
 
-void func_80012AEC(void) {
-    M2C_UNK *var_a1;
-    s32 temp_a0;
-    s32 var_a0_2;
-    u16 var_s0;
-    u16 var_s0_2;
-    s32 var_s0_3;
+/* Keeps the menu's sprites in step with the active menu: spawns them the first time, refreshes the ready panels when flagged, and dims every player slot except the last one. */ void func_80012AEC(void) {
+    M2C_UNK *dimCallback;
+    s32 slotId;
+    s32 spriteId;
+    u16 slot;
+    u16 panelId;
+    s32 playerIdx;
 
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
         spawnSpritePos(0xFE02, 0x1D00002E, 31.0f, 29.0f, 0);
@@ -42,36 +42,36 @@ void func_80012AEC(void) {
         spawnSpritePos(0xFE0D, 0x1D000031, 214.0f, 41.0f, 0);
         spawnSpritePos(0xFE0E, 0x1D000032, 256.0f, 42.0f, 0);
         applyToObjectsById(0xFE02, &resetSpriteState);
-        for (var_s0 = 0; var_s0 < 4; var_s0++) {
-            applyToObjectsById((u16)(var_s0 + 0xFE0B), &resetSpriteState);
+        for (slot = 0; slot < 4; slot++) {
+            applyToObjectsById((u16)(slot + 0xFE0B), &resetSpriteState);
         }
-        func_8001290C();
+        spawnPlayerCountTitle();
         {
-            s32 end;
-            var_s0_2 = 0xFE15;
-            end = 0xFE1F;
-            while ((s32)var_s0_2 < end) {
-                applyToObjectsById(var_s0_2, &resetSpriteState);
-                var_s0_2++;
+            s32 panelEnd;
+            panelId = 0xFE15;
+            panelEnd = 0xFE1F;
+            while ((s32)panelId < panelEnd) {
+                applyToObjectsById(panelId, &resetSpriteState);
+                panelId++;
             }
         }
         applyToObjectsById(0xFE1F, &resetSpriteState);
     }
-    var_s0_3 = 0;
+    playerIdx = 0;
     if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {
         refreshReadyPanels();
     }
     do {
-        temp_a0 = var_s0_3 + 0xFE0B;
-        if ((var_s0_3 & 0xFFFF) == (gNumPlayers - 1)) {
-            var_a1 = &clearSpriteDimmed;
-            var_a0_2 = temp_a0 & 0xFFFF;
+        slotId = playerIdx + 0xFE0B;
+        if ((playerIdx & 0xFFFF) == (gNumPlayers - 1)) {
+            dimCallback = &clearSpriteDimmed;
+            spriteId = slotId & 0xFFFF;
         } else {
-            var_a0_2 = temp_a0 & 0xFFFF;
-            var_a1 = &setSpriteDimmed;
+            spriteId = slotId & 0xFFFF;
+            dimCallback = &setSpriteDimmed;
         }
-        var_s0_3 += 1;
-        applyToObjectsById(var_a0_2, var_a1);
-    } while ((u32) (var_s0_3 & 0xFFFF) < 4U);
+        playerIdx += 1;
+        applyToObjectsById(spriteId, dimCallback);
+    } while ((u32) (playerIdx & 0xFFFF) < 4U);
 }
 

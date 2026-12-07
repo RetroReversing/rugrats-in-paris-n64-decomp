@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000DBC8(s32, s32);                        /* extern */
+f32 measureTextWidth(s32, s32);                        /* extern */
 
 /* Returns the x position for a text item, from its anchor x and alignment flags: 0x10 centers the text on the anchor and 0x40 right-aligns it. Stores the measured text width in widthOut. */ f32 func_8000DD44(void *item, f32 *widthOut) {
     f32 width;
@@ -27,7 +27,7 @@ f32 func_8000DBC8(s32, s32);                        /* extern */
     s32 flags;
 
     flags = M2C_FIELD(item, s32 *, 4);
-    width = func_8000DBC8(M2C_FIELD(item, s32 *, 0), flags);
+    width = measureTextWidth(M2C_FIELD(item, s32 *, 0), flags);
     *widthOut = width;
     if (flags & 0x10) {
         x = (f32) M2C_FIELD(item, s32 *, 8) - (width / 2.0f);

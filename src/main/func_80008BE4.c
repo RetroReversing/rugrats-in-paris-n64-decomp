@@ -24,13 +24,13 @@ M2C_UNK freeSpritesByGroup(M2C_UNK);                     /* extern */
 extern s32 gCounterSpriteA;
 extern s32 D_80058814;
 extern s32 D_80058818;
-extern s32 D_80117828;
+extern s32 gPickupScore;
 
 /* Clears sprite group 0xA200, writes the counter value as decimal text into the counter sprite, sets two position globals, and respawns the sprite pair. */ void func_80008BE4(void) {
     s32 *counterSprite;
     freeSpritesByGroup(0xA200);
     counterSprite = &gCounterSpriteA;
-    writeDecimalInt((*counterSprite), D_80117828, 1);
+    writeDecimalInt((*counterSprite), gPickupScore, 1);
     D_80058814 = 0x46;
     D_80058818 = 0xBC;
     spawnSpritePair(counterSprite, 0xA200, 0);

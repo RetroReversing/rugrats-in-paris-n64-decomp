@@ -24,7 +24,7 @@ typedef struct VoiceUser {
 extern VoiceHandle D_800BEC20[];
 extern u8 gVoiceLookupTable[];
 extern VoiceLink D_8011B928[];
-extern u16 D_80117724;
+extern u16 gVoiceScanHead;
 
 /* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */
 /* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */ void func_80045908(VoiceUser *voice) {
@@ -55,7 +55,7 @@ extern u16 D_80117724;
             if (nextLinkIndex != 0xFFFF) {
                 D_8011B928[nextLinkIndex].prev = ownerLink->prev;
             } else {
-                D_80117724 = ownerLink->prev;
+                gVoiceScanHead = ownerLink->prev;
             }
             prevLinkIndex = ownerLink->prev;
             if (prevLinkIndex != 0xFFFF) {

@@ -64,70 +64,70 @@ void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
 void offsetPointToWorld(Vec3 *, void *, Vec3 *);
 void transformBoxToLocal(void *, void *, void *);
 u8 aabbOverlaps(void *, void *);
-u8 func_80017C20(Query *);
+u8 findMeshFaceHit(Query *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 
 extern struct { u32 v; } gSectorCount;
 extern struct { Group *v; } gSectors;
 
-void func_800195C0(Entity *entity, Query *result) {
-    Query meshQuery;
-    Vec3 worldVerts[6];
-    Vec3 localVerts[6];
-    Aabb localAabb;
-    f32 bestDist = 0.0f;
-    f32 dist;
+/* Sweeps the entity's box-shaped path through nearby sector meshes and keeps the closest hit in the result. */ void func_800195C0(Entity *entity, Query *hitResult) {
+    Query sweepQuery;
+    Vec3 worldCorners[6];
+    Vec3 localCorners[6];
+    Aabb localBox;
+    f32 bestHitDist = 0.0f;
+    f32 hitDist;
     Mesh *mesh;
-    Group *sector;
+    Group *curSector;
     s32 i, j;
-    u32 s;
+    u32 sectorIdx;
 
     mesh = entity->obj->mesh;
     for (i = 0; i < 6; i++) {
-        worldVerts[i].x = entity->p0.x;
-        worldVerts[i].y = entity->p0.y;
-        worldVerts[i].z = entity->p0.z;
+        worldCorners[i].x = entity->p0.x;
+        worldCorners[i].y = entity->p0.y;
+        worldCorners[i].z = entity->p0.z;
     }
-    worldVerts[0].z += mesh->aabb.max.z;
-    worldVerts[1].z += mesh->aabb.min.z;
-    worldVerts[2].x += mesh->aabb.max.x;
-    worldVerts[3].x += mesh->aabb.min.x;
-    worldVerts[4].y += mesh->aabb.max.y;
-    worldVerts[5].y += mesh->aabb.min.y;
+    worldCorners[0].z += mesh->aabb.max.z;
+    worldCorners[1].z += mesh->aabb.min.z;
+    worldCorners[2].x += mesh->aabb.max.x;
+    worldCorners[3].x += mesh->aabb.min.x;
+    worldCorners[4].y += mesh->aabb.max.y;
+    worldCorners[5].y += mesh->aabb.min.y;
 
-    meshQuery.verts = localVerts;
-    meshQuery.count = 6;
-    meshQuery.delta.x = entity->p0.x - entity->p1.x;
-    meshQuery.delta.y = entity->p0.y - entity->p1.y;
-    meshQuery.delta.z = entity->p0.z - entity->p1.z;
-    meshQuery.flags = result->flags | 0xA00;
-    result->hit = 0;
+    sweepQuery.verts = localCorners;
+    sweepQuery.count = 6;
+    sweepQuery.delta.x = entity->p0.x - entity->p1.x;
+    sweepQuery.delta.y = entity->p0.y - entity->p1.y;
+    sweepQuery.delta.z = entity->p0.z - entity->p1.z;
+    sweepQuery.flags = hitResult->flags | 0xA00;
+    hitResult->hit = 0;
 
-    sector = gSectors.v;
-    for (s = 0; s < gSectorCount.v; s++, sector++) {
-        if (aabbOverlaps(&entity->aabb, &sector->aabb)) {
-            for (j = 0; j < sector->count; j++) {
-                Obj *obj = sector->objs[j];
+    curSector = gSectors.v;
+    for (sectorIdx = 0; sectorIdx < gSectorCount.v; sectorIdx++, curSector++) {
+        if (aabbOverlaps(&entity->aabb, &curSector->aabb)) {
+            for (j = 0; j < curSector->count; j++) {
+                Obj *obj = curSector->objs[j];
                 mesh = obj->mesh;
-                transformBoxToLocal(&entity->aabb, obj->mat, &localAabb);
-                if (aabbOverlaps(&localAabb, &mesh->aabb)) {
+                transformBoxToLocal(&entity->aabb, obj->mat, &localBox);
+                if (aabbOverlaps(&localBox, &mesh->aabb)) {
                     for (i = 0; i < 6; i++) {
-                        offsetPointFromOrigin(&worldVerts[i], obj->mat, &localVerts[i]);
+                        offsetPointFromOrigin(&worldCorners[i], obj->mat, &localCorners[i]);
                     }
-                    meshQuery.mesh = mesh;
-                    meshQuery.unk18 = 0;
-                    meshQuery.unk1C = 0;
-                    while (func_80017C20(&meshQuery)) {
-                        offsetPointToWorld(&meshQuery.pos, obj->mat, &meshQuery.pos);
-                        dist = vec3DistanceBetween(&entity->p0, &meshQuery.pos);
-                        if ((result->hit == 0) | (dist < bestDist)) {
-                            result->mesh = meshQuery.mesh;
-                            result->unk18 = meshQuery.unk18;
-                            result->hit = meshQuery.hit;
-                            result->pos = meshQuery.pos;
-                            result->norm = meshQuery.norm;
-                            result->unk44 = meshQuery.unk44;
-                            bestDist = dist;
+                    sweepQuery.mesh = mesh;
+                    sweepQuery.unk18 = 0;
+                    sweepQuery.unk1C = 0;
+                    while (findMeshFaceHit(&sweepQuery)) {
+                        offsetPointToWorld(&sweepQuery.pos, obj->mat, &sweepQuery.pos);
+                        hitDist = vec3DistanceBetween(&entity->p0, &sweepQuery.pos);
+                        if ((hitResult->hit == 0) | (hitDist < bestHitDist)) {
+                            hitResult->mesh = sweepQuery.mesh;
+                            hitResult->unk18 = sweepQuery.unk18;
+                            hitResult->hit = sweepQuery.hit;
+                            hitResult->pos = sweepQuery.pos;
+                            hitResult->norm = sweepQuery.norm;
+                            hitResult->unk44 = sweepQuery.unk44;
+                            bestHitDist = hitDist;
                         }
                     }
                 }

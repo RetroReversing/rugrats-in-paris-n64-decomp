@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 getAlignedTextX(s32, M2C_UNK *);                  /* extern */
-M2C_UNK func_8000DDFC(s32, M2C_UNK, f32, f32);  /* extern */
+M2C_UNK spawnTextSprites(s32, M2C_UNK, f32, f32);  /* extern */
 
 /* Spawns the item's label text, if it has one, centred on the aligned X position at a fixed height of 20. */ void func_8000E414(void *item) {
     M2C_UNK textX;
@@ -29,7 +29,7 @@ M2C_UNK func_8000DDFC(s32, M2C_UNK, f32, f32);  /* extern */
     label = M2C_FIELD(item, s32 *, 0xC);
     text = label;
     if (text != 0) {
-        func_8000DDFC(text, 0x1FF, getAlignedTextX(text, &textX), 20.0f);
+        spawnTextSprites(text, 0x1FF, getAlignedTextX(text, &textX), 20.0f);
     }
 }
 

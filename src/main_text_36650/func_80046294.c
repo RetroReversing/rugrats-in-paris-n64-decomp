@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
-extern s8 gVoiceFreeHead; extern char gVoiceSlotTable[]; extern u8 gVoiceLookupTable[]; extern u16 D_80117724; extern s8 D_8011BE1C; extern s8 D_8011BF14; extern s8 gVoiceLastIndex; typedef struct { u8 prev; u8 next; u16 active; } VoiceLink;
+extern s8 gVoiceFreeHead; extern char gVoiceSlotTable[]; extern u8 gVoiceLookupTable[]; extern u16 gVoiceScanHead; extern s8 gKeptVoiceCount; extern s8 gTransientVoiceCount; extern s8 gVoiceLastIndex; typedef struct { u8 prev; u8 next; u16 active; } VoiceLink;
 extern VoiceLink gVoiceLinks[]; extern u8 gVoiceCount;
 /* Resets the voice allocator: links all voices into a doubly linked list and clears the owner/lookup tables. */
 void func_80046294(void) {
@@ -22,5 +22,5 @@ void func_80046294(void) {
  voiceCountCopy &= 0xFF;}while(0);}while(0); if(voiceCountCopy!=0){
       byteOffset=0;do{*(u16 *)(gVoiceSlotTable+byteOffset)=0;byteOffset+=4;}while((s32)byteOffset<(u32)(voiceCountCopy*4));}
  lookupIndex=0; do {*(gVoiceLookupTable+lookupIndex)=0xFF;lookupIndex+=1;}while(lookupIndex<0x100U);
- D_80117724=0xFFFF;D_8011BE1C=0;D_8011BF14=0;
+ gVoiceScanHead=0xFFFF;gKeptVoiceCount=0;gTransientVoiceCount=0;
 }

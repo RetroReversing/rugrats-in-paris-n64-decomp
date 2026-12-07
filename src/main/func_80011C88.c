@@ -5,7 +5,7 @@ s32 isMemCardPlugged(void);
 void writeDecimalInt(s32, s32, s32);
 void spawnSpriteList(void *, s32);
 void refreshMenuItem(void *, u16);
-void func_800119AC(s32, void *, s32);
+void showRecordEntryText(s32, void *, s32);
 void queryMemCardFileStates(void *, void *, s32 *);
 void freeObjectsById(s32);
 void applyToObjectsById(s32, void *);
@@ -31,7 +31,7 @@ extern s32 D_800C0C78;
 extern s32 gMenuItemIndex;
 extern Menu *gActiveMenu;
 extern s32 gMenuSelected;
-extern u16 D_8011781E;
+extern u16 gMenuFirstItem;
 extern s32 D_80117848[16];
 extern Entry gMenuItemRecords[16];
 extern s32 gMenuItemSlotMap[16];
@@ -64,7 +64,7 @@ void func_80011C88(void) {
         }
         for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
             if (D_80117848[i] == 0) {
-                func_800119AC(count, &gMenuItemRecords[i], count * 0xD + 0x32);
+                showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                 gMenuItemSlotMap[count] = i;
                 count++;
             }
@@ -92,7 +92,7 @@ void func_80011C88(void) {
             }
             for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
                 if (D_80117848[i] == 0) {
-                    func_800119AC(count, &gMenuItemRecords[i], count * 0xD + 0x32);
+                    showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                     gMenuItemSlotMap[count] = i;
                     count++;
                 }
@@ -104,7 +104,7 @@ void func_80011C88(void) {
             gMenuSelected = 1;
             freeObjectsById(0x1FE);
             freeObjectsById(0x1FD);
-            refreshMenuItem(gActiveMenu, D_8011781E);
+            refreshMenuItem(gActiveMenu, gMenuFirstItem);
             applyToObjectsById(0x1FE, setObjectPulseHigh);
             applyToObjectsById(0x1FE, setSpriteTintDefault);
             applyToObjectsById(0x1FD, setObjectPulseHigh);

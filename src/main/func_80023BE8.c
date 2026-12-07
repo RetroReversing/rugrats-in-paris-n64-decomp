@@ -4,7 +4,7 @@ typedef struct {
     f32 x, y, z, w;
 } Quat;
 
-u8 func_800230D0(Quat *);
+u8 normalizeQuat(Quat *);
 f32 quatDot(Quat *, Quat *);
 f32 cosRad(f32);
 f64 libmAcos(f64);
@@ -16,7 +16,7 @@ void func_80023BE8(Quat *from, Quat *to, f32 t, Quat *out) {
     f32 scaleFrom, scaleTo;
     f32 epsilon;
 
-    if (!func_800230D0(from) | !func_800230D0(to)) {
+    if (!normalizeQuat(from) | !normalizeQuat(to)) {
         return;
     }
     epsilon = 0.001f;

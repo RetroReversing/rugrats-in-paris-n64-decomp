@@ -25,166 +25,166 @@ void quatToMatrix(void *, void *);
 void quatLerpShortPath(void *, void *, f32, void *);
 void quatSlerp(void *, void *, f32, void *);
 
-s32 func_8001F3C8(void *arg0) {
-    f32 sp10[16];
-    f32 var_fs0;
-    f32 var_fs1;
+/* Advances an animation player one frame, sampling each bone's keyframes (or blending between them) into its pose and rebuilding the bone world matrices. */ s32 func_8001F3C8(void *animPlayer) {
+    f32 boneMtx[16];
+    f32 blendT;
+    f32 blendInv;
     s16 temp_v1;
-    s32 temp_a2_2;
-    s32 temp_s6;
+    s32 interpMode;
+    s32 direction;
     s32 temp_v1_2;
-    s32 var_s5;
+    s32 boneIdx;
     u8 *temp_a0;
     u16 temp_a1;
     u16 temp_a2;
-    u16 temp_v0_2;
-    u32 temp_s4;
+    u16 keyFrame;
+    u32 keyCount;
     u8 temp_v0;
     u8 *temp_a0_2;
-    u8 *temp_s0;
-    u8 *temp_s7;
-    u8 *key1;
-    u8 *var_s2;
+    u8 *boneState;
+    u8 *keyTrack;
+    u8 *keyA;
+    u8 *keyB;
 
-    if (M2C_FIELD(arg0, u16 *, 0) & 2) {
-        return updateAnimBlend(arg0) & 0xFF;
+    if (M2C_FIELD(animPlayer, u16 *, 0) & 2) {
+        return updateAnimBlend(animPlayer) & 0xFF;
     }
-    setIdentityMtx(sp10);
-    temp_s7 = M2C_FIELD(arg0, u8 **, 0xC);
-    if ((M2C_FIELD(arg0, u16 *, 0) & 1) && (M2C_FIELD(arg0, s16 *, 6) != -1)) {
+    setIdentityMtx(boneMtx);
+    keyTrack = M2C_FIELD(animPlayer, u8 **, 0xC);
+    if ((M2C_FIELD(animPlayer, u16 *, 0) & 1) && (M2C_FIELD(animPlayer, s16 *, 6) != -1)) {
         return 1;
     }
     {
-        temp_v1 = M2C_FIELD(arg0, s16 *, 4);
-        temp_a2 = M2C_FIELD(temp_s7, u16 *, 0);
+        temp_v1 = M2C_FIELD(animPlayer, s16 *, 4);
+        temp_a2 = M2C_FIELD(keyTrack, u16 *, 0);
         if (temp_v1 >= (s32) temp_a2) {
-            if (M2C_FIELD(arg0, u16 *, 0) & 4) {
-                initTrackSet(M2C_FIELD(arg0, void **, 0xC), arg0, 0);
+            if (M2C_FIELD(animPlayer, u16 *, 0) & 4) {
+                initTrackSet(M2C_FIELD(animPlayer, void **, 0xC), animPlayer, 0);
             } else {
                 return 0;
             }
         } else if (temp_v1 < 0) {
-            if (!(M2C_FIELD(arg0, u16 *, 0) & 4)) {
+            if (!(M2C_FIELD(animPlayer, u16 *, 0) & 4)) {
                 return 0;
             }
-            initTrackSet(M2C_FIELD(arg0, void **, 0xC), arg0, temp_a2 - 1);
+            initTrackSet(M2C_FIELD(animPlayer, void **, 0xC), animPlayer, temp_a2 - 1);
         }
-        temp_s6 = (M2C_FIELD(arg0, u16 *, 0) & 8) ? -1 : 1;
-        for (var_s5 = 0; var_s5 < (s32) M2C_FIELD(temp_s7, u16 *, 2); var_s5++) {
-            temp_a0 = M2C_FIELD((var_s5 * 4 + temp_s7), u8 **, 4);
-            temp_s0 = (u8 *)arg0 + ((*(u16 *)temp_a0 * 0xA4) + 0x14);
-            temp_a0_2 = temp_a0 + ((M2C_FIELD(temp_s0, u16 *, 0) << 5) + 4);
+        direction = (M2C_FIELD(animPlayer, u16 *, 0) & 8) ? -1 : 1;
+        for (boneIdx = 0; boneIdx < (s32) M2C_FIELD(keyTrack, u16 *, 2); boneIdx++) {
+            temp_a0 = M2C_FIELD((boneIdx * 4 + keyTrack), u8 **, 4);
+            boneState = (u8 *)animPlayer + ((*(u16 *)temp_a0 * 0xA4) + 0x14);
+            temp_a0_2 = temp_a0 + ((M2C_FIELD(boneState, u16 *, 0) << 5) + 4);
             temp_v0 = M2C_FIELD(temp_a0_2, u8 *, 0);
-            temp_s4 = temp_v0 & 0x3F;
-            temp_a2_2 = temp_v0 & 0xC0;
-            if (temp_a2_2 == 0x80) {
-                M2C_FIELD(temp_s0, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
-                M2C_FIELD(temp_s0, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
-                M2C_FIELD(temp_s0, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
-                M2C_FIELD(temp_s0, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
-                M2C_FIELD(temp_s0, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
-                M2C_FIELD(temp_s0, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
-                M2C_FIELD(temp_s0, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
-                quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
-                M2C_FIELD(temp_s0, u16 *, 2) = 0U;
-                M2C_FIELD(temp_s0, u16 *, 0) += temp_s6;
-            } else if (temp_a2_2 == 0x40) {
-                if (M2C_FIELD(temp_s0, u16 *, 2) == 0) {
-                    M2C_FIELD(temp_s0, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
-                    M2C_FIELD(temp_s0, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
-                    M2C_FIELD(temp_s0, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
-                    M2C_FIELD(temp_s0, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
-                    M2C_FIELD(temp_s0, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
-                    M2C_FIELD(temp_s0, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
-                    M2C_FIELD(temp_s0, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
-                    quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                    M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                    M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                    M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
+            keyCount = temp_v0 & 0x3F;
+            interpMode = temp_v0 & 0xC0;
+            if (interpMode == 0x80) {
+                M2C_FIELD(boneState, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
+                M2C_FIELD(boneState, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
+                M2C_FIELD(boneState, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
+                M2C_FIELD(boneState, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
+                M2C_FIELD(boneState, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
+                M2C_FIELD(boneState, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
+                M2C_FIELD(boneState, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
+                quatToMatrix(boneState + 8, boneState + 0x24);
+                M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
+                M2C_FIELD(boneState, u16 *, 2) = 0U;
+                M2C_FIELD(boneState, u16 *, 0) += direction;
+            } else if (interpMode == 0x40) {
+                if (M2C_FIELD(boneState, u16 *, 2) == 0) {
+                    M2C_FIELD(boneState, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
+                    M2C_FIELD(boneState, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
+                    M2C_FIELD(boneState, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
+                    M2C_FIELD(boneState, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
+                    M2C_FIELD(boneState, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
+                    M2C_FIELD(boneState, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
+                    M2C_FIELD(boneState, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
+                    quatToMatrix(boneState + 8, boneState + 0x24);
+                    M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                    M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                    M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
                 }
-                M2C_FIELD(temp_s0, u16 *, 2)++;
-                if ((u32) M2C_FIELD(temp_s0, u16 *, 2) >= temp_s4) {
-                    M2C_FIELD(temp_s0, u16 *, 2) = 0U;
-                    M2C_FIELD(temp_s0, u16 *, 0) += temp_s6;
+                M2C_FIELD(boneState, u16 *, 2)++;
+                if ((u32) M2C_FIELD(boneState, u16 *, 2) >= keyCount) {
+                    M2C_FIELD(boneState, u16 *, 2) = 0U;
+                    M2C_FIELD(boneState, u16 *, 0) += direction;
                 }
-            } else if ((temp_a2_2 == 0) || (temp_a2_2 == 0xC0)) {
-                if (M2C_FIELD(arg0, u16 *, 0) & 8) {
-                    if (M2C_FIELD(temp_s0, u16 *, 2) == ((u8) temp_s4 - 1)) {
-                        M2C_FIELD(temp_s0, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
-                        M2C_FIELD(temp_s0, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
-                        M2C_FIELD(temp_s0, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
-                        M2C_FIELD(temp_s0, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
-                        M2C_FIELD(temp_s0, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
-                        M2C_FIELD(temp_s0, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
-                        quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                        M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                        M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
+            } else if ((interpMode == 0) || (interpMode == 0xC0)) {
+                if (M2C_FIELD(animPlayer, u16 *, 0) & 8) {
+                    if (M2C_FIELD(boneState, u16 *, 2) == ((u8) keyCount - 1)) {
+                        M2C_FIELD(boneState, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
+                        M2C_FIELD(boneState, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
+                        M2C_FIELD(boneState, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
+                        M2C_FIELD(boneState, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
+                        M2C_FIELD(boneState, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
+                        M2C_FIELD(boneState, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
+                        quatToMatrix(boneState + 8, boneState + 0x24);
+                        M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                        M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
                     } else {
-                        key1 = temp_a0_2;
-                        var_s2 = key1 + 0x20;
-                        var_fs0 = (f32) (((u8) temp_s4 - M2C_FIELD(temp_s0, u16 *, 2)) - 1) / (f32) (u8) temp_s4;
-                        var_fs1 = 1.0f - var_fs0;
-                        if (temp_a2_2 == 0xC0) {
-                            quatSlerp(key1 + 4, key1 + 0x24, var_fs0, temp_s0 + 8);
+                        keyA = temp_a0_2;
+                        keyB = keyA + 0x20;
+                        blendT = (f32) (((u8) keyCount - M2C_FIELD(boneState, u16 *, 2)) - 1) / (f32) (u8) keyCount;
+                        blendInv = 1.0f - blendT;
+                        if (interpMode == 0xC0) {
+                            quatSlerp(keyA + 4, keyA + 0x24, blendT, boneState + 8);
                         } else {
-                            quatLerpShortPath(key1 + 4, key1 + 0x24, var_fs0, temp_s0 + 8);
+                            quatLerpShortPath(keyA + 4, keyA + 0x24, blendT, boneState + 8);
                         }
-                        M2C_FIELD(temp_s0, f32 *, 0x18) = (M2C_FIELD(key1, f32 *, 0x14) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x14) * var_fs0);
-                        M2C_FIELD(temp_s0, f32 *, 0x1C) = (M2C_FIELD(key1, f32 *, 0x18) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x18) * var_fs0);
-                        M2C_FIELD(temp_s0, f32 *, 0x20) = (M2C_FIELD(key1, f32 *, 0x1C) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x1C) * var_fs0);
-                        quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                        M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                        M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
+                        M2C_FIELD(boneState, f32 *, 0x18) = (M2C_FIELD(keyA, f32 *, 0x14) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x14) * blendT);
+                        M2C_FIELD(boneState, f32 *, 0x1C) = (M2C_FIELD(keyA, f32 *, 0x18) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x18) * blendT);
+                        M2C_FIELD(boneState, f32 *, 0x20) = (M2C_FIELD(keyA, f32 *, 0x1C) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x1C) * blendT);
+                        quatToMatrix(boneState + 8, boneState + 0x24);
+                        M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                        M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
                     }
                 } else {
-                    temp_v0_2 = M2C_FIELD(temp_s0, u16 *, 2);
-                    if (temp_v0_2 == 0) {
-                        M2C_FIELD(temp_s0, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
-                        M2C_FIELD(temp_s0, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
-                        M2C_FIELD(temp_s0, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
-                        M2C_FIELD(temp_s0, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
-                        M2C_FIELD(temp_s0, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
-                        M2C_FIELD(temp_s0, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
-                        quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                        M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                        M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
+                    keyFrame = M2C_FIELD(boneState, u16 *, 2);
+                    if (keyFrame == 0) {
+                        M2C_FIELD(boneState, f32 *, 8) = M2C_FIELD(temp_a0_2, f32 *, 4);
+                        M2C_FIELD(boneState, f32 *, 0xC) = M2C_FIELD(temp_a0_2, f32 *, 8);
+                        M2C_FIELD(boneState, f32 *, 0x10) = M2C_FIELD(temp_a0_2, f32 *, 0xC);
+                        M2C_FIELD(boneState, f32 *, 0x14) = M2C_FIELD(temp_a0_2, f32 *, 0x10);
+                        M2C_FIELD(boneState, f32 *, 0x18) = M2C_FIELD(temp_a0_2, f32 *, 0x14);
+                        M2C_FIELD(boneState, f32 *, 0x1C) = M2C_FIELD(temp_a0_2, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x20) = M2C_FIELD(temp_a0_2, f32 *, 0x1C);
+                        quatToMatrix(boneState + 8, boneState + 0x24);
+                        M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                        M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
                     } else {
-                        key1 = temp_a0_2;
-                        var_s2 = key1 + 0x20;
-                        var_fs0 = (f32) temp_v0_2 / (f32) (s32) temp_s4;
-                        var_fs1 = 1.0f - var_fs0;
-                        if (temp_a2_2 == 0xC0) {
-                            quatSlerp(key1 + 4, key1 + 0x24, var_fs0, temp_s0 + 8);
+                        keyA = temp_a0_2;
+                        keyB = keyA + 0x20;
+                        blendT = (f32) keyFrame / (f32) (s32) keyCount;
+                        blendInv = 1.0f - blendT;
+                        if (interpMode == 0xC0) {
+                            quatSlerp(keyA + 4, keyA + 0x24, blendT, boneState + 8);
                         } else {
-                            quatLerpShortPath(key1 + 4, key1 + 0x24, var_fs0, temp_s0 + 8);
+                            quatLerpShortPath(keyA + 4, keyA + 0x24, blendT, boneState + 8);
                         }
-                        M2C_FIELD(temp_s0, f32 *, 0x18) = (M2C_FIELD(key1, f32 *, 0x14) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x14) * var_fs0);
-                        M2C_FIELD(temp_s0, f32 *, 0x1C) = (M2C_FIELD(key1, f32 *, 0x18) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x18) * var_fs0);
-                        M2C_FIELD(temp_s0, f32 *, 0x20) = (M2C_FIELD(key1, f32 *, 0x1C) * var_fs1) + (M2C_FIELD(var_s2, f32 *, 0x1C) * var_fs0);
-                        quatToMatrix(temp_s0 + 8, temp_s0 + 0x24);
-                        M2C_FIELD(temp_s0, f32 *, 0x54) = M2C_FIELD(temp_s0, f32 *, 0x18);
-                        M2C_FIELD(temp_s0, f32 *, 0x58) = M2C_FIELD(temp_s0, f32 *, 0x1C);
-                        M2C_FIELD(temp_s0, f32 *, 0x5C) = M2C_FIELD(temp_s0, f32 *, 0x20);
+                        M2C_FIELD(boneState, f32 *, 0x18) = (M2C_FIELD(keyA, f32 *, 0x14) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x14) * blendT);
+                        M2C_FIELD(boneState, f32 *, 0x1C) = (M2C_FIELD(keyA, f32 *, 0x18) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x18) * blendT);
+                        M2C_FIELD(boneState, f32 *, 0x20) = (M2C_FIELD(keyA, f32 *, 0x1C) * blendInv) + (M2C_FIELD(keyB, f32 *, 0x1C) * blendT);
+                        quatToMatrix(boneState + 8, boneState + 0x24);
+                        M2C_FIELD(boneState, f32 *, 0x54) = M2C_FIELD(boneState, f32 *, 0x18);
+                        M2C_FIELD(boneState, f32 *, 0x58) = M2C_FIELD(boneState, f32 *, 0x1C);
+                        M2C_FIELD(boneState, f32 *, 0x5C) = M2C_FIELD(boneState, f32 *, 0x20);
                     }
                 }
-                M2C_FIELD(temp_s0, u16 *, 2)++;
-                if ((u32) M2C_FIELD(temp_s0, u16 *, 2) >= temp_s4) {
-                    M2C_FIELD(temp_s0, u16 *, 2) = 0U;
-                    M2C_FIELD(temp_s0, u16 *, 0) += temp_s6;
+                M2C_FIELD(boneState, u16 *, 2)++;
+                if ((u32) M2C_FIELD(boneState, u16 *, 2) >= keyCount) {
+                    M2C_FIELD(boneState, u16 *, 2) = 0U;
+                    M2C_FIELD(boneState, u16 *, 0) += direction;
                 }
             }
         }
-        M2C_FIELD(arg0, s16 *, 6) = M2C_FIELD(arg0, s16 *, 4);
-        M2C_FIELD(arg0, s16 *, 4) += temp_s6;
-        updateBoneWorldMtx(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 4), (u8 *)arg0 + 0x14, sp10);
+        M2C_FIELD(animPlayer, s16 *, 6) = M2C_FIELD(animPlayer, s16 *, 4);
+        M2C_FIELD(animPlayer, s16 *, 4) += direction;
+        updateBoneWorldMtx(M2C_FIELD(M2C_FIELD(animPlayer, void **, 8), void **, 4), (u8 *)animPlayer + 0x14, boneMtx);
         return 1;
     }
     return 1;

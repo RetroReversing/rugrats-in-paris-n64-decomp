@@ -6,7 +6,7 @@
     "src/main/func_8001FFB4.c": "fdd23d650f861250a8af38984ec7c33248305b6f08e8c9bdb69a41bfa9e7bec8",
     "src/main/func_8000D558.c": "c9d63d7bc1ee16c098d9ac656df42d9acc776da25a288ff9c99db0260b0675f3",
     "src/main/func_8001DADC.c": "fef59637c77f551290d803887dddd3bc59c75acdb18850be3f04fb9a42e0a7f3",
-    "src/main/func_800151E0.c": "84fbae21fd4f18fc0703f4ae3e23011d833f684ef7922935ba79ff7e07a86ebe",
+    "src/main/func_800151E0.c": "263cd41767245da8c626bfeabbe496a4a5ce099ccda6f85de802e85a3fdd661e",
     "src/main_text_36650/func_800451A4.c": "ec5383d077bede1022d02270e1f1340b5aeb4496e5a2b0493c7f952e6cb6a640",
     "src/code_80124E10/func_80134560.c": "d70b685ff7637fcd647a023277425537aedc29af406dc80e0b98d451d26324d5",
     "src/main/func_8001F1A8.c": "639cf07e2e396dae05376688025f50bd4a54655d85959ae2dbd494cb639e81b2",
@@ -118,14 +118,14 @@
     "src/main/func_800286A0.c": "a19d5447b8b567b445569595de0b4acca26453e506de28f5144687df182e5c17",
     "src/main/func_80025CD4.c": "99bcc146db562a2ba2111ae445f85e8edc5e979da39bb66390ddd0d4359eef5d",
     "src/main/func_80010BF0.c": "8b9df30f783cfe569d90d9c160528a1f94148de6f8914d44bb7e976232aed946",
-    "src/main/func_80008C80.c": "19c487612b2a0a1c0a0638f6796ce37b5530902c3188bf453f1506ec56d85d66",
+    "src/main/func_80008C80.c": "f14b2817b51a142aff17c4ca76593c2d55cb969b2d1d9c47880cb8d73e3e8304",
     "src/main/func_80017450.c": "303dc0d13e2ba81b59224f75f976441104f7571f85e77d9bc3ee6ae4eac8d397",
     "src/main/func_80011544.c": "526ef9bc9025ffb8b48e6aa63a5b0810262f015ad959d7d01e55119986c64a89",
     "src/main/func_80009220.c": "e2035d5d6b26de409c88d5d461fd07e709b414d37c628ca40cb53aff46c64239",
     "src/main_text_36650/func_8003D81C.c": "b6dc80d98d194b7ceedb7f84bdfde35c30310515e0abd29223e5585a216526ba",
     "src/main/func_80025A34.c": "253f000fe091aea3d83fe74b4a4825fe411c8fba444b257551f3368f3ae77273",
     "src/main/func_80022520.c": "84bd21e71223da22d71177c401ae0e36fcd6aa1f630376806b8929600786f3e0",
-    "src/main/func_8000BF64.c": "59f2cca929f0ef3b1bcb812d163d29043cdf97939ebbaf0421712209ceef513d",
+    "src/main/func_8000BF64.c": "2c0ae5b781d06557494a46998f958fbd35123db38c7391631d45a015e60f8677",
     "src/main_text_36650/func_800527A0.c": "df8c725385a94333d6753317af5ce69aafe3ab0b9f5927e2a61743071fa0c9bd",
     "src/main/func_80003CAC.c": "26e77ec92c0232fc3953cf3d86bca22949be6e930c38a9eb025de72124c2b439",
     "src/main_text_36650/func_80042504.c": "18790ff3b6e29cec2d9b96d64a8d3e5dc2c875ca8f320a273d79d6640b6226e8",
@@ -153,7 +153,7 @@
     "src/main/func_8000A948.c": "e6766780256b5859b7b912d63cbfab452b383ccf66a8acc3870fd00dd47ba073",
     "src/main/func_8000CBEC.c": "3c7c93f96dcb06dc92b8832d8dac6d1cf1eb1d0ccdee79dc338296c908219bb6",
     "src/main/func_8001B3C0.c": "a191b70340a501cf50638a3243981b8711ca4884fce430aaac1067f9b136e943",
-    "src/main/func_80023A58.c": "315fbe3a51a71e66e98c133d8f3035ce262dec37e12ca5b312765e99a712b54a",
+    "src/main/func_80023A58.c": "cd1fe9e7869f040088f26de6c3b4c3e29a69686eaa30be6281d4a4ed16203bac",
     "src/main/func_8001DB94.c": "18390a85ceb9bf8466be1bf222d1cd3fe8a9444dc02d3713f5362b22a0d579f4",
     "src/main_text_36650/func_80049BA0.c": "22234b2864451e77c75163697b16a6bd4caec4e412272e3264ffd8bcf15de719",
     "src/main_text_36650/func_8003FCC4.c": "d0b7d422ffbe2d4cd6cac1b4f89df12f7945c961b48851c30fc040926e210943",
@@ -175,7 +175,7 @@
     "src/main/func_800335DC.c": "5dd53684958c49539caf8df6c534d7a856d66886208388458fd4de86158c19f4",
     "src/main_text_36650/func_8003B398.c": "1db2016cf664d256545125b548a5ab43f09d3c688b7fc4f6b2954c5fb4984805",
     "src/main/func_8001E9D4.c": "0db24760511a1985f238eed14529d4ac627af7ca56ee8d465779906506ce3f04",
-    "src/main/func_80011AC0.c": "b26117d9eb1af4e82f245f830541f937595df1adf3165636e6b111238862f30a",
+    "src/main/func_80011AC0.c": "6ee4410571044f16d33cf058adf374b1d83ce0875f9bae116bc6397ef46722b7",
     "src/main_text_36650/func_8003F918.c": "05cc69c01c062cd39e8505120ea25f5fba8add3b780a08035a99ca562045a08f",
     "src/main/func_8002450C.c": "461a08d2a6b3e12261da8b1a92dc631cce38231d8b2197c108c12e96397a15ee",
     "src/main_text_36650/func_8004221C.c": "b5a7bee1e655ac641c69bab9922e232728899ce1d3afdba8042dd1dc066a379b",
@@ -249,7 +249,7 @@
     "src/main_text_36650/func_80039078.c": "914dd93aabca59df880e307c8e2957b9b37b93be1e75e649ae0e77edf91f9c8f",
     "src/main_text_36650/func_8004C7F0.c": "3a1f9b6eb5ecee138b3a218df88529c9055c05ed2a13956a9fd9852f64bb9bb8",
     "src/main_text_36650/func_80049E08.c": "253f3bc216ec0d745a9bb17f23207f2204cc370b17e2a078293922bad311040d",
-    "src/main/func_80011BB8.c": "36df65e4714622cd028f94e6af8ec974524655473d14ce5b419573813f1e21a2",
+    "src/main/func_80011BB8.c": "c2b826187215581e177c62565c9d33836c6e454f37f4550511b259fef9198226",
     "src/main/func_8001C020.c": "b4910d119db71fffe5c6268d5d57d4efd157b30d5fc47e038721d4ad8c00875c",
     "src/main/func_80019CC4.c": "1ba725fe97d9ae8360564f3de74f2d41ca96566f3757e0698e1ef04b25a6d45f",
     "src/main/func_80026B68.c": "4cabe41aca7a8bf6a90065b62a989c74173161ab1152fedc690c113c67aeb78c",
@@ -266,7 +266,7 @@
     "src/main/func_80026FE0.c": "83c6013a74608d1df3cdaf5c13eaad0bd81398fc047c79cc4811510b75ee92b7",
     "src/main/func_80015F24.c": "7b32fa5c5fe24ade68c235c50b1154ebaae44e7a33570f4cbd47b34f26d68449",
     "src/main_text_36650/func_80043794.c": "55894bdfcd9b16c6429be06cecf7a334889e5d3a19a27b4a3eebfd8a6199847e",
-    "src/main_text_36650/func_80049C94.c": "ada6ce300e0ee48aee79c468529130ddac2e26352a088838439b7e172c698e7e",
+    "src/main_text_36650/func_80049C94.c": "addde7110c78f6d874a160f03ceccf722e6c1b1713bd246815494c02ed9b39d3",
     "src/main/func_80028A78.c": "bcc11fe49c5543c2303809119ec323882d3d7e0732117b6300867797de4aee3c",
     "src/main_text_36650/func_800498E8.c": "68c12bbdfa61e921f28473fbc8757a858142606334c3ed28f48995679d61257a",
     "src/main_text_36650/func_800424E0.c": "7bcb879c279786b3becba03efefa4bbeadc389a07832a5e108292e664a008fdf",
@@ -404,7 +404,7 @@
     "src/main/func_80001BEC.c": "816706ed65b0e1d6f214bfbd6aa137576701a1403d29fd9408995fc4c03f37be",
     "src/main_text_36650/func_8003CE70.c": "cbb30a4d4df3847c90ee0697c05bca8985784d8ef65824329c169cdfbe4115d4",
     "src/code_8010C1B0/func_8010C2E0.c": "b7fde3fc99109d2fd94d28ea5a2a7d064b0da7066427732d2d55ca9327a1a9b7",
-    "src/main/func_8000EC08.c": "3397562e12fd6d73887e5f92026afe1c660cce2aed125398251522ba63154b58",
+    "src/main/func_8000EC08.c": "5a1c60f4f925920a097a22e462a553dead39484a42f76b0c22d646c8bf8e535a",
     "src/main/func_80015DCC.c": "9c96a0595679e5e823f92e1e402bf8e5583dcb4439c79e9ac862d17ae4521fae",
     "src/main/func_8000C190.c": "590dfb6781cd03892eece5dfb59281cc1ea4346599796bbb9121141ec2d77931",
     "src/main/func_80010B40.c": "06e95b9b8cb5511a8e3ac4cbddb63a5b5a76e608efeb1c900596d24cde64a7ec",
@@ -486,13 +486,13 @@
     "src/main_text_36650/func_80046E70.c": "617318a6f2e2416c354c1063470f115e76ac06a271d9e4729aa8b2779e1e05c2",
     "src/main/func_800343F8.c": "cc0580da6ede2697f59b9e601f3e0a35e51ede48d267a4d49ac0832801e9ec1f",
     "src/main_text_36650/func_8004DC30.c": "99d459b7697396c94b525b552555ce0fbc6819c13aed2a3f235961fac3755b15",
-    "src/main_text_36650/func_800461A4.c": "218f619b08962d0531dfca773ccce81861c2ee235cb5cac447c896ecb489ef2e",
+    "src/main_text_36650/func_800461A4.c": "2798ad87d20dc8b8577c9ee692cebba83febf8c9809de2410d68a173a856705e",
     "src/main_text_36650/func_80046B30.c": "41a19f4238f834f994cbb1c47cbd1a327ff9b95bb6e4b050b36bed216ab6141b",
     "src/main/func_80022C28.c": "5474b09b3625e08161b87d2dff7b11f9a205aa466a1b5670a432460e2f1b6ccf",
     "src/main_text_36650/func_8003DE14.c": "e00fe58d2c571d8ede0c1a7ae99e3daea46ca97d0ecced735b3a233d84b6f804",
     "src/main/func_80025F98.c": "b49a5105b970c751c733c8b4919b4c80cda443ea64dba5313dc8017b0b258867",
-    "src/main/func_8000ED64.c": "080eba7013b306d21cb3177f15c6981b2eb61b563823845c9ba2247427d27e37",
-    "src/main/func_8000421C.c": "17a76bafdd20adb958d0b69a842be63d550d2a7a94b7c12c4d6c79659b2008f2",
+    "src/main/func_8000ED64.c": "9f498567729bb01dca45ccaefce45e7f7b4768ebbe938269dc15425bf4a91261",
+    "src/main/func_8000421C.c": "23824b7b69232e5f572170f73df0f412c134d7c7b6b8315acbac6e9044354563",
     "src/main/func_8000B0D0.c": "a5aab72bdcde346ecea0893e61b6c0171a63be75ce77d86f87eac82874ce9274",
     "src/main/func_800271A4.c": "b69de3c4872c6922041f0a41e3ec7e9d0b9920eabeabed5259030c0afaab66ca",
     "src/main/func_8001BE00.c": "8d3056e51d62623551a3c059a7b9486ede0749eb63995a870d7756ba17b009c9",
@@ -554,7 +554,7 @@
     "src/main/func_80009AEC.c": "fffde7fbc676682f7990a16b3a9ee15f30dea9fbd7d5851d1a257f7c00b7187e",
     "src/main_text_36650/func_80056124.c": "6fe95a07a75181cea986f76c7e863e24e66515845268122d6109a51371ae6712",
     "src/main/func_800237B0.c": "53616fae01ab774a2e87cca4b8e08e31c239054d5e1580b9b5e1053044cbd874",
-    "src/main/func_80015E80.c": "cdcdbf732a67ff1eac152ac247458c7632da96880d29803b0999a2a97f04901d",
+    "src/main/func_80015E80.c": "acf66ab4262b5e3159086d81534fc6cd6ff87d318075122f42145606603d5988",
     "src/main_text_36650/func_800418A4.c": "661ae8f3532b34b15cbe00eb81701fe8a00e2b1e8d3b9b60a30f22d92ff1b9c0",
     "src/main/func_80006918.c": "8dab67d7f90b545612241d1e383b6e558fff42d67f5427dbec1c696a66e77a87",
     "src/main_text_36650/func_80055188.c": "f1e9279bb2e8a84413af94fb5e2400ce11ad79d2c8c321de919fc0a70a89b2d2",
@@ -582,7 +582,7 @@
     "src/main/func_800091D4.c": "17eafba5c24601cc4303d173f8270b53ec8f346faf263e110d26502a06dd0cbf",
     "src/main/func_8000B13C.c": "1ffbf4dd770efbeace800963a63115b9d258612d7a214f4e025cadfc3117304c",
     "src/code_80124E10/func_80134B30.c": "7ef4079fb29fe506fff75baef47665d22ea64b945c8acf376e0be438ca06f8f4",
-    "src/main_text_36650/func_800427E8.c": "8ea005f5fc1dce32a864d3b7501f1021e0762e1a03fe8b3ff44e541fddbe4415",
+    "src/main_text_36650/func_800427E8.c": "309625f2564eb59c75688890ac0581e4d42d49e1835f624d2a96bd41f760338c",
     "src/main_text_36650/func_8004B52C.c": "c2778dda4667a8818ace15d229727e6437ce99943c8fa20570d056022a97eb34",
     "src/main/func_800225FC.c": "91ebfa5ed17a4c0019cf41e4bae4a5040b92dcdada987380baa90a84a08dceb4",
     "src/main/func_8000B0D8.c": "f79f39986b6a84b519e0407af8f15068655ada13f060f05b7a8feb84fbeb5398",
@@ -676,7 +676,7 @@
     "src/main_text_36650/func_8003DB80.c": "5da2d7c89a477d64ec6374c6129295b73da9bbf0b5cb7623142851d5d8ddf6db",
     "src/main_text_36650/func_80049310.c": "3af0f142194a620dd4936cf537b3036846ffdbef7fd873854bad865c50db197b",
     "src/main/func_8001EF34.c": "2f1fb4adcfa4afb996bb73584733c112a31e59744324229a76e6bc9d85fcc302",
-    "src/main/func_80008BE4.c": "15033a1990931c0a71c3706c00b6feb9f5b2f0c084bd84e4823cf3baa1ceddfd",
+    "src/main/func_80008BE4.c": "b80fed93be28663a8c48fc2d693836ff5478eeafc60da28d5ab50437cb7f9c75",
     "src/main_text_36650/func_80055270.c": "a21d39e5623a6526de4ddbcae26c6757430c75b2e7ca61a94a955bb5e166e89d",
     "src/main/func_8001E75C.c": "284cc4161a0324825789289b94d80a8b550100d0e12a58d81e43e51659761600",
     "src/main/func_80026650.c": "2d1c552e63806a9a78cf6c6d63061aa0721333e677c052c54df040f964613df0",
@@ -700,11 +700,11 @@
     "src/main/func_80011310.c": "c447c6f4c7f9dcf88c9fa12030e7f039106bb57ac4b78d2a3b14989cc9a02669",
     "src/main/func_80028B54.c": "327e12b39e1ba4f570a8a86795ee826abf90e1710f4a2cdf2eb6fce3e812db0b",
     "src/main/func_80010A68.c": "968c153c3590716690de029425c5df44384f3dbb4cf06dd9cd2ee607effcce55",
-    "src/main/func_800307E0.c": "9ef75536366d42ea2a210cff80da03c63a2471e3ab02af8f1a2dc5813a09c5e8",
+    "src/main/func_800307E0.c": "208d976da97e23b3ac100f20b71d7db9fb54c86498d8fff87bbfeb41c115be6f",
     "src/main/func_8002722C.c": "21ce34fe755b8a67665fd3208475761bc020dfb53d292809870c6548c2ce6a32",
     "src/main/func_800288B0.c": "792d597f69d0984b03e236af95edb08e49dde6f55f26072cf8ded2808367d331",
     "src/main_text_36650/func_80043CCC.c": "0327d0bb6df293c715f7f99ec137e4b0fa9b73690d263ffb266f7a9816ca1c30",
-    "src/main_text_36650/func_800465F8.c": "fbeb7e24726ae73e1c2f510eddbe2f92acb67a55272d640767a4c42aecd6c365",
+    "src/main_text_36650/func_800465F8.c": "7ef488267f854ea9652b77a34f003aa6d93fe2b40102a267ea33fd84099684ee",
     "src/main/func_80024130.c": "e96663673f52aa3560b3b6635c4a22e4ca47956599cb05eac13934deddc38477",
     "src/main/func_80029774.c": "d6a7ffa6023ec814c7ecce8907a525c29c53209fbd256fc733136a9f5ecbaf67",
     "src/main/func_8003438C.c": "d6e5c41e623f8efbfbe2e2cc532884c5cd80dce182ca9ac8adc8a7a404665134",
@@ -759,7 +759,7 @@
     "src/main/func_8001E1F0.c": "95dd723b42d379fbe3d05db8ba74628721fd8b01a46bbaaba669595894b3e0a7",
     "src/main/func_8002A448.c": "3cd759e4d0226426b43f28aafeb4fc5c7e4fa9e4c506abd0cbd2316bff19ffbb",
     "src/main/func_80000FE4.c": "4b4280b4633066d96cf21f5e1cfba4f293fb20aea9902677b32bd3c984e9400e",
-    "src/main_text_36650/func_80045A04.c": "38c2d88a98f690ffbc766a0b1b618856a5ff88b2a57c90fc27a848e668433923",
+    "src/main_text_36650/func_80045A04.c": "ab54559a70ef8d96abe681072f52110423567769be34d4c9e8c17bdee164ad12",
     "src/main_text_36650/func_800473D4.c": "d49199b9a161640856ddb8aa9f88dcd0e52bf5bd577a6a6541266c7a356fc40c",
     "src/code_80124E10_text_A0630/func_80139350.c": "9139ac0c54bcfe206a7b51570df59faa9aef01fb35471e9d320ada393908cc39",
     "src/main/func_8000FF78.c": "31f89124c5592934ed73c21f01704b961dfe2de7a8a48c059723f66138223c0b",
@@ -855,9 +855,9 @@
     "src/main_text_36650/func_80056148.c": "e394a5873b02c08b983bb9d4eb761d90ff06a24b0ba62faab6d7c6e20626c0cb",
     "src/main/func_80026CA8.c": "b6fcd1c72fd96dd4a5f3484b603a817be3af9f72bee1ca509b4d8b5af6f62718",
     "src/main/func_80024B20.c": "468c32be16685ed6e5ead1107500e789a4a72e2a810ce0873cd30e41838f82e2",
-    "src/main_text_36650/func_80042710.c": "aac24bf8478b051563eab19c01b9ab5b00cfe64b2347bc0c54faf45f81ff5935",
+    "src/main_text_36650/func_80042710.c": "ba9b098bfcccae19c4955330523e5ff0531bb4c9d74f4e095c6b8ef8627340c2",
     "src/main/func_800241B0.c": "16f3096fa3a4a84ce93668bbb2027ab318eb17702fec14093c59b7b56c30c58a",
-    "src/main/func_80015A80.c": "0599ef16e16df1f07f51a67da5f60a2c85abf77e5931d059c77590672deb0fa5",
+    "src/main/func_80015A80.c": "bb186078c5c734bad205ce98dc72536d0ae845dd88e8879f771dfc7f15ffa30a",
     "src/main_text_36650/func_80053BD4.c": "d79aeafbf0b0bdc132dc84619c22fd41a5867357bf7ba90ca9dc0d7287af4f99",
     "src/main/func_80014664.c": "90e2248ca45dca51e3654aad7f419657f2f228ac42032e97d88c6d786aec27ef",
     "src/main/func_8002B370.c": "14ab02e6627ce21adccb95518d4ee4ba12693500a5d45de29074f27f3e9aefc6",
@@ -873,7 +873,7 @@
     "src/main/func_80025830.c": "2f7d303ebe7c72edc3f8ad47891a2135f6d5433fa214cf45abe406077d1366ba",
     "src/main_text_36650/func_8004AC24.c": "0d6e906afae0057b3ba4e802f970c58562ccd093aee05a04b7b201b795bef594",
     "src/main/func_8001E564.c": "800007e97d7b549fd07eec77753379244e384bb309dd21731e016a100f6f7290",
-    "src/main_text_36650/func_80046294.c": "11700347728c1ba16add1474eec48ab08e9c1d0ee436a4ba29e5ec8dd611d5ed",
+    "src/main_text_36650/func_80046294.c": "4f0e65962ae86662c9a67b8887499dbde053548e4bce94bd2a985b65359c8842",
     "src/main/func_8002FBE4.c": "c2fc1c0ac8852455293d55babd86cf65555caafcf1b908f13a298763bdfaa15f",
     "src/main_text_36650/func_8003E318.c": "b3e9b62be8674fe128e47f4af282f046a31bb3d69631fc8434ed216c824eacdf",
     "src/main_text_36650/func_80036098.c": "8b8ff11353124d078eb9bfbbc24f5536b590be61741301636459be4331f56a5a",
@@ -903,7 +903,7 @@
     "src/main/func_8000EBA4.c": "7ad0a637bf676913f6a8461081d287dabb4ca1721cb539cffadd7b331f0ac197",
     "src/main/func_8000C838.c": "ddb1fce4ce49bec2b74ed563b2bd8427bc4a110b22fb5cd846a2135fd9868f96",
     "src/main_text_36650/func_8003E7C8.c": "1035c1294297add71477b2e6c745d9ba41fd6df64e36d97e53522a3220cbf2ab",
-    "src/main/func_8000E800.c": "ae831a6ba9ee9f71e01ea5f2da3df2f8f9c8bc8caf4ef375c57e0c55958a76a5",
+    "src/main/func_8000E800.c": "aba1cbf2dfc31e9e9bbc62de796b570d5aa0863ed6b16609bdb005e0e797ade1",
     "src/main/func_80025DB0.c": "4d36948c56fe821328acf0a11c3ccbe5ed77299df0583207d91435ba87118a27",
     "src/main/func_800247D0.c": "0182410d7185f0d0b6368b8f5fdb90ea23c3bf42ee6350b4e7684aff355d0b45",
     "src/main/func_8000BED0.c": "242737281da51d1625893e3c3f1f5f60410d24f4aa8379e85ed166b9ca295eaf",
@@ -928,12 +928,12 @@
     "src/main/func_8001EAC8.c": "7c6035ff4d7d790276c61070cdcabf3ce9f85972b00ac7e6af5bcc6bff6056bb",
     "src/main/func_80000D38.c": "492bd088fbee152e97178656ffa3fa34ec5ce502ae8521fc8cb38245776a5fab",
     "src/main/func_80032F00.c": "3920d6aee823e61d2c5218921d73cd6a297f38191182088a6b5340018fe85e03",
-    "src/main/func_8000E0FC.c": "550f25caf8ea610789aa1a9d33f679ce095472c9afbb3e1c34bc823e0a52967d",
+    "src/main/func_8000E0FC.c": "d8a223a35ad59292ba1cf7b450b2db146e40d1a630fea932683906975a606deb",
     "src/main/func_80026610.c": "a90994c8bd3f06e155a49ca7471e77f927e884de0672401f856e98238c61d20f",
     "src/main_text_36650/func_80050384.c": "e5e6539e3fef89412f87b6ef61491a7d47c3073f30b7fd4333d9835e693fb44d",
     "src/main/func_8001B1DC.c": "c65cb53a76e5372e3ca7629db2b23b375b15a1d15901e2965989333c519d03f4",
     "src/main/func_80025C34.c": "eb23981c12d7383314cfa0e960fcd44f91606891a4c88639228aa559a882fa4e",
-    "src/main/func_80020FB4.c": "ba6c51e5a88aff7d9af6cf2422901f2fc90863bf7ec3c044d41719407bb2776d",
+    "src/main/func_80020FB4.c": "cc9ad4ec26f538d91d9c7debe73ac6eb3afd9975c96aa6b0f5841dfa174ca6be",
     "src/main/func_80024770.c": "cef4e64e6be6d3d0a5fb35656fa4f2c7558e24d7f1a6e863e3e37e5b84a593a9",
     "src/main/func_80034710.c": "76374c2bbadc31d65708473c3bdda050484e0dc410c44b146ed0c07e1a83816b",
     "src/main/func_800048DC.c": "b5e45863080e6262d71e751a24e450a7c15bf832ba66b7eae514b319e2025dae",
@@ -950,7 +950,7 @@
     "src/main/func_8002B548.c": "2303a88b985a896b96b79e32717fcfcb03425784688ce14dbd7f7f2875f7aa8f",
     "src/main/func_8001719C.c": "e084dc71eaee201d4bad5ce2d617c84a0645de4f9bc69ac54269548d709753e3",
     "src/main_text_36650/func_800426A8.c": "8de34c74aace1579b1c6132c4dc03ea3d76444149c94895fb952c79ac5f2ad6c",
-    "src/main/func_8001A7E0.c": "0d5ae9f86d9d6d481b31d2f92d9d920a41f3e776966e557996a07ffc019586e4",
+    "src/main/func_8001A7E0.c": "c62dc105810206723406a3c475c5b4d2043aa6d8dcac0504f25995a6ee0a7169",
     "src/main/func_80020630.c": "945ca86e4babecf8921288db207dab863a0d107b1c78ee22b298331286a95877",
     "src/main_text_36650/func_800395E4.c": "bdc76e2ed7fe2fcee1fb65c430e1dbfc6d347fd9cc3636dd6270e7910ab22046",
     "src/main_text_36650/func_800410E8.c": "51aee0975c0c99069cfbac68ec03c538df82f90f4daaf641a9e9d6a6765f5d82",
@@ -981,7 +981,7 @@
     "src/main/func_8001B054.c": "44f7c3861b67c0bf5cc851d6349f17264866136af05e5b3d8fc8eebbc37fb522",
     "src/main/func_80003304.c": "22727fee666d96af28d6c606b4f2cd4537d55cf5d96b833756098c07142af592",
     "src/main_text_36650/func_80051CE0.c": "7a960fb6f379d4af048f90005db9bfd3839155a8655bc5cafc5f9e1ffb952d80",
-    "src/main/func_8000E414.c": "104e0829fc6eb3496ca7db49dc106ba96b58c37d381583af9305c324f5bcdfdc",
+    "src/main/func_8000E414.c": "877bfec263feececd1c6fbdd58ba476e721a6ac30b805562bc5f8f5c42d9f297",
     "src/main/func_8001BD04.c": "c29665baf2b707426a82fc9e6809d83d6e745c8e98350c6a4069334bc8365cf5",
     "src/main/func_80027DB0.c": "6b432cbfffeabbeeeab35bf182b91aed549d25a25c93dea231d650ffdc57dc23",
     "src/main/func_8001662C.c": "c426ab9182dde351e9c66a7cea9aff1f8b55e88739ba80de10bc3fda0b74d696",
@@ -989,7 +989,7 @@
     "src/main_text_36650/func_80036914.c": "f754042660afb85b8d3d932a18400684c0f7a939c4ae3fc72983799524b4da79",
     "src/main/func_80000FC4.c": "6d2d074f3a1700e3488040d88296218eae3291e69e6966d0d96120dd2c5e1a77",
     "src/main/func_800011E8.c": "bf7d9d084aee952acf930adf8857b575b40bca3dc445fdf6e4948ee329eef131",
-    "src/main/func_80023BE8.c": "91ddadead05654362182960d101d2d812875aca8f5dea72048c2756c0d6cb050",
+    "src/main/func_80023BE8.c": "917ffdd8d808410950343d04cbf27d7a122cd2791b7063830e1e37c7a1948450",
     "src/main_text_36650/func_80049F48.c": "514193c8cf1a99d6db3254299d6cb2367f24998dceb6e0d96db8c8788dd6c3d9",
     "src/main/func_8000D790.c": "c0c26c5c9f230be5810fa488b4d973678f7b4b847e3199484f6a7040ed37d440",
     "src/main/func_8001FCD0.c": "d6ad32529ea0b066a40544c1dcfb9fa4e1be0385967494065297cedffbf6a389",
@@ -1044,7 +1044,7 @@
     "src/main/func_800313E0.c": "9f5381905b38740ccb182bec7e53f6804db77d7b66e7a40acf7a117a648f68c9",
     "src/main/func_8002A8CC.c": "9af9131b3c4ccc944ba2c829d8f3604a38315e9aa652d13134f56e95fe668a9e",
     "src/main/func_8001129C.c": "1c49ab813a71d0ff97a5401d01d8258119033b278879abd464d2622ce61ed0b0",
-    "src/main_text_36650/func_8004680C.c": "96f2be6c4076e191aea6739416eaa3eca0cf1b0df9286a978f0bb4486a82d763",
+    "src/main_text_36650/func_8004680C.c": "288a42261c4c6c2ec5cf44d921d665a0825b55c50b559ef5a7b596a02567e6cc",
     "src/main_text_36650/func_800428F8.c": "8248739467f27cf16b348465137e81a8c9a6124421de1f4b142d82ed3b6d725d",
     "src/main/func_80025B64.c": "635f4b130d19ebbfa2131355fbff1e129e88e76b3d34df59469eeb9053bb648b",
     "src/main/func_8001EA54.c": "6b9c99d7433d9d8da1bfdca392e9e2bddba5e91ce1de66653f6dd3b83ac1e78d",
@@ -1055,11 +1055,11 @@
     "src/main_text_36650/func_800396A0.c": "a0a8ba5e5979f30d378c7eaed3c8c52bb5b2675ad5150e9ee446277ffeae16a5",
     "src/main_text_36650/func_80050F10.c": "8dc7c64aa2cc70810799e28b9cdd817918587c8a22029a9e05575f266dcae2cd",
     "src/main/func_80027E8C.c": "eca70b56e6d14dd852fdfd09d03ba7e43e1c4e1e63753dffd71229b189dfecc5",
-    "src/main_text_36650/func_8004648C.c": "de7f5b86aa7422c2e019ade55e9e81c2bc87f2ffe4811d0128883064c8c0af3f",
+    "src/main_text_36650/func_8004648C.c": "39f38aa647c5a0e19c8fdd548f6ecf21bdd2b66228224d9e18c142789e17d2c1",
     "src/main/func_800249E0.c": "33b871c16607eb09b68d66c98a7570654fbb2ae52ea6fc716e192ddc1c20071b",
     "src/main/func_8001ADA4.c": "5104c582718c57343fe9f4a7e07093ef9359a3e768eabfa6d6cd5717cd0462fc",
     "src/main/func_80022D98.c": "da7e43b0fec58c5498c016cc536af9d5d826b7e4b7d4df847828a7e406c2c37a",
-    "src/main_text_36650/func_80045908.c": "c4746be136accdb3c86324bcff40ebc91e9f1b56bb479a9476ff2eb2cf0b9458",
+    "src/main_text_36650/func_80045908.c": "4113a02a2d5cbc249d700aa696d08af2d09a2febc84fb893cf06db52f0b9dd9f",
     "src/main/func_800266BC.c": "c41d49b81bf9456cee59827af3bd02b3719fb8ba310757bc8e6d3692ccce6959",
     "src/main/func_80012404.c": "f557b7e76590902179f1e29edce4c6ecbfd4b0ced6757a28c3d1dced244b595e",
     "src/main/func_80010C64.c": "bb12cdd7ebf019ed94aa5b14011b7b3937a3530240258daf1f8c77de38143406",
@@ -1088,7 +1088,7 @@
     "src/main/func_80026860.c": "d92ec27152e2737c24924259284235de88a5baa1b207a8697648d231559082f4",
     "src/main/func_80010368.c": "6ce9132ae8d233d88c758ea7aea3ace730391d8d2d156cb4db866722fd3492b2",
     "src/main_text_36650/func_8004541C.c": "12addfedef21282cc2f73dcd2ddbf0fb01c6c94d54a76092e527deabe21ebb07",
-    "src/main/func_8000DD44.c": "7c0044b09f634fba474af148c20db43a44cd4a8d4207c437a671b9da9fe2c194",
+    "src/main/func_8000DD44.c": "f39502a11f1e4e1c0c49afb7c5e0a398a94d16ef2415e9b5fce5da5110649e0d",
     "src/main/func_8001EC50.c": "a6364e5b45afeb4d6d1e032ad19f22a891bd17debd63fed46c2290e989c92488",
     "src/main/func_800219B4.c": "2f768bdf92e1ce1fe0baaa230c2fc2cc9a67fa173686e7a8c3cdd2108865c88e",
     "src/main/func_800012C0.c": "80236729f35cdf2a915c02312c7402148571f9da0423a4f556a137126c2e64b5",
@@ -1156,7 +1156,7 @@
     "src/main/func_8002428C.c": "f045a6a24978bb83239cca69aa1da523a23a796c1982ccd5f7c8b618def784e0",
     "src/main/func_80024678.c": "b6a53d09462e0885a6fe0f54ff508b665b4086a3512072faadc02aae3d49f98c",
     "src/main/func_80026670.c": "ae3913bda331f44c7241443f73d89c9b70b7f4148f94cece7c46ac815c3baa4a",
-    "src/main/func_800033C0.c": "5ac3ea111e552a29f3ace64c6e20eae5578c5eebb94e9a3ed1179614612c339e",
+    "src/main/func_800033C0.c": "3b716cabc1950025a10d64133aa69b7ca357ab04177b3670002c341ab8459915",
     "src/main_text_36650/func_80053358.c": "ee2e89a22d7819d657c8b8a3afbb1d5aaf4dfac5f49e625074c67ec642f53dac",
     "src/main_text_36650/func_8004524C.c": "0c3c43e63786f852aa8e1a93af87021f644109b8c1556a56fa1d357411413168",
     "src/main/func_80022370.c": "82eef7bc5943895bef66938c30f81c19f8acff0eaa876bdf3ee2ad4a4c18b7a6",
@@ -1307,12 +1307,12 @@
     "src/main/func_8001C364.c": "994b5f8d295d19cf85658c58a3474536eba7fc0267085f6a3b5899557dab618c",
     "src/main/func_80031334.c": "d50383ec9cf4fbb9a7d952f22b89c1f7d92fa850ab0baf3d9c0199613fe0cd81",
     "src/main/func_80020958.c": "a0b7ac0bff6d79845493e60891aee3edbaf9658789237efd49b78c5ccaa85642",
-    "src/main/func_80011C88.c": "a609a76dbd953a6290fcbfe11c6308bd6972a51a74651b6f56a257547a57ef1a",
+    "src/main/func_80011C88.c": "4dc2cff60923efb82ce0b84757002ec96a56ac59f53ef08f197a84519c920b68",
     "src/main/func_80021700.c": "3605c4cba0fc081cd84cc0ed1c1fc0c9d08b83f4ea173364d7ed219ac4338053",
-    "src/main/func_80013E60.c": "d6c1c5b9108f9e8985633475ae42498fa527e48434a980591cf0dd9b04aa1440",
+    "src/main/func_80013E60.c": "7c8b799cb02aa013960bc1348345fab1cc41f73b84b627647817979503828e8b",
     "src/main/func_8002E10C.c": "3154a9d7baee9b00af0563880862015f244e3947eb1059e613ad7e9689d639e9",
     "src/main/func_80001968.c": "a5637992ec47a3b7c16d39c7e65d68a72baf2e5a2b2517941eda24163f395ee9",
-    "src/main/func_8000EE2C.c": "c8392959df486b5d5f0652a21deaa2b1bf09c5236ede33e9a31d0abf5f75f1d7",
+    "src/main/func_8000EE2C.c": "6326db23e7ae20cd0386481f491dc729147a99375f6c02b75c5274c94bc7a7cc",
     "src/main/func_8002D924.c": "21714ca18e003c75bdfeb68b52551beecb8e2cca8066dd4850d65129026beae4",
     "src/main/func_8002DB7C.c": "222df6d85fb93d0892c25b8a88795c45c1d868597159acc638a3569002cdb05f",
     "src/main/func_8002AEBC.c": "2550535132626dd7dcb4515f7b64fecf33646560a8596db0502f598e696311e7",
@@ -1321,7 +1321,7 @@
     "src/main/func_8002966C.c": "0e3b3a515e6a68c956a37d049549d6ce5eaafe3958dc098887532f5cd04008ab",
     "src/code_80124E10_text_A0630/func_80139358.c": "9c359e06133c18d7795b5a8bc0e9191a4afe004fd672aa06527bcb97d2e8e6a5",
     "src/main/func_8002675C.c": "42734a24543f73c243627043cb9b26eef7daacd3af1c342cb0e7c8e4e2dc374d",
-    "src/main/func_8001157C.c": "7a0abba7178d8d2ae7b071c83522d0d5e6bd7a80663dfe4ce2b0a619a88df554",
+    "src/main/func_8001157C.c": "c5ac9763b3d6677be0adfc47e8a9fafe4c4660538ab145fcd5bc0a48e9301f44",
     "src/main/func_800118EC.c": "a19b33e01871117ab845e69afaddc477f0a08f93bb19d1f83a8de1022329a053",
     "src/main/func_8002A060.c": "e12e9db0a7639e98a7d4d762a4cd66a56e637e8387e0e4674f9d97a84aef162c",
     "src/main/func_8002A900.c": "3b3cc89a6d54bbdaf3f6c9cdb48c1942bbbdcce961e03d508b72f85a57df1728",
@@ -1334,12 +1334,12 @@
     "src/main/func_80018784.c": "daed4df7108af71cfa3a3756eef62c64ba800f61a412cf1ba67677d5c276f6b6",
     "src/main/func_80016E90.c": "b959a083a2ed2410a9a65d0b60d9350be7f12346d313fc36d04fd1ddb12d06a4",
     "src/main/func_800126E8.c": "399b8d0d11a958ad05fb1374f2180f34950bc99c7a86624ab321600f8a660d17",
-    "src/main/func_80019900.c": "a8c65e141e883bcfa62e12f1ec916fee7e24e0757670e8d1eb561ab60d16f17f",
+    "src/main/func_80019900.c": "91cd56b7484607dce0e1d593160b0219ffb01626bf60b12ac3d8c6f49c548a20",
     "src/main/func_80001C30.c": "6c03eea28c473cfde787b02a6e5387a2b7ba787695ff75414516826d5b191911",
     "src/main/func_8000FF90.c": "69fa0d83ac42eda673a4f5472e3676e1c1478d4b8875e3f6ef3fc5709b857232",
     "src/main/func_80018C1C.c": "990beedd8a9537ec3dd6717ad42a57f383ea39b58ca1f043f8f6f82a28b02edc",
     "src/main/func_800192B0.c": "22b318e370c3f76b65af5a8f01c88c266b97d9816dca9abe1a63447544ea7835",
-    "src/main/func_8000CF10.c": "0231858b23f661ee762d023c630fb6ebbefe24cecd90e0f0aa4afe7590ff26b5",
+    "src/main/func_8000CF10.c": "a16fa827103f089c3751463446a3f5e2e0ba314f3def3689108a8dc8894ff61f",
     "src/main/func_8001B984.c": "b504e07dc1f80ef75ef6f19ab3cd904c3fb2e2cc6dff58ac290784ce8c93a6fc",
     "src/main/func_8001B7F4.c": "c8f3939f8e5c6b0619e4ac8b7f97ea9b331cd3435f40ea5af2b59d63c4973f31",
     "src/main/func_80018990.c": "9c0581d7760d352af8211f0f898a3e83168fadf2908fd929a46ff809f6cbe8d3",
@@ -1348,13 +1348,13 @@
     "src/main/func_80009304.c": "f3e6afdcbfe3ae4ac837c1aa70ce1c59969de4dfb1a25a58ead709d2f87719ce",
     "src/main/func_80018E20.c": "8b0200c152a0522c41339864bab5f6e5ed11dc4c6ebe02ccb3a81120fc178614",
     "src/main/func_8002D800.c": "4c6f57ef36602f3ab2ce600acaf65c54b485e83cee5234851ee2a41c48f8bd83",
-    "src/main/func_800231EC.c": "a51d067dd9d514de8b55c33b5801f51788e79f41254e45b05a3b66c683231cc1",
+    "src/main/func_800231EC.c": "4e81df26c1d3081e1ecfeab76f638478b4365fe667ca2d19fe193bac509a97d5",
     "src/main/func_80028CA0.c": "1c7a9bae4664b88808610e34b9e984814e158baa52c9a8b5b96718e8da72136f",
     "src/main/func_80014288.c": "5f05b561135f27f110a37e574dd1c1d4c09e9eef9428885ce5f294b87cdc4491",
     "src/main/func_80010D08.c": "7b46e5b108c6fd01ab8ac8aee3ad82eda62eabf7d6effc2ff8939b326f7790eb",
     "src/main/func_80019F00.c": "54178e0793b60c22341c53661fd88efad1c2e17002609bb5ad9228c4b918e831",
     "src/main/func_80006020.c": "5eaf763644f5db93e85b3afeb2ef6e68c0cc9504151cceac2b5c1aba3b6abb93",
-    "src/main/func_800234FC.c": "22bd1d3fe030d89a3ef82080cafb6a7f3868cca3357fe8f1229c4fc0100239cc",
+    "src/main/func_800234FC.c": "e1eee7f6843e2a5fc471fed7b11239d7be5da31c45bb1b7e5237fd33aee97207",
     "src/main/func_8000FB28.c": "4b0cb166ddc5d0b7e2dcfbbf119cb391d90a511cc0a628bfffd95a4fe787eefb",
     "src/main/func_8000F848.c": "0a51d0dc7546c9eaa468859e86d879adb81ca9f6eb6e68063a884f41585465b3",
     "src/code_80124E10/func_801325FC.c": "972ba62aeba8fa8e51875283e5f54cdcd6d09af45784e83c316ed637a6b1ee9a",
@@ -1374,46 +1374,51 @@
     "src/main/func_8002B8B4.c": "26df61887eafcf6432103bd93f2e9966d5ffb6c29a8502ee8860e36248d98396",
     "src/main/func_800298F0.c": "ba2ad909c2a3ceef0ca45c3b3b7949040fd4aff5d0f41066a15512da8cc271c2",
     "src/main/func_8002897C.c": "f00e9f41c398013c905f5fba8a33c73723703311d29319d7a4ac92690c626adb",
-    "src/main/func_80008CCC.c": "6b5392ed44e5428efff4ae63c3e3e2b8653b0addf881f3f1bdac7bbaa1f099c0",
-    "src/main/func_800215D4.c": "e61c6c52bbe49a3df0758f3c66fa980b608c7cfc80cef2d2b1da51ba88e4b5f7",
-    "src/main/func_800230D0.c": "c3d5ce61d48f3f0c20e86ec9d71908b2d3be88b2358d427e0fce9b564664bb57",
-    "src/main/func_80015FAC.c": "b6a266856d79cdcc7abfa171ace703d9d42f7f7784e3c2e09370570c64c63aab",
+    "src/main/func_80008CCC.c": "0bb2fd40f17c7aad1d6220d50bbf0f5116de189850a8cca9cd34bac11c806143",
+    "src/main/func_800215D4.c": "05b727f62f21e61cfd30a769163a85d90c63b8b5db3ecffd076f824989bf1a58",
+    "src/main/func_800230D0.c": "242aba88d7ffaa0321f010817e89b27cead9ad7e072e861e92be371282b5c08c",
+    "src/main/func_80015FAC.c": "81d080831b92b1e1b1d50b22233d14b8a5e99ea1985ad1a4626e1ef76542aa4c",
     "src/main_text_36650/func_80053C18.c": "a37137753dbf28c186a995f2056dd9a64e12f158cf270c50f90b33d3de83710d",
     "src/code_80124E10/func_801254DC.c": "520b6fdbf4b0679ee2d12457da10c278db697d7c1d1a22058dbbb0ca51b011e0",
     "src/main/func_80029800.c": "e1db3635ddd0df6daa3dd2d9e2b851ea382b68e10f3a5960e43676b8506d923b",
-    "src/main/func_8003064C.c": "c92fb2acf66810d4b1cfb55c16f7de9e33a0c00226d3258d19556f58413d8fa7",
+    "src/main/func_8003064C.c": "b9b970dabd8b115893ef5ed6d06186c97f5bc3f75686199072023d47d53959c8",
     "src/main/func_80029460.c": "a22660fd4278f3250eec342645a453f482abfe92eb2feb06c678e7c25e0d5274",
     "src/main/func_8000EAA0.c": "d44407323ceffc223041a58e4097dd1e6bfcfdab205afbcec5851c04a252d694",
-    "src/main_text_36650/func_80053D6C.c": "b07628dc3d3114d60920910e5544b74e7eb9df001503975d97a329c886a39889",
-    "src/main/func_800167B8.c": "98bf81cfb8273d78bd9a332e64f8cf34328bca859704c3ee07d9f186ff5f9c05",
+    "src/main_text_36650/func_80053D6C.c": "5d3185fe20b7531ae6fc5d54b97368f1e368acdf59b1e67214a8e60399b29a11",
+    "src/main/func_800167B8.c": "a0513573f9b9d1c148d972c1b4b0a2b69c580f35755c4e60d33cc26dece8a311",
     "src/main/func_80020210.c": "d1d936974a58e4ad22696141494adc136d98167126e4a60e9c7d0b2001e12bc2",
-    "src/main_text_36650/func_80053900.c": "74434f48b1ecdc600837fbcdd00a49119e44f3f14deb5f5a3770ccf44807294f",
-    "src/main_text_36650/func_80053ECC.c": "a8b33da707353cd64069fb1d71ea7ea2b9f6c28ae858a83f6158c5dbc2c2488b",
-    "src/main/func_800119AC.c": "bb5acd4031c435dbe61bd19e945eb1019a2d7d06730583293ec0a0401bab635d",
-    "src/main/func_8001290C.c": "38efc57cbc2d81dfd6fd3df15853e6de45937cf442cb6ec5ddd3e39d60f30f59",
-    "src/main/func_8000D940.c": "f149da077ab0c9f40bb6c30560228cfe2a2b060045f11a96c59e1d1a36a40509",
-    "src/main/func_8002DE48.c": "3a1f78f8a63c6319d367b94a7081e48cbb7f4b6b7a2aa2dae8d7ee46fd434a7d",
-    "src/main/func_800238E8.c": "2d3d11ffaaa054ec00e8684e2d11489bc5e46d2dc4a6d0a41c9c6aef877eb34c",
-    "src/code_80124E10/func_8012694C.c": "70ca4295866ac1e6fce32bd798f3ea72cf7c9ba0378f756d5381a1c04ba0a67e",
-    "src/main_text_36650/func_800536D0.c": "3aa7517de93457154a19cb6e579065804f4c66961a66c176be9c9f7cd9a9c122",
-    "src/main_text_36650/func_80054290.c": "885e6dc96691a85c0da424931aa611463e6b50c776f6b4d621107cee641da8a9",
-    "src/main/func_80012AEC.c": "616b6a51f45af761ba334b4562365dee91c68302df8bac09c19ffe06376b64d2",
-    "src/main/func_800178AC.c": "525a3c2e7bf8252cddcce25375e9f09100b9a03b7b5850ca103452231b75b78e",
-    "src/main/func_8002EDF0.c": "b959743004cb038657370f9824c086a8aecbcdfed8f4cc123bdf8bc24c1e8012",
-    "src/main/func_8000DBC8.c": "7caad7742c591f08e8ae23f493ff3ad8b47deec469e4ff3954159f6171347299",
-    "src/main_text_36650/func_800552B0.c": "a8df7a39a39bc9ffa4f9b3ab76af6e725b1ae398861f04f9b1749e2001e4bf57",
-    "src/main/func_8001F3C8.c": "16d175ece0a85c5423375e4715df66412e7ce754ffd9e6827b52704a9fa9535d",
-    "src/main/func_8000DDFC.c": "c1475b0a75d5e37a77d0490346438c48132cd93d1d80f1d79dbe070ba5803a02",
-    "src/main/func_800195C0.c": "ac5e9bd4ddc0c8878337a1255e42e57d29df2b0dcda1708c7ddea4e348c36e54",
+    "src/main_text_36650/func_80053900.c": "1eea6ffecfe159b08ba3b7684849991a29755efa7bdcdea0ead8428e61d1d8a1",
+    "src/main_text_36650/func_80053ECC.c": "819c460d4f339dc7e3812824e63988ab58654987d1769e2a116372508c2138e3",
+    "src/main/func_800119AC.c": "bad34d11ae7f05be16446fd79db18495605418e8ee64e5ec9ecb1224dc2807c0",
+    "src/main/func_8001290C.c": "09fa940c8df7ecfb1b44a06d90378c47c20fd6945e0538f7b49bf9b700c96b9f",
+    "src/main/func_8000D940.c": "a51a6aa1f9f8e3cd6722aff308a23c115aae1378cb01587c4687f7c4010d94b3",
+    "src/main/func_8002DE48.c": "120d4aa07e254083e8763fb751a6553898a10629091046dc17f01ebdf12cc73f",
+    "src/main/func_800238E8.c": "9cda103805fecc0e8183209a8f482b762fadd2d85a1d5f6d7ff483799023c523",
+    "src/code_80124E10/func_8012694C.c": "5dbee6bc94e42f1026a97a7b329a128a4a2e50242ba6f26342fa0440c8a04cf1",
+    "src/main_text_36650/func_800536D0.c": "5864872b547a6b1c0396d9425bf93771b5eaa518adf30ccf07fd64cdabb4e49e",
+    "src/main_text_36650/func_80054290.c": "942e66e6bb7bb22d0af4ce6f57c21e89eb771c6bc425184e7b286cfd4329bc60",
+    "src/main/func_80012AEC.c": "3ff6ace58a9a423b5775036c21c5da3c506edc75f614cf6da9be334830cb2c63",
+    "src/main/func_800178AC.c": "467898dce3ec7f424d39bfbf59a123dde3b1f371e202cd61a9ec9f2de499c3db",
+    "src/main/func_8002EDF0.c": "339fcc139e6de9c4bbaa90dc3e0c16eaba9e1c29bf80cef0f0bd0b5053a6c73c",
+    "src/main/func_8000DBC8.c": "d8cbe08285bf63e4829f87c9b0662cff54bb2d2e8f68d00d0bf3dc9fed1b8057",
+    "src/main_text_36650/func_800552B0.c": "d401f14debd65340945e6c8e42925a8a33a7492195a9c78b4e94095aeb2a93cf",
+    "src/main/func_8001F3C8.c": "5c1e31081a147e376bf896e0ff0d7d80c5a80e115c452a8a71e28d592d5b16f1",
+    "src/main/func_8000DDFC.c": "9aee14641819868e579d3ced959803ead0274be65e57cc2c40a8c29ec596bbe1",
+    "src/main/func_800195C0.c": "45a8384bdabdb7e2460568f242ca0437c7828874f657f3af34040782f5026129",
     "src/main/func_8002286C.c": "5fc6a618d3b36b91eb03af333314a0c46d69b5ccf9a90afb5687cd094608eebb",
-    "src/code_80124E10/func_80126C58.c": "454f8e449d0b771613ef3c638a31e7e1c8de434aadfeb9609f404306d941c387",
-    "src/main/func_8000A2D8.c": "cea87eeaaa6ee5d05a9df83dc7ab93fbfb34551f3e4f9f226bafd08214d58adb",
-    "src/main/func_80016150.c": "ac0f0d4f765e1ae208a64508df8b2f034b2aa5b95f4f22f9c4380dbfb16fe31f",
-    "src/main/func_8002F278.c": "c2627c65b7385d3da383ed495a00b1a32221b01fbc5997119d9bae96c44f60c8",
-    "src/main/func_8001695C.c": "cc03ea03c758695e6d1625386f4cb90369815da31709909496c6420bb49ae71b",
-    "src/main/func_8000141C.c": "368309d9f21a2c1dd188ae754de85840cfc8822fdfc3ca6d44c36034fe70fc92",
-    "src/main/func_8002E404.c": "b322d8a673108bda2406ab928683ff03fe1ad63931ac0bc0a9c23e2ff5de92b3",
-    "src/main/func_8002E8C0.c": "09beab777d1c81a384608cde23cfd7a213d55c5f626bee03f49b2062fb78cf7b"
+    "src/code_80124E10/func_80126C58.c": "43920b1d5abae843e381a3482ac258d4d7ae7115fd5ba8dec4db52a653bf1583",
+    "src/main/func_8000A2D8.c": "44219b129d467941e4fbd750addd69f9ec345dbb965cfec376bae4be9bc7e724",
+    "src/main/func_80016150.c": "7dbdcf0dcd145e07ed9ade583a90caac638d8d6aaf90b7bacc2e1015fb228d53",
+    "src/main/func_8002F278.c": "1110205162289d330272acf7e76a7130f777fe9b4d794eb19644aa37bb6a4de7",
+    "src/main/func_8001695C.c": "8476e087dd743c49c80d0eced138661909f627ba90bd806e70e28378187338c7",
+    "src/main/func_8000141C.c": "79ef8fe17063239abc48058d34c974beb1a809560729839ce9a7238601ba05cc",
+    "src/main/func_8002E404.c": "d16a3bcbd22c5b85569c6b3e02c567c0e20aab507568e0b867ae343af052d1a4",
+    "src/main/func_8002E8C0.c": "bc254a53b6c554181db39f122c77d83cdfaadaeddb90f797ec8c21f67791fddf",
+    "src/main_text_36650/func_80045C08.c": "6011eedbb98942a971899635fb5fb04e0268c5edd573a7bb0850900faa16fa2d",
+    "src/main/func_8002CAE4.c": "6f249d88d96ee8ba95f474e13e0c69d246340c0a1e335e0760b88c9147310609",
+    "src/main/func_80017C20.c": "924350fae4b276d2d627d7cf6b15a837aa4c897c75a6574a94d008085a579370",
+    "src/main/func_800130D0.c": "06c7911c71ca504af0fc553fe075931960a35f3e2285148d1ce2aa64072e37ba",
+    "src/main/func_80013918.c": "a6b36d7133bc16226dd41c280af72f00865f6101dd12e6d490ae745e50359427"
   },
   "accepted": [
     "__osCheckId",
@@ -1495,6 +1500,7 @@
     "allocSpriteSlot",
     "allocStreamEntry",
     "allocVoiceNode",
+    "allocVoiceSlot",
     "allocZeroedChunk",
     "animSampleTrack",
     "appendBackdropDl",
@@ -1546,6 +1552,7 @@
     "binarySearchRecords",
     "bootGameSystems",
     "bootSystem",
+    "bounceActorOnHitMtx",
     "boxVisibleWithDepth",
     "boxesOverlap",
     "buildAxisTransform",
@@ -1558,6 +1565,7 @@
     "buildLookAtMatrix",
     "buildQuadDisplayList",
     "buildQuadPackets",
+    "buildRenderDisplayList",
     "buildTransformMtx",
     "cacheScreenHalfSize",
     "callUpdateCallback",
@@ -1634,6 +1642,7 @@
     "createEffectObject",
     "createEffectTask",
     "crossVec3",
+    "cullObjectQueue",
     "dataBankBufSize",
     "dataBankUpdateSlot",
     "deactivateAudioVoice",
@@ -1667,8 +1676,13 @@
     "effectFadeTask",
     "emitIrisScissor",
     "emitModelDrawList",
+    "emitShadedQuad",
+    "emitShadedTriangle",
     "emitTextCommand",
+    "emitTexturedQuad",
+    "emitTexturedTriangle",
     "emitTrailSegment",
+    "emitTriDisplayList",
     "emitTriangleCmds",
     "emitVehicleParticles",
     "enableBackdrop",
@@ -1705,6 +1719,7 @@
     "findLastChainNodeAtLeast",
     "findLowestAddrFreeBlock",
     "findMemCardFile",
+    "findMeshFaceHit",
     "findMeshPolyOfType",
     "findPolyEdgeHit",
     "findPoolItemLink",
@@ -1724,6 +1739,8 @@
     "flushHeapRegionPendingBlocks",
     "flushWorkerCallback",
     "forEachSprite",
+    "formatExponentDigits",
+    "formatFloatGeneral",
     "formatNumberToBuffer",
     "formatUnsignedBackward",
     "frameMessageLoop",
@@ -3090,6 +3107,7 @@
     "getSlotBindEntry",
     "getSlotLookupEntry",
     "getSoundSlotFlag",
+    "getStackedItemY",
     "getStatusByte",
     "getStreamErrorFlag",
     "getStreamFileSize",
@@ -3263,6 +3281,7 @@
     "matrixToQuaternion",
     "maybeRegisterUpdateCallback",
     "maybeRunIrisTransition",
+    "measureTextWidth",
     "memCardAllocateFile",
     "memCardDeleteResultToMsg",
     "memCardLoad",
@@ -3291,6 +3310,7 @@
     "noopEntryInit",
     "noopMainInitHook",
     "noopMenuCallback",
+    "normalizeQuat",
     "normalizeVec3",
     "normalizeVec3InPlace",
     "normalizeVec3Thunk",
@@ -3399,6 +3419,7 @@
     "putTextChar",
     "quatDot",
     "quatLerpShortPath",
+    "quatMultiply",
     "quatSlerp",
     "quatToMatrix",
     "queryMemCardFileStates",
@@ -3603,8 +3624,10 @@
     "runGfxMessageLoop",
     "runIrisCloseTransition",
     "runIrisTransition",
+    "runLinkedBumpTask",
     "runMenuIntro",
     "runMenuLoop",
+    "runMenuPanelTransition",
     "runMenuSelection",
     "runMenuTransition",
     "runMenuTransitionAlt",
@@ -3625,6 +3648,8 @@
     "runSpriteFrameLoop",
     "runSpriteGroupStepTask",
     "runSpriteSequence",
+    "runSpriteSettleTasks",
+    "runSpriteSlideTasks",
     "runStreamOpcode",
     "runTitleIntro",
     "runTitleScreen",
@@ -3760,6 +3785,7 @@
     "setupAudioStreamIfReady",
     "setupSfxCue",
     "shiftSampleLength8",
+    "showRecordEntryText",
     "shutdownAudio",
     "shutdownDataBanks",
     "siDeviceBusy",
@@ -3805,6 +3831,8 @@
     "spawnOrbitEffect",
     "spawnPanelSprites",
     "spawnParticleBurst",
+    "spawnPickupPopup",
+    "spawnPlayerCountTitle",
     "spawnPositionalSfx",
     "spawnPositionedEffect",
     "spawnRingBurst",
@@ -3824,6 +3852,7 @@
     "spawnSpriteList",
     "spawnSpritePair",
     "spawnSpritePos",
+    "spawnTextSprites",
     "spawnTimedEffectAt",
     "spawnTintedMenuSprites",
     "spawnTintedMenuSpritesIfMissing",
@@ -3866,6 +3895,7 @@
     "stepIntValue",
     "stepMenuCursor",
     "stepMenuIntro",
+    "stepPlayerCursor",
     "stepRangedValue",
     "stepScriptNodes",
     "stepSequenceTracks",
@@ -3901,6 +3931,7 @@
     "sumHeapRegionBlocks",
     "sumRawBlockSizes",
     "swapWorkerSlotValue",
+    "sweepEntityAgainstSectors",
     "syncLinkedSprite",
     "takeListNode",
     "tickMenuCursorBlink",
@@ -3953,6 +3984,7 @@
     "updateActiveMenuFlags",
     "updateAnimBlend",
     "updateAnimEndFlag",
+    "updateAnimTrack",
     "updateAudioEnvelope",
     "updateAudioFrame",
     "updateAudioStream",
@@ -3967,6 +3999,7 @@
     "updateEffectObject",
     "updateEffectOrigin",
     "updateEntryVisibility",
+    "updateFollowCamera",
     "updateFrameTiming",
     "updateGroundPuff",
     "updateLookAtView",
@@ -3985,12 +4018,14 @@
     "updateMenuForTvType",
     "updateMenuIdleReturn",
     "updateMenuIntro",
+    "updateMenuItemFocus",
     "updateMenuItemPanel",
     "updateMenuItemSlide",
     "updateMenuItemView",
     "updateMenuLabelText",
     "updateMenuScreen",
     "updateMenuSpriteSelection",
+    "updateMenuSpriteStates",
     "updateMenuTimer",
     "updateMenuTransition",
     "updateMirroredCoord",
@@ -4004,6 +4039,7 @@
     "updatePadButtonEdges",
     "updatePagedMenu",
     "updatePagedMenuSecondary",
+    "updatePlayerMenuSelection",
     "updatePlayerReady",
     "updatePositionalSfxVolume",
     "updateResultsScreen",
@@ -4114,7 +4150,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8012B1F4",
+      "function": "updateLaunchPhase",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4142,7 +4178,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8012060C_raw_slot_02",
+      "function": "runSlotCountdownTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4170,7 +4206,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80138DBC",
+      "function": "animateMenuCursor",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4182,7 +4218,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8012078C_raw_slot_01",
+      "function": "playRandomIdleAnim",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4194,7 +4230,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801207FC_raw_slot_04",
+      "function": "emitSparkBurst",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4238,7 +4274,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80120EDC_raw_slot_00",
+      "function": "tickEffectSpawnTimer",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "runPickupTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4246,7 +4286,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80120F8C_raw_slot_02",
+      "function": "applyTurnInput",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4254,7 +4294,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8012123C_raw_slot_02",
+      "function": "setSteerAnimationAlt",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4274,7 +4314,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801214B0",
+      "function": "runRaceResultTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4286,11 +4326,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801216F0",
+      "function": "runResultTask",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8011BE40",
+      "function": "updateSparkDrop",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4302,7 +4342,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801218F0",
+      "function": "runDuelResultTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4310,11 +4350,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801295A0",
+      "function": "updateRowBoundedMotion",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010DD48",
+      "function": "spawnSplashBurst",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4342,7 +4382,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80121B00",
+      "function": "loadCharacterCueAssets",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4374,7 +4414,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8011E494",
+      "function": "tryLandOnSurface",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4382,7 +4422,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8010E048",
+      "function": "pickNearestWaypoint",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4390,7 +4430,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80121D48_raw_slot_04",
+      "function": "func_80121D04",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "claimSteerOverlapEffect",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4398,7 +4442,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80121F5C_raw_slot_04",
+      "function": "claimOverlappingEffect",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4406,7 +4450,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80132CFC",
+      "function": "stepEntityPhysics",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "runDebrisTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4434,7 +4482,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801223C0",
+      "function": "updateActorAim",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4446,7 +4494,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80133114",
+      "function": "updateLatchedDebris",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4470,7 +4518,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80112924",
+      "function": "updateSteeredActor",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4478,7 +4526,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122838",
+      "function": "updateActorTarget",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4486,19 +4534,19 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122A68_raw_slot_00",
+      "function": "runMenuEffectSequence",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122C7C_raw_slot_01",
+      "function": "stepLinkedActor",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122CE4_raw_slot_00",
+      "function": "smoothLinkedEndpoints",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80122CF4",
+      "function": "chooseAimTarget",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4538,7 +4586,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80123130",
+      "function": "updateVehicleSteer",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4550,7 +4598,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80123484",
+      "function": "setSteerAnimation",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4558,7 +4606,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80123634",
+      "function": "bounceActorOnHit",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4598,11 +4646,11 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_801243B0_raw_slot_01",
+      "function": "runTrailActorTask",
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_8012F66C",
+      "function": "updatePlayerInput",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4630,7 +4678,7 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "func_80125F18",
+      "function": "runLinkedPairTask",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4658,18 +4706,18 @@
       "reason": "func_80125318: not identical yet"
     },
     {
-      "function": "func_80130394",
+      "function": "steerAroundObstacles",
       "reason": "func_801253D4: not identical yet"
     },
     {
       "function": "runTripleSpriteSequence",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ritdim7g/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ritdim7g/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-sv9c5mtk/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-sv9c5mtk/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 124, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1536,
+  "matched_app": 1544,
   "build_tools": {
-    "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
+    "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }

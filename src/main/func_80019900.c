@@ -61,7 +61,7 @@ void offsetPointToWorld(Vec3 *, void *, Vec3 *);
 void transformBoxToLocal(void *, void *, void *);
 f32 quatDot(Vec3 *, Vec3 *);
 u8 aabbOverlaps(void *, void *);
-u8 func_80017C20(Query *);
+u8 findMeshFaceHit(Query *);
 
 /* Tests the entity's box against each mesh group and object, and records each triangle hit into the result (first hit, then a summed normal for close hits). */
 void func_80019900(Entity *entity, Query *result) {
@@ -97,7 +97,7 @@ void func_80019900(Entity *entity, Query *result) {
                     meshQuery.mesh = mesh;
                     meshQuery.unk18 = 0;
                     meshQuery.unk1C = 0;
-                    while (func_80017C20(&meshQuery)) {
+                    while (findMeshFaceHit(&meshQuery)) {
                         offsetPointToWorld(&meshQuery.pos, obj->mat, &meshQuery.pos);
                         if (result->hit_count == 0) {
                             result->hit_count = 1;

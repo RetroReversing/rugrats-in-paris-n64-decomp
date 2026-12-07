@@ -20,8 +20,8 @@ s32 audioVoiceIsActive();
 s32 clearVoiceState();
 s32 unlinkVoiceFromGroup();
 extern u8 gVoiceFreeHead;
-extern u8 D_8011BE1C;
-extern u8 D_8011BF14;
+extern u8 gKeptVoiceCount;
+extern u8 gTransientVoiceCount;
 extern char gVoicePool[];
 extern char gVoiceHandle[];
 extern char D_8011BFD5[];
@@ -63,9 +63,9 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
             }
             gVoiceLastIndex = groupId;
             if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
-                D_8011BE1C -= 1;
+                gKeptVoiceCount -= 1;
             } else {
-                D_8011BF14 -= 1;
+                gTransientVoiceCount -= 1;
             }
         }
         M2C_FIELD(voice, s32 *, 0x60) = -1;

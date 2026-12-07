@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000D940(s32, s32, s32, u16, s32);         /* extern */
+f32 getStackedItemY(s32, s32, s32, u16, s32);         /* extern */
 f32 getAlignedTextX(s32, M2C_UNK *);                  /* extern */
-M2C_UNK func_8000DDFC(s32, s32, f32, f32);          /* extern */
+M2C_UNK spawnTextSprites(s32, s32, f32, f32);          /* extern */
 
-/* Sets one cell of a sprite grid (gridWidth cells per row): measures the cell's extent, then writes slotValue and the layout into it via func_8000DDFC. */ void func_8000E0FC(s32 gridBase, s32 col, s32 row, s32 slotValue, u16 gridWidth, u16 flags) {
+/* Sets one cell of a sprite grid (gridWidth cells per row): measures the cell's extent, then writes slotValue and the layout into it via spawnTextSprites. */ void func_8000E0FC(s32 gridBase, s32 col, s32 row, s32 slotValue, u16 gridWidth, u16 flags) {
     M2C_UNK cellSize;
     f32 cellExtent;
     s32 cell;
@@ -33,5 +33,5 @@ M2C_UNK func_8000DDFC(s32, s32, f32, f32);          /* extern */
     colIdx = col & 0xFFFF;
     cell = gridBase + (colIdx * 4) + (gridWidth * rowIdx * 4);
     cellExtent = getAlignedTextX(cell, &cellSize);
-    func_8000DDFC(cell, slotValue & 0xFFFF, cellExtent, func_8000D940(gridBase, colIdx, rowIdx, gridWidth, (s32) flags));
+    spawnTextSprites(cell, slotValue & 0xFFFF, cellExtent, getStackedItemY(gridBase, colIdx, rowIdx, gridWidth, (s32) flags));
 }

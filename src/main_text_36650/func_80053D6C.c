@@ -1,28 +1,28 @@
 #include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 extern void memcpy(void *, void *, s32);
-extern u8 D_80061C56;
-extern s8 D_80085594;
+extern u8 gExponentLetter;
+extern s8 gKeepFractionZeros;
 
-void func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)
+/* Writes a value as d.ddd followed by gExponentLetter and a signed exponent; trailing fraction zeros are dropped unless gKeepFractionZeros is set. */ /* Writes a value as d.ddd followed by gExponentLetter and a signed exponent, dropping trailing fraction zeros when gKeepFractionZeros is zero. */ void func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *out)
 {
     s32 fracLen;
-    s32 expAbs;
+    s32 absExp;
     s8 *cursor;
-    u8 *srcDigits;
-    u8 first;
+    u8 *src;
+    u8 lead;
 
-    srcDigits = digits;
-    expAbs = exponent;
-    cursor = dst;
-    first = *srcDigits;
-    *cursor++ = first;
+    src = digits;
+    absExp = exponent;
+    cursor = out;
+    lead = *src;
+    *cursor++ = lead;
     *cursor++ = '.';
-    srcDigits++;
+    src++;
     fracLen = digitCount - 1;
-    memcpy(cursor, srcDigits, fracLen);
+    memcpy(cursor, src, fracLen);
     cursor += fracLen;
-    if (D_80085594 == 0) {
+    if (gKeepFractionZeros == 0) {
         if (cursor[-1] == '0') {
             do {
                 cursor--;
@@ -32,20 +32,20 @@ void func_80053D6C(u8 *digits, s32 digitCount, s32 exponent, s8 *dst)
             cursor--;
         }
     }
-    *cursor++ = D_80061C56;
-    if (expAbs < 0) {
-        expAbs = -expAbs;
+    *cursor++ = gExponentLetter;
+    if (absExp < 0) {
+        absExp = -absExp;
         *cursor++ = '-';
     } else {
         *cursor++ = '+';
     }
-    if (expAbs >= 100) {
-        *cursor++ = expAbs / 100 + '0';
-        expAbs %= 100;
+    if (absExp >= 100) {
+        *cursor++ = absExp / 100 + '0';
+        absExp %= 100;
     }
-    *cursor++ = expAbs / 10 + '0';
-    expAbs %= 10;
-    cursor[0] = expAbs + '0';
+    *cursor++ = absExp / 10 + '0';
+    absExp %= 10;
+    cursor[0] = absExp + '0';
     cursor[1] = 0;
 }
 
