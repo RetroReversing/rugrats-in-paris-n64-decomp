@@ -71,7 +71,7 @@ void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
 void offsetPointToWorld(Vec3 *, void *, Vec3 *);
 void transformBoxToLocal(void *, void *, void *);
 u8 aabbOverlaps(void *, void *);
-u8 func_80017C20(Query *);
+u8 findMeshFaceHit(Query *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 float sinRad(float);
 float cosRad(float);
@@ -175,7 +175,7 @@ void updateFollowCamera(Cam *cam, Player *followTarget) {
                     query.mesh = mesh;
                     query.unk18 = 0;
                     query.unk1C = 0;
-                    while (func_80017C20(&query)) {
+                    while (findMeshFaceHit(&query)) {
                         offsetPointToWorld(&query.pos, obj->mat, &query.pos);
                         dist = vec3DistanceBetween(&player->pos, &query.pos);
                         found = 1;

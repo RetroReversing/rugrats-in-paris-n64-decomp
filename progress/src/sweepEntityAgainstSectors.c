@@ -62,7 +62,7 @@ void offsetPointFromOrigin(Vec3 *, void *, Vec3 *);
 void offsetPointToWorld(Vec3 *, void *, Vec3 *);
 void transformBoxToLocal(void *, void *, void *);
 u8 aabbOverlaps(void *, void *);
-u8 func_80017C20(Query *);
+u8 findMeshFaceHit(Query *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 
 extern struct { u32 v; } gSectorCount;
@@ -115,7 +115,7 @@ extern struct { Group *v; } gSectors;
                     sweepQuery.mesh = mesh;
                     sweepQuery.unk18 = 0;
                     sweepQuery.unk1C = 0;
-                    while (func_80017C20(&sweepQuery)) {
+                    while (findMeshFaceHit(&sweepQuery)) {
                         offsetPointToWorld(&sweepQuery.pos, obj->mat, &sweepQuery.pos);
                         hitDist = vec3DistanceBetween(&entity->p0, &sweepQuery.pos);
                         if ((hitResult->hit == 0) | (hitDist < bestHitDist)) {

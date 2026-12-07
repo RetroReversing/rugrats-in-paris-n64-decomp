@@ -20,7 +20,7 @@ extern int D_800A0000[];
 extern int D_8011BD40[];
 extern int D_800BCC68[];
 extern int D_800C0140[];
-extern Obj *D_800A16D8[];
+extern Obj *gLinkedPair[];
 Obj *allocZeroedChunk();
 void updateOrbitCamera(void *, Obj *, float, float, float, float, float, float, float);
 void updateFollowCamera(void *, Obj *);
@@ -96,7 +96,7 @@ void func_80121D04(void) {
     } else {
         initTrackTiming(o, D_8011F817 * 76.8f + 1280.0f, D_8011F817 * 0.06981317f + 1.5707963f, 0x1E, 0, 1);
     }
-    D_800A16D8[s4->m4] = o;
+    gLinkedPair[s4->m4] = o;
     if (kind == 1 || ((D_8011F7DC & 0x800) && c->m4 == 0)) {
         updateOrbitCamera(D_8011BD40, o, 768.0f, 3.1415925f, 320.0f, 0.0f, 320.0f, 1.92f, 10.0f);
         voice = playSfx(0x37);

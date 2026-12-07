@@ -8820,6 +8820,22 @@
   "score_after": 630
  },
  {
+  "function": "emitTriDisplayList",
+  "text": "Profile probe: this saved C scores 1100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480453.6209111,
+  "score_before": 1775,
+  "score_after": 1100
+ },
+ {
+  "function": "steerAroundObstacles",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3649 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 5612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480457.60463,
+  "score_before": 5612,
+  "score_after": 3649
+ },
+ {
   "function": "spawnTextSprites",
   "text": "Profile probe: this saved C scores 1976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8868,7 +8884,7 @@
   "score_after": 995
  },
  {
-  "function": "func_80017C20",
+  "function": "findMeshFaceHit",
   "text": "Profile probe: this saved C scores 10486 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 12541 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480510.747361,
@@ -9822,7 +9838,7 @@
   "score_after": 945
  },
  {
-  "function": "func_80017C20",
+  "function": "findMeshFaceHit",
   "text": "Best score is 8488 after 92+ attempts. The draft is far from the target: the target has 256 instructions and the draft has 236. The target frame is 0xd0 and the draft frame is 0xc0. The target keeps arg0 in s3 and saves 8 registers. Next step: rewrite as structured C with a while loop over records and an inner for loop over the segment rows, then compare the frame size.",
   "by": "claude-sonnet-10",
   "created_at": 1796593024.978201,
@@ -10238,7 +10254,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ace370e5f30532f4ed73a6ee460739f0c0ba30bcc38cb153118914da95c6a177"
  },
  {
-  "function": "func_80017C20",
+  "function": "findMeshFaceHit",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new attempts this session. 92+ attempts already, best score 8488. Next step: rewrite as a structured while loop over records with an inner for loop over the segment rows, then compare frame size (target 0xd0).",
   "by": "claude-sonnet-10",
   "created_at": 1796595727.445602,
@@ -10376,21 +10392,5 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "steerAroundObstacles",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3649 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 5612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480457.60463,
-  "score_before": 5612,
-  "score_after": 3649
- },
- {
-  "function": "emitTriDisplayList",
-  "text": "Profile probe: this saved C scores 1100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480453.6209111,
-  "score_before": 1775,
-  "score_after": 1100
  }
 ]

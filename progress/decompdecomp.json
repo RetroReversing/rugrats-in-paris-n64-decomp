@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604700.820171,
- "revision": 4924,
+ "saved_at": 1796604729.243142,
+ "revision": 4925,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15724,8 +15724,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "79116:2147559692": {
    "vram": 2147559692,
@@ -15984,8 +15983,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "584632:2148687640": {
    "vram": 2148687640,
@@ -18917,10 +18915,10 @@
    "matched_by": "manual-30bb5f2637964142",
    "readable": true
   },
-  "func_80017C20": {
+  "findMeshFaceHit": {
    "vram": 2147580960,
-   "best_score": 1449,
-   "best_by": "manual-3713ae2afe8d46d0"
+   "matched_by": "manual-3713ae2afe8d46d0",
+   "readable": false
   },
   "probeWallCollision": {
    "vram": 2147581984,
@@ -24534,8 +24532,8 @@
   },
   "func_80121D04": {
    "vram": 2148670724,
-   "best_score": 4800,
-   "best_by": "manual-99bfc165437f4a08"
+   "matched_by": "manual-99bfc165437f4a08",
+   "readable": false
   },
   "func_80121D48_raw_slot_04": {
    "vram": 2148670792,
@@ -28020,7 +28018,7 @@
    "status": "open"
   },
   {
-   "name": "func_80017C20",
+   "name": "findMeshFaceHit",
    "vram": 2147580960,
    "size": 1024,
    "status": "open"
@@ -37979,6 +37977,12 @@
    "name": "segmentHitsMesh",
    "address": 2147580076,
    "size": 884,
+   "kind": "func"
+  },
+  {
+   "name": "findMeshFaceHit",
+   "address": 2147580960,
+   "size": 1024,
    "kind": "func"
   },
   {
@@ -52289,7 +52293,7 @@
   },
   {
    "address": 2148133160,
-   "type": "ObjChunk *[]",
+   "type": "Obj *[]",
    "source": "match"
   },
   {
@@ -53584,7 +53588,7 @@
   },
   {
    "address": 2148646208,
-   "type": "s32",
+   "type": "int[]",
    "source": "match"
   },
   {

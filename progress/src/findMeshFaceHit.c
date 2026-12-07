@@ -37,20 +37,21 @@ u8 pointInPolygon(Face *, Vec3 *, Vec3 *, Vec3 *);
 f32 vec3Length(Vec3 *);
 Face *getRecordByKind(Face *);
 
-u8 func_80017C20(Query *q) {
+u8 findMeshFaceHit(Query *q) {
+    Vec3 *pts;
+    Vec3 *pos;
+    s32 count;
+    Vec3 *verts;
+    Mesh *mesh;
     Vec3 hit;
     Vec3 seg[2];
     f32 best = 0.0f;
     f32 dist;
-    s32 count;
-    Mesh *mesh;
-    Vec3 *verts;
     Face *face;
     Vec3 *norm;
     u32 index;
+    u32 start;
     u32 flags;
-    Vec3 *pts;
-    Vec3 *p;
     s32 kind;
     s32 hitflags;
     s32 i;
@@ -64,15 +65,16 @@ u8 func_80017C20(Query *q) {
     if (q->face == NULL) {
         face = mesh->faces;
         norm = mesh->norms;
-        index = 0;
+        start = 0;
     } else {
         face = getRecordByKind(q->face);
-        index = ++q->index;
-        norm = &mesh->norms[index];
+        start = ++q->index;
+        norm = &mesh->norms[start];
     }
     flags = q->flags;
     pts = q->verts;
-    for (; index < mesh->count; index++, norm++, face = getRecordByKind(face)) {
+    pos = &q->pos;
+    for (index = start; index < mesh->count; index++, norm++, face = getRecordByKind(face)) {
         kind = face->kind & 0x1F;
         hitflags = 0;
         if (flags & 0xF0) {
@@ -90,18 +92,17 @@ u8 func_80017C20(Query *q) {
         if (flags & 0x100) {
             seg[1] = pts[count - 1];
         }
-        for (i = 0, p = pts; i < count; i++, p++) {
-            if (!(flags & 0x100)) {
-                i++;
-                seg[0] = p[0];
-                seg[1] = p[1];
-                p++;
-            } else {
+        for (i = 0; i < count; i++) {
+            if (flags & 0x100) {
                 seg[0] = seg[1];
-                seg[1] = p[0];
+                seg[1] = pts[i];
+            } else {
+                seg[0] = pts[i];
+                seg[1] = pts[i + 1];
+                i++;
             }
-            if (intersectSegmentPlane(seg, norm, &verts[face->vert], &q->pos, &hit)
-                && pointInPolygon(face, verts, &q->pos, norm)) {
+            if (intersectSegmentPlane(seg, norm, &verts[face->vert], pos, &hit)
+                && pointInPolygon(face, verts, pos, norm)) {
                 dist = vec3Length(&hit);
                 if (!(dist < best)) {
                     best = dist;
