@@ -32,24 +32,24 @@ extern f32 turnAngle ;
 extern s32 gSpriteSequenceFlags [ ] ;
 extern s32 setSpriteTintDefault ;
 extern s32 setSpriteTintGreen ;
-void runResultTask ( s32 arg0 ) {
+/* Result task for a race round: spins the turn angle for 30 frames, then shows the win sprite and sfx when outcome is 3 (default otherwise) and records the menu choice. */ void runResultTask ( s32 outcome ) {
 f32 __repair_pin_0 ;
-f32 sp10 [ 3 ] ;
-s32 var_s0 ;
-void * temp_s1 ;
-void * temp_s4 ;
-var_s0 = 0x1D ;
-temp_s1 = gLinkedPair ;
+f32 winPos [ 3 ] ;
+s32 frame ;
+void * self ;
+void * selfSfxBank ;
+frame = 0x1D ;
+self = gLinkedPair ;
 gSpriteSequenceFlags [ 0 ] |= 0x100 ;
-temp_s4 = M2C_FIELD ( temp_s1 , M2C_UNK * * , 0x1EC ) ;
+selfSfxBank = M2C_FIELD ( self , M2C_UNK * * , 0x1EC ) ;
 for ( ;
 ;
 ) {
 do { turnAngle -= ( __repair_pin_0 = 0.10471975f ) ;
-M2C_FIELD ( temp_s1 , f32 * , 0x78 ) = ( f32 ) ( M2C_FIELD ( temp_s1 , f32 * , 0x78 ) + ( __repair_pin_0 = 0.10471975f ) ) ;
+M2C_FIELD ( self , f32 * , 0x78 ) = ( f32 ) ( M2C_FIELD ( self , f32 * , 0x78 ) + ( __repair_pin_0 = 0.10471975f ) ) ;
 waitFrames ( 1 ) ;
-var_s0 -= 1 ; } while (0);
-if ( var_s0 != - 1 ) {
+frame -= 1 ; } while (0);
+if ( frame != - 1 ) {
 continue ;
 }
 break ;
@@ -57,15 +57,15 @@ break ;
 while ( D_8011BD40 & 1 ) {
 waitFrames ( 1 ) ;
 }
-sp10 [ 0 ] = M2C_FIELD ( temp_s1 , f32 * , 0x68 ) ;
-sp10 [ 1 ] = M2C_FIELD ( temp_s1 , f32 * , 0x6C ) + 256.0f ;
-sp10 [ 2 ] = M2C_FIELD ( temp_s1 , f32 * , 0x70 ) ;
-if ( arg0 == 3 ) {
+winPos [ 0 ] = M2C_FIELD ( self , f32 * , 0x68 ) ;
+winPos [ 1 ] = M2C_FIELD ( self , f32 * , 0x6C ) + 256.0f ;
+winPos [ 2 ] = M2C_FIELD ( self , f32 * , 0x70 ) ;
+if ( outcome == 3 ) {
 spawnSpriteGroup ( ( s32 ) & D_80058E9C , 0x301 , & setSpriteTintGreen ) ;
 waitSpriteFrames ( & gControllers , 0x64 , 8U , 0 ) ;
 freeSpritesByGroup ( 0x300 ) ;
-playSfxFromBank ( M2C_FIELD ( temp_s4 , s32 * , 8 ) , 0x1C ) ;
-func_800082C8 ( & gControllers , sp10 , 6 , 2 ) ;
+playSfxFromBank ( M2C_FIELD ( selfSfxBank , s32 * , 8 ) , 0x1C ) ;
+func_800082C8 ( & gControllers , winPos , 6 , 2 ) ;
 }
 else {
 playSfxFromBank ( 6 , 0x1C ) ;
