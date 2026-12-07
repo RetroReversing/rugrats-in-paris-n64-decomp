@@ -9933,15 +9933,6 @@
   "score_after": 525
  },
  {
-  "function": "func_80126250",
-  "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595009.088927,
-  "score_before": 15428,
-  "score_after": 15428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
- },
- {
   "function": "func_80014724",
   "text": "Huge (2336 bytes, 584 insns); raw m2c draft only, saved best 17946. Not worked this session. Next step: restore saved_best, replace M2C_FIELD with typed arrays/structs, make sp28 a u16[4]/s16[4] array, and convert goto loop to for loops; compile and diff against the 0x100 frame.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10417,14 @@
   "score_before": 16218,
   "score_after": 16118,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4245560223d0709f50550228321026fc368795b147c5a7168067dd859917cadb"
+ },
+ {
+  "function": "func_80126250",
+  "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595009.088927,
+  "score_before": 15428,
+  "score_after": 15428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
  }
 ]
