@@ -1425,7 +1425,11 @@
     "src/main/func_800309F4.c": "5d3518a56c6b53e4d43f781aeaa1cf8ee60aae673e92d36921016fb7363b452c",
     "src/main_text_36650/func_80054490.c": "1df995a17b3bc167cf787e952a78ee0243fa57a308f364195f781ec49318adb3",
     "src/main/func_80014724.c": "3ae08c811b54213df56163083339d8de131baaaed7b353566cb878efea7208f4",
-    "src/main/func_80028F04.c": "b757144047dd12a40d0b3bb87f9e0dd38ddf8ffe7f03f4ae1a789f955ecf0ee7"
+    "src/main/func_80028F04.c": "b757144047dd12a40d0b3bb87f9e0dd38ddf8ffe7f03f4ae1a789f955ecf0ee7",
+    "src/main/func_8002BA84.c": "81b3314ffedcd4db63836b01924356f3efa39460ed379bbdf39e3d63510360e3",
+    "src/main/func_800315F8.c": "89231c08e69732bfbbfe02c9711bddcaeddfe3b32a8af71b700e4f6c761b7fd2",
+    "src/main/func_800349A0.c": "a94ce2bd553e0aad9f77ae277dcd3b8f4672bcf45c0b6897579df4e2d390bb1c",
+    "src/main/func_8001CBC0.c": "601622922f8609c73d0428dc866513e3ade2844cd5b5a10c5862cd4d2a0eae9c"
   },
   "accepted": [
     "__osCheckId",
@@ -1678,6 +1682,7 @@
     "dmaRomToRam",
     "drainPendingFrees",
     "drainPendingObjects",
+    "drawBackdropTask",
     "drawModelPass",
     "drawObjectList",
     "drawResourceRequest",
@@ -2235,6 +2240,7 @@
     "func_8001C6F8",
     "func_8001C920",
     "func_8001CAD0",
+    "func_8001CBC0",
     "func_8001D6B0",
     "func_8001D734",
     "func_8001D8E8",
@@ -2735,6 +2741,7 @@
     "func_80031558",
     "func_80031584",
     "func_800315B0",
+    "func_800315F8",
     "func_80032314",
     "func_80034418",
     "func_80038988",
@@ -3458,6 +3465,7 @@
     "randomSymmetric",
     "randomU16Next",
     "readAssetRecord",
+    "readAudioFrame",
     "readChunkFromStream",
     "readChunkHeader",
     "readContStatus",
@@ -4468,6 +4476,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80121DBC_raw_slot_00",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "freeObjectDebris",
       "reason": "No corresponding repository function boundary."
     },
@@ -4769,11 +4781,11 @@
     },
     {
       "function": "runTripleSpriteSequence",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g3y21gmq/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-g3y21gmq/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 124, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-unjvp58j/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-unjvp58j/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 124, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1560,
+  "matched_app": 1566,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

@@ -19338,6 +19338,65 @@
    "timeout": 20,
    "vram": 2147828880,
    "function": "func_80054490"
+  },
+  "120768:2147601344": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147601344,
+   "function": "func_8001CBC0"
+  },
+  "181892:2147662468": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147662468,
+   "function": "func_8002BA84"
+  },
+  "205304:2147685880": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147685880,
+   "function": "func_800315F8"
+  },
+  "218528:2147699104": {
+   "toolchain": "ido-7.1",
+   "flags": [
+    "-O2",
+    "-mips2",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul",
+    "-woff",
+    "649,838,712"
+   ],
+   "timeout": 20,
+   "vram": 2147699104,
+   "function": "func_800349A0"
   }
  },
  "gp": 0,
@@ -23863,7 +23922,9 @@
    "seg": "main",
    "vram": 2147601344,
    "rom": 120768,
-   "asm": "asm/nonmatchings/main/func_8001CBC0.s"
+   "asm": "asm/nonmatchings/main/func_8001CBC0.s",
+   "c": "src/main/func_8001CBC0.c",
+   "own": {}
   },
   {
    "name": "func_8001D6B0",
@@ -27919,7 +27980,9 @@
    "seg": "main",
    "vram": 2147662468,
    "rom": 181892,
-   "asm": "asm/nonmatchings/main/func_8002BA84.s"
+   "asm": "asm/nonmatchings/main/func_8002BA84.s",
+   "c": "src/main/func_8002BA84.c",
+   "own": {}
   },
   {
    "name": "func_8002C740",
@@ -28513,7 +28576,9 @@
    "seg": "main",
    "vram": 2147685880,
    "rom": 205304,
-   "asm": "asm/nonmatchings/main/func_800315F8.s"
+   "asm": "asm/nonmatchings/main/func_800315F8.s",
+   "c": "src/main/func_800315F8.c",
+   "own": {}
   },
   {
    "name": "func_80032314",
@@ -28738,7 +28803,9 @@
    "seg": "main",
    "vram": 2147699104,
    "rom": 218528,
-   "asm": "asm/nonmatchings/main/func_800349A0.s"
+   "asm": "asm/nonmatchings/main/func_800349A0.s",
+   "c": "src/main/func_800349A0.c",
+   "own": {}
   },
   {
    "name": "func_800358A0",
