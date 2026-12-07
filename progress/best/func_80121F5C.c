@@ -33,7 +33,7 @@ s32 getChainLinkValue(M2C_UNK *, s32);                  /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK releaseTaskNode(s32);                         /* extern */
 M2C_UNK setSlotValueAndFlag(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
-M2C_UNK func_801223C0(void *, void *, M2C_UNK *);   /* extern */
+M2C_UNK updateActorAim(void *, void *, M2C_UNK *);   /* extern */
 M2C_UNK func_80123130(void *, M2C_UNK *, s32);      /* extern */
 M2C_UNK func_80123634(void *, void *);              /* extern */
 extern s32 gTransitionSpeed;
@@ -118,7 +118,7 @@ loop_3:
                 updateMoverTarget(&D_8011BD40, saved_reg_s1);
             }
             if (M2C_FIELD(saved_reg_s3, s32 *, 0xC) <= 0) {
-                func_801223C0(saved_reg_s1, saved_reg_s3, temp_fp);
+                updateActorAim(saved_reg_s1, saved_reg_s3, temp_fp);
                 func_80123130(saved_reg_s1, temp_fp, saved_reg_s5);
             } else {
                 M2C_FIELD(saved_reg_s3, s32 *, 0xC) = (s32) (M2C_FIELD(saved_reg_s3, s32 *, 0xC) - gTransitionSpeed);

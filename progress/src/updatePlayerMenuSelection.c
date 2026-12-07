@@ -9,7 +9,7 @@ void playSfx(s32);
 s32 randomIndex(s32);
 EffectTask *createEffectTask(void *, s32, s32, s32, s32, s32, s32);
 void *findTaskByMaskedId(s32, s32, void *);
-u16 func_800130D0(s16, s32);
+u16 stepPlayerCursor(s16, s32);
 void applyToObjectsById(u16, void *);
 void setSpriteDimmed(void);
 void clearSpriteDimmed(void);
@@ -59,28 +59,28 @@ extern u8 gPickupTimers[];
         prevChoice = curChoice;
         if (gPlayerInputLock[i] == 0) {
             if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x40)) {
-                curChoice = func_800130D0(i, 4);
+                curChoice = stepPlayerCursor(i, 4);
                 sfxId = 0x1A;
             } else if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x80)) {
-                curChoice = func_800130D0(i, 5);
+                curChoice = stepPlayerCursor(i, 5);
                 sfxId = 0x19;
             } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x40)) {
-                curChoice = func_800130D0(i, 6);
+                curChoice = stepPlayerCursor(i, 6);
                 sfxId = 0x17;
             } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x80)) {
-                curChoice = func_800130D0(i, 7);
+                curChoice = stepPlayerCursor(i, 7);
                 sfxId = 0x19;
             } else if (gButtonsPressed[i].pressed & 0x10) {
-                curChoice = func_800130D0(i, 0);
+                curChoice = stepPlayerCursor(i, 0);
                 sfxId = 0x1A;
             } else if (gButtonsPressed[i].pressed & 0x20) {
-                curChoice = func_800130D0(i, 1);
+                curChoice = stepPlayerCursor(i, 1);
                 sfxId = 0x17;
             } else if (gButtonsPressed[i].pressed & 0x40) {
-                curChoice = func_800130D0(i, 2);
+                curChoice = stepPlayerCursor(i, 2);
                 sfxId = 0x18;
             } else if (gButtonsPressed[i].pressed & 0x80) {
-                curChoice = func_800130D0(i, 3);
+                curChoice = stepPlayerCursor(i, 3);
                 sfxId = 0x19;
             } else if (gButtonsPressed[i].pressed & 0x400) {
                 playSfx(2);

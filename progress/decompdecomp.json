@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796603292.7379892,
- "revision": 4896,
+ "saved_at": 1796603609.084882,
+ "revision": 4902,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15677,7 +15677,7 @@
   },
   "569440:2148672448": {
    "vram": 2148672448,
-   "function": "func_801223C0",
+   "function": "updateActorAim",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16104,7 +16104,7 @@
   },
   "195056:2147675632": {
    "vram": 2147675632,
-   "function": "func_8002EDF0",
+   "function": "emitShadedTriangle",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16230,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "83224:2147563800": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "updatePlayerMenuSelection",
-   "vram": 2147563800
   }
  },
  "instructions": "",
@@ -16981,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -17708,7 +17693,7 @@
   "spawnPanelSprites": {
    "vram": 2147525336,
    "matched_by": "manual-eae76bef0aa04998",
-   "readable": false
+   "readable": true
   },
   "startSfxCueFromTable": {
    "vram": 2147526488,
@@ -18650,10 +18635,10 @@
    "matched_by": "manual-7f5f1e3010604590",
    "readable": true
   },
-  "func_800130D0": {
+  "stepPlayerCursor": {
    "vram": 2147561680,
-   "best_score": 50,
-   "best_by": "manual-0b2793e89a134702"
+   "matched_by": "manual-0b2793e89a134702",
+   "readable": true
   },
   "setSpriteDrawCommand": {
    "vram": 2147562988,
@@ -21710,10 +21695,10 @@
    "matched_by": "manual-3d762fc02f144205",
    "readable": true
   },
-  "func_8002EDF0": {
+  "emitShadedTriangle": {
    "vram": 2147675632,
    "matched_by": "manual-3669114bfb454da1",
-   "readable": false
+   "readable": true
   },
   "emitShadedQuad": {
    "vram": 2147676792,
@@ -24635,10 +24620,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801223C0": {
+  "updateActorAim": {
    "vram": 2148672448,
    "matched_by": "manual-f63cb32b2bb342cb",
-   "readable": false
+   "readable": true
   },
   "spawnEffectTaskWithParamC": {
    "vram": 2148672544,
@@ -25521,7 +25506,7 @@
   "buildQuadPackets": "local_source_1129576399790",
   "func_8002DE48": "local_source_1129576399791",
   "buildQuadDisplayList": "local_source_1129576399792",
-  "func_8002EDF0": "local_source_1129576399795",
+  "emitShadedTriangle": "local_source_1129576399795",
   "emitShadedQuad": "local_source_1129576399796",
   "projectToBackdrop": "local_source_1129576399798",
   "transformVec3sByMatrix": "local_source_1129576399799",
@@ -25645,7 +25630,7 @@
   "spawnEffectTaskWithParamAlt": "local_source_1129576400442",
   "updateEntityFrame": "local_source_1129576400586",
   "spawnEffectTaskWithParamB": "local_source_1129576400443",
-  "func_801223C0": "local_source_1129576400532",
+  "updateActorAim": "local_source_1129576400532",
   "spawnEffectTaskWithParamC": "local_source_1129576400444",
   "playSfxIfIdle": "local_source_1129576400445",
   "func_80133114": "local_source_1129576400370",
@@ -27697,7 +27682,7 @@
    "status": "open"
   },
   {
-   "name": "func_800130D0",
+   "name": "stepPlayerCursor",
    "vram": 2147561680,
    "size": 1308,
    "status": "open"
@@ -31381,7 +31366,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002EDF0",
+   "name": "emitShadedTriangle",
    "vram": 2147675632,
    "size": 1160,
    "status": "open"
@@ -35281,7 +35266,7 @@
    "status": "open"
   },
   {
-   "name": "func_801223C0",
+   "name": "updateActorAim",
    "vram": 2148672448,
    "size": 1144,
    "status": "open"
@@ -37656,6 +37641,12 @@
    "name": "refreshMenuSlots",
    "address": 2147561320,
    "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "stepPlayerCursor",
+   "address": 2147561680,
+   "size": 1308,
    "kind": "func"
   },
   {
@@ -41226,6 +41217,12 @@
    "name": "emitTexturedQuad",
    "address": 2147674304,
    "size": 1328,
+   "kind": "func"
+  },
+  {
+   "name": "emitShadedTriangle",
+   "address": 2147675632,
+   "size": 1160,
    "kind": "func"
   },
   {
@@ -45033,6 +45030,54 @@
    "kind": "data"
   },
   {
+   "name": "gCursorStepLeft",
+   "address": 2147900800,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepRight",
+   "address": 2147900824,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepUp",
+   "address": 2147900848,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepDown",
+   "address": 2147900872,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepUpLeft",
+   "address": 2147900896,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepUpRight",
+   "address": 2147900920,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepDownLeft",
+   "address": 2147900944,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gCursorStepDownRight",
+   "address": 2147900968,
+   "size": 24,
+   "kind": "data"
+  },
+  {
    "name": "gOutOfMemoryMsg",
    "address": 2147902340,
    "size": 24,
@@ -48580,6 +48625,12 @@
    "kind": "func"
   },
   {
+   "name": "updateActorAim",
+   "address": 2148672448,
+   "size": 1144,
+   "kind": "func"
+  },
+  {
    "name": "func_80122420_raw_slot_01",
    "address": 2148672544,
    "size": 100,
@@ -50558,6 +50609,46 @@
   {
    "address": 2147897276,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147900800,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900824,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900848,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900872,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900896,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900920,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900944,
+   "type": "CursorStepTable",
+   "source": "match"
+  },
+  {
+   "address": 2147900968,
+   "type": "CursorStepTable",
    "source": "match"
   },
   {
@@ -53237,7 +53328,7 @@
   },
   {
    "address": 2148645064,
-   "type": "u16[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -53797,7 +53888,7 @@
   },
   {
    "address": 2148661272,
-   "type": "u8[]",
+   "type": "u8",
    "source": "match"
   },
   {

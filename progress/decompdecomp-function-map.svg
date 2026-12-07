@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
-<title id="title">1,540 / 1,575 functions matched (97.8%)</title>
+<title id="title">1,541 / 1,575 functions matched (97.8%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="390" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,540 / 1,575 functions matched (97.8%)</text>
+<text x="20" y="59" font-size="16">1,541 / 1,575 functions matched (97.8%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="782.222" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="782.730" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,540</text>
+<text x="36" y="118" font-size="13">Matched: 1,541</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 32</text>
+<text x="236" y="118" font-size="13">Attempt: 31</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 3</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -1016,8 +1016,8 @@
 <g><title>refreshMenuSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800130D0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="150.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>stepPlayerCursor: {&#x27;matched&#x27;: 1}</title>
+<rect x="150.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSpriteDrawCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -2858,7 +2858,7 @@
 <g><title>emitTexturedQuad: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002EDF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>emitShadedTriangle: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>emitShadedQuad: {&#x27;matched&#x27;: 1}</title>
@@ -4802,7 +4802,7 @@
 <g><title>spawnEffectTaskWithParamB: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801223C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorAim: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnEffectTaskWithParamC: {&#x27;matched&#x27;: 1}</title>

@@ -43,7 +43,7 @@ void waitFrames(int);
 void releaseTaskNode(int);
 int getModelSkeleton(Rec *);
 void setSlotValueAndFlag(int, Rec *, int, int);
-void func_801223C0(Obj *, Ctl *, void *);
+void updateActorAim(Obj *, Ctl *, void *);
 void func_80123130(Obj *, void *, int);
 void func_80123634(Obj *, Ctl *);
 
@@ -148,7 +148,7 @@ void func_80121D04(void) {
                     updateMoverTarget(D_8011BD40, o);
                 }
                 if (c->mC <= 0) {
-                    func_801223C0(o, c, fp);
+                    updateActorAim(o, c, fp);
                     func_80123130(o, fp, kind);
                 } else c->mC -= D_800BF248;
             }
