@@ -8756,7 +8756,7 @@
   "score_after": 1960
  },
  {
-  "function": "func_8011BE40",
+  "function": "updateSparkDrop",
   "text": "Profile probe: this saved C scores 1130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480438.615044,
@@ -8770,6 +8770,14 @@
   "created_at": 1796480441.3389351,
   "score_before": 2884,
   "score_after": 2264
+ },
+ {
+  "function": "runDuelResultTask",
+  "text": "Profile probe: this saved C scores 3818 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480441.788998,
+  "score_before": 4278,
+  "score_after": 3818
  },
  {
   "function": "sqrt",
@@ -9130,6 +9138,14 @@
   "created_at": 1796483718.540807,
   "score_before": 2750,
   "score_after": 2130
+ },
+ {
+  "function": "runDuelResultTask",
+  "text": "Profile probe: this saved C scores 2099 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2599 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796483763.1442199,
+  "score_before": 2599,
+  "score_after": 2099
  },
  {
   "function": "runRaceResultTask",
@@ -9595,6 +9611,15 @@
   "created_at": 1796587153.142607,
   "score_before": 1441,
   "score_after": 1441
+ },
+ {
+  "function": "runDuelResultTask",
+  "text": "Matched under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (same profile as all 11 nearest matched neighbours). Note: match uses cross-block reuse of loop counter i to hold (s32)&gControllers in the if-branch (where target already keeps &gControllers in $s0) so global-alloc gives i 10 refs instead of 7 (crossing floor_log2(8)=3) and allocates i to $s0 and temp_s1 to $s1.",
+  "by": "manual-3f110896be1c45b2",
+  "created_at": 1796587804.999963,
+  "score_before": 1247,
+  "score_after": 640,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4552163f9362658d8c78eff0ebfeea2ec7bcc86d9300489e25542804cd140b46"
  },
  {
   "function": "func_80121DAC_raw_slot_06",
@@ -10375,30 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "runDuelResultTask",
-  "text": "Profile probe: this saved C scores 3818 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4278 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480441.788998,
-  "score_before": 4278,
-  "score_after": 3818
- },
- {
-  "function": "runDuelResultTask",
-  "text": "Profile probe: this saved C scores 2099 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2599 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796483763.1442199,
-  "score_before": 2599,
-  "score_after": 2099
- },
- {
-  "function": "runDuelResultTask",
-  "text": "Matched under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (same profile as all 11 nearest matched neighbours). Note: match uses cross-block reuse of loop counter i to hold (s32)&gControllers in the if-branch (where target already keeps &gControllers in $s0) so global-alloc gives i 10 refs instead of 7 (crossing floor_log2(8)=3) and allocates i to $s0 and temp_s1 to $s1.",
-  "by": "manual-3f110896be1c45b2",
-  "created_at": 1796587804.999963,
-  "score_before": 1247,
-  "score_after": 640,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4552163f9362658d8c78eff0ebfeea2ec7bcc86d9300489e25542804cd140b46"
  }
 ]

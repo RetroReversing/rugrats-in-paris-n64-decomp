@@ -4673,7 +4673,7 @@
 <g><title>runResultTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011BE40: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSparkDrop: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSplashAndFree: {&#x27;matched&#x27;: 1}</title>
@@ -4811,7 +4811,7 @@
 <g><title>playSfxIfIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80133114: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLatchedDebris: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stopObjectSfxVoice: {&#x27;matched&#x27;: 1}</title>

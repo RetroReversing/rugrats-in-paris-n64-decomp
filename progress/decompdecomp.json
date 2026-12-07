@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605331.515465,
- "revision": 4947,
+ "saved_at": 1796605370.438593,
+ "revision": 4949,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15446,7 +15446,7 @@
   },
   "543456:2148669296": {
    "vram": 2148669296,
-   "function": "func_8011BE40",
+   "function": "updateSparkDrop",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15776,8 +15776,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "652820:2148664900": {
    "vram": 2148664900,
@@ -15829,12 +15828,11 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "638388:2148672660": {
    "vram": 2148672660,
-   "function": "func_80133114",
+   "function": "updateLatchedDebris",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24402,10 +24400,10 @@
    "matched_by": "manual-7ebf2b7860dc44ff",
    "readable": true
   },
-  "func_8011BE40": {
+  "updateSparkDrop": {
    "vram": 2148669296,
    "matched_by": "manual-835da09a73b34c90",
-   "readable": false
+   "readable": true
   },
   "spawnSplashAndFree": {
    "vram": 2148669344,
@@ -24637,10 +24635,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80133114": {
+  "updateLatchedDebris": {
    "vram": 2148672660,
    "matched_by": "manual-f4540448d16a4ae9",
-   "readable": false
+   "readable": true
   },
   "stopObjectSfxVoice": {
    "vram": 2148672712,
@@ -25600,7 +25598,7 @@
   "freeAllDebrisSlots": "local_source_1129576400625",
   "spawnLinkedEffect": "local_source_1129576400428",
   "runResultTask": "local_source_1129576400517",
-  "func_8011BE40": "local_source_1129576400633",
+  "updateSparkDrop": "local_source_1129576400633",
   "spawnSplashAndFree": "local_source_1129576400409",
   "freeAttachedDebris": "local_source_1129576400576",
   "runDuelResultTask": "local_source_1129576400519",
@@ -25635,7 +25633,7 @@
   "updateActorAim": "local_source_1129576400532",
   "spawnEffectTaskWithParamC": "local_source_1129576400444",
   "playSfxIfIdle": "local_source_1129576400445",
-  "func_80133114": "local_source_1129576400370",
+  "updateLatchedDebris": "local_source_1129576400370",
   "stopObjectSfxVoice": "local_source_1129576400446",
   "sfxFadeOutTask": "local_source_1129576400447",
   "playSfxFadeTask": "local_source_1129576400448",
@@ -34998,7 +34996,7 @@
    "status": "open"
   },
   {
-   "name": "func_8011BE40",
+   "name": "updateSparkDrop",
    "vram": 2148669296,
    "size": 500,
    "status": "open"
@@ -35286,7 +35284,7 @@
    "status": "open"
   },
   {
-   "name": "func_80133114",
+   "name": "updateLatchedDebris",
    "vram": 2148672660,
    "size": 488,
    "status": "open"
@@ -48371,6 +48369,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSparkDrop",
+   "address": 2148669296,
+   "size": 500,
+   "kind": "func"
+  },
+  {
    "name": "func_801217A0_raw_slot_00",
    "address": 2148669344,
    "size": 408,
@@ -48832,6 +48836,12 @@
   },
   {
    "name": "func_80122494_raw_slot_08",
+   "address": 2148672660,
+   "size": 488,
+   "kind": "func"
+  },
+  {
+   "name": "updateLatchedDebris",
    "address": 2148672660,
    "size": 488,
    "kind": "func"
@@ -54039,7 +54049,7 @@
   },
   {
    "address": 2148661212,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
