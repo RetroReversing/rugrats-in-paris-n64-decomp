@@ -10,9 +10,9 @@ typedef s32 M2C_UNK32;
 s32 boxVisibleWithDepth(void *, void *, s32, void *);
 void updateMirroredCoord(void *, void *);
 extern s32 gSkippedObjCount;
-extern s32 D_8011788C;
+extern s32 gCullCounter;
 
-void func_800215D4(s32 **arg0, s32 **arg1) {
+void cullObjectQueue(s32 **arg0, s32 **arg1) {
     s32 *temp_s1;
     s32 **var_s2;
     s32 temp_s0_2;
@@ -28,7 +28,7 @@ void func_800215D4(s32 **arg0, s32 **arg1) {
                 *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);
                 M2C_FIELD(temp_s1, s32 **, 0) = *arg1;
                 *arg1 = temp_s1;
-                D_8011788C += 1;
+                gCullCounter += 1;
                 continue;
             }
             temp_s0_2 = boxVisibleWithDepth((s8 *)temp_s0 + 0x14, (s8 *)temp_s1 + 0x10, M2C_FIELD(temp_s0, s32 *, 0x2C) + 0x14, (s8 *)temp_s1 + 0x18);
@@ -38,12 +38,12 @@ void func_800215D4(s32 **arg0, s32 **arg1) {
                 *var_s2 = M2C_FIELD(temp_s1, s32 **, 0);
                 M2C_FIELD(temp_s1, s32 **, 0) = *arg1;
                 *arg1 = temp_s1;
-                D_8011788C += 1;
+                gCullCounter += 1;
                 continue;
             }
             M2C_FIELD(temp_s1, s32 *, 4) |= 0x10000;
             var_s2 = (s32 **)temp_s1;
         } while (*var_s2 != NULL);
     }
-    gSkippedObjCount = D_8011788C;
+    gSkippedObjCount = gCullCounter;
 }

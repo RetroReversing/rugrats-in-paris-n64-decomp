@@ -10,7 +10,7 @@ s32 waitFrames(s32);
 s32 endCurrentTask(void);
 extern void *gCurrentTask;
 
-/* Spawns a menu effect for each entry in the task's effect sequence, waiting the sequence delay between spawns, then ends the task. */ void spawnEffectSequenceTask(void) {
+/* Spawns a menu effect for each entry in the task's effect sequence, waiting the sequence delay between spawns, then ends the task. */ void gEffectSequenceDesc(void) {
     S416C effect;
     u16 i;
     S416C *seq = *(S416C **)((u8 *)gCurrentTask + 0x24);

@@ -21,37 +21,37 @@ u32 randomIndex(s32); /* matched callee */
 s32 rollPercent(s32); /* matched callee */
 extern u16 gSelectedSfxSlot;
 
-s32 func_8012078C_raw_slot_01(void *arg0) {
-    s32 var_a0;
+/* Rolls for an idle action on actor; when it hits, picks one of several animations at random, each with a sound effect, skipping the one the actor is already in. */ /* Rolls for an idle action on actor; when it hits, plays one of four animations with a sound effect, unless the actor is already in it. */ s32 playRandomIdleAnim(void *actor) {
+    s32 chance;
 
-    var_a0 = 5;
-    if (M2C_FIELD(arg0, s16 *, 2) == 0x2100) {
-        var_a0 = 0x14;
+    chance = 5;
+    if (M2C_FIELD(actor, s16 *, 2) == 0x2100) {
+        chance = 0x14;
     }
-    if (rollPercent(var_a0) & 0xFF) {
+    if (rollPercent(chance) & 0xFF) {
         switch ((s32) randomIndex(6)) {
             case 0:
                 playSfxFromBank((s32) gSelectedSfxSlot, 0x11);
-                setActorAnimation(arg0, 0x2500, 1);
+                setActorAnimation(actor, 0x2500, 1);
                 break;
             case 1:
                 playSfxFromBank((s32) gSelectedSfxSlot, 0xA);
-                setActorAnimation(arg0, 0x2600, 1);
+                setActorAnimation(actor, 0x2600, 1);
                 break;
             case 2:
                 playSfxFromBank((s32) gSelectedSfxSlot, 0xA);
-                setActorAnimation(arg0, 0x2700, 1);
+                setActorAnimation(actor, 0x2700, 1);
                 break;
             case 3:
-                if (M2C_FIELD(arg0, s16 *, 2) != 0x2300) {
+                if (M2C_FIELD(actor, s16 *, 2) != 0x2300) {
                     playSfxFromBank((s32) gSelectedSfxSlot, 0x1C);
-                    setActorAnimation(arg0, 0x2300, 1);
+                    setActorAnimation(actor, 0x2300, 1);
                 }
                 break;
             default:
-                if (M2C_FIELD(arg0, s16 *, 2) != 0x2100) {
+                if (M2C_FIELD(actor, s16 *, 2) != 0x2100) {
                     playSfxFromBank((s32) gSelectedSfxSlot, 0x1C);
-                    setActorAnimation(arg0, 0x2200, 1);
+                    setActorAnimation(actor, 0x2200, 1);
                 }
                 break;
         }

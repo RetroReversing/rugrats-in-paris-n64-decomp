@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605691.848983,
- "revision": 4962,
+ "saved_at": 1796605900.213983,
+ "revision": 4964,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -11176,7 +11176,7 @@
   },
   "19820:2147500396": {
    "vram": 2147500396,
-   "function": "spawnEffectSequenceTask",
+   "function": "gEffectSequenceDesc",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15422,7 +15422,7 @@
   },
   "346476:2147827052": {
    "vram": 2147827052,
-   "function": "format_exponent_digits",
+   "function": "formatExponentDigits",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15459,7 +15459,7 @@
   },
   "139732:2147620308": {
    "vram": 2147620308,
-   "function": "func_800215D4",
+   "function": "cullObjectQueue",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15494,8 +15494,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "79596:2147560172": {
    "vram": 2147560172,
@@ -15590,7 +15589,7 @@
   },
   "483212:2148667100": {
    "vram": 2148667100,
-   "function": "func_80120EDC_raw_slot_00",
+   "function": "tickEffectSpawnTimer",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15636,12 +15635,11 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "58688:2147539264": {
    "vram": 2147539264,
-   "function": "func_8000D940",
+   "function": "getStackedItemY",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15743,7 +15741,7 @@
   },
   "497244:2148665228": {
    "vram": 2148665228,
-   "function": "func_8012078C_raw_slot_01",
+   "function": "playRandomIdleAnim",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -17367,7 +17365,7 @@
    "matched_by": "manual-c9dc30e94e7a427a",
    "readable": true
   },
-  "spawnEffectSequenceTask": {
+  "gEffectSequenceDesc": {
    "vram": 2147500396,
    "matched_by": "manual-11b2c4f6632f4185",
    "readable": true
@@ -18157,10 +18155,10 @@
    "matched_by": "manual-9b4797cf5932413c",
    "readable": true
   },
-  "func_8000D940": {
+  "getStackedItemY": {
    "vram": 2147539264,
    "matched_by": "manual-2e889d7e22374335",
-   "readable": false
+   "readable": true
   },
   "matchByteClass": {
    "vram": 2147539592,
@@ -19967,7 +19965,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800215D4": {
+  "cullObjectQueue": {
    "vram": 2147620308,
    "matched_by": "manual-3ba31a7d978b4ab6",
    "readable": false
@@ -23975,7 +23973,7 @@
   "compareMemory": {
    "vram": 2147825920,
    "matched_by": "manual-c4fd15ae866645ea",
-   "readable": false
+   "readable": true
   },
   "fillBytes": {
    "vram": 2147826240,
@@ -24007,10 +24005,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "format_exponent_digits": {
+  "formatExponentDigits": {
    "vram": 2147827052,
    "matched_by": "manual-90fa01a5756d4c00",
-   "readable": false
+   "readable": true
   },
   "convertNumberToDigits": {
    "vram": 2147827404,
@@ -24257,10 +24255,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8012078C_raw_slot_01": {
+  "playRandomIdleAnim": {
    "vram": 2148665228,
    "matched_by": "manual-8d57c27b77894a6b",
-   "readable": false
+   "readable": true
   },
   "freeOwnerDebris": {
    "vram": 2148665264,
@@ -24332,10 +24330,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80120EDC_raw_slot_00": {
+  "tickEffectSpawnTimer": {
    "vram": 2148667100,
    "matched_by": "manual-b58b434682b644e3",
-   "readable": false
+   "readable": true
   },
   "runPickupTask": {
    "vram": 2148667188,
@@ -24589,8 +24587,8 @@
   },
   "func_8012218C_raw_slot_04": {
    "vram": 2148671884,
-   "best_score": 8188,
-   "best_by": "autopilot"
+   "best_score": 900,
+   "best_by": "manual-3a2c622f5d4b4581"
   },
   "spawnEffectTaskWithParam": {
    "vram": 2148672244,
@@ -24996,7 +24994,7 @@
   "spawnTrailPuffs": "local_source_1129576398923",
   "spawnDebrisBurst": "local_source_1129576398925",
   "spawnMenuEffect": "local_source_1129576398927",
-  "spawnEffectSequenceTask": "local_source_1129576398928",
+  "gEffectSequenceDesc": "local_source_1129576398928",
   "startEffectFloorCheck": "local_source_1129576398930",
   "entityOverlapsBox": "local_source_1129576398932",
   "boxesOverlap": "local_source_1129576398933",
@@ -25081,7 +25079,7 @@
   "writeDecimalInt": "local_source_1129576399082",
   "writeFloatDecimal": "local_source_1129576399083",
   "getItemHeight": "local_source_1129576399085",
-  "func_8000D940": "local_source_1129576399086",
+  "getStackedItemY": "local_source_1129576399086",
   "resolveRuleWeight": "local_source_1129576399088",
   "measureTextWidth": "local_source_1129576399089",
   "spawnTextSprites": "local_source_1129576399091",
@@ -25291,7 +25289,7 @@
   "updateEntryVisibility": "local_source_1129576399435",
   "releaseSlotHandle": "local_source_1129576399436",
   "drawObjectList": "local_source_1129576399446",
-  "func_800215D4": "local_source_1129576399448",
+  "cullObjectQueue": "local_source_1129576399448",
   "drainPendingObjects": "local_source_1129576399449",
   "insertSortedByKey": "local_source_1129576399453",
   "insertNodeByKey": "local_source_1129576399454",
@@ -25548,7 +25546,7 @@
   "compareMemory": "local_source_1129576400304",
   "beginTextBuffer": "local_source_1129576400307",
   "func_80053C18": "local_source_1129576400309",
-  "format_exponent_digits": "local_source_1129576400311",
+  "formatExponentDigits": "local_source_1129576400311",
   "convertNumberToDigits": "local_source_1129576400312",
   "formatFloatGeneral": "local_source_1129576400314",
   "sqrt": "local_source_1129576400320",
@@ -25574,7 +25572,7 @@
   "animateMenuCursor": "local_source_1129576400393",
   "extendObjectPair": "local_source_1129576400570",
   "acquireDefaultSpriteSlot": "local_source_1129576400616",
-  "func_8012078C_raw_slot_01": "local_source_1129576400642",
+  "playRandomIdleAnim": "local_source_1129576400642",
   "freeOwnerDebris": "local_source_1129576400467",
   "retractObjectPair": "local_source_1129576400571",
   "emitSparkBurst": "local_source_1129576400652",
@@ -25587,7 +25585,7 @@
   "releaseLinkedEffect": "local_source_1129576400424",
   "setupMenuItemLayout": "local_source_1129576400397",
   "freeLinkedPair": "local_source_1129576400362",
-  "func_80120EDC_raw_slot_00": "local_source_1129576400635",
+  "tickEffectSpawnTimer": "local_source_1129576400635",
   "spawnRacerPairEffect": "local_source_1129576400426",
   "applyTurnInput": "local_source_1129576400649",
   "freeOwnerDebrisAlt": "local_source_1129576400469",
@@ -26160,7 +26158,7 @@
    "status": "open"
   },
   {
-   "name": "spawnEffectSequenceTask",
+   "name": "gEffectSequenceDesc",
    "vram": 2147500396,
    "size": 176,
    "status": "open"
@@ -27108,7 +27106,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000D940",
+   "name": "getStackedItemY",
    "vram": 2147539264,
    "size": 328,
    "status": "open"
@@ -29280,7 +29278,7 @@
    "status": "open"
   },
   {
-   "name": "func_800215D4",
+   "name": "cullObjectQueue",
    "vram": 2147620308,
    "size": 300,
    "status": "open"
@@ -34464,7 +34462,7 @@
    "status": "open"
   },
   {
-   "name": "format_exponent_digits",
+   "name": "formatExponentDigits",
    "vram": 2147827052,
    "size": 352,
    "status": "open"
@@ -34824,7 +34822,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012078C_raw_slot_01",
+   "name": "playRandomIdleAnim",
    "vram": 2148665228,
    "size": 324,
    "status": "open"
@@ -34914,7 +34912,7 @@
    "status": "open"
   },
   {
-   "name": "func_80120EDC_raw_slot_00",
+   "name": "tickEffectSpawnTimer",
    "vram": 2148667100,
    "size": 316,
    "status": "open"
@@ -36194,7 +36192,7 @@
    "kind": "func"
   },
   {
-   "name": "spawnEffectSequenceTask",
+   "name": "gEffectSequenceDesc",
    "address": 2147500396,
    "size": 176,
    "kind": "func"
@@ -37121,6 +37119,12 @@
    "name": "getItemHeight",
    "address": 2147539192,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "getStackedItemY",
+   "address": 2147539264,
+   "size": 328,
    "kind": "func"
   },
   {
@@ -39257,6 +39261,12 @@
    "name": "allocChunkPoolNode",
    "address": 2147620272,
    "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "cullObjectQueue",
+   "address": 2147620308,
+   "size": 300,
    "kind": "func"
   },
   {
@@ -44300,7 +44310,7 @@
    "kind": "func"
   },
   {
-   "name": "format_exponent_digits",
+   "name": "formatExponentDigits",
    "address": 2147827052,
    "size": 352,
    "kind": "func"
@@ -45119,6 +45129,12 @@
    "name": "gCharTypeTable",
    "address": 2147883824,
    "size": 256,
+   "kind": "data"
+  },
+  {
+   "name": "gExponentLetter",
+   "address": 2147884118,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -46114,6 +46130,12 @@
   {
    "name": "gDigitChars",
    "address": 2148029840,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gKeepFractionZeros",
+   "address": 2148029844,
    "size": 4,
    "kind": "bss"
   },
@@ -47156,6 +47178,12 @@
    "kind": "bss"
   },
   {
+   "name": "gCullCounter",
+   "address": 2148628620,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gLastVolume",
    "address": 2148628624,
    "size": 1,
@@ -48119,7 +48147,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012078C_raw_slot_01",
+   "name": "playRandomIdleAnim",
    "address": 2148665228,
    "size": 324,
    "kind": "func"
@@ -48275,7 +48303,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80120EDC_raw_slot_00",
+   "name": "tickEffectSpawnTimer",
    "address": 2148667100,
    "size": 316,
    "kind": "func"
@@ -49303,6 +49331,18 @@
    "name": "gPeakValue",
    "address": 2148678624,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gEffectSpawnCountdown",
+   "address": 2148678636,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gEffectTrackTable",
+   "address": 2148678640,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -54474,6 +54514,11 @@
   {
    "address": 2148678624,
    "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148678636,
+   "type": "s32",
    "source": "match"
   },
   {

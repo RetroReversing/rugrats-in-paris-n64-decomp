@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 u8 * formatUnsignedBackward(u32, u32); /* matched callee */
-M2C_UNK format_exponent_digits(s32, s32, s32, u8 *); /* extern */
+M2C_UNK formatExponentDigits(s32, s32, s32, u8 *); /* extern */
 M2C_UNK memcpy(u8 *, s32, s32);              /* extern */
 M2C_UNK beginTextBuffer(s8);                          /* extern */
 u8 *func_80053C18(s32, s32, u32);                   /* extern */
@@ -30,12 +30,12 @@ s32 strlen(u8 *);                   /* extern */
 extern u8 D_80066C20;
 extern M2C_UNK D_80061C30;
 extern M2C_UNK D_80061C44;
-extern u8 D_80061C56;
+extern u8 gExponentLetter;
 extern M2C_UNK gCharTypeTable;
 extern s32 gTextBufLimit;
 extern u8 *gTextBufCursor;
 extern M2C_UNK *gDigitChars;
-extern s8 D_80085594;
+extern s8 gKeepFractionZeros;
 extern u8 D_801171B0;
 extern u8 D_801171B1;
 extern M2C_UNK gFreeListHead;
@@ -119,7 +119,7 @@ loop_1:
     var_s6 += 1;
     if (temp_v1 == 0x25) {
         var_s4 = 0;
-        D_80085594 = 0;
+        gKeepFractionZeros = 0;
 loop_12:
         var_s0 = *var_s6;
         temp_v0 = var_s0 - 0x20;
@@ -138,7 +138,7 @@ loop_12:
             var_s4 |= 8;
             goto loop_12;
         case 3:                                     /* switch 1 */
-            D_80085594 = 1;
+            gKeepFractionZeros = 1;
             goto loop_12;
         }
         var_s7 = 0;
@@ -226,7 +226,7 @@ block_112:
             var_s0_2 = (s32)&gFreeListHead - (s32)var_s2;
 block_129:
             var_fp = 0;
-            if (((D_80085594 != 0) & (sp34 != 0xA)) && (sp2C == 0) && ((s8) *var_s2 != 0x30)) {
+            if (((gKeepFractionZeros != 0) & (sp34 != 0xA)) && (sp2C == 0) && ((s8) *var_s2 != 0x30)) {
                 var_fp = 1;
                 if (sp34 == 0x10) {
                     var_fp = 2;
@@ -453,7 +453,7 @@ block_55:
                     memcpy(temp_s0, var_s1_3 + sp18, var_s5);
                     var_v0_2 = &temp_s0[var_s5];
                 } else {
-                    if (D_80085594 != 0) {
+                    if (gKeepFractionZeros != 0) {
                         *var_s0_5 = 0x2E;
                         var_s0_5 += 1;
                     }
@@ -508,7 +508,7 @@ block_55:
                             var_s0_7 += 1;
                         } while (var_v1_3 != 0);
                         *var_s0_7 = 0;
-                    } else if (D_80085594 == 0) {
+                    } else if (gKeepFractionZeros == 0) {
                         *var_s0_6 = 0;
                     } else {
                         *var_s0_6 = 0x2E;
@@ -528,10 +528,10 @@ block_91:
                     if (sp20 == 0x7FFFFFFF) {
                         strcpy(&D_801171B1, temp_a1);
                     } else {
-                        D_80061C56 = var_s0;
-                        format_exponent_digits(temp_a1, var_s5, sp20 - 1, &D_801171B1);
+                        gExponentLetter = var_s0;
+                        formatExponentDigits(temp_a1, var_s5, sp20 - 1, &D_801171B1);
 block_99:
-                        D_80061C56 = 0x65;
+                        gExponentLetter = 0x65;
                     }
                 }
             }
@@ -552,7 +552,7 @@ block_99:
                 var_fa0 = -var_fa0;
                 var_s4 |= 0x100;
             }
-            D_80061C56 = var_s0 - 2;
+            gExponentLetter = var_s0 - 2;
             var_s2 = formatFloatGeneral(var_fa0, var_s5, &D_801171B1);
             goto block_99;
         case 0x29:                                  /* switch 2 */
@@ -626,6 +626,6 @@ block_111:
         goto block_109;
         goto block_111;
     }
-    D_80085594 = 0;
+    gKeepFractionZeros = 0;
     return sp44;
 }

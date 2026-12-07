@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK freeEffectObject(void *);                      /* extern */
 void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK spawnEffectSequenceTask;
+extern M2C_UNK gEffectSequenceDesc;
 
 /* Per-frame update for a ground puff: applies gravity while falling, and on landing snaps to the ground, stops, advances its frame counter, and when it ends spawns a dust effect (style 1) and frees itself. */ void updateGroundPuff(void *puff) {
   u16 frame;
@@ -44,7 +44,7 @@ extern M2C_UNK spawnEffectSequenceTask;
       if (M2C_FIELD(ctrl, u16 *, 0xC) == 1)
       {
         playSfx(0x5C);
-        effect = M2C_FIELD(createEffectTask(&spawnEffectSequenceTask, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
+        effect = M2C_FIELD(createEffectTask(&gEffectSequenceDesc, 0, 0, 0xFA, 0x800, 0, 0), M2C_UNK **, 0x24);
         M2C_FIELD(effect, f32 *, 0) = (f32) M2C_FIELD(puff, f32 *, 0xA4);
         M2C_FIELD(effect, f32 *, 4) = -25.6f;
         M2C_FIELD(effect, f32 *, 8) = (f32) M2C_FIELD(puff, f32 *, 0xAC);

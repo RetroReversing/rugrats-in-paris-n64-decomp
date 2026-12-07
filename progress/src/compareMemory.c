@@ -1,14 +1,14 @@
-s32 compareMemory(u8 *a, u8 *b, u32 n) {
+/* Compares count bytes at left and right like memcmp, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 compareMemory(u8 *left, u8 *right, u32 count) {
     s32 diff;
-    u32 rem;
+    u32 remainder;
 
-    if (n == 0) {
+    if (count == 0) {
         return 0;
     }
 
-    if (((u32)a - (u32)b) & 3) {
-        while (n-- != 0) {
-            diff = *a++ - *b++;
+    if (((u32)left - (u32)right) & 3) {
+        while (count-- != 0) {
+            diff = *left++ - *right++;
             if (diff != 0) {
                 return diff;
             }
@@ -16,46 +16,46 @@ s32 compareMemory(u8 *a, u8 *b, u32 n) {
         return 0;
     }
 
-    if ((u32)a & 1) {
-        diff = *a++ - *b++;
+    if ((u32)left & 1) {
+        diff = *left++ - *right++;
         if (diff != 0) {
             return diff;
         }
-        n -= 1;
+        count -= 1;
     }
 
-    if (n >= 2 && ((u32)a & 2)) {
-        diff = *(u16 *)a - *(u16 *)b;
-        b += 2;
-        a += 2;
+    if (count >= 2 && ((u32)left & 2)) {
+        diff = *(u16 *)left - *(u16 *)right;
+        right += 2;
+        left += 2;
         if (diff != 0) {
             return diff;
         }
-        n -= 2;
+        count -= 2;
     }
 
-    rem = n;
-    n = rem >> 2;
-    while (n-- != 0) {
-        diff = *(u32 *)a - *(u32 *)b;
-        b += 4;
-        a += 4;
-        if (diff != 0) {
-            return diff;
-        }
-    }
-
-    if (rem & 2) {
-        diff = *(u16 *)a - *(u16 *)b;
-        b += 2;
-        a += 2;
+    remainder = count;
+    count = remainder >> 2;
+    while (count-- != 0) {
+        diff = *(u32 *)left - *(u32 *)right;
+        right += 4;
+        left += 4;
         if (diff != 0) {
             return diff;
         }
     }
 
-    if (rem & 1) {
-        diff = *a - *b;
+    if (remainder & 2) {
+        diff = *(u16 *)left - *(u16 *)right;
+        right += 2;
+        left += 2;
+        if (diff != 0) {
+            return diff;
+        }
+    }
+
+    if (remainder & 1) {
+        diff = *left - *right;
         if (diff != 0) {
             return diff;
         }

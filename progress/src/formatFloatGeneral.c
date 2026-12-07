@@ -2,7 +2,7 @@ extern u8 D_8007EA70[];
 extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
 extern s32 strcpy(u8 *, u8 *);
 extern s32 memcpy(u8 *, u8 *, s32);
-extern void format_exponent_digits(u8 *, s32, s32, u8 *);
+extern void formatExponentDigits(u8 *, s32, s32, u8 *);
 
 /* Formats a number into outBuf in %g style: numDigits significant digits, a leading '-' for negatives, trailing zeros stripped unless the flag at D_8007EA70+0x6b24 is set, and exponent form for large or small magnitudes. Returns outBuf. */
 u8 *formatFloatGeneral(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)
@@ -52,7 +52,7 @@ stripZeros:
         else { writePtr[decimalPos] = '.'; (writePtr + decimalPos)[1] = 0; }
     } else {
 expFormat:
-        format_exponent_digits(digits, numDigits, decimalPos - 1, writePtr);
+        formatExponentDigits(digits, numDigits, decimalPos - 1, writePtr);
     }
     return outBuf;
 }

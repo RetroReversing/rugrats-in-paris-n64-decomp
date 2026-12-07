@@ -55,7 +55,7 @@ extern M2C_UNK D_80123BCE;
 extern u16 D_80123BDA;
 extern f32 D_80123BE4;
 extern s32 D_80123BE8;
-extern void *D_80123BF0;
+extern void *gEffectTrackTable;
 extern M2C_UNK bounceActorOnHit;
 extern void *gCurrentTask;
 extern M2C_UNK gDebrisOwner;
@@ -202,7 +202,7 @@ void func_80121DBC_raw_slot_00(void) {
     spAC = sp7F == 0;
     *temp_v1_2 |= 4;
     spB4 = sp76 + 1;
-    temp_v0_7 = getTableItem(D_80123BF0, (u16) *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0xA8 + temp_s0_3)));
+    temp_v0_7 = getTableItem(gEffectTrackTable, (u16) *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0xA8 + temp_s0_3)));
     spBC = sp76 * 2;
     spC4 = temp_s0_3;
     initTrackSet((s32) temp_v0_7, M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 4), u16 **, 0x10), 0);
@@ -365,7 +365,7 @@ block_57:
                 } else {
                     D_80123BCD = 1;
                 }
-                initTrackSet(getTableItem(D_80123BF0, (u16) *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0xAC + spC4))), M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 4), u16 **, 0x10), 0);
+                initTrackSet(getTableItem(gEffectTrackTable, (u16) *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0xAC + spC4))), M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 4), u16 **, 0x10), 0);
                 do {
                     M2C_FIELD(temp_v0_3, f32 *, 0x68) = (f32) M2C_FIELD(&D_80123BC0, f32 *, 0);
                     M2C_FIELD(temp_v0_3, f32 *, 0x6C) = (f32) M2C_FIELD(&D_80123BC0, f32 *, 4);

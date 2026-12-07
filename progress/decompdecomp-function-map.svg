@@ -254,7 +254,7 @@
 <g><title>spawnMenuEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>spawnEffectSequenceTask: {&#x27;matched&#x27;: 1}</title>
+<g><title>gEffectSequenceDesc: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkEffectFloorHit: {&#x27;matched&#x27;: 1}</title>
@@ -728,7 +728,7 @@
 <g><title>getItemHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D940: {&#x27;matched&#x27;: 1}</title>
+<g><title>getStackedItemY: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matchByteClass: {&#x27;matched&#x27;: 1}</title>
@@ -1814,7 +1814,7 @@
 <g><title>allocChunkPoolNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800215D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>cullObjectQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drainPendingObjects: {&#x27;matched&#x27;: 1}</title>
@@ -4406,7 +4406,7 @@
 <g><title>roundDigitString: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>format_exponent_digits: {&#x27;matched&#x27;: 1}</title>
+<g><title>formatExponentDigits: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>convertNumberToDigits: {&#x27;matched&#x27;: 1}</title>
@@ -4586,7 +4586,7 @@
 <g><title>acquireDefaultSpriteSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012078C_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
+<g><title>playRandomIdleAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeOwnerDebris: {&#x27;matched&#x27;: 1}</title>
@@ -4631,7 +4631,7 @@
 <g><title>freeLinkedPair: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80120EDC_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEffectSpawnTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runPickupTask: {&#x27;matched&#x27;: 1}</title>
