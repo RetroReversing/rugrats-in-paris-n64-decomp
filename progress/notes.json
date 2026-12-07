@@ -9506,24 +9506,6 @@
   "score_after": 710
  },
  {
-  "function": "spawnQuadHitsSlot",
-  "text": "Improved saved best 635 -> 225 under default -O2 (rev 2a31c9c0b154ee9e1528) and recorded score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=a9b5fb71c66dcdff7d9f). All 29 insns and scheduling match under -O2 -g; only a 5-row $f2<->$f4 swap remains between lwc1 0x78($a0) and uninitialized add.s $f2,$f2,$f0. Root cause from passes/local-alloc.c: combine folds x=unset_f2+unset_f0 into $a1, leaving only 2 FP pseudos (1.5707963f -> $f0, arg0->0x78 -> $f2) in local-alloc, which forces unset_f2 to $f4 in global-alloc. Reusing a=1.5707963f keeps x in local-alloc ($f2) via use_crosses_set_p but swaps $f0<->$f4 (also score 25); reusing v=arg0->0x78 gets $f4/$f2/$f0 right except add.s $f2,$f4,$f0 schedules above sw $ra (score 200). Exhausted 120 faithful C shapes, struct typing, do-while scopes, prove_chain (149 children), and GCC flag variants.",
-  "by": "manual-c36f87c2027445f9",
-  "created_at": 1796584351.785583,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:713bcda4b70063f273b0d72e74b307c82718a6726041fc8413adc077b677c989"
- },
- {
-  "function": "spawnQuadHitsSlot",
-  "text": "Improved 635 -> 225 (-O2) and recorded score 25 (-O2 -g, trial a9b5fb71c66dcdff7d9f); blocked on a 5-row $f2<->$f4 local-alloc/combine swap with two uninitialized float locals.",
-  "by": "manual-c36f87c2027445f9",
-  "created_at": 1796584357.318215,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:713bcda4b70063f273b0d72e74b307c82718a6726041fc8413adc077b677c989"
- },
- {
   "function": "func_80121DAC_raw_slot_06",
   "text": "Boundary defect (truncated start): real function begins 16 bytes earlier at 0x80121D9C (ROM 0x926BC, size 0x114, 69 insns, ending at 0x80121EB0). The 4 instructions immediately before 0x80121DAC in ROM are `lui $at, 0x41cc; ori $at, $at, 0xcccd; mtc1 $at, $f2; nop` (loading 25.6f into $f2, scheduled before `addiu $sp, $sp, -0xb8` by `gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g`). That is why the truncated slice at 0x80121DAC appears to store an uninitialized $f2 to 0x1A8($s0) and 0x1AC($s0). With `25.6f` and the `func_8011E494` stack layout (`s32 spA8; Vec3 sp18, sp28; f32 sp38[3]; Vec3 sp48[8];`) under `-O2 -g`, the compiled output matches all 65 instructions of 0x80121DAC..0x80121EB0 byte-for-byte plus those exact 4 pre-prologue instructions at 0x80121D9C..0x80121DA8 (score 400 = 4 extra insns only). Fix start boundary to 0x80121D9C (note also unmapped 13-insn leaf at 0x80121D68..0x80121D9B between tiltObjectDown and 0x80121D9C).",
   "by": "manual-dbfbc1a0eeef4699",
@@ -9562,22 +9544,6 @@
   "created_at": 1796585739.6475039,
   "score_before": 1441,
   "score_after": 1441
- },
- {
-  "function": "spawnQuadHitsSlot",
-  "text": "sonnet-rug-10: best 25 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (function profile has no -g: 225). Source: y=*(f32*)(arg0+0x78)+1.5707963f; x=unset_f2+unset_f0 (two uninitialised f32 locals declared f0 then f2); player=gPlayerActor; store u8 0 at func_801254DC+7; addOwnerSlotEntry(player,x,y,1); s32 stores 0x1E at +0x18, 2 at +0x1C; return 0. Remaining 5 rows are one swap: target loads y into $f4 and adds x in $f2; ours the reverse. Cause (gcc local-alloc/global): y chain and the constant are local quantities that take $f0/$f2 first, the uninitialised inputs (global pseudos, live at start) get $f4. The target only comes out if $f0 and $f2 are already occupied at local-alloc time by two quantities with defs: verified by giving the inputs two real loaded floats, which puts the y load in $f4. No C spelling of an uninitialised local does it (decl order, statement order, scopes, loops, temp copies, += forms, dead stores, casts, register, -mfp64 15 but odd regs: all 25 or worse; library prove_chain all families: none better). Likely original bound the values to hard regs f0/f2 (register asm, rejected by the app) - not expressible. Another agent: only retry with a new idea for giving the two inputs a def that disappears in output.",
-  "by": "manual-f95391e2760545b5",
-  "created_at": 1796586978.388789,
-  "score_before": 225,
-  "score_after": 225
- },
- {
-  "function": "spawnQuadHitsSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] see add_note: best 25 under the -g profile; 5-row f2/f4 swap needs the two uninitialised float inputs to be local quantities with a def; no C form found.",
-  "by": "manual-f95391e2760545b5",
-  "created_at": 1796586984.032652,
-  "score_before": 225,
-  "score_after": 225
  },
  {
   "function": "moduloU32",
@@ -9664,14 +9630,6 @@
   "score_after": null
  },
  {
-  "function": "spawnQuadHitsSlot",
-  "text": "BOUNDARY: the real entry is 0x80120914 (ROM 0x9a234), 9 words before this one: lui at;lwc1 f2,0x54f0(at);lui at,0x44b0;mtc1 f0;nop;mul.s f2,f2,f0;lui at,0x4280;mtc1 f0;nop, then this addiu sp. They sit in the gap before the bank segment (no function row), after a jr ra;nop at 0x8012090C. That is why $f0/$f2 look unwritten: no C can match from 0x80120938. Cause: loader_code.complete started at the frame and looked back only for a lui/load pair; fixed in PR 5760 (new imports). Same shape: func_80121DAC_raw_slot_06 (real entry 0x80121D9C) and func_80124D40_raw_slot_07 (real entry 0x80124D34, lwc1 f0,0xa0(a0); mtc1 zero,f2). Needs the entries extended backwards (re-import or Review function boundaries), then match.",
-  "by": "manual-a994164009d3477a",
-  "created_at": 1796588720.844971,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_80055B50",
   "text": "sonnet-rug-18: set_aside_sdk proposed. 6-insn dispatcher: bnez $a2 -> bare `j func_80055914` (32-bit divisor path: divu loop, break 7) else bare `j func_80055818` (shift/subtract 64-bit long division). Both targets are libgcc-style 64-bit divide routines already filed as asm; this is the libgcc __udivdi3/__divdi3 front, i.e. SDK code, not game asm. gcc 2.7.2 emits jal + frame for the C version (judged: call + $ra spill, never a plain j tail call, 3 compiles no better); 5 of 5 callers read an s64 result in $v0:$v1.",
   "by": "manual-cfaab91957344560",
@@ -9706,14 +9664,6 @@
   "score_before": 2371,
   "score_after": 1721,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:1b256cedc3787be8651184f572a9429d7cb1a9ffd5654ba929670def26bfcc5e"
- },
- {
-  "function": "spawnQuadHitsSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] On the skip list for this session (real start is earlier than the extent; needs a re-import). Released unworked.",
-  "by": "manual-5595e622f2ba4db5",
-  "created_at": 1796589036.44601,
-  "score_before": 225,
-  "score_after": 225
  },
  {
   "function": "saveCpuContext",
@@ -10408,5 +10358,55 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "Improved saved best 635 -> 225 under default -O2 (rev 2a31c9c0b154ee9e1528) and recorded score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=a9b5fb71c66dcdff7d9f). All 29 insns and scheduling match under -O2 -g; only a 5-row $f2<->$f4 swap remains between lwc1 0x78($a0) and uninitialized add.s $f2,$f2,$f0. Root cause from passes/local-alloc.c: combine folds x=unset_f2+unset_f0 into $a1, leaving only 2 FP pseudos (1.5707963f -> $f0, arg0->0x78 -> $f2) in local-alloc, which forces unset_f2 to $f4 in global-alloc. Reusing a=1.5707963f keeps x in local-alloc ($f2) via use_crosses_set_p but swaps $f0<->$f4 (also score 25); reusing v=arg0->0x78 gets $f4/$f2/$f0 right except add.s $f2,$f4,$f0 schedules above sw $ra (score 200). Exhausted 120 faithful C shapes, struct typing, do-while scopes, prove_chain (149 children), and GCC flag variants.",
+  "by": "manual-c36f87c2027445f9",
+  "created_at": 1796584351.785583,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:713bcda4b70063f273b0d72e74b307c82718a6726041fc8413adc077b677c989"
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "Improved 635 -> 225 (-O2) and recorded score 25 (-O2 -g, trial a9b5fb71c66dcdff7d9f); blocked on a 5-row $f2<->$f4 local-alloc/combine swap with two uninitialized float locals.",
+  "by": "manual-c36f87c2027445f9",
+  "created_at": 1796584357.318215,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:713bcda4b70063f273b0d72e74b307c82718a6726041fc8413adc077b677c989"
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "sonnet-rug-10: best 25 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (function profile has no -g: 225). Source: y=*(f32*)(arg0+0x78)+1.5707963f; x=unset_f2+unset_f0 (two uninitialised f32 locals declared f0 then f2); player=gPlayerActor; store u8 0 at func_801254DC+7; addOwnerSlotEntry(player,x,y,1); s32 stores 0x1E at +0x18, 2 at +0x1C; return 0. Remaining 5 rows are one swap: target loads y into $f4 and adds x in $f2; ours the reverse. Cause (gcc local-alloc/global): y chain and the constant are local quantities that take $f0/$f2 first, the uninitialised inputs (global pseudos, live at start) get $f4. The target only comes out if $f0 and $f2 are already occupied at local-alloc time by two quantities with defs: verified by giving the inputs two real loaded floats, which puts the y load in $f4. No C spelling of an uninitialised local does it (decl order, statement order, scopes, loops, temp copies, += forms, dead stores, casts, register, -mfp64 15 but odd regs: all 25 or worse; library prove_chain all families: none better). Likely original bound the values to hard regs f0/f2 (register asm, rejected by the app) - not expressible. Another agent: only retry with a new idea for giving the two inputs a def that disappears in output.",
+  "by": "manual-f95391e2760545b5",
+  "created_at": 1796586978.388789,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] see add_note: best 25 under the -g profile; 5-row f2/f4 swap needs the two uninitialised float inputs to be local quantities with a def; no C form found.",
+  "by": "manual-f95391e2760545b5",
+  "created_at": 1796586984.032652,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "BOUNDARY: the real entry is 0x80120914 (ROM 0x9a234), 9 words before this one: lui at;lwc1 f2,0x54f0(at);lui at,0x44b0;mtc1 f0;nop;mul.s f2,f2,f0;lui at,0x4280;mtc1 f0;nop, then this addiu sp. They sit in the gap before the bank segment (no function row), after a jr ra;nop at 0x8012090C. That is why $f0/$f2 look unwritten: no C can match from 0x80120938. Cause: loader_code.complete started at the frame and looked back only for a lui/load pair; fixed in PR 5760 (new imports). Same shape: func_80121DAC_raw_slot_06 (real entry 0x80121D9C) and func_80124D40_raw_slot_07 (real entry 0x80124D34, lwc1 f0,0xa0(a0); mtc1 zero,f2). Needs the entries extended backwards (re-import or Review function boundaries), then match.",
+  "by": "manual-a994164009d3477a",
+  "created_at": 1796588720.844971,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "spawnQuadHitsSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] On the skip list for this session (real start is earlier than the extent; needs a re-import). Released unworked.",
+  "by": "manual-5595e622f2ba4db5",
+  "created_at": 1796589036.44601,
+  "score_before": 225,
+  "score_after": 225
  }
 ]
