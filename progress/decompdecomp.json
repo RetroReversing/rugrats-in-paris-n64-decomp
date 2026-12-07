@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606294.7064729,
- "revision": 4988,
+ "saved_at": 1796606356.159541,
+ "revision": 4990,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15227,7 +15227,7 @@
   },
   "509424:2148677408": {
    "vram": 2148677408,
-   "function": "func_80123720_raw_slot_01",
+   "function": "findPlaneSlotContainingActor",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15434,7 +15434,7 @@
   },
   "346136:2147826712": {
    "vram": 2147826712,
-   "function": "func_80053C18",
+   "function": "unsignedToDigitString",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -23995,10 +23995,10 @@
    "matched_by": "permuter",
    "readable": true
   },
-  "func_80053C18": {
+  "unsignedToDigitString": {
    "vram": 2147826712,
    "matched_by": "manual-97d96db22a0d4155",
-   "readable": false
+   "readable": true
   },
   "roundDigitString": {
    "vram": 2147826920,
@@ -24692,7 +24692,7 @@
   },
   "func_80133828": {
    "vram": 2148674472,
-   "best_score": 1170,
+   "best_score": 1165,
    "best_by": "manual-2a45bf5ec8bd4e21"
   },
   "stepLinkedActor": {
@@ -24785,10 +24785,10 @@
    "matched_by": "manual-8900fef3cc82430b",
    "readable": true
   },
-  "func_80123720_raw_slot_01": {
+  "findPlaneSlotContainingActor": {
    "vram": 2148677408,
    "matched_by": "manual-a4efd510180d46d5",
-   "readable": false
+   "readable": true
   },
   "reflectActorInBox": {
    "vram": 2148677940,
@@ -25545,7 +25545,7 @@
   "parseDecimalInt": "local_source_1129576400303",
   "compareMemory": "local_source_1129576400304",
   "beginTextBuffer": "local_source_1129576400307",
-  "func_80053C18": "local_source_1129576400309",
+  "unsignedToDigitString": "local_source_1129576400309",
   "formatExponentDigits": "local_source_1129576400311",
   "convertNumberToDigits": "local_source_1129576400312",
   "formatFloatGeneral": "local_source_1129576400314",
@@ -25659,7 +25659,7 @@
   "setSteerAnimation": "local_source_1129576400547",
   "spawnDebrisAtFixedPos": "local_source_1129576400378",
   "bounceActorOnHit": "local_source_1129576400548",
-  "func_80123720_raw_slot_01": "local_source_1129576400644",
+  "findPlaneSlotContainingActor": "local_source_1129576400644",
   "reflectActorInBox": "local_source_1129576400381",
   "spawnDebrisEmitter": "local_source_1129576400382",
   "bounceOffBarrier": "local_source_1129576400384",
@@ -34450,7 +34450,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053C18",
+   "name": "unsignedToDigitString",
    "vram": 2147826712,
    "size": 208,
    "status": "open"
@@ -35464,7 +35464,7 @@
    "status": "open"
   },
   {
-   "name": "func_80123720_raw_slot_01",
+   "name": "findPlaneSlotContainingActor",
    "vram": 2148677408,
    "size": 192,
    "status": "open"
@@ -44346,6 +44346,12 @@
    "kind": "func"
   },
   {
+   "name": "unsignedToDigitString",
+   "address": 2147826712,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "roundDigitString",
    "address": 2147826920,
    "size": 132,
@@ -49443,7 +49449,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80123720_raw_slot_01",
+   "name": "findPlaneSlotContainingActor",
    "address": 2148677408,
    "size": 192,
    "kind": "func"
@@ -53436,7 +53442,7 @@
   },
   {
    "address": 2148273532,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {

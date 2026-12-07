@@ -27,10 +27,11 @@ void func_80133828(void) {
     void *c;
     s8 *buf;
     s32 i;
+    s32 k;
     s32 y;
     s32 value;
 
-    i = 0;
+    k = 0;
     quadHitsEntity.flag = 1;
     D_801254C4 = 0;
     a = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
@@ -48,12 +49,12 @@ void func_80133828(void) {
     buf = D_80123F98.buf;
     D_80123F98.y = 0x6B;
     do {
-        writeDecimalInt(buf, func_80124E10.v[i]->value, 0);
+        writeDecimalInt(buf, func_80124E10.v[k]->value, 0);
         D_80123F98.x = y;
         spawnSpriteList(&D_80123F98, 0xCD01);
-        i++;
+        k++;
         y += 0x12;
-    } while (i < 9);
+    } while (k < 9);
     writeDecimalInt(buf, D_801254C0, 0);
     D_80123F98.x = (u16)getPendingEntryByte14(0x11000014) + 0x84;
     spawnSpriteList(&D_80123F98, 0xCD01);

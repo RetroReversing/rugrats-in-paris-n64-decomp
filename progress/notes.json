@@ -1253,7 +1253,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:b50c17795cadf208302939ddaf33e5b77ea3da3502ff0d845101dd90e4d66745"
  },
  {
-  "function": "func_80053C18",
+  "function": "unsignedToDigitString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795910639.635232,
@@ -5148,7 +5148,7 @@
   "score_after": 3420
  },
  {
-  "function": "func_80053C18",
+  "function": "unsignedToDigitString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2566 under its own settings (the saved C: 1171); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795980312.019718,
@@ -5660,7 +5660,7 @@
   "score_after": 1725
  },
  {
-  "function": "func_80053C18",
+  "function": "unsignedToDigitString",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2566 under its own settings (the saved C: 1021); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795984305.014872,
@@ -9084,7 +9084,7 @@
   "score_after": 325
  },
  {
-  "function": "func_80123720_raw_slot_01",
+  "function": "findPlaneSlotContainingActor",
   "text": "Profile probe: this saved C scores 940 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796481168.802561,

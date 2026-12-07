@@ -19,19 +19,19 @@ s32 checkPointAgainstFacePlanes(void *, void *, void *, s32); /* matched callee 
 void offsetPointFromOrigin(void *, void *, void *); /* matched callee */
 s32 getChainLinkValue(); /* matched callee */
 extern u8 gResourceRequests[];
-s16 func_80123720_raw_slot_01(s32 arg0) {
-    u8 sp10[0x10];
-    u8 sp20[0x10];
-    u16 var_s1;
-    s32 temp_s3;
-    void *temp_s0;
+/* Returns the index (0-3) of the first plane slot in the chain whose face planes contain the actor's point, or -1 if none does. */ s16 findPlaneSlotContainingActor(s32 actor) {
+    u8 hitPoint[0x10];
+    u8 localPos[0x10];
+    u16 i;
+    s32 slotList;
+    void *slot;
 
-    temp_s3 = getChainLinkValue(gResourceRequests, 0x3E8) + 4;
-    for (var_s1 = 0; var_s1 < 4; var_s1++) {
-        temp_s0 = M2C_FIELD(((var_s1 * 4) + temp_s3), M2C_UNK **, 0x130);
-        offsetPointFromOrigin(arg0 + 0x68, temp_s0 + 0x14, sp20);
-        if (checkPointAgainstFacePlanes(sp20, M2C_FIELD(temp_s0, M2C_UNK **, 4), sp10, 1) & 0xFF) {
-            return var_s1;
+    slotList = getChainLinkValue(gResourceRequests, 0x3E8) + 4;
+    for (i = 0; i < 4; i++) {
+        slot = M2C_FIELD(((i * 4) + slotList), M2C_UNK **, 0x130);
+        offsetPointFromOrigin(actor + 0x68, slot + 0x14, localPos);
+        if (checkPointAgainstFacePlanes(localPos, M2C_FIELD(slot, M2C_UNK **, 4), hitPoint, 1) & 0xFF) {
+            return i;
         }
     }
     return -1;

@@ -4400,7 +4400,7 @@
 <g><title>formatUnsignedBackward: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053C18: {&#x27;matched&#x27;: 1}</title>
+<g><title>unsignedToDigitString: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>roundDigitString: {&#x27;matched&#x27;: 1}</title>
@@ -4901,7 +4901,7 @@
 <g><title>bounceActorOnHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80123720_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
+<g><title>findPlaneSlotContainingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>reflectActorInBox: {&#x27;matched&#x27;: 1}</title>

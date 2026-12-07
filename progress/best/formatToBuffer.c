@@ -21,7 +21,7 @@ u8 * formatUnsignedBackward(u32, u32); /* matched callee */
 M2C_UNK formatExponentDigits(s32, s32, s32, u8 *); /* extern */
 M2C_UNK memcpy(u8 *, s32, s32);              /* extern */
 M2C_UNK beginTextBuffer(s8);                          /* extern */
-u8 *func_80053C18(s32, s32, u32);                   /* extern */
+u8 *unsignedToDigitString(s32, s32, u32);                   /* extern */
 s32 convertNumberToDigits(f64, s32, s32 *, s32 *);          /* extern */
 s32 formatNumberToBuffer(f64, s32, s32 *, s32 *);          /* extern */
 u8 *formatFloatGeneral(f64, s32, u8 *);                  /* extern */
@@ -206,7 +206,7 @@ block_112:
                     var_a0 = -var_a0 - (var_a1 != 0);
                     var_s4 |= 0x100;
                 }
-                var_s2 = func_80053C18(var_a0, var_a1, sp34);
+                var_s2 = unsignedToDigitString(var_a0, var_a1, sp34);
             } else {
                 var_s3 = ((s32) (var_s3 + 3) & ~3) + 4;
                 var_a0_2 = M2C_FIELD(var_s3, s32 *, -4);
