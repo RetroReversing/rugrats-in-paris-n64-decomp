@@ -59,7 +59,7 @@ s32 updateAnimTrack(void *);
 s32 fillBytes(void *, s32, s32);
 s32 func_801209BC_raw_slot_01(s8 *, s16 *, u16);
 s32 stepLinkedActor(s8 *, s32);
-s32 func_80123C40_raw_slot_01(s8 *, s16 *, u16 *, s16 *, void *);
+s32 steerActorTowardTarget(s8 *, s16 *, u16 *, s16 *, void *);
 extern s32 gLinkedActors;
 extern s32 gDebrisOwner;
 extern void *gCurrentTask;
@@ -150,7 +150,7 @@ void runTrailActorTask(void) {
     do {
         stepLinkedActor(actor, kind);
         if (!(gSpriteSequenceFlags & 0x100)) {
-            func_80123C40_raw_slot_01(actor, &trailLen, &trailTag, &trailPhase, animEntry);
+            steerActorTowardTarget(actor, &trailLen, &trailTag, &trailPhase, animEntry);
             func_801209BC_raw_slot_01(actor, &trailLen, trailTag);
         }
         runScriptStep(actor);

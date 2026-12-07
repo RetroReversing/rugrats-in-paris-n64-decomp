@@ -33,7 +33,7 @@ extern s8 D_80127DF4;
 
 typedef struct { f32 x, y, z; } WP;
 
-void func_80123C40_raw_slot_01(void *arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 *arg4) {
+/* Per-frame steering: aims the actor at the linked target (or the next waypoint when the target is not in reach), sets turn and speed, and plays the matching animations. */ void steerActorTowardTarget(void *arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 *arg4) {
     f32 d[3];
     f32 dist;
     f32 a;

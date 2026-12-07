@@ -9044,7 +9044,7 @@
   "score_after": 10546
  },
  {
-  "function": "func_80123C40_raw_slot_01",
+  "function": "steerActorTowardTarget",
   "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480677.81682,
@@ -9188,7 +9188,7 @@
   "score_after": 12105
  },
  {
-  "function": "func_80123C40_raw_slot_01",
+  "function": "steerActorTowardTarget",
   "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796486018.2363038,
@@ -10032,6 +10032,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  },
  {
+  "function": "runLinkedActorTask",
+  "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594806.510175,
+  "score_before": 17083,
+  "score_after": 10900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:82f0d1f911c3eff7788c0ead639751363e73cbe1d3552aa58a3520bb88fba02a"
+ },
+ {
   "function": "func_80121DAC_raw_slot_06",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-5: boundary (start 16 bytes late, real entry 0x80121D9C), already documented by earlier notes; skipped without compiling.",
   "by": "manual-67fbb2541a1c4d46",
@@ -10360,7 +10369,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  },
  {
-  "function": "func_80123C40_raw_slot_01",
+  "function": "steerActorTowardTarget",
   "text": "Matched 5880 -> 0 by a plain rewrite (getMenuItemWidth callee, f32 aimActorAtTarget return, extern f32 gWaypoints[][3], *arg1 read after the call, d[1]=0.0f after d[0]). Library gap closed: unprototyped_arg_sign_cast (decomp-repair#2710). Open gap: a stack-array element store m2c dropped from one arm.",
   "by": "manual-9722a81af69f4b1d",
   "created_at": 1796601775.387769,
@@ -10399,14 +10408,5 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "runLinkedActorTask",
-  "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594806.510175,
-  "score_before": 17083,
-  "score_after": 10900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:82f0d1f911c3eff7788c0ead639751363e73cbe1d3552aa58a3520bb88fba02a"
  }
 ]
