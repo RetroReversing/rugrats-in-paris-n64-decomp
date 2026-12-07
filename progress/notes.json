@@ -9892,15 +9892,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
  },
  {
-  "function": "func_800315F8",
-  "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595500.883185,
-  "score_before": 41019,
-  "score_after": 41019,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
- },
- {
   "function": "func_80001F34",
   "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
   "by": "claude-sonnet-10",
@@ -10434,5 +10425,14 @@
   "score_before": 71859,
   "score_after": 71859,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:063d8e7c057bd51dc4884e770063cea7ea4ad850bd80c68e3ec418a5b41562ad"
+ },
+ {
+  "function": "func_800315F8",
+  "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595500.883185,
+  "score_before": 41019,
+  "score_after": 41019,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
  }
 ]
