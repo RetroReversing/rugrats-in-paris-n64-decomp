@@ -26,9 +26,7 @@ void func_80133828(void) {
     void *b;
     void *c;
     s8 *buf;
-    
     s32 k;
-    s32 y;
     s32 value;
 
     quadHitsEntity.flag = 1;
@@ -39,7 +37,8 @@ void func_80133828(void) {
     setSpriteLayer(a, 0x12C);
     setSpriteLayer(b, 0x12C);
     setSpriteLayer(c, 0x12B);
-    writeDecimalInt(D_80123F98.buf, D_8011F7FA, 1);
+    buf = D_80123F98.buf;
+    writeDecimalInt(buf, D_8011F7FA, 1);
     D_80123F98.x = 0xB6;
     D_80123F98.y = 0x47;
     spawnSpriteList(&D_80123F98, 0xCD03);

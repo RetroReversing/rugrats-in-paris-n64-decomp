@@ -9808,15 +9808,6 @@
   "score_after": 9721
  },
  {
-  "function": "func_80133828",
-  "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593411.448821,
-  "score_before": 16687,
-  "score_after": 11495,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:325619333865e6d09d9e77e2e595ed8da63e1afae092440ed23f07b64b5fb3c4"
- },
- {
   "function": "func_800284C4",
   "text": "Hand-off of func_800284C4: best 1441 (30 differing rows) in /tmp/dd-sonnet-rug-23/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | sw $ra, 0x10($sp) | sw $ra, 0x20($sp)\n  < | sw $fp, 0x14($sp) | \n  < | move $fp, $sp | \n  s | sw $a0, 0x18($sp) | sw $a0, 0x10($sp)\n  s | sw $a1, 0x1c($sp) | sw $a1, 0x14($sp)\n  s | sw $a2, 0x20($sp) | sw $a2, 0x18($sp)\n  s | sw $a3, 0x24($sp) | sw $a3, 0x1c($sp)\n  r | srl $v0, $a0, 7 | srl $a0, $a0, 7\n  r | lui $v1, %hi(gStatusByte) | lui $v0, %hi(gStatusByte)\n  r | lbu $v1, %lo(gStatusByte)($v1) | lbu $v0, %lo(gStatusByte)($v0)\n  o | nop | \n  r | sltu $v0, $v1, $v0 | sltu $v0, $v0, $a0\n  i | bnez $v0, 0x7c | bnez $v0, 0x60\n  | | addiu $v0, $zero, 0 | move $v0, $zero\n  o |  | nop\n  > |  | beqz $v0, 0x60\n  i | lw $ra, 0x10($sp) | lw $a0, 0x14($sp)\n  i | lw $fp, 0x14($sp) | lw $a1, 0x18($sp)\n  r | lw $a0, 0x1c($sp) | lw $a2, 0x1c($sp)\n  i | lw $a1, 0x20($sp) | lw $a3, 0x38($sp)\n  < | lw $a2, 0x24($sp) | \n  < | lw $a3, 0x38($sp) | \n  < | beqz $v0, 0x7c | \n  < | addiu $sp, $sp, 0x2c | \n  < | lui $ra, %hi(D_800284C0) | \n  i | lw $ra, %lo(D_800284C0)($ra) | lw $ra, 0x20($sp)\n  o |  | jr $ra\n  s | addiu $sp, $sp, -4 | addiu $sp, $sp, 0x28\n  o | jr $ra | \n  o | nop | \n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (3 rows):\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-result copy: insn 68 takes a copy of the result ($v0) of the call to isSlotFlagSet (insn 66), C line 24.\n  cause: call-result copy: insn 92 takes a copy of the result ($v0) of the call to startFormattedText (insn 90), C line 27.\n  cause: return-value copy: insn 97 puts a copy of pseudo 78 into $v0 (the function's result), C 24: var_v0 = isSlotFlagSet();.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (2.00), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 78 (2.00), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 68 takes a copy of the result ($v0) of the call to isSlotFlagSet (insn 66), C line 24.\n  cause: call-result copy: insn 92 takes a copy of the result ($v0) of the call to startFormattedText (insn 90), C line 27.\n  cause: return-value copy: insn 97 puts a copy of pseudo 78 into $v0 (the function's result), C 24: var_v0 = isSlotFlagSet();.\n  $a2 where the target has $a0 (1 row):\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - none: skip-list function claimed by setup\n\nFindings:\nOn the user's skip list; released at once, no work done.",
   "by": "manual-d353fc59e50d46b5",
@@ -10187,14 +10178,6 @@
   "score_after": 2125
  },
  {
-  "function": "func_80133828",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595904.889527,
-  "score_before": 9666,
-  "score_after": 9666
- },
- {
   "function": "runPickupTask",
   "text": "Best 8039 (rev 34b522dbdc8bbf7fc697). An extra Vec3x local grew the frame to 0x90 (target 0x88) with no gain. Target is 246 insns vs my 218 and saves s0-s3. It keeps &args in s0 and reloads fields with lw 4($s0), so idx is not cached. Next step: read a.idx only through a pointer to args and recompute the func_80123014 table address (lui/addu) at each use.",
   "by": "claude-sonnet-10",
@@ -10408,5 +10391,22 @@
   "score_before": 12352,
   "score_after": 12352,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
+ },
+ {
+  "function": "func_80133828",
+  "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593411.448821,
+  "score_before": 16687,
+  "score_after": 11495,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:325619333865e6d09d9e77e2e595ed8da63e1afae092440ed23f07b64b5fb3c4"
+ },
+ {
+  "function": "func_80133828",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595904.889527,
+  "score_before": 9666,
+  "score_after": 9666
  }
 ]
