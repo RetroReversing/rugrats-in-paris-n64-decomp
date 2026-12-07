@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 extern void *gScriptNodeList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
-/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
+/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
     u8 __repair_frame[8];
     s32 var_a3;
-    s32 var_t2;
-    s32 var_t3;
-    s32 var_t4;
+    s32 setIndex;
+    s32 colorOff;
+    s32 setCount;
     u16 flags;
     u8 *var_a2;
     u8 *var_t0;
@@ -40,15 +40,15 @@ static inline int repair_nonzero(int value) { return value != 0; }
         do {
             flags = M2C_FIELD(node, u16 *, 0x124);
             if (flags & 0x40) {
-                var_t4 = 1;
+                setCount = 1;
                 if (flags & 0x80) {
-                    var_t4 = 4;
+                    setCount = 4;
                 }
-      do { var_t2 = 0; } while (0);
-                if (var_t4 != 0) {
-      var_t3 = 0x10C;
+      do { setIndex = 0; } while (0);
+                if (setCount != 0) {
+      colorOff = 0x10C;
                     do {
-                        var_a2 = node + var_t3;
+                        var_a2 = node + colorOff;
                         var_t0 = node + 0x11C;
                         var_a3 = 0;
 for (;;)
@@ -72,9 +72,9 @@ for (;;)
                         }
 break;
 }
-                        var_t2 += 1;
-                        var_t3 += 4;
-                    } while (var_t2 < var_t4);
+                        setIndex += 1;
+                        colorOff += 4;
+                    } while (setIndex < setCount);
                 }
                 M2C_FIELD(node, u16 *, 0x124) = (u16) (M2C_FIELD(node, u16 *, 0x124) | 0x300);
             }
