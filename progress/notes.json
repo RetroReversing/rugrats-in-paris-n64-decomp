@@ -5092,14 +5092,6 @@
   "score_after": 3775
  },
  {
-  "function": "measureTextWidth",
-  "text": "Profile probe: this saved C scores 1617 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (385 functions of this project were built with it), 1937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795978164.856928,
-  "score_before": 1937,
-  "score_after": 1617
- },
- {
   "function": "spawnOrbitEffect",
   "text": "Profile probe: this saved C scores 930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 1730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -5554,14 +5546,6 @@
   "created_at": 1795982963.9815009,
   "score_before": 1258,
   "score_after": 643
- },
- {
-  "function": "measureTextWidth",
-  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (428 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795983091.967371,
-  "score_before": 1238,
-  "score_after": 918
  },
  {
   "function": "startSfxCueAlt",
@@ -7220,14 +7204,6 @@
   "score_after": 1430
  },
  {
-  "function": "measureTextWidth",
-  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795997473.761332,
-  "score_before": 1238,
-  "score_after": 918
- },
- {
   "function": "startSfxCue",
   "text": "Profile probe: this saved C scores 95 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8706,14 +8682,6 @@
   "created_at": 1796480427.944224,
   "score_before": 1407,
   "score_after": 547
- },
- {
-  "function": "measureTextWidth",
-  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480429.037864,
-  "score_before": 1238,
-  "score_after": 918
  },
  {
   "function": "loadResourceEntry",
@@ -10400,5 +10368,37 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "measureTextWidth",
+  "text": "Profile probe: this saved C scores 1617 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (385 functions of this project were built with it), 1937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795978164.856928,
+  "score_before": 1937,
+  "score_after": 1617
+ },
+ {
+  "function": "measureTextWidth",
+  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (428 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795983091.967371,
+  "score_before": 1238,
+  "score_after": 918
+ },
+ {
+  "function": "measureTextWidth",
+  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795997473.761332,
+  "score_before": 1238,
+  "score_after": 918
+ },
+ {
+  "function": "measureTextWidth",
+  "text": "Profile probe: this saved C scores 918 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480429.037864,
+  "score_before": 1238,
+  "score_after": 918
  }
 ]
