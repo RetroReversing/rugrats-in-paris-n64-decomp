@@ -28,7 +28,7 @@ extern s32 spawnDebrisAtFixedPos[];
 extern s16 bounceActorInBox[];
 extern struct { u8 pad[0x6C]; Vec3x v[1]; } func_80123014;
 
-void func_80120F34_raw_slot_04(void) {
+void runPickupTask(void) {
     TaskArgs a;
     TaskArgs *p;
     Vec3x v0, v1;

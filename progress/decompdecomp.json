@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796603876.100153,
- "revision": 4905,
+ "saved_at": 1796603913.36677,
+ "revision": 4909,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15418,8 +15418,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "346476:2147827052": {
    "vram": 2147827052,
@@ -16014,7 +16013,7 @@
   },
   "637340:2148671612": {
    "vram": 2148671612,
-   "function": "func_80132CFC",
+   "function": "stepEntityPhysics",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16231,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "8220:2147488796": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "updateFollowCamera",
-   "vram": 2147488796
   }
  },
  "instructions": "",
@@ -16982,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24351,7 +24335,7 @@
    "matched_by": "manual-b58b434682b644e3",
    "readable": false
   },
-  "func_80120F34_raw_slot_04": {
+  "runPickupTask": {
    "vram": 2148667188,
    "matched_by": "manual-08ddc2e9e32049cc",
    "readable": false
@@ -24596,10 +24580,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80132CFC": {
+  "stepEntityPhysics": {
    "vram": 2148671612,
    "matched_by": "manual-ff477c50cfcd423b",
-   "readable": false
+   "readable": true
   },
   "func_8012218C_raw_slot_04": {
    "vram": 2148671884,
@@ -25641,7 +25625,7 @@
   "freeObjectDebris": "local_source_1129576400403",
   "func_80121F5C_raw_slot_04": "local_source_1129576400655",
   "freePlayerDebris": "local_source_1129576400368",
-  "func_80132CFC": "local_source_1129576400369",
+  "stepEntityPhysics": "local_source_1129576400369",
   "spawnEffectTaskWithParam": "local_source_1129576400441",
   "spawnEffectTaskWithParamAlt": "local_source_1129576400442",
   "updateEntityFrame": "local_source_1129576400586",
@@ -34934,7 +34918,7 @@
    "status": "open"
   },
   {
-   "name": "func_80120F34_raw_slot_04",
+   "name": "runPickupTask",
    "vram": 2148667188,
    "size": 984,
    "status": "open"
@@ -35234,7 +35218,7 @@
    "status": "open"
   },
   {
-   "name": "func_80132CFC",
+   "name": "stepEntityPhysics",
    "vram": 2148671612,
    "size": 1048,
    "status": "open"
@@ -48169,7 +48153,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80120F34_raw_slot_04",
+   "name": "runPickupTask",
    "address": 2148667188,
    "size": 984,
    "kind": "func"
@@ -48630,6 +48614,12 @@
   },
   {
    "name": "func_8012207C_raw_slot_08",
+   "address": 2148671612,
+   "size": 1048,
+   "kind": "func"
+  },
+  {
+   "name": "stepEntityPhysics",
    "address": 2148671612,
    "size": 1048,
    "kind": "func"
@@ -49233,6 +49223,12 @@
    "name": "freeActorDebris",
    "address": 2148684872,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "gSweepQuery",
+   "address": 2148684880,
+   "size": 0,
    "kind": "func"
   },
   {
@@ -50687,7 +50683,7 @@
   },
   {
    "address": 2147892288,
-   "type": "Pop",
+   "type": "PopupArgs",
    "source": "match"
   },
   {

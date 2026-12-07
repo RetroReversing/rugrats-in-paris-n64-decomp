@@ -8892,7 +8892,7 @@
   "score_after": 10486
  },
  {
-  "function": "func_80132CFC",
+  "function": "stepEntityPhysics",
   "text": "Profile probe: this saved C scores 5790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7018 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480515.646189,
@@ -8906,6 +8906,14 @@
   "created_at": 1796480524.034188,
   "score_before": 9166,
   "score_after": 8081
+ },
+ {
+  "function": "updateFollowCamera",
+  "text": "Profile probe: this saved C scores 5256 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 6854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480528.567117,
+  "score_before": 6854,
+  "score_after": 5256
  },
  {
   "function": "updateActorAim",
@@ -9146,6 +9154,14 @@
   "created_at": 1796483943.458677,
   "score_before": 3242,
   "score_after": 2682
+ },
+ {
+  "function": "updateFollowCamera",
+  "text": "Profile probe: this saved C scores 4976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (843 functions of this project were built with it), 6714 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796484845.624691,
+  "score_before": 6714,
+  "score_after": 4976
  },
  {
   "function": "func_801251C0_raw_slot_01",
@@ -9873,7 +9889,7 @@
   "score_after": 1441
  },
  {
-  "function": "func_80120F34_raw_slot_04",
+  "function": "runPickupTask",
   "text": "Structured rewrite reached 8039 (from 10574), revision 34b522dbdc8bbf7fc697. Layout: 0x34-byte task-args struct at sp18 (kind@0, idx@4, fx@0x28), copied from *(gCurrentTask+0x24); object o has model@4, pos xyz@0x68; vec at sp50 and sp60. Model arg is (*(s32***)(spawnDebrisAtFixedPos+0xA0))[kind]; bounce table read is u16 (lhu). Remaining: frame 0x88 vs mine 0x80, target keeps &args in s0 (lw 4($s0)) and o in s1, fx in s2, &o->x in s3; target uses literal 0x80120AB0 for D_80120AB0 (no reloc); my dead vec stores likely dropped. Next step: copy args via a pointer local (TaskArgs *t = &a) and make sp50/sp60 vectors non-dead.",
   "by": "claude-sonnet-10",
   "created_at": 1796593734.572517,
@@ -10270,7 +10286,7 @@
   "score_after": 9666
  },
  {
-  "function": "func_80120F34_raw_slot_04",
+  "function": "runPickupTask",
   "text": "Best 8039 (rev 34b522dbdc8bbf7fc697). An extra Vec3x local grew the frame to 0x90 (target 0x88) with no gain. Target is 246 insns vs my 218 and saves s0-s3. It keeps &args in s0 and reloads fields with lw 4($s0), so idx is not cached. Next step: read a.idx only through a pointer to args and recompute the func_80123014 table address (lui/addu) at each use.",
   "by": "claude-sonnet-10",
   "created_at": 1796595933.902757,
@@ -10376,21 +10392,5 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "updateFollowCamera",
-  "text": "Profile probe: this saved C scores 5256 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 6854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480528.567117,
-  "score_before": 6854,
-  "score_after": 5256
- },
- {
-  "function": "updateFollowCamera",
-  "text": "Profile probe: this saved C scores 4976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (843 functions of this project were built with it), 6714 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796484845.624691,
-  "score_before": 6714,
-  "score_after": 4976
  }
 ]

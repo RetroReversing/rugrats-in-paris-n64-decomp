@@ -24,9 +24,9 @@ s32 func_80120644_raw_slot_09(M2C_UNK);             /* extern */
 extern M2C_UNK D_80059A24;
 extern s32 D_80059A70;
 extern s32 setSpriteTintDefault;
-extern M2C_UNK func_80132CFC;
+extern M2C_UNK stepEntityPhysics;
 
-/* Tries sprite slots 2, 3, 0 and 1 in turn; if all are busy, frees the group 0x8000 sprites and objects 0x1FE/0x1FD, respawns the default sprites, and uses slot 2. Stores the chosen slot in the table at func_80132CFC + 0xD0. */ void acquireDefaultSpriteSlot(void) {
+/* Tries sprite slots 2, 3, 0 and 1 in turn; if all are busy, frees the group 0x8000 sprites and objects 0x1FE/0x1FD, respawns the default sprites, and uses slot 2. Stores the chosen slot in the table at stepEntityPhysics + 0xD0. */ void acquireDefaultSpriteSlot(void) {
     s32 slot;
 
     slot = func_80120644_raw_slot_09(2);
@@ -47,5 +47,5 @@ extern M2C_UNK func_80132CFC;
             }
         }
     }
-    M2C_FIELD(&func_80132CFC, s32 *, 0xD0) = slot;
+    M2C_FIELD(&stepEntityPhysics, s32 *, 0xD0) = slot;
 }

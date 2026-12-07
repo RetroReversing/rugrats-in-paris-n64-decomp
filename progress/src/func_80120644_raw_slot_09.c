@@ -3,12 +3,12 @@ extern s32 D_80121610[13][10];
 extern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;
 extern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;
 extern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;
-extern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;
+extern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;
 
 s32 func_80120644_raw_slot_09(u16 arg0) {
     s32 i;
     s32 val;
-    s32 row = func_80132CFC.row;
+    s32 row = stepEntityPhysics.row;
 
     for (i = 0; i < 10; i++) {
         switch (arg0) {

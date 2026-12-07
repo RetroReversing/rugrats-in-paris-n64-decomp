@@ -4634,7 +4634,7 @@
 <g><title>func_80120EDC_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80120F34_raw_slot_04: {&#x27;matched&#x27;: 1}</title>
+<g><title>runPickupTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnRacerPairEffect: {&#x27;matched&#x27;: 1}</title>
@@ -4778,7 +4778,7 @@
 <g><title>freePlayerDebris: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80132CFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEntityPhysics: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8012218C_raw_slot_04: {&#x27;attempt&#x27;: 1}</title>
