@@ -16229,7 +16229,8 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ]
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",

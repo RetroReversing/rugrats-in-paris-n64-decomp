@@ -9942,15 +9942,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
  },
  {
-  "function": "allocVoiceSlot",
-  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594255.543964,
-  "score_before": 6560,
-  "score_after": 6560,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
- },
- {
   "function": "func_800130D0",
   "text": "Can't get closer within this session's budget. Best 7485 (saved_best): local struct copies T{s16 v[12]} of D_80065D80..E28 into T t[8]; switch(arg1) picks t[k].v[cur*2] (case0->t[2],1->t[3],2->t[0],3->t[1],4->t[4],5->t[5],6->t[6],default->t[7]); loop i<2 with conflict scan over gNumPlayers. char*/u16* pointer-math variant scored 9351 (worse). Target precomputes 7 base pointers in s0,s1,t5-t9, does the arg1<7 check inside loop, reloads gNumPlayers per iteration (mine hoists). Next step: try an explicit u8 stack buffer with base = buf + cur*4 and per-case pointer locals.",
   "by": "claude-sonnet-10",
@@ -10319,14 +10310,6 @@
   "score_after": 11198
  },
  {
-  "function": "allocVoiceSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595988.569945,
-  "score_before": 6350,
-  "score_after": 6350
- },
- {
   "function": "func_800130D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Best stays 7485. Next step: the target precomputes 7 base pointers (s0, s1, t5-t9) before the arg1<7 check. Try an up-front pointer table.",
   "by": "claude-sonnet-10",
@@ -10384,5 +10367,22 @@
   "created_at": 1796602199.977002,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594255.543964,
+  "score_before": 6560,
+  "score_after": 6560,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595988.569945,
+  "score_before": 6350,
+  "score_after": 6350
  }
 ]
