@@ -4610,7 +4610,7 @@
 <g><title>findNearestWaypoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80120938_raw_slot_08: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnQuadHitsSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkWaypointProximity: {&#x27;matched&#x27;: 1}</title>
@@ -4940,7 +4940,7 @@
 <g><title>updatePlayerInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80124D40_raw_slot_07: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLinkedGroundStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateObjPhysics: {&#x27;matched&#x27;: 1}</title>

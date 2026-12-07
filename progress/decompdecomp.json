@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606381.2203789,
- "revision": 4993,
+ "saved_at": 1796606461.170326,
+ "revision": 4996,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15188,7 +15188,7 @@
   },
   "625056:2148683072": {
    "vram": 2148683072,
-   "function": "func_80124D40_raw_slot_07",
+   "function": "updateLinkedGroundStage",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15210,8 +15210,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "173296:2147653872": {
    "vram": 2147653872,
@@ -16118,7 +16117,7 @@
   },
   "631384:2148665656": {
    "vram": 2148665656,
-   "function": "func_80120938_raw_slot_08",
+   "function": "spawnQuadHitsSlot",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24296,10 +24295,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80120938_raw_slot_08": {
+  "spawnQuadHitsSlot": {
    "vram": 2148665656,
    "matched_by": "manual-493e4a170ed149bb",
-   "readable": false
+   "readable": true
   },
   "checkWaypointProximity": {
    "vram": 2148665788,
@@ -24693,7 +24692,7 @@
   },
   "func_80133828": {
    "vram": 2148674472,
-   "best_score": 1165,
+   "best_score": 45,
    "best_by": "manual-2a45bf5ec8bd4e21"
   },
   "stepLinkedActor": {
@@ -24851,7 +24850,7 @@
    "matched_by": "manual-16ddfd4eb56f4dac",
    "readable": true
   },
-  "func_80124D40_raw_slot_07": {
+  "updateLinkedGroundStage": {
    "vram": 2148683072,
    "matched_by": "manual-90f3306207f54b37",
    "readable": false
@@ -25580,7 +25579,7 @@
   "delayFrames": "local_source_1129576400572",
   "spinQuarterTurn": "local_source_1129576400394",
   "findNearestWaypoint": "local_source_1129576400421",
-  "func_80120938_raw_slot_08": "local_source_1129576400661",
+  "spawnQuadHitsSlot": "local_source_1129576400661",
   "checkWaypointProximity": "local_source_1129576400422",
   "lookupTableEntry": "local_source_1129576400423",
   "releaseLinkedEffect": "local_source_1129576400424",
@@ -25665,7 +25664,7 @@
   "spawnDebrisEmitter": "local_source_1129576400382",
   "bounceOffBarrier": "local_source_1129576400384",
   "updatePlayerInput": "local_source_1129576400607",
-  "func_80124D40_raw_slot_07": "local_source_1129576400660",
+  "updateLinkedGroundStage": "local_source_1129576400660",
   "updateObjPhysics": "local_source_1129576400609",
   "spawnProjectile": "local_source_1129576400611",
   "spawnDebrisPiece": "local_source_1129576400352",
@@ -34871,7 +34870,7 @@
    "status": "open"
   },
   {
-   "name": "func_80120938_raw_slot_08",
+   "name": "spawnQuadHitsSlot",
    "vram": 2148665656,
    "size": 116,
    "status": "open"
@@ -35549,7 +35548,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80124D40_raw_slot_07",
+   "name": "updateLinkedGroundStage",
    "vram": 2148683072,
    "size": 76,
    "status": "open"
@@ -48341,7 +48340,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80120938_raw_slot_08",
+   "name": "spawnQuadHitsSlot",
    "address": 2148665656,
    "size": 116,
    "kind": "func"
@@ -49607,7 +49606,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80124D40_raw_slot_07",
+   "name": "updateLinkedGroundStage",
    "address": 2148683072,
    "size": 76,
    "kind": "func"
@@ -49742,6 +49741,12 @@
    "name": "gPlayerInputActive",
    "address": 2148686566,
    "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gLinkedGroundStage",
+   "address": 2148686568,
+   "size": 0,
    "kind": "data"
   },
   {

@@ -109843,7 +109843,7 @@
    "unit": "raw_slot_06_00",
    "mode": "rom"
   },
-  "func_80124D40_raw_slot_07": {
+  "updateLinkedGroundStage": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -109931,7 +109931,7 @@
    "unit": "local_source_1129576400660",
    "mode": "rom"
   },
-  "func_80120938_raw_slot_08": {
+  "spawnQuadHitsSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -109941,10 +109941,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "1755b9208be36a62c277ca486c0ba39c15719ad6db20083e8075373ce65fb6bb",
-   "recorded_at": 1796591973.17639,
-   "attempt_id": 1129576434799,
-   "source_sha256": "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08",
+   "symbols_sha256": "7625649e984d7cbc45d491ffc76031a1f0a4547d435af3fa63e18df6583ea97a",
+   "recorded_at": 1796606450.061527,
+   "attempt_id": 1129576435753,
+   "source_sha256": "ed672dc6fa2cd49f5630c3a44583bfd2bc17ad66eaf9ee47dbf56a9a77e45086",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 791,
    "compiler": {
@@ -109984,7 +109984,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -109993,22 +109993,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_1129576400661",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -111635,7 +111619,7 @@
   "1550d65be5cc99ae131a13390d5cd75e6b014e407378254e72825622fa4b01b0": "typedef struct Fx {\n    u8 pad0[0xA4];\n    f32 pos[3];\n    u8 padB0[0xE0 - 0xB0];\n    f32 scaleX;\n    f32 scaleY;\n    f32 rot;\n} Fx;\n\ntypedef struct Model {\n    u8 pad0[0x10];\n    struct Anim *anim;\n} Model;\n\ntypedef struct Anim {\n    u8 pad0[6];\n    s16 frame;\n    u8 pad8[4];\n    void *seq;\n} Anim;\n\ntypedef struct Actor {\n    u8 pad0[4];\n    Model *model;\n    u8 pad8[0x28 - 0x8];\n    s32 landed;\n    u8 pad2C[0x34 - 0x2C];\n    s16 m34;\n    u8 pad36[0x68 - 0x36];\n    f32 pos[3];\n    u8 pad74[0xA0 - 0x74];\n    f32 vel[3];\n    u8 padAC[0x194 - 0xAC];\n    s32 nA;\n    f32 (*bufA)[3];\n    s32 m19C;\n    s32 nB;\n    f32 (*bufB)[3];\n    u8 pad1A8[0x1E8 - 0x1A8];\n    s32 event;\n} Actor;\n\ntypedef struct Task {\n    u8 pad0[0x24];\n    Actor **slot;\n} Task;\n\nActor *allocZeroedChunk(void);\nvoid spawnSparkDebris(s32, f32 *);\nvoid spawnParticleBurst(u16, f32 *, u16);\nvoid setCounterDisplay(s32, u16, f32, f32);\nvoid getJointMatrix(void *, void *, s32, void *);\nvoid initTrackTiming(void *, f32, f32, s32, s32, s32);\nvoid spawnObjSlotAlt3(void *, f32, s32);\ns32 playSfx(s32);\ns32 playSfxFromBank(s32, s32);\nModel *newModelInstance(s32 *, s32, s32, s32);\nvoid *getTableItem(void *, s32);\nFx *spawnEffectObject(s32, s32, f32, f32, f32, s32);\ns32 freeEffectObject(void *);\nu8 rollPercent(s32);\nvoid vec3Normalize(f32 *, f32 *);\nvoid waitFrames(s32);\nvoid endCurrentTask(void);\nvoid setSfxVolumeByDistance(s32, f32 *, f32, f32);\nvoid func_80121BDC_raw_slot_04(Actor *);\nu8 func_80121C24_raw_slot_04(Actor *, f32);\nextern s32 D_8005AA60[];\nextern f32 D_8005AA78[][3];\nextern u16 D_8008582C[];\nextern u16 D_80123414[];\nextern f32 gDebrisTarget[3];\nextern u8 gDebrisInFlight;\nextern u16 gDebrisCounter;\nextern void *gDebrisSeqTable;\nextern Actor *gDebrisSlots[];\nextern Actor *gLinkedPair;\nextern Task *gCurrentTask;\nextern u16 gSelectedSfxSlot;\n\n/* Debris task: waits for the linked actor's animation to reach frame 7, then flies a spark actor toward gDebrisTarget, bouncing it on each landing until it falls below the floor, then frees its effect and ends. */ void runDebrisTask(void) {\n    f32 mtx[4][4];\n    f32 toTarget[3];\n    f32 burstPos[3];\n    f32 unitDir[3];\n    f32 bufA[4][3];\n    f32 bufB[10][3];\n    f32 spinSpeed;\n    f32 prevZ;\n    Actor *actor;\n    Fx *fx;\n    Anim *anim;\n    u16 i;\n\n    gDebrisInFlight = 1;\n    fx = spawnEffectObject(0x100, 0x3E, 0.0f, 0.0f, 0.0f, 0);\n    fx->scaleY = 0.7f;\n    fx->scaleX = 0.7f;\n    actor = allocZeroedChunk();\n    actor->model = newModelInstance(NULL, 0, 0, 0);\n    actor->nA = 4;\n    actor->bufA = bufA;\n    actor->nB = 10;\n    actor->bufB = bufB;\n    actor->m34 = 0;\n    actor->m19C = 0;\n    actor->landed = 0;\n    actor->event = 0;\n    initTrackTiming(actor, 5120.0f, 0.0f, 30, 0, 5);\n    *gCurrentTask->slot = actor;\n    while (1) {\n        getJointMatrix(gLinkedPair, mtx, D_8005AA60[gSelectedSfxSlot], D_8005AA78[gSelectedSfxSlot]);\n        actor->pos[0] = mtx[3][0];\n        actor->pos[1] = mtx[3][1];\n        actor->pos[2] = mtx[3][2];\n        fx->pos[0] = actor->pos[0];\n        fx->pos[1] = actor->pos[1];\n        fx->pos[2] = actor->pos[2];\n        waitFrames(1);\n        anim = gLinkedPair->model->anim;\n        if (anim->seq == getTableItem(gDebrisSeqTable, 0x120001) && anim->frame == 7) {\n            for (i = 0; i < 8; i++) {\n                if (gDebrisSlots[i] == NULL) {\n                    gDebrisSlots[i] = actor;\n                    break;\n                }\n            }\n            break;\n        }\n    }\n    playSfx(0x51);\n    toTarget[0] = gDebrisTarget[0] - actor->pos[0];\n    toTarget[1] = gDebrisTarget[1] - actor->pos[1];\n    toTarget[2] = gDebrisTarget[2] - actor->pos[2];\n    gDebrisInFlight = 0;\n    vec3Normalize(toTarget, unitDir);\n    actor->vel[0] = unitDir[0] * 2560.0f;\n    actor->vel[1] = unitDir[1] * 2560.0f;\n    actor->vel[2] = unitDir[2] * 2560.0f;\n    spawnObjSlotAlt3(actor, -(gDebrisTarget[2] * 5.0f) / 4.0f, 1);\n    spinSpeed = 0.008726646f;\n    prevZ = actor->pos[2];\n    if (D_80123414[D_8008582C[2]] < 30) {\n        gDebrisCounter--;\n        setCounterDisplay(gDebrisCounter, 0xA100, 270.0f, 188.0f);\n    }\n    do {\n        func_80121BDC_raw_slot_04(actor);\n        fx->pos[0] = actor->pos[0];\n        fx->pos[1] = actor->pos[1];\n        fx->pos[2] = actor->pos[2];\n        fx->rot += spinSpeed;\n        if (actor->event == 1) {\n            burstPos[0] = actor->pos[0];\n            burstPos[1] = actor->pos[1] - 128.0f;\n            burstPos[2] = actor->pos[2] + 76.8f;\n            spawnParticleBurst(8, burstPos, 0);\n            actor->vel[2] = -(actor->vel[2] / 12.0f);\n            spinSpeed = 0.06981317f;\n            spawnObjSlotAlt3(actor, 307.2f, 1);\n            setSfxVolumeByDistance(0x53, actor->pos, 102.4f, 3840.0f);\n            setSfxVolumeByDistance(0x5B, actor->pos, 102.4f, 5120.0f);\n            actor->event = 0;\n        }\n        if (func_80121C24_raw_slot_04(actor, prevZ) || actor->event == 2) {\n            burstPos[0] = actor->pos[0];\n            burstPos[1] = actor->pos[1] - 128.0f;\n            burstPos[2] = actor->pos[2] + 76.8f;\n            spawnSparkDebris(8, burstPos);\n            if (rollPercent(10)) {\n                playSfxFromBank(gSelectedSfxSlot, 1);\n            }\n            setSfxVolumeByDistance(0x52, actor->pos, 102.4f, 3840.0f);\n            actor->vel[2] = -(actor->vel[2] / 18.0f);\n            spinSpeed = 0.06981317f;\n            spawnObjSlotAlt3(actor, 256.0f, 1);\n            actor->landed = 1;\n            actor->event = 0;\n        }\n        prevZ = actor->pos[2];\n        waitFrames(1);\n    } while (actor->pos[1] > 0.0f);\n    gDebrisSlots[i] = NULL;\n    freeEffectObject(fx);\n    endCurrentTask();\n}\n",
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
-  "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK func_801254DC;\n\ns32 func_80120938_raw_slot_08(void *arg0) {\n    f32 b; f32 a; f32 x; f32 k; f32 t;\n    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;\n    M2C_FIELD(&func_801254DC, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, x, b, 1);\n    M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
+  "ed672dc6fa2cd49f5630c3a44583bfd2bc17ad66eaf9ee47dbf56a9a77e45086": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK quadHitsEntity;\n\n/* Resets quadHitsEntity, sets its timer and count, and adds a player owner slot entry at (xPos, actor->0x78 + pi/2). */ s32 spawnQuadHitsSlot(void *actor) {\n    f32 yPos; f32 uninitA; f32 xPos; f32 halfPi; f32 baseY;\n    baseY = M2C_FIELD(actor, f32 *, 0x78); do { xPos = yPos + uninitA; } while (0); halfPi = 1.5707963f; yPos = baseY + halfPi;\n    M2C_FIELD(&quadHitsEntity, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, xPos, yPos, 1);\n    M2C_FIELD(&quadHitsEntity, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&quadHitsEntity, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
   "c69642afa9f939a7eeafafce6a6035e3552866e891d0960411d5e52d640c5702": "extern u32 gFreeSlotMask[];\nextern s32 gSlotTableDefault[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } tryLandOnSurface;\nextern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;\n\n/* Returns the first free slot in the current row of the table chosen by kind, or -1 if none is free; a slot is free when its bit is set in gFreeSlotMask. */ s32 findFreeSpriteSlot(u16 kind) {\n    s32 col;\n    s32 slot;\n    s32 row = stepEntityPhysics.row;\n\n    for (col = 0; col < 10; col++) {\n        switch (kind) {\n            case 0:\n                slot = gSlotTableDefault[row][col];\n                break;\n            case 1:\n                slot = func_8012C7CC.tbl[row][col];\n                break;\n            case 3:\n                slot = onRacerPairRemoved.tbl[row][col];\n                break;\n            default:\n                slot = tryLandOnSurface.tbl[row][col];\n                break;\n        }\n        if (slot == -1) {\n            break;\n        }\n        if (gFreeSlotMask[0] & (1 << slot)) {\n            return slot;\n        }\n    }\n    return -1;\n}\n"
  },
  "headers": {

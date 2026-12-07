@@ -26,12 +26,11 @@ void func_80133828(void) {
     void *b;
     void *c;
     s8 *buf;
-    s32 i;
+    
     s32 k;
     s32 y;
     s32 value;
 
-    k = 0;
     quadHitsEntity.flag = 1;
     D_801254C4 = 0;
     a = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
@@ -40,7 +39,6 @@ void func_80133828(void) {
     setSpriteLayer(a, 0x12C);
     setSpriteLayer(b, 0x12C);
     setSpriteLayer(c, 0x12B);
-    y = 0x60;
     writeDecimalInt(D_80123F98.buf, D_8011F7FA, 1);
     D_80123F98.x = 0xB6;
     D_80123F98.y = 0x47;
@@ -48,38 +46,37 @@ void func_80133828(void) {
     applyToObjectsById(0xCD03, setSpriteTintSpecial);
     buf = D_80123F98.buf;
     D_80123F98.y = 0x6B;
-    do {
+    k = 0;
+    for (; k < 9; k++) {
         writeDecimalInt(buf, func_80124E10.v[k]->value, 0);
-        D_80123F98.x = y;
+        D_80123F98.x = ((0x60) + k * 18);
         spawnSpriteList(&D_80123F98, 0xCD01);
-        k++;
-        y += 0x12;
-    } while (k < 9);
+    }
     writeDecimalInt(buf, D_801254C0, 0);
     D_80123F98.x = (u16)getPendingEntryByte14(0x11000014) + 0x84;
     spawnSpriteList(&D_80123F98, 0xCD01);
     applyToObjectsById(0xCD01, setSpriteTintBlue);
     D_80123F98.y = 0x81;
     D_801254C4 = 0;
-    for (i = 0; i < quadHitsEntity.info->count; i++) {
-        if (D_800C00E8[i] == 0 && i < quadHitsEntity.info->count - 1) {
-            value = func_80124E10.v[i]->value;
+    for (k = 0; k < quadHitsEntity.info->count; k++) {
+        if (D_800C00E8[k] == 0 && k < quadHitsEntity.info->count - 1) {
+            value = func_80124E10.v[k]->value;
         } else {
-            value = D_800C00E8[i];
+            value = D_800C00E8[k];
         }
         D_801254C4 += value;
         writeDecimalInt(buf, value, 0);
-        D_80123F98.x = i * 0x12 + 0x60;
-        spawnSpriteList(&D_80123F98, (u16)(i - 0x32FE));
+        D_80123F98.x = k * 0x12 + 0x60;
+        spawnSpriteList(&D_80123F98, (u16)(k - 0x32FE));
         if (value == 1) {
-            applyToObjectsById((u16)(i - 0x32FE), setSpriteTintSpecial);
-        } else if (value > 0 && value < func_80124E10.v[i]->value) {
-            applyToObjectsById((u16)(i - 0x32FE), setSpriteTintGreen);
-        } else if (func_80124E10.v[i]->value < value) {
-            applyToObjectsById((u16)(i - 0x32FE), setSpriteTintDefault);
+            applyToObjectsById((u16)(k - 0x32FE), setSpriteTintSpecial);
+        } else if (value > 0 && value < func_80124E10.v[k]->value) {
+            applyToObjectsById((u16)(k - 0x32FE), setSpriteTintGreen);
+        } else if (func_80124E10.v[k]->value < value) {
+            applyToObjectsById((u16)(k - 0x32FE), setSpriteTintDefault);
         }
     }
     writeDecimalInt(buf, D_801254C4, 0);
     D_80123F98.x = (u16)getPendingEntryByte14(0x11000014) + 0x84;
-    spawnSpriteList(&D_80123F98, (u16)(i - 0x32FE));
+    spawnSpriteList(&D_80123F98, (u16)(k - 0x32FE));
 }

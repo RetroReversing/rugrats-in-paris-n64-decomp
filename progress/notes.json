@@ -3708,6 +3708,14 @@
   "score_after": 247
  },
  {
+  "function": "isSphereOffScreen",
+  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "api-route-llm-2",
+  "created_at": 1795967892.245245,
+  "score_before": 930,
+  "score_after": 770
+ },
+ {
   "function": "updateSpriteBackdrop",
   "text": "Profile probe: this saved C scores 420 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (350 functions of this project were built with it), 780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4242,6 +4250,22 @@
   "created_at": 1795971316.191753,
   "score_before": 180,
   "score_after": 20
+ },
+ {
+  "function": "isSphereOffScreen",
+  "text": "Compiler detection: func_8002B8B4's saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 290 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "api-route-llm-2",
+  "created_at": 1795971361.1120498,
+  "score_before": 290,
+  "score_after": 150
+ },
+ {
+  "function": "isSphereOffScreen",
+  "text": "Profile probe: this saved C scores 30 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "api-route-llm-2",
+  "created_at": 1795971361.182992,
+  "score_before": 290,
+  "score_after": 30
  },
  {
   "function": "projectToBackdrop",
@@ -6604,6 +6628,14 @@
   "score_after": 650
  },
  {
+  "function": "isSphereOffScreen",
+  "text": "Profile probe: this saved C scores 30 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795992267.911098,
+  "score_before": 290,
+  "score_after": 30
+ },
+ {
   "function": "processSpawnRequests",
   "text": "Profile probe: this saved C scores 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8508,7 +8540,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80124D40_raw_slot_07",
+  "function": "updateLinkedGroundStage",
   "text": "Compiler detection: func_80124D40_raw_slot_07's saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 180 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796480389.848296,
@@ -8516,7 +8548,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80124D40_raw_slot_07",
+  "function": "updateLinkedGroundStage",
   "text": "Profile probe: this saved C scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480390.538111,
@@ -9181,7 +9213,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:ee59965796540274d8e131ae51a570fa7e1f36e8c2276dbc3b10fa77e4315936"
  },
  {
-  "function": "func_80124D40_raw_slot_07",
+  "function": "updateLinkedGroundStage",
   "text": "Boundary: the body starts with c.eq.s $f0,$f2 reading float registers nothing in it sets (unset_f0/unset_f2 in every draft). This is the tail of a preceding function (raw slot), not a function entry. Verdict: boundary; fix in Review function boundaries rather than matching with uninitialised locals. (coord-m7)",
   "by": "manual-6bfc93e21771404e",
   "created_at": 1796496918.2627032,
@@ -9189,7 +9221,7 @@
   "score_after": 180
  },
  {
-  "function": "func_80124D40_raw_slot_07",
+  "function": "updateLinkedGroundStage",
   "text": "[Released without compiling it once; notes not checked by a compile.] boundary: reads $f0/$f2 set by the previous function",
   "by": "manual-6bfc93e21771404e",
   "created_at": 1796496921.61691,
@@ -9205,7 +9237,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80124D40_raw_slot_07",
+  "function": "updateLinkedGroundStage",
   "text": "Boundary: body starts c.eq.s $f0,$f2 with $f0/$f2 set only by the 3 words before it (0x80124D34 lwc1 $f0,0xA0($a0); mtc1 $zero,$f2; nop). The real function starts at 0x80124D34 or earlier (j func_80124D84 at 0x80124D2C also enters this tail). Matching with uninitialised locals is not faithful; propose_change join_previous refused (no unique adjacent piece). Fix in Review function boundaries.",
   "by": "manual-fa421832cc9d471a",
   "created_at": 1796497939.563144,
@@ -9474,7 +9506,7 @@
   "score_after": 710
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "Improved saved best 635 -> 225 under default -O2 (rev 2a31c9c0b154ee9e1528) and recorded score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=a9b5fb71c66dcdff7d9f). All 29 insns and scheduling match under -O2 -g; only a 5-row $f2<->$f4 swap remains between lwc1 0x78($a0) and uninitialized add.s $f2,$f2,$f0. Root cause from passes/local-alloc.c: combine folds x=unset_f2+unset_f0 into $a1, leaving only 2 FP pseudos (1.5707963f -> $f0, arg0->0x78 -> $f2) in local-alloc, which forces unset_f2 to $f4 in global-alloc. Reusing a=1.5707963f keeps x in local-alloc ($f2) via use_crosses_set_p but swaps $f0<->$f4 (also score 25); reusing v=arg0->0x78 gets $f4/$f2/$f0 right except add.s $f2,$f4,$f0 schedules above sw $ra (score 200). Exhausted 120 faithful C shapes, struct typing, do-while scopes, prove_chain (149 children), and GCC flag variants.",
   "by": "manual-c36f87c2027445f9",
   "created_at": 1796584351.785583,
@@ -9483,7 +9515,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:713bcda4b70063f273b0d72e74b307c82718a6726041fc8413adc077b677c989"
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "Improved 635 -> 225 (-O2) and recorded score 25 (-O2 -g, trial a9b5fb71c66dcdff7d9f); blocked on a 5-row $f2<->$f4 local-alloc/combine swap with two uninitialized float locals.",
   "by": "manual-c36f87c2027445f9",
   "created_at": 1796584357.318215,
@@ -9532,7 +9564,7 @@
   "score_after": 1441
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "sonnet-rug-10: best 25 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (function profile has no -g: 225). Source: y=*(f32*)(arg0+0x78)+1.5707963f; x=unset_f2+unset_f0 (two uninitialised f32 locals declared f0 then f2); player=gPlayerActor; store u8 0 at func_801254DC+7; addOwnerSlotEntry(player,x,y,1); s32 stores 0x1E at +0x18, 2 at +0x1C; return 0. Remaining 5 rows are one swap: target loads y into $f4 and adds x in $f2; ours the reverse. Cause (gcc local-alloc/global): y chain and the constant are local quantities that take $f0/$f2 first, the uninitialised inputs (global pseudos, live at start) get $f4. The target only comes out if $f0 and $f2 are already occupied at local-alloc time by two quantities with defs: verified by giving the inputs two real loaded floats, which puts the y load in $f4. No C spelling of an uninitialised local does it (decl order, statement order, scopes, loops, temp copies, += forms, dead stores, casts, register, -mfp64 15 but odd regs: all 25 or worse; library prove_chain all families: none better). Likely original bound the values to hard regs f0/f2 (register asm, rejected by the app) - not expressible. Another agent: only retry with a new idea for giving the two inputs a def that disappears in output.",
   "by": "manual-f95391e2760545b5",
   "created_at": 1796586978.388789,
@@ -9540,7 +9572,7 @@
   "score_after": 225
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] see add_note: best 25 under the -g profile; 5-row f2/f4 swap needs the two uninitialised float inputs to be local quantities with a def; no C form found.",
   "by": "manual-f95391e2760545b5",
   "created_at": 1796586984.032652,
@@ -9632,7 +9664,7 @@
   "score_after": null
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "BOUNDARY: the real entry is 0x80120914 (ROM 0x9a234), 9 words before this one: lui at;lwc1 f2,0x54f0(at);lui at,0x44b0;mtc1 f0;nop;mul.s f2,f2,f0;lui at,0x4280;mtc1 f0;nop, then this addiu sp. They sit in the gap before the bank segment (no function row), after a jr ra;nop at 0x8012090C. That is why $f0/$f2 look unwritten: no C can match from 0x80120938. Cause: loader_code.complete started at the frame and looked back only for a lui/load pair; fixed in PR 5760 (new imports). Same shape: func_80121DAC_raw_slot_06 (real entry 0x80121D9C) and func_80124D40_raw_slot_07 (real entry 0x80124D34, lwc1 f0,0xa0(a0); mtc1 zero,f2). Needs the entries extended backwards (re-import or Review function boundaries), then match.",
   "by": "manual-a994164009d3477a",
   "created_at": 1796588720.844971,
@@ -9676,7 +9708,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:1b256cedc3787be8651184f572a9429d7cb1a9ffd5654ba929670def26bfcc5e"
  },
  {
-  "function": "func_80120938_raw_slot_08",
+  "function": "spawnQuadHitsSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] On the skip list for this session (real start is earlier than the extent; needs a re-import). Released unworked.",
   "by": "manual-5595e622f2ba4db5",
   "created_at": 1796589036.44601,
@@ -10376,37 +10408,5 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "isSphereOffScreen",
-  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "api-route-llm-2",
-  "created_at": 1795967892.245245,
-  "score_before": 930,
-  "score_after": 770
- },
- {
-  "function": "isSphereOffScreen",
-  "text": "Compiler detection: func_8002B8B4's saved C scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 290 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "api-route-llm-2",
-  "created_at": 1795971361.1120498,
-  "score_before": 290,
-  "score_after": 150
- },
- {
-  "function": "isSphereOffScreen",
-  "text": "Profile probe: this saved C scores 30 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "api-route-llm-2",
-  "created_at": 1795971361.182992,
-  "score_before": 290,
-  "score_after": 30
- },
- {
-  "function": "isSphereOffScreen",
-  "text": "Profile probe: this saved C scores 30 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795992267.911098,
-  "score_before": 290,
-  "score_after": 30
  }
 ]

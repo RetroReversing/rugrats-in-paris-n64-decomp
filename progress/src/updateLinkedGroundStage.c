@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_80125AE8;
+extern s16 gLinkedGroundStage;
 extern s16 gLinkedOnGround;
 
-void func_80124D40_raw_slot_07(void *arg0) {
+void updateLinkedGroundStage(void *arg0) {
     f32 unset_f0; f32 unset_f2;
     if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {
-        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;
-    } else D_80125AE8 = 1;
+        if (gLinkedOnGround == 0) gLinkedGroundStage = 1; else gLinkedGroundStage = 2;
+    } else gLinkedGroundStage = 1;
 }

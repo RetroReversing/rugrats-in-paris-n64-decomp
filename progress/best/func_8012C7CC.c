@@ -57,7 +57,7 @@ extern M2C_UNK D_80125A60;
 extern u16 D_80125AD0;
 extern s16 D_80125AD4;
 extern u16 D_80125AE4;
-extern s16 D_80125AE8;
+extern s16 gLinkedGroundStage;
 extern s16 gPlayerControlLocked;
 extern s32 *D_80125AF8;
 extern s16 D_80125AFC;
@@ -209,7 +209,7 @@ void func_8012C7CC(void) {
         }
         var_fs0 = 153.6f;
         temp_s2 = gLinkedActors;
-        if ((D_80125AE8 == 1) && (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s2, M2C_UNK **, 4), M2C_UNK **, 0x10), s16 *, 6) >= 3)) {
+        if ((gLinkedGroundStage == 1) && (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s2, M2C_UNK **, 4), M2C_UNK **, 0x10), s16 *, 6) >= 3)) {
             var_fs0 = 179.2f;
         }
         temp_s0_3 = temp_s2 + 0x68;
@@ -257,9 +257,9 @@ void func_8012C7CC(void) {
                 M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) -M2C_FIELD(temp_v0, f32 *, 0xA8);
             }
             if (temp_fs1 <= 153.6f) {
-                if (D_80125AE8 == 1) {
+                if (gLinkedGroundStage == 1) {
                     M2C_FIELD(&sp20, u16 *, 8) = 2U;
-                } else if (D_80125AE8 == 2) {
+                } else if (gLinkedGroundStage == 2) {
                     var_v0 = 1;
                     if (!(temp_fs1 <= 102.4f)) {
                         var_v0 = 0;
