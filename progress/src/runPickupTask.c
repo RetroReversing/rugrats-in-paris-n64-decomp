@@ -26,7 +26,7 @@ extern u8 releaseLinkedEffect[];
 extern u16 gSelectedSfxSlot;
 extern s32 spawnDebrisAtFixedPos[];
 extern s16 bounceActorInBox[];
-extern struct { u8 pad[0x6C]; Vec3x v[1]; } func_80123014;
+extern struct { u8 pad[0x6C]; Vec3x v[1]; } isActorTargetValid;
 
 // Task body for a pickup: spawns the pickup, moves it each frame, and on contact adds to the score and plays a sound.
 void runPickupTask(void) {
@@ -52,16 +52,16 @@ void runPickupTask(void) {
         *(f32 *)(sparkFx + 0xE4) = 1.6f;
         *(f32 *)(sparkFx + 0xE0) = 1.6f;
     }
-    offset.x = func_80123014.v[taskArgs->idx].x;
-    offset.y = func_80123014.v[taskArgs->idx].y;
-    offset.z = func_80123014.v[taskArgs->idx].z;
+    offset.x = isActorTargetValid.v[taskArgs->idx].x;
+    offset.y = isActorTargetValid.v[taskArgs->idx].y;
+    offset.z = isActorTargetValid.v[taskArgs->idx].z;
     **(Obj ***)(gCurrentTask + 0x24) = pickup;
     while (!(func_80120C10_raw_slot_04(pickup, taskArgs) & 0xFF)) {
         copyOrBuildMtx(0, &pickup->x, (u8 *)pickup->model + 0x14);
         if (taskArgs->fx) {
-            *(f32 *)((u8 *)taskArgs->fx + 0xA4) = pickup->x + func_80123014.v[taskArgs->idx].x;
-            *(f32 *)((u8 *)taskArgs->fx + 0xA8) = pickup->y + func_80123014.v[taskArgs->idx].y;
-            *(f32 *)((u8 *)taskArgs->fx + 0xAC) = pickup->z + func_80123014.v[taskArgs->idx].z + 2.56f;
+            *(f32 *)((u8 *)taskArgs->fx + 0xA4) = pickup->x + isActorTargetValid.v[taskArgs->idx].x;
+            *(f32 *)((u8 *)taskArgs->fx + 0xA8) = pickup->y + isActorTargetValid.v[taskArgs->idx].y;
+            *(f32 *)((u8 *)taskArgs->fx + 0xAC) = pickup->z + isActorTargetValid.v[taskArgs->idx].z + 2.56f;
         }
         if (sparkFx) {
             *(f32 *)(sparkFx + 0xA4) = pickup->x;

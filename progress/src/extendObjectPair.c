@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void copyOrBuildMtx(s32, void *, void *); /* matched callee */
-extern M2C_UNK func_80123014;
+extern M2C_UNK isActorTargetValid;
 
 /* Nudges two linked objects apart (or back together) by 25.6 along their +0x68 position while the first is below 256, then rebuilds both transform matrices. */ void extendObjectPair(void *objA, void *objB) {
     f32 curPos;
@@ -29,5 +29,5 @@ extern M2C_UNK func_80123014;
         copyOrBuildMtx(0, objA + 0x68, M2C_FIELD(objA, s32 *, 4) + 0x14);
         copyOrBuildMtx(0, objB + 0x68, M2C_FIELD(objB, s32 *, 4) + 0x14);
     }
-    M2C_FIELD(&func_80123014, s32 *, 0xD8) = 0;
+    M2C_FIELD(&isActorTargetValid, s32 *, 0xD8) = 0;
 }

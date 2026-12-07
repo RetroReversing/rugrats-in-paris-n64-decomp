@@ -4877,7 +4877,7 @@
 <g><title>initMenuSprites: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80123014: {&#x27;matched&#x27;: 1}</title>
+<g><title>isActorTargetValid: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>predictActorXZ: {&#x27;matched&#x27;: 1}</title>

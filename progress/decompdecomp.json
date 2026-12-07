@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606167.831102,
- "revision": 4979,
+ "saved_at": 1796606183.204949,
+ "revision": 4981,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15383,7 +15383,7 @@
   },
   "572596:2148675604": {
    "vram": 2148675604,
-   "function": "func_80123014",
+   "function": "isActorTargetValid",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15533,8 +15533,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "605844:2148663860": {
    "vram": 2148663860,
@@ -24693,8 +24692,8 @@
   },
   "func_80133828": {
    "vram": 2148674472,
-   "best_score": 8403,
-   "best_by": "permuter"
+   "best_score": 1170,
+   "best_by": "manual-2a45bf5ec8bd4e21"
   },
   "stepLinkedActor": {
    "vram": 2148674684,
@@ -24746,10 +24745,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80123014": {
+  "isActorTargetValid": {
    "vram": 2148675604,
    "matched_by": "manual-fac3f21f882448a4",
-   "readable": false
+   "readable": true
   },
   "predictActorXZ": {
    "vram": 2148675832,
@@ -25652,7 +25651,7 @@
   "initDebrisOwner": "local_source_1129576400375",
   "setMenuCounterFromSlots": "local_source_1129576400452",
   "initMenuSprites": "local_source_1129576400453",
-  "func_80123014": "local_source_1129576400543",
+  "isActorTargetValid": "local_source_1129576400543",
   "predictActorXZ": "local_source_1129576400544",
   "updateVehicleSteer": "local_source_1129576400545",
   "initDebrisModel": "local_source_1129576400454",
@@ -35417,7 +35416,7 @@
    "status": "open"
   },
   {
-   "name": "func_80123014",
+   "name": "isActorTargetValid",
    "vram": 2148675604,
    "size": 228,
    "status": "open"
@@ -49288,6 +49287,12 @@
   },
   {
    "name": "func_80123014_raw_slot_05",
+   "address": 2148675604,
+   "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "isActorTargetValid",
    "address": 2148675604,
    "size": 228,
    "kind": "func"

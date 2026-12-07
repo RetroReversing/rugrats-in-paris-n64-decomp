@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec3f_80121F5C;
 extern u8 spawnDebrisAtFixedPos[];
-extern u8 func_80123014[];
+extern u8 isActorTargetValid[];
 extern u8 predictActorXZ[];
 
 /* Scans the 8-slot effect pool for an idle effect whose box overlaps the actor's hit box, marks it active, and returns it. Returns NULL if none overlaps. */
@@ -23,7 +23,7 @@ void *claimOverlappingEffect(void *slot, void *actor) {
         if (*(f32 *)((u8 *)effect + 0xA8) > 0.0f) continue;
         boxIndex = *(s32 *)((u8 *)slot + 4);
         actorPos = *(void **)((u8 *)actor + 4);
-        boxOffset = &((Vec3f_80121F5C *)((u8 *)func_80123014 + 0x6C))[boxIndex];
+        boxOffset = &((Vec3f_80121F5C *)((u8 *)isActorTargetValid + 0x6C))[boxIndex];
         centerX = *(f32 *)((u8 *)actorPos + 0x44) + boxOffset->x;
         halfWidth = ((f32 *)((u8 *)predictActorXZ + 0xC))[boxIndex];
         aminx = centerX - halfWidth;

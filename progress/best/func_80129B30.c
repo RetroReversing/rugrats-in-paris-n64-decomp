@@ -35,7 +35,7 @@ M2C_UNK func_801223AC_raw_slot_06(s32);             /* extern */
 M2C_UNK setSfxVolumeByDistance(M2C_UNK, void *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_8005AA60;
 extern M2C_UNK D_8005AA78;
-extern M2C_UNK func_80123014;
+extern M2C_UNK isActorTargetValid;
 extern void *gCurrentTask;
 extern void *gLinkedPair;
 extern u16 gSelectedSfxSlot;
@@ -95,7 +95,7 @@ loop_1:
         M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(temp_s1, f32 *, 0x70);
         waitFrames(1);
         temp_s0 = M2C_FIELD(M2C_FIELD(gLinkedPair, M2C_UNK **, 4), M2C_UNK **, 0x10);
-        if (M2C_FIELD(temp_s0, s32 *, 0xC) != getTableItem(M2C_FIELD(&func_80123014, M2C_UNK **, 0xCC), 0x120003U)) {
+        if (M2C_FIELD(temp_s0, s32 *, 0xC) != getTableItem(M2C_FIELD(&isActorTargetValid, M2C_UNK **, 0xCC), 0x120003U)) {
             goto loop_1;
         }
     } while (M2C_FIELD(temp_s0, s16 *, 6) != 1);
@@ -136,7 +136,7 @@ loop_10:
     temp_fv1 = M2C_FIELD(temp_s0_2, f32 *, 4);
     if ((temp_fv1 < 665.6f) && (temp_fv1 > 384.0f)) {
         temp_fv1_2 = M2C_FIELD(temp_s4_2, f32 *, -4);
-        if ((temp_fv1_2 < 256.0f) && (temp_fv1_2 > -256.0f) && (M2C_FIELD(&func_80123014, s32 *, 0xD8) == 1) && (M2C_FIELD(temp_s1, f32 *, 0x70) < -1280.0f)) {
+        if ((temp_fv1_2 < 256.0f) && (temp_fv1_2 > -256.0f) && (M2C_FIELD(&isActorTargetValid, s32 *, 0xD8) == 1) && (M2C_FIELD(temp_s1, f32 *, 0x70) < -1280.0f)) {
             setSfxVolumeByDistance(0x78, temp_s1 + 0x68, 0x44400000, 0x45A00000);
             var_fs0 = temp_fs0 + 3.1415925f;
             var_a0 = temp_s4_2 - 4;

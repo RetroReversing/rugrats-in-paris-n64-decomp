@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void copyOrBuildMtx(s32, void *, void *); /* matched callee */
 void waitFrames(s32); /* matched callee */
-extern M2C_UNK func_80123014;
+extern M2C_UNK isActorTargetValid;
 
 /* Tilts the object down over about 8 frames, updating its matrix and the actor's drop value each frame; when the control flag is 1, sets the global state flag to 1 as well. */ void tiltObjectDown(void *obj, void *actor, void *ctrl) {
     s32 ctrlFlag;
@@ -31,6 +31,6 @@ extern M2C_UNK func_80123014;
     } while (M2C_FIELD(obj, f32 *, 0x74) > -1.3962634f);
     ctrlFlag = M2C_FIELD(ctrl, s32 *, 0x30);
     if (ctrlFlag == 1) {
-        M2C_FIELD(&func_80123014, s32 *, 0xD4) = ctrlFlag;
+        M2C_FIELD(&isActorTargetValid, s32 *, 0xD4) = ctrlFlag;
     }
 }
