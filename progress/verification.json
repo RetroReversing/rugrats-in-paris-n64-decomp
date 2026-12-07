@@ -66830,7 +66830,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8002E8C0": {
+  "emitTexturedQuad": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -86658,6 +86658,91 @@
    "relocations_sha256": "c9bc298d12f9fc44d6647a995e85668dbff34fddb17a1da71e4284b239ec600f",
    "vram": 2147768836,
    "unit": "main_text_36650",
+   "mode": "rom"
+  },
+  "allocVoiceSlot": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
+   },
+   "symbols_sha256": "a0c4b262567af98297c30823cc21416583b8134c88b184e7868b88fe7171b7e5",
+   "recorded_at": 1796602966.062977,
+   "attempt_id": 1129576435432,
+   "source_sha256": "cc55fb588aef1b74c9542e220710f6b893efbe2525587680f77eebe2f9337372",
+   "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
+   "context_version": 799,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "7a80199973c42b08490da1f6255b5f17569ba15e",
+     "game_code": "NRKE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1129576400088",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
+   },
+   "target_sha256": "60371dbd118b86f4d5abf55e41e890bc7000d4e2397fdbab7bc637d96a64e8f9",
+   "relocations_sha256": "5a9a99e8f6d130f223c00f0cbdb45c1031024bb2aec3293f114a010dee235c0d",
+   "vram": 2147769352,
+   "unit": "local_source_1129576400088",
    "mode": "rom"
   },
   "releaseAudioVoice": {
@@ -111997,6 +112082,7 @@
   "7a672962c0a1ac226edb271f52419efc981db3f30036111b7711413b6e875cb8": "typedef struct Entry989 Entry989;\nstruct Entry989 {\n    Entry989 *next;\n    u32 unknown;\n    u32 key;\n    s32 value;\n};\nextern Entry989 *gSoundHandleList;\n\n/* Resolves a sound handle to its stored value by walking the sorted handle list; returns -1 if the handle is invalid or absent. */\ns32 soundResolveHandle(u32 handle) {\n    Entry989 *node;\n    u32 found;\n\n    if (handle != -1U) {\n        node = gSoundHandleList;\n        found = 0;\n        if (node != 0) {\n            for (;;) {\n                found = node->key;\n                if (found == handle) {\n                    found = (u32)node;\n                } else {\n                    found = handle < found;\n                    if (found != 0)\n                        goto absent;\n                    node = node->next;\n                    if (node != 0)\n                        continue;\nabsent:\n                    found = 0;\n                }\n                break;\n            }\n        }\n        if (found != 0) {\n            found = ((Entry989 *)found)->value;\n        } else {\n            found = -1;\n        }\n        return found;\n    }\n    return -1;\n}",
   "2b3a900907639b1a53fc2e974f0547d3a4807ed9d528ccf27feaf28d17aa8354": "/* identical to func_80243348 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002EB88 in TARZAN (local match library) (matched), with its names changed by decompdecomp */\n/* identical to voiceReleaseHandles in TWINE (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct VoiceHandle {\n    u8 slot;            /* 0: voice slot, 0xFF when none */\n    u8 chain;           /* 1: next handle in the owner chain, 0xFF when none */\n    u16 state;          /* 2: 1 while the handle is in use */\n} VoiceHandle;\n\ntypedef struct VoiceLink {\n    u16 prev;           /* 0 */\n    u16 next;           /* 2 */\n} VoiceLink;\n\ntypedef struct VoiceUser {\n    u8 pad0[0x2E];\n    u8 owner;           /* 0x2E */\n    u8 pad1[0x63 - 0x2F];\n    u8 handleIndex;     /* 0x63 */\n} VoiceUser;\n\nextern VoiceHandle D_800BEC20[];\nextern u8 gVoiceLookupTable[];\nextern VoiceLink D_8011B928[];\nextern u16 D_80117724;\n\n/* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */\n/* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */ void unlinkVoiceFromGroup(VoiceUser *voice) {\n    s32 nextLinkIndex;\n    u16 prevLinkIndex;\n    u8 nextHandleIndex;\n    u8 slot;\n    VoiceHandle *handle;\n    VoiceLink *ownerLink;\n\n    handle = &D_800BEC20[voice->handleIndex];\n    if (handle->state == 1) {\n        slot = handle->slot;\n        if (slot != 0xFF) {\n            D_800BEC20[slot].chain = handle->chain;\n        } else {\n            gVoiceLookupTable[voice->owner] = handle->chain;\n        }\n        nextHandleIndex = handle->chain;\n        if (nextHandleIndex != 0xFF) {\n            D_800BEC20[nextHandleIndex].slot = handle->slot;\n            handle->state = 0U;\n            return;\n        }\n        if (handle->slot == nextHandleIndex) {\n            ownerLink = &D_8011B928[voice->owner];\n            nextLinkIndex = ownerLink->next;\n            if (nextLinkIndex != 0xFFFF) {\n                D_8011B928[nextLinkIndex].prev = ownerLink->prev;\n            } else {\n                D_80117724 = ownerLink->prev;\n            }\n            prevLinkIndex = ownerLink->prev;\n            if (prevLinkIndex != 0xFFFF) {\n                D_8011B928[prevLinkIndex].next = ownerLink->next;\n            }\n        }\n        handle->state = 0U;\n    }\n}",
   "2e1cab9f963cd895969bdff9a61d4a488315c34d88fc1c89e37a4e16d8adf119": "typedef struct \n{\n  u8 pad0[0x2e];\n  u8 group;\n  u8 pad2f[0x34];\n  u8 slot;\n} Voice;\ntypedef struct \n{\n  u8 previous;\n  u8 next;\n  u16 used;\n} SlotLinks;\ntypedef struct \n{\n  u16 index;\n  u16 pad;\n} IndexLink;\nextern SlotLinks D_800BEC20[];\nextern u8 D_800C1E58[];\nextern u16 D_80117724;\nextern IndexLink D_8011B928[];\nextern IndexLink D_8011B92A[];\nextern void unlinkVoiceFromGroup(void *);\n/* Moves a voice slot to the front of its group's list, adding the group to the sorted list of non-empty groups if needed. */\nvoid linkVoiceIntoGroup(Voice *voice, s32 groupId)\n{\n  u32 slot = voice->slot;\n  SlotLinks *links = &D_800BEC20[slot];\n  u16 firstGroup;\n  u16 newGroup;\n  u16 insertKey;\n  u16 prevGroup;\n  u16 curGroup;\n  u8 oldHeadSlot;\n  if (links->used == 1)\n  {\n    if (voice->group == ((u8) groupId))\n    {\n      return;\n    }\n    unlinkVoiceFromGroup(voice);\n  }\n  links->used = 1;\n  links->previous = 0xFF;\n  oldHeadSlot = D_800C1E58[(u8) groupId];\n  links->next = oldHeadSlot;\n  if (oldHeadSlot != 0xFF)\n  {\n    D_800BEC20[D_800C1E58[(u8) groupId]].previous = slot;\n  }\n  else\n  {\n    firstGroup = D_80117724;\n    if (firstGroup != 0xFFFF)\n    {\n      newGroup = (u8) groupId;\n      if (newGroup >= firstGroup)\n      {\ncurGroup = firstGroup;\ninsertKey = newGroup;\n        for (;;)\n        {\n          if (insertKey >= curGroup)\n          {\n            prevGroup = curGroup;\n            curGroup = D_8011B928[curGroup].index;\n            if (curGroup != 0xFFFF)\n            {\n              continue;\n            }\n          }\n          break;\n        }\n        D_8011B928[prevGroup].index = insertKey;\n        D_8011B92A[(u8) groupId].index = prevGroup;\n        D_8011B928[(u8) groupId].index = curGroup;\n        if (curGroup != 0xFFFF)\n        {\n          D_8011B92A[curGroup].index = insertKey;\n        }\n      }\n      else\n      {\n        D_8011B928[(u8) groupId].index = firstGroup;\n        D_8011B92A[(u8) groupId].index = 0xFFFF;\n        D_8011B92A[firstGroup].index = newGroup;\n        D_80117724 = newGroup;\n      }\n    }\n    else\n    {\n      D_8011B928[(u8) groupId].index = 0xFFFF;\n      D_8011B92A[(u8) groupId].index = 0xFFFF;\n      D_80117724 = (u8) groupId;\n    }\n  }\n  D_800C1E58[(u8) groupId] = slot;\n  voice->group = (u8) groupId;\n}\n",
+  "cc55fb588aef1b74c9542e220710f6b893efbe2525587680f77eebe2f9337372": "extern u8 gVoiceFreeHead;\nextern u8 D_800BC990;\nextern u8 D_800BCB7C;\ntypedef struct { u8 previous; u8 next; u16 used; } SlotLinks;\ntypedef struct { u16 index; u16 pad; } IndexLink;\nextern SlotLinks D_800BEC20[];\nextern u8 gVoiceLookupTable[];\nextern u16 D_80117724;\nextern IndexLink D_8011B928[];\nextern u8 D_8011BE1C;\nextern u8 D_8011BF14;\nextern char gVoiceFlags[];\nextern char D_8011BF40[];\nextern char D_8011BF46[];\nextern u8 D_8011BF64[];\nextern char D_8011BFD2[];\nextern u8 D_8011BFD5[];\nextern u8 gVoiceLastIndex;\nextern u8 D_8011F626;\nextern SlotLinks gVoiceLinks[];\nextern u8 gVoiceCount;\n\ninline static int inline_fn(s32 arg0)\n{\n  return arg0 * 0x1A0;\n}\n\n/* Picks a voice slot for soundId: reuses the oldest matching voice when over the limit, else takes a free one; returns -1 on failure. */\ns32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)\n{\n  u32 used;\n  u32 limit;\n  u32 below;\n  u8 strict;\n  s32 count;\n  s32 best;\n  u32 pos;\n  u16 cur;\n  s32 idx;\n  u16 head;\n  u32 t1;\n  u32 t2;\n  s32 off;\n  SlotLinks *link;\n  s32 t;\n  s32 u;\n\n  if (D_8011F626 == 0)\n  {\n  if (keepFlag & 0xFF)\n  {\n    used = D_8011BE1C;\n    limit = D_800BCB7C;\n    below = used < limit;\n  }\n  else\n  {\n    used = D_8011BF14;\n    limit = D_800BC990;\n    below = used < limit;\n  }\n  do\n  {\n    strict = 0;\n  }\n  while (0);\n  if (below == 0)\n  {\n    strict = limit < gVoiceCount;\n  }\n  count = 0;\n  if ((maxVoices & 0xFF) < limit)\n  {\n    cur = D_80117724;\n    best = -1;\n    if ((cur & 0xFFFF) != 0xFFFF)\n    {\n      for (;;)\n      {\n        pos = cur & 0xFFFF;\n        if (((priority & 0xFF) >= pos) & ((~best) == 0))\n        {\n          idx = *(gVoiceLookupTable + pos);\n          while (idx != 0xFF)\n          {\n              off = idx * 0x1A0;\n              if (*(D_8011BFD5 + off) == 0)\n              {\n                if (*((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF))\n                {\n                  count += 1;\n                  if ((strict == 0) || (*(D_8011BF64 + off) == (keepFlag & 0xFF)))\n                  {\n                    if (!(*((u32 *) (gVoiceFlags + off)) & 2))\n                    {\n                      if ((best == -1) || (*((u32 *) (D_8011BF40 + off)) < *((u32 *) (D_8011BF40 + inline_fn(best)))))\n                      {\n                        best = idx;\n                      }\n                    }\n                  }\n                }\n              }\n              idx = D_800BEC20[idx].next;\n          }\n          cur = D_8011B928[cur].index;\n          if ((cur & 0xFFFF) != 0xFFFF)\n          {\n            continue;\n          }\n        }\n        break;\n      }\n    }\n    if (count < (maxVoices & 0xFF))\n    {\n      if ((cur & 0xFFFF) != 0xFFFF)\n      {\n        for (;;)\n        {\n          if (!(count < (maxVoices & 0xFF)))\n          {\n            goto commit;\n          }\n          idx = *(gVoiceLookupTable + (cur & 0xFFFF));\n          while (idx != 0xFF)\n          {\n              off = idx * 0x1A0;\n              if (*(D_8011BFD5 + off) == 0)\n              {\n                count += *((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF);\n              }\n              idx = D_800BEC20[idx].next;\n          }\n          cur = D_8011B928[cur].index;\n          if (cur != 0xFFFF)\n          {\n            continue;\n          }\n          break;\n        }\n      }\n      if (!(count < (maxVoices & 0xFF)))\n      {\n        goto commit;\n      }\n    }\n    else\n    {\n      goto commit;\n    }\n  }\n  best = -1;\n  if ((gVoiceFreeHead != 0xFF) & (!strict))\n  {\n    best = gVoiceFreeHead;\n    goto check;\n  }\n  head = D_80117724;\n  t2 = priority & 0xFF;\n  t1 = head & 0xFFFF;\n  if (t2 < t1)\n  {\n    return -1;\n  }\n  cur = head;\n  if (t1 != 0xFFFF)\n  {\n    for (;;)\n    {\n      t1 = cur & 0xFFFF;\n      if (((priority & 0xFF) >= t1) & ((~best) == 0))\n      {\n        idx = *(gVoiceLookupTable + t1);\n        while (idx != 0xFF)\n        {\n            t1 = idx * 0x1A0;\n            do { if (*(D_8011BFD5 + t1) == 0)\n            {\n              if ((strict == 0) || (*(D_8011BF64 + t1) == (keepFlag & 0xFF)))\n              {\n                if (!(*((u32 *) (gVoiceFlags + t1)) & 2))\n                {\n                  if ((best == -1) || (*((u32 *) (D_8011BF40 + inline_fn(best))) > *((u32 *) (D_8011BF40 + t1))))\n                  {\n                    best = idx;\n                  }\n                }\n              }\n            } } while (0);\n            idx = D_800BEC20[idx].next;\n        }\n        cur = D_8011B928[cur].index;\n        if ((cur & 0xFFFF) != 0xFFFF)\n        {\n          continue;\n        }\n      }\n      break;\n    }\n  }\n  if (best == -1)\n  {\n    return -1;\n  }\ncheck:\n  if (((u32) (priority & 0xFF)) < *((u8 *) (D_8011BF46 + inline_fn(best))))\n  {\n    return -1;\n  }\ncommit:\n  if (best != -1)\n  {\n  if (gVoiceLinks[best].used == 1)\n  {\n    link = &gVoiceLinks[best];\n    idx = link->previous;\n    if (idx != 0xFF)\n    {\n      gVoiceLinks[idx].next = link->next;\n    }\n    else\n    {\n      gVoiceFreeHead = link->next;\n    }\n    idx = link->next;\n    if (idx != 0xFF)\n    {\n      gVoiceLinks[idx].previous = link->previous;\n    }\n    if (best == gVoiceLastIndex)\n    {\n      gVoiceLastIndex = link->previous;\n    }\n    link->used = 0;\n  }\n  else\n  {\n    if (*(D_8011BF64 + inline_fn(best)) != 0)\n    {\n      D_8011BE1C -= 1;\n    }\n    else\n    {\n      D_8011BF14 -= 1;\n    }\n  }\n  if (keepFlag & 0xFF)\n  {\n    D_8011BE1C += 1;\n  }\n  else\n  {\n    D_8011BF14 += 1;\n  }\n  return best;\n  }\n  }\n  return -1;\n}\n",
   "470e4760fb802e786a2ac75de45329fd3f9fd0d0b260b2692939683293dc3519": "/* identical to func_80243BE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002F424 in TARZAN (local match library) (matched), with its names changed by decompdecomp */\n/* identical to releaseAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 unlinkVoiceFromGroup();\nextern u8 gVoiceFreeHead;\nextern u8 D_8011BE1C;\nextern u8 D_8011BF14;\nextern u8 gVoiceLastIndex;\nextern char gVoiceLinks[];\nextern char D_8011FC79[];\n\ntypedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;\n/* Releases an audio voice: unlinks it from its group, clears its handles and returns its slot to the free list. */ /* Releases an audio voice: frees its handles, clears its state and returns its slot to the free table. */ void releaseAudioVoice(void *voice) {\n    u8 slotIndex;\n    void *slotEntry;\n\n    unlinkVoiceFromGroup();\n    slotIndex = M2C_FIELD(voice, u8 *, 0x63);\n    M2C_FIELD(voice, s32 *, 0) = 0;\n    M2C_FIELD(voice, s8 *, 0x2E) = 0;\n    slotEntry = (slotIndex * 4) + gVoiceLinks;\n    if (((__repair_record_temp_a0*)slotEntry)->field_2 == 0) {\n        ((__repair_record_temp_a0*)slotEntry)->field_2 = 1U;\n        if (gVoiceFreeHead != 0xFF) {\n            ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;\n            ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) gVoiceLastIndex;\n            *(D_8011FC79 + (gVoiceLastIndex * 4)) = slotIndex;\n        } else {\n            ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;\n            ((__repair_record_temp_a0*)slotEntry)->field_0 = 0xFFU;\n            gVoiceFreeHead = slotIndex;\n        }\n        gVoiceLastIndex = slotIndex;\n        if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {\n            D_8011BE1C -= 1;\n        } else {\n            D_8011BF14 -= 1;\n        }\n    }\n    M2C_FIELD(voice, s32 *, 0x60) = -1;\n}\n",
   "56d1dc81467ef41ad553fc0de5fe73e191350d9d424b612d3989d16b6e87f49d": "extern s8 D_80085814; extern char gVoiceSlotTable[]; extern u8 gVoiceLookupTable[]; extern u16 D_80117724; extern s8 D_8011BE1C; extern s8 D_8011BF14; extern s8 gVoiceLastIndex; typedef struct { u8 prev; u8 next; u16 active; } VoiceLink;\nextern VoiceLink gVoiceLinks[]; extern u8 gVoiceCount;\n/* Resets the voice allocator: links all voices into a doubly linked list and clears the owner/lookup tables. */\nvoid initVoiceAllocator(void) {\n u8 frame[1]; s32 temp_v1; u32 byteOffset,lookupIndex,voiceCountCopy,voiceIndex;\n for (voiceIndex = 0; voiceIndex < gVoiceCount; voiceIndex++) {\n   gVoiceLinks[voiceIndex].prev = voiceIndex - 1;\n   gVoiceLinks[voiceIndex].active = 1;\n   gVoiceLinks[voiceIndex].next = voiceIndex + 1;\n }\n {\n   u32 last = gVoiceCount;\n   gVoiceLinks[0].prev=0xFF;\n   last -= 1;\n   gVoiceLinks[last].next=0xFF;\n }\n do{do{ voiceCountCopy=gVoiceCount;\n D_80085814=0;\n gVoiceLastIndex=voiceCountCopy-1;\n voiceCountCopy &= 0xFF;}while(0);}while(0); if(voiceCountCopy!=0){\n      byteOffset=0;do{*(u16 *)(gVoiceSlotTable+byteOffset)=0;byteOffset+=4;}while((s32)byteOffset<(u32)(voiceCountCopy*4));}\n lookupIndex=0; do {*(gVoiceLookupTable+lookupIndex)=0xFF;lookupIndex+=1;}while(lookupIndex<0x100U);\n D_80117724=0xFFFF;D_8011BE1C=0;D_8011BF14=0;\n}",
   "15535fd46e0cd27e000b56e0b623d9abc566dd6bd39022e3e964032ead8ca8bd": "/* identical to func_80243DE4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002F624 in TARZAN (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800994B4 in TWINE (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800390A0();\ns32 func_80039480();\ns32 voiceListRemove();\ns32 linkVoiceIntoGroup();\ns32 allocVoiceSlot();\nextern char gVoicePool[];\nextern char D_8011BF64[];\nextern char gVoiceHandle[];\nextern char D_8011BFD5[];\n\n/* Allocates a free voice slot for a group, resets its flags and handle, and links it into that group's list; returns the slot index or -1. */ s32 claimVoiceSlot(s32 groupId) {\n    s32 voiceOffset;\n    s32 group;\n    s32 voiceIndex;\n    void *voice;\n\n    group = groupId & 0xFF;\n    voiceIndex = allocVoiceSlot(group, 0xFF, 0xFFFF, 1);\n    if (voiceIndex != -1) {{ s32 __repair_value; __repair_value = voiceIndex * 0x1A0; voiceOffset = __repair_value; }\n        voice = voiceOffset + gVoicePool;\n        *(D_8011BFD5 + voiceOffset) = 1;\n        *(D_8011BF64 + voiceOffset) = 1;\n        voiceListRemove(voice);\n        *(s32 *)(gVoiceHandle + voiceOffset) = voiceIndex | ~0xFF;\n        if (func_800390A0(voiceIndex) & 0xFF) {\n            func_80039480(voiceIndex);\n        }\n        *(s32 *)(gVoicePool + voiceOffset) = 0;\n        linkVoiceIntoGroup(voice, group);\n    }\n    return voiceIndex;\n}\n",

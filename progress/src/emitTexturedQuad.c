@@ -9,7 +9,7 @@ typedef struct { char pad0[0x10]; s32 tileHi; s32 tileLo; } TileTable;
 typedef struct { s32 w0; s32 w1; } TileSlot;
 typedef struct { char pad0[0x14]; u8 sx; u8 sy; } Scale;
 
-void func_8002E8C0(DrawObj *obj, QuadFlat *quadIn, void **gfxPtr, Scale *scale) {
+void emitTexturedQuad(DrawObj *obj, QuadFlat *quadIn, void **gfxPtr, Scale *scale) {
     QuadFlat *quad = quadIn;
     s32 color;
     u32 i;

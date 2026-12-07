@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796602940.619308,
- "revision": 4885,
+ "saved_at": 1796602968.0142488,
+ "revision": 4887,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16218,6 +16218,18 @@
     "-O2",
     "-g"
    ]
+  },
+  "288776:2147769352": {
+   "vram": 2147769352,
+   "function": "allocVoiceSlot",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ]
   }
  },
  "instructions": "",
@@ -16800,6 +16812,7 @@
   "local_source_1129576399853": "common_local_source_1129576399853.h",
   "local_source_1129576399855": "common_local_source_1129576399855.h",
   "local_source_1129576399856": "common_local_source_1129576399856.h",
+  "local_source_1129576400088": "common_local_source_1129576400088.h",
   "local_source_1129576400106": "common_local_source_1129576400106.h",
   "local_source_1129576400167": "common_local_source_1129576400167.h",
   "local_source_1129576400301": "common_local_source_1129576400301.h",
@@ -21677,7 +21690,7 @@
    "matched_by": "manual-769af0d5b0444a52",
    "readable": false
   },
-  "func_8002E8C0": {
+  "emitTexturedQuad": {
    "vram": 2147674304,
    "matched_by": "manual-3d762fc02f144205",
    "readable": false
@@ -23104,8 +23117,8 @@
   },
   "allocVoiceSlot": {
    "vram": 2147769352,
-   "best_score": 320,
-   "best_by": "manual-c0f9beefb6fb4f96"
+   "matched_by": "manual-c0f9beefb6fb4f96",
+   "readable": false
   },
   "releaseAudioVoice": {
    "vram": 2147770788,
@@ -25525,6 +25538,7 @@
   "advanceDataBankPlayback": "local_source_1129576399852",
   "advanceStreamStateToThree": "local_source_1129576399853",
   "decodeAudioSubframes": "local_source_1129576399856",
+  "allocVoiceSlot": "local_source_1129576400088",
   "computeVoiceLevel": "local_source_1129576400106",
   "sqrtFloat": "local_source_1129576400167",
   "atan2": "local_source_1129576400301",
@@ -31346,7 +31360,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002E8C0",
+   "name": "emitTexturedQuad",
    "vram": 2147674304,
    "size": 1328,
    "status": "open"
@@ -41161,6 +41175,12 @@
    "name": "buildQuadDisplayList",
    "address": 2147672332,
    "size": 760,
+   "kind": "func"
+  },
+  {
+   "name": "emitTexturedQuad",
+   "address": 2147674304,
+   "size": 1328,
    "kind": "func"
   },
   {
@@ -51876,7 +51896,7 @@
   },
   {
    "address": 2148256144,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -51906,7 +51926,7 @@
   },
   {
    "address": 2148256636,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -53341,17 +53361,17 @@
   },
   {
    "address": 2148646716,
-   "type": "s32",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148646720,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
    "address": 2148646726,
-   "type": "u8[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -53435,6 +53455,11 @@
    "source": "match"
   },
   {
+   "address": 2148646866,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2148646869,
    "type": "u8[]",
    "source": "match"
@@ -53511,7 +53536,7 @@
   },
   {
    "address": 2148660774,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -53736,7 +53761,7 @@
   },
   {
    "address": 2148662392,
-   "type": "char[]",
+   "type": "SlotLinks[]",
    "source": "match"
   },
   {
