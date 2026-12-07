@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK slideMenuItem(void *);                      /* extern */
 extern s32 gMenuItemIndex;
 extern u8 gMenuRunState;
-extern u16 D_8011FC6C;
+extern u16 gMenuFocusedItem;
 
 /* Per-frame step for a menu item: slides it when its id isn't the selected one, sets its flag bits, and clears its speed once it reaches the far edge. */ void updateMenuItemSlide(void *item) {
     s32 targetId;
@@ -27,7 +27,7 @@ extern u16 D_8011FC6C;
     if (gMenuRunState == 1) { slideMenuItem(item); } else if (gMenuRunState == 3) { targetId = gMenuItemIndex + 0x104;
             if (M2C_FIELD(item, u16 *, 0x15A) != targetId) {
                 slideMenuItem(item);
-            } } else { targetId = D_8011FC6C + 0x101;
+            } } else { targetId = gMenuFocusedItem + 0x101;
             if (M2C_FIELD(item, u16 *, 0x15A) != targetId) {
                 slideMenuItem(item);
             } }

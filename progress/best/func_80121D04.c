@@ -33,7 +33,7 @@ void setSfxSlotVolume(int, int);
 void stopSfxVoice(int);
 Mdl *newModelInstance(Rec *, int, int, int);
 void resetSkeletonPose(Sk *);
-int func_8001F3C8(Sk *);
+int updateAnimTrack(Sk *);
 Fx *spawnEffectObject(int, int, int, int, int, int);
 void computePointLighting(void *, void *);
 char sampleLightLevel(void *, int, int);
@@ -170,7 +170,7 @@ void func_80121D04(void) {
             }
         }
         func_80123634(o, c);
-        if (o->m4->m10->mC != 0 && !(func_8001F3C8(o->m4->m10) & 0xFF))
+        if (o->m4->m10->mC != 0 && !(updateAnimTrack(o->m4->m10) & 0xFF))
             resetSkeletonPose(o->m4->m10);
         fx->mA8 = 7.68f;
         fx->mA4 = o->m68 + 25.6f;

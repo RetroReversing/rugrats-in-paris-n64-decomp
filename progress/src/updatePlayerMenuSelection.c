@@ -22,7 +22,7 @@ void pulseSelectedItems(void);
 extern Tbl6 D_80065E5C;
 extern s32 D_8005C17C;
 extern char D_8005D128[];
-extern s16 D_80085658[4];
+extern s16 gShuffledSlots[4];
 extern s16 gPlayerIndex;
 extern PadState gButtonsPressed[];
 extern s16 gMenuChoices[][4];
@@ -33,59 +33,60 @@ extern s16 gMenuSlot;
 extern u16 D_8011BE90[];
 extern s32 D_8011F7E0;
 extern u16 gSelectedSfxSlot;
-extern s16 gMenuChoice;
+extern s16 gMenuChoice[];
 extern s16 D_8011F7FA;
 extern u8 gMenuActiveSlots;
-extern u8 gNumPlayers;
+extern u8 gNumPlayers[];
 extern u8 gPickupTimers[];
 
-void func_80013918(void) {
-    Tbl6 tbl = D_80065E5C;
+/* Moves each player's menu cursor from the pad input, locks in choices, and once every player has locked in, reshuffles the slots and resets the menu. */ void updatePlayerMenuSelection(void) {
+    Tbl6 choiceTable = D_80065E5C;
     u32 i;
     u32 j;
-    s32 sfx;
-    u16 cur;
-    u16 prev;
-    u16 id;
-    u8 all;
-    u8 dup;
-    s32 r;
+    u32 k;
+    s32 sfxId;
+    u16 curChoice;
+    u16 prevChoice;
+    u16 cursorSpriteId;
+    u8 allLocked;
+    u8 isDuplicate;
+    u32 randSlot;
     s32 b;
 
-    for (i = 0; i < gNumPlayers; i++) {
-        cur = gPlayerCursorIds[i];
-        sfx = 0;
-        prev = cur;
+    for (i = 0; i < gNumPlayers[0]; i++) {
+        curChoice = gPlayerCursorIds[i];
+        sfxId = 0;
+        prevChoice = curChoice;
         if (gPlayerInputLock[i] == 0) {
             if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x40)) {
-                cur = func_800130D0(i, 4);
-                sfx = 0x1A;
+                curChoice = func_800130D0(i, 4);
+                sfxId = 0x1A;
             } else if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x80)) {
-                cur = func_800130D0(i, 5);
-                sfx = 0x19;
+                curChoice = func_800130D0(i, 5);
+                sfxId = 0x19;
             } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x40)) {
-                cur = func_800130D0(i, 6);
-                sfx = 0x17;
+                curChoice = func_800130D0(i, 6);
+                sfxId = 0x17;
             } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x80)) {
-                cur = func_800130D0(i, 7);
-                sfx = 0x19;
+                curChoice = func_800130D0(i, 7);
+                sfxId = 0x19;
             } else if (gButtonsPressed[i].pressed & 0x10) {
-                cur = func_800130D0(i, 0);
-                sfx = 0x1A;
+                curChoice = func_800130D0(i, 0);
+                sfxId = 0x1A;
             } else if (gButtonsPressed[i].pressed & 0x20) {
-                cur = func_800130D0(i, 1);
-                sfx = 0x17;
+                curChoice = func_800130D0(i, 1);
+                sfxId = 0x17;
             } else if (gButtonsPressed[i].pressed & 0x40) {
-                cur = func_800130D0(i, 2);
-                sfx = 0x18;
+                curChoice = func_800130D0(i, 2);
+                sfxId = 0x18;
             } else if (gButtonsPressed[i].pressed & 0x80) {
-                cur = func_800130D0(i, 3);
-                sfx = 0x19;
+                curChoice = func_800130D0(i, 3);
+                sfxId = 0x19;
             } else if (gButtonsPressed[i].pressed & 0x400) {
                 playSfx(2);
                 *createEffectTask(pulsePlayerCursors, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0)->data = i;
                 gPlayerInputLock[i] = 1;
-                D_8011BE90[i] = tbl.v[(s16)cur];
+                D_8011BE90[i] = choiceTable.v[(s16)curChoice];
             }
         }
         if (gButtonsPressed[i].pressed & 0x800) {
@@ -97,60 +98,60 @@ void func_80013918(void) {
             }
             *createEffectTask(pulseSelectedItems, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0)->data = i;
         }
-        if ((s16)cur != (s16)prev) {
-            playSfx(sfx);
-            gPlayerCursorIds[i] = cur;
+        if ((s16)curChoice != (s16)prevChoice) {
+            playSfx(sfxId);
+            gPlayerCursorIds[i] = curChoice;
             placePlayerCursor(i);
-            applyToObjectsById(prev - 0x1F5, setSpriteDimmed);
-            id = cur - 0x1F5;
-            applyToObjectsById(id, clearSpriteDimmed);
+            applyToObjectsById(prevChoice - 0x1F5, setSpriteDimmed);
+            cursorSpriteId = curChoice - 0x1F5;
+            applyToObjectsById(cursorSpriteId, clearSpriteDimmed);
             switch (i) {
             case 0:
-                applyToObjectsById(id, setSpriteDrawCommand);
+                applyToObjectsById(cursorSpriteId, setSpriteDrawCommand);
                 break;
             case 1:
-                applyToObjectsById(id, setSpriteDrawCommandPlayer2);
+                applyToObjectsById(cursorSpriteId, setSpriteDrawCommandPlayer2);
                 break;
             case 2:
-                applyToObjectsById(id, setSpriteDrawCommandPlayer3);
+                applyToObjectsById(cursorSpriteId, setSpriteDrawCommandPlayer3);
                 break;
             default:
-                applyToObjectsById(cur - 0x1F5, setSpriteDrawCommandPlayer4);
+                applyToObjectsById(curChoice - 0x1F5, setSpriteDrawCommandPlayer4);
                 break;
             }
         }
     }
 
-    all = 1;
-    for (i = 0; i < gNumPlayers; i++) {
-        all &= (gPlayerInputLock[i] != 0) ? 0xFF : 0;
+    allLocked = 1;
+    for (i = 0; i < gNumPlayers[0]; i++) {
+        allLocked &= (gPlayerInputLock[i] != 0) ? 0xFF : 0;
     }
-    if (all && findTaskByMaskedId(0xF4332211, -1, 0) == 0) {
+    if (allLocked && findTaskByMaskedId(0xF4332211, -1, 0) == 0) {
         playSfx(0x1F);
         for (i = 0; i < 4; i++) {
             do {
-                r = randomIndex(10);
-                dup = 0;
+                randSlot = randomIndex(10);
+                isDuplicate = 0;
                 if (i != 0) {
-                    for (j = 0; j < i; j++) {
-                        if (D_80085658[j] == r) {
-                            dup = 1;
+                    for (k = 0; k < i; k++) {
+                        if (gShuffledSlots[k] == randSlot) {
+                            isDuplicate = 1;
                         }
                     }
                 }
-            } while (dup);
-            D_80085658[i] = r;
+            } while (isDuplicate);
+            gShuffledSlots[i] = randSlot;
         }
         gMenuSlot = 0;
         gPlayerIndex = 0;
-        for (j = 0; j < gNumPlayers; j++) {
+        for (randSlot = 0; randSlot < gNumPlayers[0]; randSlot++) {
             for (i = 0; i < 4; i++) {
-                gMenuChoices[i][j] = 0;
+                gMenuChoices[i][randSlot] = 0;
             }
         }
         D_8005C17C = 0x14;
         D_8011F7E0 = -1;
-        gMenuChoice = 0;
+        gMenuChoice[0] = 0;
         gSelectedSfxSlot = D_8011BE90[gPlayerIndex];
         D_8011F7FA = 0x19 - gMenuActiveSlots;
         for (i = 0; i < 0x11E; i++) {

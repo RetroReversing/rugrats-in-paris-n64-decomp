@@ -11,7 +11,7 @@ void waitFrames(s32);
 s32 moveMenuCursorToItem(void *, u16);
 extern s32 gMenuSelected;
 extern void *gMenuCursor;
-extern u16 D_8011781E;
+extern u16 gMenuFirstItem;
 extern s32 resetSpriteState, orSpriteFlags5, setSpriteTintRgb, setSpriteTintDefault, setSpriteTintBlue,
     setSpriteTintMauve, setObjectPulseHigh, fadeSpriteStep, setObjectPulseFull, clearSpriteLowFlags,
     resetSpriteLayer, updateSpriteFall, updateSpriteBackdrop, advanceSpriteBackdropFade, fadeSpriteInStep,
@@ -20,7 +20,7 @@ extern s32 resetSpriteState, orSpriteFlags5, setSpriteTintRgb, setSpriteTintDefa
 typedef struct { s32 pad0; s32 pad4; s32 flags; } Owner;
 typedef struct { void *owner; s32 sel; s32 count; s32 index; } Banner;
 
-void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
+/* Opens or closes a menu panel: sets up its sprites on first open, then plays the slide-in or slide-out sprite animation and selects the current item. */ void runMenuPanelTransition(Owner *menu, s32 itemCount, s32 *outHeight) {
     s32 flags;
     s32 f;
     s32 kind;
@@ -31,24 +31,24 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
     void *task;
     Banner *b;
 
-    f = arg0->flags;
+    f = menu->flags;
     if (!(f & 4)) {
-        *arg2 = (f & 0x100000) ? 0x168 : 0x578;
-        loadSpriteSet(arg0);
-        if ((u16)arg1 != 0) {
-            spawnMenuLabel(arg0);
-            initSpriteSlots(arg0, (u16)arg1);
+        *outHeight = (f & 0x100000) ? 0x168 : 0x578;
+        loadSpriteSet(menu);
+        if ((u16)itemCount != 0) {
+            spawnMenuLabel(menu);
+            initSpriteSlots(menu, (u16)itemCount);
             freeObjectsById(0x1FE);
             freeObjectsById(0x1FD);
-            refreshMenuItem(arg0, D_8011781E);
+            refreshMenuItem(menu, gMenuFirstItem);
             applyToObjectsById(0x1FE, &setSpriteTintDefault);
         } else {
             *(u16 *)((u8 *)gMenuCursor + 0x158) |= 0x320;
         }
-        for (i = 0; i < (u16)arg1; i++) {
+        for (i = 0; i < (u16)itemCount; i++) {
             applyToObjectsById((u16)(i + 0x101), &setSpriteTintMauve);
         }
-        kind = arg0->flags & 0xF00;
+        kind = menu->flags & 0xF00;
         if (kind != 0x500) {
             if (kind == 0x600) {
                 applyToSpritesInGroup(0x100, &resetSpriteState);
@@ -60,16 +60,16 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
             }
         }
         applyToObjectsById(0x1FF, &setSpriteTintBlue);
-        arg0->flags |= 4;
+        menu->flags |= 4;
     }
-    if (!(arg0->flags & 1)) {
+    if (!(menu->flags & 1)) {
         *(u16 *)((u8 *)gMenuCursor + 0x158) |= 0x20;
-        flags = arg0->flags;
+        flags = menu->flags;
         switch (flags & 0xF00) {
         case 0:
             for (i = 0; i < 0x20; i++) {
                 applyToSpritesInGroup(0x100, &updateSpriteFall);
-                if (arg0->flags & 0xF0000) {
+                if (menu->flags & 0xF0000) {
                     applyToSpritesInGroup(0xFE00, &fadeSpriteInStep);
                 }
                 waitFrames(1);
@@ -78,7 +78,7 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
         case 0x100:
             for (i = 0; i < 0x20; i++) {
                 applyToSpritesInGroup(0x100, &updateSpriteBackdrop);
-                if (arg0->flags & 0xF0000) {
+                if (menu->flags & 0xF0000) {
                     applyToSpritesInGroup(0xFE00, &fadeSpriteInStep);
                 }
                 waitFrames(1);
@@ -88,7 +88,7 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
             if (flags & 0xF0000) {
                 createEffectTask(&runSpriteGroupStepTask, 0, 0, 0xC3, 0x800, 0x80, 0);
             }
-            func_800167B8(arg0, (u16)arg1);
+            func_800167B8(menu, (u16)itemCount);
             break;
         case 0x500:
             applyToSpritesInGroup(0xFE00, &setObjectPulseHigh);
@@ -96,7 +96,7 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
         case 0x600:
             for (i = 0; i < 0x20; i++) {
                 applyToSpritesInGroup(0x100, &fadeSpriteInStep);
-                if (arg0->flags & 0xF0000) {
+                if (menu->flags & 0xF0000) {
                     applyToSpritesInGroup(0xFE00, &fadeSpriteInStep);
                 }
                 waitFrames(1);
@@ -105,29 +105,29 @@ void func_8001695C(Owner *arg0, s32 arg1, s32 *arg2) {
         default:
             for (i = 0; i < 0x20; i++) {
                 applyToSpritesInGroup(0x100, &advanceSpriteBackdropFade);
-                if (arg0->flags & 0xF0000) {
+                if (menu->flags & 0xF0000) {
                     applyToSpritesInGroup(0xFE00, &fadeSpriteInStep);
                 }
                 waitFrames(1);
             }
             break;
         }
-        n = (u16)arg1;
-        arg0->flags |= 1;
+        n = (u16)itemCount;
+        menu->flags |= 1;
         if (n != 0) {
-            moveMenuCursorToItem(arg0, n);
+            moveMenuCursorToItem(menu, n);
             *((u8 *)gMenuCursor + 0x150) = 0xF8;
             id = (u16)(gMenuSelected + 0x101);
             *(u16 *)((u8 *)gMenuCursor + 0x158) |= 0x300;
             applyToObjectsById(id, &setSpriteTintRgb);
             applyToObjectsById((u16)(gMenuSelected + 0x101), &setObjectPulseFull);
-            k = arg0->flags & 0xF00;
+            k = menu->flags & 0xF00;
             if ((k != 0x500) & (k != 0x600)) {
                 for (i = 0; i < 6; i++) {
                     task = createEffectTask(&runBannerSlideTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                     if (task != NULL) {
                         b = *(Banner **)((u8 *)task + 0x24);
-                        *(void **)b = arg0;
+                        *(void **)b = menu;
                         b->count = n;
                         b->index = i;
                         b->sel = gMenuSelected;

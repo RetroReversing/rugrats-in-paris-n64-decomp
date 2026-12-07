@@ -35,7 +35,7 @@ s32 playSfx(s32); /* matched callee */
 s32 resetSkeletonPose(void *); /* matched callee */
 float sinRad(float); /* matched callee */
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
-s32 func_8001F3C8(u16 *);                           /* extern */
+s32 updateAnimTrack(u16 *);                           /* extern */
 f64 atan2(f64, f64, s32);                   /* extern */
 M2C_UNK func_80121938_raw_slot_00(s32, u16);        /* extern */
 s32 func_80121BA8_raw_slot_00(s32);                 /* extern */
@@ -216,7 +216,7 @@ loop_8:
     var_v0 = var_s6 & 0xFFFF;
     if (M2C_FIELD(temp_a0, s32 *, 0xC) != 0) {
         var_v0 = var_s6 & 0xFFFF;
-        if (!(func_8001F3C8(temp_a0) & 0xFF)) {
+        if (!(updateAnimTrack(temp_a0) & 0xFF)) {
             resetSkeletonPose(M2C_FIELD(M2C_FIELD(temp_v0_3, M2C_UNK **, 4), u16 **, 0x10));
             var_v0 = var_s6 & 0xFFFF;
         }

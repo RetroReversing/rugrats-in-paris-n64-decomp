@@ -1,36 +1,44 @@
-typedef struct { s16 v[12]; } T;
+typedef struct { s16 v[6][2]; } T;
 extern T D_80065D80, D_80065D98, D_80065DB0, D_80065DC8, D_80065DE0, D_80065DF8, D_80065E10, D_80065E28;
 extern s16 gPlayerCursorIds[];
 extern u8 gNumPlayers;
 
 s16 func_800130D0(s16 arg0, s16 arg1) {
-    T t[8];
-    s16 cur, i, j, v;
-    s32 conflict;
-    t[0] = D_80065D80; t[1] = D_80065D98; t[2] = D_80065DB0; t[3] = D_80065DC8;
-    t[4] = D_80065DE0; t[5] = D_80065DF8; t[6] = D_80065E10; t[7] = D_80065E28;
-    cur = gPlayerCursorIds[arg0];
+    T t0 = D_80065D80;
+    T t1 = D_80065D98;
+    T t2 = D_80065DB0;
+    T t3 = D_80065DC8;
+    T t4 = D_80065DE0;
+    T t5 = D_80065DF8;
+    T t6 = D_80065E10;
+    T t7 = D_80065E28;
+    s16 i, j, cur;
+    s16 v;
+    u8 conflict;
+    u8 n;
+
     i = 0;
+    cur = gPlayerCursorIds[arg0];
     do {
-        s16 *p;
         switch (arg1) {
-        case 0: p = &t[2].v[cur * 2]; break;
-        case 1: p = &t[3].v[cur * 2]; break;
-        case 2: p = &t[0].v[cur * 2]; break;
-        case 3: p = &t[1].v[cur * 2]; break;
-        case 4: p = &t[4].v[cur * 2]; break;
-        case 5: p = &t[5].v[cur * 2]; break;
-        case 6: p = &t[6].v[cur * 2]; break;
-        default: p = &t[7].v[cur * 2]; break;
+        case 0: v = t2.v[cur][i]; break;
+        case 1: v = t3.v[cur][i]; break;
+        case 2: v = t0.v[cur][i]; break;
+        case 3: v = t1.v[cur][i]; break;
+        case 4: v = t4.v[cur][i]; break;
+        case 5: v = t5.v[cur][i]; break;
+        case 6: v = t6.v[cur][i]; break;
+        default: v = t7.v[cur][i]; break;
         }
-        v = p[i];
         conflict = 0;
-        if (v == -1) return cur;
-        for (j = 0; j < gNumPlayers; j++) {
+        if (v == -1) break;
+        n = gNumPlayers;
+        for (j = 0; j < n; j++) {
             if (j != arg0 && gPlayerCursorIds[j] == v) conflict = 1;
         }
+        if (!conflict) break;
         i++;
-        if (!conflict) return v;
     } while (i < 2);
+    if (v == -1) return cur;
     return v;
 }

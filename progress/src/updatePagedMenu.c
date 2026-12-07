@@ -31,7 +31,7 @@ extern s32 D_800C0C78;
 extern s32 gMenuItemIndex;
 extern Menu *gActiveMenu;
 extern s32 gMenuSelected;
-extern u16 D_8011781E;
+extern u16 gMenuFirstItem;
 extern s32 D_80117848[16];
 extern Entry gMenuItemRecords[16];
 extern s32 gMenuItemSlotMap[16];
@@ -104,7 +104,7 @@ void updatePagedMenu(void) {
         gMenuSelected = 1;
         freeObjectsById(0x1FE);
         freeObjectsById(0x1FD);
-        refreshMenuItem(gActiveMenu, D_8011781E);
+        refreshMenuItem(gActiveMenu, gMenuFirstItem);
         applyToObjectsById(0x1FE, setObjectPulseHigh);
         applyToObjectsById(0x1FE, setSpriteTintDefault);
         applyToObjectsById(0x1FD, setObjectPulseHigh);

@@ -22,8 +22,8 @@ s32 countMenuItems();
 s32 getMenuFrameArg();
 void waitFrames(s32);
 s32 handleMenuInput();
-s32 func_80016150();
-s32 func_8001695C();
+s32 updateMenuItemFocus();
+s32 runMenuPanelTransition();
 s32 createEffectTask();
 s32 endCurrentTask();
 s32 fillBytes();
@@ -32,7 +32,7 @@ extern s32 gMenuCursor;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
-extern u16 D_8011781E;
+extern u16 gMenuFirstItem;
 extern s8 gMenuRunState;
 extern s8 gCurrentSpriteSet;
 extern char gSpriteSequenceFlags[];
@@ -75,7 +75,7 @@ void runMenuLoop(void) {
 for (;;)
 {
     curSel = lastSel & 0xFFFF;
-    func_80016150(menu, curSel, itemCount);
+    updateMenuItemFocus(menu, curSel, itemCount);
     menu = gActiveMenu;
     gMenuRunState = 2;
     if (!((((Rec_func_8000E800_var_s0 *) menu)->m8) & 0x10)) {
@@ -84,11 +84,11 @@ for (;;)
             moveMenuCursorToItem(menu, itemCount);
         }
         onFrame = M2C_FIELD(menu, s32 (**)(s32), 0x10);
-        lastSel = D_8011781E;
+        lastSel = gMenuFirstItem;
         if (onFrame != NULL) {
             onFrame((((Rec_func_8000E800_var_s0 *) menu)->m14));
         }
-        func_8001695C(menu, itemCount, &idleTimer);
+        runMenuPanelTransition(menu, itemCount, &idleTimer);
         if (handleMenuInput(menu, itemCount) & 0xFF) {
             idleTimer = 0x578;
         }

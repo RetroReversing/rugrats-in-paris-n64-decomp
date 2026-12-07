@@ -25,7 +25,7 @@ s32 playSfx(M2C_UNK);                         /* extern */
 M2C_UNK setSfxSlotVolume(s32, M2C_UNK);                /* extern */
 M2C_UNK stopSfxVoice(s32);                         /* extern */
 M2C_UNK resetSkeletonPose(void *);                      /* extern */
-s32 func_8001F3C8(void *);                          /* extern */
+s32 updateAnimTrack(void *);                          /* extern */
 void *spawnEffectObject(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK computePointLighting(void *, s32);                 /* extern */
 s8 sampleLightLevel(void *, M2C_UNK, M2C_UNK);         /* extern */
@@ -144,7 +144,7 @@ loop_3:
     }
     func_80123634(saved_reg_s1, saved_reg_s3);
     temp_a0_2 = M2C_FIELD(M2C_FIELD(saved_reg_s1, M2C_UNK **, 4), M2C_UNK **, 0x10);
-    if ((M2C_FIELD(temp_a0_2, s32 *, 0xC) != 0) && !(func_8001F3C8(temp_a0_2) & 0xFF)) {
+    if ((M2C_FIELD(temp_a0_2, s32 *, 0xC) != 0) && !(updateAnimTrack(temp_a0_2) & 0xFF)) {
         resetSkeletonPose(M2C_FIELD(M2C_FIELD(saved_reg_s1, M2C_UNK **, 4), M2C_UNK **, 0x10));
     }
     M2C_FIELD(temp_v0, f32 *, 0xA4) = (f32) (M2C_FIELD(saved_reg_s1, f32 *, 0x68) + 25.6f);

@@ -55,7 +55,7 @@ extern s32 gResourceRequestList;
 void waitFrames(s32);
 void endCurrentTask(void);
 s32 getModelSkeleton(void *);
-s32 func_8001F3C8(void *);
+s32 updateAnimTrack(void *);
 s32 fillBytes(void *, s32, s32);
 s32 func_801209BC_raw_slot_01(s8 *, s16 *, u16);
 s32 func_80122C7C_raw_slot_01(s8 *, s32);
@@ -153,7 +153,7 @@ void func_801243B0_raw_slot_01(void) {
         }
         runScriptStep(temp_v0);
         temp_a0 = F(temp_v0->m4, void **, 0x10);
-        if ((F(temp_a0, s32 *, 0xC) != 0) && !(func_8001F3C8(temp_a0) & 0xFF)) {
+        if ((F(temp_a0, s32 *, 0xC) != 0) && !(updateAnimTrack(temp_a0) & 0xFF)) {
             resetSkeletonPose(F(temp_v0->m4, void **, 0x10));
         }
         if (temp_v0->m1E8 != 0) {

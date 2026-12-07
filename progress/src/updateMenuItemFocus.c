@@ -29,7 +29,7 @@ extern void *gMenuCursor;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern u8 gMenuRunState;
-extern s16 D_8011FC6C;
+extern s16 gMenuFocusedItem;
 extern M2C_UNK fadeSpriteAlpha;
 extern M2C_UNK setSpriteTintMauve;
 extern M2C_UNK setObjectPulseHigh;
@@ -41,7 +41,7 @@ extern M2C_UNK runBannerSlideTask;
 extern M2C_UNK effectFadeTask;
 extern M2C_UNK runSpriteFadeOutTask;
 
-void func_80016150(void *arg0, u16 arg1, u16 arg2) {
+/* Starts the focus or unfocus effects for a menu item and runs its slide, fade or pulse callback over the item's sprite group, then clears its state bits. */ void updateMenuItemFocus(void *menuItem, u16 itemId, u16 focused) {
     M2C_UNK *cb;
     s32 i;
     s32 x;
@@ -51,13 +51,13 @@ void func_80016150(void *arg0, u16 arg1, u16 arg2) {
     void *d;
 
     cb = NULL;
-    if ((arg0 != NULL) && (arg0 != gActiveMenu)) {
-        if (arg2 != 0) {
+    if ((menuItem != NULL) && (menuItem != gActiveMenu)) {
+        if (focused != 0) {
             if (gMenuRunState == 1) {
-                applyToObjectsById(arg1 + 0x101, &setSpriteTintMauve);
+                applyToObjectsById(itemId + 0x101, &setSpriteTintMauve);
                 goto block_26;
             } else if (gMenuRunState == 3) {
-                if (((M2C_FIELD(arg0, s32 *, 8) & 0xF000) != 0x5000) && !(M2C_FIELD(gMenuCursor, u16 *, 0x158) & 0x20)) {
+                if (((M2C_FIELD(menuItem, s32 *, 8) & 0xF000) != 0x5000) && !(M2C_FIELD(gMenuCursor, u16 *, 0x158) & 0x20)) {
                     t = createEffectTask(&effectFadeTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                     i = 0;
                     if (t != NULL) {
@@ -81,11 +81,11 @@ void func_80016150(void *arg0, u16 arg1, u16 arg2) {
                 } else {
                     goto block_26;
                 }
-            } else if (((M2C_FIELD(arg0, s32 *, 8) & 0xF000) != 0x5000) && !(M2C_FIELD(gMenuCursor, u16 *, 0x158) & 0x20)) {
+            } else if (((M2C_FIELD(menuItem, s32 *, 8) & 0xF000) != 0x5000) && !(M2C_FIELD(gMenuCursor, u16 *, 0x158) & 0x20)) {
                 t = createEffectTask(&effectFadeTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                 if (t != NULL) {
                     d = M2C_FIELD(t, void **, 0x24);
-                    M2C_FIELD(d, s32 *, 0) = arg1;
+                    M2C_FIELD(d, s32 *, 0) = itemId;
                     M2C_FIELD(d, void **, 4) = gMenuCursor;
                 }
                 i = 0;
@@ -93,9 +93,9 @@ void func_80016150(void *arg0, u16 arg1, u16 arg2) {
                     t = createEffectTask(&runBannerSlideTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                     if (t != NULL) {
                         d = M2C_FIELD(t, void **, 0x24);
-                        M2C_FIELD(d, void **, 0) = arg0;
-                        M2C_FIELD(d, s32 *, 4) = arg1;
-                        M2C_FIELD(d, s32 *, 8) = arg2;
+                        M2C_FIELD(d, void **, 0) = menuItem;
+                        M2C_FIELD(d, s32 *, 4) = itemId;
+                        M2C_FIELD(d, s32 *, 8) = focused;
                         M2C_FIELD(d, s32 *, 0xC) = i;
                     }
                     i++;
@@ -105,10 +105,10 @@ block_26:
                 M2C_FIELD(gMenuCursor, u16 *, 0x158) |= 0x320;
             }
         }
-        if (M2C_FIELD(arg0, s32 *, 8) & 1) {
+        if (M2C_FIELD(menuItem, s32 *, 8) & 1) {
             applyToSpritesInGroup(0x100, &setObjectPulseHigh);
-            M2C_FIELD(arg0, s32 *, 8) |= 2;
-            switch (M2C_FIELD(arg0, s32 *, 8) & 0xF000) {
+            M2C_FIELD(menuItem, s32 *, 8) |= 2;
+            switch (M2C_FIELD(menuItem, s32 *, 8) & 0xF000) {
             case 0:
                 cb = &slideMenuItem;
                 break;
@@ -116,11 +116,11 @@ block_26:
                 cb = &updateSpriteRecede;
                 break;
             case 0x2000:
-                if ((M2C_FIELD(arg0, s32 *, 8) & 0xF0000) != (M2C_FIELD(gActiveMenu, s32 *, 8) & 0xF0000)) {
+                if ((M2C_FIELD(menuItem, s32 *, 8) & 0xF0000) != (M2C_FIELD(gActiveMenu, s32 *, 8) & 0xF0000)) {
                     createEffectTask(&runSpriteFadeOutTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                 }
-                D_8011FC6C = arg1;
-                func_80015FAC(arg0, arg2);
+                gMenuFocusedItem = itemId;
+                func_80015FAC(menuItem, focused);
                 break;
             case 0x5000:
                 break;
@@ -131,7 +131,7 @@ block_26:
                 cb = &fadeSpriteAlphaStep;
                 break;
             }
-            if (((M2C_FIELD(arg0, s32 *, 8) & 0xF000) != 0x2000) & ((M2C_FIELD(arg0, s32 *, 8) & 0xF000) != 0x5000)) {
+            if (((M2C_FIELD(menuItem, s32 *, 8) & 0xF000) != 0x2000) & ((M2C_FIELD(menuItem, s32 *, 8) & 0xF000) != 0x5000)) {
                 i = 0;
                 do {
                     if (cb != NULL) {
@@ -140,10 +140,10 @@ block_26:
                         } else if (gMenuRunState == 3) {
                             applyToSpriteGroup(0x100, gMenuItemIndex + 0x104, cb);
                         } else {
-                            applyToSpriteGroup(0x100, arg1 + 0x101, cb);
+                            applyToSpriteGroup(0x100, itemId + 0x101, cb);
                         }
                     }
-                    if ((M2C_FIELD(arg0, s32 *, 8) & 0xF0000) != (M2C_FIELD(gActiveMenu, s32 *, 8) & 0xF0000)) {
+                    if ((M2C_FIELD(menuItem, s32 *, 8) & 0xF0000) != (M2C_FIELD(gActiveMenu, s32 *, 8) & 0xF0000)) {
                         applyToSpritesInGroup(0xFE00, &fadeSpriteAlpha);
                     }
                     waitFrames(1);
@@ -153,6 +153,6 @@ block_26:
         }
         freeSpritesByGroup(0x100);
         freeSpritesInGroupExcept(0xFE00, 0xFE01);
-        M2C_FIELD(arg0, s32 *, 8) &= ~0x1F;
+        M2C_FIELD(menuItem, s32 *, 8) &= ~0x1F;
     }
 }

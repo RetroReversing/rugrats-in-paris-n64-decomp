@@ -18,8 +18,8 @@ s32 audioReleaseVoice();
 s32 voiceListRemove();
 s32 unlinkVoiceFromGroup();
 extern u8 gVoiceFreeHead;
-extern u8 D_8011BE1C;
-extern u8 D_8011BF14;
+extern u8 gKeptVoiceCount;
+extern u8 gTransientVoiceCount;
 extern char gVoicePool[];
 extern s32 gVoiceFlags;
 extern u8 D_8011BF64[];
@@ -74,9 +74,9 @@ slotId = 0;
                         }
                         gVoiceLastIndex = slotId;
                         if (M2C_FIELD(voice, u8 *, 0x4C) != 0) {
-                            D_8011BE1C -= 1;
+                            gKeptVoiceCount -= 1;
                         } else {
-                            D_8011BF14 -= 1;
+                            gTransientVoiceCount -= 1;
                         }
                     }
                     M2C_FIELD(voice, s32 *, 0x60) = -1;

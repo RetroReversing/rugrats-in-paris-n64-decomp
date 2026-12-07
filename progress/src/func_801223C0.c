@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 aimActorAtTarget(void *, void *); /* matched callee */
 void spawnDustBurst(void *, f32, s32); /* matched callee */
 f32 approxXZDistance(void *, void *); /* matched callee */
-M2C_UNK func_80122838(void *, void *);              /* extern */
+M2C_UNK updateActorTarget(void *, void *);              /* extern */
 M2C_UNK func_80122CF4(void *, void *);              /* extern */
 extern M2C_UNK gPlayerActor;
 extern s32 gFrameCounter;
@@ -57,7 +57,7 @@ void func_801223C0(void *arg0, void *arg1, void *arg2) {
         M2C_FIELD(arg0, s32 *, 0x190) = 0;
         temp_v1 = M2C_FIELD(arg1, s32 *, 0);
         if (temp_v1 == 0) {
-            func_80122838(arg0, arg1);
+            updateActorTarget(arg0, arg1);
         } else if (temp_v1 == 3) {
             M2C_FIELD(arg1, s32 *, 0x14) = 1;
             pl = M2C_FIELD(&gPlayerActor, M2C_UNK **, 0xC);

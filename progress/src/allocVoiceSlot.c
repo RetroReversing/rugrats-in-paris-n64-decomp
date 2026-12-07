@@ -1,14 +1,14 @@
 extern u8 gVoiceFreeHead;
-extern u8 D_800BC990;
-extern u8 D_800BCB7C;
+extern u8 gTransientVoiceLimit;
+extern u8 gKeptVoiceLimit;
 typedef struct { u8 previous; u8 next; u16 used; } SlotLinks;
 typedef struct { u16 index; u16 pad; } IndexLink;
 extern SlotLinks D_800BEC20[];
 extern u8 gVoiceLookupTable[];
-extern u16 D_80117724;
+extern u16 gVoiceScanHead;
 extern IndexLink D_8011B928[];
-extern u8 D_8011BE1C;
-extern u8 D_8011BF14;
+extern u8 gKeptVoiceCount;
+extern u8 gTransientVoiceCount;
 extern char gVoiceFlags[];
 extern char D_8011BF40[];
 extern char D_8011BF46[];
@@ -16,7 +16,7 @@ extern u8 D_8011BF64[];
 extern char D_8011BFD2[];
 extern u8 D_8011BFD5[];
 extern u8 gVoiceLastIndex;
-extern u8 D_8011F626;
+extern u8 gVoiceAllocDisabled;
 extern SlotLinks gVoiceLinks[];
 extern u8 gVoiceCount;
 
@@ -45,18 +45,18 @@ inline static int inline_fn(s32 arg0)
   s32 t;
   s32 u;
 
-  if (D_8011F626 == 0)
+  if (gVoiceAllocDisabled == 0)
   {
   if (keepFlag & 0xFF)
   {
-    used = D_8011BE1C;
-    limit = D_800BCB7C;
+    used = gKeptVoiceCount;
+    limit = gKeptVoiceLimit;
     below = used < limit;
   }
   else
   {
-    used = D_8011BF14;
-    limit = D_800BC990;
+    used = gTransientVoiceCount;
+    limit = gTransientVoiceLimit;
     below = used < limit;
   }
   do
@@ -71,7 +71,7 @@ inline static int inline_fn(s32 arg0)
   count = 0;
   if ((maxVoices & 0xFF) < limit)
   {
-    cur = D_80117724;
+    cur = gVoiceScanHead;
     best = -1;
     if ((cur & 0xFFFF) != 0xFFFF)
     {
@@ -156,7 +156,7 @@ inline static int inline_fn(s32 arg0)
     best = gVoiceFreeHead;
     goto check;
   }
-  head = D_80117724;
+  head = gVoiceScanHead;
   t2 = priority & 0xFF;
   t1 = head & 0xFFFF;
   if (t2 < t1)
@@ -238,20 +238,20 @@ commit:
   {
     if (*(D_8011BF64 + inline_fn(best)) != 0)
     {
-      D_8011BE1C -= 1;
+      gKeptVoiceCount -= 1;
     }
     else
     {
-      D_8011BF14 -= 1;
+      gTransientVoiceCount -= 1;
     }
   }
   if (keepFlag & 0xFF)
   {
-    D_8011BE1C += 1;
+    gKeptVoiceCount += 1;
   }
   else
   {
-    D_8011BF14 += 1;
+    gTransientVoiceCount += 1;
   }
   return best;
   }

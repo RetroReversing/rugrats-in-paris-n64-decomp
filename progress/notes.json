@@ -1811,7 +1811,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
  },
  {
-  "function": "func_80013918",
+  "function": "updatePlayerMenuSelection",
   "text": "Profile probe: this saved C scores 11847 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795953499.787304,
@@ -8948,7 +8948,7 @@
   "score_after": 10373
  },
  {
-  "function": "func_8002E404",
+  "function": "emitTexturedTriangle",
   "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480561.4710982,
@@ -8956,7 +8956,7 @@
   "score_after": 5380
  },
  {
-  "function": "func_80122838",
+  "function": "updateActorTarget",
   "text": "Profile probe: this saved C scores 6202 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6937 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480572.1538172,
@@ -8964,7 +8964,7 @@
   "score_after": 6202
  },
  {
-  "function": "func_8002F278",
+  "function": "emitShadedQuad",
   "text": "Profile probe: this saved C scores 5055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480586.17419,
@@ -8980,7 +8980,7 @@
   "score_after": 12003
  },
  {
-  "function": "func_80016150",
+  "function": "updateMenuItemFocus",
   "text": "Profile probe: this saved C scores 6190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480595.09479,
@@ -8994,6 +8994,14 @@
   "created_at": 1796480599.853954,
   "score_before": 29301,
   "score_after": 12105
+ },
+ {
+  "function": "emitTexturedQuad",
+  "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480622.0406551,
+  "score_before": 10260,
+  "score_after": 7880
  },
  {
   "function": "func_80111FB0",
@@ -9164,7 +9172,7 @@
   "score_after": 12003
  },
  {
-  "function": "func_80016150",
+  "function": "updateMenuItemFocus",
   "text": "Profile probe: this saved C scores 5695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796485257.377814,
@@ -9907,7 +9915,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
  },
  {
-  "function": "func_8002E404",
+  "function": "emitTexturedTriangle",
   "text": "Best stays ~5830. try_local_repairs (6 families) moved nothing meaningful (5825 only via call-balance scaffolding). Diff is mostly register allocation: target keeps arg2 (display-list ptr) in $s1 and arg1 in a different reg; m2c draft's flat structure differs. Next step: rewrite the two near-identical halves (size<=0x20 vs else) with real structs (Vtx cmd ptr `Gfx **`, arg1 colour struct) and a shared helper-style local `u32 *dl = *arg2`, so arg2 is the first long-lived pointer.",
   "by": "claude-sonnet-10",
   "created_at": 1796594210.260004,
@@ -9934,6 +9942,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
  },
  {
+  "function": "allocVoiceSlot",
+  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594255.543964,
+  "score_before": 6560,
+  "score_after": 6560,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
+ },
+ {
   "function": "func_800130D0",
   "text": "Can't get closer within this session's budget. Best 7485 (saved_best): local struct copies T{s16 v[12]} of D_80065D80..E28 into T t[8]; switch(arg1) picks t[k].v[cur*2] (case0->t[2],1->t[3],2->t[0],3->t[1],4->t[4],5->t[5],6->t[6],default->t[7]); loop i<2 with conflict scan over gNumPlayers. char*/u16* pointer-math variant scored 9351 (worse). Target precomputes 7 base pointers in s0,s1,t5-t9, does the arg1<7 check inside loop, reloads gNumPlayers per iteration (mine hoists). Next step: try an explicit u8 stack buffer with base = buf + cur*4 and per-case pointer locals.",
   "by": "claude-sonnet-10",
@@ -9943,7 +9960,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:c02bb6022a51a30a76336b31fcda03f633b458bfd880fd347c2b39f05c262624"
  },
  {
-  "function": "func_8001695C",
+  "function": "runMenuPanelTransition",
   "text": "Can't get closer in this session. Structured rewrite scored 9695 vs saved best 6164 (m2c goto form). Target is 331 insns vs my 273: target duplicates call sequences per switch arm (9x applyToSpritesInGroup, each arm has its own loop). Next step: restore saved_best and write each m&0xF00 arm as its own full do-while loop (no shared fn pointer) in target branch order.",
   "by": "claude-sonnet-10",
   "created_at": 1796594334.154199,
@@ -9952,7 +9969,16 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9e33fa3b0af9cb90a3db3d924168d1d20d96c9a1dfba58966c22138696285ba5"
  },
  {
-  "function": "func_80013918",
+  "function": "emitTexturedQuad",
+  "text": "Large 1328-byte display-list builder; saved best 7215 unchanged. Local repairs (global wrap, param copy elim, signedness, decl order) gave no gain (\u22657215). Target keeps arg2 in s1 and arg0 in t0; candidate swaps these, suggesting arg1/arg2 roles differ (a1=arg1 in s-reg in candidate). Next step: rewrite from scratch with a Gfx cursor local (Gfx *p = *arg2) per branch, writing back *arg2 = p at the end, and typed structs for arg1 (u16 idx[4]; u8 rgb) and arg3 (f32-scale u8 at 0x14/0x15).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594370.898323,
+  "score_before": 8570,
+  "score_after": 7215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
+ },
+ {
+  "function": "updatePlayerMenuSelection",
   "text": "Local repairs: randomIndex returns value (temp_a1 = randomIndex(0xA)) -> 6959. Frame is 0x148 vs target 0x78: the sp[256] local is wrong (target frame is tiny); the sp+idx*2 +0x20 read is likely a real array (e.g. a global/stack u16[]). Gotty m2c draft; needs structured rewrite (per-player loop, button struct stride 0x24).",
   "by": "claude-sonnet-10",
   "created_at": 1796594421.408345,
@@ -10293,6 +10319,14 @@
   "score_after": 11198
  },
  {
+  "function": "allocVoiceSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595988.569945,
+  "score_before": 6350,
+  "score_after": 6350
+ },
+ {
   "function": "func_800130D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Best stays 7485. Next step: the target precomputes 7 base pointers (s0, s1, t5-t9) before the arg1<7 check. Try an up-front pointer table.",
   "by": "claude-sonnet-10",
@@ -10301,7 +10335,7 @@
   "score_after": 7485
  },
  {
-  "function": "func_8001695C",
+  "function": "runMenuPanelTransition",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. Best stays 6164 (saved_best). Next step: write each m8&0xF00 arm as its own full do-while loop, with no shared function pointer, in target branch order.",
   "by": "claude-sonnet-10",
   "created_at": 1796596025.571606,
@@ -10317,7 +10351,7 @@
   "score_after": 165
  },
  {
-  "function": "func_8002E404",
+  "function": "emitTexturedTriangle",
   "text": "Hand-off of func_8002E404: best 20 (4 differing rows) in /tmp/dd-opus-rip-6/best20.c.\n\nRemaining rows (marker | target | candidate):\n  r | mfc1 $a1, $f0 | mfc1 $v0, $f0\n  r | andi $v0, $a1, 0xffff | andi $v0, $v0, 0xffff\n  r | mfc1 $a1, $f0 | mfc1 $v0, $f0\n  r | andi $v0, $a1, 0xffff | andi $v0, $v0, 0xffff\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a1 (4 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 84 (0.42), pseudo 220 (0.15)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - su <<= 16 folded into (su << 16) at the read: 810->90\n  - dropped Obj *obj = objIn (param renamed): 90->20\n  - sv as s16/u16/u32, (u16)sv, sv & 0xFFFF in assignment, sv &= 0xFFFF: 20 or 1570-2205\n  - grid over all loop-body statement orders (both permutations): 20\n  - sv at function scope (shared by both loops): gets a1 but u/v float regs swap: 1530\n  - pure expression ((s32)u<<16)|((s32)v&0xFFFF): 740; w temp, if(sv){}, float locals at function scope: 20/160\n  - profiles: -O2 no -g 1080, -fno-expensive-optimizations 160, mips2 1300\n\nFindings:\nOnly rows left: in both loops target mfc1 $a1 for (s32)v, andi $v0,$a1; ours ties sv to the andi output (local-alloc combine_regs needs sv block-local with reg_n_deaths==1). Making sv non-local by a second set breaks sched1 birthing_insn_p (reg_n_sets==1) and swaps the u/v float registers. Need a shape where sv is untied but set once. Families compound_op_into_use and param_init_copy_drop (decomp-repair#2703) reproduce 810->20.",
   "by": "manual-51e4291c7b984d1b",
   "created_at": 1796600699.000293,
@@ -10326,7 +10360,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  },
  {
-  "function": "func_8002E404",
+  "function": "emitTexturedTriangle",
   "text": "Matched 20->0 (opus-rip-10): sv hoisted to function scope shared by both loops (global pseudo, untied from andi output -> mfc1 $a1) plus su <<= 16 in place (both trunc insns non-birthing in sched1 adjust_priority, so u chain stays first). Either edit alone: 1530 / 810.",
   "by": "manual-769af0d5b0444a52",
   "created_at": 1796601363.526778,
@@ -10352,37 +10386,11 @@
   "score_after": 165
  },
  {
-  "function": "emitTexturedQuad",
-  "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480622.0406551,
-  "score_before": 10260,
-  "score_after": 7880
- },
- {
-  "function": "emitTexturedQuad",
-  "text": "Large 1328-byte display-list builder; saved best 7215 unchanged. Local repairs (global wrap, param copy elim, signedness, decl order) gave no gain (\u22657215). Target keeps arg2 in s1 and arg0 in t0; candidate swaps these, suggesting arg1/arg2 roles differ (a1=arg1 in s-reg in candidate). Next step: rewrite from scratch with a Gfx cursor local (Gfx *p = *arg2) per branch, writing back *arg2 = p at the end, and typed structs for arg1 (u16 idx[4]; u8 rgb) and arg3 (f32-scale u8 at 0x14/0x15).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594370.898323,
-  "score_before": 8570,
-  "score_after": 7215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
- },
- {
-  "function": "allocVoiceSlot",
-  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594255.543964,
-  "score_before": 6560,
-  "score_after": 6560,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
- },
- {
-  "function": "allocVoiceSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595988.569945,
-  "score_before": 6350,
-  "score_after": 6350
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: known bad start boundary (coordinator list); needs Review function boundaries, not C work",
+  "by": "manual-08ddc2e9e32049cc",
+  "created_at": 1796603145.595993,
+  "score_before": 165,
+  "score_after": 165
  }
 ]

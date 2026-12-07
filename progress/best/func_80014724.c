@@ -36,7 +36,7 @@ extern M2C_UNK D_80065F00;
 extern f64 D_80065F18;
 extern f64 D_80065F20;
 extern f64 D_80065F28;
-extern s16 D_80085658;
+extern s16 gShuffledSlots;
 extern s16 gPlayerIndex;
 extern s32 D_800C00E8;
 extern M2C_UNK gButtonsPressed;
@@ -126,7 +126,7 @@ void func_80014724(void) {
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
         var_s3 = 0;
         var_fs0 = 50.0f;
-        var_s4 = &D_80085658;
+        var_s4 = &gShuffledSlots;
         do {
             temp_s2 = *var_s4;
             temp_s0 = temp_s2 * 4;
@@ -190,7 +190,7 @@ void func_80014724(void) {
             temp_fs1 = D_80065F20;
             var_fp = 0;
             var_s6 = &gMenuChoices;
-            spBC = &D_80085658;
+            spBC = &gShuffledSlots;
             do {
                 var_s2_2 = 0;
                 if (gNumPlayers != 0) {
@@ -302,7 +302,7 @@ loop_21:
         gMenuChoice = *(s32 *)((gPlayerIndex * 2) + ((gMenuSlot * 8) + &gMenuChoices));
         gSelectedSfxSlot = (u16) (&D_8011BE90)[gPlayerIndex];
         var_s3_7 = 0;
-        gSfxVariant = (s8) *(&D_8005C16C + ((&D_80085658)[gMenuSlot] * 4));
+        gSfxVariant = (s8) *(&D_8005C16C + ((&gShuffledSlots)[gMenuSlot] * 4));
         do {
             *(&gPickupTimers + var_s3_7) = 0;
             var_s3_7 += 1;

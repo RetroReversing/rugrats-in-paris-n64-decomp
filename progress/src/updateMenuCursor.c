@@ -32,7 +32,7 @@ extern s32 D_800C0C78;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
-extern u16 D_8011781E;
+extern u16 gMenuFirstItem;
 extern s8 gMenuRunState;
 extern s32 D_8011BD34;
 extern M2C_UNK setSpriteTintRgb;
@@ -86,7 +86,7 @@ typedef struct {
             gMenuItemIndex = -1;
             freeObjectsById(0x1FE);
             freeObjectsById(0x1FD);
-            refreshMenuItem(gActiveMenu, D_8011781E);
+            refreshMenuItem(gActiveMenu, gMenuFirstItem);
             applyToObjectsById(0x1FE, &setObjectPulseHigh);
             applyToObjectsById(0x1FE, &setSpriteTintDefault);
             applyToObjectsById(0x1FD, &setObjectPulseHigh);
@@ -95,7 +95,7 @@ typedef struct {
             gMenuSelected = 0;
             freeObjectsById(0x1FE);
             freeObjectsById(0x1FD);
-            refreshMenuItem(gActiveMenu, D_8011781E);
+            refreshMenuItem(gActiveMenu, gMenuFirstItem);
             applyToObjectsById(0x1FE, &setObjectPulseHigh);
             applyToObjectsById(0x1FE, &setSpriteTintDefault);
             applyToObjectsById(0x1FD, &setObjectPulseHigh);

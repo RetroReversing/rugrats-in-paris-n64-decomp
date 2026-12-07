@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">1,537 / 1,575 functions matched (97.6%)</title>
+<title id="title">1,540 / 1,575 functions matched (97.8%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">RUGRATS IN PARIS</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">97.6%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,537 / 1,575 functions · 333,608 / 404,592 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">97.8%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,540 / 1,575 functions · 337,904 / 404,592 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
 <rect x="12" y="80" width="854.37" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="835.35" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="836.98" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,537</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,540</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 35</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 32</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
 <text x="323" y="107" font-size="12" fill="#8b949e">Open: 3</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
@@ -26,8 +26,8 @@
 <text x="18.0" y="158.0" font-size="13" fill="#e6edf3" pointer-events="none">main_text_36650</text>
 </g>
 <g><title>main
-83.3 KB code, 96.1% matched
-420 of 437 functions matched, 16 attempted, 6 set aside</title><rect x="267.5" y="143.0" width="170.8" height="456.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
+83.3 KB code, 96.6% matched
+422 of 437 functions matched, 14 attempted, 6 set aside</title><rect x="267.5" y="143.0" width="170.8" height="456.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
 <text x="270.5" y="158.0" font-size="13" fill="#e6edf3" pointer-events="none">main</text>
 </g>
 <g><title>raw_slot_05_02_08CD0C_1
@@ -55,8 +55,8 @@
 0 of 1 functions matched, 1 attempted</title><rect x="725.6" y="143.0" width="38.5" height="48.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>raw_slot_04_03
-1.7 KB code, 0.0% matched
-0 of 2 functions matched, 2 attempted</title><rect x="764.1" y="143.0" width="33.8" height="48.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1.7 KB code, 50.0% matched
+1 of 2 functions matched, 1 attempted</title><rect x="764.1" y="143.0" width="33.8" height="48.3" fill="#238636" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>raw_slot_05_04_08EEF0_1
 1.7 KB code, 0.0% matched

@@ -4,8 +4,8 @@ s32 unlinkVoiceFromGroup();
 extern u8 gAudioReady;
 extern void *gSoundHandleList;
 extern u8 gVoiceFreeHead;
-extern u8 D_8011BE1C;
-extern u8 D_8011BF14;
+extern u8 gKeptVoiceCount;
+extern u8 gTransientVoiceCount;
 extern char gVoicePool[];
 extern char gVoiceNextHandle[];
 extern char gVoiceHandle[];
@@ -91,9 +91,9 @@ no_head:
                         }
                         gVoiceLastIndex = channel;
                         if (*(u8 *)(voice + 0x4C) != 0) {
-                            D_8011BE1C -= 1;
+                            gKeptVoiceCount -= 1;
                         } else {
-                            D_8011BF14 -= 1;
+                            gTransientVoiceCount -= 1;
                         }
                     }
                     *(s32 *)(voice + 0x60) = -1;
