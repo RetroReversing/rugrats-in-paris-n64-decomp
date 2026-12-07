@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern s16 gLinkedGroundStage;
 extern s16 gLinkedOnGround;
 
-/* Sets gLinkedGroundStage to 2 when the link is off the ground and the actor's +0xA8 value is zero, otherwise 1. */ void updateLinkedGroundStage(void *actor) {
+/* Sets gLinkedGroundStage to 2 when the linked actor is on the ground (gLinkedOnGround set), else 1; the first branch test compares two uninitialised floats, so this is the compiled shape. */ /* Sets gLinkedGroundStage to 2 when the link is off the ground and the actor's +0xA8 value is zero, otherwise 1. */ void updateLinkedGroundStage(void *actor) {
     f32 zeroF0; f32 zeroF2;
     if ((zeroF0 == zeroF2) && (M2C_FIELD(actor, f32 *, 0xA8) == zeroF2)) {
         if (gLinkedOnGround == 0) gLinkedGroundStage = 1; else gLinkedGroundStage = 2;
