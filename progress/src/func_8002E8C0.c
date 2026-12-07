@@ -9,8 +9,7 @@ typedef struct { char pad0[0x10]; s32 tileHi; s32 tileLo; } TileTable;
 typedef struct { s32 w0; s32 w1; } TileSlot;
 typedef struct { char pad0[0x14]; u8 sx; u8 sy; } Scale;
 
-void func_8002E8C0(DrawObj *objIn, QuadFlat *quadIn, void **gfxPtr, Scale *scale) {
-    DrawObj *obj = objIn;
+void func_8002E8C0(DrawObj *obj, QuadFlat *quadIn, void **gfxPtr, Scale *scale) {
     QuadFlat *quad = quadIn;
     s32 color;
     u32 i;
@@ -107,10 +106,8 @@ void func_8002E8C0(DrawObj *objIn, QuadFlat *quadIn, void **gfxPtr, Scale *scale
             v = v / 255.0f;
             u = u * (f32) scale->sx;
             v = v * (f32) scale->sy;
-            u = u - 0.5f;
-            u = u * 32.0f;
-            v = v - 0.5f;
-            v = v * 32.0f;
+            u = u - 0.5f; u = u * 32.0f;
+            v = v - 0.5f; v = v * 32.0f;
         q11 = *gfxPtr; *gfxPtr = q11 + 1;
         q11->w0 = ((i * 2) & 0xFFFF) | 0x02140000;
         { s32 ui; ui = (s32) u; ui <<= 0x10; vi = (s32) v; ui |= vi & 0xFFFF; q11->w1 = ui; }
