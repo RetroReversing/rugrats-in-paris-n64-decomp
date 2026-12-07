@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606489.699477,
- "revision": 4998,
+ "saved_at": 1796606503.934238,
+ "revision": 5000,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15197,8 +15197,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "181428:2147662004": {
    "vram": 2147662004,
@@ -16127,8 +16126,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "505284:2148673268": {
    "vram": 2148673268,
@@ -24177,10 +24175,10 @@
    "matched_by": "manual-1eeeb226ad06478e",
    "readable": true
   },
-  "func_80138A90": {
+  "findEntryByKey": {
    "vram": 2148664304,
    "matched_by": "manual-7ea4538e4b7b4902",
-   "readable": false
+   "readable": true
   },
   "clearFirstType3TaskFlag": {
    "vram": 2148664416,
@@ -34728,7 +34726,7 @@
    "status": "open"
   },
   {
-   "name": "func_80138A90",
+   "name": "findEntryByKey",
    "vram": 2148664304,
    "size": 64,
    "status": "open"
@@ -48100,6 +48098,12 @@
    "kind": "func"
   },
   {
+   "name": "findEntryByKey",
+   "address": 2148664304,
+   "size": 64,
+   "kind": "func"
+  },
+  {
    "name": "func_80120460_raw_slot_03",
    "address": 2148664416,
    "size": 60,
@@ -54748,6 +54752,11 @@
   },
   {
    "address": 2148686566,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2148686568,
    "type": "s16",
    "source": "match"
   },
