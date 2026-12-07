@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateOrbitCamera(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_8000141C(M2C_UNK *, void *);           /* extern */
+M2C_UNK updateFollowCamera(M2C_UNK *, void *);           /* extern */
 M2C_UNK computeTweenVelocity(M2C_UNK *);                   /* extern */
 M2C_UNK updateMoverTarget(M2C_UNK *, void *);           /* extern */
 M2C_UNK tryPlayTransitionSfx(M2C_UNK, M2C_UNK);            /* extern */
@@ -103,7 +103,7 @@ loop_3:
             tryPlayTransitionSfx(6, 0x15);
         }
         if (saved_reg_s5 == 1) {
-            func_8000141C(&D_8011BD40, saved_reg_s1);
+            updateFollowCamera(&D_8011BD40, saved_reg_s1);
             computeTweenVelocity(&D_8011BD40);
             updateMoverTarget(&D_8011BD40, saved_reg_s1);
             if (M2C_FIELD(saved_reg_s3, s32 *, 0xC) <= 0) {
@@ -113,7 +113,7 @@ loop_3:
             }
         } else {
             if ((gSpriteSequenceFlags & 0x800) && (M2C_FIELD(saved_reg_s3, s32 *, 4) == 0)) {
-                func_8000141C(&D_8011BD40, saved_reg_s1);
+                updateFollowCamera(&D_8011BD40, saved_reg_s1);
                 computeTweenVelocity(&D_8011BD40);
                 updateMoverTarget(&D_8011BD40, saved_reg_s1);
             }
@@ -127,7 +127,7 @@ loop_3:
     }
     if (gSpriteSequenceFlags & 0x40) {
         if (saved_reg_s5 == 1) {
-            func_8000141C(&D_8011BD40, saved_reg_s1);
+            updateFollowCamera(&D_8011BD40, saved_reg_s1);
             computeTweenVelocity(&D_8011BD40);
             updateMoverTarget(&D_8011BD40, saved_reg_s1);
             if (var_s6 != -1) {

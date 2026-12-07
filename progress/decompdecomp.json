@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796603609.084882,
- "revision": 4902,
+ "saved_at": 1796603773.7442508,
+ "revision": 4904,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15409,7 +15409,7 @@
   },
   "39116:2147519692": {
    "vram": 2147519692,
-   "function": "func_80008CCC",
+   "function": "spawnPickupPopup",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -17235,10 +17235,10 @@
    "matched_by": "manual-c9dc30e94e7a427a",
    "readable": true
   },
-  "func_8000141C": {
+  "updateFollowCamera": {
    "vram": 2147488796,
    "matched_by": "manual-cd214ec96dab4c42",
-   "readable": false
+   "readable": true
   },
   "computeTweenVelocity": {
    "vram": 2147489920,
@@ -17600,7 +17600,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80008CCC": {
+  "spawnPickupPopup": {
    "vram": 2147519692,
    "matched_by": "manual-03d5f442738a43f8",
    "readable": false
@@ -25023,7 +25023,7 @@
   "rebuildCounterSprite": "local_source_1129576398972",
   "delaySpriteLayer": "local_source_1129576398973",
   "resetWorkBuffers": "local_source_1129576398974",
-  "func_80008CCC": "local_source_1129576398975",
+  "spawnPickupPopup": "local_source_1129576398975",
   "spawnTitleMeter": "local_source_1129576398976",
   "stepTitleMeters": "local_source_1129576398981",
   "runTitleScreen": "local_source_1129576398982",
@@ -26002,7 +26002,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000141C",
+   "name": "updateFollowCamera",
    "vram": 2147488796,
    "size": 1124,
    "status": "open"
@@ -26440,7 +26440,7 @@
    "status": "open"
   },
   {
-   "name": "func_80008CCC",
+   "name": "spawnPickupPopup",
    "vram": 2147519692,
    "size": 1072,
    "status": "open"
@@ -36042,6 +36042,12 @@
    "kind": "func"
   },
   {
+   "name": "updateFollowCamera",
+   "address": 2147488796,
+   "size": 1124,
+   "kind": "func"
+  },
+  {
    "name": "computeTweenVelocity",
    "address": 2147489920,
    "size": 232,
@@ -36453,6 +36459,12 @@
    "name": "resetWorkBuffers",
    "address": 2147519616,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "spawnPickupPopup",
+   "address": 2147519692,
+   "size": 1072,
    "kind": "func"
   },
   {
@@ -44400,6 +44412,12 @@
    "kind": "data"
   },
   {
+   "name": "gPopupSuffix",
+   "address": 2147846188,
+   "size": 28,
+   "kind": "data"
+  },
+  {
    "name": "gSparkColors",
    "address": 2147853072,
    "size": 36,
@@ -45009,6 +45027,12 @@
    "name": "gDegToRad",
    "address": 2147892136,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gPopupTemplate",
+   "address": 2147892288,
+   "size": 20,
    "kind": "data"
   },
   {
@@ -46164,6 +46188,18 @@
    "kind": "bss"
   },
   {
+   "name": "gPopupSpriteId",
+   "address": 2148256640,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupDelayId",
+   "address": 2148256642,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "gVoiceChannelClips",
    "address": 2148256644,
    "size": 132,
@@ -46263,6 +46299,30 @@
    "name": "audioHeapPool",
    "address": 2148264776,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupCountDefault",
+   "address": 2148264784,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupCountGreen",
+   "address": 2148264788,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupCountSpecial",
+   "address": 2148264792,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupCountTeal",
+   "address": 2148264796,
+   "size": 20,
    "kind": "bss"
   },
   {
@@ -46962,6 +47022,12 @@
    "kind": "bss"
   },
   {
+   "name": "gPickupScore",
+   "address": 2148628520,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gFrameMsgQueue",
    "address": 2148628528,
    "size": 24,
@@ -47541,6 +47607,18 @@
    "name": "gTextureBufferSize",
    "address": 2148661736,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupRectsBefore",
+   "address": 2148662156,
+   "size": 20,
+   "kind": "bss"
+  },
+  {
+   "name": "gPopupRects",
+   "address": 2148662176,
+   "size": 200,
    "kind": "bss"
   },
   {

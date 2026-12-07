@@ -1,6 +1,6 @@
 typedef struct { s32 id; f32 x; f32 y; f32 w; f32 h; } Rec;
 typedef struct { s32 a, b, c, d, e; } Pop;
-extern Pop D_80063C40;
+extern Pop gPopupTemplate;
 s32 spawnSpriteGroup();
 s32 rebuildCounterSprite();
 s8 *writeDecimalInt();
@@ -11,24 +11,24 @@ s32 hasSpriteWithId();
 s32 transformPointByMtx();
 f32 getFrustumNear();
 s32 strcpy();
-extern s32 D_8005882C;
+extern s32 gPopupSuffix;
 extern s32 gViewMatrix;
-extern s32 D_800BCB80;
-extern u16 D_800BCB82;
-extern s32 D_800BEB50;
-extern s32 D_800BEB54;
-extern s32 D_800BEB58;
-extern s32 D_800BEB5C;
-extern s32 D_80117828;
-extern Rec D_8011FB8C[];
-extern Rec D_8011FBA0[];
+extern s32 gPopupSpriteId;
+extern u16 gPopupDelayId;
+extern s32 gPopupCountDefault;
+extern s32 gPopupCountGreen;
+extern s32 gPopupCountSpecial;
+extern s32 gPopupCountTeal;
+extern s32 gPickupScore;
+extern Rec gPopupRectsBefore[];
+extern Rec gPopupRects[];
 extern s32 delaySpriteLayer;
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 extern s32 setSpriteTintSpecial;
 extern s32 setSpriteTintTeal;
 
-void func_80008CCC(s32 arg0, u32 arg1) {
+void spawnPickupPopup(s32 arg0, u32 arg1) {
     Pop sp10;
     f32 sp28[3];
     s32 sp38;
@@ -41,9 +41,9 @@ void func_80008CCC(s32 arg0, u32 arg1) {
     f32 *q, t2, t1, t0, ry;
 
     s32 sz;
-    sp10 = D_80063C40;
+    sp10 = gPopupTemplate;
     sz = 0x12;
-    D_80117828 += arg1;
+    gPickupScore += arg1;
     rebuildCounterSprite();
     transformPointByMtx(gViewMatrix, arg0, sp28);
     sw = getFrustumNear() / sp28[2];
@@ -52,7 +52,7 @@ void func_80008CCC(s32 arg0, u32 arg1) {
     s = writeDecimalInt(sp10.a, arg1, 1);
     *s = 0x20;
     s++;
-    strcpy(s, D_8005882C);
+    strcpy(s, gPopupSuffix);
     x = x + 160.0f;
     y = 120.0f - y;
     sw = func_8000DBC8(s, sz);
@@ -66,13 +66,13 @@ void func_80008CCC(s32 arg0, u32 arg1) {
     sp10.c = (s32)x;
     sp10.d = (s32)y;
     sp10.b = sz;
-    D_800BCB80 += 2;
-    for (rec = D_8011FBA0, i = 0; i < 10; rec++, i++) {
+    gPopupSpriteId += 2;
+    for (rec = gPopupRects, i = 0; i < 10; rec++, i++) {
         if ((hasSpriteWithId((u16)rec->id) & 0xFF) && !((x - sw / 2.0f) > (rec->x + rec->w / 2.0f)) && !((x + sw / 2.0f) < (rec->x - rec->w / 2.0f))) {
             if (!((rec->y + sh) < y)) {
                 if (!((y + sh) < rec->y)) {
                     y = (rec->y - sh) - 1.0f;
-                    rec = D_8011FB8C;
+                    rec = gPopupRectsBefore;
                     i = -1;
                     sp10.d = (s32)y;
                 }
@@ -81,33 +81,33 @@ void func_80008CCC(s32 arg0, u32 arg1) {
     }
     switch (arg1) {
     case 0x19:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintTeal);
-        p = &D_800BEB5C;
+        spawnSpriteGroup(&sp10, gPopupSpriteId, &setSpriteTintTeal);
+        p = &gPopupCountTeal;
         break;
     case 0x32:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintSpecial);
-        p = &D_800BEB58;
+        spawnSpriteGroup(&sp10, gPopupSpriteId, &setSpriteTintSpecial);
+        p = &gPopupCountSpecial;
         break;
     case 0x4b:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintGreen);
-        p = &D_800BEB54;
+        spawnSpriteGroup(&sp10, gPopupSpriteId, &setSpriteTintGreen);
+        p = &gPopupCountGreen;
         break;
     default:
-        spawnSpriteGroup(&sp10, D_800BCB80, &setSpriteTintDefault);
-        p = &D_800BEB50;
+        spawnSpriteGroup(&sp10, gPopupSpriteId, &setSpriteTintDefault);
+        p = &gPopupCountDefault;
         break;
     }
     { s32 v; v = *p + 1; do { } while (0); *p = v; }
-    applyToObjectsById(D_800BCB82, &delaySpriteLayer);
-    applyToObjectsById((D_800BCB80 + 1) & 0xFFFF, &delaySpriteLayer);
-    rec = D_8011FBA0;
+    applyToObjectsById(gPopupDelayId, &delaySpriteLayer);
+    applyToObjectsById((gPopupSpriteId + 1) & 0xFFFF, &delaySpriteLayer);
+    rec = gPopupRects;
     for (i = 0; i < 10; rec++, i++) {
         if (!(hasSpriteWithId((u16)rec->id) & 0xFF)) {
             rec->w = sw;
             rec->h = sh;
             rec->x = x;
             rec->y = y;
-            rec->id = D_800BCB80;
+            rec->id = gPopupSpriteId;
             return;
         }
     }

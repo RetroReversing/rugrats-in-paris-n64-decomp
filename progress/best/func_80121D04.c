@@ -23,7 +23,7 @@ extern int D_800C0140[];
 extern Obj *D_800A_16D8[];
 Obj *allocZeroedChunk();
 void updateOrbitCamera(void *, Obj *, int, int, float, int, float, float, float);
-void func_8000141C(void *, Obj *);
+void updateFollowCamera(void *, Obj *);
 void computeTweenVelocity(void *);
 void updateMoverTarget(void *, Obj *);
 void tryPlayTransitionSfx(int, int);
@@ -136,14 +136,14 @@ void func_80121D04(void) {
                 tryPlayTransitionSfx(6, 0x15);
             }
             if (kind == 1) {
-                func_8000141C(D_8011BD40, o);
+                updateFollowCamera(D_8011BD40, o);
                 computeTweenVelocity(D_8011BD40);
                 updateMoverTarget(D_8011BD40, o);
                 if (c->mC <= 0) func_80123130(o, D_800C0140, 1);
                 else c->mC -= D_800BF248;
             } else {
                 if ((D_8011F7DC & 0x800) && c->m4 == 0) {
-                    func_8000141C(D_8011BD40, o);
+                    updateFollowCamera(D_8011BD40, o);
                     computeTweenVelocity(D_8011BD40);
                     updateMoverTarget(D_8011BD40, o);
                 }
@@ -155,7 +155,7 @@ void func_80121D04(void) {
         }
         if (D_8011F7DC & 0x40) {
             if (kind == 1) {
-                func_8000141C(D_8011BD40, o);
+                updateFollowCamera(D_8011BD40, o);
                 computeTweenVelocity(D_8011BD40);
                 updateMoverTarget(D_8011BD40, o);
                 if (voice != -1) {

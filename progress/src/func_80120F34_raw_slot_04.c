@@ -21,7 +21,7 @@ extern s32 gSparkFrameList, D_8008582C, D_80120AB0;
 extern void *gPlayerActor[];
 extern s32 gDebrisOwner;
 extern s8 *gCurrentTask;
-extern s32 D_80117828;
+extern s32 gPickupScore;
 extern u8 releaseLinkedEffect[];
 extern u16 gSelectedSfxSlot;
 extern s32 spawnDebrisAtFixedPos[];
@@ -71,8 +71,8 @@ void func_80120F34_raw_slot_04(void) {
         if (hit) {
             v1.x = hit->x; v1.y = hit->y; v1.z = hit->z;
             playSfxFromBank(gSelectedSfxSlot, 10);
-            D_80117828++;
-            setCounterDisplay(D_80117828 & 0xFFFF, 0xA300, 90.0f, 188.0f);
+            gPickupScore++;
+            setCounterDisplay(gPickupScore & 0xFFFF, 0xA300, 90.0f, 188.0f);
             if (p->fx) { freeEffectObject(p->fx); p->fx = 0; }
             func_801207FC_raw_slot_04(0x20, &o->x, p);
             break;

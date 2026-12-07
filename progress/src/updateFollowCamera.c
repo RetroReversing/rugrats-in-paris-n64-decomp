@@ -80,7 +80,9 @@ extern s32 gTransitionSpeed;
 extern struct { u32 v; } gSectorCount;
 extern struct { Group *v; } gSectors;
 
-void func_8000141C(Cam *cam, Player *player_in) {
+// Places the follow camera behind the player, then moves its eye to the nearest level geometry
+// hit on the segment from the eye to the look-at point.
+void updateFollowCamera(Cam *cam, Player *followTarget) {
   Player * player;
     Query query;
     Vec3 at;
@@ -93,18 +95,18 @@ void func_8000141C(Cam *cam, Player *player_in) {
     f32 bestDist = 255744.0f;
     f32 dist;
     f32 angle;
-    f32 s;
-    f32 c;
-    f32 y;
-    f32 d;
-    f32 ad;
-    f32 h;
-    f32 ah;
+    f32 sinAngle;
+    f32 cosAngle;
+    f32 minEyeY;
+    f32 camDist;
+    f32 camHeight;
+    f32 camAtDist;
+    f32 camAtHeight;
     Group *sector;
     u32 i;
     u32 j;
     u8 found = 0;
-  player = player_in;
+  player = followTarget;
 
     switch (gTransitionSpeed) {
         case 3:
@@ -120,18 +122,18 @@ void func_8000141C(Cam *cam, Player *player_in) {
     }
 
     angle = player->yaw + cam->yaw;
-    s = sinRad(angle);
-    c = cosRad(angle);
-    d = cam->dist;
-    h = cam->height;
-    ad = cam->atDist;
-    ah = cam->atHeight;
-    eye.z = d * s + player->pos.z;
-    eye.y = player->pos.y + h;
-    eye.x = d * c + player->pos.x;
-    at.x = ad * cosRad(player->yaw) + player->pos.x;
-    at.y = player->pos.y + ah;
-    at.z = ad * sinRad(player->yaw) + player->pos.z;
+    sinAngle = sinRad(angle);
+    cosAngle = cosRad(angle);
+    camDist = cam->dist;
+    camHeight = cam->height;
+    camAtDist = cam->atDist;
+    camAtHeight = cam->atHeight;
+    eye.z = camDist * sinAngle + player->pos.z;
+    eye.y = player->pos.y + camHeight;
+    eye.x = camDist * cosAngle + player->pos.x;
+    at.x = camAtDist * cosRad(player->yaw) + player->pos.x;
+    at.y = player->pos.y + camAtHeight;
+    at.z = camAtDist * sinRad(player->yaw) + player->pos.z;
 
     seg[0].x = eye.x;
     seg[0].y = eye.y;
@@ -192,9 +194,9 @@ void func_8000141C(Cam *cam, Player *player_in) {
         eye.x = best.x;
         eye.z = best.z;
         if (bestDist < 371.2f) {
-            y = player->pos.y + 294.4f;
-            if (eye.y < y) {
-                eye.y = y;
+            minEyeY = player->pos.y + 294.4f;
+            if (eye.y < minEyeY) {
+                eye.y = minEyeY;
                 at.y = player->pos.y + 294.4f;
             }
         }

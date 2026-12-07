@@ -176,7 +176,7 @@
 <g><title>updateOrbitCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000141C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFollowCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>computeTweenVelocity: {&#x27;matched&#x27;: 1}</title>
@@ -395,7 +395,7 @@
 <g><title>resetWorkBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008CCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnPickupPopup: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnTitleMeter: {&#x27;matched&#x27;: 1}</title>
