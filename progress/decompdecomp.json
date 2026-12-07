@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606503.934238,
- "revision": 5000,
+ "saved_at": 1796606523.113819,
+ "revision": 5001,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15353,7 +15353,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "173056:2147653632": {
    "vram": 2147653632,
@@ -21238,7 +21239,7 @@
   "isPakPlugged": {
    "vram": 2147649916,
    "matched_by": "manual-d0489accec6e449d",
-   "readable": false
+   "readable": true
   },
   "findMemCardFile": {
    "vram": 2147649976,
