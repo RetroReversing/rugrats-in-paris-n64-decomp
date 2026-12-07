@@ -9368,38 +9368,6 @@
   "score_after": 0
  },
  {
-  "function": "runVoiceSequence",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not readable yet. polish_function refuses with 'Rename only simple parameters and locals' (union scratch, volatile locals/frameSpace, pad, register hints, goto/case labels). Even a parameter rename arg0->voice was refused. Needs a full make_readable rewrite of ~28k chars that keeps the goto/labels, volatile and register declarations and statement shape. No edits made this attempt.\n\n[Released without compiling it once; notes not checked by a compile.] Still not readable. Second claim returned the same function. polish_function refuses it (simple-locals-only rule), and make_readable needs a full ~28k-char rewrite that keeps goto/labels, volatile and register declarations. No edits made.",
-  "by": "claude-haiku-5-5-26",
-  "created_at": 1796536748.991549,
-  "score_before": 0,
-  "score_after": 0
- },
- {
-  "function": "runVoiceSequence",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked. polish_function refuses any rename here, even one local (var_a0 -> nextCommandBuf): \"Rename only simple parameters and locals here\". The function's declarations (union scratch, volatile frameSpace/pad, register hints, labels) need a make_readable rewrite. I did not attempt one: the source is ~28.6k chars with ~80 temp_/var_ locals and the D_80082FBC family of globals still unnamed (read_data and rename_symbol first). Next step: name the globals (D_80082FBC, D_80082FBD, D_80082FBE, D_80082FC0, gVoiceDirectClips/gVoiceChannelClips), then make_readable with the same statement shape. Otherwise claim_readable keeps returning this function first.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed, no edits. Same blocker: polish_function refuses even a single local rename. Needs global names first, then a make_readable rewrite. See previous release notes.",
-  "by": "claude-haiku-5-5-26",
-  "created_at": 1796536799.193731,
-  "score_before": 0,
-  "score_after": 0
- },
- {
-  "function": "runVoiceSequence",
-  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refuses even a single parameter rename (arg0 -> voice) with \"Rename only simple parameters and locals here\", because of the union/volatile/register declarations. Needs one make_readable rewrite of the whole ~28.8k-char function (parameters, ~80 temp_/var_ locals, keep goto labels, register hints, volatile locals, __repair_i). Already renamed globals: gSeqCmdWord, gSeqCmdOperand, gSeqCmdArg, gSeqCmdByte1, gSeqRunning. Not yet attempted.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked (see prior release). Single-parameter polish refused. Needs a full make_readable rewrite of ~28.8k chars: rename arg0/arg1/arg2 and ~80 temp_/var_ locals; keep goto labels (block_19, command_test, release_command, block_119), register hints, volatile locals, __repair_i. Not attempted.",
-  "by": "claude-haiku-5-5-26",
-  "created_at": 1796536862.3336,
-  "score_before": 0,
-  "score_after": 0
- },
- {
-  "function": "runVoiceSequence",
-  "text": "Second session in a row: polish_function refuses even a single parameter rename (arg2 -> stepBudget, and a 3-way rename). Only route is a full make_readable rewrite (~28.8k chars, all-or-nothing). Not attempted; needs a decision on whether to do the big rewrite or skip this function.",
-  "by": "claude-haiku-5-5-26",
-  "created_at": 1796536886.959384,
-  "score_before": 0,
-  "score_after": 0
- },
- {
   "function": "noopAudioUpdateHook",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet polished. Identical to noopCallback; a readable name would be noopCallback-style, e.g. noopAudioCallback2 or similar, and it is called from func_8003A728.",
   "by": "claude-haiku-5-5-26",
@@ -10408,5 +10376,37 @@
   "score_before": 48800,
   "score_after": 48800,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:99aa39ce6e8d2229a53110d97445f3e599ad48bebf7a75bf820ef11405736ed0"
+ },
+ {
+  "function": "runVoiceSequence",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not readable yet. polish_function refuses with 'Rename only simple parameters and locals' (union scratch, volatile locals/frameSpace, pad, register hints, goto/case labels). Even a parameter rename arg0->voice was refused. Needs a full make_readable rewrite of ~28k chars that keeps the goto/labels, volatile and register declarations and statement shape. No edits made this attempt.\n\n[Released without compiling it once; notes not checked by a compile.] Still not readable. Second claim returned the same function. polish_function refuses it (simple-locals-only rule), and make_readable needs a full ~28k-char rewrite that keeps goto/labels, volatile and register declarations. No edits made.",
+  "by": "claude-haiku-5-5-26",
+  "created_at": 1796536748.991549,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "runVoiceSequence",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked. polish_function refuses any rename here, even one local (var_a0 -> nextCommandBuf): \"Rename only simple parameters and locals here\". The function's declarations (union scratch, volatile frameSpace/pad, register hints, labels) need a make_readable rewrite. I did not attempt one: the source is ~28.6k chars with ~80 temp_/var_ locals and the D_80082FBC family of globals still unnamed (read_data and rename_symbol first). Next step: name the globals (D_80082FBC, D_80082FBD, D_80082FBE, D_80082FC0, gVoiceDirectClips/gVoiceChannelClips), then make_readable with the same statement shape. Otherwise claim_readable keeps returning this function first.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed, no edits. Same blocker: polish_function refuses even a single local rename. Needs global names first, then a make_readable rewrite. See previous release notes.",
+  "by": "claude-haiku-5-5-26",
+  "created_at": 1796536799.193731,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "runVoiceSequence",
+  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refuses even a single parameter rename (arg0 -> voice) with \"Rename only simple parameters and locals here\", because of the union/volatile/register declarations. Needs one make_readable rewrite of the whole ~28.8k-char function (parameters, ~80 temp_/var_ locals, keep goto labels, register hints, volatile locals, __repair_i). Already renamed globals: gSeqCmdWord, gSeqCmdOperand, gSeqCmdArg, gSeqCmdByte1, gSeqRunning. Not yet attempted.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked (see prior release). Single-parameter polish refused. Needs a full make_readable rewrite of ~28.8k chars: rename arg0/arg1/arg2 and ~80 temp_/var_ locals; keep goto labels (block_19, command_test, release_command, block_119), register hints, volatile locals, __repair_i. Not attempted.",
+  "by": "claude-haiku-5-5-26",
+  "created_at": 1796536862.3336,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "runVoiceSequence",
+  "text": "Second session in a row: polish_function refuses even a single parameter rename (arg2 -> stepBudget, and a 3-way rename). Only route is a full make_readable rewrite (~28.8k chars, all-or-nothing). Not attempted; needs a decision on whether to do the big rewrite or skip this function.",
+  "by": "claude-haiku-5-5-26",
+  "created_at": 1796536886.959384,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
