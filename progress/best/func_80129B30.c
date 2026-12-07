@@ -37,7 +37,7 @@ extern M2C_UNK D_8005AA60;
 extern M2C_UNK D_8005AA78;
 extern M2C_UNK isActorTargetValid;
 extern void *gCurrentTask;
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern u16 gSelectedSfxSlot;
 extern M2C_UNK predictActorXZ;
 
@@ -86,7 +86,7 @@ void func_80129B30(void) {
     initTrackTiming((void *) temp_s1, 0x45A00000, 0, 0x1E, 0, 5);
     do {
 loop_1:
-        getJointMatrix(gLinkedPair, &sp18, *(s32 *)((gSelectedSfxSlot * 4) + &D_8005AA60), (gSelectedSfxSlot * 0xC) + &D_8005AA78);
+        getJointMatrix(gLinkedActors, &sp18, *(s32 *)((gSelectedSfxSlot * 4) + &D_8005AA60), (gSelectedSfxSlot * 0xC) + &D_8005AA78);
         M2C_FIELD(temp_s1, f32 *, 0x68) = sp48[0];
         M2C_FIELD(temp_s1, f32 *, 0x6C) = sp48[1];
         M2C_FIELD(temp_s1, f32 *, 0x70) = sp48[2];
@@ -94,7 +94,7 @@ loop_1:
         M2C_FIELD(temp_v0, f32 *, 0xA8) = (f32) M2C_FIELD(temp_s1, f32 *, 0x6C);
         M2C_FIELD(temp_v0, f32 *, 0xAC) = (f32) M2C_FIELD(temp_s1, f32 *, 0x70);
         waitFrames(1);
-        temp_s0 = M2C_FIELD(M2C_FIELD(gLinkedPair, M2C_UNK **, 4), M2C_UNK **, 0x10);
+        temp_s0 = M2C_FIELD(M2C_FIELD(gLinkedActors, M2C_UNK **, 4), M2C_UNK **, 0x10);
         if (M2C_FIELD(temp_s0, s32 *, 0xC) != getTableItem(M2C_FIELD(&isActorTargetValid, M2C_UNK **, 0xCC), 0x120003U)) {
             goto loop_1;
         }

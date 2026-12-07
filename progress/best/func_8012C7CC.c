@@ -63,7 +63,7 @@ extern s32 *D_80125AF8;
 extern s16 D_80125AFC;
 extern M2C_UNK freeEffectDebris;
 extern void *gCurrentTask;
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 
 void func_8012C7CC(void) {
     s32 sp4C;
@@ -208,7 +208,7 @@ void func_8012C7CC(void) {
             M2C_FIELD(&sp20, s16 *, 0x24) = (s16) ((u16) M2C_FIELD(&sp20, s16 *, 0x24) ^ 1);
         }
         var_fs0 = 153.6f;
-        temp_s2 = gLinkedPair;
+        temp_s2 = gLinkedActors;
         if ((D_80125AE8 == 1) && (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s2, M2C_UNK **, 4), M2C_UNK **, 0x10), s16 *, 6) >= 3)) {
             var_fs0 = 179.2f;
         }

@@ -20,7 +20,7 @@ void addPlayerCounter(s32, s32); /* matched callee */
 s32 boxesOverlap(void *, void *, f32, f32, f32); /* matched callee */
 void spawnSparkBurst(u16, f32 *); /* matched callee */
 s32 playSfx(s32); /* matched callee */
-extern M2C_UNK gLinkedPair;
+extern M2C_UNK gLinkedActors;
 
 /* Per-frame update for a spark drop: collects it when it touches the player, otherwise bounces it on the floor, then shrinks and frees it when its timer runs out. */ void updateSparkDrop(void *effect) {
     f32 sparkPos[3];
@@ -31,7 +31,7 @@ extern M2C_UNK gLinkedPair;
     void *scaleObj;
 
     timerObj = M2C_FIELD(effect, M2C_UNK **, 0x94);
-    if (boxesOverlap(M2C_FIELD(&gLinkedPair, M2C_UNK **, 4), effect + 0xA4, 89.6f, 25.6f, 25.6f) & 0xFF) {
+    if (boxesOverlap(M2C_FIELD(&gLinkedActors, M2C_UNK **, 4), effect + 0xA4, 89.6f, 25.6f, 25.6f) & 0xFF) {
         playSfx(0x1B);
         addPlayerCounter(1, 0);
         sparkPos[0] = M2C_FIELD(effect, f32 *, 0xA4);

@@ -22,7 +22,7 @@ void applyEntityTracks(void *); /* matched callee */
 void integrateObjMotion(void *); /* matched callee */
 void scaleObjectAxes(void *); /* matched callee */
 void copyOrBuildMtx(s32, void *, void *); /* matched callee */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 extern s16 gLinkedOnGround;
 
 /* Per-frame physics step for an object: applies gravity unless flagged, runs its motion tracks, integrates motion, scales its rate factors, clamps position to the level bounds and floor, and records whether the linked object is on the ground. */ void updateObjPhysics(void *obj, s32 physicsFlags) {
@@ -36,7 +36,7 @@ extern s16 gLinkedOnGround;
     if (M2C_FIELD(obj, f32 *, 0x6C) <= 3.84f) {
         M2C_FIELD(obj, f32 *, 0x6C) = 3.84f;
     }
-    if (obj == gLinkedPair) {
+    if (obj == gLinkedActors) {
         if (M2C_FIELD(obj, f32 *, 0x6C) <= 3.84f) {
             gLinkedOnGround = 1;
         } else {

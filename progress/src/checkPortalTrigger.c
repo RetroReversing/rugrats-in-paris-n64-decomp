@@ -21,7 +21,7 @@ void offsetPointFromOrigin(void *, void *, void *); /* matched callee */
 s32 func_8012270C();                                   /* extern */
 M2C_UNK setActorAnimation(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 extern M2C_UNK quadHitsEntity;
 
 /* Checks whether actor's position lies inside the trigger box of the linked portal pair. On entry it starts the portal sequence, plays two sound effects and sets the flag at gameState+8. Returns 1 on entry. */ s32 checkPortalTrigger(s32 actor) {
@@ -31,7 +31,7 @@ extern M2C_UNK quadHitsEntity;
     trigger = *(s32 *)((M2C_FIELD(M2C_FIELD(&quadHitsEntity, M2C_UNK **, 0x34), s32 *, 0x6C) * 4) + M2C_FIELD(&quadHitsEntity, s32 *, 0x24));
     offsetPointFromOrigin(actor + 0x68, trigger + 0x14, localPos);
     if (pointInBox(localPos, M2C_FIELD(trigger, s32 *, 4) + 0x14) & 0xFF) {
-    setActorAnimation(gLinkedPair, 0xC00, 1);
+    setActorAnimation(gLinkedActors, 0xC00, 1);
     playSfx(0xAF);
     playSfx(0xB2);
     M2C_FIELD(&quadHitsEntity, s8 *, 8) = 1;

@@ -59,7 +59,7 @@ extern void *gEffectTrackTable;
 extern M2C_UNK bounceActorOnHit;
 extern void *gCurrentTask;
 extern M2C_UNK gDebrisOwner;
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern M2C_UNK spawnDebrisAtFixedPos;
 
 void func_80121DBC_raw_slot_00(void) {
@@ -175,12 +175,12 @@ void func_80121DBC_raw_slot_00(void) {
     M2C_FIELD(temp_v0_3, s16 *, 0x34) = 0;
     temp_v1 = var_s3 & 0xFFFF;
     if (sp9C != 0) {
-        temp_fs0 = cosRad(M2C_FIELD(gLinkedPair, f32 *, 0x78));
-        temp_fv0_2 = sinRad(M2C_FIELD(gLinkedPair, f32 *, 0x78));
-        M2C_FIELD(temp_v0_3, f32 *, 0x68) = (f32) (M2C_FIELD(gLinkedPair, f32 *, 0x68) + (temp_fs0 * 256.0f));
-        M2C_FIELD(temp_v0_3, f32 *, 0x6C) = (f32) (M2C_FIELD(gLinkedPair, f32 *, 0x6C) + 102.399994f);
-        M2C_FIELD(temp_v0_3, f32 *, 0x70) = (f32) (M2C_FIELD(gLinkedPair, f32 *, 0x70) + (temp_fv0_2 * 256.0f));
-        M2C_FIELD(temp_v0_3, f32 *, 0x78) = (f32) M2C_FIELD(gLinkedPair, f32 *, 0x78);
+        temp_fs0 = cosRad(M2C_FIELD(gLinkedActors, f32 *, 0x78));
+        temp_fv0_2 = sinRad(M2C_FIELD(gLinkedActors, f32 *, 0x78));
+        M2C_FIELD(temp_v0_3, f32 *, 0x68) = (f32) (M2C_FIELD(gLinkedActors, f32 *, 0x68) + (temp_fs0 * 256.0f));
+        M2C_FIELD(temp_v0_3, f32 *, 0x6C) = (f32) (M2C_FIELD(gLinkedActors, f32 *, 0x6C) + 102.399994f);
+        M2C_FIELD(temp_v0_3, f32 *, 0x70) = (f32) (M2C_FIELD(gLinkedActors, f32 *, 0x70) + (temp_fv0_2 * 256.0f));
+        M2C_FIELD(temp_v0_3, f32 *, 0x78) = (f32) M2C_FIELD(gLinkedActors, f32 *, 0x78);
     } else {
         temp_v0_6 = temp_v1 * 0xC;
         M2C_FIELD(temp_v0_3, f32 *, 0x68) = *(f32 *)((M2C_UNK *)((s8 *)&gWaypointPositions + temp_v0_6));
@@ -354,7 +354,7 @@ block_57:
                     playSfx(0x42);
                     var_s6 = 0x14;
                     sp8E += 1;
-                    addOwnerSlotEntry((void *) temp_v0_3, *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0x30 + temp_s0_2)) * 6.0f, M2C_FIELD(gLinkedPair, f32 *, 0x78), 0);
+                    addOwnerSlotEntry((void *) temp_v0_3, *((M2C_UNK *)((s8 *)&spawnDebrisAtFixedPos + 0x30 + temp_s0_2)) * 6.0f, M2C_FIELD(gLinkedActors, f32 *, 0x78), 0);
                     goto block_75;
                 }
                 if (D_80123BE8 == temp_v0_3) {
@@ -376,7 +376,7 @@ block_57:
                     M2C_FIELD(temp_v0, f32 *, 0xE8) = (f32) M2C_FIELD(temp_v0_3, f32 *, 0x78);
                     copyOrBuildMtx(0, temp_v0_3 + 0x68, M2C_FIELD(temp_v0_3, M2C_UNK **, 4) + 0x14);
                     waitFrames(1);
-                } while (M2C_FIELD(M2C_FIELD(M2C_FIELD(gLinkedPair, M2C_UNK **, 4), M2C_UNK **, 0x10), s16 *, 6) < 8);
+                } while (M2C_FIELD(M2C_FIELD(M2C_FIELD(gLinkedActors, M2C_UNK **, 4), M2C_UNK **, 0x10), s16 *, 6) < 8);
                 var_a0 = 0x44;
                 if (D_80123BCD != 0) {
                     var_a0 = 0x4B;

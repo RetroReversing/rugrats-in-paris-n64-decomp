@@ -10,14 +10,14 @@ void *allocChunkData(s32);
 f32 sinRad(f32);
 f32 cosRad(f32);
 
-extern void *gLinkedPair[2];
+extern void *gLinkedActors[2];
 extern s32 D_80120A90;
 extern s32 D_80120AD8;
 extern s32 D_801259CC;
 extern Vec3f gEffectOffset;
 extern f64 D_80127C38;
 
-/* Spawns a paired effect object for racer, placed at the racer's offset point with a velocity from its heading, and links it to the other racer in gLinkedPair. */ void spawnRacerPairEffect(u8 *racer) {
+/* Spawns a paired effect object for racer, placed at the racer's offset point with a velocity from its heading, and links it to the other racer in gLinkedActors. */ void spawnRacerPairEffect(u8 *racer) {
     f32 sp18[4][4];
     Vec3f sp58;
     f32 s, c;
@@ -66,10 +66,10 @@ extern f64 D_80127C38;
         *(void **)(effect + 0x94) = data;
         *(s16 *)((u8 *)data + 8) = 0;
         data[0] = effectChild;
-        if (racer == gLinkedPair[0]) {
-            data[1] = gLinkedPair[1];
+        if (racer == gLinkedActors[0]) {
+            data[1] = gLinkedActors[1];
         } else {
-            data[1] = gLinkedPair[0];
+            data[1] = gLinkedActors[0];
         }
         *(void **)(effect + 0x90) = &D_80120AD8;
         *(void **)(effect + 0x98) = &D_80120A90;

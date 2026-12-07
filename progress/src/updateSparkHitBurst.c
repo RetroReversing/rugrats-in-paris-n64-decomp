@@ -19,7 +19,7 @@ M2C_UNK addPlayerCounter(M2C_UNK, M2C_UNK);            /* extern */
 s32 boxesOverlap(void *, void *, f32, f32, f32); /* extern */
 M2C_UNK spawnSparkBurst(M2C_UNK, f32 *);              /* extern */
 M2C_UNK freeEffectObject(void *);                      /* extern */
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 
 /* Bounces the spark off the horizontal limits of its owner's range, and when it overlaps the linked target spawns a burst at the target and frees the spark. */
 void updateSparkHitBurst(void *spark) {
@@ -33,7 +33,7 @@ void updateSparkHitBurst(void *spark) {
     if (((ownerBaseX + 51.2f) < sparkX) || (sparkX < (ownerBaseX - 51.2f))) {
         M2C_FIELD(spark, f32 *, 0xF8) = (f32) -M2C_FIELD(spark, f32 *, 0xF8);
     }
-    target = gLinkedPair;
+    target = gLinkedActors;
     if ((target != NULL) && (boxesOverlap(target, spark + 0xA4, 204.8f, 76.8f, 76.8f) & 0xFF)) {
         addPlayerCounter(1, 0);
         burstPos[0] = M2C_FIELD(target, f32 *, 0x68);

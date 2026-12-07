@@ -7,7 +7,7 @@ void waitFrames(s32);
 s32 setSfxVolumeByDistance(s32, void *, f32, f32);
 extern u8 *gCurrentTask;
 extern s32 gSpriteSequenceFlags;
-extern u8 *gLinkedPair[];
+extern u8 *gLinkedActors[];
 
 /* Task loop for two linked actors: when one touches the other, the two exchange
  * a push along their contact normals, play the bump sound, and the actor turns away. */
@@ -32,7 +32,7 @@ void runLinkedBumpTask(void) {
     while (1) {
         waitFrames(1);
         for (i = 0; i < 2; i++) {
-            partner = gLinkedPair[i];
+            partner = gLinkedActors[i];
             if (partner == NULL) continue;
             if (!(findPolyEdgeHit(partner, actor, edgeHitPoint, &edgeIdx0, &edgeIdx1) & 0xFF)) continue;
             partnerOffset[0] = *(f32 *)(actor + 0x68) - *(f32 *)(partner + 0x68);

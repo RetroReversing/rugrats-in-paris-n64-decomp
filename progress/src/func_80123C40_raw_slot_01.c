@@ -24,7 +24,7 @@ f32 vec3Length();
 u16 getMenuItemWidth();
 u16 func_801208FC_raw_slot_01();
 u16 func_80120A54_raw_slot_01();
-extern char gLinkedPair[];
+extern char gLinkedActors[];
 extern s32 gSpriteSequenceFlags;
 extern f32 gWaypoints[][3];
 extern f32 D_80125860[][3];
@@ -44,9 +44,9 @@ void func_80123C40_raw_slot_01(void *arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 
 
     turn = speed = 0.0f;
     if (!(M2C_FIELD(arg0, u16 *, 0x1A) & 1)) {
-        other = M2C_FIELD(gLinkedPair, void **, 0);
+        other = M2C_FIELD(gLinkedActors, void **, 0);
         if (arg0 == other) {
-            other = M2C_FIELD(gLinkedPair, void **, 4);
+            other = M2C_FIELD(gLinkedActors, void **, 4);
         }
         if (getMenuItemWidth(other) & 0xFFFF) {
             if (!(getMenuItemWidth(arg0) & 0xFFFF)) {

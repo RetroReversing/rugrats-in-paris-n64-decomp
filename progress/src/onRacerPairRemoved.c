@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 s32 playSfx(s32); /* matched callee */
 M2C_UNK func_80120F74_raw_slot_01(s32);             /* extern */
 M2C_UNK func_80122F24_raw_slot_01();                /* extern */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 extern u16 gCounterValue;
 
 /* Plays the removal sounds and spawn effect for a racer pair; if it is the linked pair, decrements the counter and refreshes its sprite. */ s32 onRacerPairRemoved(s32 pairIndex) {
     playSfx(0x84);
     playSfx(0x85);
     func_80120F74_raw_slot_01(pairIndex);
-    if (pairIndex == gLinkedPair) {
+    if (pairIndex == gLinkedActors) {
         gCounterValue -= 1;
         func_80122F24_raw_slot_01();
     }

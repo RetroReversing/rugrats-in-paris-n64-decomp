@@ -26,7 +26,7 @@ M2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80058CAC;
 extern M2C_UNK D_80058CE0;
 extern s32 gTimeStepFrames;
-extern void *gLinkedPair[4];
+extern void *gLinkedActors[4];
 extern M2C_UNK gControllers;
 extern s32 D_8011BD40;
 extern f32 turnAngle;
@@ -43,18 +43,18 @@ extern s32 setSpriteTintGreen;
     void *racer;
     void *leader;
 
-    leader = gLinkedPair[0];
+    leader = gLinkedActors[0];
     bestPlace = -1;
     gSpriteSequenceFlags[0] |= 0x100;
     for (i = 0; i < 4; i++) {
-        racer = gLinkedPair[i];
+        racer = gLinkedActors[i];
         place = M2C_FIELD(racer, s32 *, 0x1E8);
         if (place >= bestPlace) {
             bestPlace = place;
             leader = racer;
         }
     }
-    racer = gLinkedPair[0];
+    racer = gLinkedActors[0];
     for (j = 29; j != -1; j--) {
         turnAngle -= 0.10471975f;
         M2C_FIELD(racer, f32 *, 0x78) += 0.10471975f;
@@ -63,7 +63,7 @@ extern s32 setSpriteTintGreen;
     while (D_8011BD40 & 1) {
         waitFrames(1);
     }
-    if (leader == gLinkedPair[0]) {
+    if (leader == gLinkedActors[0]) {
         racer = M2C_FIELD(leader, M2C_UNK **, 0x1EC);
         spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);
@@ -74,7 +74,7 @@ extern s32 setSpriteTintGreen;
         playSfxFromBank(M2C_FIELD(racer, s32 *, 8), 0x1C);
         func_800082C8(&gControllers, spawnPos, 6, 0);
     } else {
-        racer = M2C_FIELD(gLinkedPair[0], M2C_UNK **, 0x1EC);
+        racer = M2C_FIELD(gLinkedActors[0], M2C_UNK **, 0x1EC);
         playSfxFromBank(M2C_FIELD(racer, s32 *, 8), 0x18);
         spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);

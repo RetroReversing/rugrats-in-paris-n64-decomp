@@ -12,7 +12,7 @@ void vec3Normalize(void *, void *);
 void waitFrames(s32);
 void setSfxVolumeByDistance(s32, void *, s32, s32);
 void func_8012406C(void *, void *);
-extern Ent *gLinkedPair[4];
+extern Ent *gLinkedActors[4];
 extern s32 gSpriteSequenceFlags;
 
 void gCounterDisplay(void) {
@@ -33,7 +33,7 @@ void gCounterDisplay(void) {
     for (;;) {
         waitFrames(1);
         for (i = 0; i < 4; i++) {
-            a = gLinkedPair[i];
+            a = gLinkedActors[i];
             if (a != 0) {
                 vel[i][0] = a->mA0;
                 vel[i][1] = a->mA4;
@@ -42,10 +42,10 @@ void gCounterDisplay(void) {
             for (j = 0; j < 4; j++) flags[i][j] = 0;
         }
         for (i = 0; i < 4; i++) {
-            a = gLinkedPair[i];
+            a = gLinkedActors[i];
             if (a != 0) {
                 for (j = i + 1; j < 4; j++) {
-                    b = gLinkedPair[j];
+                    b = gLinkedActors[j];
                     if (b != 0 && (findPolyEdgeHit(a, b, buf, &e0, &e1) & 0xFF))
                         flags[i][j] = 1;
                 }
@@ -64,7 +64,7 @@ void gCounterDisplay(void) {
             }
         }
         for (i = 0; i < 4; i++) {
-            a = gLinkedPair[i];
+            a = gLinkedActors[i];
             if (a == 0) continue;
             n = 0;
             ctl = a->m1EC;
@@ -80,7 +80,7 @@ void gCounterDisplay(void) {
             inv2 = 1.0f / (f32)(n + 1);
             for (j = i; j < 4; j++) {
                 if (flags[i][j] != 0) {
-                    b = gLinkedPair[j];
+                    b = gLinkedActors[j];
                     cx += b->m68;
                     cz += b->m70;
                 }
@@ -90,7 +90,7 @@ void gCounterDisplay(void) {
             do {
                 for (j = i; j < 4; j++) {
                     if (flags[i][j] != 0) {
-                        b = gLinkedPair[j];
+                        b = gLinkedActors[j];
                         dir[2] = 0;
                         dir[0] = b->m68 - cx;
                         dir[1] = b->m70 - cz;
@@ -106,13 +106,13 @@ void gCounterDisplay(void) {
                 }
                 again = 0;
                 for (j = i + 1; j < 4; j++) {
-                    if (flags[i][j] != 0 && (findPolyEdgeHit(a, gLinkedPair[j], buf, &e0, &e1) & 0xFF))
+                    if (flags[i][j] != 0 && (findPolyEdgeHit(a, gLinkedActors[j], buf, &e0, &e1) & 0xFF))
                         again = 1;
                 }
             } while (again & 0xFF);
             for (j = i; j < 4; j++) {
                 if (flags[i][j] != 0) {
-                    b = gLinkedPair[j];
+                    b = gLinkedActors[j];
                     b->mA0 = 0;
                     b->mA4 = 0;
                     b->mA8 = 0;
@@ -131,7 +131,7 @@ void gCounterDisplay(void) {
                 if (flags[i][j] != 0) {
                     for (k = 0; k < 4; k++) {
                         if (flags[i][k] != 0 && k != j) {
-                            b = gLinkedPair[j];
+                            b = gLinkedActors[j];
                             b->mA0 += vel[k][0];
                             b->mA4 += vel[k][1];
                             b->mA8 += vel[k][2];

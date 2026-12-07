@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606274.895648,
- "revision": 4986,
+ "saved_at": 1796606294.7064729,
+ "revision": 4988,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15314,8 +15314,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "553268:2148670500": {
    "vram": 2148670500,
@@ -15332,7 +15331,7 @@
   },
   "172128:2147652704": {
    "vram": 2147652704,
-   "function": "func_80029460",
+   "function": "loadSubTableEntry",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -21296,10 +21295,10 @@
    "best_score": 22010,
    "best_by": "permuter"
   },
-  "func_80029460": {
+  "loadSubTableEntry": {
    "vram": 2147652704,
    "matched_by": "manual-338a9fcc2b9e4391",
-   "readable": false
+   "readable": true
   },
   "rebaseTableOffsets": {
    "vram": 2147652916,
@@ -24231,10 +24230,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_801108E8": {
+  "playLinkedActorAnimForState": {
    "vram": 2148665016,
    "matched_by": "manual-4b267716951541ae",
-   "readable": false
+   "readable": true
   },
   "copySpawnPosition": {
    "vram": 2148665044,
@@ -25451,7 +25450,7 @@
   "updateStickInput": "local_source_1129576399711",
   "handleDecimalResourceEntry": "local_source_1129576399712",
   "queueTextureRequestEntry": "local_source_1129576399713",
-  "func_80029460": "local_source_1129576399715",
+  "loadSubTableEntry": "local_source_1129576399715",
   "loadResourceSet": "local_source_1129576399718",
   "relocateNodeTree": "local_source_1129576399720",
   "relocateResourceBlock": "local_source_1129576399721",
@@ -30887,7 +30886,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029460",
+   "name": "loadSubTableEntry",
    "vram": 2147652704,
    "size": 212,
    "status": "open"
@@ -34793,7 +34792,7 @@
    "status": "open"
   },
   {
-   "name": "func_801108E8",
+   "name": "playLinkedActorAnimForState",
    "vram": 2148665016,
    "size": 212,
    "status": "open"
@@ -40873,6 +40872,12 @@
    "kind": "func"
   },
   {
+   "name": "loadSubTableEntry",
+   "address": 2147652704,
+   "size": 212,
+   "kind": "func"
+  },
+  {
    "name": "rebaseTableOffsets",
    "address": 2147652916,
    "size": 68,
@@ -46333,7 +46338,7 @@
    "kind": "bss"
   },
   {
-   "name": "gLinkedPair",
+   "name": "gLinkedActors",
    "address": 2148133160,
    "size": 8,
    "kind": "bss"
@@ -48181,6 +48186,13 @@
    "address": 2148665016,
    "size": 100,
    "kind": "func"
+  },
+  {
+   "name": "playLinkedActorAnimForState",
+   "address": 2148665016,
+   "size": 212,
+   "kind": "func",
+   "unit": "raw_slot_01_01"
   },
   {
    "name": "claimFreeSlotIndex",
@@ -52664,7 +52676,7 @@
   },
   {
    "address": 2148133160,
-   "type": "Actor *",
+   "type": "Actor *[1]",
    "source": "match"
   },
   {
@@ -53944,7 +53956,7 @@
   },
   {
    "address": 2148646184,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {

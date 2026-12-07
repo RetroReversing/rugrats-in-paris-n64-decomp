@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 f32 vec3DistanceBetween(void *, void *); /* matched callee */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 
 /* Sets obj+0x20 to 1 when obj is within 512 units of the linked pair's position on the XY plane, otherwise 0. */ s32 updatePairProximity(void *obj) {
     f32 dist;
-    dist = vec3DistanceBetween(gLinkedPair + 0x68, obj + 0x68);
+    dist = vec3DistanceBetween(gLinkedActors + 0x68, obj + 0x68);
     if (!(dist < 512.0f)) {
         M2C_FIELD(obj, s32 *, 0x20) = 0;
     } else {

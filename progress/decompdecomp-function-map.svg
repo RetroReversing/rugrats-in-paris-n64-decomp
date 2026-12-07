@@ -2618,7 +2618,7 @@
 <g><title>func_80028F04: {&#x27;attempt&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80029460: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSubTableEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>rebaseTableOffsets: {&#x27;matched&#x27;: 1}</title>
@@ -4571,7 +4571,7 @@
 <g><title>claimFreeSlotIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801108E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>playLinkedActorAnimForState: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copySpawnPosition: {&#x27;matched&#x27;: 1}</title>

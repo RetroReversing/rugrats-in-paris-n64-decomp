@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK pushResourceHandler(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK handleDecimalResourceEntry;
 extern M2C_UNK queueTextureRequestEntry;
-extern M2C_UNK func_80029460;
+extern M2C_UNK loadSubTableEntry;
 extern M2C_UNK loadResourceObject;
 extern M2C_UNK loadResourceSet;
 extern M2C_UNK relocateResourceBlock;
@@ -38,7 +38,7 @@ extern M2C_UNK acquireSecondaryResources;
     pushResourceHandler(0x62, &loadResourceTable);
     pushResourceHandler(0x80, &acquireHeaderResources);
     pushResourceHandler(0x81, &acquireSecondaryResources);
-    pushResourceHandler(0x100, &func_80029460);
+    pushResourceHandler(0x100, &loadSubTableEntry);
     pushResourceHandler(0x120, &queueTextureRequestEntry);
     return 1;
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 f64 atan2(f64, f64);                        /* extern */
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern void *D_80123BE8;
 
 /* Eases two rig endpoints toward positions set by the angle from the linked partner to the target actor, closing a quarter of the gap each frame; with no target, it just snaps them to the saved positions. */ void smoothLinkedEndpoints(void *endA, void *endB, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, void *rig) {
@@ -48,7 +48,7 @@ extern void *D_80123BE8;
         M2C_FIELD(endB, f32 *, 0xAC) = (f32) *arg5;
         return;
     }
-    temp_fs2 = (f32) atan2((f64) (M2C_FIELD(D_80123BE8, f32 *, 0x68) - M2C_FIELD(gLinkedPair, f32 *, 0x68)), (f64) (M2C_FIELD(D_80123BE8, f32 *, 0x70) - M2C_FIELD(gLinkedPair, f32 *, 0x70)));
+    temp_fs2 = (f32) atan2((f64) (M2C_FIELD(D_80123BE8, f32 *, 0x68) - M2C_FIELD(gLinkedActors, f32 *, 0x68)), (f64) (M2C_FIELD(D_80123BE8, f32 *, 0x70) - M2C_FIELD(gLinkedActors, f32 *, 0x70)));
     temp_fs1 = M2C_FIELD(rig, f32 *, 0) + 537.6f;
     temp_fs4 = temp_fs1 + (M2C_FIELD(rig, f32 *, 0x10) * cosRad(temp_fs2));
     temp_fs0 = M2C_FIELD(rig, f32 *, 4) + 716.8f;

@@ -24,7 +24,7 @@ float cosRad(float);
 f64 libmAcos(f64);
 M2C_UNK multiplyMtx4(f32 *, s32, s32);
 f64 atan2(f64, f64);
-extern void *gLinkedPair[2];
+extern void *gLinkedActors[2];
 
 /* Per-frame update for one linked actor: integrates its motion, slides it along a hit wall, and keeps it about 1241 units from its linked partner. */ void stepLinkedActor(void *actor) {
     f32 sp18[3];
@@ -75,9 +75,9 @@ extern void *gLinkedPair[2];
             M2C_FIELD(actor, f32 *, 0x70) = M2C_FIELD(actor, f32 *, 0x70) + sp28[2];
         }
     }
-    partner = gLinkedPair[0];
+    partner = gLinkedActors[0];
     if (actor == partner) {
-        partner = gLinkedPair[1];
+        partner = gLinkedActors[1];
     }
     if (partner != NULL) {
         sp38[0] = M2C_FIELD(actor, f32 *, 0x68) - M2C_FIELD(partner, f32 *, 0x68);

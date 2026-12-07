@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void vec3DistanceBetween(void *, void *); /* matched callee */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 
 /* Measures the distance from the object to the linked pair's position, then clears the object's field at offset 0x20. */ s32 measureLinkedPairDistance(void *obj) {
-    vec3DistanceBetween(gLinkedPair + 0x68, obj + 0x68);
+    vec3DistanceBetween(gLinkedActors + 0x68, obj + 0x68);
     M2C_FIELD(obj, s32 *, 0x20) = 0;
     return 0;
 }

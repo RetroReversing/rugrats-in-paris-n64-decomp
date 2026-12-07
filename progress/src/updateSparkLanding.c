@@ -21,7 +21,7 @@ s32 boxesOverlap(void *, void *, f32, f32, f32); /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK freeEffectObject(void *);                      /* extern */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 
 /* Bounces a spark off the landing surface, and when it touches the linked partner it adds a hit, plays the sound, spawns ground puffs and frees itself. */ void updateSparkLanding(void *spark) {
     f32 groundY;
@@ -39,7 +39,7 @@ if (0) goto __repair_rows; landingData = __fence_temp; }
     if (((groundY + 51.2f) < sparkY) || (sparkY < (groundY - 51.2f))) {
         M2C_FIELD(spark, f32 *, 0xF8) = (f32) -M2C_FIELD(spark, f32 *, 0xF8);
     }
-    partner = gLinkedPair;
+    partner = gLinkedActors;
     if (partner != NULL) {
         sparkBox = spark + 0xA4;
         if (boxesOverlap(partner, sparkBox, 204.8f, 76.8f, 76.8f) & 0xFF) {

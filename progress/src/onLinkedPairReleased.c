@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_801216C0_raw_slot_01();                /* extern */
 M2C_UNK func_80122F24_raw_slot_01();                /* extern */
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 extern u16 gCounterValue;
 
-/* Runs the linked effect for id; if id is gLinkedPair, drops gCounterValue by one and refreshes its sprite. Always returns 0. */
+/* Runs the linked effect for id; if id is gLinkedActors, drops gCounterValue by one and refreshes its sprite. Always returns 0. */
 s32 onLinkedPairReleased(s32 id) {
     func_801216C0_raw_slot_01();
-    if (id == gLinkedPair) {
+    if (id == gLinkedActors) {
         gCounterValue -= 1;
         func_80122F24_raw_slot_01();
     }

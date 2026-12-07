@@ -7,7 +7,7 @@ s32 getDebrisHandle(s32, s32);
 void func_801230F8_raw_slot_05(void *, f32, void *);
 f32 vec3DistanceBetween(void *, void *);
 s32 func_80123014_raw_slot_05(void *);
-extern void *gLinkedPair[];
+extern void *gLinkedActors[];
 extern f32 gTimeStep;
 void func_80125678(void);
 
@@ -89,7 +89,7 @@ void func_80125678(void);
         }
     }
     for (i = 0; i < 4; i++) {
-        candidate = gLinkedPair[i];
+        candidate = gLinkedActors[i];
         if (candidate != NULL) if (candidate != actor) {
             distance = approxXZDistance((u8 *)actor + 0x68, (u8 *)candidate + 0x68);
             if (distance < 1.0f) {

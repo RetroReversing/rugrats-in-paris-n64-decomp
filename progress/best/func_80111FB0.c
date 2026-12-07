@@ -29,7 +29,7 @@ void waitFrames(s32); /* matched callee */
 void endCurrentTask(void); /* matched callee */
 M2C_UNK func_80004FB0(f32 *, f32, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_801205E0_raw_slot_01(void *, u16);     /* extern */
-extern M2C_UNK gLinkedPair;
+extern M2C_UNK gLinkedActors;
 extern void *gCurrentTask;
 extern u8 gMenuActiveSlots;
 extern M2C_UNK D_801257F0;
@@ -111,11 +111,11 @@ void func_80111FB0(void) {
     M2C_FIELD(temp_s1, f32 *, 0x1B8) = 2816.0f;
     M2C_FIELD(temp_s1, f32 *, 0x1BC) = 1152.0f;
     copyOrBuildMtx(0, temp_s1 + 0x68, M2C_FIELD(temp_s1, M2C_UNK **, 4) + 0x14);
-    var_s0 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
+    var_s0 = M2C_FIELD(&gLinkedActors, M2C_UNK **, 0);
     var_fs1 = 0.0f;
     var_s2 = 0;
     if (temp_s3 == var_s0) {
-        var_s0 = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
+        var_s0 = M2C_FIELD(&gLinkedActors, M2C_UNK **, 4);
     }
 loop_3:
     transformAabbCorners((void *) temp_s1, 0U);
@@ -133,18 +133,18 @@ loop_3:
                 var_fs0 += 6.283185f;
             } while (var_fs0 <= -3.1415925f);
         }
-        if ((gMenuItemWidthA == 0) && (var_s0 == M2C_FIELD(&gLinkedPair, M2C_UNK **, 0))) {
+        if ((gMenuItemWidthA == 0) && (var_s0 == M2C_FIELD(&gLinkedActors, M2C_UNK **, 0))) {
             var_v1 = 0;
             goto block_13;
         }
         var_v0 = 1 & 0xFF;
         if (gMenuItemWidthB == 0) {
-            var_v1 = 1 & -((s32) var_s0 == (s32) M2C_FIELD(&gLinkedPair, M2C_UNK **, 0));
+            var_v1 = 1 & -((s32) var_s0 == (s32) M2C_FIELD(&gLinkedActors, M2C_UNK **, 0));
 block_13:
             var_v0 = var_v1 & 0xFF;
         }
         if (var_v0 != 0) {
-            if (var_s0 == M2C_FIELD(&gLinkedPair, M2C_UNK **, 0)) {
+            if (var_s0 == M2C_FIELD(&gLinkedActors, M2C_UNK **, 0)) {
                 var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x178 + (gMenuActiveSlots * 2)));
             } else {
                 var_a1 = *((M2C_UNK *)((s8 *)&runLinkedPairTask + 0x164 + (gMenuActiveSlots * 2)));
@@ -208,7 +208,7 @@ block_38:
         spC0 = sp100;
         playSfx(0x93);
         func_80004FB0(&spB8, M2C_FIELD(temp_s3, f32 *, 0x78) + var_fs1, 9, 3);
-        M2C_FIELD(M2C_FIELD(&gLinkedPair, M2C_UNK **, 4), s32 *, 0x1F4) = 0;
+        M2C_FIELD(M2C_FIELD(&gLinkedActors, M2C_UNK **, 4), s32 *, 0x1F4) = 0;
     } else {
         waitFrames(1);
         var_s2 += 1;

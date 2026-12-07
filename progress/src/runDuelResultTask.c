@@ -26,7 +26,7 @@ M2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80058D9C;
 extern M2C_UNK D_80058DD0;
 extern s32 gTimeStepFrames;
-extern M2C_UNK gLinkedPair;
+extern M2C_UNK gLinkedActors;
 extern M2C_UNK gControllers;
 extern s32 D_8011BD40;
 extern f32 turnAngle;
@@ -41,8 +41,8 @@ extern s32 setSpriteTintGreen;
     void *partner;
     void *selfSfxBank;
 
-    partner = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
-    self = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
+    partner = M2C_FIELD(&gLinkedActors, M2C_UNK **, 4);
+    self = M2C_FIELD(&gLinkedActors, M2C_UNK **, 0);
     {
         s32 *flags = &gSpriteSequenceFlags;
         *flags |= 0x100;

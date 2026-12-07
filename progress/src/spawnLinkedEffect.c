@@ -11,13 +11,13 @@ f32 cosRad(f32);
 void spawnSprayBurst(void *, f32, s32);
 void setSfxVolumeByDistance(s32, void *, f32, f32);
 
-extern void *gLinkedPair[2];
+extern void *gLinkedActors[2];
 extern s32 D_80120A90;
 extern s32 D_80121210;
 extern Vec3f D_80127C40;
 extern f64 D_80127C50;
 
-/* Spawns the effect object for one racer: places it at the racer's heading-offset point, sets its velocity and lifetime, and links it to the other racer in gLinkedPair. */
+/* Spawns the effect object for one racer: places it at the racer's heading-offset point, sets its velocity and lifetime, and links it to the other racer in gLinkedActors. */
 void spawnLinkedEffect(u8 *racer) {
     f32 mtx[4][4];
     Vec3f offset;
@@ -67,10 +67,10 @@ void spawnLinkedEffect(u8 *racer) {
         *(void **)(obj + 0x94) = link;
         *(s16 *)((u8 *)link + 8) = 0;
         link[0] = subObj;
-        if (racer == gLinkedPair[0]) {
-            link[1] = gLinkedPair[1];
+        if (racer == gLinkedActors[0]) {
+            link[1] = gLinkedActors[1];
         } else {
-            link[1] = gLinkedPair[0];
+            link[1] = gLinkedActors[0];
         }
         *(void **)(obj + 0x90) = &D_80121210;
         *(void **)(obj + 0x98) = &D_80120A90;

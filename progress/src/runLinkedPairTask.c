@@ -99,7 +99,7 @@ void waitFrames(s32); /* matched callee */
 void computePointLighting(void *, s32);                 /* extern */
 void buildRenderDisplayList(void *, M2C_UNK, M2C_UNK);     /* extern */
 void bounceActorOnHitMtx(void *, void *, M2C_UNK);     /* extern */
-extern ObjChunk *gLinkedPair[];
+extern ObjChunk *gLinkedActors[];
 extern M2C_UNK gDebrisOwner;
 extern M2C_UNK gSpawnRequestList;
 extern void *gCurrentTask;
@@ -153,7 +153,7 @@ extern M2C_UNK runLinkedBumpTask;
     chunk->m1BC = modelData->m28;
     chunk->m1E8 = 0;
     initTrackTiming(chunk, 2048.0f, 6.283185f, 0x28, 0, 0x14);
-    gLinkedPair[taskData->m04] = chunk;
+    gLinkedActors[taskData->m04] = chunk;
     glowFx = spawnEffectObject(0xFEED, 0x1F000009, 0.0f, 0.0f, 0.0f, 0x404);
     glowFx->m10D = 0xF;
     glowFx->m10E = 0xF;

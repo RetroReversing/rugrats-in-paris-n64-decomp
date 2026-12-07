@@ -60,7 +60,7 @@ s32 fillBytes(void *, s32, s32);
 s32 func_801209BC_raw_slot_01(s8 *, s16 *, u16);
 s32 stepLinkedActor(s8 *, s32);
 s32 func_80123C40_raw_slot_01(s8 *, s16 *, u16 *, s16 *, void *);
-extern s32 gLinkedPair;
+extern s32 gLinkedActors;
 extern s32 gDebrisOwner;
 extern void *gCurrentTask;
 extern s32 gSpriteSequenceFlags;
@@ -108,7 +108,7 @@ void runTrailActorTask(void) {
     actor->m1E8 = 0;
     actor->m1F0 = 0;
     actor->m1F4 = 0;
-    F(&gLinkedPair, s8 **, 4) = actor;
+    F(&gLinkedActors, s8 **, 4) = actor;
     animEntry = F(&D_801257F0, void **, kind * 4);
     actor->m1EC = kind;
     if (kind == 0) {

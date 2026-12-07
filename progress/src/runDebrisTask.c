@@ -74,7 +74,7 @@ extern u8 gDebrisInFlight;
 extern u16 gDebrisCounter;
 extern void *gDebrisSeqTable;
 extern Actor *gDebrisSlots[];
-extern Actor *gLinkedPair;
+extern Actor *gLinkedActors;
 extern Task *gCurrentTask;
 extern u16 gSelectedSfxSlot;
 
@@ -109,7 +109,7 @@ extern u16 gSelectedSfxSlot;
     initTrackTiming(actor, 5120.0f, 0.0f, 30, 0, 5);
     *gCurrentTask->slot = actor;
     while (1) {
-        getJointMatrix(gLinkedPair, mtx, D_8005AA60[gSelectedSfxSlot], D_8005AA78[gSelectedSfxSlot]);
+        getJointMatrix(gLinkedActors, mtx, D_8005AA60[gSelectedSfxSlot], D_8005AA78[gSelectedSfxSlot]);
         actor->pos[0] = mtx[3][0];
         actor->pos[1] = mtx[3][1];
         actor->pos[2] = mtx[3][2];
@@ -117,7 +117,7 @@ extern u16 gSelectedSfxSlot;
         fx->pos[1] = actor->pos[1];
         fx->pos[2] = actor->pos[2];
         waitFrames(1);
-        anim = gLinkedPair->model->anim;
+        anim = gLinkedActors->model->anim;
         if (anim->seq == getTableItem(gDebrisSeqTable, 0x120001) && anim->frame == 7) {
             for (i = 0; i < 8; i++) {
                 if (gDebrisSlots[i] == NULL) {

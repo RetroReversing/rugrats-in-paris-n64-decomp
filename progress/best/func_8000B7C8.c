@@ -19,7 +19,7 @@ void freeSubObjectBuffers(void *);
 void freePendingBlockLists(s32);
 
 extern ChainNode *D_8008581C;
-extern s32 gLinkedPair[];
+extern s32 gLinkedActors[];
 extern s32 gPlayerActor[];
 extern DebrisSlot gDebrisOwner[];
 extern s32 D_800BCC6C[];
@@ -223,7 +223,7 @@ void func_8000B7C8(void) {
     }
     releaseTasksWithFlags(0, 0);
     m = 0;
-    p = gLinkedPair;
+    p = gLinkedActors;
     do {
         *p = 0;
         m++;

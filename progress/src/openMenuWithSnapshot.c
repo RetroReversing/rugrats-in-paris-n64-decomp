@@ -37,7 +37,7 @@ extern char D_8005B108[];
 extern char D_8005B13C[];
 extern char D_8005B1A4[];
 extern char D_8005B288[];
-extern void *gLinkedPair;
+extern void *gLinkedActors;
 extern s32 D_800BE918;
 extern s32 D_800BE920;
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
@@ -103,7 +103,7 @@ extern u8 gSfxVariant;
         D_800BE940 = D_8011F7E0;
         D_800BE944 = D_8011F7E4;
         D_800BE954 = gMenuChoice;
-        D_800BE924 = *(Hdr24 *)((u8 *)gLinkedPair + 0x68);
+        D_800BE924 = *(Hdr24 *)((u8 *)gLinkedActors + 0x68);
 
         D_800BE948 = D_8011F7EC;
 
