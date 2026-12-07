@@ -1775,7 +1775,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:d8a0f7f79f915e29b24787f1f6f9586aaa92a4c1f850f180644dd0d486921f7f"
  },
  {
-  "function": "func_8012694C",
+  "function": "bounceActorOnHitMtx",
   "text": "Profile probe: this saved C scores 8373 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 9438 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795953499.351413,
@@ -7620,7 +7620,7 @@
   "score_after": 6127
  },
  {
-  "function": "func_8000DDFC",
+  "function": "spawnTextSprites",
   "text": "Profile probe: this saved C scores 5785 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (442 functions of this project were built with it), 6503 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796007101.5803509,
@@ -8836,7 +8836,7 @@
   "score_after": 3649
  },
  {
-  "function": "func_8000DDFC",
+  "function": "spawnTextSprites",
   "text": "Profile probe: this saved C scores 1976 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480463.236497,
@@ -8844,7 +8844,7 @@
   "score_after": 1976
  },
  {
-  "function": "func_8012694C",
+  "function": "bounceActorOnHitMtx",
   "text": "Profile probe: this saved C scores 2889 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7198 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480469.24416,

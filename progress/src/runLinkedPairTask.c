@@ -98,7 +98,7 @@ void * createEffectTask(void *, s32, s32, s32, s32, s32, s32); /* matched callee
 void waitFrames(s32); /* matched callee */
 void computePointLighting(void *, s32);                 /* extern */
 void buildRenderDisplayList(void *, M2C_UNK, M2C_UNK);     /* extern */
-void func_8012694C(void *, void *, M2C_UNK);     /* extern */
+void bounceActorOnHitMtx(void *, void *, M2C_UNK);     /* extern */
 extern ObjChunk *gLinkedPair[];
 extern M2C_UNK gDebrisOwner;
 extern M2C_UNK gSpawnRequestList;
@@ -171,7 +171,7 @@ extern M2C_UNK runLinkedBumpTask;
     bumpTaskData[2] = 0;
     bumpTaskData[3] = 0;
     for (waitFrames(1); ; waitFrames(1)) {
-        func_8012694C(chunk, ownerTask, 0);
+        bounceActorOnHitMtx(chunk, ownerTask, 0);
         glowFx->mA4 = chunk->m68 + 25.6f;
         glowFx->mA8 = 7.68f;
         glowFx->mAC = chunk->m70 + 25.6f;

@@ -22,7 +22,7 @@ void computePointLighting(void *, u8 *); /* matched callee */
 void endCurrentTask(void); /* matched callee */
 s32 findPolyEdgeHit(void *, void *, void *, u32 *, u32 *); /* matched callee */
 s32 freeEffectObject(void *); /* matched callee */
-void func_8012694C(u8 *, s32 *, s32); /* matched callee */
+void bounceActorOnHitMtx(u8 *, s32 *, s32); /* matched callee */
 s32 getChainLinkValue(void); /* matched callee */
 void initTrackTiming(void *, s32, s32, s32, s32, s32); /* matched callee */
 s32 linkEntryRecord(void *, s32, s32); /* matched callee */
@@ -120,7 +120,7 @@ void func_80126250(void) {
     M2C_FIELD(temp_v0_3, f32 *, 0xE8) = (f32) M2C_FIELD(temp_v0, f32 *, 0x78);
     playSfx(0x2E);
 loop_1:
-    func_8012694C(temp_v0, temp_s6, 1);
+    bounceActorOnHitMtx(temp_v0, temp_s6, 1);
     temp_s1_3 = *(s32 *)0x8009E928;
     if (temp_s1_3 == NULL) {
         goto loop_1;

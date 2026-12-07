@@ -20,9 +20,9 @@ extern int D_800A0000[];
 extern int D_8011BD40[];
 extern int D_800BCC68[];
 extern int D_800C0140[];
-extern Obj *D_800A_16D8[];
+extern Obj *D_800A16D8[];
 Obj *allocZeroedChunk();
-void updateOrbitCamera(void *, Obj *, int, int, float, int, float, float, float);
+void updateOrbitCamera(void *, Obj *, float, float, float, float, float, float, float);
 void updateFollowCamera(void *, Obj *);
 void computeTweenVelocity(void *);
 void updateMoverTarget(void *, Obj *);
@@ -34,7 +34,7 @@ void stopSfxVoice(int);
 Mdl *newModelInstance(Rec *, int, int, int);
 void resetSkeletonPose(Sk *);
 int updateAnimTrack(Sk *);
-Fx *spawnEffectObject(int, int, int, int, int, int);
+Fx *spawnEffectObject(int, int, float, float, float, int);
 void computePointLighting(void *, void *);
 char sampleLightLevel(void *, int, int);
 void linkEntryRecord(void *, int, int);
@@ -42,10 +42,10 @@ Rec *getChainLinkValue(void *, int);
 void waitFrames(int);
 void releaseTaskNode(int);
 int getModelSkeleton(Rec *);
-void setSlotValueAndFlag(int, Rec *, int, int);
+void setSlotValueAndFlag(int, Rec *, int, float);
 void updateActorAim(Obj *, Ctl *, void *);
-void updateVehicleSteer(Obj *, void *, int);
-void bounceActorOnHit(Obj *, Ctl *);
+void func_80123130(Obj *, void *, int);
+void func_80123634(Obj *, Ctl *);
 
 void func_80121D04(void) {
     char sp28[0x30];
@@ -92,14 +92,13 @@ void func_80121D04(void) {
     o->m1BC = r->m28;
     o->m1E8 = s4->m1C;
     if (kind == 1) {
-        initTrackTiming(o, 1280.0f, 1.5707963f, 0x1E, 0, kind);
+        initTrackTiming(o, 1280.0f, 1.5707963f, 0x1E, 0, 1);
     } else {
-        float f = D_8011F817;
-        initTrackTiming(o, f * 76.8f + 1280.0f, f * 0.06981317f + 1.5707963f, 0x1E, 0, kind);
+        initTrackTiming(o, D_8011F817 * 76.8f + 1280.0f, D_8011F817 * 0.06981317f + 1.5707963f, 0x1E, 0, 1);
     }
-    D_800A_16D8[s4->m4] = o;
+    D_800A16D8[s4->m4] = o;
     if (kind == 1 || ((D_8011F7DC & 0x800) && c->m4 == 0)) {
-        updateOrbitCamera(D_8011BD40, o, 0x44400000, 0x40490FDA, 320.0f, 0, 320.0f, 1.92f, 10.0f);
+        updateOrbitCamera(D_8011BD40, o, 768.0f, 3.1415925f, 320.0f, 0.0f, 320.0f, 1.92f, 10.0f);
         voice = playSfx(0x37);
         setSfxSlotVolume(voice, 0x3F);
     }
@@ -114,19 +113,18 @@ void func_80121D04(void) {
         c->m34 = 0;
         c->m38 |= 0x10000;
     }
-    fx = spawnEffectObject(0xFEED, 0x1F000009, 0, 0, 0, 0x404);
+    fx = spawnEffectObject(0xFEED, 0x1F000009, 0.0f, 0.0f, 0.0f, 0x404);
     fx->m10D = 0xF;
     fx->m10E = 0xF;
     fx->m10F = 0x1E;
     fx->m10C = 0x40;
     fx->mE0 = 3.0f;
     fx->mE4 = 4.0f;
-    fx->mA8 = 7.68f;
     fx->mA4 = o->m68 + 25.6f;
+    fx->mA8 = 7.68f;
     fx->mAC = o->m70 + 51.2f;
     fx->mE8 = o->m78;
-    fp = &c->m38;
-    setSlotValueAndFlag(o->m4->mC, getChainLinkValue(D_8011FD88, s4->m8 + 0x65), 0, 0x44C00000);
+    setSlotValueAndFlag(o->m4->mC, getChainLinkValue(D_8011FD88, s4->m8 + 0x65), 0, 1536.0f);
     waitFrames(1);
     flag = (kind == 5) | (kind == 3);
     for (;;) {
@@ -139,7 +137,7 @@ void func_80121D04(void) {
                 updateFollowCamera(D_8011BD40, o);
                 computeTweenVelocity(D_8011BD40);
                 updateMoverTarget(D_8011BD40, o);
-                if (c->mC <= 0) updateVehicleSteer(o, D_800C0140, 1);
+                if (c->mC <= 0) func_80123130(o, D_800C0140, 1);
                 else c->mC -= D_800BF248;
             } else {
                 if ((D_8011F7DC & 0x800) && c->m4 == 0) {
@@ -148,8 +146,8 @@ void func_80121D04(void) {
                     updateMoverTarget(D_8011BD40, o);
                 }
                 if (c->mC <= 0) {
-                    updateActorAim(o, c, fp);
-                    updateVehicleSteer(o, fp, kind);
+                    updateActorAim(o, c, &c->m38);
+                    func_80123130(o, &c->m38, kind);
                 } else c->mC -= D_800BF248;
             }
         }
@@ -169,11 +167,11 @@ void func_80121D04(void) {
                 stopSfxVoice(*n2);
             }
         }
-        bounceActorOnHit(o, c);
+        func_80123634(o, c);
         if (o->m4->m10->mC != 0 && !(updateAnimTrack(o->m4->m10) & 0xFF))
             resetSkeletonPose(o->m4->m10);
-        fx->mA8 = 7.68f;
         fx->mA4 = o->m68 + 25.6f;
+        fx->mA8 = 7.68f;
         fx->mAC = o->m70 + 51.2f;
         fx->mE8 = o->m78;
         fx->m10C = sampleLightLevel(&fx->mA4, 0, 0x40);

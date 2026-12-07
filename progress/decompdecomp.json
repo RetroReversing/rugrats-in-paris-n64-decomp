@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604408.691394,
- "revision": 4918,
+ "saved_at": 1796604625.437502,
+ "revision": 4921,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15871,7 +15871,7 @@
   },
   "587244:2148690252": {
    "vram": 2148690252,
-   "function": "func_8012694C",
+   "function": "bounceActorOnHitMtx",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15935,7 +15935,7 @@
   },
   "59900:2147540476": {
    "vram": 2147540476,
-   "function": "func_8000DDFC",
+   "function": "spawnTextSprites",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -18180,10 +18180,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8000DDFC": {
+  "spawnTextSprites": {
    "vram": 2147540476,
    "matched_by": "manual-d3743e43c02a4992",
-   "readable": false
+   "readable": true
   },
   "setSpriteSlot": {
    "vram": 2147541244,
@@ -18917,8 +18917,8 @@
   },
   "func_80017C20": {
    "vram": 2147580960,
-   "best_score": 7954,
-   "best_by": "permuter"
+   "best_score": 1449,
+   "best_by": "manual-3713ae2afe8d46d0"
   },
   "probeWallCollision": {
    "vram": 2147581984,
@@ -24013,7 +24013,7 @@
   "convertNumberToDigits": {
    "vram": 2147827404,
    "matched_by": "manual-c6b874e559e74c75",
-   "readable": false
+   "readable": true
   },
   "formatNumberToBuffer": {
    "vram": 2147828196,
@@ -24532,8 +24532,8 @@
   },
   "func_80121D04": {
    "vram": 2148670724,
-   "best_score": 7880,
-   "best_by": "claude-sonnet-10"
+   "best_score": 4800,
+   "best_by": "manual-99bfc165437f4a08"
   },
   "func_80121D48_raw_slot_04": {
    "vram": 2148670792,
@@ -24930,10 +24930,10 @@
    "best_score": 16106,
    "best_by": "autopilot"
   },
-  "func_8012694C": {
+  "bounceActorOnHitMtx": {
    "vram": 2148690252,
    "matched_by": "manual-794f9767a22347b2",
-   "readable": false
+   "readable": true
   },
   "runLinkedBumpTask": {
    "vram": 2148691032,
@@ -25082,7 +25082,7 @@
   "func_8000D940": "local_source_1129576399086",
   "resolveRuleWeight": "local_source_1129576399088",
   "func_8000DBC8": "local_source_1129576399089",
-  "func_8000DDFC": "local_source_1129576399091",
+  "spawnTextSprites": "local_source_1129576399091",
   "setSpriteSlot": "local_source_1129576399092",
   "loadSpriteSet": "local_source_1129576399094",
   "spawnMenuLabel": "local_source_1129576399096",
@@ -25675,7 +25675,7 @@
   "noopCallback130794": "local_source_1129576400614",
   "freeEffectItems": "local_source_1129576400554",
   "runLinkedPairTask": "local_source_1129576400556",
-  "func_8012694C": "local_source_1129576400357",
+  "bounceActorOnHitMtx": "local_source_1129576400357",
   "runLinkedBumpTask": "local_source_1129576400358",
   "runTripleSpriteSequence": "local_source_1129576400558",
   "groundPuffSpawnTask": "local_source_1129576400559",
@@ -27136,7 +27136,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DDFC",
+   "name": "spawnTextSprites",
    "vram": 2147540476,
    "size": 768,
    "status": "open"
@@ -35644,7 +35644,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012694C",
+   "name": "bounceActorOnHitMtx",
    "vram": 2148690252,
    "size": 780,
    "status": "open"
@@ -37137,6 +37137,12 @@
    "name": "getAlignedTextX",
    "address": 2147540292,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "spawnTextSprites",
+   "address": 2147540476,
+   "size": 768,
    "kind": "func"
   },
   {
@@ -44502,6 +44508,12 @@
    "kind": "data"
   },
   {
+   "name": "gFontParams",
+   "address": 2147858656,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gItemSizeTable",
    "address": 2147858668,
    "size": 4,
@@ -45027,6 +45039,18 @@
    "name": "gCharTypeTable",
    "address": 2147883824,
    "size": 256,
+   "kind": "data"
+  },
+  {
+   "name": "gPow10Pos",
+   "address": 2147884120,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "gPow10Neg",
+   "address": 2147884192,
+   "size": 80,
    "kind": "data"
   },
   {
@@ -46011,6 +46035,12 @@
    "name": "gDigitChars",
    "address": 2148029840,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gDigitBuf",
+   "address": 2148029848,
+   "size": 40,
    "kind": "bss"
   },
   {
@@ -49359,6 +49389,12 @@
   },
   {
    "name": "func_8012694C_raw_slot_05",
+   "address": 2148690252,
+   "size": 780,
+   "kind": "func"
+  },
+  {
+   "name": "bounceActorOnHitMtx",
    "address": 2148690252,
    "size": 780,
    "kind": "func"
