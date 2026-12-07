@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604773.001586,
- "revision": 4926,
+ "saved_at": 1796604801.188158,
+ "revision": 4929,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15948,7 +15948,7 @@
   },
   "598592:2148669728": {
    "vram": 2148669728,
-   "function": "func_801295A0",
+   "function": "updateRowBoundedMotion",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16026,7 +16026,7 @@
   },
   "548108:2148665340": {
    "vram": 2148665340,
-   "function": "func_801207FC_raw_slot_04",
+   "function": "emitSparkBurst",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16230,34 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "567716:2148670724": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80121D04",
-   "vram": 2148670724
-  },
-  "100384:2147580960": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "findMeshFaceHit",
-   "vram": 2147580960
   }
  },
  "instructions": "",
@@ -16995,9 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_05_01_08A9A4": "common_raw_slot_05_01_08A9A4.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24300,10 +24270,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801207FC_raw_slot_04": {
+  "emitSparkBurst": {
    "vram": 2148665340,
    "matched_by": "manual-9c90cd0d43d84e73",
-   "readable": false
+   "readable": true
   },
   "delayFrames": {
    "vram": 2148665440,
@@ -24460,10 +24430,10 @@
    "matched_by": "manual-caeca3eb4eab47f1",
    "readable": false
   },
-  "func_801295A0": {
+  "updateRowBoundedMotion": {
    "vram": 2148669728,
    "matched_by": "manual-cfaab91957344560",
-   "readable": false
+   "readable": true
   },
   "func_8010DD48": {
    "vram": 2148669752,
@@ -25605,7 +25575,7 @@
   "func_8012078C_raw_slot_01": "local_source_1129576400642",
   "freeOwnerDebris": "local_source_1129576400467",
   "retractObjectPair": "local_source_1129576400571",
-  "func_801207FC_raw_slot_04": "local_source_1129576400652",
+  "emitSparkBurst": "local_source_1129576400652",
   "delayFrames": "local_source_1129576400572",
   "spinQuarterTurn": "local_source_1129576400394",
   "findNearestWaypoint": "local_source_1129576400421",
@@ -25632,7 +25602,7 @@
   "spawnSplashAndFree": "local_source_1129576400409",
   "freeAttachedDebris": "local_source_1129576400576",
   "func_801218F0": "local_source_1129576400519",
-  "func_801295A0": "local_source_1129576400579",
+  "updateRowBoundedMotion": "local_source_1129576400579",
   "func_8010DD48": "local_source_1129576400410",
   "spawnSparkDropEffect": "local_source_1129576400472",
   "repelAndFacePlayer": "local_source_1129576400365",
@@ -34870,7 +34840,7 @@
    "status": "open"
   },
   {
-   "name": "func_801207FC_raw_slot_04",
+   "name": "emitSparkBurst",
    "vram": 2148665340,
    "size": 692,
    "status": "open"
@@ -35062,7 +35032,7 @@
    "status": "open"
   },
   {
-   "name": "func_801295A0",
+   "name": "updateRowBoundedMotion",
    "vram": 2148669728,
    "size": 696,
    "status": "open"
@@ -48099,7 +48069,7 @@
    "kind": "func"
   },
   {
-   "name": "func_801207FC_raw_slot_04",
+   "name": "emitSparkBurst",
    "address": 2148665340,
    "size": 692,
    "kind": "func"
@@ -48424,6 +48394,12 @@
   },
   {
    "name": "func_80121920_raw_slot_06",
+   "address": 2148669728,
+   "size": 696,
+   "kind": "func"
+  },
+  {
+   "name": "updateRowBoundedMotion",
    "address": 2148669728,
    "size": 696,
    "kind": "func"
@@ -52298,7 +52274,7 @@
   },
   {
    "address": 2148030508,
-   "type": "char[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -54093,7 +54069,7 @@
   },
   {
    "address": 2148661271,
-   "type": "u8",
+   "type": "u8[]",
    "source": "match"
   },
   {

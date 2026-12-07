@@ -13,7 +13,7 @@ s32 rollPercent(s32);
 s32 linkEntryRecord(void *, s32, s32);
 void waitFrames(s32);
 void endCurrentTask(void);
-void func_801207FC_raw_slot_04(u16, void *, void *);
+void emitSparkBurst(u16, void *, void *);
 s32 func_80120C10_raw_slot_04(void *, void *);
 void func_80121D48_raw_slot_04(void *, void *);
 Obj *func_80121F5C_raw_slot_04(void *, void *);
@@ -75,7 +75,7 @@ void runPickupTask(void) {
             gPickupScore++;
             setCounterDisplay(gPickupScore & 0xFFFF, 0xA300, 90.0f, 188.0f);
             if (taskArgs->fx) { freeEffectObject(taskArgs->fx); taskArgs->fx = 0; }
-            func_801207FC_raw_slot_04(0x20, &pickup->x, taskArgs);
+            emitSparkBurst(0x20, &pickup->x, taskArgs);
             break;
         }
         func_80121D48_raw_slot_04(taskArgs, pickup);
