@@ -1676,15 +1676,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:6850204099d189ea99904b5cde2b43184aca969bbe27ab4953cb21fddecf7b7b"
  },
  {
-  "function": "atan2",
-  "text": "Profile probe: this saved C scores 1045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3512 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953483.569084,
-  "score_before": 3512,
-  "score_after": 1045,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:c230dc3ee27257b83a13631c2634097a27c6deef1852f26badef50890a7f84c6"
- },
- {
   "function": "refreshMenuSlots",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3671 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4337 under its own settings (the saved C: 3722); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5514,14 +5505,6 @@
   "created_at": 1795982884.977371,
   "score_before": 1467,
   "score_after": 707
- },
- {
-  "function": "atan2",
-  "text": "Profile probe: this saved C scores 986 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2859 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982904.520482,
-  "score_before": 2859,
-  "score_after": 986
  },
  {
   "function": "heapInsertFreeBlock",
@@ -10400,5 +10383,22 @@
   "created_at": 1796480427.944224,
   "score_before": 1407,
   "score_after": 547
+ },
+ {
+  "function": "atan2",
+  "text": "Profile probe: this saved C scores 1045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3512 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953483.569084,
+  "score_before": 3512,
+  "score_after": 1045,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:c230dc3ee27257b83a13631c2634097a27c6deef1852f26badef50890a7f84c6"
+ },
+ {
+  "function": "atan2",
+  "text": "Profile probe: this saved C scores 986 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2859 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982904.520482,
+  "score_before": 2859,
+  "score_after": 986
  }
 ]

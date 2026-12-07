@@ -15636,7 +15636,8 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ]
+   ],
+   "timeout": 20
   },
   "58688:2147539264": {
    "vram": 2147539264,
@@ -23959,7 +23960,7 @@
   "atan2": {
    "vram": 2147825360,
    "matched_by": "manual-79ca33a5e3ee4929",
-   "readable": false
+   "readable": true
   },
   "skipDecimalInt": {
    "vram": 2147825728,
