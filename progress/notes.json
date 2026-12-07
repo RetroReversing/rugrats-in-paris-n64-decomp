@@ -5403,14 +5403,6 @@
   "score_after": 385
  },
  {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795982165.348521,
-  "score_before": 980,
-  "score_after": 820
- },
- {
   "function": "allocSpriteSlot",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7075,14 +7067,6 @@
   "score_after": 385
  },
  {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795996041.302888,
-  "score_before": 980,
-  "score_after": 820
- },
- {
   "function": "compareMemory",
   "text": "Profile probe: this saved C scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 5920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8641,14 +8625,6 @@
   "created_at": 1796480416.7424152,
   "score_before": 606,
   "score_after": 526
- },
- {
-  "function": "cullObjectQueue",
-  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480416.90673,
-  "score_before": 980,
-  "score_after": 820
  },
  {
   "function": "func_800230D0",
@@ -10400,5 +10376,29 @@
   "created_at": 1795984349.596481,
   "score_before": 890,
   "score_after": 435
+ },
+ {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (395 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795982165.348521,
+  "score_before": 980,
+  "score_after": 820
+ },
+ {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795996041.302888,
+  "score_before": 980,
+  "score_after": 820
+ },
+ {
+  "function": "cullObjectQueue",
+  "text": "Profile probe: this saved C scores 820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480416.90673,
+  "score_before": 980,
+  "score_after": 820
  }
 ]
