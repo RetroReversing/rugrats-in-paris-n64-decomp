@@ -9012,14 +9012,6 @@
   "score_after": 3875
  },
  {
-  "function": "func_80004FB0",
-  "text": "Profile probe: this saved C scores 15344 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 17739 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480663.920469,
-  "score_before": 17739,
-  "score_after": 15344
- },
- {
   "function": "func_8012406C",
   "text": "Profile probe: this saved C scores 10641 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 22771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9924,15 +9916,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:8b98876a91a8353dd86acacebb7a5e7737a4340df49066e1b1948767c962d0a8"
  },
  {
-  "function": "func_80004FB0",
-  "text": "Tried a hand rewrite (kind==3 / 2 / 4 / default branches, f32 *(obj+off) stores, doubles reloaded from D_80063B70/78 each time): scored 23986, worse than saved 14833. Target frame is 0x78 and keeps the doubles in $f28/$f30 across calls (mfc1 $a2,$f28 x8; mtc1 $at,$f30). Mine used frame 0x60 and reloaded the constants 14 times. Target keeps s4=arg0, s6=arg2, s5=arg3 in saved registers.\nfull rewrite with per-kind branches and global doubles reloaded inline\nscore 23986, worse; frame 0x60 vs target 0x78",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594689.679959,
-  "score_before": 17739,
-  "score_after": 17739,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
- },
- {
   "function": "runLinkedActorTask",
   "text": "Rewrote with real structs/externs (gCurrentTask, gResourceRequestList, gLinkedPair table at 0x8009E928, D_8011BD40 passed by address): score 17083 -> 10900 (revision 098f7f443d168a084c79). initTrackTiming takes 6 args (obj, f32, f32, 30, 0, kind). Remaining: target 421 insns vs 397; target uses a fp-callee-saved layout (frame 0x88, s7=node local, fp=&c->m38) and loads float constants in a different order; the stores of fx->mA8/mA4 come before mAC in a different order. Tried: call arity, symbol local, nested guard, loop goto, store lifetime, float temp: none improved. Next step: inspect last_diff rows ~100-260 and look at why 24 insns are missing (probably the node/s7 branch and constants being materialised per use, i.e. floats loaded from locals).",
   "by": "claude-sonnet-10",
@@ -10426,5 +10409,22 @@
   "score_before": 50800,
   "score_after": 50800,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e5e90f4aefea1037d97ffdcc57d1995078303432f867ce63552522c6468ab3db"
+ },
+ {
+  "function": "func_80004FB0",
+  "text": "Profile probe: this saved C scores 15344 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 17739 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480663.920469,
+  "score_before": 17739,
+  "score_after": 15344
+ },
+ {
+  "function": "func_80004FB0",
+  "text": "Tried a hand rewrite (kind==3 / 2 / 4 / default branches, f32 *(obj+off) stores, doubles reloaded from D_80063B70/78 each time): scored 23986, worse than saved 14833. Target frame is 0x78 and keeps the doubles in $f28/$f30 across calls (mfc1 $a2,$f28 x8; mtc1 $at,$f30). Mine used frame 0x60 and reloaded the constants 14 times. Target keeps s4=arg0, s6=arg2, s5=arg3 in saved registers.\nfull rewrite with per-kind branches and global doubles reloaded inline\nscore 23986, worse; frame 0x60 vs target 0x78",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594689.679959,
+  "score_before": 17739,
+  "score_after": 17739,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  }
 ]
