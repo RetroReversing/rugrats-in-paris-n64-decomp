@@ -20,7 +20,7 @@ s32 playSfx(s32); /* matched callee */
 s32 freeEffectObject(void *); /* matched callee */
 s32 randomRange(s32, s32); /* matched callee */
 void * createEffectTask(void *, s32, s32, s32, s32, s32, s32); /* matched callee */
-M2C_UNK func_80122F84(f32);                     /* extern */
+M2C_UNK isAimTargetValid(f32);                     /* extern */
 extern M2C_UNK gEffectSequenceDesc;
 
 /* If obj has sunk below the water line (y < 76.8), spawns a splash effect at its position and frees it */ void spawnSplashAndFree(void *obj) {
@@ -41,9 +41,9 @@ extern M2C_UNK gEffectSequenceDesc;
         M2C_FIELD(params, s32 *, 0x20) = randomRange(3, 5);
         M2C_FIELD(params, s32 *, 0x24) = 0x303080;
         if ((M2C_FIELD(params, f32 *, 0) > 25.6f) && (M2C_FIELD(params, f32 *, 8) > 25.6f)) {
-            func_80122F84(102.4f);
+            isAimTargetValid(102.4f);
         } else {
-            func_80122F84(25.6f);
+            isAimTargetValid(25.6f);
         }
         freeEffectObject(obj);
     }

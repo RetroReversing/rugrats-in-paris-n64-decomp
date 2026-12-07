@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796606356.159541,
- "revision": 4990,
+ "saved_at": 1796606381.2203789,
+ "revision": 4993,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15201,7 +15201,7 @@
   },
   "181428:2147662004": {
    "vram": 2147662004,
-   "function": "func_8002B8B4",
+   "function": "isSphereOffScreen",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15253,7 +15253,7 @@
   },
   "572452:2148675460": {
    "vram": 2148675460,
-   "function": "func_80122F84",
+   "function": "isAimTargetValid",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -21535,10 +21535,10 @@
    "matched_by": "manual-5a4709b3b98b43ac",
    "readable": true
   },
-  "func_8002B8B4": {
+  "isSphereOffScreen": {
    "vram": 2147662004,
    "matched_by": "manual-34e2c262afb143fa",
-   "readable": false
+   "readable": true
   },
   "initScriptState": {
    "vram": 2147662176,
@@ -24720,10 +24720,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80122F84": {
+  "isAimTargetValid": {
    "vram": 2148675460,
    "matched_by": "manual-f241eb1a6d714d6e",
-   "readable": false
+   "readable": true
   },
   "updatePeakValue": {
    "vram": 2148675460,
@@ -25485,7 +25485,7 @@
   "getFrustumNear": "local_source_1129576399759",
   "getFrustumFar": "local_source_1129576399760",
   "isBoxVisible": "local_source_1129576399762",
-  "func_8002B8B4": "local_source_1129576399763",
+  "isSphereOffScreen": "local_source_1129576399763",
   "releaseBackdropTaskSlot": "local_source_1129576399766",
   "emitModelDrawList": "local_source_1129576399768",
   "enableBackdrop": "local_source_1129576399769",
@@ -25647,7 +25647,7 @@
   "chooseAimTarget": "local_source_1129576400538",
   "updateCounterSprite": "local_source_1129576400451",
   "resetCdSpriteGroup": "local_source_1129576400374",
-  "func_80122F84": "local_source_1129576400540",
+  "isAimTargetValid": "local_source_1129576400540",
   "initDebrisOwner": "local_source_1129576400375",
   "setMenuCounterFromSlots": "local_source_1129576400452",
   "initMenuSprites": "local_source_1129576400453",
@@ -31174,7 +31174,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002B8B4",
+   "name": "isSphereOffScreen",
    "vram": 2147662004,
    "size": 168,
    "status": "open"
@@ -35386,7 +35386,7 @@
    "status": "open"
   },
   {
-   "name": "func_80122F84",
+   "name": "isAimTargetValid",
    "vram": 2148675460,
    "size": 144,
    "status": "open"
@@ -41157,6 +41157,12 @@
    "name": "isBoxVisible",
    "address": 2147661448,
    "size": 556,
+   "kind": "func"
+  },
+  {
+   "name": "isSphereOffScreen",
+   "address": 2147662004,
+   "size": 168,
    "kind": "func"
   },
   {
@@ -49273,6 +49279,13 @@
    "address": 2148675460,
    "size": 144,
    "kind": "func"
+  },
+  {
+   "name": "isAimTargetValid",
+   "address": 2148675460,
+   "size": 144,
+   "kind": "func",
+   "unit": "local_source_1129576400540"
   },
   {
    "name": "func_80122F9C_raw_slot_08",

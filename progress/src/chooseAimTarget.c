@@ -21,7 +21,7 @@ f32 approxXZDistance(void *, void *); /* matched callee */
 void * findTaskByMaskedId(s32, s32, void **); /* matched callee */
 void predictActorXZ(void *, f32, void *); /* matched callee */
 f32 vec3DistanceBetween(void *, void *); /* matched callee */
-s32 func_80122F84(void *);                          /* extern */
+s32 isAimTargetValid(void *);                          /* extern */
 extern f32 gTimeStep;
 extern M2C_UNK D_80127208;
 
@@ -51,7 +51,7 @@ extern M2C_UNK D_80127208;
     if (M2C_FIELD(aim, u32 *, 0x14) != 3) {
         if (M2C_FIELD(aim, u32 *, 0x10) == -1U) {
             bestScore = 0.0f;
-        } else if (!(func_80122F84(aim) & 0xFF)) {
+        } else if (!(isAimTargetValid(aim) & 0xFF)) {
             bestScore = 0.0f;
             M2C_FIELD(aim, u32 *, 0x10) = -1U;
         } else {
