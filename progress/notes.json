@@ -10352,23 +10352,6 @@
   "score_after": 165
  },
  {
-  "function": "allocVoiceSlot",
-  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594255.543964,
-  "score_before": 6560,
-  "score_after": 6560,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
- },
- {
-  "function": "allocVoiceSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595988.569945,
-  "score_before": 6350,
-  "score_after": 6350
- },
- {
   "function": "emitTexturedQuad",
   "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10384,5 +10367,22 @@
   "score_before": 8570,
   "score_after": 7215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "Not attempted in depth. The saved candidate doesn't compile: it uses undeclared names and is m2c goto soup. Target is 359 insns. Next step: restore saved_best (6350) and rewrite from scratch with a struct for the 0x1A0-byte voice slot and a 4-byte link table {prev,next,u16 refcount}. The two list-walk loops (D_80109B1C chain, then D_8010957D/D_800BEC21 rows) should be nested for/while loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594255.543964,
+  "score_before": 6560,
+  "score_after": 6560,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:debdb0e427cdec3d739182247d9b7b25a1e856f178230d288b36a4156003a77e"
+ },
+ {
+  "function": "allocVoiceSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved C doesn't compile (undeclared externs: gVoiceFreeHead, D_8011BF46, D_8011FC7A, gVoiceLinks, D_8011FC79, gVoiceLastIndex). Next step: rewrite from scratch with a 0x1A0-byte voice slot struct and a 4-byte link table {prev, next, u16 refcount}, with the two list-walk loops as nested for/while.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595988.569945,
+  "score_before": 6350,
+  "score_after": 6350
  }
 ]

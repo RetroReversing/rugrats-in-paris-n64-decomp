@@ -23134,7 +23134,7 @@
   "allocVoiceSlot": {
    "vram": 2147769352,
    "matched_by": "manual-c0f9beefb6fb4f96",
-   "readable": false
+   "readable": true
   },
   "releaseAudioVoice": {
    "vram": 2147770788,

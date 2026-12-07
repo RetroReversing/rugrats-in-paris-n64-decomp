@@ -26,7 +26,7 @@ inline static int inline_fn(s32 arg0)
 }
 
 /* Picks a voice slot for soundId: reuses the oldest matching voice when over the limit, else takes a free one; returns -1 on failure. */
-s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
+/* Picks a voice slot for soundId: reuses the oldest matching voice when over the limit, else takes a free one; returns -1 on failure. */ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
 {
   u32 used;
   u32 limit;
