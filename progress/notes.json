@@ -9044,14 +9044,6 @@
   "score_after": 10546
  },
  {
-  "function": "steerActorTowardTarget",
-  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480677.81682,
-  "score_before": 9207,
-  "score_after": 7214
- },
- {
   "function": "func_8012406C",
   "text": "Profile probe: this saved C scores 10641 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 22771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9186,14 +9178,6 @@
   "created_at": 1796485275.605234,
   "score_before": 30062,
   "score_after": 12105
- },
- {
-  "function": "steerActorTowardTarget",
-  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796486018.2363038,
-  "score_before": 8248,
-  "score_after": 6510
  },
  {
   "function": "nextRandom",
@@ -10369,15 +10353,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  },
  {
-  "function": "steerActorTowardTarget",
-  "text": "Matched 5880 -> 0 by a plain rewrite (getMenuItemWidth callee, f32 aimActorAtTarget return, extern f32 gWaypoints[][3], *arg1 read after the call, d[1]=0.0f after d[0]). Library gap closed: unprototyped_arg_sign_cast (decomp-repair#2710). Open gap: a stack-array element store m2c dropped from one arm.",
-  "by": "manual-9722a81af69f4b1d",
-  "created_at": 1796601775.387769,
-  "score_before": 7514,
-  "score_after": 0,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4b91202d6cae0c53130a58ba5b111427e4f7a88c880c0ffcf1f9a8e116a7bdc3"
- },
- {
   "function": "func_80121DAC_raw_slot_06",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried nothing: this function has a known bad start boundary (the extent begins mid-function), so no C can match it until the boundary is fixed in Review function boundaries. Moving on.",
   "by": "manual-c0f9beefb6fb4f96",
@@ -10408,5 +10383,30 @@
   "created_at": 1796605984.096736,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "steerActorTowardTarget",
+  "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480677.81682,
+  "score_before": 9207,
+  "score_after": 7214
+ },
+ {
+  "function": "steerActorTowardTarget",
+  "text": "Profile probe: this saved C scores 6510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 8248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796486018.2363038,
+  "score_before": 8248,
+  "score_after": 6510
+ },
+ {
+  "function": "steerActorTowardTarget",
+  "text": "Matched 5880 -> 0 by a plain rewrite (getMenuItemWidth callee, f32 aimActorAtTarget return, extern f32 gWaypoints[][3], *arg1 read after the call, d[1]=0.0f after d[0]). Library gap closed: unprototyped_arg_sign_cast (decomp-repair#2710). Open gap: a stack-array element store m2c dropped from one arm.",
+  "by": "manual-9722a81af69f4b1d",
+  "created_at": 1796601775.387769,
+  "score_before": 7514,
+  "score_after": 0,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4b91202d6cae0c53130a58ba5b111427e4f7a88c880c0ffcf1f9a8e116a7bdc3"
  }
 ]
