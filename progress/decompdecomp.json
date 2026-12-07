@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605173.5459998,
- "revision": 4943,
+ "saved_at": 1796605228.0226712,
+ "revision": 4946,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15664,7 +15664,7 @@
   },
   "567200:2148670208": {
    "vram": 2148670208,
-   "function": "func_80121B00",
+   "function": "loadCharacterCueAssets",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15690,7 +15690,7 @@
   },
   "347792:2147828368": {
    "vram": 2147828368,
-   "function": "func_80054290",
+   "function": "formatFloatGeneral",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15776,8 +15776,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "652820:2148664900": {
    "vram": 2148664900,
@@ -15820,7 +15819,7 @@
   },
   "566160:2148669168": {
    "vram": 2148669168,
-   "function": "func_801216F0",
+   "function": "runResultTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -17918,8 +17917,8 @@
   },
   "func_8000B7C8": {
    "vram": 2147530696,
-   "best_score": 8109,
-   "best_by": "permuter"
+   "best_score": 6175,
+   "best_by": "manual-d1b1a8c977cc462e"
   },
   "setCountdownTime": {
    "vram": 2147531880,
@@ -24021,10 +24020,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80054290": {
+  "formatFloatGeneral": {
    "vram": 2147828368,
    "matched_by": "manual-0a85ce9545fa4a5b",
-   "readable": false
+   "readable": true
   },
   "formatToBuffer": {
    "vram": 2147828880,
@@ -24396,7 +24395,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801216F0": {
+  "runResultTask": {
    "vram": 2148669168,
    "matched_by": "manual-7ebf2b7860dc44ff",
    "readable": false
@@ -24471,10 +24470,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80121B00": {
+  "loadCharacterCueAssets": {
    "vram": 2148670208,
    "matched_by": "manual-2414111a38b5422a",
-   "readable": false
+   "readable": true
   },
   "spawnBottomRightSprite": {
    "vram": 2148670224,
@@ -25549,7 +25548,7 @@
   "func_80053C18": "local_source_1129576400309",
   "format_exponent_digits": "local_source_1129576400311",
   "convertNumberToDigits": "local_source_1129576400312",
-  "func_80054290": "local_source_1129576400314",
+  "formatFloatGeneral": "local_source_1129576400314",
   "sqrt": "local_source_1129576400320",
   "strcpy": "local_source_1129576400321",
   "strncmp": "local_source_1129576400322",
@@ -25598,7 +25597,7 @@
   "runRaceResultTask": "local_source_1129576400514",
   "freeAllDebrisSlots": "local_source_1129576400625",
   "spawnLinkedEffect": "local_source_1129576400428",
-  "func_801216F0": "local_source_1129576400517",
+  "runResultTask": "local_source_1129576400517",
   "func_8011BE40": "local_source_1129576400633",
   "spawnSplashAndFree": "local_source_1129576400409",
   "freeAttachedDebris": "local_source_1129576400576",
@@ -25611,7 +25610,7 @@
   "onLinkedPairReleased": "local_source_1129576400431",
   "spawnWobbleEffect": "local_source_1129576400433",
   "spawnStrongWobbleEffect": "local_source_1129576400434",
-  "func_80121B00": "local_source_1129576400522",
+  "loadCharacterCueAssets": "local_source_1129576400522",
   "spawnBottomRightSprite": "local_source_1129576400473",
   "spawnSparksAtJoint13": "local_source_1129576400435",
   "polyHitsLinkedPoly": "local_source_1129576400411",
@@ -34481,7 +34480,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054290",
+   "name": "formatFloatGeneral",
    "vram": 2147828368,
    "size": 512,
    "status": "open"
@@ -34991,7 +34990,7 @@
    "status": "open"
   },
   {
-   "name": "func_801216F0",
+   "name": "runResultTask",
    "vram": 2148669168,
    "size": 512,
    "status": "open"
@@ -35081,7 +35080,7 @@
    "status": "open"
   },
   {
-   "name": "func_80121B00",
+   "name": "loadCharacterCueAssets",
    "vram": 2148670208,
    "size": 516,
    "status": "open"
@@ -44281,6 +44280,12 @@
    "kind": "func"
   },
   {
+   "name": "formatFloatGeneral",
+   "address": 2147828368,
+   "size": 512,
+   "kind": "func"
+  },
+  {
    "name": "formatToBuffer",
    "address": 2147828880,
    "size": 3232,
@@ -48352,6 +48357,12 @@
    "kind": "func"
   },
   {
+   "name": "runResultTask",
+   "address": 2148669168,
+   "size": 512,
+   "kind": "func"
+  },
+  {
    "name": "func_80121770_raw_slot_03",
    "address": 2148669296,
    "size": 500,
@@ -48503,6 +48514,12 @@
   },
   {
    "name": "func_80121B00_raw_slot_05",
+   "address": 2148670208,
+   "size": 516,
+   "kind": "func"
+  },
+  {
+   "name": "loadCharacterCueAssets",
    "address": 2148670208,
    "size": 516,
    "kind": "func"
@@ -54300,7 +54317,7 @@
   },
   {
    "address": 2148662664,
-   "type": "s32",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {

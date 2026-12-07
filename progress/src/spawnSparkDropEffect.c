@@ -20,7 +20,7 @@ void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 void *allocChunkData(s32); /* matched callee */
 extern M2C_UNK gSparkFrameList;
-extern M2C_UNK func_801216F0;
+extern M2C_UNK runResultTask;
 extern M2C_UNK func_80121D48;
 
 /* Spawns a spark drop high above the stage, with a trailing child effect linked through its state block. */ void spawnSparkDropEffect(void) {
@@ -47,7 +47,7 @@ extern M2C_UNK func_80121D48;
             M2C_FIELD(trail, f32 *, 0xA8) = 186.88f;
             M2C_FIELD(trail, f32 *, 0xAC) = (f32) M2C_FIELD(drop, f32 *, 0xAC);
         }
-        M2C_FIELD(drop, M2C_UNK **, 0x90) = (void *) (&func_801216F0 + 0x20);
+        M2C_FIELD(drop, M2C_UNK **, 0x90) = (void *) (&runResultTask + 0x20);
         M2C_FIELD(drop, s32 *, 0x120) = 0x1F000036;
         M2C_FIELD(drop, M2C_UNK **, 0xA0) = &gSparkFrameList;
         M2C_FIELD(drop, f32 *, 0x104) = -3.072f;

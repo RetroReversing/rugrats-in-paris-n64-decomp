@@ -34,12 +34,12 @@ extern s32 gSpriteSequenceFlags;
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 
-/* Task for the end of a two-racer duel: spins the turn angle, then plays the win or lose sprite and sfx and records the menu choice. */ void runDuelResultTask(void) {
+/* Task for the end of a two-racer duel: spins the turn angle, then plays the win or lose sprite and sfx and records the menu choice. */ /* Task for the end of a two-racer duel: spins the turn angle, then plays the win or lose sprite and sfx and records the menu choice. */ void runDuelResultTask(void) {
     f32 winPos[3];
     s32 frame;
     void *self;
     void *partner;
-    void *selfEffect;
+    void *selfSfxBank;
 
     partner = M2C_FIELD(&gLinkedPair, M2C_UNK **, 4);
     self = M2C_FIELD(&gLinkedPair, M2C_UNK **, 0);
@@ -47,7 +47,7 @@ extern s32 setSpriteTintGreen;
         s32 *flags = &gSpriteSequenceFlags;
         *flags |= 0x100;
     }
-    selfEffect = M2C_FIELD(self, M2C_UNK **, 0x1EC);
+    selfSfxBank = M2C_FIELD(self, M2C_UNK **, 0x1EC);
 
     for (frame = 29; frame != -1; frame--) {
         turnAngle -= 0.10471975f;
@@ -68,7 +68,7 @@ extern s32 setSpriteTintGreen;
         frame = (s32)&gControllers;
         waitSpriteFrames((void *)frame, 0x64, 8U, 0);
         freeSpritesByGroup(0x300);
-        playSfxFromBank(M2C_FIELD(selfEffect, s32 *, 8), 0x1C);
+        playSfxFromBank(M2C_FIELD(selfSfxBank, s32 *, 8), 0x1C);
         func_800082C8((M2C_UNK *)frame, winPos, 6, 1);
     } else {
         playSfxFromBank(6, 0x1C);

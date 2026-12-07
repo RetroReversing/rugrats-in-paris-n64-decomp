@@ -32,7 +32,7 @@ extern f32 turnAngle ;
 extern s32 gSpriteSequenceFlags [ ] ;
 extern s32 setSpriteTintDefault ;
 extern s32 setSpriteTintGreen ;
-void func_801216F0 ( s32 arg0 ) {
+void runResultTask ( s32 arg0 ) {
 f32 __repair_pin_0 ;
 f32 sp10 [ 3 ] ;
 s32 var_s0 ;

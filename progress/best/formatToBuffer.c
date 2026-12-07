@@ -24,7 +24,7 @@ M2C_UNK beginTextBuffer(s8);                          /* extern */
 u8 *func_80053C18(s32, s32, u32);                   /* extern */
 s32 convertNumberToDigits(f64, s32, s32 *, s32 *);          /* extern */
 s32 formatNumberToBuffer(f64, s32, s32 *, s32 *);          /* extern */
-u8 *func_80054290(f64, s32, u8 *);                  /* extern */
+u8 *formatFloatGeneral(f64, s32, u8 *);                  /* extern */
 M2C_UNK strcpy(u8 *, s32);                          /* extern */
 s32 strlen(u8 *);                   /* extern */
 extern u8 D_80066C20;
@@ -553,7 +553,7 @@ block_99:
                 var_s4 |= 0x100;
             }
             D_80061C56 = var_s0 - 2;
-            var_s2 = func_80054290(var_fa0, var_s5, &D_801171B1);
+            var_s2 = formatFloatGeneral(var_fa0, var_s5, &D_801171B1);
             goto block_99;
         case 0x29:                                  /* switch 2 */
             var_s3 = ((s32) (var_s3 + 3) & ~3) + 4;
