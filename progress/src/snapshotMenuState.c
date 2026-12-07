@@ -66,7 +66,7 @@ extern SaveF7D8 gMenuStateBlock;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
-extern s32 D_8011F7F0;
+extern s32 gFreeSlotMask;
 extern u16 gSelectedSfxSlot;
 extern u16 gMenuChoice;
 extern u16 D_8011F7F8;
@@ -113,7 +113,7 @@ extern u8 gSfxVariant;
         D_800BE948 = D_8011F7EC;
 
 
-        D_800BE94C = D_8011F7F0;
+        D_800BE94C = gFreeSlotMask;
         for (i = 0; i < 5; i++) {
             D_800BE93C.unk26[i] = gMenuStateBlock.unk2E[i];
             D_800BE93C.unk1C[i] = gMenuStateBlock.unk24[i];

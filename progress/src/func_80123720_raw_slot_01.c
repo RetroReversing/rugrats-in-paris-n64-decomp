@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 s32 checkPointAgainstFacePlanes(void *, void *, void *, s32); /* matched callee */
 void offsetPointFromOrigin(void *, void *, void *); /* matched callee */
 s32 getChainLinkValue(); /* matched callee */
-extern u8 D_800C0D7C[];
+extern u8 gResourceRequests[];
 s16 func_80123720_raw_slot_01(s32 arg0) {
     u8 sp10[0x10];
     u8 sp20[0x10];
@@ -26,7 +26,7 @@ s16 func_80123720_raw_slot_01(s32 arg0) {
     s32 temp_s3;
     void *temp_s0;
 
-    temp_s3 = getChainLinkValue(D_800C0D7C, 0x3E8) + 4;
+    temp_s3 = getChainLinkValue(gResourceRequests, 0x3E8) + 4;
     for (var_s1 = 0; var_s1 < 4; var_s1++) {
         temp_s0 = M2C_FIELD(((var_s1 * 4) + temp_s3), M2C_UNK **, 0x130);
         offsetPointFromOrigin(arg0 + 0x68, temp_s0 + 0x14, sp20);

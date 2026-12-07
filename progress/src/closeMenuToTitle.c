@@ -23,7 +23,7 @@ extern s8 gMenuState;
 typedef struct { s32 v; } S_BH; extern S_BH gButtonsHeld;
 typedef struct { s32 v; } S_BP; extern S_BP gButtonsPressed;
 
-void func_8000EAA0(void) {
+/* Closes the menu, clears its sprites and input state, then starts the title screen task (or queues a restart if one is already running) when the current sound variant allows it. */ void closeMenuToTitle(void) {
     freeSprite(gMenuCursor);
     freeObjectsById(0xFE02);
     forEachSprite(&setSpriteLayerOffsetDown);

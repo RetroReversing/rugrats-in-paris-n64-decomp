@@ -2,17 +2,17 @@ typedef struct {
     f32 x, y, z, w;
 } Quat;
 
-u8 func_800230D0(Quat *);
+u8 normalizeQuat(Quat *);
 f64 sqrt(f64);
 
 /* Converts the rotation in the upper 3x3 of m to a quaternion (Shepperd's method). Does
-   nothing unless func_800230D0 accepts quat. */
+   nothing unless normalizeQuat accepts quat. */
 void matrixToQuaternion(f32 m[4][4], Quat *quat) {
     f32 trace, root;
     f32 tmpQuat[4];
     s32 i, j, k;
 
-    if (func_800230D0(quat)) {
+    if (normalizeQuat(quat)) {
         s32 nxt[3] = { 1, 2, 0 };
 
         trace = m[0][0] + (m[1][1] + m[2][2]);

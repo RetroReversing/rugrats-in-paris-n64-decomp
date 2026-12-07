@@ -38,7 +38,7 @@ extern M2C_UNK setSpriteTintSpecial;
 extern M2C_UNK setSpriteTintBlue;
 extern M2C_UNK func_80124F00;
 extern M2C_UNK func_801253D4;
-extern M2C_UNK func_801254DC;
+extern M2C_UNK quadHitsEntity;
 
 void func_80133828(void) {
     s32 *var_s3;
@@ -59,7 +59,7 @@ void func_80133828(void) {
     void *temp_v1;
 
     var_s4 = 0;
-    M2C_FIELD(&func_801254DC, s8 *, 5) = 1;
+    M2C_FIELD(&quadHitsEntity, s8 *, 5) = 1;
     M2C_FIELD(&func_801253D4, s32 *, 0xF0) = 0;
     temp_s0 = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
     var_s4 = spawnSpritePos(0xCD00, 0x11000015, (f32) ((getPendingEntryByte14(0x11000014) & 0xFFFF) + 0x19), 40.0f, 0);
@@ -89,7 +89,7 @@ void func_80133828(void) {
     D_80123FA0 = (getPendingEntryByte14(0x11000014) & 0xFFFF) + 0x84;
     spawnSpriteList(&D_80123FA0 - 8, 0xCD01);
     applyToObjectsById(0xCD01, &setSpriteTintBlue);
-    temp_v1 = M2C_FIELD(&func_801254DC, M2C_UNK **, 0x34);
+    temp_v1 = M2C_FIELD(&quadHitsEntity, M2C_UNK **, 0x34);
     D_80123FA4 = 0x81;
     M2C_FIELD(&func_801253D4, s32 *, 0xF0) = 0;
     var_s4_2 = 0;
@@ -126,7 +126,7 @@ for (;;)
         var_s7 += 0x12;
         var_s4_2 += 1;
         var_s3 += 4;
-        if (var_s4_2 >= M2C_FIELD(M2C_FIELD(&func_801254DC, M2C_UNK **, 0x34), s32 *, 4)) {
+        if (var_s4_2 >= M2C_FIELD(M2C_FIELD(&quadHitsEntity, M2C_UNK **, 0x34), s32 *, 4)) {
             /* Duplicate return node #18. Try simplifying control flow for better match */
             writeDecimalInt(temp_s6, (u16) M2C_FIELD(&func_801253D4, s32 *, 0xF0), 0);
             D_80123FA0 = (getPendingEntryByte14(0x11000014) & 0xFFFF) + 0x84;

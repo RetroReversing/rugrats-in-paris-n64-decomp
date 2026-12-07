@@ -20,7 +20,7 @@ void spawnSpriteGroup(s32, s32, s32 *); /* matched callee */
 void spawnSpriteList(s32 *, s32); /* matched callee */
 void freeObjectsById(s32); /* matched callee */
 void freeSpritesByGroup(s32); /* matched callee */
-s32 func_80120644_raw_slot_09(M2C_UNK);             /* extern */
+s32 findFreeSpriteSlot(M2C_UNK);             /* extern */
 extern M2C_UNK D_80059A24;
 extern s32 D_80059A70;
 extern s32 setSpriteTintDefault;
@@ -29,13 +29,13 @@ extern M2C_UNK stepEntityPhysics;
 /* Tries sprite slots 2, 3, 0 and 1 in turn; if all are busy, frees the group 0x8000 sprites and objects 0x1FE/0x1FD, respawns the default sprites, and uses slot 2. Stores the chosen slot in the table at stepEntityPhysics + 0xD0. */ void acquireDefaultSpriteSlot(void) {
     s32 slot;
 
-    slot = func_80120644_raw_slot_09(2);
+    slot = findFreeSpriteSlot(2);
     if (slot == -1) {
-        slot = func_80120644_raw_slot_09(3);
+        slot = findFreeSpriteSlot(3);
         if (slot == -1) {
-            slot = func_80120644_raw_slot_09(0);
+            slot = findFreeSpriteSlot(0);
             if (slot == -1) {
-                slot = func_80120644_raw_slot_09(1);
+                slot = findFreeSpriteSlot(1);
                 if (slot == -1) {
                     slot = 2;
                     freeSpritesByGroup(0x8000);

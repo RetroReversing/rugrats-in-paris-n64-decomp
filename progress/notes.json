@@ -2516,7 +2516,7 @@
   "score_after": 225
  },
  {
-  "function": "func_800298F0",
+  "function": "resolveResourceBlockTables",
   "text": "Profile probe: this saved C scores 364 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 524 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795963075.898745,
@@ -2932,7 +2932,7 @@
   "score_after": 415
  },
  {
-  "function": "func_80029800",
+  "function": "relocateResourceBlock",
   "text": "Profile probe: this saved C scores 1269 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1429 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795964502.261439,
@@ -3212,7 +3212,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800298F0",
+  "function": "resolveResourceBlockTables",
   "text": "Profile probe: this saved C scores 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795965466.424754,
@@ -3252,7 +3252,7 @@
   "score_after": 330
  },
  {
-  "function": "func_80029800",
+  "function": "relocateResourceBlock",
   "text": "Profile probe: this saved C scores 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795965474.0024178,
@@ -4564,7 +4564,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80029800",
+  "function": "relocateResourceBlock",
   "text": "Profile probe: this saved C scores 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1009 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795973413.2018912,
@@ -4692,7 +4692,7 @@
   "score_after": 1128
  },
  {
-  "function": "func_801254DC",
+  "function": "quadHitsEntity",
   "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1848 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795974654.203539,
@@ -4724,7 +4724,7 @@
   "score_after": 400
  },
  {
-  "function": "func_8000EAA0",
+  "function": "closeMenuToTitle",
   "text": "Profile probe: this saved C scores 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795974966.5110242,
@@ -4788,7 +4788,7 @@
   "score_after": 725
  },
  {
-  "function": "func_800119AC",
+  "function": "showRecordEntryText",
   "text": "Profile probe: this saved C scores 2468 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795975437.733345,
@@ -5236,7 +5236,7 @@
   "score_after": 565
  },
  {
-  "function": "func_801254DC",
+  "function": "quadHitsEntity",
   "text": "Profile probe: this saved C scores 774 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (20 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795981561.727413,
@@ -5252,7 +5252,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8000EAA0",
+  "function": "closeMenuToTitle",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795981697.003052,
@@ -5324,7 +5324,7 @@
   "score_after": 555
  },
  {
-  "function": "func_800119AC",
+  "function": "showRecordEntryText",
   "text": "Profile probe: this saved C scores 1115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795981948.76451,
@@ -5340,7 +5340,7 @@
   "score_after": 960
  },
  {
-  "function": "func_800230D0",
+  "function": "normalizeQuat",
   "text": "Profile probe: this saved C scores 295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795981964.9161758,
@@ -5708,7 +5708,7 @@
   "score_after": 3400
  },
  {
-  "function": "func_80029800",
+  "function": "relocateResourceBlock",
   "text": "Profile probe: this saved C scores 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795984310.878756,
@@ -6852,7 +6852,7 @@
   "score_after": 100
  },
  {
-  "function": "func_800298F0",
+  "function": "resolveResourceBlockTables",
   "text": "Profile probe: this saved C scores 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795993687.317031,
@@ -6876,7 +6876,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80029800",
+  "function": "relocateResourceBlock",
   "text": "Profile probe: this saved C scores 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1009 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795993976.198405,
@@ -6948,7 +6948,7 @@
   "score_after": 1285
  },
  {
-  "function": "func_801254DC",
+  "function": "quadHitsEntity",
   "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795994901.787194,
@@ -8628,7 +8628,7 @@
   "score_after": 1572
  },
  {
-  "function": "func_801254DC",
+  "function": "quadHitsEntity",
   "text": "Profile probe: this saved C scores 1061 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 1221 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480412.7605,
@@ -8636,7 +8636,7 @@
   "score_after": 1061
  },
  {
-  "function": "func_8012B0F8",
+  "function": "updateLaunchVelocity",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480413.94239,
@@ -8652,7 +8652,7 @@
   "score_after": 761
  },
  {
-  "function": "func_8011E494",
+  "function": "tryLandOnSurface",
   "text": "Profile probe: this saved C scores 526 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480416.7424152,
@@ -8668,12 +8668,20 @@
   "score_after": 820
  },
  {
-  "function": "func_800230D0",
+  "function": "normalizeQuat",
   "text": "Profile probe: this saved C scores 295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480417.063112,
   "score_before": 835,
   "score_after": 295
+ },
+ {
+  "function": "updateLaunchPhase",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 5187 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480418.7032268,
+  "score_before": 5187,
+  "score_after": 1640
  },
  {
   "function": "spawnDebrisPiece",
@@ -9090,6 +9098,14 @@
   "created_at": 1796481397.758629,
   "score_before": 1163,
   "score_after": 1012
+ },
+ {
+  "function": "updateLaunchPhase",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796482152.361193,
+  "score_before": 4117,
+  "score_after": 1640
  },
  {
   "function": "spawnDebrisPiece",
@@ -10386,19 +10402,11 @@
   "score_after": 165
  },
  {
-  "function": "updateLaunchPhase",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 5187 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480418.7032268,
-  "score_before": 5187,
-  "score_after": 1640
- },
- {
-  "function": "updateLaunchPhase",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O3 (another optimisation level of its compiler), the saved C scores 4117 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796482152.361193,
-  "score_before": 4117,
-  "score_after": 1640
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: known bad start boundary for this raw slot (coordinator list); needs Review function boundaries before matching.",
+  "by": "manual-2a45bf5ec8bd4e21",
+  "created_at": 1796605984.096736,
+  "score_before": 165,
+  "score_after": 165
  }
 ]

@@ -21,31 +21,31 @@ float sinRad(float); /* matched callee */
 extern s16 gPlayerInputActive;
 extern s16 gLinkedOnGround;
 
-s32 func_8012B0F8(void *arg0, s32 *arg1) {
-    f32 temp_fv0;
-    u16 temp_a0;
+/* Per-frame launch motion handler: sets horizontal velocity from the heading, applies gravity while airborne, and tracks player input near the end of the launch. */ s32 updateLaunchVelocity(void *actor, s32 *vertVel) {
+    f32 sinSpeed;
+    u16 phase;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), M2C_UNK **, 0x10), u16 *, 6);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    if ((s16) temp_a0 < 2) {
-        M2C_FIELD(arg0, f32 *, 0xA0) = (f32) (cosRad(M2C_FIELD(arg0, f32 *, 0x78)) * 896.0f);
-        temp_fv0 = sinRad(M2C_FIELD(arg0, f32 *, 0x78)) * 896.0f;
-        M2C_FIELD(arg0, f32 *, 0xA4) = 1024.0f;
-        M2C_FIELD(arg0, f32 *, 0xA8) = temp_fv0;
+    phase = M2C_FIELD(M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 4), M2C_UNK **, 0x10), u16 *, 6);
+    M2C_FIELD(actor, s32 *, 0x20) = 0;
+    if ((s16) phase < 2) {
+        M2C_FIELD(actor, f32 *, 0xA0) = (f32) (cosRad(M2C_FIELD(actor, f32 *, 0x78)) * 896.0f);
+        sinSpeed = sinRad(M2C_FIELD(actor, f32 *, 0x78)) * 896.0f;
+        M2C_FIELD(actor, f32 *, 0xA4) = 1024.0f;
+        M2C_FIELD(actor, f32 *, 0xA8) = sinSpeed;
     } else {
-        if ((s16) temp_a0 < 0xE) {
+        if ((s16) phase < 0xE) {
             if (gLinkedOnGround == 0) {
-                *arg1 -= 8;
+                *vertVel -= 8;
                 return 1;
             }
         }
-        if ((s16) temp_a0 >= 0xD) {
+        if ((s16) phase >= 0xD) {
             if (gPlayerInputActive != 0) {
-                M2C_FIELD(arg0, s32 *, 0x20) = 1;
+                M2C_FIELD(actor, s32 *, 0x20) = 1;
             } else {
-                M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;
-                M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
-                M2C_FIELD(arg0, s32 *, 0x20) = 0;
+                M2C_FIELD(actor, f32 *, 0xA0) = 0.0f;
+                M2C_FIELD(actor, f32 *, 0xA8) = 0.0f;
+                M2C_FIELD(actor, s32 *, 0x20) = 0;
             }
         }
     }

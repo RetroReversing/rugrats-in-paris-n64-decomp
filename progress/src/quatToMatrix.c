@@ -1,10 +1,10 @@
 typedef struct { f32 x, y, z, w; } Quat_234FC;
-u8 func_800230D0(Quat_234FC *);
+u8 normalizeQuat(Quat_234FC *);
 
-/* Converts a unit quaternion into a 4x4 rotation matrix; does nothing if func_800230D0 rejects the quaternion. */ void quatToMatrix(Quat_234FC *quat, f32 matrix[4][4]) {
+/* Converts a unit quaternion into a 4x4 rotation matrix; does nothing if normalizeQuat rejects the quaternion. */ void quatToMatrix(Quat_234FC *quat, f32 matrix[4][4]) {
     f32 wx, wy, wz, xx, yy, yz, xy, xz, zz, x2, y2, z2;
 
-    if (func_800230D0(quat)) {
+    if (normalizeQuat(quat)) {
         x2 = quat->x + quat->x;
         y2 = quat->y + quat->y;
         z2 = quat->z + quat->z;

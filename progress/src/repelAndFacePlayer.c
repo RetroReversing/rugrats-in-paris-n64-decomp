@@ -23,7 +23,7 @@ extern struct {
     f32 unk10;
     u8 pad14[8];
     s32 unk1C;
-} func_801254DC;
+} quadHitsEntity;
 
 /* Keeps a nearby actor at least 51.2 units from the player, then turns the actor and the player to face each other. */ void repelAndFacePlayer(Actor_1325FC *arg0) {
     Vec3f_1325FC sp10;
@@ -55,10 +55,10 @@ extern struct {
         turnAngle += 6.283185f;
     }
     newYaw = arg0->yaw + turnAngle;
-    func_801254DC.unk1C = 1;
+    quadHitsEntity.unk1C = 1;
     arg0->yaw = newYaw;
     playerActor->yaw = newYaw;
     setActorAnimation(arg0, 0x800, 0);
-    func_801254DC.unkC = 4.712389f;
-    func_801254DC.unk10 = 576.0f;
+    quadHitsEntity.unkC = 4.712389f;
+    quadHitsEntity.unk10 = 576.0f;
 }

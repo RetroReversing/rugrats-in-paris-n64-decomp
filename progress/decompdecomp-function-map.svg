@@ -782,7 +782,7 @@
 <g><title>setSpriteLayerOffsetDown: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EAA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>closeMenuToTitle: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>returnToMainMenu: {&#x27;matched&#x27;: 1}</title>
@@ -953,7 +953,7 @@
 <g><title>decodeTextChars: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800119AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>showRecordEntryText: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuItemView: {&#x27;matched&#x27;: 1}</title>
@@ -1955,7 +1955,7 @@
 <g><title>buildLookAtMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800230D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>normalizeQuat: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>matrixToQuaternion: {&#x27;matched&#x27;: 1}</title>
@@ -2636,10 +2636,10 @@
 <g><title>relocateNodeTree: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029800: {&#x27;matched&#x27;: 1}</title>
+<g><title>relocateResourceBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800298F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resolveResourceBlockTables: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadResourceTable: {&#x27;matched&#x27;: 1}</title>
@@ -4523,7 +4523,7 @@
 <g><title>sumWeightsForAllIds: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012B0F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLaunchVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tableHasWeightId: {&#x27;matched&#x27;: 1}</title>
@@ -4559,7 +4559,7 @@
 <g><title>runSlotCountdownTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80120644_raw_slot_09: {&#x27;matched&#x27;: 1}</title>
+<g><title>findFreeSpriteSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMenuItemWidth: {&#x27;matched&#x27;: 1}</title>
@@ -4739,7 +4739,7 @@
 <g><title>updateObjFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011E494: {&#x27;matched&#x27;: 1}</title>
+<g><title>tryLandOnSurface: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnJointSparkVolleys: {&#x27;matched&#x27;: 1}</title>
@@ -4964,7 +4964,7 @@
 <g><title>freeActorDebris: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801254DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>quadHitsEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnPositionedEffect: {&#x27;matched&#x27;: 1}</title>

@@ -3,7 +3,7 @@ extern s32 gSpriteSequenceFlags;
 extern s32 D_8011F7E0;
 extern s32 D_8011F7E4;
 extern s32 D_8011F7EC;
-extern s32 D_8011F7F0;
+extern s32 gFreeSlotMask;
 extern s16 gSelectedSfxSlot;
 extern s16 gMenuChoice;
 extern s16 D_8011F7F8;
@@ -35,7 +35,7 @@ void resetMenuState(void) {
     }
     i = 0;
     gSelectedSfxSlot = 4;
-    D_8011F7F0 = 0x1FFF;
+    gFreeSlotMask = 0x1FFF;
     gNumPlayers = 1;
     gSfxNameIndex = 0;
     gSfxTestNumber = 0;

@@ -26,7 +26,7 @@ extern char gSlotInUse[];
 extern s32 gMenuItemBase;
 extern void *gMenuItemTable;
 
-extern u8 D_800C0D7C[];
+extern u8 gResourceRequests[];
 /* Sets up the 12 menu item objects: flags them visible, sizes and scales the highlight and row sprites, and stores each item's start position for its slide-in. */ void setupMenuItemLayout(void) {
     s32 *temp_v1;
     s32 temp_v0;
@@ -42,7 +42,7 @@ s32 __repair_phase_var_s1_2;
     void *temp_v0_2;
     void *var_a0;
 
-    var_s1_2 = getChainLinkValue(D_800C0D7C, 0x3E8);
+    var_s1_2 = getChainLinkValue(gResourceRequests, 0x3E8);
     var_s1 = 0;
     var_a0 = gMenuItemTable;
     temp_v0 = var_s1_2 + 4;

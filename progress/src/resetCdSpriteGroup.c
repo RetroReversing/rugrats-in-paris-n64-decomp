@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 void freeSpritesByGroup(s32); /* matched callee */
-extern M2C_UNK func_801254DC;
+extern M2C_UNK quadHitsEntity;
 
-/* Clears the state byte at offset 5 of the object at func_801254DC, then frees sprite group 0xCD00. */ void resetCdSpriteGroup(void) {
-    M2C_FIELD(&func_801254DC, s8 *, 5) = 0;
+/* Clears the state byte at offset 5 of the object at quadHitsEntity, then frees sprite group 0xCD00. */ void resetCdSpriteGroup(void) {
+    M2C_FIELD(&quadHitsEntity, s8 *, 5) = 0;
     freeSpritesByGroup(0xCD00);
 }

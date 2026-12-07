@@ -3,7 +3,7 @@ s32 isMemCardPlugged(void);
 void writeDecimalInt(s32, s32, s32);
 void spawnSpriteList(void *, s32);
 void refreshMenuItem(void *, u16);
-void func_800119AC(s32, void *, s32);
+void showRecordEntryText(s32, void *, s32);
 void queryMemCardFileStates(void *, void *, s32 *);
 void freeObjectsById(s32);
 void applyToObjectsById(s32, void *);
@@ -62,7 +62,7 @@ void updatePagedMenuSecondary(void) {
         }
         for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
             if (D_80117848[i] == 0) {
-                func_800119AC(count, &gMenuItemRecords[i], count * 0xD + 0x32);
+                showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                 gMenuItemSlotMap[count] = i;
                 count++;
             }
@@ -90,7 +90,7 @@ void updatePagedMenuSecondary(void) {
             }
             for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
                 if (D_80117848[i] == 0) {
-                    func_800119AC(count, &gMenuItemRecords[i], count * 0xD + 0x32);
+                    showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                     gMenuItemSlotMap[count] = i;
                     count++;
                 }
