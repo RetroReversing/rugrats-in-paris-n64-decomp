@@ -25,14 +25,14 @@ void waitFrames();
 void endCurrentTask();
 s32 func_801201CC_raw_slot_00();
 
-void func_80122A68_raw_slot_00(void) {
-    Blk tbl;
-    Ent *e;
-    s32 wait;
+/* Task body that runs up to four rounds: each round spawns a timed list of effect tasks from D_80123B10, then records the menu choice and ends the task. */ void runMenuEffectSequence(void) {
+    Blk timings;
+    Ent *entry;
+    s32 stepWait;
     s32 i;
-    Dst *d;
+    Dst *dest;
 
-    tbl = D_80123B6C;
+    timings = D_80123B6C;
     D_8008582C_4 = 0;
     D_80123BCC = 1;
     D_80123BCD = 0;
@@ -46,20 +46,20 @@ void func_80122A68_raw_slot_00(void) {
             D_80123BCE[i] = 0;
         }
         D_80123BDA = 0;
-        e = D_80123B10[D_8008582C_4];
-        wait = tbl.v[(gMenuActiveSlots * 4 + D_8008582C_4)];
+        entry = D_80123B10[D_8008582C_4];
+        stepWait = timings.v[(gMenuActiveSlots * 4 + D_8008582C_4)];
         for (;;) {
             while (D_80123BDA >= 4) {
                 waitFrames(1);
             }
-            d = *(Dst **)(createEffectTask(func_80121DBC_raw_slot_00, func_8012125C_raw_slot_00, 0, 0xFA, 0x800, 0, 0) + 0x24);
-            d->a = e->a;
-            d->b = e->b;
-            d->c = e->c;
-            e++;
+            dest = *(Dst **)(createEffectTask(func_80121DBC_raw_slot_00, func_8012125C_raw_slot_00, 0, 0xFA, 0x800, 0, 0) + 0x24);
+            dest->a = entry->a;
+            dest->b = entry->b;
+            dest->c = entry->c;
+            entry++;
             D_80123BDA++;
-            if (e->a == 0xFF) break;
-            waitFrames(wait);
+            if (entry->a == 0xFF) break;
+            waitFrames(stepWait);
         }
         do {
             waitFrames(1);

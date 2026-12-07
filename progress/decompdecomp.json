@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604846.118565,
- "revision": 4931,
+ "saved_at": 1796604965.226867,
+ "revision": 4933,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15614,7 +15614,7 @@
   },
   "565584:2148668592": {
    "vram": 2148668592,
-   "function": "func_801214B0",
+   "function": "runRaceResultTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15711,8 +15711,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "191048:2147671624": {
    "vram": 2147671624,
@@ -15846,7 +15845,7 @@
   },
   "571796:2148674804": {
    "vram": 2148674804,
-   "function": "func_80122CF4",
+   "function": "chooseAimTarget",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15910,7 +15909,7 @@
   },
   "529580:2148664844": {
    "vram": 2148664844,
-   "function": "func_8012060C_raw_slot_02",
+   "function": "runSlotCountdownTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16144,7 +16143,7 @@
   },
   "490264:2148674152": {
    "vram": 2148674152,
-   "function": "func_80122A68_raw_slot_00",
+   "function": "runMenuEffectSequence",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24206,10 +24205,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8012060C_raw_slot_02": {
+  "runSlotCountdownTask": {
    "vram": 2148664844,
    "matched_by": "manual-e017bf1680da479c",
-   "readable": false
+   "readable": true
   },
   "func_80120644_raw_slot_09": {
    "vram": 2148664900,
@@ -24381,7 +24380,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801214B0": {
+  "runRaceResultTask": {
    "vram": 2148668592,
    "matched_by": "manual-19d13460679744d9",
    "readable": false
@@ -24686,10 +24685,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80122A68_raw_slot_00": {
+  "runMenuEffectSequence": {
    "vram": 2148674152,
    "matched_by": "manual-9928613640e44d4a",
-   "readable": false
+   "readable": true
   },
   "func_80133828": {
    "vram": 2148674472,
@@ -24706,10 +24705,10 @@
    "matched_by": "manual-ead4b948f73a4495",
    "readable": true
   },
-  "func_80122CF4": {
+  "chooseAimTarget": {
    "vram": 2148674804,
    "matched_by": "manual-fad6f80680424154",
-   "readable": false
+   "readable": true
   },
   "updateCounterSprite": {
    "vram": 2148675364,
@@ -25564,7 +25563,7 @@
   "updateTaskWaitState": "local_source_1129576400464",
   "animateMenuItemSlide": "local_source_1129576400416",
   "rollObjFlag": "local_source_1129576400600",
-  "func_8012060C_raw_slot_02": "local_source_1129576400648",
+  "runSlotCountdownTask": "local_source_1129576400648",
   "func_80120644_raw_slot_09": "local_source_1129576400662",
   "getMenuItemWidth": "local_source_1129576400641",
   "startActorAnimFromTable": "local_source_1129576400418",
@@ -25595,7 +25594,7 @@
   "func_801213C8": "local_source_1129576400509",
   "setRotationXMtx": "local_source_1129576400459",
   "setRotationYMtx": "local_source_1129576400460",
-  "func_801214B0": "local_source_1129576400514",
+  "runRaceResultTask": "local_source_1129576400514",
   "freeAllDebrisSlots": "local_source_1129576400625",
   "spawnLinkedEffect": "local_source_1129576400428",
   "func_801216F0": "local_source_1129576400517",
@@ -25642,10 +25641,10 @@
   "checkPortalTrigger": "local_source_1129576400371",
   "updateSteeredActor": "local_source_1129576400450",
   "updateObjTransform": "local_source_1129576400414",
-  "func_80122A68_raw_slot_00": "local_source_1129576400638",
+  "runMenuEffectSequence": "local_source_1129576400638",
   "stepLinkedActor": "local_source_1129576400643",
   "smoothLinkedEndpoints": "local_source_1129576400639",
-  "func_80122CF4": "local_source_1129576400538",
+  "chooseAimTarget": "local_source_1129576400538",
   "updateCounterSprite": "local_source_1129576400451",
   "resetCdSpriteGroup": "local_source_1129576400374",
   "func_80122F84": "local_source_1129576400540",
@@ -34763,7 +34762,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012060C_raw_slot_02",
+   "name": "runSlotCountdownTask",
    "vram": 2148664844,
    "size": 588,
    "status": "open"
@@ -34973,7 +34972,7 @@
    "status": "open"
   },
   {
-   "name": "func_801214B0",
+   "name": "runRaceResultTask",
    "vram": 2148668592,
    "size": 576,
    "status": "open"
@@ -35345,7 +35344,7 @@
    "status": "open"
   },
   {
-   "name": "func_80122A68_raw_slot_00",
+   "name": "runMenuEffectSequence",
    "vram": 2148674152,
    "size": 636,
    "status": "open"
@@ -35369,7 +35368,7 @@
    "status": "open"
   },
   {
-   "name": "func_80122CF4",
+   "name": "chooseAimTarget",
    "vram": 2148674804,
    "size": 656,
    "status": "open"
@@ -47955,7 +47954,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012060C_raw_slot_02",
+   "name": "runSlotCountdownTask",
    "address": 2148664844,
    "size": 588,
    "kind": "func"
@@ -48317,6 +48316,12 @@
   },
   {
    "name": "func_801214B0_raw_slot_05",
+   "address": 2148668592,
+   "size": 576,
+   "kind": "func"
+  },
+  {
+   "name": "runRaceResultTask",
    "address": 2148668592,
    "size": 576,
    "kind": "func"
@@ -48908,7 +48913,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80122A68_raw_slot_00",
+   "name": "runMenuEffectSequence",
    "address": 2148674152,
    "size": 636,
    "kind": "func"
@@ -48933,6 +48938,12 @@
   },
   {
    "name": "func_80122CF4_raw_slot_05",
+   "address": 2148674804,
+   "size": 656,
+   "kind": "func"
+  },
+  {
+   "name": "chooseAimTarget",
    "address": 2148674804,
    "size": 656,
    "kind": "func"
@@ -52275,7 +52286,7 @@
   },
   {
    "address": 2148030508,
-   "type": "M2C_UNK",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -54070,7 +54081,7 @@
   },
   {
    "address": 2148661271,
-   "type": "u8[]",
+   "type": "u8",
    "source": "match"
   },
   {

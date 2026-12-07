@@ -8788,7 +8788,7 @@
   "score_after": 150
  },
  {
-  "function": "func_801214B0",
+  "function": "runRaceResultTask",
   "text": "Profile probe: this saved C scores 3208 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3668 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480446.8928761,
@@ -8796,7 +8796,7 @@
   "score_after": 3208
  },
  {
-  "function": "func_8012060C_raw_slot_02",
+  "function": "runSlotCountdownTask",
   "text": "Profile probe: this saved C scores 3085 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 5440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480447.911774,
@@ -8804,12 +8804,20 @@
   "score_after": 3085
  },
  {
-  "function": "func_80122CF4",
+  "function": "chooseAimTarget",
   "text": "Profile probe: this saved C scores 2491 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 3471 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480447.966489,
   "score_before": 3471,
   "score_after": 2491
+ },
+ {
+  "function": "applyTurnInput",
+  "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480450.266593,
+  "score_before": 2495,
+  "score_after": 630
  },
  {
   "function": "emitTriDisplayList",
@@ -9140,7 +9148,7 @@
   "score_after": 2099
  },
  {
-  "function": "func_801214B0",
+  "function": "runRaceResultTask",
   "text": "Profile probe: this saved C scores 2682 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 3242 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796483943.458677,
@@ -9822,7 +9830,7 @@
   "score_after": 950
  },
  {
-  "function": "func_80122A68_raw_slot_00",
+  "function": "runMenuEffectSequence",
   "text": "Best 945 unchanged. Target frame saves $ra at 0x90, ours 0x94 and extra $fp saved. Next step: restore saved best, drop fl pointer macro, keep only zp.",
   "by": "claude-sonnet-10",
   "created_at": 1796592001.467203,
@@ -10386,11 +10394,11 @@
   "score_after": 165
  },
  {
-  "function": "applyTurnInput",
-  "text": "Profile probe: this saved C scores 630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480450.266593,
-  "score_before": 2495,
-  "score_after": 630
+  "function": "func_80121DAC_raw_slot_06",
+  "text": "[Released without compiling it once; notes not checked by a compile.] boundary: known bad start boundary for this function (coordinator list); not worked.",
+  "by": "manual-d1b1a8c977cc462e",
+  "created_at": 1796604959.361386,
+  "score_before": 165,
+  "score_after": 165
  }
 ]

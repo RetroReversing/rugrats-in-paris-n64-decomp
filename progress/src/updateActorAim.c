@@ -20,7 +20,7 @@ f32 aimActorAtTarget(void *, void *); /* matched callee */
 void spawnDustBurst(void *, f32, s32); /* matched callee */
 f32 approxXZDistance(void *, void *); /* matched callee */
 M2C_UNK updateActorTarget(void *, void *);              /* extern */
-M2C_UNK func_80122CF4(void *, void *);              /* extern */
+M2C_UNK chooseAimTarget(void *, void *);              /* extern */
 extern M2C_UNK gPlayerActor;
 extern s32 gFrameCounter;
 extern s32 gMenuStateBlock;
@@ -81,7 +81,7 @@ extern s32 gMenuStateBlock;
                 }
             }
         } else if (mode == 5) {
-            func_80122CF4(actor, ai);
+            chooseAimTarget(actor, ai);
         }
         if (M2C_FIELD(ai, s32 *, 0) == 4) {
             M2C_FIELD(ai, s32 *, 0x14) = -1;

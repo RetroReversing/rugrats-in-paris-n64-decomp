@@ -34,7 +34,7 @@ extern s32 gSpriteSequenceFlags[];
 extern s32 setSpriteTintDefault;
 extern s32 setSpriteTintGreen;
 
-void func_801214B0(void) {
+void runRaceResultTask(void) {
     f32 sp10[3];
     s32 temp_v1;
     s32 i;

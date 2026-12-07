@@ -4556,7 +4556,7 @@
 <g><title>shrinkMenuItemWidth: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012060C_raw_slot_02: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSlotCountdownTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80120644_raw_slot_09: {&#x27;matched&#x27;: 1}</title>
@@ -4661,7 +4661,7 @@
 <g><title>setRotationYMtx: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801214B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>runRaceResultTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeAllDebrisSlots: {&#x27;matched&#x27;: 1}</title>
@@ -4841,7 +4841,7 @@
 <g><title>updateObjTransform: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80122A68_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
+<g><title>runMenuEffectSequence: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80133828: {&#x27;attempt&#x27;: 1}</title>
@@ -4853,7 +4853,7 @@
 <g><title>smoothLinkedEndpoints: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80122CF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>chooseAimTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCounterSprite: {&#x27;matched&#x27;: 1}</title>
