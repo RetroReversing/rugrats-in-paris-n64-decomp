@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015FAC(void *, u16);                 /* extern */
+M2C_UNK runSpriteSlideTasks(void *, u16);                 /* extern */
 M2C_UNK freeSpritesByGroup(M2C_UNK);                     /* extern */
 M2C_UNK freeSpritesInGroupExcept(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK applyToObjectsById(u16, M2C_UNK *);              /* extern */
@@ -120,7 +120,7 @@ block_26:
                     createEffectTask(&runSpriteFadeOutTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                 }
                 gMenuFocusedItem = itemId;
-                func_80015FAC(menuItem, focused);
+                runSpriteSlideTasks(menuItem, focused);
                 break;
             case 0x5000:
                 break;

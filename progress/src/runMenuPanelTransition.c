@@ -2,7 +2,7 @@ void loadSpriteSet(void *);
 void spawnMenuLabel(void *);
 void initSpriteSlots(void *, s32);
 void refreshMenuItem(void *, u16);
-void func_800167B8(void *, s32);
+void runSpriteSettleTasks(void *, s32);
 void freeObjectsById(s32);
 s32 applyToObjectsById(s32, void *);
 void applyToSpritesInGroup(s32, void *);
@@ -88,7 +88,7 @@ typedef struct { void *owner; s32 sel; s32 count; s32 index; } Banner;
             if (flags & 0xF0000) {
                 createEffectTask(&runSpriteGroupStepTask, 0, 0, 0xC3, 0x800, 0x80, 0);
             }
-            func_800167B8(menu, (u16)itemCount);
+            runSpriteSettleTasks(menu, (u16)itemCount);
             break;
         case 0x500:
             applyToSpritesInGroup(0xFE00, &setObjectPulseHigh);

@@ -1631,6 +1631,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:54004fed87804063dcc37b6d8b2bf1c6d05e0a71e92b62b11773847a7d7c750d"
  },
  {
+  "function": "spawnPlayerCountTitle",
+  "text": "Profile probe: this saved C scores 4630 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 6544 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953473.782799,
+  "score_before": 6544,
+  "score_after": 4630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:d35a58674f39a12c5218fb22a635441159605d4b6f5845a8bc11152c0fcc2421"
+ },
+ {
   "function": "quatSlerp",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5056 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5808 under its own settings (the saved C: 2555); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6059,7 +6068,7 @@
   "score_after": 270
  },
  {
-  "function": "func_800167B8",
+  "function": "runSpriteSettleTasks",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986544.0478551,
@@ -6123,7 +6132,7 @@
   "score_after": 570
  },
  {
-  "function": "func_80015FAC",
+  "function": "runSpriteSlideTasks",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795986556.097277,
@@ -6201,6 +6210,14 @@
   "created_at": 1795987086.9792142,
   "score_before": 520,
   "score_after": 200
+ },
+ {
+  "function": "spawnPlayerCountTitle",
+  "text": "Profile probe: this saved C scores 3112 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795987183.100194,
+  "score_before": 3872,
+  "score_after": 3112
  },
  {
   "function": "sparkSpawnerTask",
@@ -7305,6 +7322,14 @@
   "created_at": 1795999205.9660249,
   "score_before": 944,
   "score_after": 724
+ },
+ {
+  "function": "spawnPlayerCountTitle",
+  "text": "Profile probe: this saved C scores 1790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795999408.890937,
+  "score_before": 2550,
+  "score_after": 1790
  },
  {
   "function": "sparkSpawnerTask",
@@ -8707,7 +8732,7 @@
   "score_after": 3667
  },
  {
-  "function": "func_800167B8",
+  "function": "runSpriteSettleTasks",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480433.538774,
@@ -8715,12 +8740,20 @@
   "score_after": 330
  },
  {
-  "function": "func_80015FAC",
+  "function": "runSpriteSlideTasks",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480433.883893,
   "score_before": 490,
   "score_after": 330
+ },
+ {
+  "function": "setSteerAnimation",
+  "text": "Profile probe: this saved C scores 1960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480435.1184928,
+  "score_before": 2870,
+  "score_after": 1960
  },
  {
   "function": "updateSparkDrop",
@@ -9089,6 +9122,14 @@
   "created_at": 1796482878.474487,
   "score_before": 4122,
   "score_after": 2942
+ },
+ {
+  "function": "setSteerAnimation",
+  "text": "Profile probe: this saved C scores 1225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2051 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796483163.966648,
+  "score_before": 2051,
+  "score_after": 1225
  },
  {
   "function": "loadCharacterCueAssets",
@@ -10359,46 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "spawnPlayerCountTitle",
-  "text": "Profile probe: this saved C scores 4630 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 6544 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953473.782799,
-  "score_before": 6544,
-  "score_after": 4630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:d35a58674f39a12c5218fb22a635441159605d4b6f5845a8bc11152c0fcc2421"
- },
- {
-  "function": "spawnPlayerCountTitle",
-  "text": "Profile probe: this saved C scores 3112 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 3872 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795987183.100194,
-  "score_before": 3872,
-  "score_after": 3112
- },
- {
-  "function": "spawnPlayerCountTitle",
-  "text": "Profile probe: this saved C scores 1790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795999408.890937,
-  "score_before": 2550,
-  "score_after": 1790
- },
- {
-  "function": "setSteerAnimation",
-  "text": "Profile probe: this saved C scores 1960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480435.1184928,
-  "score_before": 2870,
-  "score_after": 1960
- },
- {
-  "function": "setSteerAnimation",
-  "text": "Profile probe: this saved C scores 1225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2051 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796483163.966648,
-  "score_before": 2051,
-  "score_after": 1225
  }
 ]

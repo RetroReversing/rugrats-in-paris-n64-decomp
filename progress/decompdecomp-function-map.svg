@@ -1136,7 +1136,7 @@
 <g><title>slideSpritesMatchingTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSpriteSlideTasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuItemFocus: {&#x27;matched&#x27;: 1}</title>
@@ -1154,7 +1154,7 @@
 <g><title>settleSpritesMatchingTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800167B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSpriteSettleTasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runMenuPanelTransition: {&#x27;matched&#x27;: 1}</title>

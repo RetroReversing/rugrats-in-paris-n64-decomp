@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605489.122827,
- "revision": 4953,
+ "saved_at": 1796605507.521966,
+ "revision": 4955,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15266,7 +15266,7 @@
   },
   "93100:2147573676": {
    "vram": 2147573676,
-   "function": "func_80015FAC",
+   "function": "runSpriteSlideTasks",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15278,7 +15278,7 @@
    ]
   },
   "95160:2147575736": {
-   "function": "func_800167B8",
+   "function": "runSpriteSettleTasks",
    "vram": 2147575736,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
@@ -15585,8 +15585,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "483212:2148667100": {
    "vram": 2148667100,
@@ -15738,8 +15737,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "497244:2148665228": {
    "vram": 2148665228,
@@ -18837,10 +18835,10 @@
    "matched_by": "manual-ff14abb9f06a416c",
    "readable": true
   },
-  "func_80015FAC": {
+  "runSpriteSlideTasks": {
    "vram": 2147573676,
    "matched_by": "manual-7f8829a35cad466d",
-   "readable": false
+   "readable": true
   },
   "updateMenuItemFocus": {
    "vram": 2147574096,
@@ -18867,10 +18865,10 @@
    "matched_by": "manual-ff14abb9f06a416c",
    "readable": true
   },
-  "func_800167B8": {
+  "runSpriteSettleTasks": {
    "vram": 2147575736,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "runMenuPanelTransition": {
    "vram": 2147576156,
@@ -25162,7 +25160,7 @@
   "hasFlaggedSprite": "local_source_1129576399219",
   "updateMenuItemSlide": "local_source_1129576399220",
   "slideSpritesMatchingTask": "local_source_1129576399221",
-  "func_80015FAC": "local_source_1129576399222",
+  "runSpriteSlideTasks": "local_source_1129576399222",
   "updateMenuItemFocus": "local_source_1129576399223",
   "settleSpriteFall": "local_source_1129576399226",
   "settleSpritesMatchingTask": "local_source_1129576399227",
@@ -27924,7 +27922,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015FAC",
+   "name": "runSpriteSlideTasks",
    "vram": 2147573676,
    "size": 420,
    "status": "open"
@@ -27960,7 +27958,7 @@
    "status": "open"
   },
   {
-   "name": "func_800167B8",
+   "name": "runSpriteSettleTasks",
    "vram": 2147575736,
    "size": 420,
    "status": "open"
@@ -37910,6 +37908,12 @@
    "kind": "func"
   },
   {
+   "name": "runSpriteSlideTasks",
+   "address": 2147573676,
+   "size": 420,
+   "kind": "func"
+  },
+  {
    "name": "updateMenuItemFocus",
    "address": 2147574096,
    "size": 1244,
@@ -37937,6 +37941,12 @@
    "name": "settleSpritesMatchingTask",
    "address": 2147575600,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "runSpriteSettleTasks",
+   "address": 2147575736,
+   "size": 420,
    "kind": "func"
   },
   {
