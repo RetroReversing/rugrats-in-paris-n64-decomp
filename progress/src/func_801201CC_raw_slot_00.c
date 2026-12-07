@@ -1,0 +1,199 @@
+typedef struct { char *text; s32 pad; s32 x; s32 y; } TextSprite;
+extern u16 D_80085830;
+extern struct { u8 pad[4]; u16 level; } D_8008582C;
+extern s8 D_8011B8D0;
+extern TextSprite D_800587C4;
+extern TextSprite D_800587D8;
+extern TextSprite D_800587EC[2];
+extern TextSprite gCounterSpriteA;
+extern char D_80058C24[];
+extern char D_80058624[];
+extern char D_80058668[];
+extern char D_800586AC[];
+extern char D_800586F0[];
+extern s32 splashSetBaseId[];
+extern u16 D_80123BCE[];
+extern u16 D_80123B38[];
+extern u16 D_80123B30[];
+extern u8 D_80123BCC;
+extern u16 gSelectedSfxSlot;
+extern char gControllers[];
+void setSpriteTintSpecial(void);
+void setSpriteTintGreen(void);
+void setSpriteTintBlue(void);
+void setSpriteTintDefault(void);
+void advanceSpriteLayer(void);
+void runSpriteFadeTask(void);
+char *createEffectTask(void *, s32, s32, s32, s32, s32, s32);
+void freeSpritesByGroup(s32);
+void playSfx(s32);
+void playSfxFromBank(s32, s32);
+void setSpriteSlot(void *, s32, s32, s32, u16, u16);
+void *spawnSpriteFull(s32, f32, f32, s32, u16, u16, u8, u8, u8);
+void spawnSpriteGroup(void *, s32, void *);
+void spawnSpritePair(void *, s32, void *);
+void *spawnSpritePos(u16, s32, f32, f32, s32);
+void waitSpriteFrames(void *, s32, u32, s32);
+char *writeDecimalInt(char *, s32, s32);
+void applyToObjectsById(u16, void *);
+void func_800082C8(void *, void *, s32, s32);
+u16 func_801200CC_raw_slot_00(u16);
+u16 func_8012012C_raw_slot_00(void);
+u8 func_8012017C_raw_slot_00(u16);
+
+s32 func_801201CC_raw_slot_00(void *arg0) {
+    struct { f32 x; f32 y; s32 z; } pos;
+    u16 total;
+    u32 i;
+    f32 y;
+    s32 iy;
+    s32 iy2;
+    s32 n;
+    s32 ret;
+    s32 *data;
+    char *text;
+    char *t2;
+    char *t3;
+
+    D_8011B8D0 = 1;
+    if (D_80085830 == 3) {
+        spawnSpriteGroup(&D_800587D8, 0x301, setSpriteTintSpecial);
+    } else {
+        text = D_800587C4.text;
+        writeDecimalInt(text + 7, D_80085830 + 1, 0);
+        text[8] = ' ';
+        spawnSpriteGroup(&D_800587C4, 0x301, setSpriteTintSpecial);
+    }
+    playSfx(8);
+    waitSpriteFrames(arg0, 8, 4, 1);
+    setSpriteSlot(D_80058C24, 0, 4, 0x302, 0, 1);
+    spawnSpriteFull(0x302, 17.0f, 56.0f, 0, 0x11C, 2, 0xFF, 0xFF, 0xFF);
+    playSfx(8);
+    waitSpriteFrames(arg0, 8, 4, 1);
+    total = 0;
+    y = 72.0f;
+    for (i = 0; i < 5; i++) {
+        if (func_8012017C_raw_slot_00(i)) {
+            spawnSpritePos((i + 1) * 16 + 0x301, splashSetBaseId[i], 46.0f, y, 0x10);
+            applyToObjectsById((i + 1) * 16 + 0x301, advanceSpriteLayer);
+            spawnSpritePos((i + 1) * 16 + 0x302, splashSetBaseId[i], 46.0f, y, 0x10);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            writeDecimalInt(gCounterSpriteA.text, D_80123BCE[i], 0);
+            gCounterSpriteA.x = 0x68;
+            iy = y;
+            gCounterSpriteA.y = iy - 8;
+            spawnSpritePair(&gCounterSpriteA, i * 16 + 0x313, setSpriteTintBlue);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            D_800587EC[0].x = 0x87;
+            D_800587EC[0].y = iy - 8;
+            spawnSpritePair(&D_800587EC[0], i * 16 + 0x315, setSpriteTintBlue);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            writeDecimalInt(gCounterSpriteA.text, D_80123B38[i], 0);
+            gCounterSpriteA.x = 0xA6;
+            gCounterSpriteA.y = iy - 8;
+            spawnSpritePair(&gCounterSpriteA, i * 16 + 0x317, setSpriteTintBlue);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            D_800587EC[1].x = 0xC0;
+            D_800587EC[1].y = iy - 8;
+            spawnSpritePair(&D_800587EC[1], i * 16 + 0x319, setSpriteTintBlue);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            writeDecimalInt(gCounterSpriteA.text, D_80123B38[i] * D_80123BCE[i], 0);
+            gCounterSpriteA.x = 0xDA;
+            gCounterSpriteA.y = iy - 8;
+            spawnSpritePair(&gCounterSpriteA, i * 16 + 0x31B, setSpriteTintBlue);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            text = gCounterSpriteA.text;
+            writeDecimalInt(text, func_801200CC_raw_slot_00(i), 0);
+            gCounterSpriteA.x = 0x110;
+            gCounterSpriteA.y = iy - 8;
+            spawnSpritePair(&gCounterSpriteA, i * 16 + 0x31D, setSpriteTintDefault);
+            playSfx(8);
+            waitSpriteFrames(arg0, 5, 1, 1);
+            if (D_80123B38[i] * D_80123BCE[i] == func_801200CC_raw_slot_00(i)) {
+                data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
+                *data++ = 0xCA;
+                data[0] = iy - 9;
+                data[1] = (i + 1) * 16 + 0x30C;
+            }
+            y += 28.0f;
+        }
+        total += D_80123B38[i] * D_80123BCE[i];
+    }
+    if (total) {
+    spawnSpriteFull(0x302, 20.0f, y - 12.0f, 0, 0x118, 2, 0xFF, 0xFF, 0xFF);
+    } else {
+    spawnSpriteFull(0x302, 20.0f, y - 12.0f, 0, 0x118, 2, 0xFF, 0xFF, 0xFF);
+    }
+    y += 3.0f;
+    playSfx(8);
+    waitSpriteFrames(arg0, 30, 30, 1);
+    writeDecimalInt(gCounterSpriteA.text, total, 0);
+    gCounterSpriteA.x = 0xDA;
+    iy2 = y;
+    gCounterSpriteA.y = iy2 - 8;
+    spawnSpritePair(&gCounterSpriteA, 0x361, setSpriteTintBlue);
+    playSfx(8);
+    waitSpriteFrames(arg0, 15, 3, 1);
+    text = gCounterSpriteA.text;
+    writeDecimalInt(text, func_8012012C_raw_slot_00(), 0);
+    gCounterSpriteA.x = 0x110;
+    gCounterSpriteA.y = iy2 - 8;
+    spawnSpritePair(&gCounterSpriteA, 0x363, setSpriteTintDefault);
+    n = 2;
+    if (total == func_8012012C_raw_slot_00()) {
+        data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
+        *data++ = 0xCA;
+        data[0] = iy2 - 9;
+        data[1] = 0x362;
+    }
+    playSfx(8);
+    waitSpriteFrames(arg0, 250, 30, 1);
+    freeSpritesByGroup(0x300);
+    if (total < func_8012012C_raw_slot_00()) {
+        D_80123BCC = 0;
+    }
+    if (total >= D_80123B30[D_80085830]) {
+        pos.z = 0;
+        pos.x = -307.2f;
+        pos.y = 2432.0f;
+        if (D_80085830 == n) {
+            playSfxFromBank(gSelectedSfxSlot, 0x1C);
+            func_800082C8(gControllers, &pos, 6, 3);
+        } else if (D_80085830 == 3) {
+            playSfxFromBank(gSelectedSfxSlot, 0x1C);
+            func_800082C8(gControllers, &pos, 8, 0x14);
+        } else {
+            playSfxFromBank(gSelectedSfxSlot, 0x15);
+            spawnSpriteGroup(D_80058624, 0x301, setSpriteTintGreen);
+            waitSpriteFrames(gControllers, 100, 8, 1);
+            freeSpritesByGroup(0x300);
+        }
+        if (D_80085830 == 2 && D_80123BCC) {
+            playSfxFromBank(gSelectedSfxSlot, 0xA);
+            playSfx(0x20);
+            spawnSpriteGroup(D_800586F0, 0x301, setSpriteTintGreen);
+            waitSpriteFrames(arg0, 100, 8, 1);
+            freeSpritesByGroup(0x300);
+        }
+        if (D_8008582C.level == 2 && D_80123BCC == 0) {
+            return 0;
+        }
+        return 1;
+    } else {
+        playSfx(0x43);
+        if (D_80085830 < 3) {
+            spawnSpriteGroup(D_80058668, 0x301, setSpriteTintDefault);
+        } else {
+            spawnSpriteGroup(D_800586AC, 0x301, setSpriteTintDefault);
+        }
+        waitSpriteFrames(arg0, 100, 8, 1);
+        freeSpritesByGroup(0x300);
+        return 0;
+    }
+}
