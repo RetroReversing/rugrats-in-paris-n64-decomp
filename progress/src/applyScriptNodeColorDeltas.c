@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern void *gScriptNodeList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
-/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
+/* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
     u8 __repair_frame[8];
     s32 channel;
     s32 setIndex;
@@ -31,7 +31,7 @@ static inline int repair_nonzero(int value) { return value != 0; }
     u8 dstByte;
     s32 sum;
     u8 deltaByte;
-    u8 var_a0;
+    u8 outByte;
     s32 mask;
     void *node;
 
@@ -53,17 +53,17 @@ static inline int repair_nonzero(int value) { return value != 0; }
                         channel = 0;
 for (;;)
 {
-                        var_a0 = *dst;
-                        dstByte = var_a0;
+                        outByte = *dst;
+                        dstByte = outByte;
                         deltaByte = *delta;
                         sum = deltaByte + dstByte;
-                        var_a0 = sum;
+                        outByte = sum;
                         if ((s8) deltaByte < 0) {
-                            mask = -((u32) (dstByte & 0xFF) >= (u32) (var_a0 & 0xFF)); var_a0 = sum & mask;
-                        } else if ((u32) (dstByte & 0xFF) > (u32) (var_a0 & 0xFF)) {
-                            var_a0 = 0xFF;
+                            mask = -((u32) (dstByte & 0xFF) >= (u32) (outByte & 0xFF)); outByte = sum & mask;
+                        } else if ((u32) (dstByte & 0xFF) > (u32) (outByte & 0xFF)) {
+                            outByte = 0xFF;
                         }
-                        *dst = var_a0;
+                        *dst = outByte;
                         dst += 1;
                         delta += 1;
                         channel += 1;
