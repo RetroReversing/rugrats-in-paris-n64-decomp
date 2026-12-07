@@ -1811,15 +1811,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
  },
  {
-  "function": "updatePlayerMenuSelection",
-  "text": "Profile probe: this saved C scores 11847 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953499.787304,
-  "score_before": 13560,
-  "score_after": 11847,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
- },
- {
   "function": "isValidDbHeader",
   "text": "Compiler detection: func_80025264's saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, 175 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
@@ -9978,15 +9969,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:ecd51e78079c3646e6bcd5c086d3d5893d40dc740e457f5e939bc9782d2e60f4"
  },
  {
-  "function": "updatePlayerMenuSelection",
-  "text": "Local repairs: randomIndex returns value (temp_a1 = randomIndex(0xA)) -> 6959. Frame is 0x148 vs target 0x78: the sp[256] local is wrong (target frame is tiny); the sp+idx*2 +0x20 read is likely a real array (e.g. a global/stack u16[]). Gotty m2c draft; needs structured rewrite (per-player loop, button struct stride 0x24).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594421.408345,
-  "score_before": 7269,
-  "score_after": 6959,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
- },
- {
   "function": "func_80028F04",
   "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
   "by": "claude-sonnet-10",
@@ -10392,5 +10374,23 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "updatePlayerMenuSelection",
+  "text": "Profile probe: this saved C scores 11847 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953499.787304,
+  "score_before": 13560,
+  "score_after": 11847,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
+ },
+ {
+  "function": "updatePlayerMenuSelection",
+  "text": "Local repairs: randomIndex returns value (temp_a1 = randomIndex(0xA)) -> 6959. Frame is 0x148 vs target 0x78: the sp[256] local is wrong (target frame is tiny); the sp+idx*2 +0x20 read is likely a real array (e.g. a global/stack u16[]). Gotty m2c draft; needs structured rewrite (per-player loop, button struct stride 0x24).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594421.408345,
+  "score_before": 7269,
+  "score_after": 6959,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
  }
 ]
