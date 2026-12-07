@@ -19114,6 +19114,62 @@
    "timeout": 20,
    "vram": 2148691032,
    "function": "func_80126C58"
+  },
+  "8220:2147488796": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147488796,
+   "function": "func_8000141C"
+  },
+  "95580:2147576156": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147576156,
+   "function": "func_8001695C"
+  },
+  "192516:2147673092": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147673092,
+   "function": "func_8002E404"
+  },
+  "193728:2147674304": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147674304,
+   "function": "func_8002E8C0"
   }
  },
  "gp": 0,
@@ -19820,7 +19876,9 @@
    "seg": "main",
    "vram": 2147488796,
    "rom": 8220,
-   "asm": "asm/nonmatchings/main/func_8000141C.s"
+   "asm": "asm/nonmatchings/main/func_8000141C.s",
+   "c": "src/main/func_8000141C.c",
+   "own": {}
   },
   {
    "name": "func_80001880",
@@ -22791,7 +22849,9 @@
    "seg": "main",
    "vram": 2147576156,
    "rom": 95580,
-   "asm": "asm/nonmatchings/main/func_8001695C.s"
+   "asm": "asm/nonmatchings/main/func_8001695C.s",
+   "c": "src/main/func_8001695C.c",
+   "own": {}
   },
   {
    "name": "func_80016E90",
@@ -27897,14 +27957,18 @@
    "seg": "main",
    "vram": 2147673092,
    "rom": 192516,
-   "asm": "asm/nonmatchings/main/func_8002E404.s"
+   "asm": "asm/nonmatchings/main/func_8002E404.s",
+   "c": "src/main/func_8002E404.c",
+   "own": {}
   },
   {
    "name": "func_8002E8C0",
    "seg": "main",
    "vram": 2147674304,
    "rom": 193728,
-   "asm": "asm/nonmatchings/main/func_8002E8C0.s"
+   "asm": "asm/nonmatchings/main/func_8002E8C0.s",
+   "c": "src/main/func_8002E8C0.c",
+   "own": {}
   },
   {
    "name": "func_8002EDF0",

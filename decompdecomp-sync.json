@@ -1409,7 +1409,11 @@
     "src/code_80124E10/func_80126C58.c": "454f8e449d0b771613ef3c638a31e7e1c8de434aadfeb9609f404306d941c387",
     "src/main/func_8000A2D8.c": "cea87eeaaa6ee5d05a9df83dc7ab93fbfb34551f3e4f9f226bafd08214d58adb",
     "src/main/func_80016150.c": "ac0f0d4f765e1ae208a64508df8b2f034b2aa5b95f4f22f9c4380dbfb16fe31f",
-    "src/main/func_8002F278.c": "c2627c65b7385d3da383ed495a00b1a32221b01fbc5997119d9bae96c44f60c8"
+    "src/main/func_8002F278.c": "c2627c65b7385d3da383ed495a00b1a32221b01fbc5997119d9bae96c44f60c8",
+    "src/main/func_8001695C.c": "cc03ea03c758695e6d1625386f4cb90369815da31709909496c6420bb49ae71b",
+    "src/main/func_8000141C.c": "368309d9f21a2c1dd188ae754de85840cfc8822fdfc3ca6d44c36034fe70fc92",
+    "src/main/func_8002E404.c": "b322d8a673108bda2406ab928683ff03fe1ad63931ac0bc0a9c23e2ff5de92b3",
+    "src/main/func_8002E8C0.c": "09beab777d1c81a384608cde23cfd7a213d55c5f626bee03f49b2062fb78cf7b"
   },
   "accepted": [
     "__osCheckId",
@@ -1794,6 +1798,7 @@
     "func_8000124C",
     "func_800012C0",
     "func_800012D0",
+    "func_8000141C",
     "func_80001880",
     "func_80001968",
     "func_80001BDC",
@@ -2112,6 +2117,7 @@
     "func_800166DC",
     "func_80016730",
     "func_800167B8",
+    "func_8001695C",
     "func_80016E90",
     "func_800170C8",
     "func_8001719C",
@@ -2658,6 +2664,8 @@
     "func_8002DB7C",
     "func_8002DE48",
     "func_8002E10C",
+    "func_8002E404",
+    "func_8002E8C0",
     "func_8002EDF0",
     "func_8002F278",
     "func_8002F734",
@@ -4566,6 +4574,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80123C40_raw_slot_01",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "bounceOffBarrier",
       "reason": "No corresponding repository function boundary."
     },
@@ -4583,6 +4595,10 @@
     },
     {
       "function": "playVariantSfxVolume",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_801243B0_raw_slot_01",
       "reason": "No corresponding repository function boundary."
     },
     {
@@ -4647,11 +4663,11 @@
     },
     {
       "function": "runTripleSpriteSequence",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-cp722qjo/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-cp722qjo/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ritdim7g/build.py\", line 1965, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ritdim7g/build.py\", line 1854, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 119, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1530,
+  "matched_app": 1536,
   "build_tools": {
     "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
