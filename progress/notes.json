@@ -8996,14 +8996,6 @@
   "score_after": 3875
  },
  {
-  "function": "func_8012406C",
-  "text": "Profile probe: this saved C scores 10641 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 22771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480720.1947289,
-  "score_before": 22771,
-  "score_after": 10641
- },
- {
   "function": "copySpawnPosition",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 450 under its own settings (the saved C: 60); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9963,15 +9955,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cf9720b607258fcefb46d8aee04f9e0c16002b6efa83bf130d858d40b2e5d639"
  },
  {
-  "function": "func_8012406C",
-  "text": "Cannot get closer within session budget: 3492 bytes, score 13231, 317 differing rows. Local repairs (6 families) gave no gain. Candidate frame is smaller than target (target sp 0x60, s2 saved at 0x40 vs our 0x38), so extra stack locals are missing. Angle-wrap loops repeat ~20x; likely an original macro. Next step: rewrite with typed struct fields and one wrap-angle macro, fixing frame size before registers.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595553.917888,
-  "score_before": 23667,
-  "score_after": 13231,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:2591b6356261c8eac5fc6d7489a42392ec6764d9106224186c169aba90368b30"
- },
- {
   "function": "func_800284C4",
   "text": "Boundary problem: first word 0x800284C4 allocates 0x28 frame never restored (epilogue restores 0x2c); hand-written varargs forwarder. No C matches this extent; needs boundary review (suggested start +4). Not tuned; compiled only a stub to release.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10409,22 @@
   "score_before": 19371,
   "score_after": 19371,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e177c506bbc23d8c6cff31c53853fde8a6cf198383733fec8beffbaf0a95960c"
+ },
+ {
+  "function": "func_8012406C",
+  "text": "Profile probe: this saved C scores 10641 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 22771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480720.1947289,
+  "score_before": 22771,
+  "score_after": 10641
+ },
+ {
+  "function": "func_8012406C",
+  "text": "Cannot get closer within session budget: 3492 bytes, score 13231, 317 differing rows. Local repairs (6 families) gave no gain. Candidate frame is smaller than target (target sp 0x60, s2 saved at 0x40 vs our 0x38), so extra stack locals are missing. Angle-wrap loops repeat ~20x; likely an original macro. Next step: rewrite with typed struct fields and one wrap-angle macro, fixing frame size before registers.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595553.917888,
+  "score_before": 23667,
+  "score_after": 13231,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:2591b6356261c8eac5fc6d7489a42392ec6764d9106224186c169aba90368b30"
  }
 ]
