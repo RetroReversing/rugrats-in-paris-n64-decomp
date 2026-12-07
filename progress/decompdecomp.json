@@ -16232,6 +16232,20 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "554652:2148671884": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "function": "runDebrisTask",
+   "vram": 2148671884
   }
  },
  "instructions": "",
@@ -16969,7 +16983,8 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h",
+  "raw_slot_04_04": "common_raw_slot_04_04.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24970,6 +24985,11 @@
   "setSpriteLayerAboveMid": {
    "vram": 2148694340,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "runDebrisTask": {
+   "vram": 2148671884,
+   "matched_by": "manual-3a2c622f5d4b4581",
    "readable": true
   }
  },
