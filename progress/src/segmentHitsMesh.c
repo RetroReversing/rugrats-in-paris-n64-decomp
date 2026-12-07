@@ -26,15 +26,15 @@ s32 intersectSegmentPlane(Seg *seg, Vec3f *planeNormal, Vec3f *planePoint, Vec3f
 s32 pointInPolygon(Poly *poly, Vec3f *verts, Vec3f *pt, Vec3f *faceNormal);
 Poly *getRecordByKind(Poly *poly);
 
-s32 segmentHitsMesh(Vec3f *verts, s32 numVerts, void *arg2, u32 flags, s32 *outFlags, Vec3f *hitPos, Poly **outPoly, Vec3f *outNormal, Vec3f *penetration) {
-    Vec3f dir;
+/* Tests a polyline through verts against each mesh polygon that passes the flag filter, and reports the first hit with its polygon, normal and hit flags. */ s32 segmentHitsMesh(Vec3f *verts, s32 numVerts, void *meshArg, u32 flags, s32 *outFlags, Vec3f *hitPos, Poly **outPoly, Vec3f *outNormal, Vec3f *penetration) {
+    Vec3f moveDir;
     Seg seg;
     Vec3f *meshVerts;
-    Mesh *mesh = arg2;
+    Mesh *mesh = meshArg;
     Vec3f *normal;
     Poly *poly;
-    u32 i;
-    s32 j;
+    u32 polyIdx;
+    s32 segIdx;
     s32 hitFlags;
 
     if (numVerts < 2) {
@@ -46,10 +46,10 @@ s32 segmentHitsMesh(Vec3f *verts, s32 numVerts, void *arg2, u32 flags, s32 *outF
     meshVerts = mesh->verts;
 
     if (flags & 0x800) {
-        dir = *hitPos;
+        moveDir = *hitPos;
     }
 
-    for (i = 0; i < mesh->numPolys; i++, normal++, poly = getRecordByKind(poly)) {
+    for (polyIdx = 0; polyIdx < mesh->numPolys; polyIdx++, normal++, poly = getRecordByKind(poly)) {
         s32 kind = poly->flags & 0x1F;
 
         if (flags & 0xF0) {
@@ -65,18 +65,18 @@ s32 segmentHitsMesh(Vec3f *verts, s32 numVerts, void *arg2, u32 flags, s32 *outF
         }
 
         if (hitFlags != 0) {
-            if (!(flags & 0x800) || !(normal->x * dir.x + normal->y * dir.y + normal->z * dir.z > 0.0f)) {
+            if (!(flags & 0x800) || !(normal->x * moveDir.x + normal->y * moveDir.y + normal->z * moveDir.z > 0.0f)) {
                 if (flags & 0x100) {
                     seg.b = verts[numVerts - 1];
                 }
-                for (j = 0; j < numVerts; j++) {
+                for (segIdx = 0; segIdx < numVerts; segIdx++) {
                     if (flags & 0x100) {
                         seg.a = seg.b;
-                        seg.b = verts[j];
+                        seg.b = verts[segIdx];
                     } else {
-                        seg.a = verts[j];
-                        seg.b = verts[j + 1];
-                        j++;
+                        seg.a = verts[segIdx];
+                        seg.b = verts[segIdx + 1];
+                        segIdx++;
                     }
                     if ((intersectSegmentPlane(&seg, normal, &meshVerts[poly->v0], hitPos, penetration) & 0xFF) &&
                         (pointInPolygon(poly, meshVerts, hitPos, normal) & 0xFF)) {
