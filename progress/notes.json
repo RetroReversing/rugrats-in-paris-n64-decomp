@@ -6860,14 +6860,6 @@
   "score_after": 190
  },
  {
-  "function": "func_80124E10",
-  "text": "Profile probe: this saved C scores 2001 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 3802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795993806.06669,
-  "score_before": 3802,
-  "score_after": 2001
- },
- {
   "function": "initPads",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 288 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8980,14 +8972,6 @@
   "score_after": 6190
  },
  {
-  "function": "func_80124E10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 29301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480599.853954,
-  "score_before": 29301,
-  "score_after": 12105
- },
- {
   "function": "emitTexturedQuad",
   "text": "Profile probe: this saved C scores 7880 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 10260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9138,14 +9122,6 @@
   "created_at": 1796485257.377814,
   "score_before": 6765,
   "score_after": 5695
- },
- {
-  "function": "func_80124E10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 30062 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796485275.605234,
-  "score_before": 30062,
-  "score_after": 12105
  },
  {
   "function": "nextRandom",
@@ -9898,15 +9874,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
  },
  {
-  "function": "func_80124E10",
-  "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594552.174232,
-  "score_before": 30062,
-  "score_after": 29367,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
- },
- {
   "function": "runDebrisTask",
   "text": "Not worked beyond review (stub compile only; saved best 9294 kept). try_local_repairs fails here: 'multiple ROM overlays cover 0x80123534'. m2c draft has pointer/int mixups; needs struct typing for the effect object (+0xA4..AC, +0xE0..E8) and actor (+0x68..70, +0x1E8), then a while-loop restructure of the loop_1 section. Target frame 0x170.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10393,38 @@
   "score_before": 15428,
   "score_after": 15428,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
+ },
+ {
+  "function": "func_80124E10",
+  "text": "Profile probe: this saved C scores 2001 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 3802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795993806.06669,
+  "score_before": 3802,
+  "score_after": 2001
+ },
+ {
+  "function": "func_80124E10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 29301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480599.853954,
+  "score_before": 29301,
+  "score_after": 12105
+ },
+ {
+  "function": "func_80124E10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 30062 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796485275.605234,
+  "score_before": 30062,
+  "score_after": 12105
+ },
+ {
+  "function": "func_80124E10",
+  "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594552.174232,
+  "score_before": 30062,
+  "score_after": 29367,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
  }
 ]
