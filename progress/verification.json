@@ -105425,10 +105425,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "e3a68fc6c46417857a17763df50eba5625207d9d4ac2864fe80c0b19c26ce3a6",
-   "recorded_at": 1796586933.506471,
-   "attempt_id": 1129576434579,
-   "source_sha256": "27fbad6fe292b4447d02ecf52b68ce00a22d8aa56f31c63dc34ea35251f6ff89",
+   "symbols_sha256": "510abac876b316e9196f28c1231eb4516e37c305d800b1a592a260a734a419cc",
+   "recorded_at": 1796604980.324554,
+   "attempt_id": 1129576435589,
+   "source_sha256": "141efc001cdc184577b7cc39b4ee3643204b1e50f977fe7937e7166eefd0bdb1",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 752,
    "compiler": {
@@ -105468,7 +105468,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -105477,22 +105477,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_1129576400514",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -112338,7 +112322,8 @@
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "ecb676cad060430cc2e6816d337b0860099376b74e34296afa283036e30249fe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 D_80125AE8;\nextern s16 gLinkedOnGround;\n\nvoid func_80124D40_raw_slot_07(void *arg0) {\n    f32 unset_f0; f32 unset_f2;\n    if ((unset_f0 == unset_f2) && (M2C_FIELD(arg0, f32 *, 0xA8) == unset_f2)) {\n        if (gLinkedOnGround == 0) D_80125AE8 = 1; else D_80125AE8 = 2;\n    } else D_80125AE8 = 1;\n}\n",
   "df31cdbb68f52d600efc708d0b0cd7fa10a3a61ef9ca8fcf19a61eff28784b08": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK func_801254DC;\n\ns32 func_80120938_raw_slot_08(void *arg0) {\n    f32 b; f32 a; f32 x; f32 k; f32 t;\n    t = M2C_FIELD(arg0, f32 *, 0x78); do { x = b + a; } while (0); k = 1.5707963f; b = t + k;\n    M2C_FIELD(&func_801254DC, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, x, b, 1);\n    M2C_FIELD(&func_801254DC, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&func_801254DC, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
-  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n"
+  "f4dc636c1fe1cc9d69d536b81f85a1ee84cb07cd82990f01fb8d28268589a406": "extern u32 D_8011F7F0[];\nextern s32 D_80121610[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } func_8011E494;\nextern struct { u8 pad[0xD0]; s32 row; } func_80132CFC;\n\ns32 func_80120644_raw_slot_09(u16 arg0) {\n    s32 i;\n    s32 val;\n    s32 row = func_80132CFC.row;\n\n    for (i = 0; i < 10; i++) {\n        switch (arg0) {\n            case 0:\n                val = D_80121610[row][i];\n                break;\n            case 1:\n                val = func_8012C7CC.tbl[row][i];\n                break;\n            case 3:\n                val = onRacerPairRemoved.tbl[row][i];\n                break;\n            default:\n                val = func_8011E494.tbl[row][i];\n                break;\n        }\n        if (val == -1) {\n            break;\n        }\n        if (D_8011F7F0[0] & (1 << val)) {\n            return val;\n        }\n    }\n    return -1;\n}\n",
+  "141efc001cdc184577b7cc39b4ee3643204b1e50f977fe7937e7166eefd0bdb1": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid waitSpriteFrames(void *, s32, u32, s32); /* matched callee */\nvoid spawnSpriteGroup(s32, s32, s32 *); /* matched callee */\nvoid recordMenuChoice(void); /* matched callee */\ns32 playSfxFromBank(s32, s32); /* matched callee */\nvoid freeSpritesByGroup(s32); /* matched callee */\nvoid waitFrames(s32); /* matched callee */\nvoid endCurrentTask(void); /* matched callee */\nM2C_UNK func_800082C8(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */\nextern M2C_UNK D_80058CAC;\nextern M2C_UNK D_80058CE0;\nextern s32 gTimeStepFrames;\nextern void *gLinkedPair[4];\nextern M2C_UNK gControllers;\nextern s32 D_8011BD40;\nextern f32 turnAngle;\nextern s32 gSpriteSequenceFlags[];\nextern s32 setSpriteTintDefault;\nextern s32 setSpriteTintGreen;\n\n/* Race-finish task: finds the leading racer by place value, spins the first racer, then plays the win or lose sprite group and sfx for the leader or the field, and ends the task. */ void runRaceResultTask(void) {\n    f32 spawnPos[3];\n    s32 place;\n    s32 i;\n    s32 j;\n    s32 bestPlace;\n    void *racer;\n    void *leader;\n\n    leader = gLinkedPair[0];\n    bestPlace = -1;\n    gSpriteSequenceFlags[0] |= 0x100;\n    for (i = 0; i < 4; i++) {\n        racer = gLinkedPair[i];\n        place = M2C_FIELD(racer, s32 *, 0x1E8);\n        if (place >= bestPlace) {\n            bestPlace = place;\n            leader = racer;\n        }\n    }\n    racer = gLinkedPair[0];\n    for (j = 29; j != -1; j--) {\n        turnAngle -= 0.10471975f;\n        M2C_FIELD(racer, f32 *, 0x78) += 0.10471975f;\n        waitFrames(1);\n    }\n    while (D_8011BD40 & 1) {\n        waitFrames(1);\n    }\n    if (leader == gLinkedPair[0]) {\n        racer = M2C_FIELD(leader, M2C_UNK **, 0x1EC);\n        spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n        freeSpritesByGroup(0x300);\n        spawnPos[0] = M2C_FIELD(leader, f32 *, 0x68);\n        spawnPos[1] = M2C_FIELD(leader, f32 *, 0x6C) + 256.0f;\n        spawnPos[2] = M2C_FIELD(leader, f32 *, 0x70);\n        playSfxFromBank(M2C_FIELD(racer, s32 *, 8), 0x1C);\n        func_800082C8(&gControllers, spawnPos, 6, 0);\n    } else {\n        racer = M2C_FIELD(gLinkedPair[0], M2C_UNK **, 0x1EC);\n        playSfxFromBank(M2C_FIELD(racer, s32 *, 8), 0x18);\n        spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);\n        waitSpriteFrames(&gControllers, 0x64, 8U, 0);\n    }\n    waitFrames(0x3C / (s32) gTimeStepFrames);\n    recordMenuChoice();\n    endCurrentTask();\n}\n"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
