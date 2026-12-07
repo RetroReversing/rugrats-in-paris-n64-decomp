@@ -1757,7 +1757,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:957f9c939805d2dbc41f906688545347ab78494da7404fc6a09500d0ee131b0f"
  },
  {
-  "function": "func_80126C58",
+  "function": "runLinkedBumpTask",
   "text": "Profile probe: this saved C scores 8548 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1795953498.702925,
@@ -8748,7 +8748,7 @@
   "score_after": 330
  },
  {
-  "function": "func_80123484",
+  "function": "setSteerAnimation",
   "text": "Profile probe: this saved C scores 1960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480435.1184928,
@@ -8876,7 +8876,7 @@
   "score_after": 3486
  },
  {
-  "function": "func_80123130",
+  "function": "updateVehicleSteer",
   "text": "Profile probe: this saved C scores 995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 3000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480499.077464,
@@ -9124,7 +9124,7 @@
   "score_after": 2942
  },
  {
-  "function": "func_80123484",
+  "function": "setSteerAnimation",
   "text": "Profile probe: this saved C scores 1225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 2051 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796483163.966648,
@@ -9855,13 +9855,21 @@
   "score_after": 20946
  },
  {
-  "function": "func_80126C58",
+  "function": "runLinkedBumpTask",
   "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
   "by": "claude-sonnet-10",
   "created_at": 1796593229.047835,
   "score_before": 11386,
   "score_after": 6724,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:b082c3f8d818a427a711d9b0f98ee52fdb4a385479999191b7b790edad586665"
+ },
+ {
+  "function": "runTrailActorTask",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593233.8545,
+  "score_before": 9721,
+  "score_after": 9721
  },
  {
   "function": "func_80133828",
@@ -10262,6 +10270,14 @@
   "score_after": 20946
  },
  {
+  "function": "runTrailActorTask",
+  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595899.683198,
+  "score_before": 2125,
+  "score_after": 2125
+ },
+ {
   "function": "func_80133828",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
   "by": "claude-sonnet-10",
@@ -10376,21 +10392,5 @@
   "created_at": 1796603145.595993,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "runTrailActorTask",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (turn allowance nearly used). m2c draft has void* deref errors (getChainLinkValue returns pointer, not s32; allocZeroedChunk returns pointer) so it doesn't compile as is. Next step: fix those return types (void*), type the 0x1E8.. object fields via a struct, and compile.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593233.8545,
-  "score_before": 9721,
-  "score_after": 9721
- },
- {
-  "function": "runTrailActorTask",
-  "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595899.683198,
-  "score_before": 2125,
-  "score_after": 2125
  }
 ]

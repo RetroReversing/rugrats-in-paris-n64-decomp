@@ -56,7 +56,7 @@ extern u16 D_80123BDA;
 extern f32 D_80123BE4;
 extern s32 D_80123BE8;
 extern void *D_80123BF0;
-extern M2C_UNK func_80123634;
+extern M2C_UNK bounceActorOnHit;
 extern void *gCurrentTask;
 extern M2C_UNK gDebrisOwner;
 extern void *gLinkedPair;
@@ -153,10 +153,10 @@ void func_80121DBC_raw_slot_00(void) {
         var_s7 = M2C_FIELD(temp_s4, u8 *, 1);
         var_fp = M2C_FIELD(temp_s4_2, u8 *, 1);
         temp_v0_2 = var_fp * 0xC;
-        sp48 = *((M2C_UNK *)((s8 *)&func_80123634 + 0xC + temp_v0_2));
-        sp4C = *((M2C_UNK *)((s8 *)&func_80123634 + 0x10 + temp_v0_2));
+        sp48 = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0xC + temp_v0_2));
+        sp4C = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0x10 + temp_v0_2));
         var_s4 = temp_s4_2 + 1 + 1;
-        sp50 = *((M2C_UNK *)((s8 *)&func_80123634 + 0x14 + temp_v0_2));
+        sp50 = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0x14 + temp_v0_2));
     }
     temp_v0_3 = allocZeroedChunk();
     D_80123BE8 = temp_v0_3;
@@ -186,7 +186,7 @@ void func_80121DBC_raw_slot_00(void) {
         M2C_FIELD(temp_v0_3, f32 *, 0x68) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E0 + temp_v0_6));
         M2C_FIELD(temp_v0_3, f32 *, 0x6C) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E4 + temp_v0_6));
         M2C_FIELD(temp_v0_3, f32 *, 0x70) = *(f32 *)((M2C_UNK *)((s8 *)&D_801235E8 + temp_v0_6));
-        M2C_FIELD(temp_v0_3, f32 *, 0x78) = *(f32 *)((M2C_UNK *)((s8 *)&func_80123634 + 0xE4 + (temp_v1 * 4)));
+        M2C_FIELD(temp_v0_3, f32 *, 0x78) = *(f32 *)((M2C_UNK *)((s8 *)&bounceActorOnHit + 0xE4 + (temp_v1 * 4)));
     }
     M2C_FIELD(temp_v0_3, s32 *, 0x194) = 4;
     M2C_FIELD(temp_v0_3, s32 *, 0x74) = 0;
@@ -312,9 +312,9 @@ block_45:
                         sp50 = *((M2C_UNK *)((s8 *)&D_801235E8 + temp_v0_8));
                     } else {
                         temp_v0_9 = temp_v1_3 * 0xC;
-                        sp48 = *((M2C_UNK *)((s8 *)&func_80123634 + 0xC + temp_v0_9));
-                        sp4C = *((M2C_UNK *)((s8 *)&func_80123634 + 0x10 + temp_v0_9));
-                        sp50 = *((M2C_UNK *)((s8 *)&func_80123634 + 0x14 + temp_v0_9));
+                        sp48 = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0xC + temp_v0_9));
+                        sp4C = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0x10 + temp_v0_9));
+                        sp50 = *((M2C_UNK *)((s8 *)&bounceActorOnHit + 0x14 + temp_v0_9));
                     }
                     goto block_52;
                 }

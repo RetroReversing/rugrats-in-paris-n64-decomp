@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604049.649438,
- "revision": 4913,
+ "saved_at": 1796604291.658572,
+ "revision": 4915,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15576,7 +15576,7 @@
   },
   "573732:2148676740": {
    "vram": 2148676740,
-   "function": "func_80123484",
+   "function": "setSteerAnimation",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15922,7 +15922,7 @@
   },
   "572880:2148675888": {
    "vram": 2148675888,
-   "function": "func_80123130",
+   "function": "updateVehicleSteer",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16000,7 +16000,7 @@
   },
   "574164:2148677172": {
    "vram": 2148677172,
-   "function": "func_80123634",
+   "function": "bounceActorOnHit",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16087,8 +16087,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "131016:2147611592": {
    "vram": 2147611592,
@@ -16209,7 +16208,7 @@
   },
   "588024:2148691032": {
    "vram": 2148691032,
-   "function": "func_80126C58",
+   "function": "runLinkedBumpTask",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16231,20 +16230,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "512640:2148680624": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runTrailActorTask",
-   "vram": 2148680624
   }
  },
  "instructions": "",
@@ -16982,8 +16967,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_01_07": "common_raw_slot_01_07.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24771,10 +24755,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80123130": {
+  "updateVehicleSteer": {
    "vram": 2148675888,
    "matched_by": "manual-5595e622f2ba4db5",
-   "readable": false
+   "readable": true
   },
   "initDebrisModel": {
    "vram": 2148676168,
@@ -24786,7 +24770,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80123484": {
+  "setSteerAnimation": {
    "vram": 2148676740,
    "matched_by": "manual-85bb2ab78ffa4efd",
    "readable": false
@@ -24796,10 +24780,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80123634": {
+  "bounceActorOnHit": {
    "vram": 2148677172,
    "matched_by": "manual-8900fef3cc82430b",
-   "readable": false
+   "readable": true
   },
   "func_80123720_raw_slot_01": {
    "vram": 2148677408,
@@ -24951,7 +24935,7 @@
    "matched_by": "manual-794f9767a22347b2",
    "readable": false
   },
-  "func_80126C58": {
+  "runLinkedBumpTask": {
    "vram": 2148691032,
    "matched_by": "manual-67fbb2541a1c4d46",
    "readable": false
@@ -25669,12 +25653,12 @@
   "initMenuSprites": "local_source_1129576400453",
   "func_80123014": "local_source_1129576400543",
   "predictActorXZ": "local_source_1129576400544",
-  "func_80123130": "local_source_1129576400545",
+  "updateVehicleSteer": "local_source_1129576400545",
   "initDebrisModel": "local_source_1129576400454",
   "bounceActorInBox": "local_source_1129576400377",
-  "func_80123484": "local_source_1129576400547",
+  "setSteerAnimation": "local_source_1129576400547",
   "spawnDebrisAtFixedPos": "local_source_1129576400378",
-  "func_80123634": "local_source_1129576400548",
+  "bounceActorOnHit": "local_source_1129576400548",
   "func_80123720_raw_slot_01": "local_source_1129576400644",
   "reflectActorInBox": "local_source_1129576400381",
   "spawnDebrisEmitter": "local_source_1129576400382",
@@ -25692,7 +25676,7 @@
   "freeEffectItems": "local_source_1129576400554",
   "func_80125F18": "local_source_1129576400556",
   "func_8012694C": "local_source_1129576400357",
-  "func_80126C58": "local_source_1129576400358",
+  "runLinkedBumpTask": "local_source_1129576400358",
   "runTripleSpriteSequence": "local_source_1129576400558",
   "groundPuffSpawnTask": "local_source_1129576400559",
   "freeGroundPuff": "local_source_1129576400562",
@@ -35444,7 +35428,7 @@
    "status": "open"
   },
   {
-   "name": "func_80123130",
+   "name": "updateVehicleSteer",
    "vram": 2148675888,
    "size": 852,
    "status": "open"
@@ -35462,7 +35446,7 @@
    "status": "open"
   },
   {
-   "name": "func_80123484",
+   "name": "setSteerAnimation",
    "vram": 2148676740,
    "size": 432,
    "status": "open"
@@ -35474,7 +35458,7 @@
    "status": "open"
   },
   {
-   "name": "func_80123634",
+   "name": "bounceActorOnHit",
    "vram": 2148677172,
    "size": 876,
    "status": "open"
@@ -35666,7 +35650,7 @@
    "status": "open"
   },
   {
-   "name": "func_80126C58",
+   "name": "runLinkedBumpTask",
    "vram": 2148691032,
    "size": 848,
    "status": "open"
@@ -48996,6 +48980,12 @@
    "kind": "func"
   },
   {
+   "name": "updateVehicleSteer",
+   "address": 2148675888,
+   "size": 852,
+   "kind": "func"
+  },
+  {
    "name": "func_80123248_raw_slot_01",
    "address": 2148676168,
    "size": 96,
@@ -49026,6 +49016,12 @@
    "kind": "func"
   },
   {
+   "name": "setSteerAnimation",
+   "address": 2148676740,
+   "size": 432,
+   "kind": "func"
+  },
+  {
    "name": "func_80123490_raw_slot_08",
    "address": 2148676752,
    "size": 268,
@@ -49039,6 +49035,12 @@
   },
   {
    "name": "func_80123634_raw_slot_05",
+   "address": 2148677172,
+   "size": 876,
+   "kind": "func"
+  },
+  {
+   "name": "bounceActorOnHit",
    "address": 2148677172,
    "size": 876,
    "kind": "func"
@@ -49347,6 +49349,12 @@
    "name": "func_8012694C_raw_slot_05",
    "address": 2148690252,
    "size": 780,
+   "kind": "func"
+  },
+  {
+   "name": "runLinkedBumpTask",
+   "address": 2148691032,
+   "size": 848,
    "kind": "func"
   },
   {

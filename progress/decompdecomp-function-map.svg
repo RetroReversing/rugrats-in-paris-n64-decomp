@@ -4883,7 +4883,7 @@
 <g><title>predictActorXZ: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80123130: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateVehicleSteer: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDebrisModel: {&#x27;matched&#x27;: 1}</title>
@@ -4892,13 +4892,13 @@
 <g><title>bounceActorInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80123484: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSteerAnimation: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnDebrisAtFixedPos: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80123634: {&#x27;matched&#x27;: 1}</title>
+<g><title>bounceActorOnHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80123720_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
@@ -4991,7 +4991,7 @@
 <g><title>func_8012694C: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80126C58: {&#x27;matched&#x27;: 1}</title>
+<g><title>runLinkedBumpTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runTripleSpriteSequence: {&#x27;matched&#x27;: 1}</title>

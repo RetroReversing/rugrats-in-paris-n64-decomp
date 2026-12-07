@@ -44,8 +44,8 @@ void releaseTaskNode(int);
 int getModelSkeleton(Rec *);
 void setSlotValueAndFlag(int, Rec *, int, int);
 void updateActorAim(Obj *, Ctl *, void *);
-void func_80123130(Obj *, void *, int);
-void func_80123634(Obj *, Ctl *);
+void updateVehicleSteer(Obj *, void *, int);
+void bounceActorOnHit(Obj *, Ctl *);
 
 void func_80121D04(void) {
     char sp28[0x30];
@@ -139,7 +139,7 @@ void func_80121D04(void) {
                 updateFollowCamera(D_8011BD40, o);
                 computeTweenVelocity(D_8011BD40);
                 updateMoverTarget(D_8011BD40, o);
-                if (c->mC <= 0) func_80123130(o, D_800C0140, 1);
+                if (c->mC <= 0) updateVehicleSteer(o, D_800C0140, 1);
                 else c->mC -= D_800BF248;
             } else {
                 if ((D_8011F7DC & 0x800) && c->m4 == 0) {
@@ -149,7 +149,7 @@ void func_80121D04(void) {
                 }
                 if (c->mC <= 0) {
                     updateActorAim(o, c, fp);
-                    func_80123130(o, fp, kind);
+                    updateVehicleSteer(o, fp, kind);
                 } else c->mC -= D_800BF248;
             }
         }
@@ -169,7 +169,7 @@ void func_80121D04(void) {
                 stopSfxVoice(*n2);
             }
         }
-        func_80123634(o, c);
+        bounceActorOnHit(o, c);
         if (o->m4->m10->mC != 0 && !(updateAnimTrack(o->m4->m10) & 0xFF))
             resetSkeletonPose(o->m4->m10);
         fx->mA8 = 7.68f;

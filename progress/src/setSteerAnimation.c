@@ -30,7 +30,7 @@ u32 packNibblePair(s32, s32);
 u16 *getAssetSubItem(s32, s32);
 s32 initTrackSet(u16 *, Obj1F210 *, s32);
 
-void func_80123484(Arg0 *arg0, f32 arg1) {
+void setSteerAnimation(Arg0 *arg0, f32 arg1) {
     u16 *anim1;
     u16 *anim2;
     u16 *desired;

@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 void * createEffectTask(void *, s32, s32, s32, s32, s32, s32); /* matched callee */
 extern M2C_UNK freeEffectDebris;
 extern M2C_UNK func_80121F5C;
-extern M2C_UNK func_80123484;
+extern M2C_UNK setSteerAnimation;
 
 /* Spawns a debris effect task at a fixed table entry, unless the flag byte at 0xBD of the global block is set. */ s32 spawnIdleDebrisEffect(void) {
-    if (M2C_FIELD(&func_80123484, u8 *, 0xBD) == 0) {
+    if (M2C_FIELD(&setSteerAnimation, u8 *, 0xBD) == 0) {
         createEffectTask((M2C_UNK *)((s8 *)&func_80121F5C + 0x230), (s32) &freeEffectDebris, 0, 0xC8, 0x800, 0, 0);
     }
     return 0;

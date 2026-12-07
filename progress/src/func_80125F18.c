@@ -103,7 +103,7 @@ extern ObjChunk *gLinkedPair[];
 extern M2C_UNK gDebrisOwner;
 extern M2C_UNK gSpawnRequestList;
 extern void *gCurrentTask;
-extern M2C_UNK func_80126C58;
+extern M2C_UNK runLinkedBumpTask;
 
 void func_80125F18(void) {
     M2C_UNK sp20[12];
@@ -165,7 +165,7 @@ void func_80125F18(void) {
     temp_v0_3->mA8 = 7.68f;
     temp_v0_3->mAC = temp_v0->m70 + 25.6f;
     temp_v0_3->mE8 = temp_v0->m78;
-    temp_v0_4 = M2C_FIELD(createEffectTask(&func_80126C58, 0, 0x50000, 0xC9, 0x400, 0, 0), s32 **, 0x24);
+    temp_v0_4 = M2C_FIELD(createEffectTask(&runLinkedBumpTask, 0, 0x50000, 0xC9, 0x400, 0, 0), s32 **, 0x24);
     temp_v0_4[0] = (s32)temp_v0;
     temp_v0_4[1] = 0;
     temp_v0_4[2] = 0;

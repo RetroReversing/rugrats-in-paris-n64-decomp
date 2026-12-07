@@ -6,7 +6,7 @@ s32 startSfxCueDiscard();
 s32 loadSfxBank();
 s32 startSfxCue();
 s32 startSfxCueAlt();
-void *func_80123634();
+void *bounceActorOnHit();
 extern s16 gSfxSlotIndex;
 extern u16 gSelectedSfxSlot[];
 extern u8 gSfxVariant;
@@ -16,7 +16,7 @@ extern u8 gSfxVariant;
     s32 sfxPan;
     void *obj;
 
-    obj = func_80123634();
+    obj = bounceActorOnHit();
     playSfxTableCue(gSelectedSfxSlot[0], 0, 1);
     if (gSfxSlotIndex >= 0) {
         playSfxTableCue(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);

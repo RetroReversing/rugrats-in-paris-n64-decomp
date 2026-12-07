@@ -34,8 +34,8 @@ M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK releaseTaskNode(s32);                         /* extern */
 M2C_UNK setSlotValueAndFlag(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK updateActorAim(void *, void *, M2C_UNK *);   /* extern */
-M2C_UNK func_80123130(void *, M2C_UNK *, s32);      /* extern */
-M2C_UNK func_80123634(void *, void *);              /* extern */
+M2C_UNK updateVehicleSteer(void *, M2C_UNK *, s32);      /* extern */
+M2C_UNK bounceActorOnHit(void *, void *);              /* extern */
 extern s32 gTransitionSpeed;
 extern M2C_UNK gControllers;
 extern M2C_UNK D_8011BD40;
@@ -107,7 +107,7 @@ loop_3:
             computeTweenVelocity(&D_8011BD40);
             updateMoverTarget(&D_8011BD40, saved_reg_s1);
             if (M2C_FIELD(saved_reg_s3, s32 *, 0xC) <= 0) {
-                func_80123130(saved_reg_s1, &gControllers, 1);
+                updateVehicleSteer(saved_reg_s1, &gControllers, 1);
             } else {
                 M2C_FIELD(saved_reg_s3, s32 *, 0xC) = (s32) (M2C_FIELD(saved_reg_s3, s32 *, 0xC) - gTransitionSpeed);
             }
@@ -119,7 +119,7 @@ loop_3:
             }
             if (M2C_FIELD(saved_reg_s3, s32 *, 0xC) <= 0) {
                 updateActorAim(saved_reg_s1, saved_reg_s3, temp_fp);
-                func_80123130(saved_reg_s1, temp_fp, saved_reg_s5);
+                updateVehicleSteer(saved_reg_s1, temp_fp, saved_reg_s5);
             } else {
                 M2C_FIELD(saved_reg_s3, s32 *, 0xC) = (s32) (M2C_FIELD(saved_reg_s3, s32 *, 0xC) - gTransitionSpeed);
             }
@@ -142,7 +142,7 @@ loop_3:
             stopSfxVoice(*temp_s0);
         }
     }
-    func_80123634(saved_reg_s1, saved_reg_s3);
+    bounceActorOnHit(saved_reg_s1, saved_reg_s3);
     temp_a0_2 = M2C_FIELD(M2C_FIELD(saved_reg_s1, M2C_UNK **, 4), M2C_UNK **, 0x10);
     if ((M2C_FIELD(temp_a0_2, s32 *, 0xC) != 0) && !(updateAnimTrack(temp_a0_2) & 0xFF)) {
         resetSkeletonPose(M2C_FIELD(M2C_FIELD(saved_reg_s1, M2C_UNK **, 4), M2C_UNK **, 0x10));

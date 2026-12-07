@@ -32,7 +32,7 @@ void endCurrentTask(void); /* matched callee */
 void * findTaskByMaskedId(s32, s32, void **); /* matched callee */
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 s32 func_80120F04();                                   /* extern */
-extern M2C_UNK func_80123484;
+extern M2C_UNK setSteerAnimation;
 
 s32 func_8011D480(s32 arg0, void *arg1) {
     s32 temp_v0;
@@ -48,7 +48,7 @@ s32 func_8011D480(s32 arg0, void *arg1) {
 loop_4:
     temp_s4 = *temp_s0;
     if (temp_s4 < 0xCU) {
-        return *((M2C_UNK *)((s8 *)&func_80123484 + 0x6C + (temp_s4 * 4)));
+        return *((M2C_UNK *)((s8 *)&setSteerAnimation + 0x6C + (temp_s4 * 4)));
     }
     if ((s32) temp_s4 >= 9) {
         M2C_FIELD(arg1, u32 **, 0x24) = temp_s0;

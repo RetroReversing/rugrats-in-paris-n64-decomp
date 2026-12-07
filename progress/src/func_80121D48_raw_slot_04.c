@@ -1,6 +1,6 @@
 typedef struct { f32 f[12]; } Box_80123130;
 extern u8 spawnDebrisAtFixedPos[];
-extern Box_80123130 func_80123130[];
+extern Box_80123130 updateVehicleSteer[];
 
 void func_80121D48_raw_slot_04(void *arg0, void *arg1) {
     u16 i;
@@ -19,7 +19,7 @@ void func_80121D48_raw_slot_04(void *arg0, void *arg1) {
         if (*(s32 *)((u8 *)e + 0x28) != 0) continue;
         if (*(f32 *)((u8 *)e + 0xA8) > 0.0f) continue;
         idx = *(s32 *)((u8 *)arg0 + 4);
-        off = &func_80123130[idx];
+        off = &updateVehicleSteer[idx];
         pos = *(void **)((u8 *)arg1 + 4);
         aminx = *(f32 *)((u8 *)pos + 0x44) + off->f[0];
         amaxx = *(f32 *)((u8 *)pos + 0x44) + off->f[3];

@@ -9,7 +9,7 @@ extern u8 *gCurrentTask;
 extern s32 gSpriteSequenceFlags;
 extern u8 *gLinkedPair[];
 
-void func_80126C58(void) {
+void runLinkedBumpTask(void) {
     f32 hit[3];
     f32 d1[3];
     f32 d2[3];
