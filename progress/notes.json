@@ -9950,15 +9950,6 @@
   "score_after": 525
  },
  {
-  "function": "gCounterDisplay",
-  "text": "Best 12584 (revision 4460c8b7197a44e8c67d; was 18618). Clean loops over gLinkedPair[4], u8 flags[4][4], f32 vel[4][3], f32 c[3] (cx=c[0], cz=c[2]) in memory, box[0x60]. Frame now 0x168 vs target 0x160. Target saves only f20,f22: f22 = hoisted 12.8f (lui 0x414c), f20 probably 1.0f (the two reciprocals), so inv/inv2 are NOT callee-saved floats in the target: compute 1.0f/n inline at use (inv at the vel *= loop, inv2 at centroid). Also target puts the local pointer sp18 at 0x11c, &e0 at 0x10c (extra spills for 'sp11C/sp10C' pointers: keep buf/e0 pointers as locals u8 *pb=buf; u32 *pe=&e1 and pass them). Next step: replace inv/inv2 float locals by inline divisions and add pointer locals for buf and &e1.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594963.7410371,
-  "score_before": 14438,
-  "score_after": 12584,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:0d2055cb827f4288b0eb7e56dd1cd06ab25be35626413c637d0a5c0616a38de4"
- },
- {
   "function": "func_80126250",
   "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
   "by": "claude-sonnet-10",
@@ -10408,5 +10399,14 @@
   "score_before": 12821,
   "score_after": 12821,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f77a4da1f729fca27d39af2d5319901c0233aa36c4cf9f535409800325f20ed3"
+ },
+ {
+  "function": "gCounterDisplay",
+  "text": "Best 12584 (revision 4460c8b7197a44e8c67d; was 18618). Clean loops over gLinkedPair[4], u8 flags[4][4], f32 vel[4][3], f32 c[3] (cx=c[0], cz=c[2]) in memory, box[0x60]. Frame now 0x168 vs target 0x160. Target saves only f20,f22: f22 = hoisted 12.8f (lui 0x414c), f20 probably 1.0f (the two reciprocals), so inv/inv2 are NOT callee-saved floats in the target: compute 1.0f/n inline at use (inv at the vel *= loop, inv2 at centroid). Also target puts the local pointer sp18 at 0x11c, &e0 at 0x10c (extra spills for 'sp11C/sp10C' pointers: keep buf/e0 pointers as locals u8 *pb=buf; u32 *pe=&e1 and pass them). Next step: replace inv/inv2 float locals by inline divisions and add pointer locals for buf and &e1.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594963.7410371,
+  "score_before": 14438,
+  "score_after": 12584,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:0d2055cb827f4288b0eb7e56dd1cd06ab25be35626413c637d0a5c0616a38de4"
  }
 ]
