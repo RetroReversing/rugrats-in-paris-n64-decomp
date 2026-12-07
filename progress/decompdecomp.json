@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796602200.7520692,
- "revision": 4883,
+ "saved_at": 1796602940.619308,
+ "revision": 4885,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16065,7 +16065,7 @@
   },
   "623372:2148681388": {
    "vram": 2148681388,
-   "function": "func_8012F66C",
+   "function": "updatePlayerInput",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16130,7 +16130,7 @@
   },
   "505284:2148673268": {
    "vram": 2148673268,
-   "function": "func_80112924",
+   "function": "updateSteeredActor",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -18674,7 +18674,7 @@
   },
   "func_80013918": {
    "vram": 2147563800,
-   "best_score": 4395,
+   "best_score": 745,
    "best_by": "manual-1bf0cdfd4d7e4acf"
   },
   "spawnSceneObjects": {
@@ -23104,8 +23104,8 @@
   },
   "allocVoiceSlot": {
    "vram": 2147769352,
-   "best_score": 6530,
-   "best_by": ""
+   "best_score": 320,
+   "best_by": "manual-c0f9beefb6fb4f96"
   },
   "releaseAudioVoice": {
    "vram": 2147770788,
@@ -24652,10 +24652,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80112924": {
+  "updateSteeredActor": {
    "vram": 2148673268,
    "matched_by": "manual-b119f424bb8d44fb",
-   "readable": false
+   "readable": true
   },
   "spawnIdleDebrisEffect": {
    "vram": 2148673292,
@@ -24832,10 +24832,10 @@
    "matched_by": "manual-8e0ee87a557a4e2d",
    "readable": false
   },
-  "func_8012F66C": {
+  "updatePlayerInput": {
    "vram": 2148681388,
    "matched_by": "manual-16ddfd4eb56f4dac",
-   "readable": false
+   "readable": true
   },
   "func_80124D40_raw_slot_07": {
    "vram": 2148683072,
@@ -25625,7 +25625,7 @@
   "playSfxFadeTask": "local_source_1129576400448",
   "sfxFadeLoopTask": "local_source_1129576400449",
   "checkPortalTrigger": "local_source_1129576400371",
-  "func_80112924": "local_source_1129576400450",
+  "updateSteeredActor": "local_source_1129576400450",
   "updateObjTransform": "local_source_1129576400414",
   "func_80122A68_raw_slot_00": "local_source_1129576400638",
   "func_80122C7C_raw_slot_01": "local_source_1129576400643",
@@ -25649,7 +25649,7 @@
   "reflectActorInBox": "local_source_1129576400381",
   "spawnDebrisEmitter": "local_source_1129576400382",
   "bounceOffBarrier": "local_source_1129576400384",
-  "func_8012F66C": "local_source_1129576400607",
+  "updatePlayerInput": "local_source_1129576400607",
   "func_80124D40_raw_slot_07": "local_source_1129576400660",
   "updateObjPhysics": "local_source_1129576400609",
   "spawnProjectile": "local_source_1129576400611",
@@ -35306,7 +35306,7 @@
    "status": "open"
   },
   {
-   "name": "func_80112924",
+   "name": "updateSteeredActor",
    "vram": 2148673268,
    "size": 1416,
    "status": "open"
@@ -35522,7 +35522,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012F66C",
+   "name": "updatePlayerInput",
    "vram": 2148681388,
    "size": 1424,
    "status": "open"
@@ -48551,6 +48551,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSteeredActor",
+   "address": 2148673268,
+   "size": 1416,
+   "kind": "func"
+  },
+  {
    "name": "func_8012270C_raw_slot_04",
    "address": 2148673292,
    "size": 80,
@@ -48876,6 +48882,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePlayerInput",
+   "address": 2148681388,
+   "size": 1424,
+   "kind": "func"
+  },
+  {
    "name": "func_80124D3C_raw_slot_07",
    "address": 2148683068,
    "size": 4,
@@ -48996,8 +49008,26 @@
    "kind": "data"
   },
   {
+   "name": "gPlayerInputActive",
+   "address": 2148686566,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gPlayerControlLocked",
+   "address": 2148686570,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gLinkedOnGround",
    "address": 2148686572,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gAirborneFrames",
+   "address": 2148686576,
    "size": 2,
    "kind": "data"
   },
@@ -49116,8 +49146,20 @@
    "kind": "data"
   },
   {
+   "name": "gIdleTimer",
+   "address": 2148695508,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gCounterValue",
    "address": 2148695510,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gLastActionAnim",
+   "address": 2148695512,
    "size": 2,
    "kind": "data"
   },
@@ -53808,7 +53850,22 @@
    "source": "match"
   },
   {
+   "address": 2148686566,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2148686570,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2148686572,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2148686576,
    "type": "s16",
    "source": "match"
   },
@@ -53833,7 +53890,17 @@
    "source": "match"
   },
   {
+   "address": 2148695508,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 2148695510,
+   "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2148695512,
    "type": "u16",
    "source": "match"
   },

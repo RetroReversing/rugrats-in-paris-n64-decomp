@@ -9012,7 +9012,7 @@
   "score_after": 13062
  },
  {
-  "function": "func_80112924",
+  "function": "updateSteeredActor",
   "text": "Profile probe: this saved C scores 1648 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4499 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480654.378588,
@@ -9020,7 +9020,7 @@
   "score_after": 1648
  },
  {
-  "function": "func_8012F66C",
+  "function": "updatePlayerInput",
   "text": "Profile probe: this saved C scores 3875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 5095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480658.7544801,

@@ -58,7 +58,7 @@ extern u16 D_80125AD0;
 extern s16 D_80125AD4;
 extern u16 D_80125AE4;
 extern s16 D_80125AE8;
-extern s16 D_80125AEA;
+extern s16 gPlayerControlLocked;
 extern s32 *D_80125AF8;
 extern s16 D_80125AFC;
 extern M2C_UNK freeEffectDebris;
@@ -278,10 +278,10 @@ void func_8012C7CC(void) {
                             M2C_FIELD(temp_s2, f32 *, 0xA0) = (f32) (cosRad(M2C_FIELD(temp_s2, f32 *, 0x78)) * -256.0f);
                             M2C_FIELD(temp_s2, f32 *, 0xA8) = (f32) (sinRad(M2C_FIELD(temp_s2, f32 *, 0x78)) * -256.0f);
                         }
-                        if ((D_80125AFC > 0) && (D_80125AEA == 0)) {
+                        if ((D_80125AFC > 0) && (gPlayerControlLocked == 0)) {
                             D_80125AFC -= 1;
                         }
-                        D_80125AEA = 1;
+                        gPlayerControlLocked = 1;
                     }
                 }
             }

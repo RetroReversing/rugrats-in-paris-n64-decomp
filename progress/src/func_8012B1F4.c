@@ -1,6 +1,6 @@
 float cosRad(float); /* matched callee */
 float sinRad(float); /* matched callee */
-extern s16 D_80125AE6;
+extern s16 gPlayerInputActive;
 extern s16 gLinkedOnGround;
 
 typedef struct {
@@ -40,7 +40,7 @@ s32 func_8012B1F4(ActorArg0 *arg0, s32 *arg1) {
         }
         return 0;
     } else if ((s16) temp_a0 >= 0x11 && (s16) temp_a0 < 0x1D) {
-        if (D_80125AE6 != 0) {
+        if (gPlayerInputActive != 0) {
             arg0->unk20 = 1;
         } else {
             arg0->unkA0 = 0.0f;

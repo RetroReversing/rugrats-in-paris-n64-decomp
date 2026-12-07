@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 float cosRad(float); /* matched callee */
 float sinRad(float); /* matched callee */
-extern s16 D_80125AE6;
+extern s16 gPlayerInputActive;
 extern s16 gLinkedOnGround;
 
 s32 func_8012B0F8(void *arg0, s32 *arg1) {
@@ -40,7 +40,7 @@ s32 func_8012B0F8(void *arg0, s32 *arg1) {
             }
         }
         if ((s16) temp_a0 >= 0xD) {
-            if (D_80125AE6 != 0) {
+            if (gPlayerInputActive != 0) {
                 M2C_FIELD(arg0, s32 *, 0x20) = 1;
             } else {
                 M2C_FIELD(arg0, f32 *, 0xA0) = 0.0f;

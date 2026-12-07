@@ -6,7 +6,7 @@ void menuSetRoot(void *);
 void menuGoBack(void);
 void placePlayerCursor(s16);
 void playSfx(s32);
-s16 randomIndex(s32);
+s32 randomIndex(s32);
 EffectTask *createEffectTask(void *, s32, s32, s32, s32, s32, s32);
 void *findTaskByMaskedId(s32, s32, void *);
 u16 func_800130D0(s16, s32);
@@ -49,7 +49,7 @@ void func_80013918(void) {
     u16 id;
     u8 all;
     u8 dup;
-    s16 r;
+    s32 r;
     s32 b;
 
     for (i = 0; i < gNumPlayers; i++) {
@@ -58,29 +58,29 @@ void func_80013918(void) {
         prev = cur;
         if (gPlayerInputLock[i] == 0) {
             if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x40)) {
-                sfx = 0x1A;
                 cur = func_800130D0(i, 4);
-            } else if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x80)) {
-                sfx = 0x19;
-                cur = func_800130D0(i, 5);
-            } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x40)) {
-                sfx = 0x17;
-                cur = func_800130D0(i, 6);
-            } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x80)) {
-                sfx = 0x19;
-                cur = func_800130D0(i, 7);
-            } else if (gButtonsPressed[i].pressed & 0x10) {
                 sfx = 0x1A;
-                cur = func_800130D0(i, 0);
-            } else if (gButtonsPressed[i].pressed & 0x20) {
-                sfx = 0x17;
-                cur = func_800130D0(i, 1);
-            } else if (gButtonsPressed[i].pressed & 0x40) {
-                sfx = 0x18;
-                cur = func_800130D0(i, 2);
-            } else if (gButtonsPressed[i].pressed & 0x80) {
+            } else if ((gButtonsPressed[i].pressed & 0x10) && (gButtonsPressed[i].pressed & 0x80)) {
+                cur = func_800130D0(i, 5);
                 sfx = 0x19;
+            } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x40)) {
+                cur = func_800130D0(i, 6);
+                sfx = 0x17;
+            } else if ((gButtonsPressed[i].pressed & 0x20) && (gButtonsPressed[i].pressed & 0x80)) {
+                cur = func_800130D0(i, 7);
+                sfx = 0x19;
+            } else if (gButtonsPressed[i].pressed & 0x10) {
+                cur = func_800130D0(i, 0);
+                sfx = 0x1A;
+            } else if (gButtonsPressed[i].pressed & 0x20) {
+                cur = func_800130D0(i, 1);
+                sfx = 0x17;
+            } else if (gButtonsPressed[i].pressed & 0x40) {
+                cur = func_800130D0(i, 2);
+                sfx = 0x18;
+            } else if (gButtonsPressed[i].pressed & 0x80) {
                 cur = func_800130D0(i, 3);
+                sfx = 0x19;
             } else if (gButtonsPressed[i].pressed & 0x400) {
                 playSfx(2);
                 *createEffectTask(pulsePlayerCursors, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0)->data = i;
@@ -123,7 +123,7 @@ void func_80013918(void) {
 
     all = 1;
     for (i = 0; i < gNumPlayers; i++) {
-        all &= -(gPlayerInputLock[i] != 0);
+        all &= (gPlayerInputLock[i] != 0) ? 0xFF : 0;
     }
     if (all && findTaskByMaskedId(0xF4332211, -1, 0) == 0) {
         playSfx(0x1F);

@@ -4829,7 +4829,7 @@
 <g><title>checkPortalTrigger: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80112924: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSteeredActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnIdleDebrisEffect: {&#x27;matched&#x27;: 1}</title>
@@ -4937,7 +4937,7 @@
 <g><title>func_801243B0_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012F66C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80124D40_raw_slot_07: {&#x27;matched&#x27;: 1}</title>
