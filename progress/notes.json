@@ -9883,15 +9883,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "drawBackdropTask",
-  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595458.242981,
-  "score_before": 51120,
-  "score_after": 51120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
- },
- {
   "function": "func_80001F34",
   "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
   "by": "claude-sonnet-10",
@@ -10434,5 +10425,14 @@
   "score_before": 41019,
   "score_after": 41019,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
+ },
+ {
+  "function": "drawBackdropTask",
+  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595458.242981,
+  "score_before": 51120,
+  "score_after": 51120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
  }
 ]
