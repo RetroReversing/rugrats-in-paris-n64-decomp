@@ -44,7 +44,7 @@ M2C_UNK spawnScaledHudSprite(s32, u16);             /* extern */
 M2C_UNK stopSfxVoice(s32);                          /* extern */
 f32 vec3Length(f32 *);                              /* extern */
 M2C_UNK waitFrames(M2C_UNK);                        /* extern */
-extern M2C_UNK D_801235B0;
+extern M2C_UNK splashSetBaseId;
 extern M2C_UNK D_801235C8;
 extern M2C_UNK D_801235E0;
 extern M2C_UNK D_801235E4;
@@ -139,7 +139,7 @@ void func_80121DBC_raw_slot_00(void) {
         sp86 = 0x32;
     }
     temp_s0 = sp76 * 4;
-    temp_v0 = spawnEffectObject(0x1FF, *((M2C_UNK *)((s8 *)&D_801235B0 + temp_s0)), 0.0f, 0.0f, 0.0f, 5);
+    temp_v0 = spawnEffectObject(0x1FF, *((M2C_UNK *)((s8 *)&splashSetBaseId + temp_s0)), 0.0f, 0.0f, 0.0f, 5);
     temp_fv0 = *((M2C_UNK *)((s8 *)&D_801235C8 + temp_s0));
     M2C_FIELD(temp_v0, s8 *, 0x10C) = 0x1A;
     M2C_FIELD(temp_v0, f32 *, 0xE4) = temp_fv0;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796604980.819558,
- "revision": 4934,
+ "saved_at": 1796605030.18188,
+ "revision": 4937,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15623,8 +15623,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "344784:2147825360": {
    "vram": 2147825360,
@@ -15855,12 +15854,11 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "485864:2148669752": {
    "vram": 2148669752,
-   "function": "func_8010DD48",
+   "function": "spawnSplashBurst",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -16041,7 +16039,7 @@
   },
   "554092:2148671324": {
    "vram": 2148671324,
-   "function": "func_80121F5C_raw_slot_04",
+   "function": "claimOverlappingEffect",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -24437,10 +24435,10 @@
    "matched_by": "manual-cfaab91957344560",
    "readable": true
   },
-  "func_8010DD48": {
+  "spawnSplashBurst": {
    "vram": 2148669752,
    "matched_by": "manual-a4c45dc8b6fc4103",
-   "readable": false
+   "readable": true
   },
   "spawnSparkDropEffect": {
    "vram": 2148669796,
@@ -24572,7 +24570,7 @@
    "best_score": 7346,
    "best_by": ""
   },
-  "func_80121F5C_raw_slot_04": {
+  "claimOverlappingEffect": {
    "vram": 2148671324,
    "matched_by": "manual-0a5b73569df14fbe",
    "readable": false
@@ -25605,7 +25603,7 @@
   "freeAttachedDebris": "local_source_1129576400576",
   "func_801218F0": "local_source_1129576400519",
   "updateRowBoundedMotion": "local_source_1129576400579",
-  "func_8010DD48": "local_source_1129576400410",
+  "spawnSplashBurst": "local_source_1129576400410",
   "spawnSparkDropEffect": "local_source_1129576400472",
   "repelAndFacePlayer": "local_source_1129576400365",
   "onRacerPairRemoved": "local_source_1129576400430",
@@ -25625,7 +25623,7 @@
   "tiltObjectDown": "local_source_1129576400581",
   "func_80121D48_raw_slot_04": "local_source_1129576400654",
   "freeObjectDebris": "local_source_1129576400403",
-  "func_80121F5C_raw_slot_04": "local_source_1129576400655",
+  "claimOverlappingEffect": "local_source_1129576400655",
   "freePlayerDebris": "local_source_1129576400368",
   "stepEntityPhysics": "local_source_1129576400369",
   "spawnEffectTaskWithParam": "local_source_1129576400441",
@@ -35040,7 +35038,7 @@
    "status": "open"
   },
   {
-   "name": "func_8010DD48",
+   "name": "spawnSplashBurst",
    "vram": 2148669752,
    "size": 564,
    "status": "open"
@@ -35208,7 +35206,7 @@
    "status": "open"
   },
   {
-   "name": "func_80121F5C_raw_slot_04",
+   "name": "claimOverlappingEffect",
    "vram": 2148671324,
    "size": 560,
    "status": "open"
@@ -48419,6 +48417,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnSplashBurst",
+   "address": 2148669752,
+   "size": 564,
+   "kind": "func"
+  },
+  {
    "name": "func_80121964_raw_slot_03",
    "address": 2148669796,
    "size": 428,
@@ -48656,7 +48660,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80121F5C_raw_slot_04",
+   "name": "claimOverlappingEffect",
    "address": 2148671324,
    "size": 560,
    "kind": "func",
@@ -49100,6 +49104,12 @@
    "address": 2148676752,
    "size": 268,
    "kind": "func"
+  },
+  {
+   "name": "splashSetBaseId",
+   "address": 2148677040,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "func_80123634_raw_slot_05",
@@ -52873,7 +52883,7 @@
   },
   {
    "address": 2148270400,
-   "type": "char[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
@@ -53608,7 +53618,7 @@
   },
   {
    "address": 2148646208,
-   "type": "int[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -54003,7 +54013,7 @@
   },
   {
    "address": 2148661212,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -54294,6 +54304,11 @@
   {
    "address": 2148668416,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148677040,
+   "type": "s32[]",
    "source": "match"
   },
   {

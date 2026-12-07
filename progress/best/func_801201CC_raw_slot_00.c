@@ -48,7 +48,7 @@ extern s32 D_80058818;
 extern char D_80058C24[];
 extern char D_8008582C[];
 extern s8 D_8011B8D0;
-extern char D_801235B0[];
+extern char splashSetBaseId[];
 extern char D_80123B30[];
 extern u16 D_80123B38;
 extern u8 D_80123BCC;
@@ -134,7 +134,7 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
     do {
         temp_s7 = var_fp & 0xFFFF;
         if (func_8012017C_raw_slot_00(temp_s7) & 0xFF) {
-            temp_s1 = (var_fp * 4) + D_801235B0;
+            temp_s1 = (var_fp * 4) + splashSetBaseId;
             spawnSpritePos((s32) unksp7E, *temp_s1, 46.0f, var_fs0, 0x10);
             applyToObjectsById(unksp7E, &advanceSpriteLayer);
             spawnSpritePos((s32) unksp76, *temp_s1, 46.0f, var_fs0, 0x10);

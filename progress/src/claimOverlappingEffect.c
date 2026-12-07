@@ -3,7 +3,7 @@ extern u8 spawnDebrisAtFixedPos[];
 extern u8 func_80123014[];
 extern u8 predictActorXZ[];
 
-void *func_80121F5C_raw_slot_04(void *arg0, void *arg1) {
+void *claimOverlappingEffect(void *arg0, void *arg1) {
     u16 i;
     void *e;
     s32 idx;

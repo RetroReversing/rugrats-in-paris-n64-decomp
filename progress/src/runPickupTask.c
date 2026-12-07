@@ -16,7 +16,7 @@ void endCurrentTask(void);
 void emitSparkBurst(u16, void *, void *);
 s32 func_80120C10_raw_slot_04(void *, void *);
 void func_80121D48_raw_slot_04(void *, void *);
-Obj *func_80121F5C_raw_slot_04(void *, void *);
+Obj *claimOverlappingEffect(void *, void *);
 extern s32 gSparkFrameList, D_8008582C, D_80120AB0;
 extern void *gPlayerActor[];
 extern s32 gDebrisOwner;
@@ -68,7 +68,7 @@ void runPickupTask(void) {
             *(f32 *)(sparkFx + 0xA8) = pickup->y + 102.4f;
             *(f32 *)(sparkFx + 0xAC) = pickup->z;
         }
-        hitObj = func_80121F5C_raw_slot_04(taskArgs, pickup);
+        hitObj = claimOverlappingEffect(taskArgs, pickup);
         if (hitObj) {
             hitPos.x = hitObj->x; hitPos.y = hitObj->y; hitPos.z = hitObj->z;
             playSfxFromBank(gSelectedSfxSlot, 10);
