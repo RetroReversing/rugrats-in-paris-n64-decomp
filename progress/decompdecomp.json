@@ -16230,6 +16230,20 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "661296:2148664304": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "function": "findEntryByKey",
+   "vram": 2148664304
   }
  },
  "instructions": "",
@@ -16967,7 +16981,8 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h",
+  "raw_slot_10_00": "common_raw_slot_10_00.h"
  },
  "functions": {
   "allocZeroedChunk": {
