@@ -5908,14 +5908,6 @@
   "score_after": 280
  },
  {
-  "function": "loadResourceEntry",
-  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (429 functions of this project were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795984393.9088461,
-  "score_before": 745,
-  "score_after": 585
- },
- {
   "function": "actorHandleLandingOrTrigger",
   "text": "Profile probe: this saved C scores 390 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (429 functions of this project were built with it), 1150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7242,14 +7234,6 @@
   "created_at": 1795997932.165811,
   "score_before": 540,
   "score_after": 280
- },
- {
-  "function": "loadResourceEntry",
-  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795997945.135797,
-  "score_before": 745,
-  "score_after": 585
  },
  {
   "function": "actorHandleLandingOrTrigger",
@@ -8706,14 +8690,6 @@
   "created_at": 1796480429.037864,
   "score_before": 1238,
   "score_after": 918
- },
- {
-  "function": "loadResourceEntry",
-  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480431.397436,
-  "score_before": 745,
-  "score_after": 585
  },
  {
   "function": "setSteerAnimationAlt",
@@ -10400,5 +10376,29 @@
   "created_at": 1795998400.962812,
   "score_before": 4711,
   "score_after": 3727
+ },
+ {
+  "function": "loadResourceEntry",
+  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (429 functions of this project were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795984393.9088461,
+  "score_before": 745,
+  "score_after": 585
+ },
+ {
+  "function": "loadResourceEntry",
+  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795997945.135797,
+  "score_before": 745,
+  "score_after": 585
+ },
+ {
+  "function": "loadResourceEntry",
+  "text": "Profile probe: this saved C scores 585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480431.397436,
+  "score_before": 745,
+  "score_after": 585
  }
 ]

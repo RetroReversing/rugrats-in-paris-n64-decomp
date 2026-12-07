@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605611.0182269,
- "revision": 4956,
+ "saved_at": 1796605627.966954,
+ "revision": 4957,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15379,7 +15379,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "572596:2148675604": {
    "vram": 2148675604,
@@ -21829,7 +21830,7 @@
   "loadResourceEntry": {
    "vram": 2147681868,
    "matched_by": "manual-8ba1e1d4fe424461",
-   "readable": false
+   "readable": true
   },
   "loadSecondaryResourceEntry": {
    "vram": 2147682272,
@@ -47770,6 +47771,12 @@
    "name": "gSceneParamB",
    "address": 2148662560,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gResourceReplyMsg",
+   "address": 2148662568,
+   "size": 24,
    "kind": "bss"
   },
   {
