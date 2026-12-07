@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605151.9172978,
- "revision": 4940,
+ "saved_at": 1796605165.206487,
+ "revision": 4941,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16166,7 +16166,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "93520:2147574096": {
    "vram": 2147574096,
@@ -24539,7 +24540,7 @@
   "claimSteerOverlapEffect": {
    "vram": 2148670792,
    "matched_by": "manual-b37c5d79f9204a65",
-   "readable": false
+   "readable": true
   },
   "func_80111FB0": {
    "vram": 2148670848,
