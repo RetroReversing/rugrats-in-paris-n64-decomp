@@ -6132,6 +6132,14 @@
   "score_after": 570
  },
  {
+  "function": "runSpriteSlideTasks",
+  "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795986556.097277,
+  "score_before": 490,
+  "score_after": 330
+ },
+ {
   "function": "runPickupRespawnLoop",
   "text": "Profile probe: this saved C scores 1675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 3051 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -7260,7 +7268,7 @@
   "score_after": 1225
  },
  {
-  "function": "func_80138DBC",
+  "function": "animateMenuCursor",
   "text": "Profile probe: this saved C scores 3727 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 4711 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795998400.962812,
@@ -8716,7 +8724,7 @@
   "score_after": 585
  },
  {
-  "function": "func_8012123C_raw_slot_02",
+  "function": "setSteerAnimationAlt",
   "text": "Profile probe: this saved C scores 3667 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 4857 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480432.664276,
@@ -8728,6 +8736,14 @@
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480433.538774,
+  "score_before": 490,
+  "score_after": 330
+ },
+ {
+  "function": "runSpriteSlideTasks",
+  "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480433.883893,
   "score_before": 490,
   "score_after": 330
  },
@@ -9100,7 +9116,7 @@
   "score_after": 370
  },
  {
-  "function": "func_8012123C_raw_slot_02",
+  "function": "setSteerAnimationAlt",
   "text": "Profile probe: this saved C scores 2942 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 4122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796482878.474487,
@@ -10384,21 +10400,5 @@
   "created_at": 1796604959.361386,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "runSpriteSlideTasks",
-  "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795986556.097277,
-  "score_before": 490,
-  "score_after": 330
- },
- {
-  "function": "runSpriteSlideTasks",
-  "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480433.883893,
-  "score_before": 490,
-  "score_after": 330
  }
 ]

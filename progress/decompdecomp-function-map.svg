@@ -4577,7 +4577,7 @@
 <g><title>copySpawnPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80138DBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>animateMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>extendObjectPair: {&#x27;matched&#x27;: 1}</title>
@@ -4646,7 +4646,7 @@
 <g><title>freeOwnerDebrisAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012123C_raw_slot_02: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSteerAnimationAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>releaseDebrisOwner: {&#x27;matched&#x27;: 1}</title>

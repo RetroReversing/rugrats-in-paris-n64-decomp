@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796605507.521966,
- "revision": 4955,
+ "saved_at": 1796605611.0182269,
+ "revision": 4956,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -15275,8 +15275,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "95160:2147575736": {
    "function": "runSpriteSettleTasks",
@@ -15794,7 +15793,7 @@
   },
   "532700:2148667964": {
    "vram": 2148667964,
-   "function": "func_8012123C_raw_slot_02",
+   "function": "setSteerAnimationAlt",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -15807,7 +15806,7 @@
   },
   "662108:2148665116": {
    "vram": 2148665116,
-   "function": "func_80138DBC",
+   "function": "animateMenuCursor",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -17918,7 +17917,7 @@
   },
   "func_8000B7C8": {
    "vram": 2147530696,
-   "best_score": 6175,
+   "best_score": 4033,
    "best_by": "manual-d1b1a8c977cc462e"
   },
   "setCountdownTime": {
@@ -24241,10 +24240,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_80138DBC": {
+  "animateMenuCursor": {
    "vram": 2148665116,
    "matched_by": "manual-6487410c873d41c6",
-   "readable": false
+   "readable": true
   },
   "extendObjectPair": {
    "vram": 2148665128,
@@ -24356,10 +24355,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8012123C_raw_slot_02": {
+  "setSteerAnimationAlt": {
    "vram": 2148667964,
    "matched_by": "manual-705abf8f89134ce2",
-   "readable": false
+   "readable": true
   },
   "releaseDebrisOwner": {
    "vram": 2148667996,
@@ -25570,7 +25569,7 @@
   "startActorAnimFromTable": "local_source_1129576400418",
   "claimFreeSlotIndex": "local_source_1129576400392",
   "copySpawnPosition": "local_source_1129576400651",
-  "func_80138DBC": "local_source_1129576400393",
+  "animateMenuCursor": "local_source_1129576400393",
   "extendObjectPair": "local_source_1129576400570",
   "acquireDefaultSpriteSlot": "local_source_1129576400616",
   "func_8012078C_raw_slot_01": "local_source_1129576400642",
@@ -25590,7 +25589,7 @@
   "spawnRacerPairEffect": "local_source_1129576400426",
   "applyTurnInput": "local_source_1129576400649",
   "freeOwnerDebrisAlt": "local_source_1129576400469",
-  "func_8012123C_raw_slot_02": "local_source_1129576400650",
+  "setSteerAnimationAlt": "local_source_1129576400650",
   "releaseDebrisOwner": "local_source_1129576400406",
   "func_801213C8": "local_source_1129576400509",
   "setRotationXMtx": "local_source_1129576400459",
@@ -34805,7 +34804,7 @@
    "status": "open"
   },
   {
-   "name": "func_80138DBC",
+   "name": "animateMenuCursor",
    "vram": 2148665116,
    "size": 420,
    "status": "open"
@@ -34943,7 +34942,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012123C_raw_slot_02",
+   "name": "setSteerAnimationAlt",
    "vram": 2148667964,
    "size": 416,
    "status": "open"
@@ -48070,6 +48069,12 @@
    "kind": "func"
   },
   {
+   "name": "animateMenuCursor",
+   "address": 2148665116,
+   "size": 420,
+   "kind": "func"
+  },
+  {
    "name": "func_80120728_raw_slot_06",
    "address": 2148665128,
    "size": 156,
@@ -48292,7 +48297,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012123C_raw_slot_02",
+   "name": "setSteerAnimationAlt",
    "address": 2148667964,
    "size": 416,
    "kind": "func"
@@ -48340,9 +48345,27 @@
    "kind": "func"
   },
   {
+   "name": "gMenuCursorRow",
+   "address": 2148668408,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCursorCol",
+   "address": 2148668412,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gSlotCursor",
    "address": 2148668416,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gMenuCursorPos",
+   "address": 2148668432,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -54387,8 +54410,23 @@
    "source": "match"
   },
   {
+   "address": 2148668408,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148668412,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148668416,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148668432,
+   "type": "Vec3f",
    "source": "match"
   },
   {

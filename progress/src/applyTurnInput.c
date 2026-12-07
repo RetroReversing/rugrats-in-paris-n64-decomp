@@ -20,7 +20,7 @@ void spawnObjSlotAlt(void *, f32, s32); /* matched callee */
 void addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */
 void setSfxSlotVolume(s32, s16); /* matched callee */
 float cosRad(float); /* matched callee */
-M2C_UNK func_8012123C_raw_slot_02(void *, f32);     /* extern */
+M2C_UNK setSteerAnimationAlt(void *, f32);     /* extern */
 extern f32 gTimeStep;
 extern s32 gSpriteSequenceFlags;
 
@@ -52,7 +52,7 @@ extern s32 gSpriteSequenceFlags;
                 var_fs1 = 1.5707963f;
             }
         }
-        func_8012123C_raw_slot_02(actor, var_fv1);
+        setSteerAnimationAlt(actor, var_fv1);
         if (var_fs1 != 0.0f) {
             spawnObjSlotAlt(actor, var_fs1, 1);
             var_fs1 = var_fs1 * gTimeStep;

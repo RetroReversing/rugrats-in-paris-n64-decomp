@@ -95,3 +95,10 @@ typedef struct MenuFrame {
     s32 selected;            /* 0x00 */
     struct MenuFrame *parent; /* 0x04 */
 } MenuFrame;
+
+/* A 3D point; the menu cursor only uses x and z (the floor plane). */
+typedef struct Vec3f {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3f;

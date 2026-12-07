@@ -47,10 +47,14 @@ void func_8000B7C8(void) {
     u32 j;
     u32 n;
     void **pp;
+    void **pq;
     ChainNode **head;
     void *b1, *b2, *b3, *b4, *b5, *b6, *b7, *b8;
     s32 h2;
     s32 *p;
+    s32 *slot;
+    s32 *q;
+    s32 pad[4];
     s32 k;
     u32 m;
     s32 o18;
@@ -66,9 +70,9 @@ void func_8000B7C8(void) {
     gMenuFlags &= ~4;
     stopAllSfx();
     resetSceneState();
-    o18 = 0;
-    o34 = 0;
     o28 = 0;
+    o34 = 0;
+    o18 = 0;
     for (i = 0; i < 2; i++) {
         releaseBackdropTaskSlot(i);
         h = *(s32 *)((u8 *)D_800BCC74 + o18);
@@ -95,9 +99,11 @@ void func_8000B7C8(void) {
             releaseEntry(*(s32 *)((u8 *)D_801177D0 + o34));
             *(s32 *)((u8 *)D_801177D0 + o34) = -1;
         }
-        if (gSlotEventHandles[i] != -1) {
-            releaseEntry(gSlotEventHandles[i]);
-            gSlotEventHandles[i] = -1;
+        slot = gSlotEventHandles;
+        slot += i;
+        if (*slot != -1) {
+            releaseEntry(*slot);
+            *slot = -1;
         }
         if (*(s32 *)((u8 *)D_800BFE84 + o28) != -1) {
             releaseEntry(*(s32 *)((u8 *)D_800BFE84 + o28));
@@ -156,13 +162,13 @@ void func_8000B7C8(void) {
         do {
             list = node->data;
             n = list->count;
-            pp = list->items;
+            pq = list->items;
             j = 0;
             if (n != 0) {
                 do {
                     j++;
-                    freeSubObjectBuffers(*pp);
-                    pp++;
+                    freeSubObjectBuffers(*pq);
+                    pq++;
                 } while (j < n);
             }
             heapFree(node->data);
@@ -224,11 +230,11 @@ void func_8000B7C8(void) {
         p++;
     } while (m < 2);
     m = 0;
-    p = gPlayerActor;
+    q = gPlayerActor;
     do {
-        *p = 0;
+        *q = 0;
         m++;
-        p++;
+        q++;
     } while (m < 10);
     waitFrames(2);
 }

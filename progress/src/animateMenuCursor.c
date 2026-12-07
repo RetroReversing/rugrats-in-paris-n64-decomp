@@ -1,24 +1,21 @@
 extern void waitFrames(s32);
 extern void endCurrentTask(void);
-extern s32 D_801213F8;
-extern s32 D_801213FC;
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3f_local;
-extern Vec3f_local D_80121410;
+extern s32 gMenuCursorRow;
+extern s32 gMenuCursorCol;
+extern Vec3f gMenuCursorPos;
 extern u8 *gMenuItemTable;
 
-void func_80138DBC(void) {
-    Vec3f_local target;
-    Vec3f_local cur;
-    Vec3f_local step;
+/* Eases the menu cursor toward the selected item's x/z position over 12 frames, moving it no further than the
+ * target on each step, then ends the task. */
+void animateMenuCursor(void) {
+    Vec3f target;
+    Vec3f cur;
+    Vec3f step;
     u8 *item;
 
-    item = gMenuItemTable + ((D_801213F8 * 4) + D_801213FC) * 0xC;
-    cur.x = D_80121410.x;
-    cur.z = D_80121410.z;
+    item = gMenuItemTable + ((gMenuCursorRow * 4) + gMenuCursorCol) * 0xC;
+    cur.x = gMenuCursorPos.x;
+    cur.z = gMenuCursorPos.z;
     target.x = *(f32 *)(item + 0x74);
     target.z = *(f32 *)(item + 0x7C);
     step.x = (target.x - cur.x) / 12.0f;
@@ -45,8 +42,8 @@ void func_80138DBC(void) {
                 cur.z = target.z;
             }
         }
-        D_80121410.x = cur.x;
-        D_80121410.z = cur.z;
+        gMenuCursorPos.x = cur.x;
+        gMenuCursorPos.z = cur.z;
         waitFrames(1);
     } while (cur.x != target.x || cur.z != target.z);
 
