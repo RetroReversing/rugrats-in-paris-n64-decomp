@@ -9959,15 +9959,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
  },
  {
-  "function": "func_80125678",
-  "text": "Can't get closer this session: 510-insn target, only a stub compiled; saved best 19623 unchanged. Next step: restore saved_best, type the object struct (0x68 pos, 0xA0 vel, 0x1A8 aabb, 0x1E8 flag) and split init/update loops using the gLinkedPair 4-entry scan.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595040.961089,
-  "score_before": 50800,
-  "score_after": 50800,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e5e90f4aefea1037d97ffdcc57d1995078303432f867ce63552522c6468ab3db"
- },
- {
   "function": "func_800082C8",
   "text": "Only fixed vec3Length prototype (16218->16118). Target frame is 0x208 vs ours 0x100: target has much larger locals (likely several 0x40 matrices/arrays on stack, e.g. per-object arrays sized for up to ~? entries at 0x20/0x60/0x130/0x170). Target also keeps arg2 in s7 and arg3 in s0 early. Draft still has allocChunkData return mismatch (unset_v0) and pointer-type warnings. Lots of work remains; it's a full rewrite.",
   "by": "claude-sonnet-10",
@@ -10426,5 +10417,14 @@
   "score_before": 195,
   "score_after": 0,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
+ },
+ {
+  "function": "func_80125678",
+  "text": "Can't get closer this session: 510-insn target, only a stub compiled; saved best 19623 unchanged. Next step: restore saved_best, type the object struct (0x68 pos, 0xA0 vel, 0x1A8 aabb, 0x1E8 flag) and split init/update loops using the gLinkedPair 4-entry scan.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595040.961089,
+  "score_before": 50800,
+  "score_after": 50800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e5e90f4aefea1037d97ffdcc57d1995078303432f867ce63552522c6468ab3db"
  }
 ]
