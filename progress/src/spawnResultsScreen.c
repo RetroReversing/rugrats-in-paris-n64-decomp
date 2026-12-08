@@ -21,7 +21,7 @@ extern s32 D_801254C0;
 extern s32 D_801254C4;
 extern struct { u8 pad[5]; u8 flag; u8 pad2[0x2E]; LevelInfo *info; } quadHitsEntity;
 
-/* Spawns the results screen: the level and stage sprites, the label text with the pending counts per entry, and a tint for each entry that changed, then the total. */ void spawnResultsScreen(void) {
+/* Spawns the results-screen sprites and text labels: writes each entry's value into the label buffer, tints entries that changed, and writes the running total. */ /* Spawns the results screen: the level and stage sprites, the label text with the pending counts per entry, and a tint for each entry that changed, then the total. */ void spawnResultsScreen(void) {
     void *leftSprite;
     void *rightSprite;
     void *iconSprite;
