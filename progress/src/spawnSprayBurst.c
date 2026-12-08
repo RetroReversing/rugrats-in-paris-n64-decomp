@@ -6,7 +6,7 @@ f32 sinRad(f32);
 f32 cosRad(f32);
 s32 updateEffectObject(void *);
 s32 randomRange(s32, s32);
-extern s32 D_8005A334;
+extern s32 gEffectAnimSeq;
 extern s32 gMenuStateBlock;
 
 void spawnSprayBurst(f32 *origin, f32 baseAngle, u16 count) {
@@ -18,7 +18,7 @@ void spawnSprayBurst(f32 *origin, f32 baseAngle, u16 count) {
     if (gMenuStateBlock & 4) {
         for (n = 0; n < count; n++) {
             particle = spawnEffectObject(0x1FF, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
-            *(void **)((u8 *)particle + 0xA0) = &D_8005A334;
+            *(void **)((u8 *)particle + 0xA0) = &gEffectAnimSeq;
             lifeTime = (f32)randomRange(0x12C, 0x1F4) / 100.0f;
             *(f32 *)((u8 *)particle + 0xE0) = *(f32 *)((u8 *)particle + 0xE4) = lifeTime;
             *(f32 *)((u8 *)particle + 0xA4) = origin[0];

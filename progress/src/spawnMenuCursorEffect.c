@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
-extern M2C_UNK D_8005A334;
+extern M2C_UNK gEffectAnimSeq;
 extern s32 gMenuStateBlock;
 extern M2C_UNK startEffectFloorCheck;
 
@@ -27,7 +27,7 @@ extern M2C_UNK startEffectFloorCheck;
     if (gMenuStateBlock & 4) {
         effect = spawnEffectObject(0x5488, 0x1F00002C, 0.0f, 0.0f, 0.0f, 0);
         if (effect != NULL) {
-            M2C_FIELD(effect, M2C_UNK **, 0xA0) = &D_8005A334;
+            M2C_FIELD(effect, M2C_UNK **, 0xA0) = &gEffectAnimSeq;
             do { M2C_FIELD(effect, f32 *, 0xA4) = (f32) M2C_FIELD(pos, f32 *, 0); } while (0);
             M2C_FIELD(effect, f32 *, 0xA8) = (f32) M2C_FIELD(pos, f32 *, 4);
             M2C_FIELD(effect, f32 *, 0xAC) = (f32) M2C_FIELD(pos, f32 *, 8);

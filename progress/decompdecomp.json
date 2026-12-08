@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767324.739108,
- "revision": 5118,
+ "saved_at": 1796767538.79376,
+ "revision": 5122,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16231,47 +16231,6 @@
     "-O2"
    ]
   },
-  "510736:2148678720": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "steerActorTowardTarget",
-   "vram": 2148678720
-  },
-  "186084:2147666660": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "buildRenderDisplayList",
-   "vram": 2147666660
-  },
-  "297604:2147778180": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "runVoiceSequence",
-   "vram": 2147778180
-  },
   "50120:2147530696": {
    "vram": 2147530696,
    "function": "func_8000B7C8",
@@ -16284,204 +16243,7 @@
     "-O2",
     "-g",
     "-fno-strength-reduce"
-   ],
-   "timeout": 20
-  },
-  "502864:2148670848": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80111FB0",
-   "vram": 2148670848
-  },
-  "640200:2148674472": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80133828",
-   "vram": 2148674472
-  },
-  "589480:2148692488": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runGroundPuff",
-   "vram": 2148692488
-  },
-  "575040:2148678048": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "gCounterDisplay",
-   "vram": 2148678048
-  },
-  "479868:2148663756": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_801201CC_raw_slot_00",
-   "vram": 2148663756
-  },
-  "582424:2148685432": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80125678",
-   "vram": 2148685432
-  },
-  "23472:2147504048": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80004FB0",
-   "vram": 2147504048
-  },
-  "36552:2147517128": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_800082C8",
-   "vram": 2147517128
-  },
-  "585456:2148688464": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80126250",
-   "vram": 2148688464
-  },
-  "580272:2148683280": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80124E10",
-   "vram": 2148683280
-  },
-  "170756:2147651332": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80028F04",
-   "vram": 2147651332
-  },
-  "86820:2147567396": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80014724",
-   "vram": 2147567396
-  },
-  "576780:2148679788": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8012406C",
-   "vram": 2148679788
-  },
-  "202228:2147682804": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_800309F4",
-   "vram": 2147682804
+   ]
   },
   "348304:2147828880": {
    "vram": 2147828880,
@@ -16493,36 +16255,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
-  },
-  "487020:2148670908": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80121DBC_raw_slot_00",
-   "vram": 2148670908
-  },
-  "120768:2147601344": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8001CBC0",
-   "vram": 2147601344
+   ]
   },
   "218528:2147699104": {
    "vram": 2147699104,
@@ -16538,106 +16271,7 @@
     "-Wab,-r4300_mul",
     "-woff",
     "649,838,712"
-   ],
-   "timeout": 20
-  },
-  "205304:2147685880": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_800315F8",
-   "vram": 2147685880
-  },
-  "181892:2147662468": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "drawBackdropTask",
-   "vram": 2147662468
-  },
-  "516240:2148684224": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_801251C0_raw_slot_01",
-   "vram": 2148684224
-  },
-  "549152:2148666384": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8011D480",
-   "vram": 2148666384
-  },
-  "600016:2148671152": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80129B30",
-   "vram": 2148671152
-  },
-  "611436:2148669452": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_8012C7CC",
-   "vram": 2148669452
-  },
-  "11060:2147491636": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "func_80001F34",
-   "vram": 2147491636
+   ]
   }
  },
  "instructions": "",
@@ -16734,6 +16368,7 @@
   "local_source_1129576399033": "common_local_source_1129576399033.h",
   "local_source_1129576399034": "common_local_source_1129576399034.h",
   "local_source_1129576399037": "common_local_source_1129576399037.h",
+  "local_source_1129576399038": "common_local_source_1129576399038.h",
   "local_source_1129576399040": "common_local_source_1129576399040.h",
   "local_source_1129576399041": "common_local_source_1129576399041.h",
   "local_source_1129576399044": "common_local_source_1129576399044.h",
@@ -17220,6 +16855,7 @@
   "local_source_1129576399853": "common_local_source_1129576399853.h",
   "local_source_1129576399855": "common_local_source_1129576399855.h",
   "local_source_1129576399856": "common_local_source_1129576399856.h",
+  "local_source_1129576399858": "common_local_source_1129576399858.h",
   "local_source_1129576400088": "common_local_source_1129576400088.h",
   "local_source_1129576400106": "common_local_source_1129576400106.h",
   "local_source_1129576400167": "common_local_source_1129576400167.h",
@@ -17231,6 +16867,7 @@
   "local_source_1129576400311": "common_local_source_1129576400311.h",
   "local_source_1129576400312": "common_local_source_1129576400312.h",
   "local_source_1129576400314": "common_local_source_1129576400314.h",
+  "local_source_1129576400315": "common_local_source_1129576400315.h",
   "local_source_1129576400320": "common_local_source_1129576400320.h",
   "local_source_1129576400321": "common_local_source_1129576400321.h",
   "local_source_1129576400322": "common_local_source_1129576400322.h",
@@ -17375,27 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_01_07": "common_raw_slot_01_07.h",
-  "main": "common_main.h",
-  "main_text_36650": "common_main_text_36650.h",
-  "local_source_1129576399038": "common_local_source_1129576399038.h",
-  "raw_slot_01_05": "common_raw_slot_01_05.h",
-  "raw_slot_08_04": "common_raw_slot_08_04.h",
-  "raw_slot_05_07_08FEA8": "common_raw_slot_05_07_08FEA8.h",
-  "raw_slot_05_02_08C640": "common_raw_slot_05_02_08C640.h",
-  "raw_slot_00_00_07527C": "common_raw_slot_00_00_07527C.h",
-  "raw_slot_05_03_08E318": "common_raw_slot_05_03_08E318.h",
-  "raw_slot_05_04_08EEF0_1": "common_raw_slot_05_04_08EEF0_1.h",
-  "raw_slot_05_02_08DAB0": "common_raw_slot_05_02_08DAB0.h",
-  "raw_slot_05_02_08CD0C_1": "common_raw_slot_05_02_08CD0C_1.h",
-  "local_source_1129576400315": "common_local_source_1129576400315.h",
-  "raw_slot_00_03": "common_raw_slot_00_03.h",
-  "local_source_1129576399858": "common_local_source_1129576399858.h",
-  "raw_slot_01_08": "common_raw_slot_01_08.h",
-  "raw_slot_04_03": "common_raw_slot_04_03.h",
-  "raw_slot_06_06": "common_raw_slot_06_06.h",
-  "raw_slot_07_03": "common_raw_slot_07_03.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -17863,10 +17480,10 @@
    "matched_by": "manual-2b2e5b8b72f84bb4",
    "readable": true
   },
-  "func_80004FB0": {
+  "spawnEffectParticles": {
    "vram": 2147504048,
    "matched_by": "manual-979620cab9014ba3",
-   "readable": false
+   "readable": true
   },
   "spawnSparkVolley": {
    "vram": 2147505596,
@@ -22325,8 +21942,8 @@
   },
   "func_80032364": {
    "vram": 2147689316,
-   "best_score": 36846,
-   "best_by": "autopilot"
+   "best_score": 25,
+   "best_by": "manual-47e0d69089124a59"
   },
   "assignDataBankSerial": {
    "vram": 2147692288,
@@ -25481,6 +25098,7 @@
   "startSfxCueDiscard": "local_source_1129576399033",
   "initDebrisSlot": "local_source_1129576399034",
   "isBoxListedAndVisible": "local_source_1129576399037",
+  "func_8000B7C8": "local_source_1129576399038",
   "startCountdown": "local_source_1129576399040",
   "refreshTimerDisplay": "local_source_1129576399041",
   "recordMenuChoice": "local_source_1129576399044",
@@ -25966,6 +25584,7 @@
   "advanceDataBankPlayback": "local_source_1129576399852",
   "advanceStreamStateToThree": "local_source_1129576399853",
   "decodeAudioSubframes": "local_source_1129576399856",
+  "readAudioFrame": "local_source_1129576399858",
   "allocVoiceSlot": "local_source_1129576400088",
   "computeVoiceLevel": "local_source_1129576400106",
   "sqrtFloat": "local_source_1129576400167",
@@ -25977,6 +25596,7 @@
   "formatExponentDigits": "local_source_1129576400311",
   "convertNumberToDigits": "local_source_1129576400312",
   "formatFloatGeneral": "local_source_1129576400314",
+  "formatToBuffer": "local_source_1129576400315",
   "sqrt": "local_source_1129576400320",
   "strcpy": "local_source_1129576400321",
   "strncmp": "local_source_1129576400322",
@@ -26670,7 +26290,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004FB0",
+   "name": "spawnEffectParticles",
    "vram": 2147504048,
    "size": 1548,
    "status": "open"
@@ -32181,7 +31801,7 @@
    "name": "func_800358A0",
    "vram": 2147702944,
    "size": 236,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80035994",
@@ -32205,7 +31825,7 @@
    "name": "func_80035D68",
    "vram": 2147704168,
    "size": 164,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80035E0C",
@@ -35589,7 +35209,8 @@
    "name": "func_80121D48",
    "vram": 2148670792,
    "size": 532,
-   "status": "open"
+   "status": "open",
+   "gone": true
   },
   {
    "name": "claimSteerOverlapEffect",
@@ -35631,7 +35252,8 @@
    "name": "func_80121F5C",
    "vram": 2148671324,
    "size": 1084,
-   "status": "open"
+   "status": "open",
+   "gone": true
   },
   {
    "name": "claimOverlappingEffect",
@@ -35973,7 +35595,8 @@
    "name": "func_80124D3C_raw_slot_07",
    "vram": 2148683068,
    "size": 4,
-   "status": "asm"
+   "status": "asm",
+   "gone": true
   },
   {
    "name": "updateLinkedGroundStage",
@@ -36701,6 +36324,12 @@
    "name": "updateEffectObject",
    "address": 2147503588,
    "size": 460,
+   "kind": "func"
+  },
+  {
+   "name": "spawnEffectParticles",
+   "address": 2147504048,
+   "size": 1548,
    "kind": "func"
   },
   {
@@ -45002,6 +44631,12 @@
    "kind": "data"
   },
   {
+   "name": "gEffectAnimSeq",
+   "address": 2147853108,
+   "size": 36,
+   "kind": "data"
+  },
+  {
    "name": "gSparkFrameList",
    "address": 2147853412,
    "size": 128,
@@ -50436,8 +50071,53 @@
    "source": "match"
   },
   {
+   "address": 2147845668,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147845736,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147845804,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147845872,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147845976,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147846012,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147846048,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147846084,
+   "type": "TextSprite",
+   "source": "match"
+  },
+  {
+   "address": 2147846104,
+   "type": "TextSprite",
+   "source": "match"
+  },
+  {
    "address": 2147846156,
-   "type": "S880C",
+   "type": "TextSprite",
    "source": "match"
   },
   {
@@ -50496,6 +50176,11 @@
    "source": "match"
   },
   {
+   "address": 2147846340,
+   "type": "SpriteDesc",
+   "source": "match"
+  },
+  {
    "address": 2147846380,
    "type": "u8[]",
    "source": "match"
@@ -50503,6 +50188,11 @@
   {
    "address": 2147846568,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2147847204,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -50571,8 +50261,13 @@
    "source": "match"
   },
   {
+   "address": 2147853288,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2147853412,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -50741,6 +50436,11 @@
    "source": "match"
   },
   {
+   "address": 2147858672,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2147858832,
    "type": "u8",
    "source": "match"
@@ -50776,6 +50476,11 @@
    "source": "match"
   },
   {
+   "address": 2147859196,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
    "address": 2147860620,
    "type": "u32[]",
    "source": "match"
@@ -50791,8 +50496,13 @@
    "source": "match"
   },
   {
+   "address": 2147860796,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
    "address": 2147860844,
-   "type": "u8[]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -50948,6 +50658,11 @@
   {
    "address": 2147864416,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2147864844,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -51511,8 +51226,18 @@
    "source": "match"
   },
   {
+   "address": 2147884080,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147884100,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147884118,
-   "type": "u8",
+   "type": "char",
    "source": "match"
   },
   {
@@ -51568,6 +51293,16 @@
   {
    "address": 2147892072,
    "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147892080,
+   "type": "const f64",
+   "source": "match"
+  },
+  {
+   "address": 2147892088,
+   "type": "const f64",
    "source": "match"
   },
   {
@@ -51693,6 +51428,16 @@
   {
    "address": 2147901032,
    "type": "Table",
+   "source": "match"
+  },
+  {
+   "address": 2147901156,
+   "type": "SpriteDesc",
+   "source": "match"
+  },
+  {
+   "address": 2147901184,
+   "type": "SpriteDesc",
    "source": "match"
   },
   {
@@ -51971,6 +51716,11 @@
    "source": "match"
   },
   {
+   "address": 2147904544,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147904864,
    "type": "u8",
    "source": "match"
@@ -52012,7 +51762,7 @@
   },
   {
    "address": 2147905088,
-   "type": "volatile u8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -53017,7 +52767,7 @@
   },
   {
    "address": 2148029832,
-   "type": "u8 *",
+   "type": "char *",
    "source": "match"
   },
   {
@@ -53112,7 +52862,12 @@
   },
   {
    "address": 2148030488,
-   "type": "u8[]",
+   "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148030492,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -53147,12 +52902,12 @@
   },
   {
    "address": 2148133160,
-   "type": "char[]",
+   "type": "Actor_8012C7CC *",
    "source": "match"
   },
   {
    "address": 2148133168,
-   "type": "M2C_UNK",
+   "type": "Actor_8012C7CC *[]",
    "source": "match"
   },
   {
@@ -53181,6 +52936,11 @@
    "source": "match"
   },
   {
+   "address": 2148256608,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148256616,
    "type": "u8[]",
    "source": "match"
@@ -53192,7 +52952,7 @@
   },
   {
    "address": 2148256632,
-   "type": "s32",
+   "type": "Mtx4 *",
    "source": "match"
   },
   {
@@ -53232,12 +52992,22 @@
   },
   {
    "address": 2148256872,
-   "type": "M2C_UNK",
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148256876,
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148256884,
+   "type": "s32[]",
    "source": "match"
   },
   {
    "address": 2148256892,
-   "type": "Struct18[2]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -53386,6 +53156,11 @@
    "source": "match"
   },
   {
+   "address": 2148264740,
+   "type": "ChainNode *",
+   "source": "match"
+  },
+  {
    "address": 2148264748,
    "type": "s32",
    "source": "match"
@@ -53477,7 +53252,7 @@
   },
   {
    "address": 2148264988,
-   "type": "s32",
+   "type": "Cursor *",
    "source": "match"
   },
   {
@@ -53487,7 +53262,7 @@
   },
   {
    "address": 2148265120,
-   "type": "s32[2]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -53547,7 +53322,7 @@
   },
   {
    "address": 2148269664,
-   "type": "u8[]",
+   "type": "Vec3",
    "source": "match"
   },
   {
@@ -53587,12 +53362,12 @@
   },
   {
    "address": 2148269696,
-   "type": "M2C_UNK",
+   "type": "f32",
    "source": "match"
   },
   {
    "address": 2148269700,
-   "type": "Struct28[2]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -53642,7 +53417,7 @@
   },
   {
    "address": 2148270312,
-   "type": "s32",
+   "type": "Rec9",
    "source": "match"
   },
   {
@@ -53707,7 +53482,7 @@
   },
   {
    "address": 2148270400,
-   "type": "M2C_UNK",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -53748,6 +53523,11 @@
   {
    "address": 2148271600,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148271604,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -53852,7 +53632,7 @@
   },
   {
    "address": 2148273256,
-   "type": "s8 *",
+   "type": "BackdropNode *",
    "source": "match"
   },
   {
@@ -53882,7 +53662,7 @@
   },
   {
    "address": 2148273280,
-   "type": "s32",
+   "type": "Rec9[]",
    "source": "match"
   },
   {
@@ -53908,6 +53688,11 @@
   {
    "address": 2148273532,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148273536,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -53962,7 +53747,7 @@
   },
   {
    "address": 2148277712,
-   "type": "Mtx4",
+   "type": "MtxF",
    "source": "match"
   },
   {
@@ -54091,8 +53876,18 @@
    "source": "match"
   },
   {
+   "address": 2148626864,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148626865,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2148627120,
-   "type": "u8",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -54117,7 +53912,7 @@
   },
   {
    "address": 2148628184,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -54192,7 +53987,7 @@
   },
   {
    "address": 2148628432,
-   "type": "Struct34[2]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -54217,7 +54012,7 @@
   },
   {
    "address": 2148628516,
-   "type": "Task *",
+   "type": "Task_8012C7CC *",
    "source": "match"
   },
   {
@@ -54242,7 +54037,7 @@
   },
   {
    "address": 2148628616,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -54347,12 +54142,12 @@
   },
   {
    "address": 2148645056,
-   "type": "char[]",
+   "type": "s16",
    "source": "match"
   },
   {
    "address": 2148645058,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -54362,12 +54157,12 @@
   },
   {
    "address": 2148645064,
-   "type": "s16[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
    "address": 2148645072,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -54383,6 +54178,11 @@
   {
    "address": 2148645084,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148645088,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -54427,7 +54227,12 @@
   },
   {
    "address": 2148646184,
-   "type": "u8[]",
+   "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148646188,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -54552,7 +54357,7 @@
   },
   {
    "address": 2148646528,
-   "type": "Spr21AB0 *",
+   "type": "SprObj *",
    "source": "match"
   },
   {
@@ -54567,7 +54372,7 @@
   },
   {
    "address": 2148646544,
-   "type": "u16[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -54606,6 +54411,11 @@
    "source": "match"
   },
   {
+   "address": 2148646668,
+   "type": "ChainNode *",
+   "source": "match"
+  },
+  {
    "address": 2148646676,
    "type": "u8",
    "source": "match"
@@ -54632,7 +54442,7 @@
   },
   {
    "address": 2148646716,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -54837,17 +54647,17 @@
   },
   {
    "address": 2148661212,
-   "type": "s32",
+   "type": "SpriteSeq",
    "source": "match"
   },
   {
    "address": 2148661216,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
    "address": 2148661220,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -54857,7 +54667,7 @@
   },
   {
    "address": 2148661232,
-   "type": "u32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -54867,7 +54677,7 @@
   },
   {
    "address": 2148661238,
-   "type": "s16[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -54922,7 +54732,7 @@
   },
   {
    "address": 2148661272,
-   "type": "u8",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -54972,7 +54782,7 @@
   },
   {
    "address": 2148661608,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -55082,12 +54892,12 @@
   },
   {
    "address": 2148662597,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148662600,
-   "type": "u32",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -55117,7 +54927,12 @@
   },
   {
    "address": 2148662664,
-   "type": "M2C_UNK",
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148662668,
+   "type": "ChainNode *",
    "source": "match"
   },
   {
@@ -55167,7 +54982,7 @@
   },
   {
    "address": 2148677088,
-   "type": "Vec3f[]",
+   "type": "RcVec3[]",
    "source": "match"
   },
   {
@@ -55366,6 +55181,28 @@
    "asm_code": "writes s8 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
   },
   {
+   "name": "func_800358A0",
+   "vram": 2147702944,
+   "not_c": {
+    "manual-181dc84873b04521": {
+     "model": "manual-181dc84873b04521",
+     "why": "Hand-written MIPS assembly (GSM 06.10 RPE decoder, sibling of asm-marked func_80035994): uses bltzal $zero PC-relative addressing for inline 8-byte table at 0x8003598C, $at as scratch register throughout, ori with $zero for small immediates, and explicit MIPS-I load delay nops. Proposed set_aside.",
+     "t": 1796588703.839505
+    },
+    "claude-sonnet-10": {
+     "model": "claude-sonnet",
+     "why": "Hand-written asm: bltzal $zero PC-relative inline table, $at as scratch; sibling of asm func_80035994.",
+     "t": 1796595579.982199
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-181dc84873b04521), approved by you: Hand-written MIPS assembly (GSM 06.10 RPE decoder, sibling of func_80035994 which is already marked asm): uses bltzal $zero, func_8003598C + addiu $t7, $ra, 0xD4 to read an inline 8-byte table at 0x8003598C, uses $at as a general scratch register throughout, ori rd,$zero,imm for small constants, and explicit MIPS-I load delay slot nops.",
+     "t": 1796615652.548108
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-181dc84873b04521), approved by you: Hand-written MIPS assembly (GSM 06.10 RPE decoder, sibling of func_80035994 which is already marked asm): uses bltzal $zero, func_8003598C + addiu $t7, $ra, 0xD4 to read an inline 8-byte table at 0x8003598C, uses $at as a general scratch register throughout, ori rd,$zero,imm for small constants, and explicit MIPS-I load delay slot nops."
+  },
+  {
    "name": "func_80035994",
    "vram": 2147703188,
    "asm_code": "a leaf function that starts in $t3 and never writes $v0/$v1: compilers take $v0/$v1 and the argument registers first (IDO $t6), so this is hand-written assembly"
@@ -55374,6 +55211,28 @@
    "name": "func_80035A50",
    "vram": 2147703376,
    "asm_code": "writes s7 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
+  },
+  {
+   "name": "func_80035D68",
+   "vram": 2147704168,
+   "not_c": {
+    "manual-f808f21d1f5d4c88": {
+     "model": "manual-f808f21d1f5d4c88",
+     "why": "Hand-written MIPS assembly (not C) in unit main_text_36650 alongside already-marked asm helpers func_80035E0C and func_80035E34. Concrete proof no C compiler emits this: (1) uses $at as a GP register (lh $at, 0x188($a0); beqz $at, .L80035D80); (2) saves/restores $ra in $t5 (addu $t5, $ra, $zero ... addu $ra, $t5, $zero) across 8 jalr $t3 calls with no stack frame; (3) uses a non-ABI custom register calling convention expecting an uninitialized callee pointer in $t3, passing inputs in $t2/$t4 (loading $t4 in the jalr delay slot), receiving results in $t2, and returning 4 packed 32-bit words in $t6-$t9 (finishing with or $t9, $t9, $t2 in the jr $ra delay slot) without touching $v0.",
+     "t": 1796588541.330434
+    },
+    "claude-sonnet-10": {
+     "model": "claude-sonnet",
+     "why": "Hand-written asm: uses $at as GPR, saves $ra in $t5 across 8 jalr $t3 calls with no stack frame, custom register convention. Matches earlier note.",
+     "t": 1796595576.462021
+    },
+    "manual-5d105afb0d1f4ea6": {
+     "model": "manual-5d105afb0d1f4ea6",
+     "why": "Hand-written assembly: called with bal from func_80035C14, jumps through a callback in $t3 (jalr $t3) eight times with arguments in $t0-$t4, saves $ra in $t5, results built in $t6-$t9. No C calling convention; set aside as assembly with func_80035C14.",
+     "t": 1796614622.407161
+    }
+   },
+   "asm_code": "3 agents (claude-sonnet, manual-5d105afb0d1f4ea6, manual-f808f21d1f5d4c88) found no C makes it: Hand-written assembly: called with bal from func_80035C14, jumps through a callback in $t3 (jalr $t3) eight times with arguments in $t0-$t4, saves $ra in $t5, results built in $t6-$t9. No C calling convention; set aside as assembly with func_80035C14."
   },
   {
    "name": "func_80035E0C",

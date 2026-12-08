@@ -1,439 +1,241 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
 
-void allocChunkData(s32); /* matched callee */
-s32 heapReleaseBlock(s32); /* matched callee */
-s32 popSecondaryNodeById(s32, s32 *); /* matched callee */
-void func_80032364(void *arg0, void *arg1) {
-    s32 unset_v0;
-    s32 sp10;
-    u8 sp1F;
-    s32 sp24;
-    s32 sp2C;
-    s32 sp34;
-    s32 sp3C;
-    s32 sp44;
-    s32 sp4C;
-    s32 sp64;
-    s16 temp_a0_10;
-    s16 temp_v1_4;
-    s16 temp_v1_5;
-    s16 temp_v1_6;
-    s16 var_t0;
-    s16 var_t8;
-    s32 temp_a0;
-    s32 temp_a3;
-    s32 temp_a3_2;
-    s32 temp_s5;
-    s32 temp_t1;
-    s32 temp_t1_2;
-    s32 temp_t1_5;
-    s32 temp_v0_10;
-    s32 temp_v0_11;
-    s32 temp_v0_12;
-    s32 temp_v0_13;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v0_7;
-    s32 temp_v0_8;
-    s32 temp_v0_9;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 var_a0_4;
-    s32 var_a1;
-    s32 var_a1_3;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_a3_2;
-    s32 var_s3;
-    s32 var_s5;
-    s32 var_s5_2;
-    s32 var_s5_3;
-    s32 var_s7;
-    s32 var_t1;
-    s32 var_t2;
-    s32 var_t4;
-    s32 var_t4_2;
-    s32 var_t5;
-    s32 var_t6;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v0_6;
-    s32 var_v0_7;
-    s32 var_v1;
-    s32 var_v1_2;
-    s32 var_v1_3;
-    s32 var_v1_4;
-    s32 var_v1_5;
-    u16 var_v0;
-    u32 temp_a0_2;
-    u8 temp_a0_3;
-    u8 temp_t1_3;
-    u8 temp_t1_4;
-    u8 temp_t9;
-    u8 temp_t9_2;
-    u8 temp_v0;
-    u8 temp_v0_2;
-    u8 temp_v0_3;
-    u8 temp_v0_4;
-    u8 var_a3;
-    u8 var_s4;
-    void *temp_a0_4;
-    void *temp_a0_5;
-    void *temp_a0_6;
-    void *temp_a0_7;
-    void *temp_a0_8;
-    void *temp_a0_9;
-    void *temp_s0;
-    void *temp_s0_10;
-    void *temp_s0_11;
-    void *temp_s0_12;
-    void *temp_s0_13;
-    void *temp_s0_14;
-    void *temp_s0_15;
-    void *temp_s0_16;
-    void *temp_s0_2;
-    void *temp_s0_3;
-    void *temp_s0_4;
-    void *temp_s0_5;
-    void *temp_s0_6;
-    void *temp_s0_7;
-    void *temp_s0_8;
-    void *temp_s0_9;
-    void *var_a0;
-    void *var_a0_2;
-    void *var_a0_3;
-    void *var_a1_2;
-    void *var_a1_4;
-    void *var_s0;
-    void *var_s0_2;
-    void *var_s0_3;
-    void *var_s0_4;
+typedef struct {
+    u8 pad0[8];
+    s32 flags;
+    u32 image;
+    u8 pad10[4];
+    u8 width;
+    u8 height;
+    s8 offX;
+    s8 offY;
+} SprTex;
 
-    temp_t9 = M2C_FIELD(arg1, u8 *, 0x15);
-    temp_v0 = (M2C_FIELD(arg1, s32 *, 8) & 3) == 0;
-    sp1F = temp_v0;
-    if (temp_v0 != 0) {
-        var_t1 = (s32) (M2C_FIELD(arg1, u8 *, 0x14) + 1) >> 1;
+typedef struct {
+    u8 pad0[0xC];
+    u32 dlist;
+} SprNode;
+
+typedef struct {
+    u8 pad0[4];
+    Gfx *dl;
+    u8 pad8[0x108];
+    u8 node;
+    u8 pad111;
+    u16 index;
+    u8 pad114[4];
+    f32 x;
+    f32 y;
+    u8 pad120[0x30];
+    u8 alpha;
+    u8 red;
+    u8 green;
+    u8 blue;
+    union {
+        u32 word;
+        struct {
+            u16 hi;
+            u16 lo;
+        } half;
+    } alt;
+    u16 flags;
+} SprObj;
+
+Gfx *allocChunkData(s32);
+s32 heapReleaseBlock(s32);
+s32 popSecondaryNodeById(s32, s32 *);
+
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
+#define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->w0 = _SHIFTL(cmd, 24, 8); _g->w1 = 0; }
+#define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->w0 = _SHIFTL((c), 24, 8); _g->w1 = (u32)(p0); }
+#define gDPLoadTileGeneric(pkt, c, tile, uls, ult, lrs, lrt) \
+{ Gfx *_g = (Gfx *)(pkt); \
+  _g->w0 = _SHIFTL(c, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12); \
+  _g->w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12); }
+#define gSPScisTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
+{ Gfx *_g = (Gfx *)(pkt); \
+  _g->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); \
+  _g->w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); \
+  gImmp1(pkt, 0xE1, (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((s16)(dsdx) < 0) ? (MAX((((s16)(xl) * (s16)(dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (s16)(dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((t) - (((yl) < 0) ? (((s16)(dtdy) < 0) ? (MAX((((s16)(yl) * (s16)(dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (s16)(dtdy)) >> 7), 0))) : 0)), 0, 16))); \
+  gImmp1(pkt, 0xF1, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); }
+
+void func_80032364(SprObj *obj, SprTex *tex) {
+    SprNode **node;
+    u8 is4b;
+    Gfx *gfx;
+    s32 width;
+    s32 line;
+    s32 rows;
+    s32 chunks;
+    s32 h;
+    s32 x;
+    s32 y;
+    s32 lrs;
+    s32 uls;
+    s32 t;
+    s32 last;
+    s32 i;
+    s32 w4;
+    s32 nrows;
+    s32 x4;
+    s32 y4;
+    s32 dy;
+    s32 s;
+    s32 tt;
+    s32 dsdx;
+    s32 dtdy;
+    s16 r;
+    s16 g;
+    s16 b;
+    u8 a;
+    s32 n;
+
+    h = tex->height;
+    is4b = (tex->flags & 3) == 0;
+    if (is4b) {
+        width = (tex->width + 1) >> 1;
     } else {
-        var_t1 = (s32) M2C_FIELD(arg1, u8 *, 0x14);
+        width = tex->width;
     }
-    temp_t1 = (var_t1 + 7) & 0x1F8;
-    var_s4 = temp_t9;
-    if ((temp_t9 * temp_t1) < 0x801) {
-        var_s7 = 1;
+    width = (width + 7) & 0x1F8;
+    if (h * width <= 0x800) {
+        rows = h;
+        chunks = 1;
     } else {
-        var_s4 = (u8) (0x800 / temp_t1);
-        var_s7 = ((s32) temp_t9 / (s32) var_s4) + (((s32) temp_t9 % (s32) var_s4) != 0);
-    }
-    if ((M2C_FIELD(arg0, u16 *, 0x158) & 0x300) == 0x300) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 4);
-        if (temp_a0 != 0) {
-            heapReleaseBlock(temp_a0);
+        rows = 0x800 / width;
+        chunks = h / rows;
+        if (h % rows != 0) {
+            chunks++;
         }
-        allocChunkData(((var_s7 * 0xA) + 0xC) * 8);
-        temp_v1 = unset_v0;
-        M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-        if (temp_v1 != 0) {
-            M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-            M2C_FIELD(temp_v1, s32 *, 4) = 0;
-            temp_a0_2 = M2C_FIELD(arg0, u32 *, 0x154);
-            temp_s0 = temp_v1 + 8;
-            if (temp_a0_2 == -1U) {
-                popSecondaryNodeById((s32) M2C_FIELD(arg0, u8 *, 0x110), &sp10);
-                var_v0 = M2C_FIELD(arg0, u16 *, 0x112);
+    }
+    if ((obj->flags & 0x300) == 0x300) {
+        n = chunks * 10 + 12;
+        if (obj->dl != NULL) {
+            heapReleaseBlock((s32) obj->dl);
+        }
+        gfx = obj->dl = allocChunkData(n * 8);
+        if (gfx != NULL) {
+            gDPNoParam(gfx++, 0xE7);
+            if (obj->alt.word == -1U) {
+                popSecondaryNodeById(obj->node, (s32 *) &node);
+                node += obj->index;
             } else {
-                popSecondaryNodeById((s32) (temp_a0_2 >> 0x18), &sp10);
-                var_v0 = M2C_FIELD(arg0, u16 *, 0x156);
+                popSecondaryNodeById(obj->alt.word >> 24, (s32 *) &node);
+                node += obj->alt.half.lo;
             }
-            temp_v1_2 = sp10 + (var_v0 * 4);
-            sp10 = temp_v1_2;
-            temp_s0_2 = temp_s0 + 8;
-            temp_s0_3 = temp_s0_2 + 8;
-            M2C_FIELD(temp_v1, s32 *, 8) = 0xDE000000;
-            M2C_FIELD(temp_s0, s32 *, 4) = (s32) (M2C_FIELD(*(s32 *)temp_v1_2, s32 *, 0xC) - 0x80000000);
-            M2C_FIELD(temp_s0_2, s32 *, 4) = -1;
-            M2C_FIELD(temp_s0, s32 *, 8) = 0xD7000002;
-            M2C_FIELD(temp_s0_2, s32 *, 8) = 0xFC119623;
-            M2C_FIELD(temp_s0_3, s32 *, 4) = 0xFF2FFFFF;
-            temp_s0_4 = temp_s0_3 + 8;
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 4) {
-                M2C_FIELD(temp_s0_3, s32 *, 8) = 0xE200001C;
-                M2C_FIELD(temp_s0_4, s32 *, 4) = 0x504240;
-                temp_v0_2 = M2C_FIELD(arg0, u8 *, 0x151);
-                var_v1 = temp_v0_2 * 2;
-                var_s0 = temp_s0_4 + 8;
-                if ((temp_v0_2 * 2) >= 0x100) {
-                    var_v1 = 0xFF;
-                }
-                temp_v0_3 = M2C_FIELD(arg0, u8 *, 0x152);
-                var_a2 = temp_v0_3 * 2;
-                if ((temp_v0_3 * 2) >= 0x100) {
-                    var_a2 = 0xFF;
-                }
-                temp_v0_4 = M2C_FIELD(arg0, u8 *, 0x153);
-                var_a1 = temp_v0_4 * 2;
-                if ((temp_v0_4 * 2) >= 0x100) {
-                    var_a1 = 0xFF;
-                }
-                var_a3 = M2C_FIELD(arg0, u8 *, 0x150);
-                var_a0 = var_s0;
+            { Gfx *_g = gfx++; _g->w0 = 0xDE000000; _g->w1 = (*node)->dlist - 0x80000000; }
+            { Gfx *_g = gfx++; _g->w0 = 0xD7000002; _g->w1 = 0xFFFFFFFF; }
+            { Gfx *_g = gfx++; _g->w0 = 0xFC119623; _g->w1 = 0xFF2FFFFF; }
+            if (obj->flags & 4) {
+                { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x504240; }
+                r = obj->red * 2;
+                if (r > 0xFF) r = 0xFF;
+                g = obj->green * 2;
+                if (g > 0xFF) g = 0xFF;
+                b = obj->blue * 2;
+                if (b > 0xFF) b = 0xFF;
+                a = obj->alpha;
             } else {
-                M2C_FIELD(temp_s0_3, s32 *, 8) = 0xE200001C;
-                M2C_FIELD(temp_s0_4, s32 *, 4) = 0x0F0A7008;
-                temp_a0_3 = M2C_FIELD(arg0, u8 *, 0x150);
-                temp_v0_5 = (s32) (M2C_FIELD(arg0, u8 *, 0x151) * temp_a0_3) >> 6;
-                var_v1 = temp_v0_5;
-                var_s0 = temp_s0_4 + 8;
-                if (temp_v0_5 >= 0x100) {
-                    var_v1 = 0xFF;
-                }
-                temp_v0_6 = (s32) (M2C_FIELD(arg0, u8 *, 0x152) * temp_a0_3) >> 6;
-                var_a2 = temp_v0_6;
-                if (temp_v0_6 >= 0x100) {
-                    var_a2 = 0xFF;
-                }
-                temp_v0_7 = (s32) (M2C_FIELD(arg0, u8 *, 0x153) * temp_a0_3) >> 6;
-                var_a1 = temp_v0_7;
-                if (temp_v0_7 >= 0x100) {
-                    var_a1 = 0xFF;
-                }
-                var_a3 = 0xFF;
-                var_a0 = var_s0;
+                { Gfx *_g = gfx++; _g->w0 = 0xE200001C; _g->w1 = 0x0F0A7008; }
+                r = (obj->red * obj->alpha) >> 6;
+                if (r > 0xFF) r = 0xFF;
+                g = (obj->green * obj->alpha) >> 6;
+                if (g > 0xFF) g = 0xFF;
+                b = (obj->blue * obj->alpha) >> 6;
+                if (b > 0xFF) b = 0xFF;
+                a = 0xFF;
             }
-            M2C_FIELD(var_a0, s32 *, 0) = 0xFA00FFFF;
-            M2C_FIELD(var_a0, s32 *, 4) = (s32) (var_a3 | ((var_v1 << 0x18) | ((var_a2 & 0xFF) << 0x10) | ((var_a1 & 0xFF) << 8)));
-            temp_t9_2 = M2C_FIELD(arg1, u8 *, 0x15);
-            temp_s0_5 = var_s0 + 8;
-            if (sp1F != 0) {
-                temp_s0_6 = temp_s0_5 + 8;
-                temp_s0_7 = temp_s0_6 + 8;
-                var_a1_2 = temp_s0_7;
-                var_s0_2 = temp_s0_7 + 8;
-                temp_t1_2 = (s32) (M2C_FIELD(arg1, u8 *, 0x14) + 1) >> 1;
-                M2C_FIELD(var_s0, s32 *, 8) = (s32) (((temp_t1_2 - 1) & 0xFFF) | 0xFD480000);
-                temp_v1_3 = ((u32) (temp_t1_2 + 7) >> 3) << 9;
-                M2C_FIELD(temp_s0_5, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 0xC) - 0x80000000);
-                M2C_FIELD(temp_s0_5, s32 *, 8) = (s32) (temp_v1_3 | 0xF5480000);
-                M2C_FIELD(temp_s0_6, s32 *, 4) = 0x07080200;
-                M2C_FIELD(temp_s0_6, s32 *, 8) = (s32) (temp_v1_3 | 0xF5400000);
+            { Gfx *_g = gfx++; _g->w0 = 0xFA00FFFF; _g->w1 = _SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(a, 0, 8); }
+            h = tex->height;
+            if (is4b) {
+                width = (tex->width + 1) >> 1;
+                { Gfx *_g = gfx++; _g->w0 = 0xFD480000 | _SHIFTL(width - 1, 0, 12); _g->w1 = tex->image - 0x80000000; }
+                { Gfx *_g = gfx++; _g->w0 = 0xF5480000 | _SHIFTL((width + 7) >> 3, 9, 9); _g->w1 = 0x07080200; }
+                { Gfx *_g = gfx++; _g->w0 = 0xF5400000 | _SHIFTL((width + 7) >> 3, 9, 9); _g->w1 = 0x00080200; }
             } else {
-                temp_t1_3 = M2C_FIELD(arg1, u8 *, 0x14);
-                temp_s0_8 = temp_s0_5 + 8;
-                temp_s0_9 = temp_s0_8 + 8;
-                var_a1_2 = temp_s0_9;
-                var_s0_2 = temp_s0_9 + 8;
-                M2C_FIELD(var_s0, s32 *, 8) = (s32) (((temp_t1_3 - 1) & 0xFFF) | 0xFD480000);
-                M2C_FIELD(temp_s0_5, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 0xC) - 0x80000000);
-                temp_v0_8 = (((u32) (temp_t1_3 + 7) >> 3) << 9) | 0xF5480000;
-                M2C_FIELD(temp_s0_5, s32 *, 8) = temp_v0_8;
-                M2C_FIELD(temp_s0_8, s32 *, 4) = 0x07080200;
-                M2C_FIELD(temp_s0_8, s32 *, 8) = temp_v0_8;
+                width = tex->width;
+                { Gfx *_g = gfx++; _g->w0 = 0xFD480000 | _SHIFTL(width - 1, 0, 12); _g->w1 = tex->image - 0x80000000; }
+                { Gfx *_g = gfx++; _g->w0 = 0xF5480000 | _SHIFTL((width + 7) >> 3, 9, 9); _g->w1 = 0x07080200; }
+                { Gfx *_g = gfx++; _g->w0 = 0xF5480000 | _SHIFTL((width + 7) >> 3, 9, 9); _g->w1 = 0x00080200; }
             }
-            M2C_FIELD(var_a1_2, s32 *, 4) = 0x80200;
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 8) {
-                var_a3_2 = (s32) M2C_FIELD(arg0, f32 *, 0x118) - (M2C_FIELD(arg1, u8 *, 0x14) - M2C_FIELD(arg1, s8 *, 0x16));
+            if (obj->flags & 8) {
+                x = (s32) obj->x - (tex->width - tex->offX);
             } else {
-                var_a3_2 = (s32) M2C_FIELD(arg0, f32 *, 0x118) - M2C_FIELD(arg1, s8 *, 0x16);
+                x = (s32) obj->x - tex->offX;
             }
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 0x10) {
-                var_v1_2 = (s32) M2C_FIELD(arg0, f32 *, 0x11C) - (M2C_FIELD(arg1, u8 *, 0x15) - M2C_FIELD(arg1, s8 *, 0x17));
+            if (obj->flags & 0x10) {
+                y = (s32) obj->y - (tex->height - tex->offY);
             } else {
-                var_v1_2 = (s32) M2C_FIELD(arg0, f32 *, 0x11C) - M2C_FIELD(arg1, s8 *, 0x17);
+                y = (s32) obj->y - tex->offY;
             }
-            temp_t1_4 = M2C_FIELD(arg1, u8 *, 0x14);
-            var_a2_2 = 0;
-            temp_s5 = temp_t1_4 - 1;
-            sp24 = temp_s5;
-            temp_t1_5 = temp_t1_4 * 4;
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 8) {
-                var_t8 = var_a3_2 * 4;
-                var_t6 = temp_s5 << 5;
-                var_s5 = -0x400;
+            width = tex->width;
+            uls = t = 0;
+            nrows = rows;
+            rows = rows * 4;
+            lrs = width - 1;
+            width = width * 4;
+            if (obj->flags & 8) {
+                x4 = x * 4;
+                s = lrs << 5;
+                dsdx = -0x400;
             } else {
-                var_t8 = var_a3_2 * 4;
-                var_t6 = 0;
-                var_s5 = 0x400;
+                x4 = x * 4;
+                s = 0;
+                dsdx = 0x400;
             }
-            sp2C = var_s5;
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 0x10) {
-                var_t0 = ((var_v1_2 + temp_t9_2) - var_s4) * 4;
-                var_s3 = (s32) var_s4 * -4;
-                var_s5_2 = -0x400;
+            if (obj->flags & 0x10) {
+                y4 = (y + h - nrows) * 4;
+                dy = -nrows * 4;
+                dtdy = -0x400;
             } else {
-                var_t0 = var_v1_2 * 4;
-                var_s3 = var_s4 * 4;
-                var_s5_2 = 0x400;
+                y4 = y * 4;
+                dy = nrows * 4;
+                dtdy = 0x400;
             }
-            sp34 = var_s5_2;
-            var_t5 = 0;
-            if ((var_s7 - 1) > 0) {
-                temp_v1_4 = var_t8 + temp_t1_5;
-                var_t2 = var_t0 << 0x10;
-                var_a0_2 = var_s0_2 - 4;
-                sp3C = 0;
-                sp44 = ((sp24 * 2) & 0xFFF) << 0xC;
-                sp64 = ((sp24 * 4) & 0xFFF) << 0xC;
-                sp4C = (temp_v1_4 & ((s32) ~temp_v1_4 >> 0x1F) & 0xFFF) << 0xC;
-                __repair_rows: {
-                    temp_a3 = (var_a2_2 + var_s4) - 1;
-                    if (M2C_FIELD(arg0, u16 *, 0x158) & 0x10) {
-                        var_t4 = temp_a3 << 5;
-                    } else {
-                        var_t4 = var_a2_2 << 5;
-                    }
-                    if (sp1F != 0) {
-                        temp_a0_4 = var_a0_2 + 8;
-                        M2C_FIELD(temp_a0_4, s32 *, -4) = 0xE6000000;
-                        M2C_FIELD(var_a0_2, s32 *, 8) = 0;
-                        var_a0_3 = temp_a0_4 + 8;
-                        M2C_FIELD(var_a0_3, s32 *, -4) = (s32) (sp3C | (((var_a2_2 * 4) & 0xFFF) | 0xF4000000));
-                        var_v0_2 = ((temp_a3 * 4) & 0xFFF) | 0x07000000;
-                        var_s5_3 = sp44;
-                        var_s0_3 = var_s0_2 + 0x10;
-                    } else {
-                        temp_a0_5 = var_a0_2 + 8;
-                        M2C_FIELD(temp_a0_5, s32 *, -4) = 0xE6000000;
-                        M2C_FIELD(var_a0_2, s32 *, 8) = 0;
-                        var_a0_3 = temp_a0_5 + 8;
-                        M2C_FIELD(var_a0_3, s32 *, -4) = (s32) (0 | (((var_a2_2 * 4) & 0xFFF) | 0xF4000000));
-                        var_v0_2 = ((temp_a3 * 4) & 0xFFF) | 0x07000000;
-                        var_s5_3 = sp64;
-                        var_s0_3 = var_s0_2 + 0x10;
-                    }
-                    M2C_FIELD(var_a0_3, s32 *, 0) = (s32) (var_s5_3 | var_v0_2);
-                    temp_a0_6 = var_a0_3 + 8;
-                    M2C_FIELD(temp_a0_6, s32 *, -4) = 0xE7000000;
-                    M2C_FIELD(var_a0_3, s32 *, 8) = 0;
-                    temp_a0_7 = temp_a0_6 + 8;
-                    M2C_FIELD(temp_a0_7, s32 *, -4) = (s32) (0 | (((var_a2_2 * 4) & 0xFFF) | 0xF2000000));
-                    temp_s0_10 = var_s0_3 + 0x18;
-                    temp_v1_5 = var_t0 + (var_s4 * 4);
-                    M2C_FIELD(temp_a0_6, s32 *, 8) = (s32) (sp64 | ((temp_a3 * 4) & 0xFFF));
-                    temp_a0_8 = temp_a0_7 + 8;
-                    M2C_FIELD(temp_a0_8, s32 *, -4) = (s32) (sp4C | ((temp_v1_5 & ((s32) ~temp_v1_5 >> 0x1F) & 0xFFF) | 0xE4000000));
-                    M2C_FIELD(temp_a0_7, s32 *, 8) = (s32) (((var_t8 & ((s32) ~var_t8 >> 0x1F) & 0xFFC) << 0xC) | (var_t0 & ((s32) ~(var_t2 >> 0x10) >> 0x1F) & 0xFFF));
-                    temp_a0_9 = temp_a0_8 + 8;
-                    M2C_FIELD(temp_a0_9, s32 *, -4) = 0xE1000000;
-                    if (var_t8 < 0) {
-                        if (sp2C < 0) {
-                            var_v0_3 = (s32) (var_t8 * sp2C) >> 7;
-                            var_v1_3 = (s32) ~var_v0_3 >> 0x1F;
-                        } else {
-                            var_v0_3 = (s32) (var_t8 * sp2C) >> 7;
-                            var_v1_3 = -(var_v0_3 < 1);
-                        }
-                        var_a1_3 = (var_t6 - (var_v0_3 & var_v1_3)) << 0x10;
-                    } else {
-                        var_a1_3 = var_t6 << 0x10;
-                    }
-                    var_v0_4 = var_t4 & 0xFFFF;
-                    if (var_t0 < 0) {
-                        temp_v0_9 = var_t2 >> 0x10;
-                        if (sp34 < 0) {
-                            temp_v0_10 = (s32) (temp_v0_9 * sp34) >> 7;
-                            var_v0_4 = (var_t4 - (temp_v0_10 & ((s32) ~temp_v0_10 >> 0x1F))) & 0xFFFF;
-                        } else {
-                            temp_v0_11 = (s32) (temp_v0_9 * sp34) >> 7;
-                            var_v0_4 = (var_t4 - (temp_v0_11 & -(temp_v0_11 < 1))) & 0xFFFF;
-                        }
-                    }
-                    M2C_FIELD(temp_s0_10, s32 *, 4) = (s32) (var_a1_3 | var_v0_4);
-                    var_a0_2 = temp_a0_9 + 8;
-                    var_t2 += var_s3 << 0x10;
-                    M2C_FIELD(var_a0_2, s32 *, -4) = 0xF1000000;
-                    var_s0_2 = temp_s0_10 + 8 + 8;
-                    var_a2_2 = temp_a3 + 1;
-                    var_t5 += 1;
-                    M2C_FIELD(temp_a0_9, s32 *, 8) = (s32) ((sp2C << 0x10) | (sp34 & 0xFFFF));
-                    var_t0 += var_s3;
-                }
-if (var_t5 < (var_s7 - 1)) goto __repair_rows;
-            }
-            temp_a3_2 = temp_t9_2 - 1;
-            if (M2C_FIELD(arg0, u16 *, 0x158) & 0x10) {
-                var_t4_2 = temp_a3_2 << 5;
-            } else {
-                var_t4_2 = var_a2_2 << 5;
-            }
-            if (sp1F != 0) {
-                temp_s0_11 = var_s0_2 + 8;
-                var_a1_4 = temp_s0_11;
-                var_s0_4 = temp_s0_11 + 8;
-                M2C_FIELD(var_s0_2, s32 *, 0) = 0xE6000000;
-                M2C_FIELD(var_s0_2, s32 *, 4) = 0;
-                M2C_FIELD(var_s0_2, s32 *, 8) = (s32) (((var_a2_2 * 4) & 0xFFF) | 0xF4000000);
-                var_v1_4 = ((temp_a3_2 * 4) & 0xFFF) | 0x07000000;
-                var_v0_5 = sp24 * 2;
-            } else {
-                temp_s0_12 = var_s0_2 + 8;
-                var_a1_4 = temp_s0_12;
-                var_s0_4 = temp_s0_12 + 8;
-                M2C_FIELD(var_s0_2, s32 *, 0) = 0xE6000000;
-                M2C_FIELD(var_s0_2, s32 *, 4) = 0;
-                M2C_FIELD(var_s0_2, s32 *, 8) = (s32) (((var_a2_2 * 4) & 0xFFF) | 0xF4000000);
-                var_v1_4 = ((temp_a3_2 * 4) & 0xFFF) | 0x07000000;
-                var_v0_5 = sp24 * 4;
-            }
-            M2C_FIELD(var_a1_4, s32 *, 4) = (s32) (((var_v0_5 & 0xFFF) << 0xC) | var_v1_4);
-            temp_s0_13 = var_s0_4 + 8;
-            temp_s0_14 = temp_s0_13 + 8;
-            temp_s0_15 = temp_s0_14 + 8;
-            temp_s0_16 = temp_s0_15 + 8;
-            M2C_FIELD(var_s0_4, s32 *, 0) = 0xE7000000;
-            M2C_FIELD(var_s0_4, s32 *, 4) = 0;
-            M2C_FIELD(var_s0_4, s32 *, 8) = (s32) (((var_a2_2 * 4) & 0xFFF) | 0xF2000000);
-            M2C_FIELD(temp_s0_13, s32 *, 4) = (s32) ((((sp24 * 4) & 0xFFF) << 0xC) | ((temp_a3_2 * 4) & 0xFFF));
-            temp_a0_10 = var_t8 + temp_t1_5;
-            temp_v1_6 = var_t0 + ((temp_t9_2 - var_a2_2) * 4);
-            M2C_FIELD(temp_s0_13, s32 *, 8) = (s32) (((temp_a0_10 & ((s32) ~temp_a0_10 >> 0x1F) & 0xFFF) << 0xC) | ((temp_v1_6 & ((s32) ~temp_v1_6 >> 0x1F) & 0xFFF) | 0xE4000000));
-            M2C_FIELD(temp_s0_14, s32 *, 4) = (s32) (((var_t8 & ((s32) ~var_t8 >> 0x1F) & 0xFFC) << 0xC) | (var_t0 & ((s32) ~var_t0 >> 0x1F) & 0xFFF));
-            M2C_FIELD(temp_s0_14, s32 *, 8) = 0xE1000000;
-            if (var_t8 < 0) {
-                if (sp2C < 0) {
-                    var_v0_6 = (s32) (var_t8 * sp2C) >> 7;
-                    var_v1_5 = (s32) ~var_v0_6 >> 0x1F;
+            for (i = 0; i < chunks - 1; i++) {
+                last = t + nrows - 1;
+                if (obj->flags & 0x10) {
+                    tt = last << 5;
                 } else {
-                    var_v0_6 = (s32) (var_t8 * sp2C) >> 7;
-                    var_v1_5 = -(var_v0_6 < 1);
+                    tt = t << 5;
                 }
-                var_a0_4 = (var_t6 - (var_v0_6 & var_v1_5)) << 0x10;
-            } else {
-                var_a0_4 = var_t6 << 0x10;
-            }
-            var_v0_7 = var_t4_2 & 0xFFFF;
-            if (var_t0 < 0) {
-                if (sp34 < 0) {
-                    temp_v0_12 = (s32) (var_t0 * sp34) >> 7;
-                    var_v0_7 = (var_t4_2 - (temp_v0_12 & ((s32) ~temp_v0_12 >> 0x1F))) & 0xFFFF;
+                if (is4b) {
+                    gDPNoParam(gfx++, 0xE6);
+                    gDPLoadTileGeneric(gfx++, 0xF4, 7, uls << 1, t << 2, lrs << 1, last << 2);
                 } else {
-                    temp_v0_13 = (s32) (var_t0 * sp34) >> 7;
-                    var_v0_7 = (var_t4_2 - (temp_v0_13 & -(temp_v0_13 < 1))) & 0xFFFF;
+                    gDPNoParam(gfx++, 0xE6);
+                    gDPLoadTileGeneric(gfx++, 0xF4, 7, uls << 2, t << 2, lrs << 2, last << 2);
                 }
+                gDPNoParam(gfx++, 0xE7);
+                gDPLoadTileGeneric(gfx++, 0xF2, 0, uls << 2, t << 2, lrs << 2, last << 2);
+                gSPScisTextureRectangle(gfx++, x4, y4, x4 + width, y4 + rows, 0, s, tt, dsdx, dtdy);
+                t = last + 1;
+                y4 += dy;
             }
-            M2C_FIELD(temp_s0_15, s32 *, 4) = (s32) (var_a0_4 | var_v0_7);
-            M2C_FIELD(temp_s0_15, s32 *, 8) = 0xF1000000;
-            M2C_FIELD(temp_s0_16, s32 *, 4) = (s32) ((sp2C << 0x10) | (sp34 & 0xFFFF));
-            M2C_FIELD(temp_s0_16, s32 *, 8) = 0xDF000000;
-            M2C_FIELD((temp_s0_16 + 8), s32 *, 4) = 0;
+            last = h - 1;
+            rows = (h - t) * 4;
+            if (obj->flags & 0x10) {
+                tt = last << 5;
+            } else {
+                tt = t << 5;
+            }
+            if (is4b) {
+                gDPNoParam(gfx++, 0xE6);
+                gDPLoadTileGeneric(gfx++, 0xF4, 7, uls << 1, t << 2, lrs << 1, last << 2);
+            } else {
+                gDPNoParam(gfx++, 0xE6);
+                gDPLoadTileGeneric(gfx++, 0xF4, 7, uls << 2, t << 2, lrs << 2, last << 2);
+            }
+            gDPNoParam(gfx++, 0xE7);
+            gDPLoadTileGeneric(gfx++, 0xF2, 0, uls << 2, t << 2, lrs << 2, last << 2);
+            gSPScisTextureRectangle(gfx++, x4, y4, x4 + width, y4 + rows, 0, s, tt, dsdx, dtdy);
+            gDPNoParam(gfx++, 0xDF);
         }
     }
 }

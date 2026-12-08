@@ -58,7 +58,7 @@ void waitFrames(s32);
 void endCurrentTask(void);
 f64 atan2(f64, f64);
 void setSfxVolumeByDistance(s32, f32 *, f32, f32);
-void func_80004FB0(f32 *, f32, s32, s32);
+void spawnEffectParticles(f32 *, f32, s32, s32);
 u8 func_80121D9C(Actor *, f32);
 void func_801223AC_raw_slot_06(Actor *);
 extern s32 D_8005AA60[];
@@ -149,18 +149,18 @@ void func_80129B30(void) {
         if (gTarget[1] < 665.6f && 384.0f < gTarget[1] && gTarget[0] < 256.0f && -256.0f < gTarget[0]
             && gGateOpen == 1 && actor->pos[2] < -1280.0f) {
             setSfxVolumeByDistance(0x78, actor->pos, 768.0f, 5120.0f);
-            func_80004FB0(gTarget, angle + 3.1415925f, 0xB, 4);
+            spawnEffectParticles(gTarget, angle + 3.1415925f, 0xB, 4);
             break;
         }
         if (actor->landed != 1 && func_80121D9C(actor, prevZ)) {
             setSfxVolumeByDistance(0x78, actor->pos, 768.0f, 5120.0f);
-            func_80004FB0(actor->pos, angle + 3.1415925f, 0xB, 4);
+            spawnEffectParticles(actor->pos, angle + 3.1415925f, 0xB, 4);
             break;
         }
         if (actor->landed != 0) {
             playSfxVolume(0x79, 0x46);
             setSfxVolumeByDistance(0x78, actor->pos, 768.0f, 5120.0f);
-            func_80004FB0(actor->pos, angle + 3.1415925f, 0xB, 4);
+            spawnEffectParticles(actor->pos, angle + 3.1415925f, 0xB, 4);
             break;
         }
         waitFrames(1);

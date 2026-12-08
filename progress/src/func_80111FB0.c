@@ -12,7 +12,7 @@ void copyOrBuildMtx(s32, void *, void *);
 void *newModelInstance(s32 *, s32, s32, s32);
 void waitFrames(s32);
 void endCurrentTask(void);
-void func_80004FB0(f32 *, f32, s32, s32);
+void spawnEffectParticles(f32 *, f32, s32, s32);
 void func_801205E0_raw_slot_01(void *, u16);
 extern u8 *gLinkedActors[2];
 extern u8 *gCurrentTask;
@@ -129,7 +129,7 @@ void func_80111FB0(void) {
             pos[1] = mtx[3][1];
             pos[2] = mtx[3][2];
             playSfx(0x93);
-            func_80004FB0(pos, *(f32 *)(actor + 0x78) + angle, 9, 3);
+            spawnEffectParticles(pos, *(f32 *)(actor + 0x78) + angle, 9, 3);
             *(s32 *)(gLinkedActors[1] + 0x1F4) = 0;
             break;
         }
