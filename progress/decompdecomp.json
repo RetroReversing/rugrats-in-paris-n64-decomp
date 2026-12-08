@@ -16272,6 +16272,20 @@
     "-woff",
     "649,838,712"
    ]
+  },
+  "611436:2148669452": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "function": "updateDebris",
+   "vram": 2148669452
   }
  },
  "instructions": "",
@@ -17012,7 +17026,8 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h",
+  "raw_slot_07_03": "common_raw_slot_07_03.h"
  },
  "functions": {
   "allocZeroedChunk": {

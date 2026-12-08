@@ -9749,14 +9749,6 @@
   "score_after": 710
  },
  {
-  "function": "updateDebris",
-  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
-  "by": "manual-0a5b73569df14fbe",
-  "created_at": 1796590462.482516,
-  "score_before": 38939,
-  "score_after": 38939
- },
- {
   "function": "func_80055B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: SDK long-long helper dispatch in asm (sibling j tail calls with unfilled slots); proposed set_aside_sdk.",
   "by": "manual-0a5b73569df14fbe",
@@ -10227,15 +10219,6 @@
   "score_after": null
  },
  {
-  "function": "updateDebris",
-  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595590.487665,
-  "score_before": 79805,
-  "score_after": 79805,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
- },
- {
   "function": "readAudioFrame",
   "text": "u32 array-index fetch made no change (still 71859, frame 0x130 vs target 0xf8; target 960 insns vs 858). Target uses sra/andi 0x3ff/sll 2 per fetch and a 'b' per read, so the RD macro is probably a real inline function or loop rather than if/else. Next step: write RD as a static helper taking a bit-reader state struct on the stack.",
   "by": "claude-sonnet-10",
@@ -10568,15 +10551,6 @@
   "score_after": 25
  },
  {
-  "function": "updateDebris",
-  "text": "coord-w68: Saved best (score 600, attempt 1129576435933) is 100% byte-identical on ALL 800 instructions AND all 24 bytes of its switch jump table D_801259F8 (80 12 1e fc 80 12 21 3c 80 12 23 e0 80 12 22 d8 80 12 1d 9c 80 12 23 d8 at ROM 0x99658 in raw_slot_07). The 600-point penalty is a false positive from a Rust ROM reader bug in gateway/src/rom_project.rs (checked overlapping overlay segments before own_slot_data / slot_images, reading code bytes 8e 24 00 04... from another overlay covering 0x801259F8). Fixed in PR #5973 (https://github.com/RetroReversing/decompdecomp/pull/5973); once the app is rebuilt from main and Check again is run, this saved C matches at score 0.",
-  "by": "manual-0f3c85da53d146b3",
-  "created_at": 1796663612.058947,
-  "score_before": 39584,
-  "score_after": 600,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
- },
- {
   "function": "func_80035C14",
   "text": "Hand-written MIPS assembly (GSM 06.10 short-term synthesis filter dispatcher in main_text_36650, immediately preceding hand-written ASM func_80035D68). Cannot be emitted by any MIPS C compiler: (1) Non-8-byte-aligned stack frame `addiu $sp, $sp, -0x44` / `+0x44` saving `$ra` at `0x0($sp)` and saving/restoring caller-saved `$a0-$a3` at `0x4($sp)..0x10($sp)` alongside `$s0-$s7`; (2) Direct use of `$at` as a base pointer register (`addiu $at, $a0, 0x140` followed by `lw`/`sw $s0..$s7, 0x0..0x1C($at)`); (3) `bltzal $zero, func_80035E0C/E24/E34/E4C` + `addiu $t3, $ra, imm` PC-relative address calculation; (4) PC-relative `bal func_80035D68` and `bal func_80035A50` with custom register calling convention (`$t0`, `$t1`, `$t3` set in delay slots via `ori $t3, $zero, 0xC/0xD/0xC/0x77`, plus live state in `$s0-$s7` and `$a3`).",
   "by": "manual-d5db1b4df9b54f8a",
@@ -10591,6 +10565,32 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "updateDebris",
+  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
+  "by": "manual-0a5b73569df14fbe",
+  "created_at": 1796590462.482516,
+  "score_before": 38939,
+  "score_after": 38939
+ },
+ {
+  "function": "updateDebris",
+  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595590.487665,
+  "score_before": 79805,
+  "score_after": 79805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
+ },
+ {
+  "function": "updateDebris",
+  "text": "coord-w68: Saved best (score 600, attempt 1129576435933) is 100% byte-identical on ALL 800 instructions AND all 24 bytes of its switch jump table D_801259F8 (80 12 1e fc 80 12 21 3c 80 12 23 e0 80 12 22 d8 80 12 1d 9c 80 12 23 d8 at ROM 0x99658 in raw_slot_07). The 600-point penalty is a false positive from a Rust ROM reader bug in gateway/src/rom_project.rs (checked overlapping overlay segments before own_slot_data / slot_images, reading code bytes 8e 24 00 04... from another overlay covering 0x801259F8). Fixed in PR #5973 (https://github.com/RetroReversing/decompdecomp/pull/5973); once the app is rebuilt from main and Check again is run, this saved C matches at score 0.",
+  "by": "manual-0f3c85da53d146b3",
+  "created_at": 1796663612.058947,
+  "score_before": 39584,
+  "score_after": 600,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  },
  {
   "function": "updateDebris",
