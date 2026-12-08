@@ -37,8 +37,8 @@ void endCurrentTask(void);
 
 #define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))
 
-void setupLevelScene(void) {
-    void *task;
+/* Sets up the current level: picks random slots, resets scene and timing state, spawns the level's background task (chosen by gSfxVariant), and ends this task. */ void setupLevelScene(void) {
+    void *sceneTask;
     s8 *pick;
     s8 r;
 
@@ -67,7 +67,7 @@ void setupLevelScene(void) {
     setAmbientColor(1.0f, 1.0f, 1.0f);
     gTimeStepMode = 0;
     gTextureBufferSize = 0x1000;
-    task = NULL;
+    sceneTask = NULL;
     if ((gSpriteSequenceFlags.flags & 0x800) && findTaskByMaskedId(0xFAD40922, -1, 0) == 0) {
         createEffectTask(runPressStartBlink, 0, 0xFAD40922, 0xFF, 0x800, 0, 2);
     }
@@ -83,27 +83,27 @@ void setupLevelScene(void) {
     case 7:
         setBackdropDepth(256.0f);
         setNegatedDepth(10240.0f);
-        task = runPickupScript;
+        sceneTask = runPickupScript;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x23;
         break;
     case 0x23:
         setBackdropDepth(256.0f);
         setNegatedDepth(15360.0f);
-        task = D_801204A8;
+        sceneTask = D_801204A8;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x23;
         break;
     case 0x24:
         setBackdropDepth(256.0f);
         setNegatedDepth(15360.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x23;
         break;
     case 8:
         setBackdropDepth(256.0f);
-        task = D_80120B4C;
+        sceneTask = D_80120B4C;
         setNegatedDepth(4352.0f);
         initDebrisSlot(0, 0.0f, 1.0f, -1.0f);
         D_800BCB60 = 0x40;
@@ -111,7 +111,7 @@ void setupLevelScene(void) {
     case 9:
         setBackdropDepth(256.0f);
         setNegatedDepth(4352.0f);
-        task = D_8011FE4C;
+        sceneTask = D_8011FE4C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -119,7 +119,7 @@ void setupLevelScene(void) {
         setBackdropDepth(256.0f);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         D_800BCB60 = 0xC0;
         gTextureBufferSize += 0x1800;
         break;
@@ -127,14 +127,14 @@ void setupLevelScene(void) {
         setBackdropDepth(256.0f);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         D_800BCB60 = 0xC0;
         gTextureBufferSize += 0x1800;
         break;
     case 0xE:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         gTimeStepMode = 1;
@@ -142,7 +142,7 @@ void setupLevelScene(void) {
     case 0x11:
         setBackdropDepth(256.0f);
         setNegatedDepth(25600.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -157,7 +157,7 @@ void setupLevelScene(void) {
         setBackdropDepth(192.0f);
         setNegatedDepth(26880.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         D_800BCB60 = 0x13;
         gTimeStepMode = 1;
         gTextureBufferSize += 0x2800;
@@ -165,21 +165,21 @@ void setupLevelScene(void) {
     case 0xF:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
     case 0x10:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = D_8011FE6C;
+        sceneTask = D_8011FE6C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
     case 0x12:
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
-        task = shrinkMenuItemWidth + 0x1C;
+        sceneTask = shrinkMenuItemWidth + 0x1C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -187,7 +187,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(D_80124CB0);
         D_800BCB60 = 5;
@@ -197,7 +197,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(updateObjPhysics + 0x3C);
         D_800BCB60 = 5;
@@ -207,7 +207,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(8960.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(func_80124D3C_raw_slot_07);
         D_800BCB60 = 5;
@@ -217,7 +217,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x274);
         D_800BCB60 = 5;
@@ -227,7 +227,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0xD0);
         D_800BCB60 = 5;
@@ -237,7 +237,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x15C);
         D_800BCB60 = 5;
@@ -247,7 +247,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x300);
         D_800BCB60 = 5;
@@ -257,7 +257,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x1E8);
         D_800BCB60 = 5;
@@ -267,7 +267,7 @@ void setupLevelScene(void) {
         gTimeStepFrames = 3;
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x44);
         D_800BCB60 = 5;
@@ -276,7 +276,7 @@ void setupLevelScene(void) {
     case 0x1D:
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
-        task = D_8011FFDC;
+        sceneTask = D_8011FFDC;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -301,7 +301,7 @@ void setupLevelScene(void) {
     case 0x38:
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
-        task = runResultTask + 0x24;
+        sceneTask = runResultTask + 0x24;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -310,7 +310,7 @@ void setupLevelScene(void) {
     case 0x20:
     case 0x21:
         setBackdropDepth(256.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         setNegatedDepth(1280.0f);
         initDebrisSlot(0, 0.0f, 1.0f, -1.0f);
         D_800BCB60 = 0x44;
@@ -318,19 +318,19 @@ void setupLevelScene(void) {
     case 0x22:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
-        task = spawnScaledHudSprite;
+        sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0;
         break;
     case 0x25:
         setBackdropDepth(256.0f);
-        task = D_80121388;
+        sceneTask = D_80121388;
         setNegatedDepth(11520.0f);
         break;
     case 0x13:
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
-        task = noopCallback130794;
+        sceneTask = noopCallback130794;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x40;
         break;
@@ -339,7 +339,7 @@ void setupLevelScene(void) {
         setBackdropDepth(192.0f);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        task = D_80120B78;
+        sceneTask = D_80120B78;
         D_800BCB60 = 0xC;
         gTextureBufferSize += 0x6000;
         break;
@@ -350,7 +350,7 @@ void setupLevelScene(void) {
     if (gTextureBufferSize != 0) {
         gTextureCursor = gTextureBufferBase = allocChunkData(gTextureBufferSize);
     }
-    createEffectTask(task, 0, 0, 0xFF, 0x2000, 0, 1);
+    createEffectTask(sceneTask, 0, 0, 0xFF, 0x2000, 0, 1);
     initBackdropTaskSlot(0);
     endCurrentTask();
 }
