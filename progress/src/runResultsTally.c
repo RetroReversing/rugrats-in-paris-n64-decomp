@@ -41,7 +41,7 @@ u16 getLevelTallyTarget(u16);
 u16 getTotalTallyTarget(void);
 u8 isTallyRowShown(u16);
 
-s32 runResultsTally(void *arg0) {
+/* Results tally screen: counts each row's score against its target with sound and sprites, then shows the bonus burst or a retry prompt. Returns 1 when the level is cleared. */ s32 runResultsTally(void *arg0) {
     struct { f32 x; f32 y; s32 z; } pos;
     u16 total;
     u32 i;

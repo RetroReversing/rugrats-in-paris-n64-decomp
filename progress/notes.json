@@ -10112,15 +10112,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e177c506bbc23d8c6cff31c53853fde8a6cf198383733fec8beffbaf0a95960c"
  },
  {
-  "function": "runResultsTally",
-  "text": "Best is 9879 (revision a1e4121f866b8b34fb9a). It came from initialising unksp7E and unksp76 to 0 and adding `s32 unkpad[2]`. Frame is -0xb0 against the target's -0xc0. `unkpad[4]` scored 9905 and gave -0xb8, so the padding adds the wrong amount. Real locals are still needed (sprite handles and per-row ids). The target has 608 instructions against our 573, so a lot of code is missing.\nunkpad[4] instead of unkpad[2]\nFrame -0xb8, score 9905 (worse than 9879)",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595355.832729,
-  "score_before": 10623,
-  "score_after": 9879,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
- },
- {
   "function": "func_8001CBC0",
   "text": "Not attempted in depth (2788 bytes, 697 insns; saved best 37692 from m2c draft). Iris-wipe display-list builder: four near-identical quad blocks (getPendingFreeEntry 0x1E000130..133), each with Gfx-style word writes (0xDE/0xE4/0xE1/0xF1), clamp x&~(x>>31) and s16 mul>>7 helpers. Next step: restore saved_best, write one block as a macro for gSPDisplayList-style writes (gDlWritePtr++ per word), expand 4 times.",
   "by": "claude-sonnet-10",
@@ -10409,15 +10400,6 @@
   "score_after": 165
  },
  {
-  "function": "runResultsTally",
-  "text": "Best 195 (opus-rip-24). D_8008582C+4 is D_80085830 (same u16). Keys: ids as (i+1)*16+0x30X; gCounterSpriteA separate from D_800587EC[2]; pos struct {x,y,z}; one shared text local; tail: ret = 1; if (D_8008582C.level == 2) ret = D_80123BCC != 0; else-branch ret = 0; single return ret. Remaining: tail D/2 regs (target a0/v1 with ret in v0; local-alloc gives D/2 v1/v0 so ret lands in a0) and fail-block sltiu scheduled before lui D_800586AC. Scaffolding: n=2 for first if-chain compare, identical-arm if(total) around after-loop spawnSpriteFull, struct alias D_8008582C.level to stop jump threading.",
-  "by": "manual-f75bc26dbfe74b41",
-  "created_at": 1796610139.656433,
-  "score_before": 9814,
-  "score_after": 195,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
- },
- {
   "function": "runCreditsScript",
   "text": "opus-rip-25: saved best (score 1) is the exact C: every instruction matches; the 1 is only the jump table at D_80127D48, which this app build cannot read (raw-slot bank data). decompdecomp PR #5890 (merged) maps a slot bank's own data; with it the same source judges 0 byte-identical (table checked against the ROM). Recheck it after the app restarts on that commit; do not rewrite. Key edits: address-named scalars D_800BEC14 / D_8011B8D8 instead of gCachedResourceList+4 / __osBaseCounter+4 (struct/offset forms get hoisted), u8[] table read *(s32*)(T + k*0x18), staged n = *q before the case-2 sum (decomp-repair binary_operand_load_first, #2743).",
   "by": "manual-7cefea0db2214a9f",
@@ -10442,15 +10424,6 @@
   "score_before": 13230,
   "score_after": 2837,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
- },
- {
-  "function": "runResultsTally",
-  "text": "Matched 0 (opus-rip-28). Decisive: tail as constant returns `if (D_8008582C.level == 2 && D_80123BCC == 0) return 0; return 1;` and fail path `return 0;` (195->60); fail-path ternary argument as if/else with two spawnSpriteGroup calls (60->0). The D_8008582C.level alias is no longer needed (D_80085830 there also judges 0). Still needed: n=2 local (265 without) and identical-arm if(total) (681 without).",
-  "by": "manual-cd31c68e6a944f38",
-  "created_at": 1796610676.340153,
-  "score_before": 195,
-  "score_after": 0,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
  },
  {
   "function": "runPickupScript",
@@ -10591,5 +10564,32 @@
   "score_before": 40950,
   "score_after": 40950,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:3c99e4933a8687c890ca094aa8dc6abc1a534ae4d7635ea3865104c20bec7dd4"
+ },
+ {
+  "function": "runResultsTally",
+  "text": "Best is 9879 (revision a1e4121f866b8b34fb9a). It came from initialising unksp7E and unksp76 to 0 and adding `s32 unkpad[2]`. Frame is -0xb0 against the target's -0xc0. `unkpad[4]` scored 9905 and gave -0xb8, so the padding adds the wrong amount. Real locals are still needed (sprite handles and per-row ids). The target has 608 instructions against our 573, so a lot of code is missing.\nunkpad[4] instead of unkpad[2]\nFrame -0xb8, score 9905 (worse than 9879)",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595355.832729,
+  "score_before": 10623,
+  "score_after": 9879,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
+ },
+ {
+  "function": "runResultsTally",
+  "text": "Best 195 (opus-rip-24). D_8008582C+4 is D_80085830 (same u16). Keys: ids as (i+1)*16+0x30X; gCounterSpriteA separate from D_800587EC[2]; pos struct {x,y,z}; one shared text local; tail: ret = 1; if (D_8008582C.level == 2) ret = D_80123BCC != 0; else-branch ret = 0; single return ret. Remaining: tail D/2 regs (target a0/v1 with ret in v0; local-alloc gives D/2 v1/v0 so ret lands in a0) and fail-block sltiu scheduled before lui D_800586AC. Scaffolding: n=2 for first if-chain compare, identical-arm if(total) around after-loop spawnSpriteFull, struct alias D_8008582C.level to stop jump threading.",
+  "by": "manual-f75bc26dbfe74b41",
+  "created_at": 1796610139.656433,
+  "score_before": 9814,
+  "score_after": 195,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
+ },
+ {
+  "function": "runResultsTally",
+  "text": "Matched 0 (opus-rip-28). Decisive: tail as constant returns `if (D_8008582C.level == 2 && D_80123BCC == 0) return 0; return 1;` and fail path `return 0;` (195->60); fail-path ternary argument as if/else with two spawnSpriteGroup calls (60->0). The D_8008582C.level alias is no longer needed (D_80085830 there also judges 0). Still needed: n=2 local (265 without) and identical-arm if(total) (681 without).",
+  "by": "manual-cd31c68e6a944f38",
+  "created_at": 1796610676.340153,
+  "score_before": 195,
+  "score_after": 0,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
  }
 ]
