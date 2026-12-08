@@ -1793,15 +1793,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:7962a805915ca9fbd4d9b166d6ebdc2fa9eed4bf1900cfbf842c34ea666c7eae"
  },
  {
-  "function": "func_80032364",
-  "text": "Profile probe: this saved C scores 42206 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54618 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953499.655547,
-  "score_before": 54618,
-  "score_after": 42206,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
- },
- {
   "function": "formatToBuffer",
   "text": "Profile probe: this saved C scores 67129 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 75000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10131,15 +10122,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:74f203d816b35a9011629ba2693321b4d922435d1250c725488d92c708f0b0cc"
  },
  {
-  "function": "func_80032364",
-  "text": "Can't get closer in this session: 740-insn display-list builder, only m2c draft (saved best 54618) with ~100 temps; session budget insufficient for a rewrite. Texture-load builder (chunks of <=0x800 bytes TMEM, loop emitting 0xE6/F4/E7/F2/E4/E1/F1 words, flip flags 8/0x10 in arg0+0x158). Next step: restore saved_best, define word-emit macro (*p++ = x) and clamp-to-zero helper, match loop body first.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595425.289056,
-  "score_before": 73800,
-  "score_after": 73800,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
- },
- {
   "function": "formatToBuffer",
   "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
   "by": "claude-sonnet-10",
@@ -10492,15 +10474,6 @@
   "score_after": 20946
  },
  {
-  "function": "func_80032364",
-  "text": "Saved best 25: every instruction and register matches, frame 0x88 vs 0x90. Unused spill slots in the -dg dump come from pseudos left only as a combine USE (here pseudo 678, the folded loop-entry i < chunks-1 compare). The target has one more such dead pseudo: look for one more compare or value that combine folds, not an extra variable or array (an unused array moves the &node local to 0x18 and scores 31). ~40 loop, type and clamp variants are listed in docs/learnings/finding/unused-spill-slot-from-folded-loop-entry-compare.md.",
-  "by": "manual-47e0d69089124a59",
-  "created_at": 1796642687.149886,
-  "score_before": 36846,
-  "score_after": 25,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
- },
- {
   "function": "setupLevelScene",
   "text": "Judged 0 by fast_judge (the app's judge code with decompdecomp #5946). The running app refuses every candidate with 'Cannot verify bytes at 0x80120C10: multiple ROM overlays' until it runs #5946 (restart). Submit this exact source then:\n\ntypedef struct { s32 flags; u8 pad[0x159]; s8 pick[2]; } SpriteSeq;\nextern SpriteSeq gSpriteSequenceFlags;\nextern s8 gSfxVariant;\nextern s32 gTimeStepFrames;\nextern s32 gTextureBufferBase;\nextern s32 gTextureBufferSize;\nextern s32 gTextureCursor;\nextern s32 gTimeStepMode;\nextern s32 D_800BCB60;\nextern f32 gEffectOriginX, gEffectOriginY, gEffectTargetY;\nextern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;\nextern u8 gSpriteValueSource;\nextern u8 D_8011F810;\nextern u8 func_8011D480[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];\nextern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], func_80124E10[];\nextern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];\nextern u8 runPressStartBlink[];\ns8 randomIndex(s32);\nvoid waitFrames(s32);\nvoid runSceneTransition(s32);\nvoid func_8000B7C8(void);\nvoid loadStreamEntry(s32);\nvoid setBackdropDepth(f32);\nvoid setNegatedDepth(f32);\nvoid enterScene(s32);\nvoid startSfxCueDiscard(s32);\nvoid setAmbientColor(f32, f32, f32);\ns32 findTaskByMaskedId(s32, s32, s32);\nvoid createEffectTask(void *, s32, s32, s32, s32, s32, s32);\nvoid setVolumeClamped(s32);\nvoid setSfxMasterVolume(s32);\nvoid initDebrisSlot(s32, f32, f32, f32);\nu8 isSceneTransitionBusy(void);\ns32 allocChunkData(s32);\nvoid initBackdropTaskSlot(s32);\nvoid endCurrentTask(void);\n\n#define FLAGS (*(s32 *)&gSpriteSequenceFlags)\n#define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))\n\nvoid func_80001F34(void) {\n    void *task;\n    s8 *pick;\n    s8 r;\n\n    if ((gSpriteSequenceFlags.flags & 0x800) && gSfxVariant == 0x25) {\n        pick = gSpriteSequenceFlags.pick;\n        do {\n            do {\n                r = randomIndex(4);\n                pick[0] = r;\n            } while (r == pick[1]);\n        } while (r == 0);\n    }\n    gSpriteSequenceFlags.flags |= 0x200;\n    waitFrames(2);\n    runSceneTransition(1);\n    func_8000B7C8();\n    gSpriteSequenceFlags.flags &= ~0x142;\n    loadStreamEntry(gSfxVariant);\n    setBackdropDepth(256.0f);\n    enterScene(gSfxVariant);\n    startSfxCueDiscard(0xBC);\n    startSfxCueDiscard(0xBD);\n    gTimeStepFrames = 2;\n    gTextureBufferBase = 0;\n    gTextureBufferSize = 0;\n    setAmbientColor(1.0f, 1.0f, 1.0f);\n    gTimeStepMode = 0;\n    gTextureBufferSize = 0x1000;\n    task = NULL;\n    if ((gSpriteSequenceFlags.flags & 0x800) && findTaskByMaskedId(0xFAD40922, -1, 0) == 0) {\n        createEffectTask(runPressStartBlink, 0, 0xFAD40922, 0xFF, 0x800, 0, 2);\n    }\n    gEffectOriginZ = 0;\n    gEffectTargetX = 0;\n    gEffectTargetZ = 0;\n    gEffectOriginX = -1280.0f;\n    gEffectOriginY = 512.0f;\n    gEffectTargetY = 512.0f;\n    setVolumeClamped(gSpriteValueSource);\n    setSfxMasterVolume(D_8011F810);\n    switch (gSfxVariant) {\n    case 7:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(10240.0f);\n        task = func_8011D480;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x23:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = D_801204A8;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x24:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = spawnScaledHudSprite;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 8:\n        setBackdropDepth(256.0f);\n        task = D_80120B4C;\n        setNegatedDepth(4352.0f);\n        initDebrisSlot(0, 0.0f, 1.0f, -1.0f);\n        D_800BCB60 = 0x40;\n        break;\n    case 9:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(4352.0f);\n        task = D_8011FE4C;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n    ",
   "by": "manual-00b3c90ac9524dcc",
@@ -10532,14 +10505,6 @@
   "created_at": 1796662652.411257,
   "score_before": 84005,
   "score_after": 84005
- },
- {
-  "function": "func_80032364",
-  "text": "Verified in .greg/.combine dumps: slots 0x1c..0x4c are regs 75,84,96,97,369,377,429; 0x54 is unused reg 678 (from combine 3-insn split with newi2pat!=0 abandoning i2dest on i<chunks-1); 0x5c (target 0x64) is reg 396 spilled later by reload (spill_hard_reg). Thus the missing +8 slot must be an unallocated dead pseudo >429 (after reg 429) before reload spills reg 396. Tested 400 prove_chain variants + ~35 targeted variants (do/while GBI macros, MAX/MIN flips, compare spellings, early returns, guarded loops if(i<chunks-1)+for, block-scoped i, -O2/-g1/-g3/-Wa,-mips1): none beats 25 (guarded if(i<chunks-1) moves dead pseudo to 0x3c -> 31).",
-  "by": "manual-72302fd777c246c5",
-  "created_at": 1796663141.035442,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "updateDebris",
@@ -10599,5 +10564,40 @@
   "score_before": 71859,
   "score_after": 71859,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:063d8e7c057bd51dc4884e770063cea7ea4ad850bd80c68e3ec418a5b41562ad"
+ },
+ {
+  "function": "func_80032364",
+  "text": "Profile probe: this saved C scores 42206 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 54618 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953499.655547,
+  "score_before": 54618,
+  "score_after": 42206,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
+ },
+ {
+  "function": "func_80032364",
+  "text": "Can't get closer in this session: 740-insn display-list builder, only m2c draft (saved best 54618) with ~100 temps; session budget insufficient for a rewrite. Texture-load builder (chunks of <=0x800 bytes TMEM, loop emitting 0xE6/F4/E7/F2/E4/E1/F1 words, flip flags 8/0x10 in arg0+0x158). Next step: restore saved_best, define word-emit macro (*p++ = x) and clamp-to-zero helper, match loop body first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595425.289056,
+  "score_before": 73800,
+  "score_after": 73800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
+ },
+ {
+  "function": "func_80032364",
+  "text": "Saved best 25: every instruction and register matches, frame 0x88 vs 0x90. Unused spill slots in the -dg dump come from pseudos left only as a combine USE (here pseudo 678, the folded loop-entry i < chunks-1 compare). The target has one more such dead pseudo: look for one more compare or value that combine folds, not an extra variable or array (an unused array moves the &node local to 0x18 and scores 31). ~40 loop, type and clamp variants are listed in docs/learnings/finding/unused-spill-slot-from-folded-loop-entry-compare.md.",
+  "by": "manual-47e0d69089124a59",
+  "created_at": 1796642687.149886,
+  "score_before": 36846,
+  "score_after": 25,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
+ },
+ {
+  "function": "func_80032364",
+  "text": "Verified in .greg/.combine dumps: slots 0x1c..0x4c are regs 75,84,96,97,369,377,429; 0x54 is unused reg 678 (from combine 3-insn split with newi2pat!=0 abandoning i2dest on i<chunks-1); 0x5c (target 0x64) is reg 396 spilled later by reload (spill_hard_reg). Thus the missing +8 slot must be an unallocated dead pseudo >429 (after reg 429) before reload spills reg 396. Tested 400 prove_chain variants + ~35 targeted variants (do/while GBI macros, MAX/MIN flips, compare spellings, early returns, guarded loops if(i<chunks-1)+for, block-scoped i, -O2/-g1/-g3/-Wa,-mips1): none beats 25 (guarded if(i<chunks-1) moves dead pseudo to 0x3c -> 31).",
+  "by": "manual-72302fd777c246c5",
+  "created_at": 1796663141.035442,
+  "score_before": 25,
+  "score_after": 25
  }
 ]

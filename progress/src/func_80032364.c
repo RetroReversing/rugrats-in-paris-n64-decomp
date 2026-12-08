@@ -219,7 +219,7 @@ void func_80032364(SprObj *obj, SprTex *tex) {
                 y4 += dy;
             }
             last = h - 1;
-            rows = (h - t) * 4;
+            rows = (last - t + 1) * 4;
             if (obj->flags & 0x10) {
                 tt = last << 5;
             } else {
