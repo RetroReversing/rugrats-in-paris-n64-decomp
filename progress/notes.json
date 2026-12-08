@@ -10175,15 +10175,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cc63cf96a6e8cc9831bdd900712501655461f6b657b313f6612e57628c036ff7"
  },
  {
-  "function": "drawSpriteTask",
-  "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595500.883185,
-  "score_before": 41019,
-  "score_after": 41019,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
- },
- {
   "function": "setupLevelScene",
   "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
   "by": "claude-sonnet-10",
@@ -10599,5 +10590,14 @@
   "created_at": 1796767812.904505,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "drawSpriteTask",
+  "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595500.883185,
+  "score_before": 41019,
+  "score_after": 41019,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
  }
 ]
