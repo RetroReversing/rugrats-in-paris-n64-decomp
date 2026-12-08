@@ -72,12 +72,12 @@ u8 sampleLightLevel(Vec3 *, s32, s32);
 #define D_80117824 (*(Task **)0x80117824)
 extern Puff *D_8009E928[];
 
-void runGroundPuff(void) {
+/* Runs one ground puff: bounces it under gravity, reflects it off walls, and collides it with the other puffs and their shadows. */ void runGroundPuff(void) {
     Vec3 corners[8];
     Vec3 hitPoint;
     Vec3 delta;
     Vec3 tracks[4];
-    Vec3 back;
+    Vec3 reflectDir;
     Vec3 normal;
     u8 light[4];
     s32 hit;
@@ -85,9 +85,9 @@ void runGroundPuff(void) {
     Effect *shadow;
     Effect *glow;
     PuffTask *task;
-    Puff *other;
+    Puff *otherPuff;
     s32 i;
-    f32 d;
+    f32 reflectScale;
 
     puff = allocZeroedChunk();
     puff->model = newModelInstance(0, 0, 0, 0);
@@ -149,29 +149,29 @@ void runGroundPuff(void) {
             puff->pos.x += delta.x;
             puff->pos.z += delta.z;
             if (puff->vel.x * normal.x + puff->vel.y * normal.y + puff->vel.z * normal.z < 0.0f) {
-                back.x = -puff->vel.x;
-                back.y = -puff->vel.y;
-                back.z = -puff->vel.z;
-                d = 2.0f * (back.x * normal.x + back.y * normal.y + back.z * normal.z);
-                puff->vel.x += d * normal.x;
-                puff->vel.y += d * normal.y;
-                puff->vel.z += d * normal.z;
+                reflectDir.x = -puff->vel.x;
+                reflectDir.y = -puff->vel.y;
+                reflectDir.z = -puff->vel.z;
+                reflectScale = 2.0f * (reflectDir.x * normal.x + reflectDir.y * normal.y + reflectDir.z * normal.z);
+                puff->vel.x += reflectScale * normal.x;
+                puff->vel.y += reflectScale * normal.y;
+                puff->vel.z += reflectScale * normal.z;
             }
         }
         computePointLighting(&puff->pos, light);
         for (i = 0; i < 4; i++) {
-            other = D_8009E928[i];
-            if (other != 0 && aabbOverlaps(puff->aabb, other->aabb)) {
+            otherPuff = D_8009E928[i];
+            if (otherPuff != 0 && aabbOverlaps(puff->aabb, otherPuff->aabb)) {
                 shadow->flags |= 0x20;
                 glow->flags |= 0x20;
                 task->counter[1]--;
                 if (i == 0) {
-                    if (other->stage < 5) {
-                        other->stage++;
+                    if (otherPuff->stage < 5) {
+                        otherPuff->stage++;
                     }
                 } else if (i == puff->stage) {
-                    if (other->stage == 1 || other->stage == 2) {
-                        other->stage++;
+                    if (otherPuff->stage == 1 || otherPuff->stage == 2) {
+                        otherPuff->stage++;
                     }
                 }
                 setSfxVolumeByDistance(0x31, &shadow->pos, 256.0f, 5120.0f);

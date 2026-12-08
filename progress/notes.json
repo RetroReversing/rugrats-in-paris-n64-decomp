@@ -9036,14 +9036,6 @@
   "score_after": 15344
  },
  {
-  "function": "runGroundPuff",
-  "text": "Profile probe: this saved C scores 10546 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 13531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480671.8904479,
-  "score_before": 13531,
-  "score_after": 10546
- },
- {
   "function": "steerActorTowardTarget",
   "text": "Profile probe: this saved C scores 7214 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (839 functions of this project were built with it), 9207 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10050,15 +10042,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:0d2055cb827f4288b0eb7e56dd1cd06ab25be35626413c637d0a5c0616a38de4"
  },
  {
-  "function": "runGroundPuff",
-  "text": "Not seriously worked (441-insn target; saved C is the raw m2c draft, best 11886). Target frame is 0x150 and it saves fp/s7..s0 plus $f20-$f24. Types are wrong: temp_s1 should be an object struct pointer (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1C0 aabb, 0x1E8 kind), sp90 is reused as both loop counter and a float temp, and spC8 is unused. Restore with get_candidate(base=\"saved_best\"). Next step: rewrite with a struct pointer and a for(i<4) loop over gLinkedPair[], and drop the goto block_17.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594990.324333,
-  "score_before": 12821,
-  "score_after": 12821,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f77a4da1f729fca27d39af2d5319901c0233aa36c4cf9f535409800325f20ed3"
- },
- {
   "function": "func_80126250",
   "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
   "by": "claude-sonnet-10",
@@ -10591,5 +10574,22 @@
   "created_at": 1796616792.357939,
   "score_before": 20946,
   "score_after": 20946
+ },
+ {
+  "function": "runGroundPuff",
+  "text": "Profile probe: this saved C scores 10546 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 13531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480671.8904479,
+  "score_before": 13531,
+  "score_after": 10546
+ },
+ {
+  "function": "runGroundPuff",
+  "text": "Not seriously worked (441-insn target; saved C is the raw m2c draft, best 11886). Target frame is 0x150 and it saves fp/s7..s0 plus $f20-$f24. Types are wrong: temp_s1 should be an object struct pointer (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1C0 aabb, 0x1E8 kind), sp90 is reused as both loop counter and a float temp, and spC8 is unused. Restore with get_candidate(base=\"saved_best\"). Next step: rewrite with a struct pointer and a for(i<4) loop over gLinkedPair[], and drop the goto block_17.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594990.324333,
+  "score_before": 12821,
+  "score_after": 12821,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f77a4da1f729fca27d39af2d5319901c0233aa36c4cf9f535409800325f20ed3"
  }
 ]
