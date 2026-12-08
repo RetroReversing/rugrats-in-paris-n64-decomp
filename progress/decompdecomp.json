@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767674.9033291,
- "revision": 5139,
+ "saved_at": 1796767691.493885,
+ "revision": 5141,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,34 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "549152:2148666384": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runPickupScript",
-   "vram": 2148666384
-  },
-  "589480:2148692488": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runGroundPuff",
-   "vram": 2148692488
   }
  },
  "instructions": "",
@@ -17040,9 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_04_03": "common_raw_slot_04_03.h",
-  "raw_slot_05_07_08FEA8": "common_raw_slot_05_07_08FEA8.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -25000,10 +24970,10 @@
    "matched_by": "manual-603e7fa2375741f0",
    "readable": true
   },
-  "func_80126250": {
+  "runThrownPuffTask": {
    "vram": 2148688464,
    "matched_by": "manual-34a7da291f51416b",
-   "readable": false
+   "readable": true
   },
   "bounceActorOnHitMtx": {
    "vram": 2148690252,
@@ -35719,7 +35689,7 @@
    "status": "open"
   },
   {
-   "name": "func_80126250",
+   "name": "runThrownPuffTask",
    "vram": 2148688464,
    "size": 1788,
    "status": "open"
@@ -49993,6 +49963,12 @@
    "kind": "func"
   },
   {
+   "name": "runThrownPuffTask",
+   "address": 2148688464,
+   "size": 1788,
+   "kind": "func"
+  },
+  {
    "name": "func_8012694C_raw_slot_05",
    "address": 2148690252,
    "size": 780,
@@ -53028,7 +53004,7 @@
   },
   {
    "address": 2148133160,
-   "type": "Ent *[4]",
+   "type": "Proj *[4]",
    "source": "match"
   },
   {
@@ -53118,7 +53094,7 @@
   },
   {
    "address": 2148256872,
-   "type": "DebrisSlot[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -54143,7 +54119,7 @@
   },
   {
    "address": 2148628516,
-   "type": "Task *",
+   "type": "PTask *",
    "source": "match"
   },
   {

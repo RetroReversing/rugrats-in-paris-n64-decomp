@@ -125,11 +125,11 @@ s32 sampleLightLevel(void *, s32, s32);
 void computePointLighting(void *, s32);
 void waitFrames(s32);
 
-void func_80126250(void) {
-    u8 buf[0x30];
+/* Task body for a puff thrown from a linked actor: it bounces off the actors, pushes them, spawns sparks and dust, and ends on landing or contact. */ void runThrownPuffTask(void) {
+    u8 trackBuf[0x30];
     PVec3 a;
-    PVec3 b;
-    PVec3 hit;
+    PVec3 edgeDir;
+    PVec3 hitPoint;
     u32 edgeA;
     u32 edgeB;
     PSrc *src;
@@ -140,8 +140,8 @@ void func_80126250(void) {
     PTask *task2;
     PFx *fx;
     Proj *e;
-    f32 speed;
-    f32 k;
+    f32 projSpeed;
+    f32 pushScale;
     f32 v;
     s32 i;
 
@@ -155,7 +155,7 @@ void func_80126250(void) {
     proj->unk2E = 0x100;
     proj->unk194 = 4;
     proj->unk34 = 0;
-    proj->unk198 = buf;
+    proj->unk198 = trackBuf;
     proj->unk19C = 0;
     proj->x = src->unkC;
     proj->y = src->unk10;
@@ -197,19 +197,19 @@ void func_80126250(void) {
         if (e == NULL) {
             continue;
         }
-        if ((findPolyEdgeHit(e, proj, &hit, &edgeA, &edgeB) & 0xFF) && proj->state != 1) {
+        if ((findPolyEdgeHit(e, proj, &hitPoint, &edgeA, &edgeB) & 0xFF) && proj->state != 1) {
             playSfx(0x2D);
             a.x = proj->x;
             a.y = proj->unk1B8;
             a.z = proj->z;
             spawnSparkBurst(0x1E, &a);
-            a.x = hit.x - proj->x;
+            a.x = hitPoint.x - proj->x;
             a.y = 0;
-            a.z = hit.z - proj->z;
-            vec3Normalize(&a, &b);
-            speed = sqrtf(proj->vx * proj->vx + proj->vz * proj->vz); k = speed * 0.25f;
-            e->vx += b.x * k;
-            e->vz += b.z * k;
+            a.z = hitPoint.z - proj->z;
+            vec3Normalize(&a, &edgeDir);
+            projSpeed = sqrtf(proj->vx * proj->vx + proj->vz * proj->vz); pushScale = projSpeed * 0.25f;
+            e->vx += edgeDir.x * pushScale;
+            e->vz += edgeDir.z * pushScale;
             freeEffectObject(fx);
             endCurrentTask();
         } else {
@@ -217,7 +217,7 @@ void func_80126250(void) {
         }
         for (i = 1; i < 4; i++) {
             e = gLinkedActors[i];
-            if (e != NULL && (findPolyEdgeHit(e, proj, &hit, &edgeA, &edgeB) & 0xFF)) {
+            if (e != NULL && (findPolyEdgeHit(e, proj, &hitPoint, &edgeA, &edgeB) & 0xFF)) {
                 playSfx(0x2F);
                 if (e->state == 0) {
                     a.x = proj->x;
@@ -227,13 +227,13 @@ void func_80126250(void) {
                     freeEffectObject(fx);
                     endCurrentTask();
                 }
-                a.x = hit.x - proj->x;
+                a.x = hitPoint.x - proj->x;
                 a.y = 0;
-                a.z = hit.z - proj->z;
-                vec3Normalize(&a, &b);
-                k = proj->vx * proj->vx + proj->vz * proj->vz; k = sqrtf(k) * 0.25f;
-                e->vx += b.x * k;
-                e->vz += b.z * k;
+                a.z = hitPoint.z - proj->z;
+                vec3Normalize(&a, &edgeDir);
+                pushScale = proj->vx * proj->vx + proj->vz * proj->vz; pushScale = sqrtf(pushScale) * 0.25f;
+                e->vx += edgeDir.x * pushScale;
+                e->vz += edgeDir.z * pushScale;
                 spawnGroundPuffs(&proj->x, 0.0f, randomRange(10, 15), 0);
                 task2 = e->owner->unk24;
                 task2->unk14 = 2;
