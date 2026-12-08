@@ -36,7 +36,7 @@ void *spawnSpritePos(u16, s32, f32, f32, s32);
 void waitSpriteFrames(void *, s32, u32, s32);
 char *writeDecimalInt(char *, s32, s32);
 void applyToObjectsById(u16, void *);
-void func_800082C8(void *, void *, s32, s32);
+void runCollectBurstEffect(void *, void *, s32, s32);
 u16 func_801200CC_raw_slot_00(u16);
 u16 func_8012012C_raw_slot_00(void);
 u8 func_8012017C_raw_slot_00(u16);
@@ -164,10 +164,10 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
         pos.y = 2432.0f;
         if (D_80085830 == n) {
             playSfxFromBank(gSelectedSfxSlot, 0x1C);
-            func_800082C8(gControllers, &pos, 6, 3);
+            runCollectBurstEffect(gControllers, &pos, 6, 3);
         } else if (D_80085830 == 3) {
             playSfxFromBank(gSelectedSfxSlot, 0x1C);
-            func_800082C8(gControllers, &pos, 8, 0x14);
+            runCollectBurstEffect(gControllers, &pos, 8, 0x14);
         } else {
             playSfxFromBank(gSelectedSfxSlot, 0x15);
             spawnSpriteGroup(D_80058624, 0x301, setSpriteTintGreen);

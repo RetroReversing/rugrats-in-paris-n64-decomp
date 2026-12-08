@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767697.470004,
- "revision": 5142,
+ "saved_at": 1796767703.933561,
+ "revision": 5143,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "585456:2148688464": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runThrownPuffTask",
-   "vram": 2148688464
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_05_04_08EEF0_1": "common_raw_slot_05_04_08EEF0_1.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -17630,10 +17615,10 @@
    "matched_by": "manual-a02320147d39492d",
    "readable": true
   },
-  "func_800082C8": {
+  "runCollectBurstEffect": {
    "vram": 2147517128,
    "matched_by": "manual-020fd5ee8cae47b9",
-   "readable": false
+   "readable": true
   },
   "setCounterDisplay": {
    "vram": 2147519228,
@@ -26467,7 +26452,7 @@
    "status": "open"
   },
   {
-   "name": "func_800082C8",
+   "name": "runCollectBurstEffect",
    "vram": 2147517128,
    "size": 2100,
    "status": "open"
@@ -36501,6 +36486,12 @@
    "name": "updateOrbitEffect",
    "address": 2147516808,
    "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "runCollectBurstEffect",
+   "address": 2147517128,
+   "size": 2100,
    "kind": "func"
   },
   {

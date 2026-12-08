@@ -21,7 +21,7 @@ s32 playSfxFromBank ( s32 , s32 ) ;
 void freeSpritesByGroup ( s32 ) ;
 void waitFrames ( s32 ) ;
 void endCurrentTask ( void ) ;
-M2C_UNK func_800082C8 ( M2C_UNK * , f32 * , M2C_UNK , M2C_UNK ) ;
+M2C_UNK runCollectBurstEffect ( M2C_UNK * , f32 * , M2C_UNK , M2C_UNK ) ;
 extern M2C_UNK D_80058E9C ;
 extern M2C_UNK D_80058ED0 ;
 extern s32 gTimeStepFrames ;
@@ -65,7 +65,7 @@ spawnSpriteGroup ( ( s32 ) & D_80058E9C , 0x301 , & setSpriteTintGreen ) ;
 waitSpriteFrames ( & gControllers , 0x64 , 8U , 0 ) ;
 freeSpritesByGroup ( 0x300 ) ;
 playSfxFromBank ( M2C_FIELD ( selfSfxBank , s32 * , 8 ) , 0x1C ) ;
-func_800082C8 ( & gControllers , winPos , 6 , 2 ) ;
+runCollectBurstEffect ( & gControllers , winPos , 6 , 2 ) ;
 }
 else {
 playSfxFromBank ( 6 , 0x1C ) ;
