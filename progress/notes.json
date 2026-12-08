@@ -9612,14 +9612,6 @@
   "score_after": 710
  },
  {
-  "function": "func_8012C7CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
-  "by": "manual-0a5b73569df14fbe",
-  "created_at": 1796590462.482516,
-  "score_before": 38939,
-  "score_after": 38939
- },
- {
   "function": "func_80055B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: SDK long-long helper dispatch in asm (sibling j tail calls with unfilled slots); proposed set_aside_sdk.",
   "by": "manual-0a5b73569df14fbe",
@@ -9873,15 +9865,6 @@
   "created_at": 1796595579.9766479,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8012C7CC",
-  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595590.487665,
-  "score_before": 79805,
-  "score_after": 79805,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  },
  {
   "function": "func_80121DAC_raw_slot_06",
@@ -10492,5 +10475,31 @@
   "score_before": 13230,
   "score_after": 2837,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
+ },
+ {
+  "function": "func_8012C7CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
+  "by": "manual-0a5b73569df14fbe",
+  "created_at": 1796590462.482516,
+  "score_before": 38939,
+  "score_after": 38939
+ },
+ {
+  "function": "func_8012C7CC",
+  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595590.487665,
+  "score_before": 79805,
+  "score_after": 79805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
+ },
+ {
+  "function": "func_8012C7CC",
+  "text": "coord-w68: Saved best (score 600, attempt 1129576435933) is 100% byte-identical on ALL 800 instructions AND all 24 bytes of its switch jump table D_801259F8 (80 12 1e fc 80 12 21 3c 80 12 23 e0 80 12 22 d8 80 12 1d 9c 80 12 23 d8 at ROM 0x99658 in raw_slot_07). The 600-point penalty is a false positive from a Rust ROM reader bug in gateway/src/rom_project.rs (checked overlapping overlay segments before own_slot_data / slot_images, reading code bytes 8e 24 00 04... from another overlay covering 0x801259F8). Fixed in PR #5973 (https://github.com/RetroReversing/decompdecomp/pull/5973); once the app is rebuilt from main and Check again is run, this saved C matches at score 0.",
+  "by": "manual-0f3c85da53d146b3",
+  "created_at": 1796663612.058947,
+  "score_before": 39584,
+  "score_after": 600,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  }
 ]
