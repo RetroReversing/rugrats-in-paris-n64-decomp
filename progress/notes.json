@@ -1802,15 +1802,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "formatToBuffer",
-  "text": "Profile probe: this saved C scores 67129 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 75000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953499.6563041,
-  "score_before": 75000,
-  "score_after": 67129,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
- },
- {
   "function": "updatePlayerMenuSelection",
   "text": "Profile probe: this saved C scores 11847 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10140,15 +10131,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "formatToBuffer",
-  "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595446.32465,
-  "score_before": 74595,
-  "score_after": 74595,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
- },
- {
   "function": "drawBackdropTask",
   "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
   "by": "claude-sonnet-10",
@@ -10599,5 +10581,23 @@
   "created_at": 1796767812.904505,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "formatToBuffer",
+  "text": "Profile probe: this saved C scores 67129 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 75000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953499.6563041,
+  "score_before": 75000,
+  "score_after": 67129,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
+ },
+ {
+  "function": "formatToBuffer",
+  "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595446.32465,
+  "score_before": 74595,
+  "score_after": 74595,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
  }
 ]
