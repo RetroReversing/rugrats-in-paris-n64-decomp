@@ -78,7 +78,7 @@ extern s32 gProjectileGateOpen;
 #define gSeqTable D_801230E0
 #define gGateOpen gProjectileGateOpen
 
-/* Task body for a thrown projectile: waits until the linked actor reaches the throw frame, claims a free slot, then flies it toward gProjectileTarget and spawns a puff on gate, ground or wall impact. */ void runProjectileTask(void) {
+/* Task body for a thrown projectile: waits for the linked actor's throw frame, claims a free slot, flies it toward gProjectileTarget, and spawns a puff where it hits the gate or lands. */ /* Task body for a thrown projectile: waits until the linked actor reaches the throw frame, claims a free slot, then flies it toward gProjectileTarget and spawns a puff on gate, ground or wall impact. */ void runProjectileTask(void) {
     f32 mtx[4][4];
     f32 toTargetVec[3];
     f32 unitDir[3];
