@@ -10131,15 +10131,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "drawBackdropTask",
-  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595458.242981,
-  "score_before": 51120,
-  "score_after": 51120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
- },
- {
   "function": "runRacerTask",
   "text": "3160-byte, 790-insn task function. I can't get closer within this session's budget. Only a stub was compiled (78800); saved best 36578. Next step: start from the saved best, then fix the float-constant and spawnDebrisAtFixedPos table indexing. Wrap the angle normalise loops (>=2pi, <0) in a helper macro.",
   "by": "claude-sonnet-10",
@@ -10508,15 +10499,6 @@
   "score_after": 84005
  },
  {
-  "function": "drawBackdropTask",
-  "text": "Matched 48825 -> 0 by hand (opus-rip-46). Key edits: node struct with 0xC pad after vtx[2][4]; u8 clamps spelled r = c << 1 with test c * 2; colour loop indexed; per-block statement order in tc blocks; gSPEndDisplayList written in both arms. See docs/learnings/function/backdrop-draw-task-display-list-clamps.md.",
-  "by": "manual-cf05189a45634686",
-  "created_at": 1796643638.058912,
-  "score_before": 48825,
-  "score_after": 0,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
- },
- {
   "function": "func_80001F34",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed blocked on running app pre-#5946: fast_judge (with #5946) judges 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, but live compile_and_diff fails with Cannot verify bytes at 0x80120C10: multiple ROM overlays. Full verified score-0 C saved to /Users/a/.gemini/antigravity/brain/f489abbf-327d-471f-9cba-d51afdad3cce/func_80001F34_score0.c; submit after restarting app with #5946.",
   "by": "manual-ec9c9a15b07c4a57",
@@ -10599,5 +10581,23 @@
   "score_before": 74595,
   "score_after": 74595,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
+ },
+ {
+  "function": "drawBackdropTask",
+  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595458.242981,
+  "score_before": 51120,
+  "score_after": 51120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
+ },
+ {
+  "function": "drawBackdropTask",
+  "text": "Matched 48825 -> 0 by hand (opus-rip-46). Key edits: node struct with 0xC pad after vtx[2][4]; u8 clamps spelled r = c << 1 with test c * 2; colour loop indexed; per-block statement order in tc blocks; gSPEndDisplayList written in both arms. See docs/learnings/function/backdrop-draw-task-display-list-clamps.md.",
+  "by": "manual-cf05189a45634686",
+  "created_at": 1796643638.058912,
+  "score_before": 48825,
+  "score_after": 0,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
  }
 ]
