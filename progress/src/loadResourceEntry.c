@@ -6,7 +6,7 @@ extern void *allocChunkData(s32);
 extern s32 heapFree(void *);
 extern s32 romReadChunk(s32, void *, s32, void *, void *);
 extern void lzssDecompress(void *, void *, s32);
-extern void func_800309F4(void *, void *, void *);
+extern void emitTextureLoadCommands(void *, void *, void *);
 extern u8 D_A52D0[];
 extern s32 gCachedResourceList;
 extern u8 gResourceCacheMsgQueue[];
@@ -44,7 +44,7 @@ ResNode *loadResourceEntry(s32 idx) {
         alignedSize = (info.compSize + 1) & ~1;
         romReadChunk((s32)(D_A52D0 + info.romOffset), node->data, alignedSize, gResourceCacheMsgQueue, gResourceReplyMsg);
     }
-    func_800309F4(&info, node->data, node->ptr);
+    emitTextureLoadCommands(&info, node->data, node->ptr);
     listInsertNode(&gCachedResourceList, node, 1, &failed);
     return node;
 }

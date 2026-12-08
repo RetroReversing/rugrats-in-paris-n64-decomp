@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767703.933561,
- "revision": 5143,
+ "saved_at": 1796767713.653307,
+ "revision": 5145,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "36552:2147517128": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runCollectBurstEffect",
-   "vram": 2147517128
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -18765,10 +18750,10 @@
    "matched_by": "manual-74f4401b642c46ae",
    "readable": true
   },
-  "func_80014724": {
+  "updateScoreTableMenu": {
    "vram": 2147567396,
    "matched_by": "manual-52d516cb42e64268",
-   "readable": false
+   "readable": true
   },
   "adjustMenuItemValue": {
    "vram": 2147569732,
@@ -21900,7 +21885,7 @@
    "matched_by": "manual-411d863243604024",
    "readable": true
   },
-  "func_800309F4": {
+  "emitTextureLoadCommands": {
    "vram": 2147682804,
    "matched_by": "manual-cb4d1456de7e4766",
    "readable": false
@@ -27829,7 +27814,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014724",
+   "name": "updateScoreTableMenu",
    "vram": 2147567396,
    "size": 2336,
    "status": "open"
@@ -31603,7 +31588,7 @@
    "status": "open"
   },
   {
-   "name": "func_800309F4",
+   "name": "emitTextureLoadCommands",
    "vram": 2147682804,
    "size": 2368,
    "status": "open"
@@ -37866,6 +37851,12 @@
    "kind": "func"
   },
   {
+   "name": "updateScoreTableMenu",
+   "address": 2147567396,
+   "size": 2336,
+   "kind": "func"
+  },
+  {
    "name": "adjustMenuItemValue",
    "address": 2147569732,
    "size": 112,
@@ -41613,6 +41604,12 @@
    "name": "lzssDecompress",
    "address": 2147682504,
    "size": 300,
+   "kind": "func"
+  },
+  {
+   "name": "emitTextureLoadCommands",
+   "address": 2147682804,
+   "size": 2368,
    "kind": "func"
   },
   {
@@ -53551,7 +53548,7 @@
   },
   {
    "address": 2148270312,
-   "type": "s32[]",
+   "type": "Rec9",
    "source": "match"
   },
   {
@@ -53626,7 +53623,7 @@
   },
   {
    "address": 2148270412,
-   "type": "u32",
+   "type": "PadState[]",
    "source": "match"
   },
   {
@@ -54811,7 +54808,7 @@
   },
   {
    "address": 2148661236,
-   "type": "u16",
+   "type": "u16[]",
    "source": "match"
   },
   {

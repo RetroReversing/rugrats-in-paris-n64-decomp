@@ -133,7 +133,7 @@ typedef struct {
 
 /* Builds the texture-load display list for a loaded texture resource: the TLUT mode from its format bits, then a
  * block load with power-of-two wrap masks when a row is a whole number of 64-bit words, else a tile load. */
-void func_800309F4(TexInfo *info, void *image, Gfx *gfx) {
+void emitTextureLoadCommands(TexInfo *info, void *image, Gfx *gfx) {
     s32 masks = 0;
     s32 maskt = 0;
     s32 fmt;
