@@ -12,7 +12,7 @@ void copyOrBuildMtx(s32, void *, void *);
 void vec3Normalize(void *, void *);
 void waitFrames(s32);
 s32 setSfxVolumeByDistance(s32, void *, f32, f32);
-void func_8012406C(void *, void *);
+void faceOffActors(void *, void *);
 extern Ent *gLinkedActors[4];
 extern s32 gSpriteSequenceFlags;
 
@@ -125,7 +125,7 @@ extern s32 gSpriteSequenceFlags;
                     mode = 0x13;
                     b->m1EC->mC = ctrl->mC = mode;
                     if (a != b) {
-                        func_8012406C(a, b);
+                        faceOffActors(a, b);
                         setSfxVolumeByDistance(0x30, &a->m68, 256.0f, 5120.0f);
                     }
                     vel[j].x *= inv;
