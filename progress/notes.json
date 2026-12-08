@@ -9004,7 +9004,7 @@
   "score_after": 7880
  },
  {
-  "function": "func_80111FB0",
+  "function": "runSparkEffectTask",
   "text": "Profile probe: this saved C scores 13062 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 14640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480647.984875,
@@ -9026,6 +9026,14 @@
   "created_at": 1796480658.7544801,
   "score_before": 5095,
   "score_after": 3875
+ },
+ {
+  "function": "spawnEffectParticles",
+  "text": "Profile probe: this saved C scores 15344 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 17739 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480663.920469,
+  "score_before": 17739,
+  "score_after": 15344
  },
  {
   "function": "runGroundPuff",
@@ -9979,7 +9987,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
  },
  {
-  "function": "func_80028F04",
+  "function": "decodeTextureBlocks",
   "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
   "by": "claude-sonnet-10",
   "created_at": 1796594522.767972,
@@ -9997,7 +10005,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
  },
  {
-  "function": "func_80111FB0",
+  "function": "runSparkEffectTask",
   "text": "Two clean rewrites scored 12352 (shared tail) and 14144 (switch w/ TAIL macro per case), both worse than saved 10623. Target frame 0x180: locals at sp18 (hit buffer, ~0x70), sp88 (box, 0x30), spB8 (pos[3]), spC8 (mtx 0x40), sp108..sp140 (4 V3 offsets at 0x108/0x118/0x128/0x138), sp148/14C (h0,h1). My locals shrank the frame to 0x140/0x178; declare hitbuf[0x70]/box[0x30] sizes to fit. Target tail reloads gCurrentTask 4x.\nclean struct rewrite with shared tail (12352) and with per-case duplicated tail (14144)\nboth worse than 10623; frame size mismatched (0x178 / 0x140 vs 0x180)",
   "by": "claude-sonnet-10",
   "created_at": 1796594607.3151739,
@@ -10013,6 +10021,15 @@
   "score_before": 34713,
   "score_after": 34713,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:8b98876a91a8353dd86acacebb7a5e7737a4340df49066e1b1948767c962d0a8"
+ },
+ {
+  "function": "spawnEffectParticles",
+  "text": "Tried a hand rewrite (kind==3 / 2 / 4 / default branches, f32 *(obj+off) stores, doubles reloaded from D_80063B70/78 each time): scored 23986, worse than saved 14833. Target frame is 0x78 and keeps the doubles in $f28/$f30 across calls (mfc1 $a2,$f28 x8; mtc1 $at,$f30). Mine used frame 0x60 and reloaded the constants 14 times. Target keeps s4=arg0, s6=arg2, s5=arg3 in saved registers.\nfull rewrite with per-kind branches and global doubles reloaded inline\nscore 23986, worse; frame 0x60 vs target 0x78",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594689.679959,
+  "score_before": 17739,
+  "score_after": 17739,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  },
  {
   "function": "runLinkedActorTask",
@@ -10574,22 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "spawnEffectParticles",
-  "text": "Profile probe: this saved C scores 15344 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 17739 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480663.920469,
-  "score_before": 17739,
-  "score_after": 15344
- },
- {
-  "function": "spawnEffectParticles",
-  "text": "Tried a hand rewrite (kind==3 / 2 / 4 / default branches, f32 *(obj+off) stores, doubles reloaded from D_80063B70/78 each time): scored 23986, worse than saved 14833. Target frame is 0x78 and keeps the doubles in $f28/$f30 across calls (mfc1 $a2,$f28 x8; mtc1 $at,$f30). Mine used frame 0x60 and reloaded the constants 14 times. Target keeps s4=arg0, s6=arg2, s5=arg3 in saved registers.\nfull rewrite with per-kind branches and global doubles reloaded inline\nscore 23986, worse; frame 0x60 vs target 0x78",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594689.679959,
-  "score_before": 17739,
-  "score_after": 17739,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7c147151c2acb628c1804a1b9630b44411ee929b355674708e33fd041e581cdb"
  }
 ]

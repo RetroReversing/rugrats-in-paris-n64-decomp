@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767538.79376,
- "revision": 5122,
+ "saved_at": 1796767564.559472,
+ "revision": 5125,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "23472:2147504048": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "spawnEffectParticles",
-   "vram": 2147504048
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21350,7 +21335,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80028F04": {
+  "decodeTextureBlocks": {
    "vram": 2147651332,
    "matched_by": "manual-89c2b8dc73b54ed7",
    "readable": false
@@ -24600,10 +24585,10 @@
    "matched_by": "manual-b37c5d79f9204a65",
    "readable": true
   },
-  "func_80111FB0": {
+  "runSparkEffectTask": {
    "vram": 2148670848,
    "matched_by": "manual-6a581aa6cd794106",
-   "readable": false
+   "readable": true
   },
   "func_80121DAC_raw_slot_06": {
    "vram": 2148670892,
@@ -30943,7 +30928,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028F04",
+   "name": "decodeTextureBlocks",
    "vram": 2147651332,
    "size": 1372,
    "status": "open"
@@ -35234,7 +35219,7 @@
    "status": "open"
   },
   {
-   "name": "func_80111FB0",
+   "name": "runSparkEffectTask",
    "vram": 2148670848,
    "size": 1396,
    "status": "open"
@@ -40941,6 +40926,12 @@
    "name": "queueTextureRequestEntry",
    "address": 2147651264,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "decodeTextureBlocks",
+   "address": 2147651332,
+   "size": 1372,
    "kind": "func"
   },
   {
@@ -49009,6 +49000,12 @@
    "kind": "func"
   },
   {
+   "name": "runSparkEffectTask",
+   "address": 2148670848,
+   "size": 1396,
+   "kind": "func"
+  },
+  {
    "name": "func_80121DAC_raw_slot_06",
    "address": 2148670892,
    "size": 260,
@@ -52917,7 +52914,7 @@
   },
   {
    "address": 2148133160,
-   "type": "Actor_8012C7CC *",
+   "type": "u8 *[2]",
    "source": "match"
   },
   {
@@ -54027,7 +54024,7 @@
   },
   {
    "address": 2148628516,
-   "type": "Task_8012C7CC *",
+   "type": "u8 *",
    "source": "match"
   },
   {

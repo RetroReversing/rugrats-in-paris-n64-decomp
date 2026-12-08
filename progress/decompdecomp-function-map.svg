@@ -2615,7 +2615,7 @@
 <g><title>queueTextureRequestEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028F04: {&#x27;matched&#x27;: 1}</title>
+<g><title>decodeTextureBlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadSubTableEntry: {&#x27;matched&#x27;: 1}</title>
@@ -4757,7 +4757,7 @@
 <g><title>claimSteerOverlapEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80111FB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>runSparkEffectTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80121DAC_raw_slot_06: {&#x27;attempt&#x27;: 1}</title>

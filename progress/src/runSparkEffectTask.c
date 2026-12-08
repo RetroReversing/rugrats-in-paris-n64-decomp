@@ -26,7 +26,7 @@ extern u16 gMenuItemWidthA;
 extern u16 gMenuItemWidthB;
 extern struct { u8 pad[0x164]; u16 animB[10]; u16 animA[1]; } runLinkedPairTask;
 
-void func_80111FB0(void) {
+/* Task body for a spark: builds a spark object, waits up to 3 frames for a poly-edge hit, turns the struck actor and plays its hit animation, then spawns particles at the joint and ends the task. */ void runSparkEffectTask(void) {
     f32 hitPoint[3];
     f32 corners[8][3];
     u8 box[0x30];
@@ -37,15 +37,15 @@ void func_80111FB0(void) {
     Vec3f offC;
     Vec3f offD;
     u32 edge0, edge1;
-    f32 diff;
-    f32 angle;
+    f32 headingDiff;
+    f32 fanAngle;
     u8 *actor;
     u32 kind;
     u8 *obj;
     u8 *other;
-    u8 *anims;
+    u8 *animTable;
     u16 i;
-    u8 ok;
+    u8 canHit;
 
     offA = gSparkOffsetA;
     offB = gSparkOffsetB;
@@ -71,7 +71,7 @@ void func_80111FB0(void) {
     *(f32 *)(obj + 0x1BC) = 1152.0f;
     copyOrBuildMtx(0, obj + 0x68, *(u8 **)(obj + 4) + 0x14);
     other = gLinkedActors[0];
-    angle = 0.0f;
+    fanAngle = 0.0f;
     if (actor == other) {
         other = gLinkedActors[1];
     }
@@ -79,57 +79,57 @@ void func_80111FB0(void) {
         transformAabbCorners(obj, 0);
         transformBoxAabb(obj + 0x1A8, (s32)(*(u8 **)(obj + 4) + 0x14), obj + 0x1C0, corners);
         if (findPolyEdgeHit(obj, other, hitPoint, &edge0, &edge1) & 0xFF) {
-            diff = *(f32 *)(actor + 0x78) - *(f32 *)(other + 0x78);
-            anims = D_801257F0[*(s32 *)(other + 0x1EC)];
-            while (diff > 3.1415925f) diff -= 6.283185f;
-            while (diff <= -3.1415925f) diff += 6.283185f;
-            ok = 1;
+            headingDiff = *(f32 *)(actor + 0x78) - *(f32 *)(other + 0x78);
+            animTable = D_801257F0[*(s32 *)(other + 0x1EC)];
+            while (headingDiff > 3.1415925f) headingDiff -= 6.283185f;
+            while (headingDiff <= -3.1415925f) headingDiff += 6.283185f;
+            canHit = 1;
             if (gMenuItemWidthA == 0 && other == gLinkedActors[0]) {
-                ok = 0;
+                canHit = 0;
             } else if (gMenuItemWidthB == 0 && other != gLinkedActors[0]) {
-                ok = 0;
+                canHit = 0;
             }
-            if (ok) {
+            if (canHit) {
                 if (other == gLinkedActors[0]) {
                     func_801205E0_raw_slot_01(other, runLinkedPairTask.animA[gMenuActiveSlots]);
                 } else {
                     func_801205E0_raw_slot_01(other, runLinkedPairTask.animB[gMenuActiveSlots]);
                 }
-                if (diff <= -1.0471975f || diff >= 1.0471975f) {
+                if (headingDiff <= -1.0471975f || headingDiff >= 1.0471975f) {
                     *(u16 *)(other + 0x1A) |= 8;
                     **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
-                    setActorAnimation(other, *(u16 *)(anims + 0x42), 1);
+                    setActorAnimation(other, *(u16 *)(animTable + 0x42), 1);
                     *(u16 *)(other + 0x1A) |= 1;
                 } else {
                     *(u16 *)(other + 0x1A) |= 8;
                     **(u16 **)(*(u8 **)(other + 4) + 0x10) &= ~8;
-                    setActorAnimation(other, *(u16 *)(anims + 0x46), 1);
+                    setActorAnimation(other, *(u16 *)(animTable + 0x46), 1);
                     *(u16 *)(other + 0x1A) |= 1;
                 }
             }
             switch (kind) {
             case 0x16:
                 getJointMatrix(actor, mtx, 0x16, &offA);
-                angle = 1.5707963f;
+                fanAngle = 1.5707963f;
                 break;
             case 0x19:
                 getJointMatrix(actor, mtx, 0x19, &offB);
-                angle = -1.5707963f;
+                fanAngle = -1.5707963f;
                 break;
             case 0xB:
                 getJointMatrix(actor, mtx, 0xB, &offC);
-                angle = 1.5707963f;
+                fanAngle = 1.5707963f;
                 break;
             case 0xE:
                 getJointMatrix(actor, mtx, 0xE, &offD);
-                angle = -1.5707963f;
+                fanAngle = -1.5707963f;
                 break;
             }
             pos[0] = mtx[3][0];
             pos[1] = mtx[3][1];
             pos[2] = mtx[3][2];
             playSfx(0x93);
-            spawnEffectParticles(pos, *(f32 *)(actor + 0x78) + angle, 9, 3);
+            spawnEffectParticles(pos, *(f32 *)(actor + 0x78) + fanAngle, 9, 3);
             *(s32 *)(gLinkedActors[1] + 0x1F4) = 0;
             break;
         }

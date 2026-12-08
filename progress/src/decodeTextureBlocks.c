@@ -45,7 +45,7 @@ typedef struct {
         bcur <<= bn; bcur &= 0xFF; \
     }
 
-void func_80028F04(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
+void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
     u16 *runBits;
     s32 *litBase;
     u8 *data;
