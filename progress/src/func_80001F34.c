@@ -12,7 +12,7 @@ extern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;
 extern u8 gSpriteValueSource;
 extern u8 D_8011F810;
 extern u8 func_8011D480[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];
-extern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], func_80124E10[];
+extern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], runDebrisSpawnTask[];
 extern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];
 extern u8 runPressStartBlink[];
 s8 randomIndex(s32);
@@ -219,7 +219,7 @@ void func_80001F34(void) {
         setNegatedDepth(6400.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0x274);
+        SETTASK(runDebrisSpawnTask + 0x274);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;
@@ -229,7 +229,7 @@ void func_80001F34(void) {
         setNegatedDepth(11520.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0xD0);
+        SETTASK(runDebrisSpawnTask + 0xD0);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;
@@ -239,7 +239,7 @@ void func_80001F34(void) {
         setNegatedDepth(6400.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0x15C);
+        SETTASK(runDebrisSpawnTask + 0x15C);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;
@@ -249,7 +249,7 @@ void func_80001F34(void) {
         setNegatedDepth(6400.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0x300);
+        SETTASK(runDebrisSpawnTask + 0x300);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;
@@ -259,7 +259,7 @@ void func_80001F34(void) {
         setNegatedDepth(6400.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0x1E8);
+        SETTASK(runDebrisSpawnTask + 0x1E8);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;
@@ -269,7 +269,7 @@ void func_80001F34(void) {
         setNegatedDepth(6400.0f);
         task = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        SETTASK(func_80124E10 + 0x44);
+        SETTASK(runDebrisSpawnTask + 0x44);
         D_800BCB60 = 5;
         gTimeStepMode = 1;
         break;

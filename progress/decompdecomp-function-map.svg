@@ -4946,10 +4946,10 @@
 <g><title>updateObjPhysics: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80124E10: {&#x27;matched&#x27;: 1}</title>
+<g><title>runDebrisSpawnTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801251C0_raw_slot_01: {&#x27;matched&#x27;: 1}</title>
+<g><title>runCreditsScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnProjectile: {&#x27;matched&#x27;: 1}</title>

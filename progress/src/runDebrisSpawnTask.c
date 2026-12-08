@@ -51,10 +51,10 @@ extern s32 D_80127A2C;
 extern s32 D_80127A30;
 extern void *D_80127A34;
 
-void func_80124E10(void) {
+/* Task body that keeps up to five debris groups alive: spawns a set of three pieces on a timer, retires pieces whose animation or flag has finished, and kicks up a puff when a piece hits a linked actor; ends when all groups are spent. */ void runDebrisSpawnTask(void) {
     DebrisState *s;
     s32 i;
-    s32 alive;
+    s32 liveCount;
     s32 j;
     Debris *a;
     Debris *b;
@@ -73,12 +73,12 @@ void func_80124E10(void) {
     while (gSpriteSequenceFlags & 0x100) {
         waitFrames(1);
     }
-    alive = 0;
+    liveCount = 0;
     s->timer = 0;
     for (;;) {
         s->timer -= gTransitionSpeed;
         if (s->count < 5 && s->timer <= 0) {
-            alive++;
+            liveCount++;
             a = spawnDebrisPiece(D_80127A28);
             s->a[s->count] = a;
             setFlagWordBit0(getDebrisHandle(a->node->handle, 0));
@@ -129,7 +129,7 @@ void func_80124E10(void) {
                 if (isFlagBit0Set(h)) {
                     freeDebris(c);
                     s->c[i] = NULL;
-                    alive--;
+                    liveCount--;
                 } else {
                     setFlagWordBit0(h);
                 }
@@ -156,7 +156,7 @@ void func_80124E10(void) {
                 }
             }
         }
-        if ((s->count == 5) & (alive == 0)) {
+        if ((s->count == 5) & (liveCount == 0)) {
             endCurrentTask();
         }
         waitFrames(1);

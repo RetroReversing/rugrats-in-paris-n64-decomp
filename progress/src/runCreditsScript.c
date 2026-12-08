@@ -31,7 +31,7 @@ extern u8 D_80127DF6;
 extern s16 D_80127DFC;
 extern u8 runLinkedPairTask[];
 
-void func_801251C0_raw_slot_01(void) {
+void runCreditsScript(void) {
     s32 *pc;
     s32 kind;
     s32 i;

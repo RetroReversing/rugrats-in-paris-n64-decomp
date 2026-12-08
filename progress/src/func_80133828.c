@@ -16,7 +16,7 @@ extern s32 D_800C00E8[];
 extern u16 gSelectedSfxSlot;
 extern u16 D_8011F7FA;
 extern TextLabel D_80123F98;
-extern struct { u8 pad[0x38C]; Goal *v[9]; } func_80124E10;
+extern struct { u8 pad[0x38C]; Goal *v[9]; } runDebrisSpawnTask;
 extern s32 D_801254C0;
 extern s32 D_801254C4;
 extern struct { u8 pad[5]; u8 flag; u8 pad2[0x2E]; LevelInfo *info; } quadHitsEntity;
@@ -47,7 +47,7 @@ void func_80133828(void) {
     D_80123F98.y = 0x6B;
     k = 0;
     for (; k < 9; k++) {
-        writeDecimalInt(buf, func_80124E10.v[k]->value, 0);
+        writeDecimalInt(buf, runDebrisSpawnTask.v[k]->value, 0);
         D_80123F98.x = ((0x60) + k * 18);
         spawnSpriteList(&D_80123F98, 0xCD01);
     }
@@ -59,7 +59,7 @@ void func_80133828(void) {
     D_801254C4 = 0;
     for (k = 0; k < quadHitsEntity.info->count; k++) {
         if (D_800C00E8[k] == 0 && k < quadHitsEntity.info->count - 1) {
-            value = func_80124E10.v[k]->value;
+            value = runDebrisSpawnTask.v[k]->value;
         } else {
             value = D_800C00E8[k];
         }
@@ -69,9 +69,9 @@ void func_80133828(void) {
         spawnSpriteList(&D_80123F98, (u16)(k - 0x32FE));
         if (value == 1) {
             applyToObjectsById((u16)(k - 0x32FE), setSpriteTintSpecial);
-        } else if (value > 0 && value < func_80124E10.v[k]->value) {
+        } else if (value > 0 && value < runDebrisSpawnTask.v[k]->value) {
             applyToObjectsById((u16)(k - 0x32FE), setSpriteTintGreen);
-        } else if (func_80124E10.v[k]->value < value) {
+        } else if (runDebrisSpawnTask.v[k]->value < value) {
             applyToObjectsById((u16)(k - 0x32FE), setSpriteTintDefault);
         }
     }
