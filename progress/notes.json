@@ -10103,15 +10103,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4245560223d0709f50550228321026fc368795b147c5a7168067dd859917cadb"
  },
  {
-  "function": "updateScoreTableMenu",
-  "text": "Huge (2336 bytes, 584 insns); raw m2c draft only, saved best 17946. Not worked this session. Next step: restore saved_best, replace M2C_FIELD with typed arrays/structs, make sp28 a u16[4]/s16[4] array, and convert goto loop to for loops; compile and diff against the 0x100 frame.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595098.123986,
-  "score_before": 19371,
-  "score_after": 19371,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e177c506bbc23d8c6cff31c53853fde8a6cf198383733fec8beffbaf0a95960c"
- },
- {
   "function": "emitTextureLoadCommands",
   "text": "592-insn N64 gfx display-list builder (G_TEXTURE/loadblock/settile words by bpp: low 2 bits of arg0[0] = 1/2/else; 0x70 mask = format). Only raw m2c draft exists (40950, 505 insns vs 592). Target uses a stack-saved s0 and a8-style moves; a rewrite should use a Gfx* cursor (u32 pairs, ++ per command) with the three size branches (4/8/16bpp) as separate blocks, helper loops for log2 of width/height. Not attempted beyond one reorder (no change).\nswapped var_t0/var_t1 init order\nscore unchanged 40950",
   "by": "claude-sonnet-10",
@@ -10591,5 +10582,14 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "updateScoreTableMenu",
+  "text": "Huge (2336 bytes, 584 insns); raw m2c draft only, saved best 17946. Not worked this session. Next step: restore saved_best, replace M2C_FIELD with typed arrays/structs, make sp28 a u16[4]/s16[4] array, and convert goto loop to for loops; compile and diff against the 0x100 frame.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595098.123986,
+  "score_before": 19371,
+  "score_after": 19371,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e177c506bbc23d8c6cff31c53853fde8a6cf198383733fec8beffbaf0a95960c"
  }
 ]
