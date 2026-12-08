@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
 u8 *getChainLinkValue(s32 *, s32);
-s32 func_80028F04(void *, void *, s32, s32);
+s32 decodeTextureBlocks(void *, void *, s32, s32);
 s32 queuePendingFree(u32, s16, s32);
 extern s32 gTextureCursor;
 extern s32 gTextureTable;
@@ -24,7 +24,7 @@ s32 func_8000C730(s32 resourceId, u32 arg1, s32 frameIndex) {
             h = entry[1];
             size = w * h;
             if ((gTextureBufferBase + gTextureBufferSize) - gTextureCursor >= size) {
-                func_80028F04(pal, entry + 4, w | (h << 16), gTextureCursor);
+                decodeTextureBlocks(pal, entry + 4, w | (h << 16), gTextureCursor);
                 queuePendingFree(arg1 >> 24, (s16)arg1, gTextureCursor);
                 gTextureCursor += size;
                 return 1;

@@ -85,14 +85,16 @@ extern f32 gBackdropDepth;
 
 #define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
+/* Draws every sprite in gSpriteList: picks a flat-colour quad, a textured quad, or a
+ * prebuilt display list for each one, and emits it into the display list. */
 void func_800315F8(void) {
-    f32 mf[4][4];
-    SprNode **node;
+    f32 mtx[4][4];
+    SprNode **slotList;
     s32 heap;
-    SprObj *obj;
-    SprVtx *v;
-    SprTex *tex;
-    Gfx *gfx;
+    SprObj *sprite;
+    SprVtx *vtxArray;
+    SprTex *texEntry;
+    Gfx *dlCursor;
     s16 r;
     s16 g;
     s16 b;
@@ -105,11 +107,11 @@ void func_800315F8(void) {
     f32 fx;
     f32 fy;
     f32 fz;
-    f32 fd;
+    f32 negBackdropDepth;
     s32 d;
-    u8 al;
-    s32 zt;
-    f32 cz;
+    u8 alpha;
+    s32 nearDepth;
+    f32 negZ;
 
     if (gBackdropEnabled != 0) {
         heap = enterHeapRegion(gSpriteHeap);
@@ -119,203 +121,202 @@ void func_800315F8(void) {
         CMD(gDlWritePtr++, 0xE3001201, 0);
         CMD(gDlWritePtr++, 0xE3001001, 0x8000);
         CMD(gDlWritePtr++, 0xE3000C00, 0);
-        for (obj = gSpriteList; obj != NULL; obj = obj->next) {
-            if (obj->flags & 0x20) {
+        for (sprite = gSpriteList; sprite != NULL; sprite = sprite->next) {
+            if (sprite->flags & 0x20) {
                 continue;
             }
-            if (obj->flags & 0x300) {
-                v = obj->vtx[gDlCurrentSlot];
-                if (obj->flags & 0x80) {
-                    al = obj->alpha;
-                    r = (obj->red * al) >> 7;
+            if (sprite->flags & 0x300) {
+                vtxArray = sprite->vtx[gDlCurrentSlot];
+                if (sprite->flags & 0x80) {
+                    alpha = sprite->alpha;
+                    r = (sprite->red * alpha) >> 7;
                     if (r > 0xFF) r = 0xFF;
-                    g = (obj->green * al) >> 7;
+                    g = (sprite->green * alpha) >> 7;
                     if (g > 0xFF) g = 0xFF;
-                    b = (obj->blue * al) >> 7;
+                    b = (sprite->blue * alpha) >> 7;
                     if (b > 0xFF) b = 0xFF;
                     a = 0xFF;
-                    if (obj->flags & 4) {
-                        a = al;
+                    if (sprite->flags & 4) {
+                        a = alpha;
                     }
-                    v[0].cn[0] = r; v[0].cn[1] = g; v[0].cn[2] = b; v[0].cn[3] = a;
-                    v[1].cn[0] = r; v[1].cn[1] = g; v[1].cn[2] = b; v[1].cn[3] = a;
-                    v[2].cn[0] = r; v[2].cn[1] = g; v[2].cn[2] = b; v[2].cn[3] = a;
-                    v[3].cn[0] = r; v[3].cn[1] = g; v[3].cn[2] = b; v[3].cn[3] = a;
-                    fx = obj->x - 160.0f;
-                    fy = 120.0f - obj->y;
-                    z = obj->z;
-                    cz = -z;
-                    fd = -gBackdropDepth;
+                    vtxArray[0].cn[0] = r; vtxArray[0].cn[1] = g; vtxArray[0].cn[2] = b; vtxArray[0].cn[3] = a;
+                    vtxArray[1].cn[0] = r; vtxArray[1].cn[1] = g; vtxArray[1].cn[2] = b; vtxArray[1].cn[3] = a;
+                    vtxArray[2].cn[0] = r; vtxArray[2].cn[1] = g; vtxArray[2].cn[2] = b; vtxArray[2].cn[3] = a;
+                    vtxArray[3].cn[0] = r; vtxArray[3].cn[1] = g; vtxArray[3].cn[2] = b; vtxArray[3].cn[3] = a;
+                    fx = sprite->x - 160.0f;
+                    fy = 120.0f - sprite->y;
+                    z = sprite->z;
+                    negZ = -z;
+                    negBackdropDepth = -gBackdropDepth;
                     x = fx;
-                    x2 = x + obj->w;
+                    x2 = x + sprite->w;
                     y = fy;
-                    y2 = y - obj->h;
-                    zt = (fd < cz) ? fd : cz;
-                    z = zt;
-                    v[0].ob[0] = x; v[0].ob[1] = y; v[0].ob[2] = z;
-                    v[1].ob[0] = x2; v[1].ob[1] = y; v[1].ob[2] = z;
-                    v[2].ob[0] = x2; v[2].ob[1] = y2; v[2].ob[2] = z;
-                    v[3].ob[0] = x; v[3].ob[1] = y2; v[3].ob[2] = z;
-                    setIdentityMtx(mf);
-                    rotateRollMtx(mf, obj->roll);
-                    guMtxF2L(mf, obj->mtx[gDlCurrentSlot]);
-                    if ((obj->flags & 0x300) != 0x300) {
+                    y2 = y - sprite->h;
+                    nearDepth = (negBackdropDepth < negZ) ? negBackdropDepth : negZ;
+                    z = nearDepth;
+                    vtxArray[0].ob[0] = x; vtxArray[0].ob[1] = y; vtxArray[0].ob[2] = z;
+                    vtxArray[1].ob[0] = x2; vtxArray[1].ob[1] = y; vtxArray[1].ob[2] = z;
+                    vtxArray[2].ob[0] = x2; vtxArray[2].ob[1] = y2; vtxArray[2].ob[2] = z;
+                    vtxArray[3].ob[0] = x; vtxArray[3].ob[1] = y2; vtxArray[3].ob[2] = z;
+                    setIdentityMtx(mtx);
+                    rotateRollMtx(mtx, sprite->roll);
+                    guMtxF2L(mtx, sprite->mtx[gDlCurrentSlot]);
+                    if ((sprite->flags & 0x300) != 0x300) {
                         goto emit;
                     }
-                    if (obj->dl != NULL) {
-                        heapReleaseBlock((s32) obj->dl);
+                    if (sprite->dl != NULL) {
+                        heapReleaseBlock((s32) sprite->dl);
                     }
-                    gfx = obj->dl = allocChunkData(0x60);
-                    if (gfx == NULL) {
+                    dlCursor = sprite->dl = allocChunkData(0x60);
+                    if (dlCursor == NULL) {
                         continue;
                     }
-                    CMD(gfx++, 0xE7000000, 0);
-                    CMD(gfx++, 0xD7000000, 0xFFFFFFFF);
-                    CMD(gfx++, 0xFCFFFFFF, 0xFFFE793C);
-                    if (obj->flags & 4) {
-                        CMD(gfx++, 0xE200001C, 0x504240);
+                    CMD(dlCursor++, 0xE7000000, 0);
+                    CMD(dlCursor++, 0xD7000000, 0xFFFFFFFF);
+                    CMD(dlCursor++, 0xFCFFFFFF, 0xFFFE793C);
+                    if (sprite->flags & 4) {
+                        CMD(dlCursor++, 0xE200001C, 0x504240);
                     } else {
-                        CMD(gfx++, 0xE200001C, 0x0F0A4000);
+                        CMD(dlCursor++, 0xE200001C, 0x0F0A4000);
                     }
-                    CMD(gfx++, 0xDA380003, 0x04000000);
-                    CMD(gfx++, 0x01004008, 0x03000000);
-                    CMD(gfx++, 0x06000204, 0x406);
-                    CMD(gfx++, 0xDF000000, 0);
+                    CMD(dlCursor++, 0xDA380003, 0x04000000);
+                    CMD(dlCursor++, 0x01004008, 0x03000000);
+                    CMD(dlCursor++, 0x06000204, 0x406);
+                    CMD(dlCursor++, 0xDF000000, 0);
                 } else {
-                    if (obj->id.word == 0) {
+                    if (sprite->id.word == 0) {
                         continue;
                     }
-                    tex = getPendingFreeEntry(obj->id.word);
-                    if ((isImageOverTileLimit(tex) & 0xFF)
-                        || (obj->roll == 0.0f && obj->sx == 1.0f && obj->sy == 1.0f && obj->z == gBackdropDepth)) {
-                        func_80032364(obj, tex);
+                    texEntry = getPendingFreeEntry(sprite->id.word);
+                    if ((isImageOverTileLimit(texEntry) & 0xFF)
+                        || (sprite->roll == 0.0f && sprite->sx == 1.0f && sprite->sy == 1.0f && sprite->z == gBackdropDepth)) {
+                        func_80032364(sprite, texEntry);
                         goto emit;
                     }
-                    if (obj->flags & 4) {
-                        r = obj->red * 2;
+                    if (sprite->flags & 4) {
+                        r = sprite->red * 2;
                         if (r > 0xFF) r = 0xFF;
-                        g = obj->green * 2;
+                        g = sprite->green * 2;
                         if (g > 0xFF) g = 0xFF;
-                        b = obj->blue * 2;
+                        b = sprite->blue * 2;
                         if (b > 0xFF) b = 0xFF;
-                        a = obj->alpha;
+                        a = sprite->alpha;
                     } else {
-                        r = (obj->red * obj->alpha) >> 6;
+                        r = (sprite->red * sprite->alpha) >> 6;
                         if (r > 0xFF) r = 0xFF;
-                        g = (obj->green * obj->alpha) >> 6;
+                        g = (sprite->green * sprite->alpha) >> 6;
                         if (g > 0xFF) g = 0xFF;
-                        b = (obj->blue * obj->alpha) >> 6;
+                        b = (sprite->blue * sprite->alpha) >> 6;
                         if (b > 0xFF) b = 0xFF;
                         a = 0xFF;
                     }
-                    v[0].cn[0] = r; v[0].cn[1] = g; v[0].cn[2] = b; v[0].cn[3] = a;
-                    v[1].cn[0] = r; v[1].cn[1] = g; v[1].cn[2] = b; v[1].cn[3] = a;
-                    v[2].cn[0] = r; v[2].cn[1] = g; v[2].cn[2] = b; v[2].cn[3] = a;
-                    v[3].cn[0] = r; v[3].cn[1] = g; v[3].cn[2] = b; v[3].cn[3] = a;
-                    if (obj->flags & 8) {
-                        fx = -((tex->width - tex->offX) * obj->sx);
+                    vtxArray[0].cn[0] = r; vtxArray[0].cn[1] = g; vtxArray[0].cn[2] = b; vtxArray[0].cn[3] = a;
+                    vtxArray[1].cn[0] = r; vtxArray[1].cn[1] = g; vtxArray[1].cn[2] = b; vtxArray[1].cn[3] = a;
+                    vtxArray[2].cn[0] = r; vtxArray[2].cn[1] = g; vtxArray[2].cn[2] = b; vtxArray[2].cn[3] = a;
+                    vtxArray[3].cn[0] = r; vtxArray[3].cn[1] = g; vtxArray[3].cn[2] = b; vtxArray[3].cn[3] = a;
+                    if (sprite->flags & 8) {
+                        fx = -((texEntry->width - texEntry->offX) * sprite->sx);
                     } else {
-                        fx = -(tex->offX * obj->sx);
+                        fx = -(texEntry->offX * sprite->sx);
                     }
-                    if (obj->flags & 0x10) {
-                        fy = (tex->height - tex->offY) * obj->sy;
+                    if (sprite->flags & 0x10) {
+                        fy = (texEntry->height - texEntry->offY) * sprite->sy;
                     } else {
-                        fy = tex->offY * obj->sy;
+                        fy = texEntry->offY * sprite->sy;
                     }
-                    if (!(obj->flags & 0x400)) {
-                        fx += obj->x - 160.0f;
-                        fy += 120.0f - obj->y;
+                    if (!(sprite->flags & 0x400)) {
+                        fx += sprite->x - 160.0f;
+                        fy += 120.0f - sprite->y;
                     }
                     x = fx;
-                    x2 = fx + tex->width * obj->sx;
+                    x2 = fx + texEntry->width * sprite->sx;
                     y = fy;
-                    y2 = fy - tex->height * obj->sy;
-                    z = obj->z;
+                    y2 = fy - texEntry->height * sprite->sy;
+                    z = sprite->z;
                     z = -z;
                     fz = z;
                     if (fz == getFrustumNear()) {
                         z = fz - 1.0f;
                     }
-                    v[0].ob[0] = x; v[0].ob[1] = y; v[0].ob[2] = z;
-                    v[1].ob[0] = x2; v[1].ob[1] = y; v[1].ob[2] = z;
-                    v[2].ob[0] = x2; v[2].ob[1] = y2; v[2].ob[2] = z;
-                    v[3].ob[0] = x; v[3].ob[1] = y2; v[3].ob[2] = z;
-                    if (obj->flags & 8) {
-                        v[0].tc[0] = (tex->width - 0.5f) * 32.0f;
-                        v[1].tc[0] = -16;
-                        v[2].tc[0] = -16;
-                        v[3].tc[0] = (tex->width - 0.5f) * 32.0f;
+                    vtxArray[0].ob[0] = x; vtxArray[0].ob[1] = y; vtxArray[0].ob[2] = z;
+                    vtxArray[1].ob[0] = x2; vtxArray[1].ob[1] = y; vtxArray[1].ob[2] = z;
+                    vtxArray[2].ob[0] = x2; vtxArray[2].ob[1] = y2; vtxArray[2].ob[2] = z;
+                    vtxArray[3].ob[0] = x; vtxArray[3].ob[1] = y2; vtxArray[3].ob[2] = z;
+                    if (sprite->flags & 8) {
+                        vtxArray[0].tc[0] = (texEntry->width - 0.5f) * 32.0f;
+                        vtxArray[1].tc[0] = -16;
+                        vtxArray[2].tc[0] = -16;
+                        vtxArray[3].tc[0] = (texEntry->width - 0.5f) * 32.0f;
                     } else {
-                        v[0].tc[0] = -16;
-                        v[1].tc[0] = (tex->width - 0.5f) * 32.0f;
-                        v[2].tc[0] = (tex->width - 0.5f) * 32.0f;
-                        v[3].tc[0] = -16;
+                        vtxArray[0].tc[0] = -16;
+                        vtxArray[1].tc[0] = (texEntry->width - 0.5f) * 32.0f;
+                        vtxArray[2].tc[0] = (texEntry->width - 0.5f) * 32.0f;
+                        vtxArray[3].tc[0] = -16;
                     }
-                    if (obj->flags & 0x10) {
-                        v[0].tc[1] = (tex->height - 0.5f) * 32.0f;
-                        v[1].tc[1] = (tex->height - 0.5f) * 32.0f;
-                        v[2].tc[1] = -16;
-                        v[3].tc[1] = -16;
+                    if (sprite->flags & 0x10) {
+                        vtxArray[0].tc[1] = (texEntry->height - 0.5f) * 32.0f;
+                        vtxArray[1].tc[1] = (texEntry->height - 0.5f) * 32.0f;
+                        vtxArray[2].tc[1] = -16;
+                        vtxArray[3].tc[1] = -16;
                     } else {
-                        v[0].tc[1] = -16;
-                        v[1].tc[1] = -16;
-                        v[2].tc[1] = (tex->height - 0.5f) * 32.0f;
-                        v[3].tc[1] = (tex->height - 0.5f) * 32.0f;
+                        vtxArray[0].tc[1] = -16;
+                        vtxArray[1].tc[1] = -16;
+                        vtxArray[2].tc[1] = (texEntry->height - 0.5f) * 32.0f;
+                        vtxArray[3].tc[1] = (texEntry->height - 0.5f) * 32.0f;
                     }
-                    setIdentityMtx(mf);
-                    rotateRollMtx(mf, obj->roll);
-                    if (obj->flags & 0x400) {
-                        mf[3][0] = obj->x - 160.0f;
-                        mf[3][1] = 120.0f - obj->y;
+                    setIdentityMtx(mtx);
+                    rotateRollMtx(mtx, sprite->roll);
+                    if (sprite->flags & 0x400) {
+                        mtx[3][0] = sprite->x - 160.0f;
+                        mtx[3][1] = 120.0f - sprite->y;
                     }
-                    guMtxF2L(mf, obj->mtx[gDlCurrentSlot]);
-                    if ((obj->flags & 0x300) != 0x300) {
+                    guMtxF2L(mtx, sprite->mtx[gDlCurrentSlot]);
+                    if ((sprite->flags & 0x300) != 0x300) {
                         goto emit;
                     }
-                    if (obj->dl != NULL) {
-                        heapReleaseBlock((s32) obj->dl);
+                    if (sprite->dl != NULL) {
+                        heapReleaseBlock((s32) sprite->dl);
                     }
-                    gfx = obj->dl = allocChunkData(0xA0);
-                    if (gfx == NULL) {
+                    dlCursor = sprite->dl = allocChunkData(0xA0);
+                    if (dlCursor == NULL) {
                         continue;
                     }
-                    CMD(gfx++, 0xE7000000, 0);
-                    CMD(gfx++, 0xD7000002, 0xFFFFFFFF);
-                    CMD(gfx++, 0xFC121824, 0xFF33FFFF);
-                    CMD(gfx++, 0xE3000C00, 0x80000);
-                    CMD(gfx++, 0xE3001201, 0x2000);
-                    if (obj->flags & 4) {
-                        CMD(gfx++, 0xE200001C, 0x504240);
+                    CMD(dlCursor++, 0xE7000000, 0);
+                    CMD(dlCursor++, 0xD7000002, 0xFFFFFFFF);
+                    CMD(dlCursor++, 0xFC121824, 0xFF33FFFF);
+                    CMD(dlCursor++, 0xE3000C00, 0x80000);
+                    CMD(dlCursor++, 0xE3001201, 0x2000);
+                    if (sprite->flags & 4) {
+                        CMD(dlCursor++, 0xE200001C, 0x504240);
                     } else {
-                        CMD(gfx++, 0xE200001C, 0x0F0A7008);
+                        CMD(dlCursor++, 0xE200001C, 0x0F0A7008);
                     }
-                    CMD(gfx++, 0xDE000000, tex->image - 0x80000000);
-                    if (obj->alt.word == -1U) {
-                        popSecondaryNodeById(obj->id.part.node, (s32 *) &node);
-                        node += obj->id.part.index;
+                    CMD(dlCursor++, 0xDE000000, texEntry->image - 0x80000000);
+                    if (sprite->alt.word == -1U) {
+                        popSecondaryNodeById(sprite->id.part.node, (s32 *) &slotList);
+                        slotList += sprite->id.part.index;
                     } else {
-                        popSecondaryNodeById(obj->alt.word >> 24, (s32 *) &node);
-                        node += obj->alt.half.lo;
+                        popSecondaryNodeById(sprite->alt.word >> 24, (s32 *) &slotList);
+                        slotList += sprite->alt.half.lo;
                     }
-                    CMD(gfx++, 0xDE000000, (*node)->dlist - 0x80000000);
-                    CMD(gfx++, 0xDA380003, 0x04000000);
-                    CMD(gfx++, 0x01004008, 0x03000000);
-                    CMD(gfx++, 0x06000204, 0x406);
-                    CMD(gfx++, 0xE7000000, 0);
-                    CMD(gfx++, 0xE3000C00, 0);
-                    CMD(gfx++, 0xE3001201, 0);
-                    CMD(gfx++, 0xDF000000, 0);
+                    CMD(dlCursor++, 0xDE000000, (*slotList)->dlist - 0x80000000);
+                    CMD(dlCursor++, 0xDA380003, 0x04000000);
+                    CMD(dlCursor++, 0x01004008, 0x03000000);
+                    CMD(dlCursor++, 0x06000204, 0x406);
+                    CMD(dlCursor++, 0xE7000000, 0);
+                    CMD(dlCursor++, 0xE3000C00, 0);
+                    CMD(dlCursor++, 0xE3001201, 0);
+                    CMD(dlCursor++, 0xDF000000, 0);
                 }
             }
         emit:
-            if (obj->dl != NULL) {
-                obj->flags &= ~(0x100 << gDlCurrentSlot);
-                CMD(gDlWritePtr++, 0xDB06000C, (u32) obj->vtx[gDlCurrentSlot] - 0x80000000);
-                CMD(gDlWritePtr++, 0xDB060010, (u32) obj->mtx[gDlCurrentSlot] - 0x80000000);
-                CMD(gDlWritePtr++, 0xDE000000, (u32) obj->dl - 0x80000000);
+            if (sprite->dl != NULL) {
+                sprite->flags &= ~(0x100 << gDlCurrentSlot);
+                CMD(gDlWritePtr++, 0xDB06000C, (u32) sprite->vtx[gDlCurrentSlot] - 0x80000000);
+                CMD(gDlWritePtr++, 0xDB060010, (u32) sprite->mtx[gDlCurrentSlot] - 0x80000000);
+                CMD(gDlWritePtr++, 0xDE000000, (u32) sprite->dl - 0x80000000);
             }
         }
         enterHeapRegion(heap);
     }
 }
-

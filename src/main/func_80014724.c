@@ -41,21 +41,21 @@ extern u8 gPickupTimers[];
 extern s8 gSfxVariant;
 extern s8 D_8011F93A;
 
-void func_80014724(void) {
-    s16 totals[4];
-    SpriteDesc slotDesc = D_80065EE4;
-    SpriteDesc numDesc = D_80065F00;
-    u32 rows;
+/* Per-frame score table menu: lays out slot, player and total sprites, highlights the best scores, and on select stores the choice and returns to the root menu. */ void func_80014724(void) {
+    s16 playerTotals[4];
+    SpriteDesc slotSpriteDesc = D_80065EE4;
+    SpriteDesc numberSpriteDesc = D_80065F00;
+    u32 rowCount;
     u32 i;
     u32 j;
-    s16 best;
+    s16 bestScore;
     f32 y;
-    f32 x0;
+    f32 columnStartX;
     f32 x;
     void *sprite;
     s16 slot;
     u16 id;
-    u32 rowId;
+    u32 spriteId;
     u32 k;
 
     if (!(((s32 *) gActiveMenu)[2] & 4)) {
@@ -66,16 +66,16 @@ void func_80014724(void) {
             *(f32 *) ((u8 *) sprite + 0x118) = 10.0f;
             setSpriteLayer(sprite, 0x190);
             *((u8 *) sprite + 0x150) = 0;
-            slotDesc.a = D_8005BAFC[j];
+            slotSpriteDesc.a = D_8005BAFC[j];
             if (j == 4) {
-                writeDecimalInt(slotDesc.a + 0x10, D_8005C17C - 0x13, 1);
+                writeDecimalInt(slotSpriteDesc.a + 0x10, D_8005C17C - 0x13, 1);
             }
-            slotDesc.c = 0x2B;
-            slotDesc.d = y + 9.0f;
-            spawnSpriteList(&slotDesc, i - 0x1F5);
+            slotSpriteDesc.c = 0x2B;
+            slotSpriteDesc.d = y + 9.0f;
+            spawnSpriteList(&slotSpriteDesc, i - 0x1F5);
             y += 32.0f;
         }
-        x0 = 0xEE - ((gNumPlayers[0] - 1) * 35) / 2;
+        columnStartX = 0xEE - ((gNumPlayers[0] - 1) * 35) / 2;
         for (i = 0; i < gNumPlayers[0]; i++) {
             sprite = spawnSpritePos(i + 0xFE15, D_8005A228[D_8011BE90[i]], 0.0f, 0.0f, 0);
             if (D_8011BE90[i] == 4 || D_8011BE90[i] == 5) {
@@ -83,57 +83,57 @@ void func_80014724(void) {
             } else {
                 setSpriteLayer(sprite, 0x190);
             }
-            x = x0 + (f32) (i * 35);
+            x = columnStartX + (f32) (i * 35);
             *(f32 *) ((u8 *) sprite + 0x11C) = 38.0f;
             *(f32 *) ((u8 *) sprite + 0x118) = x;
         }
-        best = 0;
+        bestScore = 0;
         for (i = 0; i < 4; i++) {
-            totals[i] = 0;
+            playerTotals[i] = 0;
         }
         y = 59.0f;
-        rows = 4;
+        rowCount = 4;
         if (gMenuSlot < 4) {
-            rows = gMenuSlot + 1;
+            rowCount = gMenuSlot + 1;
         }
-        for (i = 0; i < rows; i++) {
+        for (i = 0; i < rowCount; i++) {
             for (j = 0; j < gNumPlayers[0]; j++) {
                 if (i == gMenuSlot && j > gPlayerIndex
                     && !(D_8005C16C[gShuffledSlots[i]] >= 0x15 && D_8005C16C[gShuffledSlots[i]] < 0x1D)) {
                     break;
                 }
-                if (gMenuChoices[i][j] > best) {
-                    best = gMenuChoices[i][j];
+                if (gMenuChoices[i][j] > bestScore) {
+                    bestScore = gMenuChoices[i][j];
                 }
-                writeDecimalInt(numDesc.a, gMenuChoices[i][j], 1);
-                numDesc.c = x0 + (f32) (j * 35);
-                numDesc.d = y + (f32) (i * 32);
-                rowId = i * 4;
-                spawnSpriteList(&numDesc, rowId + (u16) (j + 0xFE3D));
-                applyToObjectsById(rowId + (u16) (j + 0xFE3D), setSpriteTintBlue);
-                totals[j] += gMenuChoices[i][j];
+                writeDecimalInt(numberSpriteDesc.a, gMenuChoices[i][j], 1);
+                numberSpriteDesc.c = columnStartX + (f32) (j * 35);
+                numberSpriteDesc.d = y + (f32) (i * 32);
+                spriteId = i * 4;
+                spawnSpriteList(&numberSpriteDesc, spriteId + (u16) (j + 0xFE3D));
+                applyToObjectsById(spriteId + (u16) (j + 0xFE3D), setSpriteTintBlue);
+                playerTotals[j] += gMenuChoices[i][j];
             }
             if (i < gMenuSlot) {
                 for (j = 0; j < gNumPlayers[0]; j++) {
-                    if (gMenuChoices[i][j] == best) {
+                    if (gMenuChoices[i][j] == bestScore) {
                         applyToObjectsById(i * 4 + (u16) (j + 0xFE3D), setSpriteTintDefault);
                     }
                 }
             }
         }
-        best = 0;
+        bestScore = 0;
         for (i = 0; i < gNumPlayers[0]; i++) {
-            if (best < totals[i]) {
-                best = totals[i];
+            if (bestScore < playerTotals[i]) {
+                bestScore = playerTotals[i];
             }
-            writeDecimalInt(numDesc.a, totals[i], 1);
-            numDesc.c = x0 + (f32) (i * 35);
-            numDesc.d = 0xBC;
-            spawnSpriteList(&numDesc, i + 0xFE51);
+            writeDecimalInt(numberSpriteDesc.a, playerTotals[i], 1);
+            numberSpriteDesc.c = columnStartX + (f32) (i * 35);
+            numberSpriteDesc.d = 0xBC;
+            spawnSpriteList(&numberSpriteDesc, i + 0xFE51);
             applyToObjectsById(i + 0xFE51, setSpriteTintBlue);
         }
         for (i = 0; i < gNumPlayers[0]; i++) {
-            if (totals[i] == best) {
+            if (playerTotals[i] == bestScore) {
                 applyToObjectsById(i + 0xFE51, setSpriteTintDefault);
             }
         }

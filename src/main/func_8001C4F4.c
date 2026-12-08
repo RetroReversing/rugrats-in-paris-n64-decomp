@@ -29,7 +29,7 @@ extern s32 gIrisHeight;
 extern u8 gFadeAlpha;
 extern s32 gTransitionSpeed;
 extern M2C_UNK emitIrisScissor;
-extern M2C_UNK func_8001CBC0;
+extern M2C_UNK emitIrisWipeDisplayList;
 
 /* Closes the screen: fades to black, then shrinks the iris window to nothing, then ends both tasks. */ void func_8001C4F4(void) {
     s32 irisTask;
@@ -37,7 +37,7 @@ extern M2C_UNK func_8001CBC0;
     s32 nextHeight;
     s32 fadeValue;
 
-    fadeTask = queueCallbackEvent(0x60001, &func_8001CBC0, 0);
+    fadeTask = queueCallbackEvent(0x60001, &emitIrisWipeDisplayList, 0);
     gIrisWidth = 0x140;
     gFadeAlpha = 0;
     gIrisX = 0;

@@ -26,12 +26,12 @@ extern s16 gMenuFlags;
 extern s32 gSpriteHeap;
 extern s32 gSpriteList;
 extern M2C_UNK runSpriteFrameLoop;
-extern M2C_UNK func_800315F8;
+extern M2C_UNK drawSpriteTask;
 
 /* Resets the sprite list and menu flags, starts the sprite update and effect tasks, and creates the sprite heap region sized for spriteCount entries. */ void func_80031460(s32 spriteCount) {
     gMenuFlags = 0;
     gSpriteList = 0;
-    queueCallbackEvent(0x60000, &func_800315F8, 0);
+    queueCallbackEvent(0x60000, &drawSpriteTask, 0);
     createEffectTask(&runSpriteFrameLoop, 0, 0, 1, 0x800, 0, 3);
     gSpriteHeap = pushHeapRegion(&gSpriteHeapBuffer, 0x19000, 0, "SPRITE", (spriteCount & 0xFFFF) * 2, 1);
 }

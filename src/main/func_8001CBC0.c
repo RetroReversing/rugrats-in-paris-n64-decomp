@@ -33,15 +33,15 @@ extern s32 gIrisHeight;
 extern u8 gFadeAlpha;
 extern Gfx *gDlWritePtr;
 
-s32 func_8001CBC0(void) {
-    s32 node;
+/* Emits the RDP display list for the iris wipe: sets render state, then draws the four texture quads that surround the iris opening. */ s32 func_8001CBC0(void) {
+    s32 nodeOffset;
     s32 w;
     s32 h;
     s32 dsdx;
     s32 dtdy;
     s32 x;
     s32 y;
-    TexEntry *entry;
+    TexEntry *texEntry;
 
     gDPPipeSync(gDlWritePtr++);
     gRaw(gDlWritePtr++, 0xE3000A01, 0);
@@ -51,9 +51,9 @@ s32 func_8001CBC0(void) {
     gRaw(gDlWritePtr++, 0xE3000C00, 0);
     gRaw(gDlWritePtr++, 0xE3001201, 0x2000);
     gRaw(gDlWritePtr++, 0xFA00FFFF, 0xFFFFFF00 | gFadeAlpha);
-    popSecondaryNodeById(0x1E, &node);
-    node += 0x4C0;
-    gSPDisplayList(gDlWritePtr++, (*(NodeDl **) node)->dl - 0x80000000);
+    popSecondaryNodeById(0x1E, &nodeOffset);
+    nodeOffset += 0x4C0;
+    gSPDisplayList(gDlWritePtr++, (*(NodeDl **) nodeOffset)->dl - 0x80000000);
     w = gIrisWidth / 2;
     h = gIrisHeight / 2;
     if (w == 0 || h == 0) {
@@ -64,31 +64,31 @@ s32 func_8001CBC0(void) {
     dtdy = 0xC000 / h;
     h *= 4;
 
-    entry = (TexEntry *) getPendingFreeEntry(0x1E000130);
-    gSPDisplayList(gDlWritePtr++, entry->dl - 0x80000000);
+    texEntry = (TexEntry *) getPendingFreeEntry(0x1E000130);
+    gSPDisplayList(gDlWritePtr++, texEntry->dl - 0x80000000);
     x = gIrisX * 4;
     y = gIrisY * 4;
     gDPPipeSync(gDlWritePtr++);
     gSPScisTextureRectangle(gDlWritePtr++, x, y, x + w, y + h, 0, 0, 0, dsdx, dtdy);
     gDPPipeSync(gDlWritePtr++);
 
-    entry = (TexEntry *) getPendingFreeEntry(0x1E000131);
-    gSPDisplayList(gDlWritePtr++, entry->dl - 0x80000000);
+    texEntry = (TexEntry *) getPendingFreeEntry(0x1E000131);
+    gSPDisplayList(gDlWritePtr++, texEntry->dl - 0x80000000);
     x += w;
     gDPPipeSync(gDlWritePtr++);
     gSPScisTextureRectangle(gDlWritePtr++, x, y, x + w, y + h, 0, 0, 0, dsdx, dtdy);
     gDPPipeSync(gDlWritePtr++);
 
-    entry = (TexEntry *) getPendingFreeEntry(0x1E000132);
-    gSPDisplayList(gDlWritePtr++, entry->dl - 0x80000000);
+    texEntry = (TexEntry *) getPendingFreeEntry(0x1E000132);
+    gSPDisplayList(gDlWritePtr++, texEntry->dl - 0x80000000);
     x = gIrisX * 4;
     y = gIrisY * 4 + h;
     gDPPipeSync(gDlWritePtr++);
     gSPScisTextureRectangle(gDlWritePtr++, x, y, x + w, y + h, 0, 0, 0, dsdx, dtdy);
     gDPPipeSync(gDlWritePtr++);
 
-    entry = (TexEntry *) getPendingFreeEntry(0x1E000133);
-    gSPDisplayList(gDlWritePtr++, entry->dl - 0x80000000);
+    texEntry = (TexEntry *) getPendingFreeEntry(0x1E000133);
+    gSPDisplayList(gDlWritePtr++, texEntry->dl - 0x80000000);
     x += w;
     gDPPipeSync(gDlWritePtr++);
     gSPScisTextureRectangle(gDlWritePtr++, x, y, x + w, y + h, 0, 0, 0, dsdx, dtdy);

@@ -27,43 +27,45 @@ extern char D_801171B1[];
 extern char gFreeListHead[];
 extern char D_80066C20[];
 
-s32 func_80054490(char *dst, const char *fmt, char *ap)
+/* printf-style formatter: copies literal text into buffer and expands each %-conversion
+ * (flags, width, precision, integers, floats, strings) using the varargs in args. Returns the count written. */
+s32 func_80054490(char *buffer, const char *format, char *args)
 {
-    char c;
+    char ch;
     s32 flags;
     s32 width;
     s32 prec;
-    s32 fprec;
+    s32 floatPrec;
     s32 isSigned;
     s32 base;
     s32 isFloat;
     s32 prefix;
-    s32 len;
-    char *s;
+    s32 strLen;
+    char *str;
     f64 value;
-    s32 n;
+    s32 count;
 
-    n = 0;
+    count = 0;
     for (;;) {
-        if ((c = *fmt++) != '%') {
-            if (c == 0) {
+        if ((ch = *format++) != '%') {
+            if (ch == 0) {
                 gKeepFractionZeros = 0;
-                return n;
+                return count;
             }
-            if (gCharTypeTable[(u8)c] & 0x80) {
-                PUTC(c);
-                n++;
-                c = *fmt++;
+            if (gCharTypeTable[(u8)ch] & 0x80) {
+                PUTC(ch);
+                count++;
+                ch = *format++;
             }
-            PUTC(c);
-            n++;
+            PUTC(ch);
+            count++;
             continue;
         }
         flags = 0;
         gKeepFractionZeros = 0;
     flagloop:
-        c = *fmt++;
-        switch (c) {
+        ch = *format++;
+        switch (ch) {
         case '-': flags |= 1; goto flagloop;
         case '+': flags |= 2; goto flagloop;
         case '0': flags |= 4; goto flagloop;
@@ -71,39 +73,39 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
         case '#': gKeepFractionZeros = 1; goto flagloop;
         }
         width = 0;
-        if (c == '*') {
-            width = VA_ARG(ap, s32);
+        if (ch == '*') {
+            width = VA_ARG(args, s32);
             if (width < 0) {
                 flags |= 1;
                 width = -width;
             }
-            c = *fmt++;
+            ch = *format++;
         } else {
-            while (gCharTypeTable[(u8)c] & 8) {
-                width = width * 10 + (c - '0');
-                c = *fmt++;
+            while (gCharTypeTable[(u8)ch] & 8) {
+                width = width * 10 + (ch - '0');
+                ch = *format++;
             }
         }
         prec = 0;
-        fprec = 6;
-        if (c == '.') {
-            if ((c = *fmt++) == '*') {
-                prec = VA_ARG(ap, s32);
-                c = *fmt++;
+        floatPrec = 6;
+        if (ch == '.') {
+            if ((ch = *format++) == '*') {
+                prec = VA_ARG(args, s32);
+                ch = *format++;
             } else {
-                while (gCharTypeTable[(u8)c] & 8) {
-                    prec = prec * 10 + (c - '0');
-                    c = *fmt++;
+                while (gCharTypeTable[(u8)ch] & 8) {
+                    prec = prec * 10 + (ch - '0');
+                    ch = *format++;
                 }
             }
-            fprec = prec;
+            floatPrec = prec;
         }
         isFloat = 0;
         isSigned = 0;
         gDigitChars = D_80061C30;
         base = 10;
     again:
-        switch (c) {
+        switch (ch) {
         case 'd':
         case 'i':
             isSigned = 1;
@@ -119,18 +121,18 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
             flags &= ~0xA;
             goto integer;
         case 'c':
-            s = D_801171B0;
-            *s = VA_ARG(ap, s32);
-            len = 1;
+            str = D_801171B0;
+            *str = VA_ARG(args, s32);
+            strLen = 1;
             goto out;
         case 's':
-            s = VA_ARG(ap, char *);
-            if (s == 0) {
-                s = D_80066C20;
+            str = VA_ARG(args, char *);
+            if (str == 0) {
+                str = D_80066C20;
             }
-            len = strlen(s);
-            if (prec != 0 && prec < len) {
-                len = prec;
+            strLen = strlen(str);
+            if (prec != 0 && prec < strLen) {
+                strLen = prec;
             }
             goto out;
         case 'f': {
@@ -140,41 +142,41 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
             char *p;
             s32 i;
 
-            value = VA_ARG(ap, f64);
-            digits = formatNumberToBuffer(value, fprec, &decpt, &sign);
+            value = VA_ARG(args, f64);
+            digits = formatNumberToBuffer(value, floatPrec, &decpt, &sign);
             if (sign) {
                 flags |= 0x100;
             }
-            s = D_801171B1;
-            p = s;
+            str = D_801171B1;
+            p = str;
             if (decpt == 0x7FFFFFFF) {
-                strcpy(s, digits);
+                strcpy(str, digits);
             } else if (decpt <= 0) {
                 *p++ = '0';
                 *p++ = '.';
                 for (i = 0; decpt != 0; ) {
                     *p++ = '0';
                     decpt++;
-                    if (++i == fprec) {
+                    if (++i == floatPrec) {
                         break;
                     }
                 }
-                for (; i != fprec; i++) {
+                for (; i != floatPrec; i++) {
                     *p++ = *digits++;
                 }
                 *p = 0;
-            } else if (fprec + decpt < 40) {
+            } else if (floatPrec + decpt < 40) {
                 memcpy(p, digits, decpt);
                 digits += decpt;
                 p += decpt;
-                if (fprec != 0) {
+                if (floatPrec != 0) {
                     *p++ = '.';
-                    memcpy(p, digits, fprec);
+                    memcpy(p, digits, floatPrec);
                 } else if (gKeepFractionZeros) {
                     *p++ = '.';
                 }
-                p[fprec] = 0;
-            } else if (fprec + decpt < 255) {
+                p[floatPrec] = 0;
+            } else if (floatPrec + decpt < 255) {
                 memcpy(p, digits, 40);
                 if (decpt <= 40) {
                     p += decpt;
@@ -185,9 +187,9 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
                         *p++ = '0';
                     } while (--i != 0);
                 }
-                if (fprec != 0) {
+                if (floatPrec != 0) {
                     *p++ = '.';
-                    i = fprec;
+                    i = floatPrec;
                     do {
                         *p++ = '0';
                     } while (--i != 0);
@@ -196,32 +198,32 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
                 }
                 *p = 0;
             } else {
-                fprec = 20;
-                c = 'e';
+                floatPrec = 20;
+                ch = 'e';
                 goto efmt;
             }
             goto numeric;
         }
         case 'e':
         case 'E':
-            value = VA_ARG(ap, f64);
+            value = VA_ARG(args, f64);
         efmt: {
             s32 decpt;
             s32 sign;
             char *digits;
             char *p;
 
-            digits = convertNumberToDigits(value, fprec, &decpt, &sign);
-            s = D_801171B1;
-            p = s;
+            digits = convertNumberToDigits(value, floatPrec, &decpt, &sign);
+            str = D_801171B1;
+            p = str;
             if (sign) {
                 flags |= 0x100;
             }
             if (decpt == 0x7FFFFFFF) {
                 strcpy(p, digits);
             } else {
-                gExponentLetter = c;
-                formatExponentDigits(digits, fprec, decpt - 1, p);
+                gExponentLetter = ch;
+                formatExponentDigits(digits, floatPrec, decpt - 1, p);
                 gExponentLetter = 'e';
             }
             goto numeric;
@@ -230,22 +232,22 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
         case 'G': {
             f64 g;
 
-            g = VA_ARG(ap, f64);
+            g = VA_ARG(args, f64);
             if (g < 0.0) {
                 g = -g;
                 flags |= 0x100;
             }
-            gExponentLetter = c - 2;
-            s = formatFloatGeneral(g, fprec, D_801171B1);
+            gExponentLetter = ch - 2;
+            str = formatFloatGeneral(g, floatPrec, D_801171B1);
             gExponentLetter = 'e';
         }
         numeric:
-            len = strlen(s);
+            strLen = strlen(str);
             prec = 0;
             isFloat = 1;
             goto common;
         case 'n':
-            *VA_ARG(ap, s32 *) = n;
+            *VA_ARG(args, s32 *) = count;
             continue;
         case 'p':
             flags = 0;
@@ -255,22 +257,22 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
             goto integer;
         case 'h':
             flags |= 0x40;
-            c = *fmt++;
+            ch = *format++;
             goto again;
         case 'l':
-            if ((c = *fmt++) != 'l') {
+            if ((ch = *format++) != 'l') {
                 goto again;
             }
             flags |= 0x20;
-            c = *fmt++;
+            ch = *format++;
             goto again;
         case 'L':
             flags |= 0x80;
-            c = *fmt++;
+            ch = *format++;
             goto again;
         default:
-            PUTC(c);
-            n++;
+            PUTC(ch);
+            count++;
             continue;
         case 'u':
     integer:
@@ -280,18 +282,18 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
         if (flags & 0x20) {
             s64 v;
 
-            v = VA_ARG(ap, s64);
+            v = VA_ARG(args, s64);
             if (isSigned) {
                 if (v < 0) {
                     v = -v;
                     flags |= 0x100;
                 }
             }
-            s = unsignedToDigitString(v, base);
+            str = unsignedToDigitString(v, base);
         } else {
             s32 v;
 
-            v = VA_ARG(ap, s32);
+            v = VA_ARG(args, s32);
             if (flags & 0x40) {
                 if (isSigned) {
                     v = (s16)v;
@@ -305,12 +307,12 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
                     flags |= 0x100;
                 }
             }
-            s = formatUnsignedBackward(v, base);
+            str = formatUnsignedBackward(v, base);
         }
-        len = gFreeListHead - s;
+        strLen = gFreeListHead - str;
     common:
         prefix = 0;
-        if (gKeepFractionZeros && base != 10 && !isSigned && *s != '0') {
+        if (gKeepFractionZeros && base != 10 && !isSigned && *str != '0') {
             if (base == 16) {
                 prefix = 2;
             } else {
@@ -325,7 +327,7 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
                 prec--;
                 if (isFloat) {
                     width--;
-                    n++;
+                    count++;
                     if (flags & 0x100) {
                         PUTC('-');
                     } else {
@@ -335,55 +337,54 @@ s32 func_80054490(char *dst, const char *fmt, char *ap)
                 }
             }
             prec -= prefix;
-            while (len < prec) {
+            while (strLen < prec) {
                 if (isFloat) {
                     PUTC('0');
                     width--;
-                    n++;
+                    count++;
                     prec--;
                 } else {
-                    *--s = '0';
-                    len++;
+                    *--str = '0';
+                    strLen++;
                 }
             }
         }
         if (prefix != 0) {
             if (prefix == 2) {
-                *--s = gDigitChars[16];
+                *--str = gDigitChars[16];
             }
-            *--s = '0';
-            len += prefix;
+            *--str = '0';
+            strLen += prefix;
         }
         if (flags & 0x10A) {
-            len++;
-            s--;
+            strLen++;
+            str--;
             if (flags & 0x100) {
-                *s = '-';
+                *str = '-';
             } else if (flags & 2) {
-                *s = '+';
+                *str = '+';
             } else {
-                *s = ' ';
+                *str = ' ';
             }
         }
     out:
         if (!(flags & 1)) {
-            while (len < width) {
+            while (strLen < width) {
                 PUTC(' ');
                 width--;
-                n++;
+                count++;
             }
         }
-        width -= len;
-        n += len;
-        while (--len != -1) {
-            PUTC(*s++);
+        width -= strLen;
+        count += strLen;
+        while (--strLen != -1) {
+            PUTC(*str++);
         }
         while (width > 0) {
             PUTC(' ');
             width--;
-            n++;
+            count++;
         }
         }
     }
 }
-

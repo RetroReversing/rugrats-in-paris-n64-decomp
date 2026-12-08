@@ -25,7 +25,7 @@ void setSfxMasterVolume(s16); /* matched callee */
 void setSceneParams(s8, s8, s8); /* matched callee */
 void setBackdropDepth(f32); /* matched callee */
 void enableBackdrop(void); /* matched callee */
-M2C_UNK func_8000B7C8();                            /* extern */
+M2C_UNK clearSceneResources();                            /* extern */
 M2C_UNK runSceneTransition(M2C_UNK);                     /* extern */
 M2C_UNK enterScene(M2C_UNK);                     /* extern */
 M2C_UNK createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
@@ -51,7 +51,7 @@ extern M2C_UNK runMenuLoop;
         runSceneTransition(0);
     }
     setBackdropDepth(256.0f);
-    func_8000B7C8();
+    clearSceneResources();
     gTimeStepFrames = 1;
     gSpriteSequenceFlags.value = (gSpriteSequenceFlags.value | 2) & ~0x140;
     enterScene(-1);

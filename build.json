@@ -19249,8 +19249,9 @@
     "-mgp32",
     "-mfp32",
     "-O2",
-    "-g",
-    "-fno-strength-reduce"
+    "-ffast-math",
+    "-fno-strength-reduce",
+    "-g"
    ],
    "timeout": 20,
    "vram": 2147530696,
@@ -19397,6 +19398,34 @@
    "timeout": 20,
    "vram": 2147699104,
    "function": "func_800349A0"
+  },
+  "11060:2147491636": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147491636,
+   "function": "func_80001F34"
+  },
+  "208740:2147689316": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147689316,
+   "function": "func_80032364"
   }
  },
  "gp": 0,
@@ -20177,7 +20206,11 @@
    "seg": "main",
    "vram": 2147491636,
    "rom": 11060,
-   "asm": "asm/nonmatchings/main/func_80001F34.s"
+   "asm": "asm/nonmatchings/main/func_80001F34.s",
+   "c": "src/main/func_80001F34.c",
+   "own": {
+    ".rodata": 2147891744
+   }
   },
   {
    "name": "func_80002C5C",
@@ -28594,7 +28627,9 @@
    "seg": "main",
    "vram": 2147689316,
    "rom": 208740,
-   "asm": "asm/nonmatchings/main/func_80032364.s"
+   "asm": "asm/nonmatchings/main/func_80032364.s",
+   "c": "src/main/func_80032364.c",
+   "own": {}
   },
   {
    "name": "func_80032F00",
@@ -40101,7 +40136,46 @@
   "updateLinkedGroundStage": 2148683072,
   "quadHitsEntity": 2148685020,
   "gLinkedGroundStage": 2148686568,
-  "gChoiceCharIndices": 2148694596
+  "gChoiceCharIndices": 2148694596,
+  "setupLevelScene": 2147491636,
+  "spawnEffectParticles": 2147504048,
+  "runCollectBurstEffect": 2147517128,
+  "clearSceneResources": 2147530696,
+  "updateScoreTableMenu": 2147567396,
+  "emitIrisWipeDisplayList": 2147601344,
+  "decodeTextureBlocks": 2147651332,
+  "emitTextureLoadCommands": 2147682804,
+  "drawSpriteTask": 2147685880,
+  "gEffectAnimSeq": 2147853108,
+  "gCreditsScript": 2148264980,
+  "gCreditsHoldFrames": 2148645056,
+  "gCreditsSpriteIndex": 2148645080,
+  "getLevelTallyTarget": 2148663500,
+  "getTotalTallyTarget": 2148663596,
+  "isTallyRowShown": 2148663676,
+  "runResultsTally": 2148663756,
+  "runPickupScript": 2148666384,
+  "updateDebris": 2148669452,
+  "advanceRacerRow": 2148669752,
+  "checkRacerLapCrossed": 2148670376,
+  "runSparkEffectTask": 2148670848,
+  "runRacerTask": 2148670908,
+  "runProjectileTask": 2148671152,
+  "updateRacerTrackPhysics": 2148674068,
+  "spawnResultsScreen": 2148674472,
+  "gProjectileGateOpen": 2148675820,
+  "gProjectileTarget": 2148675848,
+  "gProjectileInFlight": 2148675866,
+  "gProjectileSlots": 2148675872,
+  "updateLinkedActorContacts": 2148678048,
+  "faceOffActors": 2148679788,
+  "updatePatrolActorMotion": 2148683148,
+  "runDebrisSpawnTask": 2148683280,
+  "runCreditsScript": 2148684224,
+  "runPuffGroupTask": 2148685432,
+  "runThrownPuffTask": 2148688464,
+  "gCreditsFinished": 2148695542,
+  "gCreditsFadeFrames": 2148695548
  },
  "tools": {
   "gcc-2.7.2-kmc": {

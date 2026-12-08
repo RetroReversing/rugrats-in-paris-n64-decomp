@@ -5,7 +5,7 @@ s32 randomIndex(s32);
 s32 randomSymmetric(s32);
 u8 rollPercent(s32);
 s32 randomRange(s32, s32);
-extern s32 D_8005A334;
+extern s32 gEffectAnimSeq;
 
 /* Spawns a burst of count particles at origin; kind picks the effect type (0 dust, 1 sparkle, otherwise debris) and sets each particle's velocity and lifetime. */ void func_80006918(u16 count, void *origin, u16 kind) {
     u16 index;
@@ -32,7 +32,7 @@ extern s32 D_8005A334;
             *(f32 *)((s8 *)particle + 0x104) = -1.024f;
             *(f32 *)((s8 *)particle + 0xEC) = (f32)((f64)randomSymmetric(0x14) * 0.017453291681077746);
             *(f32 *)((s8 *)particle + 0xF8) = (f32)randomRange(0x400, 0x700) / 100.0f;
-            *(s32 **)((s8 *)particle + 0xA0) = &D_8005A334;
+            *(s32 **)((s8 *)particle + 0xA0) = &gEffectAnimSeq;
         }
         *(f32 *)((s8 *)particle + 0xA4) = *(f32 *)((s8 *)origin + 0);
         *(f32 *)((s8 *)particle + 0xA8) = *(f32 *)((s8 *)origin + 4) + 89.6f;
