@@ -9,7 +9,7 @@ f32 vec3DistanceBetween(void *, void *);
 s32 func_80123014_raw_slot_05(void *);
 extern void *gLinkedActors[];
 extern f32 gTimeStep;
-void func_80125678(void);
+void runPuffGroupTask(void);
 
 /* Picks the best target for an actor from nearby tasks, debris items and linked actors, scoring each by distance, then stores it in the actor's target state. */ void updateActorTarget(void *actor, void *targetState) {
     Vec3 targetPos;
@@ -41,7 +41,7 @@ void func_80125678(void);
     }
     for (taskNode = findTaskByMaskedId(0x40000, -0x10000, NULL); taskNode != NULL;
          taskNode = findTaskByMaskedId(0x40000, -0x10000, taskNode)) {
-        if (*M2C_FIELD(taskNode[1], s32 **, 4) != (s32 *) func_80125678) {
+        if (*M2C_FIELD(taskNode[1], s32 **, 4) != (s32 *) runPuffGroupTask) {
             list = M2C_FIELD(taskNode[1], s32 **, 0x24);
             for (i = 0; i < *list; i++) {
                 candidate = ((void **)((u8 *)list + 0x14))[i];

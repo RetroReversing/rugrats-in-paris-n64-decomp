@@ -10067,6 +10067,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f77a4da1f729fca27d39af2d5319901c0233aa36c4cf9f535409800325f20ed3"
  },
  {
+  "function": "runThrownPuffTask",
+  "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595009.088927,
+  "score_before": 15428,
+  "score_after": 15428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
+ },
+ {
   "function": "buildRenderDisplayList",
   "text": "Only a stub was compiled this session; saved best 7845 (m2c draft) unchanged. 490-insn target with repeated display-list emit blocks. Next step: restore saved_best and rewrite using a Gfx* cursor (u32 w0,w1; *gp++ pattern) held in a local, passing &gp to drawModelPass.",
   "by": "claude-sonnet-10",
@@ -10076,7 +10085,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:99aa39ce6e8d2229a53110d97445f3e599ad48bebf7a75bf820ef11405736ed0"
  },
  {
-  "function": "func_80125678",
+  "function": "runPuffGroupTask",
   "text": "Can't get closer this session: 510-insn target, only a stub compiled; saved best 19623 unchanged. Next step: restore saved_best, type the object struct (0x68 pos, 0xA0 vel, 0x1A8 aabb, 0x1E8 flag) and split init/update loops using the gLinkedPair 4-entry scan.",
   "by": "claude-sonnet-10",
   "created_at": 1796595040.961089,
@@ -10582,14 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "runThrownPuffTask",
-  "text": "Can't get closer in this session: 447-insn target, saved C is a raw m2c draft (best 14760) needing a full struct-based rewrite, beyond remaining session capacity. Restore with get_candidate(base=\"saved_best\"). Next step: define a struct for the projectile object (0x68 pos, 0xA0 vel, 0x1A8 box, 0x1E8 state, 0x64 owner task), replace the m2c goto/block_26 float-abs chain with if/else, and make the gLinkedPair loop a for(i=1;i<4;i++).",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595009.088927,
-  "score_before": 15428,
-  "score_after": 15428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:bddfd0fe9f3c00066dcd80abe880b96006150c371f8f31a169845acbcc76993b"
  }
 ]

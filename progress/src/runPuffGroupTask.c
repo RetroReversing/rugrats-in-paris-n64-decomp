@@ -77,36 +77,36 @@ s32 freeEffectObject(Effect *);
 #define D_8005A310 ((s32 *)0x8005A310)
 extern Puff *D_8009E928[];
 
-void func_80125678(void) {
+/* Spawns a group of puffs at the group origin, bounces each one, and ends the task once all puffs have landed or been popped. */ void runPuffGroupTask(void) {
     Vec3 corners[8];
     Vec3 hitPoint;
     Vec3 delta;
     Vec3 tracks[10][4];
-    Vec3 back;
+    Vec3 reflectDir;
     Vec3 normal;
     u8 light[4];
-    s32 hit;
+    s32 hitFlag;
     s32 i;
     Puff *puff;
     Effect *shadow;
     Effect *glow;
-    PuffGroup *group;
-    Puff *other;
+    PuffGroup *puffGroup;
+    Puff *otherPuff;
     s32 j;
-    f32 d;
+    f32 reflectScale;
     s32 color;
 
-    group = D_80117824->data;
-    for (i = 0; i < group->count; i++) {
+    puffGroup = D_80117824->data;
+    for (i = 0; i < puffGroup->count; i++) {
         puff = allocZeroedChunk();
         puff->model = newModelInstance(0, 0, 0, 0);
-        shadow = spawnEffectObject(0xFEED, 0x1F000003, group->origin.x, 128.0f, group->origin.z, 0);
+        shadow = spawnEffectObject(0xFEED, 0x1F000003, puffGroup->origin.x, 128.0f, puffGroup->origin.z, 0);
         shadow->scaleX = 3.0f;
         shadow->scaleY = 5.0f;
         color = D_8005A310[D_80127A24] | 0x80000000;
         shadow->color.word = color;
         *(s32 *)&shadow->alpha = color;
-        glow = spawnEffectObject(0xFEED, 0x1F000009, group->origin.x + 32.0f, 0.0f, group->origin.z + 32.0f, 0x404);
+        glow = spawnEffectObject(0xFEED, 0x1F000009, puffGroup->origin.x + 32.0f, 0.0f, puffGroup->origin.z + 32.0f, 0x404);
         glow->r = 15;
         glow->g = 15;
         glow->b = 30;
@@ -114,15 +114,15 @@ void func_80125678(void) {
         glow->scaleX = 2.0f;
         glow->scaleY = 2.0f;
         glow->angle = 0.7853981f;
-        group->puffs[i] = puff;
-        group->shadows[i] = shadow;
-        group->glows[i] = glow;
+        puffGroup->puffs[i] = puff;
+        puffGroup->shadows[i] = shadow;
+        puffGroup->glows[i] = glow;
         puff->trackCount = 4;
         puff->tracks = tracks[i];
         puff->trackIndex = 0;
-        puff->pos.x = group->origin.x;
+        puff->pos.x = puffGroup->origin.x;
         puff->pos.y = 128.0f;
-        puff->pos.z = group->origin.z;
+        puff->pos.z = puffGroup->origin.z;
         puff->bounds[0].x = -25.6f;
         puff->bounds[0].z = -25.6f;
         puff->bounds[0].y = 0.0f;
@@ -140,13 +140,13 @@ void func_80125678(void) {
         glow->pos.z = puff->pos.z + 32.0f + puff->pos.y / 3.0f;
         initTrackTiming(puff, 25600.0f, 6.283185f, 60, 0, 0);
     }
-    group->live = group->count;
+    puffGroup->live = puffGroup->count;
     for (;;) {
         waitFrames(1);
-        for (i = 0; i < group->count; i++) {
-            puff = group->puffs[i];
-            shadow = group->shadows[i];
-            glow = group->glows[i];
+        for (i = 0; i < puffGroup->count; i++) {
+            puff = puffGroup->puffs[i];
+            shadow = puffGroup->shadows[i];
+            glow = puffGroup->glows[i];
             if (puff == NULL || shadow == NULL) {
                 continue;
             }
@@ -155,9 +155,9 @@ void func_80125678(void) {
                 heapFree(puff);
                 freeEffectObject(shadow);
                 freeEffectObject(glow);
-                group->puffs[i] = NULL;
-                group->shadows[i] = NULL;
-                group->live--;
+                puffGroup->puffs[i] = NULL;
+                puffGroup->shadows[i] = NULL;
+                puffGroup->live--;
                 continue;
             }
             spawnObjSlotAlt3(puff, -2508.8f, 0);
@@ -175,29 +175,29 @@ void func_80125678(void) {
             transformBoxAabb(puff->bounds, puff->model + 0x14, puff->aabb, corners);
             transformAabbCorners(puff, 0);
             collectOverlapSlots(puff, 0);
-            hit = 0;
-            segmentHitsEntity(puff, &hit, &hitPoint, &normal, &delta);
-            if (hit != 0) {
+            hitFlag = 0;
+            segmentHitsEntity(puff, &hitFlag, &hitPoint, &normal, &delta);
+            if (hitFlag != 0) {
                 puff->pos.x += delta.x;
                 puff->pos.z += delta.z;
                 if (puff->vel.x * normal.x + puff->vel.y * normal.y + puff->vel.z * normal.z < 0.0f) {
-                    back.x = -puff->vel.x;
-                    back.y = -puff->vel.y;
-                    back.z = -puff->vel.z;
-                    d = 2.0f * (back.x * normal.x + back.y * normal.y + back.z * normal.z);
-                    puff->vel.x += d * normal.x;
-                    puff->vel.y += d * normal.y;
-                    puff->vel.z += d * normal.z;
+                    reflectDir.x = -puff->vel.x;
+                    reflectDir.y = -puff->vel.y;
+                    reflectDir.z = -puff->vel.z;
+                    reflectScale = 2.0f * (reflectDir.x * normal.x + reflectDir.y * normal.y + reflectDir.z * normal.z);
+                    puff->vel.x += reflectScale * normal.x;
+                    puff->vel.y += reflectScale * normal.y;
+                    puff->vel.z += reflectScale * normal.z;
                 }
             }
             computePointLighting(&puff->pos, light);
             if (puff->stage == 0) {
                 for (j = 0; j < 4 && puff != NULL; j++) {
-                    other = D_8009E928[j];
-                    if (other != NULL && aabbOverlaps(puff->aabb, other->aabb)) {
+                    otherPuff = D_8009E928[j];
+                    if (otherPuff != NULL && aabbOverlaps(puff->aabb, otherPuff->aabb)) {
                         shadow->flags |= 0x20;
                         glow->flags |= 0x20;
-                        other->stage++;
+                        otherPuff->stage++;
                         setSfxVolumeByDistance(0x31, &shadow->pos, 256.0f, 5120.0f);
                         spawnGroundPuffs(&shadow->pos, 0.0f, randomRange(10, 15), 0);
                         break;
@@ -215,7 +215,7 @@ void func_80125678(void) {
             glow->pos.z = puff->pos.z + 32.0f + puff->pos.y / 3.0f;
             glow->alpha = sampleLightLevel(&glow->pos, 0, 0x40);
         }
-        if (group->live <= 0) {
+        if (puffGroup->live <= 0) {
             endCurrentTask();
         }
     }
