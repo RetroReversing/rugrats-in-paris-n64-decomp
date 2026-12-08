@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s8 * writeDecimalInt(s8 *, s32, s32); /* matched callee */
 void spawnSpriteList(s32 *, s32); /* matched callee */
 void freeObjectsById(s32); /* matched callee */
-extern M2C_UNK gCounterDisplay;
+extern M2C_UNK updateLinkedActorContacts;
 
 /* Frees the old counter sprites (id 0x1FFD), writes count as a 3-digit decimal into the display text buffer, then respawns the sprite list. */ void refreshCounterDisplay(s32 count) {
     freeObjectsById(0x1FFD);
-    writeDecimalInt(M2C_FIELD(&gCounterDisplay, s32 *, 0x1A4) + 6, count & 0xFF, 3);
-    spawnSpriteList((M2C_UNK *)((s8 *)&gCounterDisplay + 0x1A4), 0x1FFD);
+    writeDecimalInt(M2C_FIELD(&updateLinkedActorContacts, s32 *, 0x1A4) + 6, count & 0xFF, 3);
+    spawnSpriteList((M2C_UNK *)((s8 *)&updateLinkedActorContacts + 0x1A4), 0x1FFD);
 }

@@ -4622,7 +4622,7 @@
 <g><title>releaseLinkedEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8011D480: {&#x27;matched&#x27;: 1}</title>
+<g><title>runPickupScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupMenuItemLayout: {&#x27;matched&#x27;: 1}</title>
@@ -4907,7 +4907,7 @@
 <g><title>reflectActorInBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>gCounterDisplay: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLinkedActorContacts: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnDebrisEmitter: {&#x27;matched&#x27;: 1}</title>

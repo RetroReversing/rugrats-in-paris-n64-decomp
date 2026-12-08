@@ -9847,7 +9847,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:afbe363da0f0c1bbd9c4577e0ddbfcc89614ff19a519a789e420836ced1394b4"
  },
  {
-  "function": "func_8011D480",
+  "function": "runPickupScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. m2c draft is truncated: jump table at func_80123484+0x6C (12 entries) isn't in the project, so the switch cases are undrafted (draft is ~20000 off). Needs the table bytes imported (report_data_region / read_data) and a rewrite from the assembly. Next step: read_data at 0x801233F0 to get the case targets, then write the switch by hand.",
   "by": "claude-sonnet-10",
   "created_at": 1796593048.865525,
@@ -9870,6 +9870,15 @@
   "created_at": 1796593233.8545,
   "score_before": 9721,
   "score_after": 9721
+ },
+ {
+  "function": "spawnResultsScreen",
+  "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593411.448821,
+  "score_before": 16687,
+  "score_after": 11495,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:325619333865e6d09d9e77e2e595ed8da63e1afae092440ed23f07b64b5fb3c4"
  },
  {
   "function": "func_800284C4",
@@ -10040,7 +10049,7 @@
   "score_after": 525
  },
  {
-  "function": "gCounterDisplay",
+  "function": "updateLinkedActorContacts",
   "text": "Best 12584 (revision 4460c8b7197a44e8c67d; was 18618). Clean loops over gLinkedPair[4], u8 flags[4][4], f32 vel[4][3], f32 c[3] (cx=c[0], cz=c[2]) in memory, box[0x60]. Frame now 0x168 vs target 0x160. Target saves only f20,f22: f22 = hoisted 12.8f (lui 0x414c), f20 probably 1.0f (the two reciprocals), so inv/inv2 are NOT callee-saved floats in the target: compute 1.0f/n inline at use (inv at the vel *= loop, inv2 at centroid). Also target puts the local pointer sp18 at 0x11c, &e0 at 0x10c (extra spills for 'sp11C/sp10C' pointers: keep buf/e0 pointers as locals u8 *pb=buf; u32 *pe=&e1 and pass them). Next step: replace inv/inv2 float locals by inline divisions and add pointer locals for buf and &e1.",
   "by": "claude-sonnet-10",
   "created_at": 1796594963.7410371,
@@ -10253,7 +10262,7 @@
   "score_after": 8043
  },
  {
-  "function": "func_8011D480",
+  "function": "runPickupScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The 12-entry jump table at func_80123484+0x6C is not in the project, so the switch cases can't be drafted. Next step: read_data at 0x801233F0 for the case targets, then write the switch from the assembly.",
   "by": "claude-sonnet-10",
   "created_at": 1796595731.610628,
@@ -10267,6 +10276,14 @@
   "created_at": 1796595899.683198,
   "score_before": 2125,
   "score_after": 2125
+ },
+ {
+  "function": "spawnResultsScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595904.889527,
+  "score_before": 9666,
+  "score_after": 9666
  },
  {
   "function": "runPickupTask",
@@ -10445,7 +10462,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
  },
  {
-  "function": "func_8011D480",
+  "function": "runPickupScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: lives in slot-loaded code bank raw_slot_04_03 (runs at 0x80120C3C) and its body is a 12-case jump-table switch; jump tables in slot banks cap the judge until the app restarts. Not a C problem; revisit after a restart.",
   "by": "manual-89c2b8dc73b54ed7",
   "created_at": 1796612957.509053,
@@ -10485,7 +10502,7 @@
   "score_after": null
  },
  {
-  "function": "func_8011D480",
+  "function": "runPickupScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this is a jump-table function (switch draft cut, table data missing), outside this session scope.",
   "by": "manual-7d65e1d43ed848bb",
   "created_at": 1796616291.968298,
@@ -10493,7 +10510,7 @@
   "score_after": 20946
  },
  {
-  "function": "func_8011D480",
+  "function": "runPickupScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: it dispatches through a jump table (setSteerAnimation+0x6C, 12 cases) whose data is not in the project, so the draft is cut at the switch. Out of scope for this session; needs the table bytes imported.",
   "by": "manual-66c40dfb19c84edf",
   "created_at": 1796616792.357939,
@@ -10574,22 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "spawnResultsScreen",
-  "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593411.448821,
-  "score_before": 16687,
-  "score_after": 11495,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:325619333865e6d09d9e77e2e595ed8da63e1afae092440ed23f07b64b5fb3c4"
- },
- {
-  "function": "spawnResultsScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595904.889527,
-  "score_before": 9666,
-  "score_after": 9666
  }
 ]

@@ -16,7 +16,7 @@ void func_8012406C(void *, void *);
 extern Ent *gLinkedActors[4];
 extern s32 gSpriteSequenceFlags;
 
-void gCounterDisplay(void) {
+/* Every frame, finds linked actors that touch each other and groups them: a touching group is pulled to its centre, pushed apart along the contact normals, and its members' velocities are averaged and shared. */ void updateLinkedActorContacts(void) {
     u8 buf[0x10];
     V3 vel[4];
     u8 box[0x60];
@@ -29,7 +29,7 @@ void gCounterDisplay(void) {
 #define cz c[2]
     f32 inv, inv2;
     Ent *a, *b;
-    Ctl *ctl;
+    Ctl *ctrl;
     f32 step;
     s32 i, j, k, n, again;
     s32 mode;
@@ -70,11 +70,11 @@ void gCounterDisplay(void) {
             a = gLinkedActors[i];
             if (a == 0) continue;
             n = 0;
-            ctl = a->m1EC;
+            ctrl = a->m1EC;
             for (j = i + 1; j < 4; j++) n += flags[i][j] != 0;
             if (n == 0) continue;
-            if (ctl->m14 == 2) {
-                if (a->m1E8 > 0) ctl->m14 = 0; else ctl->m14 = 3;
+            if (ctrl->m14 == 2) {
+                if (a->m1E8 > 0) ctrl->m14 = 0; else ctrl->m14 = 3;
             }
             inv = 1.0f / (f32)n;
             inv2 = 1.0f / (f32)(n + 1);
@@ -123,7 +123,7 @@ void gCounterDisplay(void) {
                     b->mvel.y = 0;
                     b->mvel.z = 0;
                     mode = 0x13;
-                    b->m1EC->mC = ctl->mC = mode;
+                    b->m1EC->mC = ctrl->mC = mode;
                     if (a != b) {
                         func_8012406C(a, b);
                         setSfxVolumeByDistance(0x30, &a->m68, 256.0f, 5120.0f);

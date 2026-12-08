@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767650.395775,
- "revision": 5136,
+ "saved_at": 1796767662.3422,
+ "revision": 5138,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "640200:2148674472": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "spawnResultsScreen",
-   "vram": 2148674472
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_08_04": "common_raw_slot_08_04.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24375,10 +24360,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8011D480": {
+  "runPickupScript": {
    "vram": 2148666384,
    "matched_by": "manual-26f68a8ef2a845c0",
-   "readable": false
+   "readable": true
   },
   "setupMenuItemLayout": {
    "vram": 2148666552,
@@ -24855,10 +24840,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "gCounterDisplay": {
+  "updateLinkedActorContacts": {
    "vram": 2148678048,
    "matched_by": "manual-ec58015de78f4c70",
-   "readable": false
+   "readable": true
   },
   "spawnDebrisEmitter": {
    "vram": 2148678056,
@@ -34957,7 +34942,7 @@
    "status": "open"
   },
   {
-   "name": "func_8011D480",
+   "name": "runPickupScript",
    "vram": 2148666384,
    "size": 804,
    "status": "open"
@@ -35541,7 +35526,7 @@
    "status": "open"
   },
   {
-   "name": "gCounterDisplay",
+   "name": "updateLinkedActorContacts",
    "vram": 2148678048,
    "size": 1740,
    "status": "open"
@@ -48502,6 +48487,12 @@
    "kind": "func"
   },
   {
+   "name": "runPickupScript",
+   "address": 2148666384,
+   "size": 804,
+   "kind": "func"
+  },
+  {
    "name": "func_80120CB8_raw_slot_10",
    "address": 2148666552,
    "size": 676,
@@ -49648,7 +49639,7 @@
    "kind": "func"
   },
   {
-   "name": "gCounterDisplay",
+   "name": "updateLinkedActorContacts",
    "address": 2148678048,
    "size": 1740,
    "kind": "func"
@@ -53007,7 +52998,7 @@
   },
   {
    "address": 2148133160,
-   "type": "s32[]",
+   "type": "Ent *[4]",
    "source": "match"
   },
   {

@@ -11,7 +11,7 @@ extern f32 gEffectOriginX, gEffectOriginY, gEffectTargetY;
 extern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;
 extern u8 gSpriteValueSource;
 extern u8 D_8011F810;
-extern u8 func_8011D480[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];
+extern u8 runPickupScript[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];
 extern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], runDebrisSpawnTask[];
 extern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];
 extern u8 runPressStartBlink[];
@@ -83,7 +83,7 @@ void func_80001F34(void) {
     case 7:
         setBackdropDepth(256.0f);
         setNegatedDepth(10240.0f);
-        task = func_8011D480;
+        task = runPickupScript;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         D_800BCB60 = 0x23;
         break;
