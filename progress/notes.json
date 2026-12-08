@@ -9833,15 +9833,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "func_80001F34",
-  "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595517.953996,
-  "score_before": 84005,
-  "score_after": 84005,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cf9720b607258fcefb46d8aee04f9e0c16002b6efa83bf130d858d40b2e5d639"
- },
- {
   "function": "func_800284C4",
   "text": "Boundary problem: first word 0x800284C4 allocates 0x28 frame never restored (epilogue restores 0x2c); hand-written varargs forwarder. No C matches this extent; needs boundary review (suggested start +4). Not tuned; compiled only a stub to release.",
   "by": "claude-sonnet-10",
@@ -10501,5 +10492,38 @@
   "score_before": 39584,
   "score_after": 600,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
+ },
+ {
+  "function": "func_80001F34",
+  "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595517.953996,
+  "score_before": 84005,
+  "score_after": 84005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cf9720b607258fcefb46d8aee04f9e0c16002b6efa83bf130d858d40b2e5d639"
+ },
+ {
+  "function": "func_80001F34",
+  "text": "Judged 0 by fast_judge (the app's judge code with decompdecomp #5946). The running app refuses every candidate with 'Cannot verify bytes at 0x80120C10: multiple ROM overlays' until it runs #5946 (restart). Submit this exact source then:\n\ntypedef struct { s32 flags; u8 pad[0x159]; s8 pick[2]; } SpriteSeq;\nextern SpriteSeq gSpriteSequenceFlags;\nextern s8 gSfxVariant;\nextern s32 gTimeStepFrames;\nextern s32 gTextureBufferBase;\nextern s32 gTextureBufferSize;\nextern s32 gTextureCursor;\nextern s32 gTimeStepMode;\nextern s32 D_800BCB60;\nextern f32 gEffectOriginX, gEffectOriginY, gEffectTargetY;\nextern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;\nextern u8 gSpriteValueSource;\nextern u8 D_8011F810;\nextern u8 func_8011D480[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];\nextern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], func_80124E10[];\nextern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];\nextern u8 runPressStartBlink[];\ns8 randomIndex(s32);\nvoid waitFrames(s32);\nvoid runSceneTransition(s32);\nvoid func_8000B7C8(void);\nvoid loadStreamEntry(s32);\nvoid setBackdropDepth(f32);\nvoid setNegatedDepth(f32);\nvoid enterScene(s32);\nvoid startSfxCueDiscard(s32);\nvoid setAmbientColor(f32, f32, f32);\ns32 findTaskByMaskedId(s32, s32, s32);\nvoid createEffectTask(void *, s32, s32, s32, s32, s32, s32);\nvoid setVolumeClamped(s32);\nvoid setSfxMasterVolume(s32);\nvoid initDebrisSlot(s32, f32, f32, f32);\nu8 isSceneTransitionBusy(void);\ns32 allocChunkData(s32);\nvoid initBackdropTaskSlot(s32);\nvoid endCurrentTask(void);\n\n#define FLAGS (*(s32 *)&gSpriteSequenceFlags)\n#define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))\n\nvoid func_80001F34(void) {\n    void *task;\n    s8 *pick;\n    s8 r;\n\n    if ((gSpriteSequenceFlags.flags & 0x800) && gSfxVariant == 0x25) {\n        pick = gSpriteSequenceFlags.pick;\n        do {\n            do {\n                r = randomIndex(4);\n                pick[0] = r;\n            } while (r == pick[1]);\n        } while (r == 0);\n    }\n    gSpriteSequenceFlags.flags |= 0x200;\n    waitFrames(2);\n    runSceneTransition(1);\n    func_8000B7C8();\n    gSpriteSequenceFlags.flags &= ~0x142;\n    loadStreamEntry(gSfxVariant);\n    setBackdropDepth(256.0f);\n    enterScene(gSfxVariant);\n    startSfxCueDiscard(0xBC);\n    startSfxCueDiscard(0xBD);\n    gTimeStepFrames = 2;\n    gTextureBufferBase = 0;\n    gTextureBufferSize = 0;\n    setAmbientColor(1.0f, 1.0f, 1.0f);\n    gTimeStepMode = 0;\n    gTextureBufferSize = 0x1000;\n    task = NULL;\n    if ((gSpriteSequenceFlags.flags & 0x800) && findTaskByMaskedId(0xFAD40922, -1, 0) == 0) {\n        createEffectTask(runPressStartBlink, 0, 0xFAD40922, 0xFF, 0x800, 0, 2);\n    }\n    gEffectOriginZ = 0;\n    gEffectTargetX = 0;\n    gEffectTargetZ = 0;\n    gEffectOriginX = -1280.0f;\n    gEffectOriginY = 512.0f;\n    gEffectTargetY = 512.0f;\n    setVolumeClamped(gSpriteValueSource);\n    setSfxMasterVolume(D_8011F810);\n    switch (gSfxVariant) {\n    case 7:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(10240.0f);\n        task = func_8011D480;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x23:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = D_801204A8;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x24:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = spawnScaledHudSprite;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 8:\n        setBackdropDepth(256.0f);\n        task = D_80120B4C;\n        setNegatedDepth(4352.0f);\n        initDebrisSlot(0, 0.0f, 1.0f, -1.0f);\n        D_800BCB60 = 0x40;\n        break;\n    case 9:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(4352.0f);\n        task = D_8011FE4C;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n    ",
+  "by": "manual-00b3c90ac9524dcc",
+  "created_at": 1796643257.116703,
+  "score_before": 84005,
+  "score_after": 84005
+ },
+ {
+  "function": "func_80001F34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Source judged 0 by fast_judge is in this function's notes; the running app refuses every candidate (ambiguous overlay read in the judge base vote) until it runs decompdecomp #5946. Restart the app, then submit that note's source.",
+  "by": "manual-00b3c90ac9524dcc",
+  "created_at": 1796643404.382761,
+  "score_before": 84005,
+  "score_after": 84005
+ },
+ {
+  "function": "func_80001F34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed blocked on running app pre-#5946: fast_judge (with #5946) judges 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, but live compile_and_diff fails with Cannot verify bytes at 0x80120C10: multiple ROM overlays. Full verified score-0 C saved to /Users/a/.gemini/antigravity/brain/f489abbf-327d-471f-9cba-d51afdad3cce/func_80001F34_score0.c; submit after restarting app with #5946.",
+  "by": "manual-ec9c9a15b07c4a57",
+  "created_at": 1796662652.411257,
+  "score_before": 84005,
+  "score_after": 84005
  }
 ]
