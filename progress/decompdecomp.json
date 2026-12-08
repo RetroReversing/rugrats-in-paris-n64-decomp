@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767713.653307,
- "revision": 5145,
+ "saved_at": 1796767727.336409,
+ "revision": 5147,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "86820:2147567396": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "updateScoreTableMenu",
-   "vram": 2147567396
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -21903,7 +21888,7 @@
   "emitTextureLoadCommands": {
    "vram": 2147682804,
    "matched_by": "manual-cb4d1456de7e4766",
-   "readable": false
+   "readable": true
   },
   "buildChunkDisplayList": {
    "vram": 2147685172,
@@ -24200,12 +24185,12 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sumWeightsForId": {
+  "getLevelTallyTarget": {
    "vram": 2148663500,
    "matched_by": "manual-dfb963a926994f85",
    "readable": true
   },
-  "sumWeightsForAllIds": {
+  "getTotalTallyTarget": {
    "vram": 2148663596,
    "matched_by": "autopilot",
    "readable": true
@@ -24215,7 +24200,7 @@
    "matched_by": "manual-02861b29280f4bbf",
    "readable": true
   },
-  "tableHasWeightId": {
+  "isTallyRowShown": {
    "vram": 2148663676,
    "matched_by": "manual-b1dcf7e634dc4158",
    "readable": true
@@ -24225,7 +24210,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801201CC_raw_slot_00": {
+  "runResultsTally": {
    "vram": 2148663756,
    "matched_by": "manual-cd31c68e6a944f38",
    "readable": false
@@ -25620,7 +25605,7 @@
   "spawnScaledSprite": "local_source_1129576400475",
   "updatePairProximity": "local_source_1129576400590",
   "measureLinkedPairDistance": "local_source_1129576400591",
-  "sumWeightsForAllIds": "local_source_1129576400348",
+  "getTotalTallyTarget": "local_source_1129576400348",
   "updateLaunchVelocity": "local_source_1129576400595",
   "updateLaunchPhase": "local_source_1129576400596",
   "updateTaskWaitState": "local_source_1129576400464",
@@ -34747,13 +34732,13 @@
    "status": "open"
   },
   {
-   "name": "sumWeightsForId",
+   "name": "getLevelTallyTarget",
    "vram": 2148663500,
    "size": 96,
    "status": "open"
   },
   {
-   "name": "sumWeightsForAllIds",
+   "name": "getTotalTallyTarget",
    "vram": 2148663596,
    "size": 80,
    "status": "open"
@@ -34765,7 +34750,7 @@
    "status": "open"
   },
   {
-   "name": "tableHasWeightId",
+   "name": "isTallyRowShown",
    "vram": 2148663676,
    "size": 80,
    "status": "open"
@@ -34777,7 +34762,7 @@
    "status": "open"
   },
   {
-   "name": "func_801201CC_raw_slot_00",
+   "name": "runResultsTally",
    "vram": 2148663756,
    "size": 2432,
    "status": "open"
@@ -48140,7 +48125,7 @@
    "kind": "func"
   },
   {
-   "name": "func_801200CC_raw_slot_00",
+   "name": "getLevelTallyTarget",
    "address": 2148663500,
    "size": 96,
    "kind": "func"
@@ -48152,7 +48137,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012012C_raw_slot_00",
+   "name": "getTotalTallyTarget",
    "address": 2148663596,
    "size": 80,
    "kind": "func"
@@ -48176,7 +48161,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8012017C_raw_slot_00",
+   "name": "isTallyRowShown",
    "address": 2148663676,
    "size": 80,
    "kind": "func"
@@ -48200,7 +48185,7 @@
    "kind": "func"
   },
   {
-   "name": "func_801201CC_raw_slot_00",
+   "name": "runResultsTally",
    "address": 2148663756,
    "size": 2432,
    "kind": "func"

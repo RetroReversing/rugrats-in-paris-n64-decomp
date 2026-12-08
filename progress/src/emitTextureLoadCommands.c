@@ -133,12 +133,12 @@ typedef struct {
 
 /* Builds the texture-load display list for a loaded texture resource: the TLUT mode from its format bits, then a
  * block load with power-of-two wrap masks when a row is a whole number of 64-bit words, else a tile load. */
-void emitTextureLoadCommands(TexInfo *info, void *image, Gfx *gfx) {
+/* Writes the RDP commands that load a texture into TMEM: picks the TLUT mode from the format bits, then emits a block or tile load with wrap masks. */ void emitTextureLoadCommands(TexInfo *info, void *image, Gfx *gfx) {
     s32 masks = 0;
     s32 maskt = 0;
     s32 fmt;
     s32 line;
-    s32 bits;
+    s32 setBitCount;
     s32 v;
     s32 lrs;
     s32 lrt;
@@ -170,21 +170,21 @@ void emitTextureLoadCommands(TexInfo *info, void *image, Gfx *gfx) {
         break;
     }
     if ((v & 7) == 0) {
-        bits = 0;
+        setBitCount = 0;
         for (v = info->width; v != 0; v >>= 1) {
-            bits += v & 1;
+            setBitCount += v & 1;
         }
-        if (bits == 1) {
+        if (setBitCount == 1) {
             v = info->width;
             while ((v >>= 1) != 0) {
                 masks++;
             }
         }
-        bits = 0;
+        setBitCount = 0;
         for (v = info->height; v != 0; v >>= 1) {
-            bits += v & 1;
+            setBitCount += v & 1;
         }
-        if (bits == 1) {
+        if (setBitCount == 1) {
             v = info->height;
             while ((v >>= 1) != 0) {
                 maskt++;

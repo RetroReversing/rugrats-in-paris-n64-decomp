@@ -37,11 +37,11 @@ void waitSpriteFrames(void *, s32, u32, s32);
 char *writeDecimalInt(char *, s32, s32);
 void applyToObjectsById(u16, void *);
 void runCollectBurstEffect(void *, void *, s32, s32);
-u16 func_801200CC_raw_slot_00(u16);
-u16 func_8012012C_raw_slot_00(void);
-u8 func_8012017C_raw_slot_00(u16);
+u16 getLevelTallyTarget(u16);
+u16 getTotalTallyTarget(void);
+u8 isTallyRowShown(u16);
 
-s32 func_801201CC_raw_slot_00(void *arg0) {
+s32 runResultsTally(void *arg0) {
     struct { f32 x; f32 y; s32 z; } pos;
     u16 total;
     u32 i;
@@ -73,7 +73,7 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
     total = 0;
     y = 72.0f;
     for (i = 0; i < 5; i++) {
-        if (func_8012017C_raw_slot_00(i)) {
+        if (isTallyRowShown(i)) {
             spawnSpritePos((i + 1) * 16 + 0x301, splashSetBaseId[i], 46.0f, y, 0x10);
             applyToObjectsById((i + 1) * 16 + 0x301, advanceSpriteLayer);
             spawnSpritePos((i + 1) * 16 + 0x302, splashSetBaseId[i], 46.0f, y, 0x10);
@@ -109,13 +109,13 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             text = gCounterSpriteA.text;
-            writeDecimalInt(text, func_801200CC_raw_slot_00(i), 0);
+            writeDecimalInt(text, getLevelTallyTarget(i), 0);
             gCounterSpriteA.x = 0x110;
             gCounterSpriteA.y = iy - 8;
             spawnSpritePair(&gCounterSpriteA, i * 16 + 0x31D, setSpriteTintDefault);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
-            if (D_80123B38[i] * D_80123BCE[i] == func_801200CC_raw_slot_00(i)) {
+            if (D_80123B38[i] * D_80123BCE[i] == getLevelTallyTarget(i)) {
                 data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
                 *data++ = 0xCA;
                 data[0] = iy - 9;
@@ -141,12 +141,12 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
     playSfx(8);
     waitSpriteFrames(arg0, 15, 3, 1);
     text = gCounterSpriteA.text;
-    writeDecimalInt(text, func_8012012C_raw_slot_00(), 0);
+    writeDecimalInt(text, getTotalTallyTarget(), 0);
     gCounterSpriteA.x = 0x110;
     gCounterSpriteA.y = iy2 - 8;
     spawnSpritePair(&gCounterSpriteA, 0x363, setSpriteTintDefault);
     n = 2;
-    if (total == func_8012012C_raw_slot_00()) {
+    if (total == getTotalTallyTarget()) {
         data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
         *data++ = 0xCA;
         data[0] = iy2 - 9;
@@ -155,7 +155,7 @@ s32 func_801201CC_raw_slot_00(void *arg0) {
     playSfx(8);
     waitSpriteFrames(arg0, 250, 30, 1);
     freeSpritesByGroup(0x300);
-    if (total < func_8012012C_raw_slot_00()) {
+    if (total < getTotalTallyTarget()) {
         D_80123BCC = 0;
     }
     if (total >= D_80123B30[D_80085830]) {

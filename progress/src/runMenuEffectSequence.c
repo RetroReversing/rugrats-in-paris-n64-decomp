@@ -23,7 +23,7 @@ void recordMenuChoice();
 char *createEffectTask();
 void waitFrames();
 void endCurrentTask();
-s32 func_801201CC_raw_slot_00();
+s32 runResultsTally();
 
 /* Task body that runs up to four rounds: each round spawns a timed list of effect tasks from D_80123B10, then records the menu choice and ends the task. */ void runMenuEffectSequence(void) {
     Blk timings;
@@ -66,7 +66,7 @@ s32 func_801201CC_raw_slot_00();
         } while (D_80123BDA != 0);
         waitFrames(0x14);
         {s32 *f2 = &gSpriteSequenceFlags; *f2 |= 0x100;}
-        if (!(func_801201CC_raw_slot_00(gControllers) & 0xFF)) break;
+        if (!(runResultsTally(gControllers) & 0xFF)) break;
         D_8008582C_4++;
     } while ((D_8008582C_4 & 0xFFFF) < 4);
     waitFrames(0x28);
