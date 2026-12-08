@@ -10166,15 +10166,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
  },
  {
-  "function": "runRacerTask",
-  "text": "3160-byte, 790-insn task function. I can't get closer within this session's budget. Only a stub was compiled (78800); saved best 36578. Next step: start from the saved best, then fix the float-constant and spawnDebrisAtFixedPos table indexing. Wrap the angle normalise loops (>=2pi, <0) in a helper macro.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595474.619538,
-  "score_before": 36578,
-  "score_after": 36578,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cc63cf96a6e8cc9831bdd900712501655461f6b657b313f6612e57628c036ff7"
- },
- {
   "function": "func_800315F8",
   "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
   "by": "claude-sonnet-10",
@@ -10478,14 +10469,6 @@
   "score_after": 1
  },
  {
-  "function": "runRacerTask",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released as enormous for a hand session: 790 instructions with a saved best at 35014 and no near-miss rows (frame 0xB8 vs target 0x118, 902+ differing rows; signatures.py flags atan2 3->2 args, vec3Length 1->2 args, spawnScaledHudSprite 2->0 args). Needs a full rewrite from the target, not tuning.",
-  "by": "manual-5d105afb0d1f4ea6",
-  "created_at": 1796614598.657803,
-  "score_before": 35054,
-  "score_after": 35054
- },
- {
   "function": "func_80035C14",
   "text": "Hand-written assembly (GSM decoder helper): bltzal $zero / bal into local routines with return addresses computed from $ra (addiu $t3,$ra,0x190), callee-saved registers loaded from and stored back to a0+0x140 block, prologue saves a0-a3 at 0x4..0x10(sp). No compiler emits this; set aside as assembly.",
   "by": "manual-5d105afb0d1f4ea6",
@@ -10591,5 +10574,22 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "runRacerTask",
+  "text": "3160-byte, 790-insn task function. I can't get closer within this session's budget. Only a stub was compiled (78800); saved best 36578. Next step: start from the saved best, then fix the float-constant and spawnDebrisAtFixedPos table indexing. Wrap the angle normalise loops (>=2pi, <0) in a helper macro.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595474.619538,
+  "score_before": 36578,
+  "score_after": 36578,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cc63cf96a6e8cc9831bdd900712501655461f6b657b313f6612e57628c036ff7"
+ },
+ {
+  "function": "runRacerTask",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released as enormous for a hand session: 790 instructions with a saved best at 35014 and no near-miss rows (frame 0xB8 vs target 0x118, 902+ differing rows; signatures.py flags atan2 3->2 args, vec3Length 1->2 args, spawnScaledHudSprite 2->0 args). Needs a full rewrite from the target, not tuning.",
+  "by": "manual-5d105afb0d1f4ea6",
+  "created_at": 1796614598.657803,
+  "score_before": 35054,
+  "score_after": 35054
  }
 ]
