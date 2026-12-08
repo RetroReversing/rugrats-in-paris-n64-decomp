@@ -6860,6 +6860,14 @@
   "score_after": 190
  },
  {
+  "function": "runDebrisSpawnTask",
+  "text": "Profile probe: this saved C scores 2001 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 3802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795993806.06669,
+  "score_before": 3802,
+  "score_after": 2001
+ },
+ {
   "function": "initPads",
   "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 288 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -8964,12 +8972,28 @@
   "score_after": 5055
  },
  {
+  "function": "runCreditsScript",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 18296 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480591.094649,
+  "score_before": 18296,
+  "score_after": 12003
+ },
+ {
   "function": "updateMenuItemFocus",
   "text": "Profile probe: this saved C scores 6190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 7270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480595.09479,
   "score_before": 7270,
   "score_after": 6190
+ },
+ {
+  "function": "runDebrisSpawnTask",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 29301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480599.853954,
+  "score_before": 29301,
+  "score_after": 12105
  },
  {
   "function": "emitTexturedQuad",
@@ -9140,12 +9164,28 @@
   "score_after": 4976
  },
  {
+  "function": "runCreditsScript",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 17966 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796485063.507724,
+  "score_before": 17966,
+  "score_after": 12003
+ },
+ {
   "function": "updateMenuItemFocus",
   "text": "Profile probe: this saved C scores 5695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 6765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796485257.377814,
   "score_before": 6765,
   "score_after": 5695
+ },
+ {
+  "function": "runDebrisSpawnTask",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 30062 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796485275.605234,
+  "score_before": 30062,
+  "score_after": 12105
  },
  {
   "function": "steerActorTowardTarget",
@@ -9884,13 +9924,22 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
  },
  {
-  "function": "func_80129B30",
+  "function": "runProjectileTask",
   "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
   "by": "claude-sonnet-10",
   "created_at": 1796594226.963643,
   "score_before": 14119,
   "score_after": 14119,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
+ },
+ {
+  "function": "runCreditsScript",
+  "text": "Not worked this session (310 insns, saved best 11198, jump-table switch in a script interpreter). Restore get_candidate(base=\"saved_best\"). Next step: rewrite the m2c switch with a typed script cursor (u32 *pc) and case bodies sharing a common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594235.989358,
+  "score_before": 18611,
+  "score_after": 18611,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
  },
  {
   "function": "allocVoiceSlot",
@@ -9945,6 +9994,15 @@
   "score_before": 23595,
   "score_after": 22735,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
+ },
+ {
+  "function": "runDebrisSpawnTask",
+  "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594552.174232,
+  "score_before": 30062,
+  "score_after": 29367,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
  },
  {
   "function": "runSparkEffectTask",
@@ -10245,12 +10303,20 @@
   "score_after": 9844
  },
  {
-  "function": "func_80129B30",
+  "function": "runProjectileTask",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (309 insns, saved best 14119). Next step: replace M2C_FIELD with a task-object struct (0x68 pos, 0xA0 vel, 0x28 state) and write the goto loops as while/for loops.",
   "by": "claude-sonnet-10",
   "created_at": 1796595957.074712,
   "score_before": 14119,
   "score_after": 14119
+ },
+ {
+  "function": "runCreditsScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; 310-insn script interpreter switch, saved best ~11198. Next step: rewrite with typed cursor (s32 *pc) local, case bodies sharing common 'D_8011B8C0 = v' tail.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595983.427132,
+  "score_before": 11198,
+  "score_after": 11198
  },
  {
   "function": "allocVoiceSlot",
@@ -10361,7 +10427,24 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
  },
  {
-  "function": "func_80129B30",
+  "function": "runCreditsScript",
+  "text": "opus-rip-25: saved best (score 1) is the exact C: every instruction matches; the 1 is only the jump table at D_80127D48, which this app build cannot read (raw-slot bank data). decompdecomp PR #5890 (merged) maps a slot bank's own data; with it the same source judges 0 byte-identical (table checked against the ROM). Recheck it after the app restarts on that commit; do not rewrite. Key edits: address-named scalars D_800BEC14 / D_8011B8D8 instead of gCachedResourceList+4 / __osBaseCounter+4 (struct/offset forms get hoisted), u8[] table read *(s32*)(T + k*0x18), staged n = *q before the case-2 sum (decomp-repair binary_operand_load_first, #2743).",
+  "by": "manual-7cefea0db2214a9f",
+  "created_at": 1796610150.377296,
+  "score_before": 17246,
+  "score_after": 1,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
+ },
+ {
+  "function": "runCreditsScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Already exact in isolation; waits for an app restart (jump table in slot bank). Not worked by this session.",
+  "by": "manual-979620cab9014ba3",
+  "created_at": 1796610237.289451,
+  "score_before": 1,
+  "score_after": 1
+ },
+ {
+  "function": "runProjectileTask",
   "text": "opus-rip-29: blocked by a callee boundary. The call jal 0x80121D9C is the real entry of func_80121DAC_raw_slot_06 (start 16 bytes late, see its notes); no symbol exists at 0x80121D9C, so the judge charges an unknown callee and a C cast ((u8 *)func_80111FB0 + 0x1C) makes cc1 emit 'jal $31,sym+28', which as rejects. Fix that boundary first. Rewrite from the sibling runDebrisTask (2837, submitted): typed Actor/Fx records, overlay globals as D_801230FC/D_80123108 (f32[3]), D_8012311A u8, D_80123120 Actor*[10], D_801230E0, D_801230EC; floats 5120, 2.5, 7680, 665.6, 384, 256, -1280, 768, 3.1415925, -1664. Remaining rows: target keeps &D_801230FC/&D_80123108/&slots in s4/s5/s6 hoisted out of the first loop (write the copy inside the break arm with pointer locals), stores order m19C before bufB.",
   "by": "manual-979620cab9014ba3",
   "created_at": 1796610531.4531991,
@@ -10385,6 +10468,14 @@
   "created_at": 1796612957.509053,
   "score_before": 20946,
   "score_after": 20946
+ },
+ {
+  "function": "runCreditsScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped by instruction: saved source is already exact (0) in isolation; the recorded score waits for an app restart (jump table in a slot-loaded bank).",
+  "by": "manual-d82e03a62dab423d",
+  "created_at": 1796613096.959509,
+  "score_before": 1,
+  "score_after": 1
  },
  {
   "function": "func_80121DBC_raw_slot_00",
@@ -10500,96 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "runDebrisSpawnTask",
-  "text": "Profile probe: this saved C scores 2001 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (438 functions of this project were built with it), 3802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795993806.06669,
-  "score_before": 3802,
-  "score_after": 2001
- },
- {
-  "function": "runDebrisSpawnTask",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 29301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480599.853954,
-  "score_before": 29301,
-  "score_after": 12105
- },
- {
-  "function": "runDebrisSpawnTask",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 30062 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796485275.605234,
-  "score_before": 30062,
-  "score_after": 12105
- },
- {
-  "function": "runDebrisSpawnTask",
-  "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594552.174232,
-  "score_before": 30062,
-  "score_after": 29367,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e85d2ae16683a232e4450d3bb6034d0c45b03bafd20fb371a8df0a7908b975dd"
- },
- {
-  "function": "runCreditsScript",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 18296 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480591.094649,
-  "score_before": 18296,
-  "score_after": 12003
- },
- {
-  "function": "runCreditsScript",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 12003 under sn-n64-272-0001-as0004 -G8 -mips2 -O2 (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), the saved C scores 17966 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796485063.507724,
-  "score_before": 17966,
-  "score_after": 12003
- },
- {
-  "function": "runCreditsScript",
-  "text": "Not worked this session (310 insns, saved best 11198, jump-table switch in a script interpreter). Restore get_candidate(base=\"saved_best\"). Next step: rewrite the m2c switch with a typed script cursor (u32 *pc) and case bodies sharing a common 'D_8011B8C0 = v' tail.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594235.989358,
-  "score_before": 18611,
-  "score_after": 18611,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
- },
- {
-  "function": "runCreditsScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; 310-insn script interpreter switch, saved best ~11198. Next step: rewrite with typed cursor (s32 *pc) local, case bodies sharing common 'D_8011B8C0 = v' tail.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595983.427132,
-  "score_before": 11198,
-  "score_after": 11198
- },
- {
-  "function": "runCreditsScript",
-  "text": "opus-rip-25: saved best (score 1) is the exact C: every instruction matches; the 1 is only the jump table at D_80127D48, which this app build cannot read (raw-slot bank data). decompdecomp PR #5890 (merged) maps a slot bank's own data; with it the same source judges 0 byte-identical (table checked against the ROM). Recheck it after the app restarts on that commit; do not rewrite. Key edits: address-named scalars D_800BEC14 / D_8011B8D8 instead of gCachedResourceList+4 / __osBaseCounter+4 (struct/offset forms get hoisted), u8[] table read *(s32*)(T + k*0x18), staged n = *q before the case-2 sum (decomp-repair binary_operand_load_first, #2743).",
-  "by": "manual-7cefea0db2214a9f",
-  "created_at": 1796610150.377296,
-  "score_before": 17246,
-  "score_after": 1,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:f1aed2ecc8b7a76538b7b195c33a3d6ba966a1035ecf3b6757baa2383efa526a"
- },
- {
-  "function": "runCreditsScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Already exact in isolation; waits for an app restart (jump table in slot bank). Not worked by this session.",
-  "by": "manual-979620cab9014ba3",
-  "created_at": 1796610237.289451,
-  "score_before": 1,
-  "score_after": 1
- },
- {
-  "function": "runCreditsScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped by instruction: saved source is already exact (0) in isolation; the recorded score waits for an app restart (jump table in a slot-loaded bank).",
-  "by": "manual-d82e03a62dab423d",
-  "created_at": 1796613096.959509,
-  "score_before": 1,
-  "score_after": 1
  }
 ]

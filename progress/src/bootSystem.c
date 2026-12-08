@@ -12,7 +12,7 @@ extern ViMode viModePal;
 extern ViMode viModeMpal;
 extern ViMode gViMode;
 extern char D_801194C0[];
-extern char D_8011B8C0[];
+extern char gCreditsHoldFrames[];
 extern s32 gameMain;
 
 /* Boots the system: starts audio and the VI manager, picks the video mode for the TV standard, then creates and starts the main game thread; never returns */ void bootSystem(void) {
@@ -30,7 +30,7 @@ extern s32 gameMain;
     }
     osViSwapBuffer(0x80000000);
     osViBlack(1);
-    osCreateThread(D_801194C0, 2, &gameMain, 0, D_8011B8C0, 0xA);
+    osCreateThread(D_801194C0, 2, &gameMain, 0, gCreditsHoldFrames, 0xA);
     osStartThread(D_801194C0);
     while (1) {}
 }
