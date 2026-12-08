@@ -200,7 +200,7 @@
 <g><title>gameMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001F34: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupLevelScene: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueMainMenu: {&#x27;matched&#x27;: 1}</title>
@@ -2972,7 +2972,7 @@
 <g><title>getPendingFreeEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800315F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSpriteTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>isImageOverTileLimit: {&#x27;matched&#x27;: 1}</title>

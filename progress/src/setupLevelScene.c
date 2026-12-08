@@ -37,7 +37,7 @@ void endCurrentTask(void);
 
 #define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))
 
-void func_80001F34(void) {
+void setupLevelScene(void) {
     void *task;
     s8 *pick;
     s8 r;

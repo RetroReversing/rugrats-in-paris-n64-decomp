@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767899.827981,
- "revision": 5159,
+ "saved_at": 1796767935.28487,
+ "revision": 5162,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16255,8 +16255,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
+   ]
   },
   "218528:2147699104": {
    "vram": 2147699104,
@@ -16273,34 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "611436:2148669452": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "updateDebris",
-   "vram": 2148669452
-  },
-  "181892:2147662468": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "drawBackdropTask",
-   "vram": 2147662468
   }
  },
  "instructions": "",
@@ -17041,9 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_07_03": "common_raw_slot_07_03.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -17351,7 +17320,7 @@
    "matched_by": "manual-57cab449d9d74db5",
    "readable": true
   },
-  "func_80001F34": {
+  "setupLevelScene": {
    "vram": 2147491636,
    "matched_by": "manual-1c1f9e91f7f04cc7",
    "readable": false
@@ -21961,10 +21930,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800315F8": {
+  "drawSpriteTask": {
    "vram": 2147685880,
    "matched_by": "manual-56b512ba4e724b0a",
-   "readable": false
+   "readable": true
   },
   "isImageOverTileLimit": {
    "vram": 2147689236,
@@ -26129,7 +26098,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001F34",
+   "name": "setupLevelScene",
    "vram": 2147491636,
    "size": 3368,
    "status": "open"
@@ -31673,7 +31642,7 @@
    "status": "open"
   },
   {
-   "name": "func_800315F8",
+   "name": "drawSpriteTask",
    "vram": 2147685880,
    "size": 3356,
    "status": "open"
@@ -36169,6 +36138,12 @@
    "name": "gameMain",
    "address": 2147490864,
    "size": 772,
+   "kind": "func"
+  },
+  {
+   "name": "setupLevelScene",
+   "address": 2147491636,
+   "size": 3368,
    "kind": "func"
   },
   {
@@ -41695,6 +41670,12 @@
    "name": "getPendingFreeEntry",
    "address": 2147685808,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "drawSpriteTask",
+   "address": 2147685880,
+   "size": 3356,
    "kind": "func"
   },
   {

@@ -1802,6 +1802,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
+  "function": "formatToBuffer",
+  "text": "Profile probe: this saved C scores 67129 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 75000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795953499.6563041,
+  "score_before": 75000,
+  "score_after": 67129,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
+ },
+ {
   "function": "updatePlayerMenuSelection",
   "text": "Profile probe: this saved C scores 11847 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9740,6 +9749,14 @@
   "score_after": 710
  },
  {
+  "function": "updateDebris",
+  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
+  "by": "manual-0a5b73569df14fbe",
+  "created_at": 1796590462.482516,
+  "score_before": 38939,
+  "score_after": 38939
+ },
+ {
   "function": "func_80055B50",
   "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: SDK long-long helper dispatch in asm (sibling j tail calls with unfilled slots); proposed set_aside_sdk.",
   "by": "manual-0a5b73569df14fbe",
@@ -10131,6 +10148,24 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
+  "function": "formatToBuffer",
+  "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595446.32465,
+  "score_before": 74595,
+  "score_after": 74595,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
+ },
+ {
+  "function": "drawBackdropTask",
+  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595458.242981,
+  "score_before": 51120,
+  "score_after": 51120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
+ },
+ {
   "function": "runRacerTask",
   "text": "3160-byte, 790-insn task function. I can't get closer within this session's budget. Only a stub was compiled (78800); saved best 36578. Next step: start from the saved best, then fix the float-constant and spawnDebrisAtFixedPos table indexing. Wrap the angle normalise loops (>=2pi, <0) in a helper macro.",
   "by": "claude-sonnet-10",
@@ -10140,7 +10175,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:cc63cf96a6e8cc9831bdd900712501655461f6b657b313f6612e57628c036ff7"
  },
  {
-  "function": "func_800315F8",
+  "function": "drawSpriteTask",
   "text": "839 insns, over my session budget; only a stub compiled. Saved best 40209 is intact (m2c draft with the nested `if (gBackdropEnabled)` loop over gSpriteList). Next step: restore saved_best and fix the display-list writes by building one helper per gfx command block; start with the 0x158&0x80 branch.",
   "by": "claude-sonnet-10",
   "created_at": 1796595500.883185,
@@ -10149,7 +10184,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:44c3ea942b671a5a8906b72f66b08699bac21fe4fef7e785abcbbe4988a2dbcd"
  },
  {
-  "function": "func_80001F34",
+  "function": "setupLevelScene",
   "text": "Not attempted: 842 insns, too large for session budget. m2c draft in claim is a reasonable start (switch on gSfxVariant, jump table jtbl_80063A20). Next step: compile the m2c draft as-is, fix switch structure first.",
   "by": "claude-sonnet-10",
   "created_at": 1796595517.953996,
@@ -10190,6 +10225,15 @@
   "created_at": 1796595579.9766479,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "updateDebris",
+  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595590.487665,
+  "score_before": 79805,
+  "score_after": 79805,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  },
  {
   "function": "readAudioFrame",
@@ -10483,7 +10527,7 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9eb6cfd3c4152a94a80b0777478acb969cbbb8386411a25335c511969b485c8e"
  },
  {
-  "function": "func_80001F34",
+  "function": "setupLevelScene",
   "text": "Judged 0 by fast_judge (the app's judge code with decompdecomp #5946). The running app refuses every candidate with 'Cannot verify bytes at 0x80120C10: multiple ROM overlays' until it runs #5946 (restart). Submit this exact source then:\n\ntypedef struct { s32 flags; u8 pad[0x159]; s8 pick[2]; } SpriteSeq;\nextern SpriteSeq gSpriteSequenceFlags;\nextern s8 gSfxVariant;\nextern s32 gTimeStepFrames;\nextern s32 gTextureBufferBase;\nextern s32 gTextureBufferSize;\nextern s32 gTextureCursor;\nextern s32 gTimeStepMode;\nextern s32 D_800BCB60;\nextern f32 gEffectOriginX, gEffectOriginY, gEffectTargetY;\nextern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;\nextern u8 gSpriteValueSource;\nextern u8 D_8011F810;\nextern u8 func_8011D480[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];\nextern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], func_80124E10[];\nextern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];\nextern u8 runPressStartBlink[];\ns8 randomIndex(s32);\nvoid waitFrames(s32);\nvoid runSceneTransition(s32);\nvoid func_8000B7C8(void);\nvoid loadStreamEntry(s32);\nvoid setBackdropDepth(f32);\nvoid setNegatedDepth(f32);\nvoid enterScene(s32);\nvoid startSfxCueDiscard(s32);\nvoid setAmbientColor(f32, f32, f32);\ns32 findTaskByMaskedId(s32, s32, s32);\nvoid createEffectTask(void *, s32, s32, s32, s32, s32, s32);\nvoid setVolumeClamped(s32);\nvoid setSfxMasterVolume(s32);\nvoid initDebrisSlot(s32, f32, f32, f32);\nu8 isSceneTransitionBusy(void);\ns32 allocChunkData(s32);\nvoid initBackdropTaskSlot(s32);\nvoid endCurrentTask(void);\n\n#define FLAGS (*(s32 *)&gSpriteSequenceFlags)\n#define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))\n\nvoid func_80001F34(void) {\n    void *task;\n    s8 *pick;\n    s8 r;\n\n    if ((gSpriteSequenceFlags.flags & 0x800) && gSfxVariant == 0x25) {\n        pick = gSpriteSequenceFlags.pick;\n        do {\n            do {\n                r = randomIndex(4);\n                pick[0] = r;\n            } while (r == pick[1]);\n        } while (r == 0);\n    }\n    gSpriteSequenceFlags.flags |= 0x200;\n    waitFrames(2);\n    runSceneTransition(1);\n    func_8000B7C8();\n    gSpriteSequenceFlags.flags &= ~0x142;\n    loadStreamEntry(gSfxVariant);\n    setBackdropDepth(256.0f);\n    enterScene(gSfxVariant);\n    startSfxCueDiscard(0xBC);\n    startSfxCueDiscard(0xBD);\n    gTimeStepFrames = 2;\n    gTextureBufferBase = 0;\n    gTextureBufferSize = 0;\n    setAmbientColor(1.0f, 1.0f, 1.0f);\n    gTimeStepMode = 0;\n    gTextureBufferSize = 0x1000;\n    task = NULL;\n    if ((gSpriteSequenceFlags.flags & 0x800) && findTaskByMaskedId(0xFAD40922, -1, 0) == 0) {\n        createEffectTask(runPressStartBlink, 0, 0xFAD40922, 0xFF, 0x800, 0, 2);\n    }\n    gEffectOriginZ = 0;\n    gEffectTargetX = 0;\n    gEffectTargetZ = 0;\n    gEffectOriginX = -1280.0f;\n    gEffectOriginY = 512.0f;\n    gEffectTargetY = 512.0f;\n    setVolumeClamped(gSpriteValueSource);\n    setSfxMasterVolume(D_8011F810);\n    switch (gSfxVariant) {\n    case 7:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(10240.0f);\n        task = func_8011D480;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x23:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = D_801204A8;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 0x24:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(15360.0f);\n        task = spawnScaledHudSprite;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n        D_800BCB60 = 0x23;\n        break;\n    case 8:\n        setBackdropDepth(256.0f);\n        task = D_80120B4C;\n        setNegatedDepth(4352.0f);\n        initDebrisSlot(0, 0.0f, 1.0f, -1.0f);\n        D_800BCB60 = 0x40;\n        break;\n    case 9:\n        setBackdropDepth(256.0f);\n        setNegatedDepth(4352.0f);\n        task = D_8011FE4C;\n        initDebrisSlot(0, 0.0f, 1.0f, 0.0f);\n    ",
   "by": "manual-00b3c90ac9524dcc",
   "created_at": 1796643257.116703,
@@ -10491,7 +10535,7 @@
   "score_after": 84005
  },
  {
-  "function": "func_80001F34",
+  "function": "setupLevelScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Source judged 0 by fast_judge is in this function's notes; the running app refuses every candidate (ambiguous overlay read in the judge base vote) until it runs decompdecomp #5946. Restart the app, then submit that note's source.",
   "by": "manual-00b3c90ac9524dcc",
   "created_at": 1796643404.382761,
@@ -10499,7 +10543,16 @@
   "score_after": 84005
  },
  {
-  "function": "func_80001F34",
+  "function": "drawBackdropTask",
+  "text": "Matched 48825 -> 0 by hand (opus-rip-46). Key edits: node struct with 0xC pad after vtx[2][4]; u8 clamps spelled r = c << 1 with test c * 2; colour loop indexed; per-block statement order in tc blocks; gSPEndDisplayList written in both arms. See docs/learnings/function/backdrop-draw-task-display-list-clamps.md.",
+  "by": "manual-cf05189a45634686",
+  "created_at": 1796643638.058912,
+  "score_before": 48825,
+  "score_after": 0,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
+ },
+ {
+  "function": "setupLevelScene",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed blocked on running app pre-#5946: fast_judge (with #5946) judges 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, but live compile_and_diff fails with Cannot verify bytes at 0x80120C10: multiple ROM overlays. Full verified score-0 C saved to /Users/a/.gemini/antigravity/brain/f489abbf-327d-471f-9cba-d51afdad3cce/func_80001F34_score0.c; submit after restarting app with #5946.",
   "by": "manual-ec9c9a15b07c4a57",
   "created_at": 1796662652.411257,
@@ -10513,6 +10566,15 @@
   "created_at": 1796663141.035442,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "updateDebris",
+  "text": "coord-w68: Saved best (score 600, attempt 1129576435933) is 100% byte-identical on ALL 800 instructions AND all 24 bytes of its switch jump table D_801259F8 (80 12 1e fc 80 12 21 3c 80 12 23 e0 80 12 22 d8 80 12 1d 9c 80 12 23 d8 at ROM 0x99658 in raw_slot_07). The 600-point penalty is a false positive from a Rust ROM reader bug in gateway/src/rom_project.rs (checked overlapping overlay segments before own_slot_data / slot_images, reading code bytes 8e 24 00 04... from another overlay covering 0x801259F8). Fixed in PR #5973 (https://github.com/RetroReversing/decompdecomp/pull/5973); once the app is rebuilt from main and Check again is run, this saved C matches at score 0.",
+  "by": "manual-0f3c85da53d146b3",
+  "created_at": 1796663612.058947,
+  "score_before": 39584,
+  "score_after": 600,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
  },
  {
   "function": "func_80035C14",
@@ -10532,72 +10594,10 @@
  },
  {
   "function": "updateDebris",
-  "text": "[Released without compiling it once; notes not checked by a compile.] opus-rip-4: boundary verdict: the first 3 words (0x8012180C..) are padding; real entry is +0xC (0x80121818, referenced by func_80120644_raw_slot_09). No C matches this extent; needs Review function boundaries.",
-  "by": "manual-0a5b73569df14fbe",
-  "created_at": 1796590462.482516,
-  "score_before": 38939,
-  "score_after": 38939
- },
- {
-  "function": "updateDebris",
-  "text": "Can't get closer: start boundary problem. First 3 words (0x8012180c) are padding; real entry +0xC (0x80121818), referenced by func_80120644_raw_slot_09. No C matches this extent; needs boundary review. 800-insn function, not tuned.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595590.487665,
-  "score_before": 79805,
-  "score_after": 79805,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
- },
- {
-  "function": "updateDebris",
-  "text": "coord-w68: Saved best (score 600, attempt 1129576435933) is 100% byte-identical on ALL 800 instructions AND all 24 bytes of its switch jump table D_801259F8 (80 12 1e fc 80 12 21 3c 80 12 23 e0 80 12 22 d8 80 12 1d 9c 80 12 23 d8 at ROM 0x99658 in raw_slot_07). The 600-point penalty is a false positive from a Rust ROM reader bug in gateway/src/rom_project.rs (checked overlapping overlay segments before own_slot_data / slot_images, reading code bytes 8e 24 00 04... from another overlay covering 0x801259F8). Fixed in PR #5973 (https://github.com/RetroReversing/decompdecomp/pull/5973); once the app is rebuilt from main and Check again is run, this saved C matches at score 0.",
-  "by": "manual-0f3c85da53d146b3",
-  "created_at": 1796663612.058947,
-  "score_before": 39584,
-  "score_after": 600,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:27f7def4b3e7510d99c3dd53f0200bafeac7d257e86c3c283eb68bc7dd5c66ae"
- },
- {
-  "function": "updateDebris",
   "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass blocked. rename_symbol of func_8012C7CC to runPatrolActorTask and to runPatrolActorLoop is rejected: \"compiles but no longer matches\" (the function itself, the only matched function it breaks). polish_function then refuses to run because the function has no descriptive name. No callers are known (called through a table or pointer). Untested next step: find why a symbol rename changes the object (check whether the file or a table references the symbol by name, or whether the rename judge uses a different symbol path). Planned local renames if the name works: local->taskState, p->statePtr, sp5E->flip, sp67->done, debrisY->debrisHeight, dist3d->distToPlayer, yOff->groundYOffset, distXZ->distToPlayerXZ, i->childIndex, actor->patrolActor, eff->effect, childData->childState.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked, same as the previous claim. rename_symbol to runPatrolActorTask and runPatrolActorLoop both fail with \"compiles but no longer matches\" on this function itself. polish_function is refused until a descriptive name exists. No callers are known. Next step: find the cause of the rename-induced mismatch before polishing.",
   "by": "claude-haiku-5-5-26",
   "created_at": 1796767812.904505,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "formatToBuffer",
-  "text": "Profile probe: this saved C scores 67129 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 75000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795953499.6563041,
-  "score_before": 75000,
-  "score_after": 67129,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:546cc64d6ac501cc43ce7f0571ffd569222a028c0028d9cba85ae2a0012b1715:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
- },
- {
-  "function": "formatToBuffer",
-  "text": "3232-byte printf-style formatter, 808 insns; not matched. Only compiled a stub (80665); saved best is 74595 from the m2c draft. Next step: rewrite as structured C. Use a putc macro (if(--gTextBufLimit==0) beginTextBuffer(c); else *gTextBufCursor++=c; n++) and for-loops for flag/width parsing. Then match each switch case body separately.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595446.32465,
-  "score_before": 74595,
-  "score_after": 74595,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:20a359fa58e499e6ced873e9ddd4233a6669a7aa1c50ac19697fe4aa415ad81c"
- },
- {
-  "function": "drawBackdropTask",
-  "text": "3260-byte, 815-insn display-list builder. I can't get closer within this session's budget. Only a stub was compiled (81300); saved best 51120. Next step: rewrite with macros for the gDPxxx word-emit pairs and a clamp-to-255 macro. Make the color-scale block (x2 or *0x10D>>6 clamp) a macro used 3 times. Match the vertex loop first.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595458.242981,
-  "score_before": 51120,
-  "score_after": 51120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
- },
- {
-  "function": "drawBackdropTask",
-  "text": "Matched 48825 -> 0 by hand (opus-rip-46). Key edits: node struct with 0xC pad after vtx[2][4]; u8 clamps spelled r = c << 1 with test c * 2; colour loop indexed; per-block statement order in tc blocks; gSPEndDisplayList written in both arms. See docs/learnings/function/backdrop-draw-task-display-list-clamps.md.",
-  "by": "manual-cf05189a45634686",
-  "created_at": 1796643638.058912,
-  "score_before": 48825,
-  "score_after": 0,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:788f19c4394f2b8bc6e649cefa058464b1fd8f52c557509784b225a6025fde0d"
  }
 ]

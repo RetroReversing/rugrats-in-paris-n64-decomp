@@ -28,7 +28,7 @@ extern u16 gMenuChoice;
 extern u8 gNumPlayers;
 extern u8 gSfxVariant;
 extern s8 D_8011F93A;
-extern s32 func_80001F34;
+extern s32 setupLevelScene;
 
 extern u16 gMenuChoices[][4];
 
@@ -84,5 +84,5 @@ storedSfxVariant = (*held_D_8011F93A);
         queueMainMenu();
         return;
     }
-    createEffectTask(&func_80001F34, 0, 0, 0xFF, 0x800, 0x80, 1);
+    createEffectTask(&setupLevelScene, 0, 0, 0xFF, 0x800, 0x80, 1);
 }
