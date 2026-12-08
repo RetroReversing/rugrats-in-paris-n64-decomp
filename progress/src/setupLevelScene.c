@@ -37,19 +37,19 @@ void endCurrentTask(void);
 
 #define SETTASK(p) (*(void **)(quadHitsEntity + 0x34) = (p))
 
-/* Sets up the current level: picks random slots, resets scene and timing state, spawns the level's background task (chosen by gSfxVariant), and ends this task. */ void setupLevelScene(void) {
+/* Sets up the current level: picks random slots, resets scene and timing state, spawns the level's background task (chosen by gSfxVariant), and ends this task. */ /* Sets up the current level: picks random slots, resets scene and timing state, spawns the level's background task (chosen by gSfxVariant), and ends this task. */ void setupLevelScene(void) {
     void *sceneTask;
     s8 *pick;
-    s8 r;
+    s8 newPick;
 
     if ((gSpriteSequenceFlags.flags & 0x800) && gSfxVariant == 0x25) {
         pick = gSpriteSequenceFlags.pick;
         do {
             do {
-                r = randomIndex(4);
-                pick[0] = r;
-            } while (r == pick[1]);
-        } while (r == 0);
+                newPick = randomIndex(4);
+                pick[0] = newPick;
+            } while (newPick == pick[1]);
+        } while (newPick == 0);
     }
     gSpriteSequenceFlags.flags |= 0x200;
     waitFrames(2);
