@@ -41,16 +41,16 @@ u16 getLevelTallyTarget(u16);
 u16 getTotalTallyTarget(void);
 u8 isTallyRowShown(u16);
 
-/* Results tally screen: counts each row's score against its target with sound and sprites, then shows the bonus burst or a retry prompt. Returns 1 when the level is cleared. */ s32 runResultsTally(void *arg0) {
+s32 runResultsTally(void *arg0) {
     struct { f32 x; f32 y; s32 z; } pos;
     u16 total;
     u32 i;
     f32 y;
-    s32 iy;
-    s32 iy2;
-    s32 n;
+    s32 rowY;
+    s32 totalRowY;
+    s32 bonusLevel;
     s32 ret;
-    s32 *data;
+    s32 *fadeData;
     char *text;
     char *t2;
     char *t3;
@@ -81,45 +81,45 @@ u8 isTallyRowShown(u16);
             waitSpriteFrames(arg0, 5, 1, 1);
             writeDecimalInt(gCounterSpriteA.text, D_80123BCE[i], 0);
             gCounterSpriteA.x = 0x68;
-            iy = y;
-            gCounterSpriteA.y = iy - 8;
+            rowY = y;
+            gCounterSpriteA.y = rowY - 8;
             spawnSpritePair(&gCounterSpriteA, i * 16 + 0x313, setSpriteTintBlue);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             D_800587EC[0].x = 0x87;
-            D_800587EC[0].y = iy - 8;
+            D_800587EC[0].y = rowY - 8;
             spawnSpritePair(&D_800587EC[0], i * 16 + 0x315, setSpriteTintBlue);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             writeDecimalInt(gCounterSpriteA.text, D_80123B38[i], 0);
             gCounterSpriteA.x = 0xA6;
-            gCounterSpriteA.y = iy - 8;
+            gCounterSpriteA.y = rowY - 8;
             spawnSpritePair(&gCounterSpriteA, i * 16 + 0x317, setSpriteTintBlue);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             D_800587EC[1].x = 0xC0;
-            D_800587EC[1].y = iy - 8;
+            D_800587EC[1].y = rowY - 8;
             spawnSpritePair(&D_800587EC[1], i * 16 + 0x319, setSpriteTintBlue);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             writeDecimalInt(gCounterSpriteA.text, D_80123B38[i] * D_80123BCE[i], 0);
             gCounterSpriteA.x = 0xDA;
-            gCounterSpriteA.y = iy - 8;
+            gCounterSpriteA.y = rowY - 8;
             spawnSpritePair(&gCounterSpriteA, i * 16 + 0x31B, setSpriteTintBlue);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             text = gCounterSpriteA.text;
             writeDecimalInt(text, getLevelTallyTarget(i), 0);
             gCounterSpriteA.x = 0x110;
-            gCounterSpriteA.y = iy - 8;
+            gCounterSpriteA.y = rowY - 8;
             spawnSpritePair(&gCounterSpriteA, i * 16 + 0x31D, setSpriteTintDefault);
             playSfx(8);
             waitSpriteFrames(arg0, 5, 1, 1);
             if (D_80123B38[i] * D_80123BCE[i] == getLevelTallyTarget(i)) {
-                data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
-                *data++ = 0xCA;
-                data[0] = iy - 9;
-                data[1] = (i + 1) * 16 + 0x30C;
+                fadeData = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
+                *fadeData++ = 0xCA;
+                fadeData[0] = rowY - 9;
+                fadeData[1] = (i + 1) * 16 + 0x30C;
             }
             y += 28.0f;
         }
@@ -135,22 +135,22 @@ u8 isTallyRowShown(u16);
     waitSpriteFrames(arg0, 30, 30, 1);
     writeDecimalInt(gCounterSpriteA.text, total, 0);
     gCounterSpriteA.x = 0xDA;
-    iy2 = y;
-    gCounterSpriteA.y = iy2 - 8;
+    totalRowY = y;
+    gCounterSpriteA.y = totalRowY - 8;
     spawnSpritePair(&gCounterSpriteA, 0x361, setSpriteTintBlue);
     playSfx(8);
     waitSpriteFrames(arg0, 15, 3, 1);
     text = gCounterSpriteA.text;
     writeDecimalInt(text, getTotalTallyTarget(), 0);
     gCounterSpriteA.x = 0x110;
-    gCounterSpriteA.y = iy2 - 8;
+    gCounterSpriteA.y = totalRowY - 8;
     spawnSpritePair(&gCounterSpriteA, 0x363, setSpriteTintDefault);
-    n = 2;
+    bonusLevel = 2;
     if (total == getTotalTallyTarget()) {
-        data = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
-        *data++ = 0xCA;
-        data[0] = iy2 - 9;
-        data[1] = 0x362;
+        fadeData = *(s32 **) (createEffectTask(runSpriteFadeTask, 0, 0, 0xFA, 0x800, 0, 0) + 0x24);
+        *fadeData++ = 0xCA;
+        fadeData[0] = totalRowY - 9;
+        fadeData[1] = 0x362;
     }
     playSfx(8);
     waitSpriteFrames(arg0, 250, 30, 1);
@@ -162,7 +162,7 @@ u8 isTallyRowShown(u16);
         pos.z = 0;
         pos.x = -307.2f;
         pos.y = 2432.0f;
-        if (D_80085830 == n) {
+        if (D_80085830 == bonusLevel) {
             playSfxFromBank(gSelectedSfxSlot, 0x1C);
             runCollectBurstEffect(gControllers, &pos, 6, 3);
         } else if (D_80085830 == 3) {
