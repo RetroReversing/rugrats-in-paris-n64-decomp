@@ -4694,7 +4694,7 @@
 <g><title>updateRowBoundedMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>spawnSplashBurst: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceRacerRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSparkDropEffect: {&#x27;matched&#x27;: 1}</title>
@@ -4727,7 +4727,7 @@
 <g><title>bounceObjCoord: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>polyHitsLinkedPoly: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkRacerLapCrossed: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSparksAtJoint17: {&#x27;matched&#x27;: 1}</title>
@@ -4763,7 +4763,7 @@
 <g><title>func_80121DAC_raw_slot_06: {&#x27;attempt&#x27;: 1}</title>
 <rect x="630.000" y="350" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80121DBC_raw_slot_00: {&#x27;matched&#x27;: 1}</title>
+<g><title>runRacerTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runProjectileTask: {&#x27;matched&#x27;: 1}</title>
@@ -4838,7 +4838,7 @@
 <g><title>updateActorTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateObjTransform: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRacerTrackPhysics: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runMenuEffectSequence: {&#x27;matched&#x27;: 1}</title>

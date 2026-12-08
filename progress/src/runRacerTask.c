@@ -93,7 +93,7 @@ void *getTableItem(void *, s32);
 s32 initTrackSet(void *, void *, s32);
 s32 playSfx(s32);
 void bounceObjCoord(void *, f32 *, s32 *);
-void func_80122A14_raw_slot_00(void *);
+void updateRacerTrackPhysics(void *);
 s32 updateAnimTrack(void *);
 s32 resetSkeletonPose(void *);
 void spawnObjSlotAlt(void *, f32, s32);
@@ -101,8 +101,8 @@ void addOwnerSlotEntry(void *, f32, f32, s32);
 f64 atan2(f64, f64);
 f32 vec3Length(void *);
 void spawnScaledHudSprite(void *, u16);
-s32 func_80121BA8_raw_slot_00(void *);
-void func_80121938_raw_slot_00(void *, u16);
+s32 checkRacerLapCrossed(void *);
+void advanceRacerRow(void *, u16);
 void copyOrBuildMtx(s32, void *, void *);
 void waitFrames(s32);
 void stopSfxVoice(s32);
@@ -138,26 +138,26 @@ extern RcRow D_801234C0[];
 #define TWO_PI 6.283185f
 #define PI 3.1415925f
 
-void func_80121DBC_raw_slot_00(void) {
+/* Racer task: spawns a racer, follows its waypoint path with turn and speed steering, counts laps, and ends on the finish or after the final lap. */ void runRacerTask(void) {
     u8 work[0x30];
-    RcVec3 target;
+    RcVec3 waypoint;
     RcVec3 delta;
-    f32 bounceVel;
-    s32 bounceTimer;
+    f32 hopVel;
+    s32 hopTimer;
     RcParams *params;
     RcShadow *shadow;
     RcActor *obj;
     RcModel *model;
     u8 *path;
     u16 start;
-    u16 idx;
+    u16 rowIdx;
     u8 spawned;
     u8 wait;
     u8 seg;
     u8 point;
-    u16 countdown;
-    u16 laps;
-    u16 cooldown;
+    u16 finishCountdown;
+    u16 lapCount;
+    u16 lapCooldown;
     s32 voice;
     f32 ang;
     f32 rot;
@@ -165,7 +165,7 @@ void func_80121DBC_raw_slot_00(void) {
     f32 dist;
     f32 c;
     f32 s;
-    f32 half;
+    f32 shadowOffset;
     f32 scale;
     f32 edge;
 
@@ -173,18 +173,18 @@ void func_80121DBC_raw_slot_00(void) {
     params = gCurrentTask->data;
     seg = 0xFF;
     wait = 0;
-    countdown = 0;
-    laps = 0;
+    finishCountdown = 0;
+    lapCount = 0;
     start = params->start;
-    idx = params->id - 1;
-    cooldown = 0;
+    rowIdx = params->id - 1;
+    lapCooldown = 0;
     if (start == 0xFFFF) {
         waitFrames(10);
         spawned = 1;
-        countdown = 50;
+        finishCountdown = 50;
     }
-    shadow = spawnEffectObject(0x1FF, splashSetBaseId[idx], 0.0f, 0.0f, 0.0f, 5);
-    scale = D_801235C8[idx];
+    shadow = spawnEffectObject(0x1FF, splashSetBaseId[rowIdx], 0.0f, 0.0f, 0.0f, 5);
+    scale = D_801235C8[rowIdx];
     shadow->kind = 0x1A;
     shadow->scaleZ = scale;
     shadow->scaleX = scale;
@@ -194,14 +194,14 @@ void func_80121DBC_raw_slot_00(void) {
         start = *path++;
         wait = *path++;
         seg = *path;
-        target.x = gPathPoints[seg].x;
-        target.y = gPathPoints[seg].y;
-        target.z = gPathPoints[seg].z;
+        waypoint.x = gPathPoints[seg].x;
+        waypoint.y = gPathPoints[seg].y;
+        waypoint.z = gPathPoints[seg].z;
         path++;
     }
     obj = (RcActor *)allocZeroedChunk();
     D_80123BE8 = obj;
-    model = getChainLinkValue(&gResourceRequestList, idx + 2);
+    model = getChainLinkValue(&gResourceRequestList, rowIdx + 2);
     model->minX = -85.3248f;
     model->minY = 25.6f;
     model->minZ = -128.0f;
@@ -232,32 +232,32 @@ void func_80121DBC_raw_slot_00(void) {
     obj->unk198 = work;
     obj->unk19C = 0;
     *(RcActor **)gCurrentTask->data = obj;
-    initTrackTiming(obj, gRaceRows[idx].timingA, gRaceRows[idx].timingB, 10, 0, 8);
+    initTrackTiming(obj, gRaceRows[rowIdx].timingA, gRaceRows[rowIdx].timingB, 10, 0, 8);
     obj->inst->track->flags |= 4;
-    initTrackSet(getTableItem(gEffectTrackTable, D_80123538[idx * 2]), obj->inst->track, 0);
-    bounceTimer = 0x12;
-    bounceVel = 10.24f;
-    voice = playSfx(gRaceRows[idx].sfx);
+    initTrackSet(getTableItem(gEffectTrackTable, D_80123538[rowIdx * 2]), obj->inst->track, 0);
+    hopTimer = 0x12;
+    hopVel = 10.24f;
+    voice = playSfx(gRaceRows[rowIdx].sfx);
     for (;;) {
-        bounceObjCoord(obj, &bounceVel, &bounceTimer);
-        func_80122A14_raw_slot_00(obj);
+        bounceObjCoord(obj, &hopVel, &hopTimer);
+        updateRacerTrackPhysics(obj);
         if (obj->inst->track->active != 0 && !(updateAnimTrack(obj->inst->track) & 0xFF)) {
             resetSkeletonPose(obj->inst->track);
         }
-        if (cooldown != 0) {
-            spawnObjSlotAlt(obj, gRaceRows[idx].turn * 4.0f, 0);
+        if (lapCooldown != 0) {
+            spawnObjSlotAlt(obj, gRaceRows[rowIdx].turn * 4.0f, 0);
         } else if (spawned) {
-            addOwnerSlotEntry(obj, gRaceRows[idx].speed, obj->rot, 0);
-            countdown--;
-            if (countdown == 0) {
+            addOwnerSlotEntry(obj, gRaceRows[rowIdx].speed, obj->rot, 0);
+            finishCountdown--;
+            if (finishCountdown == 0) {
                 break;
             }
         } else if (wait != 0) {
             wait--;
         } else {
-            delta.x = target.x - obj->pos.x;
+            delta.x = waypoint.x - obj->pos.x;
             delta.y = 0.0f;
-            delta.z = target.z - obj->pos.z;
+            delta.z = waypoint.z - obj->pos.z;
             ang = atan2(delta.x, delta.z);
             while (ang >= TWO_PI) {
                 ang -= TWO_PI;
@@ -282,16 +282,16 @@ void func_80121DBC_raw_slot_00(void) {
             }
             dist = vec3Length(&delta);
             if (diff > 0.61086524f) {
-                spawnObjSlotAlt(obj, gRaceRows[idx].turn, 0);
+                spawnObjSlotAlt(obj, gRaceRows[rowIdx].turn, 0);
             } else if (diff < -0.61086524f) {
-                spawnObjSlotAlt(obj, -gRaceRows[idx].turn, 0);
+                spawnObjSlotAlt(obj, -gRaceRows[rowIdx].turn, 0);
             } else {
                 if (dist > 896.0f) {
-                    addOwnerSlotEntry(obj, gRaceRows[idx].speed, ang, 0);
+                    addOwnerSlotEntry(obj, gRaceRows[rowIdx].speed, ang, 0);
                 } else if (dist > 512.0f) {
-                    addOwnerSlotEntry(obj, gRaceRows[idx].speed / 2.0f, ang, 0);
+                    addOwnerSlotEntry(obj, gRaceRows[rowIdx].speed / 2.0f, ang, 0);
                 } else if (dist > 256.0f) {
-                    addOwnerSlotEntry(obj, gRaceRows[idx].speed / 3.0f, ang, 0);
+                    addOwnerSlotEntry(obj, gRaceRows[rowIdx].speed / 3.0f, ang, 0);
                 } else if (dist < 25.6f) {
                     if (seg == 0xFE) {
                         break;
@@ -300,14 +300,14 @@ void func_80121DBC_raw_slot_00(void) {
                     seg = *path++;
                     if (seg == 0xFE) {
                         point = *path;
-                        target.x = gWaypointPositions[point].x;
-                        target.y = gWaypointPositions[point].y;
-                        target.z = gWaypointPositions[point].z;
+                        waypoint.x = gWaypointPositions[point].x;
+                        waypoint.y = gWaypointPositions[point].y;
+                        waypoint.z = gWaypointPositions[point].z;
                         path++;
                     } else {
-                        target.x = gPathPoints[seg].x;
-                        target.y = gPathPoints[seg].y;
-                        target.z = gPathPoints[seg].z;
+                        waypoint.x = gPathPoints[seg].x;
+                        waypoint.y = gPathPoints[seg].y;
+                        waypoint.z = gPathPoints[seg].z;
                     }
                 } else {
                     obj->unkA0 = 0;
@@ -316,38 +316,38 @@ void func_80121DBC_raw_slot_00(void) {
                     obj->pos.z += delta.z / 8.0f;
                 }
                 if (diff > 0.08726646f) {
-                    spawnObjSlotAlt(obj, gRaceRows[idx].turn, 0);
+                    spawnObjSlotAlt(obj, gRaceRows[rowIdx].turn, 0);
                 } else if (diff < -0.08726646f) {
-                    spawnObjSlotAlt(obj, -gRaceRows[idx].turn, 0);
+                    spawnObjSlotAlt(obj, -gRaceRows[rowIdx].turn, 0);
                 }
             }
         }
-        half = D_80123BE4 / 3.0f;
-        shadow->x = obj->pos.x + half;
+        shadowOffset = D_80123BE4 / 3.0f;
+        shadow->x = obj->pos.x + shadowOffset;
         shadow->y = 140.8f;
-        shadow->z = obj->pos.z - half;
+        shadow->z = obj->pos.z - shadowOffset;
         shadow->rot = obj->rot;
-        spawnScaledHudSprite(obj, idx);
-        if (cooldown != 0) {
-            cooldown--;
+        spawnScaledHudSprite(obj, rowIdx);
+        if (lapCooldown != 0) {
+            lapCooldown--;
         }
-        if ((func_80121BA8_raw_slot_00(obj) & 0xFF) && (!spawned & !cooldown)) {
+        if ((checkRacerLapCrossed(obj) & 0xFF) && (!spawned & !lapCooldown)) {
             playSfx(0x41);
-            if ((idx + 1 == 4) & (laps == 0)) {
+            if ((rowIdx + 1 == 4) & (lapCount == 0)) {
                 playSfx(0x42);
-                cooldown = 20;
-                laps++;
-                addOwnerSlotEntry(obj, gRaceRows[idx].speed * 6.0f, gLinkedActors[0]->rot, 0);
+                lapCooldown = 20;
+                lapCount++;
+                addOwnerSlotEntry(obj, gRaceRows[rowIdx].speed * 6.0f, gLinkedActors[0]->rot, 0);
             } else {
                 if (D_80123BE8 == obj) {
                     D_80123BE8 = NULL;
                 }
-                if (idx + 1 == 6) {
+                if (rowIdx + 1 == 6) {
                     D_80123BCD = 1;
                 } else {
-                    func_80121938_raw_slot_00(obj, idx);
+                    advanceRacerRow(obj, rowIdx);
                 }
-                initTrackSet(getTableItem(gEffectTrackTable, D_80123538[idx * 2 + 1]), obj->inst->track, 0);
+                initTrackSet(getTableItem(gEffectTrackTable, D_80123538[rowIdx * 2 + 1]), obj->inst->track, 0);
                 do {
                     obj->pos.x = D_80123BC0.x;
                     obj->pos.y = D_80123BC0.y;
@@ -361,7 +361,7 @@ void func_80121DBC_raw_slot_00(void) {
                     waitFrames(1);
                 } while (gLinkedActors[0]->inst->track->frame < 8);
                 playSfx(D_80123BCD ? 0x4B : 0x44);
-                D_80123BCE[idx]++;
+                D_80123BCE[rowIdx]++;
                 break;
             }
         }

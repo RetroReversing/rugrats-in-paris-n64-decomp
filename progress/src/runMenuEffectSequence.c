@@ -17,7 +17,7 @@ extern s16 D_80123BCE[6];
 extern u16 D_80123BDA;
 extern s32 D_80123BE8;
 extern char func_8012125C_raw_slot_00[];
-extern char func_80121DBC_raw_slot_00[];
+extern char runRacerTask[];
 void runSpriteSequence();
 void recordMenuChoice();
 char *createEffectTask();
@@ -52,7 +52,7 @@ s32 runResultsTally();
             while (D_80123BDA >= 4) {
                 waitFrames(1);
             }
-            dest = *(Dst **)(createEffectTask(func_80121DBC_raw_slot_00, func_8012125C_raw_slot_00, 0, 0xFA, 0x800, 0, 0) + 0x24);
+            dest = *(Dst **)(createEffectTask(runRacerTask, func_8012125C_raw_slot_00, 0, 0xFA, 0x800, 0, 0) + 0x24);
             dest->a = entry->a;
             dest->b = entry->b;
             dest->c = entry->c;

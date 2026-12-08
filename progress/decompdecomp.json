@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767754.004686,
- "revision": 5151,
+ "saved_at": 1796767762.0515652,
+ "revision": 5152,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "120768:2147601344": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "emitIrisWipeDisplayList",
-   "vram": 2147601344
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24495,7 +24480,7 @@
    "matched_by": "manual-cfaab91957344560",
    "readable": true
   },
-  "spawnSplashBurst": {
+  "advanceRacerRow": {
    "vram": 2148669752,
    "matched_by": "manual-a4c45dc8b6fc4103",
    "readable": true
@@ -24550,7 +24535,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "polyHitsLinkedPoly": {
+  "checkRacerLapCrossed": {
    "vram": 2148670376,
    "matched_by": "manual-f01ff14a983b4fd8",
    "readable": true
@@ -24610,10 +24595,10 @@
    "best_score": 165,
    "best_by": "manual-c258bf1b56ec4650"
   },
-  "func_80121DBC_raw_slot_00": {
+  "runRacerTask": {
    "vram": 2148670908,
    "matched_by": "manual-662e0113a5824ef3",
-   "readable": false
+   "readable": true
   },
   "runProjectileTask": {
    "vram": 2148671152,
@@ -24740,7 +24725,7 @@
    "matched_by": "manual-6cd9341694484e7d",
    "readable": true
   },
-  "updateObjTransform": {
+  "updateRacerTrackPhysics": {
    "vram": 2148674068,
    "matched_by": "autopilot",
    "readable": true
@@ -25666,7 +25651,7 @@
   "freeAttachedDebris": "local_source_1129576400576",
   "runDuelResultTask": "local_source_1129576400519",
   "updateRowBoundedMotion": "local_source_1129576400579",
-  "spawnSplashBurst": "local_source_1129576400410",
+  "advanceRacerRow": "local_source_1129576400410",
   "spawnSparkDropEffect": "local_source_1129576400472",
   "repelAndFacePlayer": "local_source_1129576400365",
   "onRacerPairRemoved": "local_source_1129576400430",
@@ -25676,7 +25661,7 @@
   "loadCharacterCueAssets": "local_source_1129576400522",
   "spawnBottomRightSprite": "local_source_1129576400473",
   "spawnSparksAtJoint13": "local_source_1129576400435",
-  "polyHitsLinkedPoly": "local_source_1129576400411",
+  "checkRacerLapCrossed": "local_source_1129576400411",
   "spawnSparksAtJoint17": "local_source_1129576400436",
   "refreshCounterDisplay": "local_source_1129576400412",
   "updateObjFrame": "local_source_1129576400479",
@@ -25703,7 +25688,7 @@
   "sfxFadeLoopTask": "local_source_1129576400449",
   "checkPortalTrigger": "local_source_1129576400371",
   "updateSteeredActor": "local_source_1129576400450",
-  "updateObjTransform": "local_source_1129576400414",
+  "updateRacerTrackPhysics": "local_source_1129576400414",
   "runMenuEffectSequence": "local_source_1129576400638",
   "stepLinkedActor": "local_source_1129576400643",
   "smoothLinkedEndpoints": "local_source_1129576400639",
@@ -35101,7 +35086,7 @@
    "status": "open"
   },
   {
-   "name": "spawnSplashBurst",
+   "name": "advanceRacerRow",
    "vram": 2148669752,
    "size": 564,
    "status": "open"
@@ -35167,7 +35152,7 @@
    "status": "open"
   },
   {
-   "name": "polyHitsLinkedPoly",
+   "name": "checkRacerLapCrossed",
    "vram": 2148670376,
    "size": 52,
    "status": "open"
@@ -35246,7 +35231,7 @@
    "status": "open"
   },
   {
-   "name": "func_80121DBC_raw_slot_00",
+   "name": "runRacerTask",
    "vram": 2148670908,
    "size": 3160,
    "status": "open"
@@ -35403,7 +35388,7 @@
    "status": "open"
   },
   {
-   "name": "updateObjTransform",
+   "name": "updateRacerTrackPhysics",
    "vram": 2148674068,
    "size": 84,
    "status": "open"
@@ -48826,7 +48811,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80121938_raw_slot_00",
+   "name": "advanceRacerRow",
    "address": 2148669752,
    "size": 564,
    "kind": "func"
@@ -48952,7 +48937,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80121BA8_raw_slot_00",
+   "name": "checkRacerLapCrossed",
    "address": 2148670376,
    "size": 52,
    "kind": "func"
@@ -49081,7 +49066,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80121DBC_raw_slot_00",
+   "name": "runRacerTask",
    "address": 2148670908,
    "size": 3160,
    "kind": "func"
@@ -49364,7 +49349,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80122A14_raw_slot_00",
+   "name": "updateRacerTrackPhysics",
    "address": 2148674068,
    "size": 84,
    "kind": "func"
@@ -53049,7 +53034,7 @@
   },
   {
    "address": 2148133160,
-   "type": "Proj *[4]",
+   "type": "RcActor *[]",
    "source": "match"
   },
   {
@@ -54164,7 +54149,7 @@
   },
   {
    "address": 2148628516,
-   "type": "PTask *",
+   "type": "RcTask *",
    "source": "match"
   },
   {
