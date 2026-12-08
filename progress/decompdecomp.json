@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767582.56352,
- "revision": 5128,
+ "saved_at": 1796767608.814894,
+ "revision": 5130,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16286,6 +16286,20 @@
    "timeout": 20,
    "function": "runDebrisSpawnTask",
    "vram": 2148683280
+  },
+  "516240:2148684224": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "function": "runCreditsScript",
+   "vram": 2148684224
   }
  },
  "instructions": "",
@@ -17027,7 +17041,8 @@
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
   "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_05_02_08DAB0": "common_raw_slot_05_02_08DAB0.h"
+  "raw_slot_05_02_08DAB0": "common_raw_slot_05_02_08DAB0.h",
+  "raw_slot_01_08": "common_raw_slot_01_08.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24928,7 +24943,7 @@
   "runCreditsScript": {
    "vram": 2148684224,
    "matched_by": "manual-0f1e2de83ce542d3",
-   "readable": false
+   "readable": true
   },
   "spawnProjectile": {
    "vram": 2148684408,
@@ -46668,6 +46683,12 @@
    "kind": "bss"
   },
   {
+   "name": "gCreditsScript",
+   "address": 2148264980,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gStreamOffsets",
    "address": 2148264984,
    "size": 4,
@@ -47442,6 +47463,12 @@
    "kind": "bss"
   },
   {
+   "name": "gCreditsHoldFrames",
+   "address": 2148645056,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "gMenuRunState",
    "address": 2148645058,
    "size": 2,
@@ -47463,6 +47490,12 @@
    "name": "__osBaseCounter",
    "address": 2148645076,
    "size": 6,
+   "kind": "bss"
+  },
+  {
+   "name": "gCreditsSpriteIndex",
+   "address": 2148645080,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -50058,6 +50091,18 @@
   {
    "name": "gMenuItemWidthB",
    "address": 2148695534,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "gCreditsFinished",
+   "address": 2148695542,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gCreditsFadeFrames",
+   "address": 2148695548,
    "size": 2,
    "kind": "data"
   }
