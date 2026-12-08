@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767637.7758331,
- "revision": 5134,
+ "saved_at": 1796767645.097416,
+ "revision": 5135,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16243,8 +16243,7 @@
     "-O2",
     "-g",
     "-fno-strength-reduce"
-   ],
-   "timeout": 20
+   ]
   },
   "348304:2147828880": {
    "vram": 2147828880,
@@ -24736,10 +24735,10 @@
    "matched_by": "manual-9928613640e44d4a",
    "readable": true
   },
-  "func_80133828": {
+  "spawnResultsScreen": {
    "vram": 2148674472,
    "matched_by": "manual-2a45bf5ec8bd4e21",
-   "readable": false
+   "readable": true
   },
   "stepLinkedActor": {
    "vram": 2148674684,
@@ -35401,7 +35400,7 @@
    "status": "open"
   },
   {
-   "name": "func_80133828",
+   "name": "spawnResultsScreen",
    "vram": 2148674472,
    "size": 972,
    "status": "open"
@@ -49344,6 +49343,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnResultsScreen",
+   "address": 2148674472,
+   "size": 972,
+   "kind": "func"
+  },
+  {
    "name": "stepLinkedActor",
    "address": 2148674684,
    "size": 680,
@@ -53507,7 +53512,7 @@
   },
   {
    "address": 2148270312,
-   "type": "Rec9",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -54782,7 +54787,7 @@
   },
   {
    "address": 2148661242,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {

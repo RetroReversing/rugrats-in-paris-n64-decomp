@@ -21,22 +21,22 @@ extern s32 D_801254C0;
 extern s32 D_801254C4;
 extern struct { u8 pad[5]; u8 flag; u8 pad2[0x2E]; LevelInfo *info; } quadHitsEntity;
 
-void func_80133828(void) {
-    void *a;
-    void *b;
-    void *c;
+/* Spawns the results screen: the level and stage sprites, the label text with the pending counts per entry, and a tint for each entry that changed, then the total. */ void spawnResultsScreen(void) {
+    void *leftSprite;
+    void *rightSprite;
+    void *iconSprite;
     s8 *buf;
     s32 k;
     s32 value;
 
     quadHitsEntity.flag = 1;
     D_801254C4 = 0;
-    a = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
-    b = spawnSpritePos(0xCD00, 0x11000015, (f32)((u16)getPendingEntryByte14(0x11000014) + 0x19), 40.0f, 0);
-    c = spawnSpritePos(0xCD00, D_8005A228[gSelectedSfxSlot], 61.0f, 145.0f, 0);
-    setSpriteLayer(a, 0x12C);
-    setSpriteLayer(b, 0x12C);
-    setSpriteLayer(c, 0x12B);
+    leftSprite = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
+    rightSprite = spawnSpritePos(0xCD00, 0x11000015, (f32)((u16)getPendingEntryByte14(0x11000014) + 0x19), 40.0f, 0);
+    iconSprite = spawnSpritePos(0xCD00, D_8005A228[gSelectedSfxSlot], 61.0f, 145.0f, 0);
+    setSpriteLayer(leftSprite, 0x12C);
+    setSpriteLayer(rightSprite, 0x12C);
+    setSpriteLayer(iconSprite, 0x12B);
     buf = D_80123F98.buf;
     writeDecimalInt(buf, D_8011F7FA, 1);
     D_80123F98.x = 0xB6;

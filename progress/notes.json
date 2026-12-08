@@ -8940,6 +8940,14 @@
   "score_after": 5155
  },
  {
+  "function": "clearSceneResources",
+  "text": "Profile probe: this saved C scores 10373 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796480543.512224,
+  "score_before": 15715,
+  "score_after": 10373
+ },
+ {
   "function": "emitTexturedTriangle",
   "text": "Profile probe: this saved C scores 5380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 7035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9864,7 +9872,7 @@
   "score_after": 9721
  },
  {
-  "function": "func_80133828",
+  "function": "spawnResultsScreen",
   "text": "Not matched. Best under the project profile is still 9666 (saved). My structured rewrite scored 11495 (228 instructions against the target's 243). It uses ptab = (s32**)(func_80124E10+0x38C), tbl = *(s32**)(func_801254DC+0x34), freeActorDebris+0x7C as the running total, and an if/else chain for the tints. Differences: the target uses getPendingEntryByte14() with an andi 0xffff mask (4 of them), where mine masks with 0xff. The target also keeps &D_80123F98 in a saved register ($s3, via addiu $a0,$s3,-8, which is D_80123FA0-8), where mine reloads the address each time. And 0x11000014 is built with lui+ori three times. Next step: declare D_80123FA0 as the base of a struct, so spawnSpriteList(&D_80123FA0 - 2) shares the address register. Declare getPendingEntryByte14 as returning u16 or s32.",
   "by": "claude-sonnet-10",
   "created_at": 1796593411.448821,
@@ -9896,6 +9904,15 @@
   "created_at": 1796593856.379053,
   "score_before": 7635,
   "score_after": 7635
+ },
+ {
+  "function": "clearSceneResources",
+  "text": "Saved best 9844 (src 76c7a7e0de35) still best. This session: do-while with separate o18/o34/o28 offset vars scored 23278 (worse; compiler hoists table bases into fp/s regs, 0x48 frame vs target 0x40). Earlier for-loop with i*stride 21228. Target uses s0-s6 only, no fp. Next step: restore saved_best and try the pointer-walking form (char *p18 = gDebrisOwner; p18 += 0x18) instead of base+offset so bases aren't hoisted.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594181.104702,
+  "score_before": 9844,
+  "score_after": 9844,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
  },
  {
   "function": "emitTexturedTriangle",
@@ -10261,7 +10278,7 @@
   "score_after": 2125
  },
  {
-  "function": "func_80133828",
+  "function": "spawnResultsScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (turn allowance nearly used). Prior best 9666 saved; structured rewrite 11495 per earlier notes. Next step: use getPendingEntryByte14() with u16 mask (4 uses) and the if/else tint chain with ptab=(s32**)(func_80124E10+0x38C), compile and diff.",
   "by": "claude-sonnet-10",
   "created_at": 1796595904.889527,
@@ -10276,6 +10293,14 @@
   "score_before": 8039,
   "score_after": 8039,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
+ },
+ {
+  "function": "clearSceneResources",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. History: do-while with offset vars 23278, for-loop 21228, best saved 9844 (8109 under -O2 -g via try_compiler, not applied). Target uses s0-s6 only, no fp, frame 0x40. Next step: pointer-walking (p += 0x18) in the row loop so table bases aren't hoisted into fp.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595952.84237,
+  "score_before": 9844,
+  "score_after": 9844
  },
  {
   "function": "runProjectileTask",
@@ -10566,30 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "clearSceneResources",
-  "text": "Profile probe: this saved C scores 10373 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796480543.512224,
-  "score_before": 15715,
-  "score_after": 10373
- },
- {
-  "function": "clearSceneResources",
-  "text": "Saved best 9844 (src 76c7a7e0de35) still best. This session: do-while with separate o18/o34/o28 offset vars scored 23278 (worse; compiler hoists table bases into fp/s regs, 0x48 frame vs target 0x40). Earlier for-loop with i*stride 21228. Target uses s0-s6 only, no fp. Next step: restore saved_best and try the pointer-walking form (char *p18 = gDebrisOwner; p18 += 0x18) instead of base+offset so bases aren't hoisted.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594181.104702,
-  "score_before": 9844,
-  "score_after": 9844,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a2e74d3b5a67f571186d173b79f3257fa46595c646d3ada8dd27ee87551b264c"
- },
- {
-  "function": "clearSceneResources",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. History: do-while with offset vars 23278, for-loop 21228, best saved 9844 (8109 under -O2 -g via try_compiler, not applied). Target uses s0-s6 only, no fp, frame 0x40. Next step: pointer-walking (p += 0x18) in the row loop so table bases aren't hoisted into fp.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595952.84237,
-  "score_before": 9844,
-  "score_after": 9844
  }
 ]
