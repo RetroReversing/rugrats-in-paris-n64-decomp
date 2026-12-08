@@ -18,7 +18,7 @@ extern u8 runPressStartBlink[];
 s8 randomIndex(s32);
 void waitFrames(s32);
 void runSceneTransition(s32);
-void func_8000B7C8(void);
+void clearSceneResources(void);
 void loadStreamEntry(s32);
 void setBackdropDepth(f32);
 void setNegatedDepth(f32);
@@ -54,7 +54,7 @@ void func_80001F34(void) {
     gSpriteSequenceFlags.flags |= 0x200;
     waitFrames(2);
     runSceneTransition(1);
-    func_8000B7C8();
+    clearSceneResources();
     gSpriteSequenceFlags.flags &= ~0x142;
     loadStreamEntry(gSfxVariant);
     setBackdropDepth(256.0f);

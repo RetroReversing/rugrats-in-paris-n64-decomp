@@ -40,7 +40,7 @@ extern ChainNode *D_8011BF0C;
 extern s32 gTextureBufferSize;
 extern ChainNode *D_8011FD8C;
 
-void func_8000B7C8(void) {
+/* Frees everything a scene owns before the next one loads: pending block lists, sprites, script nodes, lights, sound, and each chain of heap-allocated lists and textures, then zeroes the linked-actor tables. */ void clearSceneResources(void) {
     ChainNode *node;
     PtrList *list;
     u32 i;
@@ -56,14 +56,14 @@ void func_8000B7C8(void) {
     s32 *tbl;
     s32 *q;
     s32 pad[4];
-    s32 k;
+    s32 chainByteOff;
     u32 m;
-    s32 o18;
+    s32 slotByteOff;
     s32 h;
-    s32 o34;
-    s32 o28;
-    s32 neg;
-    u8 *dbr;
+    s32 slotStride34Off;
+    s32 slotStride28Off;
+    s32 noHandle;
+    u8 *slotOwnerBase;
 
     gTransitionTimer = 0;
     freePendingBlockLists(0);
@@ -71,53 +71,53 @@ void func_8000B7C8(void) {
     freeSpriteList();
     freeScriptNodeList();
     freeAllLights();
-    neg = -1;
-    dbr = (u8 *)gDebrisOwner;
+    noHandle = -1;
+    slotOwnerBase = (u8 *)gDebrisOwner;
     gMenuFlags &= ~4;
     stopAllSfx();
-    o28 = 0;
-    o34 = 0;
+    slotStride28Off = 0;
+    slotStride34Off = 0;
     resetSceneState();
-    o18 = 0;
+    slotByteOff = 0;
     for (; i < 2; i++) {
         releaseBackdropTaskSlot(i);
-        h = *(s32 *)((u8 *)D_800BCC74 + o18);
+        h = *(s32 *)((u8 *)D_800BCC74 + slotByteOff);
         if (h != 0) {
-            k = o18;
+            chainByteOff = slotByteOff;
             do {
-                releaseSlotHandle((void *)(k + (s32)dbr), h);
-                h = *(s32 *)((u8 *)D_800BCC74 + k);
+                releaseSlotHandle((void *)(chainByteOff + (s32)slotOwnerBase), h);
+                h = *(s32 *)((u8 *)D_800BCC74 + chainByteOff);
             } while (h != 0);
         }
-        h = *(s32 *)((u8 *)D_800BCC6C + o18);
+        h = *(s32 *)((u8 *)D_800BCC6C + slotByteOff);
         if (h != 0) {
-            k = o18;
+            chainByteOff = slotByteOff;
             do {
-                releaseSlotHandle((void *)(k + (s32)dbr), h);
-                h = *(s32 *)((u8 *)D_800BCC6C + k);
+                releaseSlotHandle((void *)(chainByteOff + (s32)slotOwnerBase), h);
+                h = *(s32 *)((u8 *)D_800BCC6C + chainByteOff);
             } while (h != 0);
         }
-        if (*(s32 *)((u8 *)D_800BCC7C + o18) != neg) {
-            releaseEntry(*(s32 *)((u8 *)D_800BCC7C + o18));
-            *(s32 *)((u8 *)D_800BCC7C + o18) = neg;
+        if (*(s32 *)((u8 *)D_800BCC7C + slotByteOff) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)D_800BCC7C + slotByteOff));
+            *(s32 *)((u8 *)D_800BCC7C + slotByteOff) = noHandle;
         }
-        if (*(s32 *)((u8 *)D_801177D0 + o34) != neg) {
-            releaseEntry(*(s32 *)((u8 *)D_801177D0 + o34));
-            *(s32 *)((u8 *)D_801177D0 + o34) = neg;
+        if (*(s32 *)((u8 *)D_801177D0 + slotStride34Off) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)D_801177D0 + slotStride34Off));
+            *(s32 *)((u8 *)D_801177D0 + slotStride34Off) = noHandle;
         }
         m = (u32)gSlotEventHandles;
         slot = (s32 *)m + i;
-        if (*slot != neg) {
+        if (*slot != noHandle) {
             releaseEntry(*slot);
-            *slot = neg;
+            *slot = noHandle;
         }
-        if (*(s32 *)((u8 *)D_800BFE84 + o28) != neg) {
-            releaseEntry(*(s32 *)((u8 *)D_800BFE84 + o28));
-            *(s32 *)((u8 *)D_800BFE84 + o28) = neg;
+        if (*(s32 *)((u8 *)D_800BFE84 + slotStride28Off) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)D_800BFE84 + slotStride28Off));
+            *(s32 *)((u8 *)D_800BFE84 + slotStride28Off) = noHandle;
         }
-        o28 += 0x28;
-        o34 += 0x34;
-        o18 += 0x18;
+        slotStride28Off += 0x28;
+        slotStride34Off += 0x34;
+        slotByteOff += 0x18;
     }
     head = &D_800C05F4;
     node = *head;

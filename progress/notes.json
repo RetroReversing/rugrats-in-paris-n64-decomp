@@ -8940,7 +8940,7 @@
   "score_after": 5155
  },
  {
-  "function": "func_8000B7C8",
+  "function": "clearSceneResources",
   "text": "Profile probe: this saved C scores 10373 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796480543.512224,
@@ -9906,7 +9906,7 @@
   "score_after": 7635
  },
  {
-  "function": "func_8000B7C8",
+  "function": "clearSceneResources",
   "text": "Saved best 9844 (src 76c7a7e0de35) still best. This session: do-while with separate o18/o34/o28 offset vars scored 23278 (worse; compiler hoists table bases into fp/s regs, 0x48 frame vs target 0x40). Earlier for-loop with i*stride 21228. Target uses s0-s6 only, no fp. Next step: restore saved_best and try the pointer-walking form (char *p18 = gDebrisOwner; p18 += 0x18) instead of base+offset so bases aren't hoisted.",
   "by": "claude-sonnet-10",
   "created_at": 1796594181.104702,
@@ -9922,6 +9922,15 @@
   "score_before": 5825,
   "score_after": 5825,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:9578c205cc81cabbdcf0c03b7fb5f41e18adcb16f36a9f97d9e4c88be33f0eb4"
+ },
+ {
+  "function": "runProjectileTask",
+  "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594226.963643,
+  "score_before": 14119,
+  "score_after": 14119,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
  },
  {
   "function": "runCreditsScript",
@@ -10286,12 +10295,20 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:7ab46452038c93db73d1d3ae30063b96a4068ec01faa6dfbc6563fb7799ecf10"
  },
  {
-  "function": "func_8000B7C8",
+  "function": "clearSceneResources",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. History: do-while with offset vars 23278, for-loop 21228, best saved 9844 (8109 under -O2 -g via try_compiler, not applied). Target uses s0-s6 only, no fp, frame 0x40. Next step: pointer-walking (p += 0x18) in the row loop so table bases aren't hoisted into fp.",
   "by": "claude-sonnet-10",
   "created_at": 1796595952.84237,
   "score_before": 9844,
   "score_after": 9844
+ },
+ {
+  "function": "runProjectileTask",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (309 insns, saved best 14119). Next step: replace M2C_FIELD with a task-object struct (0x68 pos, 0xA0 vel, 0x28 state) and write the goto loops as while/for loops.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595957.074712,
+  "score_before": 14119,
+  "score_after": 14119
  },
  {
   "function": "runCreditsScript",
@@ -10425,6 +10442,15 @@
   "created_at": 1796610237.289451,
   "score_before": 1,
   "score_after": 1
+ },
+ {
+  "function": "runProjectileTask",
+  "text": "opus-rip-29: blocked by a callee boundary. The call jal 0x80121D9C is the real entry of func_80121DAC_raw_slot_06 (start 16 bytes late, see its notes); no symbol exists at 0x80121D9C, so the judge charges an unknown callee and a C cast ((u8 *)func_80111FB0 + 0x1C) makes cc1 emit 'jal $31,sym+28', which as rejects. Fix that boundary first. Rewrite from the sibling runDebrisTask (2837, submitted): typed Actor/Fx records, overlay globals as D_801230FC/D_80123108 (f32[3]), D_8012311A u8, D_80123120 Actor*[10], D_801230E0, D_801230EC; floats 5120, 2.5, 7680, 665.6, 384, 256, -1280, 768, 3.1415925, -1664. Remaining rows: target keeps &D_801230FC/&D_80123108/&slots in s4/s5/s6 hoisted out of the first loop (write the copy inside the break arm with pointer locals), stores order m19C before bufB.",
+  "by": "manual-979620cab9014ba3",
+  "created_at": 1796610531.4531991,
+  "score_before": 13230,
+  "score_after": 2837,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
  },
  {
   "function": "func_801201CC_raw_slot_00",
@@ -10565,31 +10591,5 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "runProjectileTask",
-  "text": "Large (309 insns), saved best 14119, not worked this session. Restore get_candidate(base=\"saved_best\"). Next step: replace M2C_FIELD accesses with real structs for task obj (0x68 pos, 0xA0 vel, 0x28 state) and write loops as while/for instead of gotos.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594226.963643,
-  "score_before": 14119,
-  "score_after": 14119,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
- },
- {
-  "function": "runProjectileTask",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (309 insns, saved best 14119). Next step: replace M2C_FIELD with a task-object struct (0x68 pos, 0xA0 vel, 0x28 state) and write the goto loops as while/for loops.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595957.074712,
-  "score_before": 14119,
-  "score_after": 14119
- },
- {
-  "function": "runProjectileTask",
-  "text": "opus-rip-29: blocked by a callee boundary. The call jal 0x80121D9C is the real entry of func_80121DAC_raw_slot_06 (start 16 bytes late, see its notes); no symbol exists at 0x80121D9C, so the judge charges an unknown callee and a C cast ((u8 *)func_80111FB0 + 0x1C) makes cc1 emit 'jal $31,sym+28', which as rejects. Fix that boundary first. Rewrite from the sibling runDebrisTask (2837, submitted): typed Actor/Fx records, overlay globals as D_801230FC/D_80123108 (f32[3]), D_8012311A u8, D_80123120 Actor*[10], D_801230E0, D_801230EC; floats 5120, 2.5, 7680, 665.6, 384, 256, -1280, 768, 3.1415925, -1664. Remaining rows: target keeps &D_801230FC/&D_80123108/&slots in s4/s5/s6 hoisted out of the first loop (write the copy inside the break arm with pointer locals), stores order m19C before bufB.",
-  "by": "manual-979620cab9014ba3",
-  "created_at": 1796610531.4531991,
-  "score_before": 13230,
-  "score_after": 2837,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:d85e704e59081dd67d40f4a9488d2e5f23f7b4ee361c0fcc91e190b3bdbf665b"
  }
 ]
