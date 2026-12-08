@@ -71740,10 +71740,10 @@
     "platform": "n64",
     "rom_sha1": "7a80199973c42b08490da1f6255b5f17569ba15e"
    },
-   "symbols_sha256": "8ffcd4958abbf584bc90394856c5b21e1770ff5d8ab735f1f05503dc4aa67bf2",
-   "recorded_at": 1796642313.09302,
-   "attempt_id": 1129576435907,
-   "source_sha256": "16c509a068532ddd87c6dc4aed1af4e96d71e74ce5bda8e1594da797cc6e4637",
+   "symbols_sha256": "2a4afc281f3c1e4f11fcb8f7f9e380785bb26c469f4a202e7a580594a250687c",
+   "recorded_at": 1796767992.5377762,
+   "attempt_id": 1129576435968,
+   "source_sha256": "e151e50c7bfccaab9661bc28793ad95f27b6026fd18c0379be3ff9bdaf04dde1",
    "header_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407",
    "context_version": 804,
    "compiler": {
@@ -71785,7 +71785,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -71794,24 +71794,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/cc",
-     "-c",
-     "-O2",
-     "-mips2",
-     "-G",
-     "0",
-     "-non_shared",
-     "-Xcpluscomm",
-     "-Wab,-r4300_mul",
-     "-woff",
-     "649,838,712",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_1129576399858",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "336c6f7cbfdac4c19d77f9664a999db456775bfeaf3ed4b1485195cfe266f407"
@@ -113417,7 +113399,8 @@
   "3cc0017f2232a1d5e809ee236082a97c40c699a5cdadb33f827e9c22732e8870": "extern u16 D_8008582C[];\nextern s32 func_80122CF4[];\n\n/* Adds the four words of the row selected by D_8008582C[2] from the table at func_80122CF4 + 0x164. */ s32 sumSlotRowWords(void) {\n    s32 total = 0;\n    u32 i;\n\n    for (i = 0; i < 4; i++) {\n        total += ((s32 *)((u8 *)func_80122CF4 + 0x164))[D_8008582C[2] * 4 + i];\n    }\n    return total;\n}\n",
   "6d0a41b554280f2272784320feeb086276a534e5edbf897a0643cbfb4c2470e6": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 gLinkedGroundStage;\nextern s16 gLinkedOnGround;\n\n/* Sets gLinkedGroundStage to 2 when the linked actor is on the ground (gLinkedOnGround set), else 1; the first branch test compares two uninitialised floats, so this is the compiled shape. */ /* Sets gLinkedGroundStage to 2 when the link is off the ground and the actor's +0xA8 value is zero, otherwise 1. */ void updateLinkedGroundStage(void *actor) {\n    f32 zeroF0; f32 zeroF2;\n    if ((zeroF0 == zeroF2) && (M2C_FIELD(actor, f32 *, 0xA8) == zeroF2)) {\n        if (gLinkedOnGround == 0) gLinkedGroundStage = 1; else gLinkedGroundStage = 2;\n    } else gLinkedGroundStage = 1;\n}\n",
   "ed672dc6fa2cd49f5630c3a44583bfd2bc17ad66eaf9ee47dbf56a9a77e45086": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nvoid addOwnerSlotEntry(void *, f32, f32, s32); /* matched callee */\nextern void *gPlayerActor;\nextern M2C_UNK quadHitsEntity;\n\n/* Resets quadHitsEntity, sets its timer and count, and adds a player owner slot entry at (xPos, actor->0x78 + pi/2). */ s32 spawnQuadHitsSlot(void *actor) {\n    f32 yPos; f32 uninitA; f32 xPos; f32 halfPi; f32 baseY;\n    baseY = M2C_FIELD(actor, f32 *, 0x78); do { xPos = yPos + uninitA; } while (0); halfPi = 1.5707963f; yPos = baseY + halfPi;\n    M2C_FIELD(&quadHitsEntity, s8 *, 7) = 0;\n    addOwnerSlotEntry(gPlayerActor, xPos, yPos, 1);\n    M2C_FIELD(&quadHitsEntity, s32 *, 0x18) = 0x1E;\n    M2C_FIELD(&quadHitsEntity, s32 *, 0x1C) = 2;\n    return 0;\n}\n",
-  "c69642afa9f939a7eeafafce6a6035e3552866e891d0960411d5e52d640c5702": "extern u32 gFreeSlotMask[];\nextern s32 gSlotTableDefault[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } tryLandOnSurface;\nextern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;\n\n/* Returns the first free slot in the current row of the table chosen by kind, or -1 if none is free; a slot is free when its bit is set in gFreeSlotMask. */ s32 findFreeSpriteSlot(u16 kind) {\n    s32 col;\n    s32 slot;\n    s32 row = stepEntityPhysics.row;\n\n    for (col = 0; col < 10; col++) {\n        switch (kind) {\n            case 0:\n                slot = gSlotTableDefault[row][col];\n                break;\n            case 1:\n                slot = func_8012C7CC.tbl[row][col];\n                break;\n            case 3:\n                slot = onRacerPairRemoved.tbl[row][col];\n                break;\n            default:\n                slot = tryLandOnSurface.tbl[row][col];\n                break;\n        }\n        if (slot == -1) {\n            break;\n        }\n        if (gFreeSlotMask[0] & (1 << slot)) {\n            return slot;\n        }\n    }\n    return -1;\n}\n"
+  "c69642afa9f939a7eeafafce6a6035e3552866e891d0960411d5e52d640c5702": "extern u32 gFreeSlotMask[];\nextern s32 gSlotTableDefault[13][10];\nextern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;\nextern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;\nextern struct { u8 pad[0x4]; s32 tbl[13][10]; } tryLandOnSurface;\nextern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;\n\n/* Returns the first free slot in the current row of the table chosen by kind, or -1 if none is free; a slot is free when its bit is set in gFreeSlotMask. */ s32 findFreeSpriteSlot(u16 kind) {\n    s32 col;\n    s32 slot;\n    s32 row = stepEntityPhysics.row;\n\n    for (col = 0; col < 10; col++) {\n        switch (kind) {\n            case 0:\n                slot = gSlotTableDefault[row][col];\n                break;\n            case 1:\n                slot = func_8012C7CC.tbl[row][col];\n                break;\n            case 3:\n                slot = onRacerPairRemoved.tbl[row][col];\n                break;\n            default:\n                slot = tryLandOnSurface.tbl[row][col];\n                break;\n        }\n        if (slot == -1) {\n            break;\n        }\n        if (gFreeSlotMask[0] & (1 << slot)) {\n            return slot;\n        }\n    }\n    return -1;\n}\n",
+  "e151e50c7bfccaab9661bc28793ad95f27b6026fd18c0379be3ff9bdaf04dde1": "typedef struct {\n    char pad_head[0x18A];\n    s16 a;\n    s16 b;\n    char pad_a[0x12];\n    u32 buf[0x400];\n    char pad1[0x28];\n    s32 pos;\n} Reader;\nvoid bzero(void *, s32);\nvoid decodeAudioSubframes(void *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32);\n#define GETBITS(dst, n) \\\n    if (bitsAvail > (n)) { \\\n        (dst) = curWord & ((1 << (n)) - 1); \\\n        curWord >>= (n); \\\n        bitsAvail -= (n); \\\n    } else { \\\n        bitPos += 32; \\\n        (dst) = curWord & ((1 << bitsAvail) - 1); \\\n        curWord = reader->buf[(bitPos >> 5) & 0x3ff]; \\\n        if (bitsAvail != (n)) { \\\n            (dst) |= (curWord & ((1 << ((n) - bitsAvail)) - 1)) << bitsAvail; \\\n        } \\\n        curWord >>= (n) - bitsAvail; \\\n        bitsAvail += 32 - (n); \\\n    }\n\n/* Reads one audio frame from the bit stream: either a silent frame (zeroes outBuf) or\n * a block of 4 subframes decoded into outBuf. Advances the read position past the bits used. */\ns32 readAudioFrame(Reader *reader, s32 outBuf) {\n    s16 stageBits[8];\n    s16 scales[4];\n    s16 modes[4];\n    s16 shifts[4];\n    s16 offsets[4];\n    s16 codes[4][13];\n    s32 unused0;\n    s32 bitsAvail;\n    u32 curWord;\n    s32 bitPos;\n    s32 unused1;\n    s32 i;\n\n    bitPos = reader->pos;\n    curWord = reader->buf[(bitPos >> 5) & 0x3ff] >> (bitPos & 0x1f);\n    bitsAvail = 32 - (bitPos & 0x1f);\n    if (reader->a == 0 && reader->b == 0) {\n        GETBITS(i, 1);\n        if (i != 0) {\n            GETBITS(reader->b, 4);\n            reader->b++;\n        } else {\n            GETBITS(reader->a, 7);\n            reader->a++;\n        }\n    }\n    if (reader->b != 0) {\n        bzero((void *)outBuf, 0x140);\n        reader->b--;\n    } else {\n        GETBITS(stageBits[0], 6);\n        GETBITS(stageBits[1], 6);\n        GETBITS(stageBits[2], 5);\n        GETBITS(stageBits[3], 5);\n        GETBITS(stageBits[4], 4);\n        GETBITS(stageBits[5], 4);\n        GETBITS(stageBits[6], 3);\n        GETBITS(stageBits[7], 3);\n        for (i = 0; i < 4; i++) {\n            GETBITS(scales[i], 7);\n            GETBITS(shifts[i], 2);\n            GETBITS(modes[i], 2);\n            GETBITS(offsets[i], 6);\n            GETBITS(codes[i][0], 3);\n            GETBITS(codes[i][1], 3);\n            GETBITS(codes[i][2], 3);\n            GETBITS(codes[i][3], 3);\n            GETBITS(codes[i][4], 3);\n            GETBITS(codes[i][5], 3);\n            GETBITS(codes[i][6], 3);\n            GETBITS(codes[i][7], 3);\n            GETBITS(codes[i][8], 3);\n            GETBITS(codes[i][9], 3);\n            GETBITS(codes[i][10], 3);\n            GETBITS(codes[i][11], 3);\n            GETBITS(codes[i][12], 3);\n        }\n        reader->a--;\n        decodeAudioSubframes(reader, stageBits, scales, shifts, modes, offsets, codes[0], outBuf);\n    }\n    reader->pos = (bitPos & ~0x1f) - bitsAvail + 32;\n    return 0;\n}"
  },
  "headers": {
   "b59054884619d3e95e3ba578ccdc225f3b66a714346b2ec7cae09679d841bb89": "/* context.h for RUGRATS IN PARIS: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -10,83 +10,84 @@ typedef struct {
 void bzero(void *, s32);
 void decodeAudioSubframes(void *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32);
 #define GETBITS(dst, n) \
-    if (avail > (n)) { \
-        (dst) = w & ((1 << (n)) - 1); \
-        w >>= (n); \
-        avail -= (n); \
+    if (bitsAvail > (n)) { \
+        (dst) = curWord & ((1 << (n)) - 1); \
+        curWord >>= (n); \
+        bitsAvail -= (n); \
     } else { \
-        pos += 32; \
-        (dst) = w & ((1 << avail) - 1); \
-        w = p->buf[(pos >> 5) & 0x3ff]; \
-        if (avail != (n)) { \
-            (dst) |= (w & ((1 << ((n) - avail)) - 1)) << avail; \
+        bitPos += 32; \
+        (dst) = curWord & ((1 << bitsAvail) - 1); \
+        curWord = reader->buf[(bitPos >> 5) & 0x3ff]; \
+        if (bitsAvail != (n)) { \
+            (dst) |= (curWord & ((1 << ((n) - bitsAvail)) - 1)) << bitsAvail; \
         } \
-        w >>= (n) - avail; \
-        avail += 32 - (n); \
+        curWord >>= (n) - bitsAvail; \
+        bitsAvail += 32 - (n); \
     }
 
-s32 readAudioFrame(Reader *p, s32 arg1) {
-    s16 spE8[8];
-    s16 spE0[4];
-    s16 spD8[4];
-    s16 spD0[4];
-    s16 spC8[4];
-    s16 sp60[4][13];
+/* Reads one audio frame from the bit stream: either a silent frame (zeroes outBuf) or
+ * a block of 4 subframes decoded into outBuf. Advances the read position past the bits used. */
+s32 readAudioFrame(Reader *reader, s32 outBuf) {
+    s16 stageBits[8];
+    s16 scales[4];
+    s16 modes[4];
+    s16 shifts[4];
+    s16 offsets[4];
+    s16 codes[4][13];
     s32 unused0;
-    s32 avail;
-    u32 w;
-    s32 pos;
+    s32 bitsAvail;
+    u32 curWord;
+    s32 bitPos;
     s32 unused1;
     s32 i;
 
-    pos = p->pos;
-    w = p->buf[(pos >> 5) & 0x3ff] >> (pos & 0x1f);
-    avail = 32 - (pos & 0x1f);
-    if (p->a == 0 && p->b == 0) {
+    bitPos = reader->pos;
+    curWord = reader->buf[(bitPos >> 5) & 0x3ff] >> (bitPos & 0x1f);
+    bitsAvail = 32 - (bitPos & 0x1f);
+    if (reader->a == 0 && reader->b == 0) {
         GETBITS(i, 1);
         if (i != 0) {
-            GETBITS(p->b, 4);
-            p->b++;
+            GETBITS(reader->b, 4);
+            reader->b++;
         } else {
-            GETBITS(p->a, 7);
-            p->a++;
+            GETBITS(reader->a, 7);
+            reader->a++;
         }
     }
-    if (p->b != 0) {
-        bzero((void *)arg1, 0x140);
-        p->b--;
+    if (reader->b != 0) {
+        bzero((void *)outBuf, 0x140);
+        reader->b--;
     } else {
-        GETBITS(spE8[0], 6);
-        GETBITS(spE8[1], 6);
-        GETBITS(spE8[2], 5);
-        GETBITS(spE8[3], 5);
-        GETBITS(spE8[4], 4);
-        GETBITS(spE8[5], 4);
-        GETBITS(spE8[6], 3);
-        GETBITS(spE8[7], 3);
+        GETBITS(stageBits[0], 6);
+        GETBITS(stageBits[1], 6);
+        GETBITS(stageBits[2], 5);
+        GETBITS(stageBits[3], 5);
+        GETBITS(stageBits[4], 4);
+        GETBITS(stageBits[5], 4);
+        GETBITS(stageBits[6], 3);
+        GETBITS(stageBits[7], 3);
         for (i = 0; i < 4; i++) {
-            GETBITS(spE0[i], 7);
-            GETBITS(spD0[i], 2);
-            GETBITS(spD8[i], 2);
-            GETBITS(spC8[i], 6);
-            GETBITS(sp60[i][0], 3);
-            GETBITS(sp60[i][1], 3);
-            GETBITS(sp60[i][2], 3);
-            GETBITS(sp60[i][3], 3);
-            GETBITS(sp60[i][4], 3);
-            GETBITS(sp60[i][5], 3);
-            GETBITS(sp60[i][6], 3);
-            GETBITS(sp60[i][7], 3);
-            GETBITS(sp60[i][8], 3);
-            GETBITS(sp60[i][9], 3);
-            GETBITS(sp60[i][10], 3);
-            GETBITS(sp60[i][11], 3);
-            GETBITS(sp60[i][12], 3);
+            GETBITS(scales[i], 7);
+            GETBITS(shifts[i], 2);
+            GETBITS(modes[i], 2);
+            GETBITS(offsets[i], 6);
+            GETBITS(codes[i][0], 3);
+            GETBITS(codes[i][1], 3);
+            GETBITS(codes[i][2], 3);
+            GETBITS(codes[i][3], 3);
+            GETBITS(codes[i][4], 3);
+            GETBITS(codes[i][5], 3);
+            GETBITS(codes[i][6], 3);
+            GETBITS(codes[i][7], 3);
+            GETBITS(codes[i][8], 3);
+            GETBITS(codes[i][9], 3);
+            GETBITS(codes[i][10], 3);
+            GETBITS(codes[i][11], 3);
+            GETBITS(codes[i][12], 3);
         }
-        p->a--;
-        decodeAudioSubframes(p, spE8, spE0, spD0, spD8, spC8, sp60[0], arg1);
+        reader->a--;
+        decodeAudioSubframes(reader, stageBits, scales, shifts, modes, offsets, codes[0], outBuf);
     }
-    p->pos = (pos & ~0x1f) - avail + 32;
+    reader->pos = (bitPos & ~0x1f) - bitsAvail + 32;
     return 0;
 }
-
