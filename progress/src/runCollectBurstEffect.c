@@ -78,20 +78,20 @@ extern s8 gSfxVariant;
     u16 isFirstCollect;
     u32 *collectFlags;
     u32 flagMask;
-    f32 startX;
-    f32 rowWidth;
+    f32 x0;
+    f32 width;
     u32 i;
     u32 n;
-    u32 sparkIdx;
+    u32 idx;
     SparkData *data;
-    u16 framesSinceSpawn;
-    u16 frameCount;
+    u16 sinceLast;
+    u16 frame;
     u32 launched;
     Effect **cursor;
     s32 limit;
-    f32 targetDist;
-    f32 targetDy;
-    f32 targetAngle;
+    f32 dist;
+    f32 dy;
+    f32 ang;
     OrbitState *orbit;
     Effect *e;
 
@@ -129,11 +129,11 @@ extern s8 gSfxVariant;
             spawnSpriteGroup(D_8005877C, 0x301, setSpriteTintGreen);
         }
     }
-    rowWidth = (f32)(count - 1) * 30.72f;
+    width = (f32)(count - 1) * 30.72f;
     if (D_800BFE80 == -1.0f) {
-        startX = -(rowWidth / 2.0f);
+        x0 = -(width / 2.0f);
     } else {
-        startX = rowWidth / 2.0f;
+        x0 = width / 2.0f;
     }
     aimEffectMtxAtTarget(&mtx);
     if (isFirstCollect == 1) {
@@ -150,9 +150,9 @@ extern s8 gSfxVariant;
         *(f32 *)((u8 *)e + 0xE4) = 1.0f;
         *(f32 *)((u8 *)e + 0xE0) = 1.0f;
         if (D_800BFE80 == -1.0f) {
-            pos[i].x = startX + (f32)i * 30.72f;
+            pos[i].x = x0 + (f32)i * 30.72f;
         } else {
-            pos[i].x = startX - (f32)i * 30.72f;
+            pos[i].x = x0 - (f32)i * 30.72f;
         }
         if (D_800BFE80 == -1.0f) {
             pos[i].y = 46.08f;
@@ -173,39 +173,39 @@ extern s8 gSfxVariant;
     }
     for (i = 0; i < count * 4; i++) {
         if (rollPercent(15)) {
-            sparkIdx = randomIndex(count - 1);
+            idx = randomIndex(count - 1);
             data = createEffectTask(updateSparkParticle, 0, 0, 0xFA, 0x800, 0, 0)->data;
             data->mtx = mtx;
-            data->pos = pos[sparkIdx];
-            data->obj = sprites[sparkIdx];
+            data->pos = pos[idx];
+            data->obj = sprites[idx];
             playSfx(4);
         }
         waitFrames(1);
     }
     waitFrames(15);
-    framesSinceSpawn = 4;
-    frameCount = 0;
+    sinceLast = 4;
+    frame = 0;
     i = 0;
     do {
-        if (framesSinceSpawn == 4 && i < count) {
+        if (sinceLast == 4 && i < count) {
             playSfx(0x13);
             sprites[i++]->frames = D_8005A3E8;
-            framesSinceSpawn = 0;
+            sinceLast = 0;
         }
         if (rollPercent(30)) {
-            sparkIdx = randomIndex(count - 1);
-            if (sprites[sparkIdx]->frames == NULL) {
+            idx = randomIndex(count - 1);
+            if (sprites[idx]->frames == NULL) {
                 data = createEffectTask(updateSparkParticle, 0, 0, 0xFA, 0x800, 0, 0)->data;
                 data->mtx = mtx;
-                data->pos = pos[sparkIdx];
-                data->obj = sprites[sparkIdx];
+                data->pos = pos[idx];
+                data->obj = sprites[idx];
                 playSfx(4);
             }
         }
         waitFrames(1);
-        framesSinceSpawn++;
-        frameCount++;
-    } while (frameCount < count * 4 + 0x1A);
+        sinceLast++;
+        frame++;
+    } while (frame < count * 4 + 0x1A);
     freeSpritesByGroup(0x300);
     waitFrames(15);
     if (target != NULL) {
@@ -214,19 +214,19 @@ extern s8 gSfxVariant;
             toTarget[0] = target[0] - sprites[i]->pos[0];
             toTarget[1] = 0.0f;
             toTarget[2] = target[2] - sprites[i]->pos[2];
-            targetDist = vec3Length(toTarget);
-            targetDy = target[1] - sprites[i]->pos[1];
-            targetAngle = atan2(toTarget[0], toTarget[2]);
+            dist = vec3Length(toTarget);
+            dy = target[1] - sprites[i]->pos[1];
+            ang = atan2(toTarget[0], toTarget[2]);
             sprites[i]->frames = gSparkFrameList;
             sprites[i]->orbit = allocChunkData(0x28);
             orbit = sprites[i]->orbit;
             orbit->burstKind = isFirstCollect;
-            orbit->radius = targetDist;
-            orbit->height = targetDy;
-            orbit->angle = targetAngle;
+            orbit->radius = dist;
+            orbit->height = dy;
+            orbit->angle = ang;
             orbit->angularSpeed = 0.15707964f;
-            orbit->radiusDecay = targetDist / 60.0f;
-            orbit->riseSpeed = targetDy / 60.0f;
+            orbit->radiusDecay = dist / 60.0f;
+            orbit->riseSpeed = dy / 60.0f;
             orbit->centerX = target[0];
             orbit->centerY = target[1];
             orbit->centerZ = target[2];

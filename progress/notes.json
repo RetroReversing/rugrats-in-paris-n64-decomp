@@ -10094,15 +10094,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:e5e90f4aefea1037d97ffdcc57d1995078303432f867ce63552522c6468ab3db"
  },
  {
-  "function": "runCollectBurstEffect",
-  "text": "Only fixed vec3Length prototype (16218->16118). Target frame is 0x208 vs ours 0x100: target has much larger locals (likely several 0x40 matrices/arrays on stack, e.g. per-object arrays sized for up to ~? entries at 0x20/0x60/0x130/0x170). Target also keeps arg2 in s7 and arg3 in s0 early. Draft still has allocChunkData return mismatch (unset_v0) and pointer-type warnings. Lots of work remains; it's a full rewrite.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595077.04962,
-  "score_before": 16218,
-  "score_after": 16118,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4245560223d0709f50550228321026fc368795b147c5a7168067dd859917cadb"
- },
- {
   "function": "func_80014724",
   "text": "Huge (2336 bytes, 584 insns); raw m2c draft only, saved best 17946. Not worked this session. Next step: restore saved_best, replace M2C_FIELD with typed arrays/structs, make sp28 a u16[4]/s16[4] array, and convert goto loop to for loops; compile and diff against the 0x100 frame.",
   "by": "claude-sonnet-10",
@@ -10591,5 +10582,14 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "runCollectBurstEffect",
+  "text": "Only fixed vec3Length prototype (16218->16118). Target frame is 0x208 vs ours 0x100: target has much larger locals (likely several 0x40 matrices/arrays on stack, e.g. per-object arrays sized for up to ~? entries at 0x20/0x60/0x130/0x170). Target also keeps arg2 in s7 and arg3 in s0 early. Draft still has allocChunkData return mismatch (unset_v0) and pointer-type warnings. Lots of work remains; it's a full rewrite.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595077.04962,
+  "score_before": 16218,
+  "score_after": 16118,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:4245560223d0709f50550228321026fc368795b147c5a7168067dd859917cadb"
  }
 ]
