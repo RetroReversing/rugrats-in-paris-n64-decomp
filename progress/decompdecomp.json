@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767747.377509,
- "revision": 5150,
+ "saved_at": 1796767754.004686,
+ "revision": 5151,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,34 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "202228:2147682804": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "emitTextureLoadCommands",
-   "vram": 2147682804
-  },
-  "479868:2148663756": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runResultsTally",
-   "vram": 2148663756
   }
  },
  "instructions": "",
@@ -17040,9 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "main": "common_main.h",
-  "raw_slot_00_00_07527C": "common_raw_slot_00_00_07527C.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -19395,10 +19365,10 @@
    "matched_by": "manual-dd766e56fc144ea7",
    "readable": true
   },
-  "func_8001CBC0": {
+  "emitIrisWipeDisplayList": {
    "vram": 2147601344,
    "matched_by": "manual-5c30c194bd094123",
-   "readable": false
+   "readable": true
   },
   "initSoundAndSceneState": {
    "vram": 2147604144,
@@ -28582,7 +28552,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001CBC0",
+   "name": "emitIrisWipeDisplayList",
    "vram": 2147601344,
    "size": 2788,
    "status": "open"
@@ -38616,6 +38586,12 @@
    "name": "emitIrisScissor",
    "address": 2147601104,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "emitIrisWipeDisplayList",
+   "address": 2147601344,
+   "size": 2788,
    "kind": "func"
   },
   {
@@ -54838,7 +54814,7 @@
   },
   {
    "address": 2148661236,
-   "type": "u16[]",
+   "type": "u16",
    "source": "match"
   },
   {

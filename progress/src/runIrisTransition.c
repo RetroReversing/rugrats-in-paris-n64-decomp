@@ -28,7 +28,7 @@ extern volatile u8 gFadeAlpha;
 extern s32 gTransitionSpeed;
 extern struct { s32 value; } gSpriteSequenceFlags;
 extern M2C_UNK emitIrisScissor;
-extern M2C_UNK func_8001CBC0;
+extern M2C_UNK emitIrisWipeDisplayList;
 
 /* Runs the screen-open transition: grows a centred iris window to full screen, then fades the screen in from black. */ void runIrisTransition(void) {
     s32 inTask;
@@ -45,7 +45,7 @@ s32 __repair_phase_temp_v1_2;
     waitFrames(4);
     enableBackdrop();
     inTask = queueCallbackEvent(0x10002, &emitIrisScissor, 0);
-    outTask = queueCallbackEvent(0x60001, &func_8001CBC0, 0);
+    outTask = queueCallbackEvent(0x60001, &emitIrisWipeDisplayList, 0);
     gIrisX = 0;
     gIrisY = 0;
     gIrisWidth = 0;
