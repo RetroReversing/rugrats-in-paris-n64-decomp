@@ -9979,15 +9979,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:87c7165518777fe0f2a13877d9d77353636ea2d4bbb3127a25135bdb61c8625b"
  },
  {
-  "function": "decodeTextureBlocks",
-  "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796594522.767972,
-  "score_before": 23595,
-  "score_after": 22735,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
- },
- {
   "function": "func_80124E10",
   "text": "The saved C (score 30062) is a truncated stub that ends after the first setFlagWordBit0, so it can't get closer without a full rewrite. Local repairs reached 29367 at best (u32 var_s7). Start from the full m2c draft (get_function section=draft, 12105) and declare the missing globals.\n6 local repair variants on the truncated stub\nBest 29367; the stub is incomplete",
   "by": "claude-sonnet-10",
@@ -10591,5 +10582,14 @@
   "score_before": 12352,
   "score_after": 12352,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:a4b56867f210e05213e333c09ed7c2ef8368dec06fca872ba0bdc71b029403a1"
+ },
+ {
+  "function": "decodeTextureBlocks",
+  "text": "Bounded try_local_repairs (6 variants) gave no gain: best stays 22735, ~392 diff rows. Target frame is -0x48 but candidate uses -0x90, so the m2c draft has far too many live temporaries. The target seems to keep the bit-reader state (cur word, next word, ptr, bits-left) in registers, with 2 inline refill checks per field. Tried: parameter_width, signedness, declaration_order, operand_temporary, merge_integer_lifetimes, dead_copy_source.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796594522.767972,
+  "score_before": 23595,
+  "score_after": 22735,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:abeccc9797a3f86b2d35b2b026c21c42b678746dac778c4c4b03d0230b5d2e49"
  }
 ]

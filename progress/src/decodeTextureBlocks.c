@@ -45,7 +45,7 @@ typedef struct {
         bcur <<= bn; bcur &= 0xFF; \
     }
 
-void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
+/* Decodes one texture's compressed 4x4-block stream into dst, using the codec table in hdr; runs of empty blocks are emitted as zeros and literal blocks are read bit-by-bit. */ void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
     u16 *runBits;
     s32 *litBase;
     u8 *data;
@@ -53,17 +53,17 @@ void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
     u32 cur;
     u32 next;
     s32 bits;
-    s32 idx;
+    s32 tableIdx;
     s32 code;
     TexCodec *codec;
     u16 *litBits;
     s32 *runBase;
-    s32 stride;
+    s32 strideBytes;
     s32 rows;
-    s32 blocksX;
-    s32 count;
-    s32 col;
-    s32 skip;
+    s32 blocksPerRow;
+    s32 blocksLeft;
+    s32 blockCol;
+    s32 rowSkip;
     s32 bpp;
     u8 *bp;
     u32 bcur;
@@ -85,35 +85,35 @@ void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
     litBase = codec->litBase;
     runBits = codec->runBits;
     runBase = codec->runBase;
-    count = ((dims & 0xFFFF) / 4) * ((dims >> 16) / rows);
-    blocksX = (dims & 0xFFFF) / 4;
-    stride = (dims & 0xFFFF);
+    blocksLeft = ((dims & 0xFFFF) / 4) * ((dims >> 16) / rows);
+    blocksPerRow = (dims & 0xFFFF) / 4;
+    strideBytes = (dims & 0xFFFF);
     blockBytes = (rows * (bpp << 2)) / 8;
-    col = 0;
-    skip = (rows - 1) * stride;
+    blockCol = 0;
+    rowSkip = (rows - 1) * strideBytes;
 
     do {
         WGET(code, 4);
         if (code >= 13) {
-            idx = code - 13;
-            WGET(code, runBits[idx]);
-            code += runBase[idx];
-            count += -1 - code;
+            tableIdx = code - 13;
+            WGET(code, runBits[tableIdx]);
+            code += runBase[tableIdx];
+            blocksLeft += -1 - code;
             while (code >= 0) {
                 *dst = 0;
-                *(u32 *)((u8 *)dst + stride) = 0;
+                *(u32 *)((u8 *)dst + strideBytes) = 0;
                 dst++;
-                col++;
-                if (col == blocksX) {
-                    dst = (u32 *)((u8 *)dst + skip);
-                    col = 0;
+                blockCol++;
+                if (blockCol == blocksPerRow) {
+                    dst = (u32 *)((u8 *)dst + rowSkip);
+                    blockCol = 0;
                 }
                 code--;
             }
         } else {
-            idx = code;
-            WGET(code, litBits[idx]);
-            code += litBase[idx];
+            tableIdx = code;
+            WGET(code, litBits[tableIdx]);
+            code += litBase[tableIdx];
             bp = data + code * blockBytes;
             bcur = *bp++;
             bnext = *bp++;
@@ -127,14 +127,14 @@ void decodeTextureBlocks(TexHeader *hdr, u32 *src, s32 dims, u32 *dst) {
             BGET(code); word |= code << 16;
             BGET(code); word |= code << 8;
             BGET(code); word |= code;
-            *(u32 *)((u8 *)dst + stride) = word;
-            col++;
+            *(u32 *)((u8 *)dst + strideBytes) = word;
+            blockCol++;
             dst++;
-            if (col == blocksX) {
-                dst = (u32 *)((u8 *)dst + skip);
-                col = 0;
+            if (blockCol == blocksPerRow) {
+                dst = (u32 *)((u8 *)dst + rowSkip);
+                blockCol = 0;
             }
-            count--;
+            blocksLeft--;
         }
-    } while (count > 0);
+    } while (blocksLeft > 0);
 }
