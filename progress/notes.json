@@ -9847,14 +9847,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:afbe363da0f0c1bbd9c4577e0ddbfcc89614ff19a519a789e420836ced1394b4"
  },
  {
-  "function": "runPickupScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. m2c draft is truncated: jump table at func_80123484+0x6C (12 entries) isn't in the project, so the switch cases are undrafted (draft is ~20000 off). Needs the table bytes imported (report_data_region / read_data) and a rewrite from the assembly. Next step: read_data at 0x801233F0 to get the case targets, then write the switch by hand.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796593048.865525,
-  "score_before": 20946,
-  "score_after": 20946
- },
- {
   "function": "runLinkedBumpTask",
   "text": "Rewrote as structured C (score 6724, best saved, 229 insns vs target 212). Layout confirmed: self=**(gCurrentTask+0x24); loop i<2 over table at 0x8009E928 (gLinkedPair); vec3 locals hit@18, d1@28, n1@48, d2@38, n2@58, edge outs @68,@6C; frame target 0x98 vs mine 0xB0. Remaining diff: gcc hoists extra float constants (f24-f28) in mine whereas target keeps only 2pi in f22 and loads the others inline; also target loads gSpriteSequenceFlags after gCurrentTask->0x24 (lw v1,0x24(v0) first). aimActorAtTarget returns f32. Next step: try the angle-wrap/quadrant block as separate static-like code or declare the constants as written once (e.g. s assigned via if/else ladder instead of nested if) to stop the constant hoisting; try the 2pi-wrap loops with a single shared temp.",
   "by": "claude-sonnet-10",
@@ -10262,14 +10254,6 @@
   "score_after": 8043
  },
  {
-  "function": "runPickupScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The 12-entry jump table at func_80123484+0x6C is not in the project, so the switch cases can't be drafted. Next step: read_data at 0x801233F0 for the case targets, then write the switch from the assembly.",
-  "by": "claude-sonnet-10",
-  "created_at": 1796595731.610628,
-  "score_before": 20946,
-  "score_after": 20946
- },
- {
   "function": "runTrailActorTask",
   "text": "Best saved revision 7f4e294d8bc1a106a468 (score 2125). 100+ attempts already. Remaining diffs: arg/float-const scheduling before initTrackTiming; fn-pointer stores at 0x14/0x208 target another overlay's address (unnamed). Not recompiled this session. Next step: reorder gCurrentTask store vs initTrackTiming call, or move 0x1A8-0x1BC copies after 0x68/0x70/0x78 stores.",
   "by": "claude-sonnet-10",
@@ -10462,14 +10446,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:e8a0923412341099937d0005de6c27c80dafc7f6bdb5a4acf61ecced55e9d7fa:17f610412d214feb5e33b69ce957be0df82c1c44e3cf06d96c54a3b05f47095d"
  },
  {
-  "function": "runPickupScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: lives in slot-loaded code bank raw_slot_04_03 (runs at 0x80120C3C) and its body is a 12-case jump-table switch; jump tables in slot banks cap the judge until the app restarts. Not a C problem; revisit after a restart.",
-  "by": "manual-89c2b8dc73b54ed7",
-  "created_at": 1796612957.509053,
-  "score_before": 20946,
-  "score_after": 20946
- },
- {
   "function": "runCreditsScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped by instruction: saved source is already exact (0) in isolation; the recorded score waits for an app restart (jump table in a slot-loaded bank).",
   "by": "manual-d82e03a62dab423d",
@@ -10500,22 +10476,6 @@
   "created_at": 1796614622.404386,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "runPickupScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this is a jump-table function (switch draft cut, table data missing), outside this session scope.",
-  "by": "manual-7d65e1d43ed848bb",
-  "created_at": 1796616291.968298,
-  "score_before": 20946,
-  "score_after": 20946
- },
- {
-  "function": "runPickupScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: it dispatches through a jump table (setSteerAnimation+0x6C, 12 cases) whose data is not in the project, so the draft is cut at the switch. Out of scope for this session; needs the table bytes imported.",
-  "by": "manual-66c40dfb19c84edf",
-  "created_at": 1796616792.357939,
-  "score_before": 20946,
-  "score_after": 20946
  },
  {
   "function": "func_80032364",
@@ -10591,5 +10551,45 @@
   "created_at": 1796767371.754869,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "runPickupScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. m2c draft is truncated: jump table at func_80123484+0x6C (12 entries) isn't in the project, so the switch cases are undrafted (draft is ~20000 off). Needs the table bytes imported (report_data_region / read_data) and a rewrite from the assembly. Next step: read_data at 0x801233F0 to get the case targets, then write the switch by hand.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796593048.865525,
+  "score_before": 20946,
+  "score_after": 20946
+ },
+ {
+  "function": "runPickupScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The 12-entry jump table at func_80123484+0x6C is not in the project, so the switch cases can't be drafted. Next step: read_data at 0x801233F0 for the case targets, then write the switch from the assembly.",
+  "by": "claude-sonnet-10",
+  "created_at": 1796595731.610628,
+  "score_before": 20946,
+  "score_after": 20946
+ },
+ {
+  "function": "runPickupScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: lives in slot-loaded code bank raw_slot_04_03 (runs at 0x80120C3C) and its body is a 12-case jump-table switch; jump tables in slot banks cap the judge until the app restarts. Not a C problem; revisit after a restart.",
+  "by": "manual-89c2b8dc73b54ed7",
+  "created_at": 1796612957.509053,
+  "score_before": 20946,
+  "score_after": 20946
+ },
+ {
+  "function": "runPickupScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: this is a jump-table function (switch draft cut, table data missing), outside this session scope.",
+  "by": "manual-7d65e1d43ed848bb",
+  "created_at": 1796616291.968298,
+  "score_before": 20946,
+  "score_after": 20946
+ },
+ {
+  "function": "runPickupScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: it dispatches through a jump table (setSteerAnimation+0x6C, 12 cases) whose data is not in the project, so the draft is cut at the switch. Out of scope for this session; needs the table bytes imported.",
+  "by": "manual-66c40dfb19c84edf",
+  "created_at": 1796616792.357939,
+  "score_before": 20946,
+  "score_after": 20946
  }
 ]
