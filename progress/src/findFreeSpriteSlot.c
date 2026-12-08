@@ -1,6 +1,6 @@
 extern u32 gFreeSlotMask[];
 extern s32 gSlotTableDefault[13][10];
-extern struct { u8 pad[0xC]; s32 tbl[13][10]; } func_8012C7CC;
+extern struct { u8 pad[0xC]; s32 tbl[13][10]; } updateDebris;
 extern struct { u8 pad[0x68]; s32 tbl[13][10]; } onRacerPairRemoved;
 extern struct { u8 pad[0x4]; s32 tbl[13][10]; } tryLandOnSurface;
 extern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;
@@ -16,7 +16,7 @@ extern struct { u8 pad[0xD0]; s32 row; } stepEntityPhysics;
                 slot = gSlotTableDefault[row][col];
                 break;
             case 1:
-                slot = func_8012C7CC.tbl[row][col];
+                slot = updateDebris.tbl[row][col];
                 break;
             case 3:
                 slot = onRacerPairRemoved.tbl[row][col];

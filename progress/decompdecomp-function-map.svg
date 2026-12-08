@@ -4679,7 +4679,7 @@
 <g><title>spawnSplashAndFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8012C7CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateDebris: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeAttachedDebris: {&#x27;matched&#x27;: 1}</title>
@@ -4943,7 +4943,7 @@
 <g><title>updateLinkedGroundStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateObjPhysics: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePatrolActorMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runDebrisSpawnTask: {&#x27;matched&#x27;: 1}</title>

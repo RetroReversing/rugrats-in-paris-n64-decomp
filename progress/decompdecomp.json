@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796767762.0515652,
- "revision": 5152,
+ "saved_at": 1796767845.572025,
+ "revision": 5157,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -16272,20 +16272,6 @@
     "-woff",
     "649,838,712"
    ]
-  },
-  "487020:2148670908": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2",
-    "-g"
-   ],
-   "timeout": 20,
-   "function": "runRacerTask",
-   "vram": 2148670908
   }
  },
  "instructions": "",
@@ -17026,8 +17012,7 @@
   "local_source_1129576400655": "common_local_source_1129576400655.h",
   "local_source_1129576400660": "common_local_source_1129576400660.h",
   "local_source_1129576400661": "common_local_source_1129576400661.h",
-  "local_source_1129576400662": "common_local_source_1129576400662.h",
-  "raw_slot_00_03": "common_raw_slot_00_03.h"
+  "local_source_1129576400662": "common_local_source_1129576400662.h"
  },
  "functions": {
   "allocZeroedChunk": {
@@ -24470,10 +24455,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8012C7CC": {
+  "updateDebris": {
    "vram": 2148669452,
    "matched_by": "manual-16b6475ba9244680",
-   "readable": false
+   "readable": true
   },
   "freeAttachedDebris": {
    "vram": 2148669544,
@@ -24915,7 +24900,7 @@
    "matched_by": "manual-90f3306207f54b37",
    "readable": true
   },
-  "updateObjPhysics": {
+  "updatePatrolActorMotion": {
    "vram": 2148683148,
    "matched_by": "autopilot",
    "readable": true
@@ -25728,7 +25713,7 @@
   "bounceOffBarrier": "local_source_1129576400384",
   "updatePlayerInput": "local_source_1129576400607",
   "updateLinkedGroundStage": "local_source_1129576400660",
-  "updateObjPhysics": "local_source_1129576400609",
+  "updatePatrolActorMotion": "local_source_1129576400609",
   "spawnProjectile": "local_source_1129576400611",
   "spawnDebrisPiece": "local_source_1129576400352",
   "steerAroundObstacles": "local_source_1129576400612",
@@ -35071,7 +35056,7 @@
    "status": "open"
   },
   {
-   "name": "func_8012C7CC",
+   "name": "updateDebris",
    "vram": 2148669452,
    "size": 3200,
    "status": "open"
@@ -35620,7 +35605,7 @@
    "status": "open"
   },
   {
-   "name": "updateObjPhysics",
+   "name": "updatePatrolActorMotion",
    "vram": 2148683148,
    "size": 372,
    "status": "open"
@@ -48778,6 +48763,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDebris",
+   "address": 2148669452,
+   "size": 3200,
+   "kind": "func"
+  },
+  {
    "name": "func_80121868_raw_slot_06",
    "address": 2148669544,
    "size": 40,
@@ -49810,7 +49801,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80124D8C_raw_slot_07",
+   "name": "updatePatrolActorMotion",
    "address": 2148683148,
    "size": 372,
    "kind": "func"
@@ -53049,12 +53040,12 @@
   },
   {
    "address": 2148133160,
-   "type": "RcActor *[]",
+   "type": "Actor_8012C7CC *",
    "source": "match"
   },
   {
    "address": 2148133168,
-   "type": "s32[]",
+   "type": "Actor_8012C7CC *[]",
    "source": "match"
   },
   {
@@ -54164,7 +54155,7 @@
   },
   {
    "address": 2148628516,
-   "type": "RcTask *",
+   "type": "Task_8012C7CC *",
    "source": "match"
   },
   {
