@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 f32 vec3DistanceBetween(void *, void *); /* matched callee */
 M2C_UNK setSfxSlotVolume(s32, s16);                    /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
-extern M2C_UNK gEffectOriginX;
+extern M2C_UNK gEffectOrigin;
 extern void *gCurrentTask;
 
-/* Each frame, fades a distance SFX's volume by its distance from the listener (gEffectOriginX), then waits 10 frames. Loops forever. */ void updateDistanceSfxVolume(void) {
+/* Each frame, fades a distance SFX's volume by its distance from the listener (gEffectOrigin), then waits 10 frames. Loops forever. */ void updateDistanceSfxVolume(void) {
     f32 dist;
     f32 nearDist;
     f32 farDist;
@@ -34,7 +34,7 @@ extern void *gCurrentTask;
     sfx = sfxData;
 for (;;)
 {
-    dist = vec3DistanceBetween(M2C_FIELD(sfx, M2C_UNK **, 0x10), &gEffectOriginX);
+    dist = vec3DistanceBetween(M2C_FIELD(sfx, M2C_UNK **, 0x10), &gEffectOrigin);
     farDist = M2C_FIELD(sfx, f32 *, 0x18);
     volume = 0;
     if (!(farDist < dist)) {

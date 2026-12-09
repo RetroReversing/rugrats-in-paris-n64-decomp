@@ -2,7 +2,7 @@ void addResourceRequest(void *, s32, u32 *);
 s32 *getChainLinkValue(void *, s32);
 void stepTransformIndex(void *, s32 *);
 s32 parseDecimalInt(void *);
-extern s32 gResourceRequests;
+extern s32 gResourceRequestHead;
 extern s32 gSpawnRequestList;
 
 /* Turns a loaded resource block's relative part offsets into pointers, queues a resource request when the descriptor has a numeric id, and hands the block back through outBlock. */ s32 relocateResourceBlock(u32 *block, void *desc, u32 **outBlock) {
@@ -15,7 +15,7 @@ extern s32 gSpawnRequestList;
 
     if (*(u8 *)((s8 *)desc + 8) != 0) {
         resourceId = parseDecimalInt((s8 *)desc + 8);
-        addResourceRequest(&gResourceRequests, resourceId, block);
+        addResourceRequest(&gResourceRequestHead, resourceId, block);
     }
     handlers = getChainLinkValue(&gSpawnRequestList, resourceId);
     handlers++;

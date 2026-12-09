@@ -12,8 +12,8 @@ s32 osWritebackDCache(s16 *, s32, u16);
 s32 osRecvMesg(s32 *, s32, s32);
 s32 osYieldThread();
 s32 updateVoiceRingBuffers();
-extern s32 D_80056260;
-extern s32 D_800575F0;
+extern s32 gRspMainUcode;
+extern s32 gRspUcodeDataSection;
 extern s32 D_80062110;
 extern s32 D_80069370;
 extern s32 D_80069374;
@@ -25,24 +25,24 @@ extern s32 *D_80069388;
 extern s32 D_8006938C;
 extern s16 *D_800693A0;
 extern s32 D_800693A4;
-extern s32 D_80069608;
-extern s32 D_8006960C;
+extern s32 gAudioSeqTickCountdown;
+extern s32 gAudioSeqTickPeriod;
 extern s32 gAudioMesgQueue;
 extern s16 *gAudioFrameBase;
 extern u16 *gAudioFrameIndex;
-extern s32 D_80069648;
-extern u16 D_80069688;
+extern s32 gAudioCmdCounts;
+extern u16 gAudioRingMixIndex;
 extern s32 (*gAudioConfigCopy)(s32 *);
 extern s32 (*gAudioFlushCallback)(s16 *, u8);
 extern s32 (*D_800855F8)(s32, u16, s32 *);
 extern s32 gAudioLogCursor;
 extern s32 gAudioLogBytes;
-extern s32 D_8011BE6C;
+extern s32 gAudioCmdBufAligned;
 extern s32 (*gDataBankUpdateHook)();
-extern s32 D_8011BE74;
+extern s32 gAudioCmdWritePtr;
 extern s32 (*gDmaQueueReady)(s32);
-extern s32 D_80056190;
-extern u16 gAudioRingCount;
+extern s32 gRspBootUcode;
+extern u16 gAudioRingBufferCount;
 extern volatile u8 gAudioRingIndex;
 extern s32 gAudioBufferRing;
 extern u8 gAudioReady;
@@ -51,14 +51,14 @@ extern u16 gAudioFrameCount;
 extern void *gSlotActiveList;
 extern s32 gAudioBuffer;
 extern u16 gAudioLogCount;
-extern u8 D_80069606;
-extern u16 D_8006968A;
-extern u8 gAudioBufferReady;
+extern u8 gAudioCmdBufCursor;
+extern u16 gAudioRingBufferPending;
+extern u8 gAudioLogTransferPending;
 extern u8 gAudioFlushPending;
 typedef struct { s16 first; } MixHead;
 inline static s32 inline_fn2()
 {
-  return (s32) (&D_80056190);
+  return (s32) (&gRspBootUcode);
 }
 
 inline static u16 inline_fn23(u32 arg0)
@@ -92,18 +92,18 @@ void updateAudioFrame(void)
   }
   waitForAudioSync();
   savedIrqMask = __osDisableInt();
-  targetBufIndex = ((gAudioRingIndex == 0) ? (gAudioRingCount) : (gAudioRingIndex)) - 1;
+  targetBufIndex = ((gAudioRingIndex == 0) ? (gAudioRingBufferCount) : (gAudioRingIndex)) - 1;
   __osRestoreInt(savedIrqMask);
   if (gAudioReady != 0)
   {
     updateSlotList();
   }
-  if (D_80069688 != 0xFFFF)
+  if (gAudioRingMixIndex != 0xFFFF)
   {
-    if (gAudioBufferReady != 0)
+    if (gAudioLogTransferPending != 0)
     {
       osRecvMesg(&gAudioMesgQueue, 0, 1);
-      gAudioBufferReady = 0;
+      gAudioLogTransferPending = 0;
       osYieldThread();
     }
     {
@@ -127,27 +127,27 @@ void updateAudioFrame(void)
         while (callbackNode != NULL);
       }
       {
-        u32 cursor = D_80069606;
-        countSlot = &((u16 *) (&D_80069648))[cursor]; cmdBufBase = ((s16 **) (&gMixBufferA))[cursor];
+        u32 cursor = gAudioCmdBufCursor;
+        countSlot = &((u16 *) (&gAudioCmdCounts))[cursor]; cmdBufBase = ((s16 **) (&gMixBufferA))[cursor];
       }
-      gAudioFrameIndex = countSlot; gAudioFrameBase = cmdBufBase; mixBufStart = cmdBufBase + 8; D_8011BE6C = ((s32) mixBufStart) & (~0xF); D_8011BE74 = (s32) mixBufStart;
+      gAudioFrameIndex = countSlot; gAudioFrameBase = cmdBufBase; mixBufStart = cmdBufBase + 8; gAudioCmdBufAligned = ((s32) mixBufStart) & (~0xF); gAudioCmdWritePtr = (s32) mixBufStart;
       *countSlot = 0; targetBufIndexWide = targetBufIndex & 0xFFFF;
       ((MixHead *) gAudioFrameBase)->first = 0;
-      if (D_80069688 != targetBufIndexWide)
+      if (gAudioRingMixIndex != targetBufIndexWide)
       {
         if (gAudioReady)
         {
           latchAudioVoiceTimes(countSlot);
           mixOffsetBytes = 0;
           unitsMixedCount = 0;
-          startBufIndex = D_80069688;
+          startBufIndex = gAudioRingMixIndex;
         }
         else
         {
           latchAudioVoiceTimes(countSlot);
           mixOffsetBytes = 0;
           unitsMixedCount = 0;
-          startBufIndex = D_80069688;
+          startBufIndex = gAudioRingMixIndex;
         }
         if (startBufIndex < targetBufIndexWide)
         {
@@ -163,9 +163,9 @@ void updateAudioFrame(void)
                 break;
               }
               tmpIndex = bufIndex++; index = tmpIndex;
-              if ((gAudioReady != 0) && ((--D_80069608) == 0))
+              if ((gAudioReady != 0) && ((--gAudioSeqTickCountdown) == 0))
               {
-                D_80069608 = D_8006960C;
+                gAudioSeqTickCountdown = gAudioSeqTickPeriod;
                 updateSequencePlayers();
                 updateSeqTempo();
               }
@@ -178,9 +178,9 @@ void updateAudioFrame(void)
         }
         else
         {
-          bufIndex = D_80069688;
+          bufIndex = gAudioRingMixIndex;
           {
-            if (bufIndex < gAudioRingCount)
+            if (bufIndex < gAudioRingBufferCount)
             {
               s32 *buffers = &gAudioBufferRing;
               do
@@ -191,9 +191,9 @@ void updateAudioFrame(void)
                   break;
                 }
                 tmpIndex = bufIndex++; index = tmpIndex;
-                if ((gAudioReady != 0) && (--D_80069608 == 0))
+                if ((gAudioReady != 0) && (--gAudioSeqTickCountdown == 0))
                 {
-                  D_80069608 = D_8006960C;
+                  gAudioSeqTickCountdown = gAudioSeqTickPeriod;
                   updateSequencePlayers();
                   updateSeqTempo();
                 }
@@ -201,7 +201,7 @@ void updateAudioFrame(void)
                 mixAudioBuffer(buffers[inline_fn23(index)], prevMixOffset);
                 ++unitsMixedCount;
               }
-              while (inline_fn23(bufIndex) < gAudioRingCount);
+              while (inline_fn23(bufIndex) < gAudioRingBufferCount);
             }
             bufIndex = 0;
             if (((u16) targetBufIndex) != 0)
@@ -216,9 +216,9 @@ void updateAudioFrame(void)
                   break;
                 }
                 tmpIndex = bufIndex++; index = tmpIndex;
-                if ((gAudioReady != 0) && (--D_80069608 == 0))
+                if ((gAudioReady != 0) && (--gAudioSeqTickCountdown == 0))
                 {
-                  D_80069608 = D_8006960C;
+                  gAudioSeqTickCountdown = gAudioSeqTickPeriod;
                   updateSequencePlayers();
                   updateSeqTempo();
                 }
@@ -232,16 +232,16 @@ void updateAudioFrame(void)
         }
         if (gAudioLogCount != 0)
         {
-          gAudioBufferReady = 1;
+          gAudioLogTransferPending = 1;
           D_800855F8(gAudioBuffer, gAudioLogCount, &gAudioMesgQueue);
         }
-        D_80069688 = bufIndex; D_8006968A -= unitsMixedCount;
+        gAudioRingMixIndex = bufIndex; gAudioRingBufferPending -= unitsMixedCount;
       }
       flushActiveAudioVoices();
-      do { nextBufCursor = D_80069606 ^ 1; pendingCallbackArg = gAudioFlushPending; } while (0);
+      do { nextBufCursor = gAudioCmdBufCursor ^ 1; pendingCallbackArg = gAudioFlushPending; } while (0);
     }
     {
-      u16 *count = &((u16 *) (&D_80069648))[nextBufCursor];
+      u16 *count = &((u16 *) (&gAudioCmdCounts))[nextBufCursor];
       nextCmdBuf = ((s16 **) (&gMixBufferA))[nextBufCursor];
       gAudioFrameIndex = count;
     }
@@ -258,12 +258,12 @@ void updateAudioFrame(void)
     {
       s32 *rspTask = &D_80069370;
       *rspTask = 2;
-      D_8006937C = ((s32) (&D_80056260)) - inline_fn2();
-      D_80069380 = &D_800575F0;
+      D_8006937C = ((s32) (&gRspMainUcode)) - inline_fn2();
+      D_80069380 = &gRspUcodeDataSection;
       D_80069384 = 0x1000;
       D_80069388 = &D_80062110;
       D_80069374 = 0;
-      D_80069378 = &D_80056190;
+      D_80069378 = &gRspBootUcode;
       D_8006938C = 0x800;
       D_800693A0 = nextCmdBuf;
       D_800693A4 = (s32) taskBufCount;
@@ -271,7 +271,7 @@ void updateAudioFrame(void)
       gAudioConfigCopy(rspTask);
       gAudioFlushPending = 1;
     }
-    D_80069606 ^= 1;
+    gAudioCmdBufCursor ^= 1;
     if (gAudioReady != 0)
     {
       updateVoiceRingBuffers();
@@ -279,7 +279,7 @@ void updateAudioFrame(void)
   }
   else
   {
-    D_80069688 = targetBufIndex;
+    gAudioRingMixIndex = targetBufIndex;
   }
   signalAudioSync();
   return;

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 queueEntryVisibilityEvent(void *, s32);                     /* extern */
 s32 *getChainLinkValue(M2C_UNK *, M2C_UNK);             /* extern */
-extern M2C_UNK D_80085818;
-extern M2C_UNK D_800C05F0;
+extern M2C_UNK gBankTableHead;
+extern M2C_UNK gExtraBankTableHead;
 extern M2C_UNK D_8011BD40;
 
 /* Fills in a sound cue record for cueId from the bank tables and queues it on the owner's channel, with onFinish as the completion callback. */ void setupSfxCue(void *owner, void *cue, M2C_UNK cueId, s32 onFinish) {
@@ -30,10 +30,10 @@ extern M2C_UNK D_8011BD40;
     void *data;
 
     extraEntry = NULL;
-    bankEntry = getChainLinkValue(&D_80085818, cueId);
+    bankEntry = getChainLinkValue(&gBankTableHead, cueId);
     length = *bankEntry;
     data = (s8 *) bankEntry + 4;
-    extraBankEntry = getChainLinkValue(&D_800C05F0, cueId);
+    extraBankEntry = getChainLinkValue(&gExtraBankTableHead, cueId);
     if (extraBankEntry != NULL) {
         extraEntry = (s8 *) extraBankEntry + 4;
     }

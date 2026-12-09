@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 void popMenuToNode(s32); /* matched callee */
 s32 isMemCardPlugged(void); /* matched callee */
 M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8005ADD8;
+extern M2C_UNK gTintedMenuSpriteSpecs;
 extern M2C_UNK gMemCardMenu;
 extern void *gActiveMenu;
 
 /* Runs the fallback when the active menu lacks flag 4; otherwise pops back to the root menu node when the check returns 0. */ void pollActiveMenuPop(void) {
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-        spawnTintedMenuSprites(&D_8005ADD8);
+        spawnTintedMenuSprites(&gTintedMenuSpriteSpecs);
         return;
     }
     if (!(isMemCardPlugged() & 0xFF)) {

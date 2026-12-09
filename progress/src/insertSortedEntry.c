@@ -4,7 +4,7 @@ typedef struct { s32 value; u16 key; u16 count; } Entry;
 typedef struct { u16 cnt; u16 start; } Bucket;
 extern s32 gSortedEntryCount;
 extern u16 gSortedNextFree;
-extern Bucket gSortedBuckets[];
+extern Bucket gSortedEntryBuckets[];
 extern Entry gSortedEntries[];
 
 /* Inserts key into the sorted entry table. Keys are bucketed by key >> 6, and each bucket
@@ -24,15 +24,15 @@ s32 insertSortedEntry(u16 key, s32 value)
     workerLockAcquire();
     wideKey = key;
     bucket = wideKey >> 6;
-    cnt = gSortedBuckets[bucket].cnt;
+    cnt = gSortedEntryBuckets[bucket].cnt;
     if (cnt == 0) {
         idx = gSortedNextFree;
-        gSortedBuckets[bucket].start = gSortedNextFree;
+        gSortedEntryBuckets[bucket].start = gSortedNextFree;
         start = idx;
     } else {
-        start = gSortedBuckets[bucket].start;
-        for (i = 0; i < gSortedBuckets[bucket].cnt && gSortedEntries[start + i].key < wideKey; i++) ;
-        if (i < gSortedBuckets[bucket].cnt) {
+        start = gSortedEntryBuckets[bucket].start;
+        for (i = 0; i < gSortedEntryBuckets[bucket].cnt && gSortedEntries[start + i].key < wideKey; i++) ;
+        if (i < gSortedEntryBuckets[bucket].cnt) {
             idx = start + i;
             if (gSortedEntries[idx].key == wideKey) {
                 gSortedEntries[idx].count++;
@@ -44,9 +44,9 @@ s32 insertSortedEntry(u16 key, s32 value)
         }
     }
     if (gSortedEntryCount < 0x800) {
-        Bucket *p = gSortedBuckets;
+        Bucket *p = gSortedEntryBuckets;
         for (j = 0; j < 0x800; j += 4) {
-            s32 s = *(u16 *)((char *)&gSortedBuckets[0].start + j);
+            s32 s = *(u16 *)((char *)&gSortedEntryBuckets[0].start + j);
             if (start < s) {
                 p->start = s + 1;
             }
@@ -58,7 +58,7 @@ s32 insertSortedEntry(u16 key, s32 value)
         gSortedEntries[idx].key = key;
         gSortedEntries[idx].count = 1;
         gSortedEntries[idx].value = value;
-        gSortedBuckets[bucket].cnt++;
+        gSortedEntryBuckets[bucket].cnt++;
         gSortedEntryCount++;
         workerLockRelease();
         return 1;

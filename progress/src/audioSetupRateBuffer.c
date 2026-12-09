@@ -1,7 +1,7 @@
 extern volatile u16 gAudioBufferRate;
 extern u32 gAudioBufferBytes;
 extern char gAudioMesgQueue[], gAudioMesgBuffer[];
-extern s8 gAudioBufferReady;
+extern s8 gAudioLogTransferPending;
 extern s32 (*gAudioAlloc)(s32,s32);
 extern u8 gAudioHighRate;
 extern s32 gAudioBuffer;
@@ -31,7 +31,7 @@ void audioSetupRateBuffer(u16 rate, u32 sampleRate, u8 rateIndex) {
     gAudioBufferBytes = (((((u32)((f32)dVal * 0.9f) + 63) >> 6) * 0x28) + 15) & 0xFFF0; }
     gAudioBuffer = gAudioAlloc(gAudioBufferRate * 0x18, 0);
     osCreateMesgQueue(gAudioMesgQueue, gAudioMesgBuffer, 1);
-    gAudioBufferReady = 0;
+    gAudioLogTransferPending = 0;
     audioInitSlotPool(gAudioBufferRate);
     audioInitBufferPool(gAudioBufferRateTable[rateIndex] * rate);
 }

@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 gMenuItemWidthA;
-extern u16 gMenuItemWidthB;
+extern u16 gMenuItemWidthPrimary;
+extern u16 gMenuItemWidthSecondary;
 
-/* Returns the menu item width: gMenuItemWidthA if the object's flag at 0x1EC is clear, else gMenuItemWidthB. */ u16 getMenuItemWidth(void *obj) {
+/* Returns the menu item width: gMenuItemWidthPrimary if the object's flag at 0x1EC is clear, else gMenuItemWidthSecondary. */ u16 getMenuItemWidth(void *obj) {
     u16 *widthPtr;
 
-    widthPtr = &gMenuItemWidthB;
+    widthPtr = &gMenuItemWidthSecondary;
     if (M2C_FIELD(obj, s32 *, 0x1EC) == 0) {
-        widthPtr = &gMenuItemWidthA;
+        widthPtr = &gMenuItemWidthPrimary;
     }
     return *widthPtr;
 }

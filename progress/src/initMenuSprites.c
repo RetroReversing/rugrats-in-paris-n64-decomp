@@ -22,8 +22,8 @@ M2C_UNK func_80122F24_raw_slot_01();                /* extern */
 M2C_UNK func_80122FA0_raw_slot_01();                /* extern */
 extern void *gMenuSpriteA;
 extern void *gMenuSpriteB;
-extern u16 gMenuItemWidthA;
-extern u16 gMenuItemWidthB;
+extern u16 gMenuItemWidthPrimary;
+extern u16 gMenuItemWidthSecondary;
 extern M2C_UNK func_80120554_raw_slot_01;
 
 /* Creates the two menu sprite pairs (left and right), sets their widths and attaches the shared callback to each right-hand sprite. */
@@ -31,17 +31,17 @@ void initMenuSprites(void) {
     void *spriteA;
     void *spriteB;
 
-    gMenuItemWidthA = 0x28;
-    gMenuItemWidthB = 0x28;
+    gMenuItemWidthPrimary = 0x28;
+    gMenuItemWidthSecondary = 0x28;
     setSpriteLayer(spawnSpriteFull(0x4300, 221.0f, 58.0f, 0, 0x28U, 6U, 0U, 0U, 0U), 0x190);
     setSpriteLayer(spawnSpritePos(0x4200, 0x48, 240.0f, 60.0f, 0), 0x18E);
-    spriteA = spawnSpriteFull(0x4300, 221.0f, 58.0f, 0, (u16) (s32) gMenuItemWidthA, 6U, 0U, 0U, 0xF0U);
+    spriteA = spawnSpriteFull(0x4300, 221.0f, 58.0f, 0, (u16) (s32) gMenuItemWidthPrimary, 6U, 0U, 0U, 0xF0U);
     gMenuSpriteA = spriteA;
     setSpriteLayer(spriteA, 0x18F);
     M2C_FIELD(gMenuSpriteA, M2C_UNK **, 0x108) = &func_80120554_raw_slot_01;
     setSpriteLayer(spawnSpriteFull(0x4301, 61.0f, 58.0f, 0, 0x28U, 6U, 0U, 0U, 0U), 0x190);
     setSpriteLayer(spawnSpritePos(0x4200, 0x49, 80.0f, 60.0f, 0), 0x18E);
-    spriteB = spawnSpriteFull(0x4301, 61.0f, 58.0f, 0, (u16) (s32) gMenuItemWidthB, 6U, 0U, 0U, 0xF0U);
+    spriteB = spawnSpriteFull(0x4301, 61.0f, 58.0f, 0, (u16) (s32) gMenuItemWidthSecondary, 6U, 0U, 0U, 0xF0U);
     gMenuSpriteB = spriteB;
     setSpriteLayer(spriteB, 0x18F);
     M2C_FIELD(gMenuSpriteB, M2C_UNK **, 0x108) = &func_80120554_raw_slot_01;

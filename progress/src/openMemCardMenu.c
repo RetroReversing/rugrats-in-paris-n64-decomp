@@ -24,13 +24,13 @@ void * spawnSpriteFull(s32, f32, f32, s32, u16, u16, u8, u8, u8); /* matched cal
 M2C_UNK pushMenuState(M2C_UNK *);                   /* extern */
 s32 memCardLoad(M2C_UNK *);                       /* extern */
 extern M2C_UNK D_8005B070;
-extern M2C_UNK D_8005B0BC;
-extern M2C_UNK D_8005B108;
-extern M2C_UNK D_8005B13C;
-extern M2C_UNK D_8005B170;
-extern M2C_UNK D_8005B1A4;
-extern M2C_UNK D_8005B1F0;
-extern M2C_UNK D_8005B23C;
+extern M2C_UNK gMemCardMenuPage_LoadResult2;
+extern M2C_UNK gMemCardMenuPage_LoadResult10;
+extern M2C_UNK gMemCardMenuPage_LoadResult11;
+extern M2C_UNK gMemCardMenuPageNoCard;
+extern M2C_UNK gMemCardMenuPage_LoadResult7;
+extern M2C_UNK gMemCardMenuPage_LoadResult8;
+extern M2C_UNK gMemCardMenuPageDefault;
 extern void *gActiveMenu;
 
 /* Opens the memory card menu: when the menu is not yet active it clears its sprites and shows the header; otherwise it loads the card and pushes the page matching the load result, then opens the window. */ void openMemCardMenu(void) {
@@ -44,7 +44,7 @@ extern void *gActiveMenu;
         return;
     }
     if (!(isMemCardPlugged() & 0xFF)) {
-        menuPage = &D_8005B170;
+        menuPage = &gMemCardMenuPageNoCard;
     } else {
         loadResult = memCardLoad(loadBuf);
         switch (loadResult) {
@@ -52,22 +52,22 @@ extern void *gActiveMenu;
             menuPage = &D_8005B070;
             break;
         case 2:
-            menuPage = &D_8005B0BC;
+            menuPage = &gMemCardMenuPage_LoadResult2;
             break;
         case 10:
-            menuPage = &D_8005B108;
+            menuPage = &gMemCardMenuPage_LoadResult10;
             break;
         case 11:
-            menuPage = &D_8005B13C;
+            menuPage = &gMemCardMenuPage_LoadResult11;
             break;
         case 7:
-            menuPage = &D_8005B1A4;
+            menuPage = &gMemCardMenuPage_LoadResult7;
             break;
         case 8:
-            menuPage = &D_8005B1F0;
+            menuPage = &gMemCardMenuPage_LoadResult8;
             break;
         default:
-            menuPage = &D_8005B23C;
+            menuPage = &gMemCardMenuPageDefault;
             break;
         }
     }

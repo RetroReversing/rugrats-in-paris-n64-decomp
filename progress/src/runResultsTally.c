@@ -2,15 +2,15 @@ typedef struct { char *text; s32 pad; s32 x; s32 y; } TextSprite;
 extern u16 D_80085830;
 extern struct { u8 pad[4]; u16 level; } D_8008582C;
 extern s8 D_8011B8D0;
-extern TextSprite D_800587C4;
-extern TextSprite D_800587D8;
+extern TextSprite gRoundLabelTextSprite;
+extern TextSprite gRoundLabelTextSpriteRound3;
 extern TextSprite D_800587EC[2];
 extern TextSprite gCounterSpriteA;
-extern char D_80058C24[];
-extern char D_80058624[];
+extern char gResultsSlotSpriteDefs[];
+extern char gResultsSpriteGroupDefs[];
 extern char D_80058668[];
-extern char D_800586AC[];
-extern char D_800586F0[];
+extern char gResultsSpriteGroupDefsAlt[];
+extern char gResultsGreenSpriteGroupDefs[];
 extern s32 splashSetBaseId[];
 extern u16 D_80123BCE[];
 extern u16 D_80123B38[];
@@ -57,16 +57,16 @@ u8 isTallyRowShown(u16);
 
     D_8011B8D0 = 1;
     if (D_80085830 == 3) {
-        spawnSpriteGroup(&D_800587D8, 0x301, setSpriteTintSpecial);
+        spawnSpriteGroup(&gRoundLabelTextSpriteRound3, 0x301, setSpriteTintSpecial);
     } else {
-        text = D_800587C4.text;
+        text = gRoundLabelTextSprite.text;
         writeDecimalInt(text + 7, D_80085830 + 1, 0);
         text[8] = ' ';
-        spawnSpriteGroup(&D_800587C4, 0x301, setSpriteTintSpecial);
+        spawnSpriteGroup(&gRoundLabelTextSprite, 0x301, setSpriteTintSpecial);
     }
     playSfx(8);
     waitSpriteFrames(arg0, 8, 4, 1);
-    setSpriteSlot(D_80058C24, 0, 4, 0x302, 0, 1);
+    setSpriteSlot(gResultsSlotSpriteDefs, 0, 4, 0x302, 0, 1);
     spawnSpriteFull(0x302, 17.0f, 56.0f, 0, 0x11C, 2, 0xFF, 0xFF, 0xFF);
     playSfx(8);
     waitSpriteFrames(arg0, 8, 4, 1);
@@ -170,14 +170,14 @@ u8 isTallyRowShown(u16);
             runCollectBurstEffect(gControllers, &pos, 8, 0x14);
         } else {
             playSfxFromBank(gSelectedSfxSlot, 0x15);
-            spawnSpriteGroup(D_80058624, 0x301, setSpriteTintGreen);
+            spawnSpriteGroup(gResultsSpriteGroupDefs, 0x301, setSpriteTintGreen);
             waitSpriteFrames(gControllers, 100, 8, 1);
             freeSpritesByGroup(0x300);
         }
         if (D_80085830 == 2 && D_80123BCC) {
             playSfxFromBank(gSelectedSfxSlot, 0xA);
             playSfx(0x20);
-            spawnSpriteGroup(D_800586F0, 0x301, setSpriteTintGreen);
+            spawnSpriteGroup(gResultsGreenSpriteGroupDefs, 0x301, setSpriteTintGreen);
             waitSpriteFrames(arg0, 100, 8, 1);
             freeSpritesByGroup(0x300);
         }
@@ -190,7 +190,7 @@ u8 isTallyRowShown(u16);
         if (D_80085830 < 3) {
             spawnSpriteGroup(D_80058668, 0x301, setSpriteTintDefault);
         } else {
-            spawnSpriteGroup(D_800586AC, 0x301, setSpriteTintDefault);
+            spawnSpriteGroup(gResultsSpriteGroupDefsAlt, 0x301, setSpriteTintDefault);
         }
         waitSpriteFrames(arg0, 100, 8, 1);
         freeSpritesByGroup(0x300);

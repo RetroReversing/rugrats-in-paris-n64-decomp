@@ -1,5 +1,5 @@
 #define VA_ARG(ap, T) (((T *)(ap = (char *)((((s32)(ap) + (sizeof(T) > 4 ? 7 : 3)) & (sizeof(T) > 4 ? -8 : -4)) + sizeof(T))))[-1])
-#define PUTC(ch) if (--gTextBufLimit == 0) beginTextBuffer(ch); else *gTextBufCursor++ = (ch)
+#define PUTC(ch) if (--gTextBufRemaining == 0) beginTextBuffer(ch); else *gTextBufCursor++ = (ch)
 
 void beginTextBuffer(char c);
 char *unsignedToDigitString(u64 v, s32 base);
@@ -16,7 +16,7 @@ extern char gCharTypeTable[];
 extern char D_80061C30[];
 extern char D_80061C44[];
 extern char gExponentLetter;
-extern s32 gTextBufLimit;
+extern s32 gTextBufRemaining;
 extern char *gTextBufCursor;
 extern char *gDigitChars;
 extern s8 gKeepFractionZeros;

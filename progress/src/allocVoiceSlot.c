@@ -3,18 +3,18 @@ extern u8 gTransientVoiceLimit;
 extern u8 gKeptVoiceLimit;
 typedef struct { u8 previous; u8 next; u16 used; } SlotLinks;
 typedef struct { u16 index; u16 pad; } IndexLink;
-extern SlotLinks D_800BEC20[];
+extern SlotLinks gVoiceSlotLinks[];
 extern u8 gVoiceLookupTable[];
 extern u16 gVoiceScanHead;
-extern IndexLink D_8011B928[];
+extern IndexLink gVoiceGroupLinks[];
 extern u8 gKeptVoiceCount;
 extern u8 gTransientVoiceCount;
 extern char gVoiceFlags[];
-extern char D_8011BF40[];
-extern char D_8011BF46[];
-extern u8 D_8011BF64[];
+extern char gVoiceStartStamp[];
+extern char gVoicePriority[];
+extern u8 gVoiceKeepFlag[];
 extern char D_8011BFD2[];
-extern u8 D_8011BFD5[];
+extern u8 gVoiceInUseFlag[];
 extern u8 gVoiceLastIndex;
 extern u8 gVoiceAllocDisabled;
 extern SlotLinks gVoiceLinks[];
@@ -84,16 +84,16 @@ inline static int inline_fn(s32 arg0)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_8011BFD5 + off) == 0)
+              if (*(gVoiceInUseFlag + off) == 0)
               {
                 if (*((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF))
                 {
                   count += 1;
-                  if ((strict == 0) || (*(D_8011BF64 + off) == (keepFlag & 0xFF)))
+                  if ((strict == 0) || (*(gVoiceKeepFlag + off) == (keepFlag & 0xFF)))
                   {
                     if (!(*((u32 *) (gVoiceFlags + off)) & 2))
                     {
-                      if ((best == -1) || (*((u32 *) (D_8011BF40 + off)) < *((u32 *) (D_8011BF40 + inline_fn(best)))))
+                      if ((best == -1) || (*((u32 *) (gVoiceStartStamp + off)) < *((u32 *) (gVoiceStartStamp + inline_fn(best)))))
                       {
                         best = idx;
                       }
@@ -101,9 +101,9 @@ inline static int inline_fn(s32 arg0)
                   }
                 }
               }
-              idx = D_800BEC20[idx].next;
+              idx = gVoiceSlotLinks[idx].next;
           }
-          cur = D_8011B928[cur].index;
+          cur = gVoiceGroupLinks[cur].index;
           if ((cur & 0xFFFF) != 0xFFFF)
           {
             continue;
@@ -126,13 +126,13 @@ inline static int inline_fn(s32 arg0)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_8011BFD5 + off) == 0)
+              if (*(gVoiceInUseFlag + off) == 0)
               {
                 count += *((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF);
               }
-              idx = D_800BEC20[idx].next;
+              idx = gVoiceSlotLinks[idx].next;
           }
-          cur = D_8011B928[cur].index;
+          cur = gVoiceGroupLinks[cur].index;
           if (cur != 0xFFFF)
           {
             continue;
@@ -175,22 +175,22 @@ inline static int inline_fn(s32 arg0)
         while (idx != 0xFF)
         {
             t1 = idx * 0x1A0;
-            do { if (*(D_8011BFD5 + t1) == 0)
+            do { if (*(gVoiceInUseFlag + t1) == 0)
             {
-              if ((strict == 0) || (*(D_8011BF64 + t1) == (keepFlag & 0xFF)))
+              if ((strict == 0) || (*(gVoiceKeepFlag + t1) == (keepFlag & 0xFF)))
               {
                 if (!(*((u32 *) (gVoiceFlags + t1)) & 2))
                 {
-                  if ((best == -1) || (*((u32 *) (D_8011BF40 + inline_fn(best))) > *((u32 *) (D_8011BF40 + t1))))
+                  if ((best == -1) || (*((u32 *) (gVoiceStartStamp + inline_fn(best))) > *((u32 *) (gVoiceStartStamp + t1))))
                   {
                     best = idx;
                   }
                 }
               }
             } } while (0);
-            idx = D_800BEC20[idx].next;
+            idx = gVoiceSlotLinks[idx].next;
         }
-        cur = D_8011B928[cur].index;
+        cur = gVoiceGroupLinks[cur].index;
         if ((cur & 0xFFFF) != 0xFFFF)
         {
           continue;
@@ -204,7 +204,7 @@ inline static int inline_fn(s32 arg0)
     return -1;
   }
 check:
-  if (((u32) (priority & 0xFF)) < *((u8 *) (D_8011BF46 + inline_fn(best))))
+  if (((u32) (priority & 0xFF)) < *((u8 *) (gVoicePriority + inline_fn(best))))
   {
     return -1;
   }
@@ -236,7 +236,7 @@ commit:
   }
   else
   {
-    if (*(D_8011BF64 + inline_fn(best)) != 0)
+    if (*(gVoiceKeepFlag + inline_fn(best)) != 0)
     {
       gKeptVoiceCount -= 1;
     }

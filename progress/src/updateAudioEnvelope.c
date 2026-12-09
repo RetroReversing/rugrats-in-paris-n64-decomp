@@ -18,7 +18,7 @@ typedef struct AudioEnvelope {
 } AudioEnvelope;
 
 extern f64 D_800665A8;
-extern u32 gStreamRateScale;
+extern u32 gAudioOutputRateHz;
 
 /* Advances an audio envelope's fade one tick: it starts a new ramp from its peak when
  * the step counter elapses, and writes the current level back to arg0. */
@@ -31,7 +31,7 @@ extern u32 gStreamRateScale;
     s32 timer;
     u8 state;
 
-    ticks = (((u32)((u16)ticks * 0x7D00) / gStreamRateScale) << 11);
+    ticks = (((u32)((u16)ticks * 0x7D00) / gAudioOutputRateHz) << 11);
     if ((env->disabled == 0) && (env->state5C != 3)) {
         env->state5C = 3U;
         env->startLevel54 = 0.0f;

@@ -1,7 +1,7 @@
-extern s8 *gScriptNodeList;
+extern s8 *gEffectList;
 
 /* Walks the script node list and runs each node's command stream until it hits a wait or end, handling jump, halt and bit-flag opcodes. */ void stepScriptNodes(void) {
-    s8 *node = gScriptNodeList;
+    s8 *node = gEffectList;
     while (node != NULL) {
         u32 *script = *(u32 **)(node + 0xA0);
         if (script != NULL) {

@@ -24,14 +24,14 @@ extern s32 gPlayerActor[];
 extern DebrisSlot gDebrisOwner[];
 extern s32 D_800BCC6C[];
 extern s32 D_800BCC74[];
-extern s32 D_800BCC7C[];
+extern s32 gDebrisSlotOwnerHandle[];
 extern u16 gMenuFlags;
 extern ChainNode *D_800BEB24;
 extern s32 gSlotEventHandles[];
 extern s32 D_800BFE84[];
 extern ChainNode *D_800C05F4;
 extern ChainNode *D_800C0D80;
-extern s32 D_801177D0[];
+extern s32 gSceneSlotRecords[];
 extern ChainNode *D_8011B8E0;
 extern ChainNode *D_8011BD2C;
 extern void *gTextureBufferBase;
@@ -97,13 +97,13 @@ extern ChainNode *D_8011FD8C;
                 h = *(s32 *)((u8 *)D_800BCC6C + chainByteOff);
             } while (h != 0);
         }
-        if (*(s32 *)((u8 *)D_800BCC7C + slotByteOff) != noHandle) {
-            releaseEntry(*(s32 *)((u8 *)D_800BCC7C + slotByteOff));
-            *(s32 *)((u8 *)D_800BCC7C + slotByteOff) = noHandle;
+        if (*(s32 *)((u8 *)gDebrisSlotOwnerHandle + slotByteOff) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)gDebrisSlotOwnerHandle + slotByteOff));
+            *(s32 *)((u8 *)gDebrisSlotOwnerHandle + slotByteOff) = noHandle;
         }
-        if (*(s32 *)((u8 *)D_801177D0 + slotStride34Off) != noHandle) {
-            releaseEntry(*(s32 *)((u8 *)D_801177D0 + slotStride34Off));
-            *(s32 *)((u8 *)D_801177D0 + slotStride34Off) = noHandle;
+        if (*(s32 *)((u8 *)gSceneSlotRecords + slotStride34Off) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)gSceneSlotRecords + slotStride34Off));
+            *(s32 *)((u8 *)gSceneSlotRecords + slotStride34Off) = noHandle;
         }
         m = (u32)gSlotEventHandles;
         slot = (s32 *)m + i;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK multiplyMtx4(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 s32 isBoxVisible(s32, M2C_UNK *);                  /* extern */
-extern M2C_UNK *gViewMatrix;
+extern M2C_UNK *gActiveViewMatrix;
 
 /* Builds a view matrix (multiplied into the global one when useMtxFlag is set), stores its depth in outDepth and returns whether the box is visible. */ s32 boxVisibleWithDepth(s32 boxIndex, f32 *outDepth, s32 useMtxFlag, M2C_UNK *outMtx) {
     u8 sp10[0x40];
@@ -32,7 +32,7 @@ extern M2C_UNK *gViewMatrix;
     {
         if (useMtxFlag == 0)
         {
-            mtx = gViewMatrix;
+            mtx = gActiveViewMatrix;
         }
         else
         {
@@ -41,7 +41,7 @@ extern M2C_UNK *gViewMatrix;
     }
     if (useMtxFlag != 0)
     {
-        multiplyMtx4(useMtxFlag, gViewMatrix, mtx);
+        multiplyMtx4(useMtxFlag, gActiveViewMatrix, mtx);
     }
     *outDepth = M2C_FIELD(mtx, f32 *, 0x38);
     return isBoxVisible(boxIndex, mtx) & 0xFF;

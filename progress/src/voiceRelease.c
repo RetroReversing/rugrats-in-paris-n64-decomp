@@ -22,10 +22,10 @@ extern u8 gKeptVoiceCount;
 extern u8 gTransientVoiceCount;
 extern char gVoicePool[];
 extern char gVoiceHandle[];
-extern char D_8011BFD5[];
+extern char gVoiceInUseFlag[];
 extern u8 gVoiceLastIndex;
 extern char gVoiceLinks[];
-extern char D_8011FC79[];
+extern char gVoiceSlotByIndex[];
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
 /* Releases a playing voice: frees its group slot, returns it to the voice pool, and marks it idle. */ void voiceRelease(s32 voiceIndex) {
@@ -53,7 +53,7 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
             if (gVoiceFreeHead != 0xFF) {
                 ((__repair_record_temp_a0*)groupSlot)->field_1 = 0xFF;
                 ((__repair_record_temp_a0*)groupSlot)->field_0 = (u8) gVoiceLastIndex;
-                *(D_8011FC79 + (gVoiceLastIndex * 4)) = groupId;
+                *(gVoiceSlotByIndex + (gVoiceLastIndex * 4)) = groupId;
             } else {
                 ((__repair_record_temp_a0*)groupSlot)->field_1 = 0xFF;
                 ((__repair_record_temp_a0*)groupSlot)->field_0 = 0xFFU;
@@ -67,6 +67,6 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
             }
         }
         M2C_FIELD(voice, s32 *, 0x60) = -1;
-        *(D_8011BFD5 + (voiceIndex * 0x1A0)) = 0;
+        *(gVoiceInUseFlag + (voiceIndex * 0x1A0)) = 0;
     }
 }

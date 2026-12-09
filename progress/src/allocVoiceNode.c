@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u32 gVoiceSerialCounter;
-extern M2C_UNK *gSoundHandleList;
+extern M2C_UNK *gActiveVoiceList;
 extern M2C_UNK *gFreeVoiceNodes;
 
 /* Takes a free voice node, gives it the next serial, links it into the active list in serial order and returns the serial, or -1 if no node is free. */ u32 allocVoiceNode(void *owner) {
@@ -35,7 +35,7 @@ extern M2C_UNK *gFreeVoiceNodes;
         gVoiceSerialCounter = temp_v1 + 1;
         serial = temp_v1;
     } while (temp_v1 == -1U);
-    cursor = gSoundHandleList;
+    cursor = gActiveVoiceList;
     prevNode = NULL;
     if (cursor != NULL) {
         for (;;) {
@@ -67,7 +67,7 @@ extern M2C_UNK *gFreeVoiceNodes;
             M2C_FIELD(nextFree, s32 *, 4) = 0;
         }
         if (prevNode == NULL) {
-            gSoundHandleList = node;
+            gActiveVoiceList = node;
         } else {
             *prevNode = node;
         }

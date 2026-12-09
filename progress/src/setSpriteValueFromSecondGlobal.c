@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 gSpriteValueSource;
+extern u8 gMainVolumeLevel;
 
-/* Stores the global gSpriteValueSource scaled by 150/128 into the sprite's 0x15E field. */ void setSpriteValueFromSecondGlobal(void *sprite) {
-    M2C_FIELD(sprite, s16 *, 0x15E) = (s16) ((s32) (gSpriteValueSource * 0x96) / 128);
+/* Stores the global gMainVolumeLevel scaled by 150/128 into the sprite's 0x15E field. */ void setSpriteValueFromSecondGlobal(void *sprite) {
+    M2C_FIELD(sprite, s16 *, 0x15E) = (s16) ((s32) (gMainVolumeLevel * 0x96) / 128);
 }

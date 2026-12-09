@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern struct { f32 value; } gEffectOriginX;
+extern struct { f32 value; } gEffectOrigin;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
-extern f32 gEffectTargetX;
-extern f32 gEffectTargetY;
-extern f32 gEffectTargetZ;
+extern f32 gEffectTargetPosX;
+extern f32 gEffectTargetPosY;
+extern f32 gEffectTargetPosZ;
 
 /* Moves the effect origin and its shift each frame by a 1/24th step toward the new positions. */ void updateEffectOrigin(void *prevPos, void *pos, void *prevShift, void *shift) {
-    gEffectOriginX.value += (M2C_FIELD(pos, f32 *, 0) - M2C_FIELD(prevPos, f32 *, 0)) / 24.0f;
+    gEffectOrigin.value += (M2C_FIELD(pos, f32 *, 0) - M2C_FIELD(prevPos, f32 *, 0)) / 24.0f;
     gEffectOriginY += (M2C_FIELD(pos, f32 *, 4) - M2C_FIELD(prevPos, f32 *, 4)) / 24.0f;
     gEffectOriginZ += (M2C_FIELD(pos, f32 *, 8) - M2C_FIELD(prevPos, f32 *, 8)) / 24.0f;
-    gEffectTargetX += (M2C_FIELD(shift, f32 *, 0) - M2C_FIELD(prevShift, f32 *, 0)) / 24.0f;
-    gEffectTargetY += (M2C_FIELD(shift, f32 *, 4) - M2C_FIELD(prevShift, f32 *, 4)) / 24.0f;
-    gEffectTargetZ += (M2C_FIELD(shift, f32 *, 8) - M2C_FIELD(prevShift, f32 *, 8)) / 24.0f;
+    gEffectTargetPosX += (M2C_FIELD(shift, f32 *, 0) - M2C_FIELD(prevShift, f32 *, 0)) / 24.0f;
+    gEffectTargetPosY += (M2C_FIELD(shift, f32 *, 4) - M2C_FIELD(prevShift, f32 *, 4)) / 24.0f;
+    gEffectTargetPosZ += (M2C_FIELD(shift, f32 *, 8) - M2C_FIELD(prevShift, f32 *, 8)) / 24.0f;
 }

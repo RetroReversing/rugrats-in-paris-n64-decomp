@@ -6,7 +6,7 @@ typedef struct {
 
 extern u16 gGroupSearchKey[];
 extern LookupResult *gLastGroupMatch;
-extern volatile s32 gLoadedGroupCount;
+extern volatile s32 gLoadedGroupEntryCount;
 extern s32 gLoadedGroups;
 extern s32 compareSceneGroupKey(void *, void *);
 extern LookupResult *binarySearchRecords(void *, void *, s32, s32, s32 (*)(void *, void *));
@@ -19,7 +19,7 @@ s32 findSceneGroupByKey(u16 groupKey, u16 *outField6) {
     LookupResult *match;
     s32 groupValue;
 
-    loadedCount = gLoadedGroupCount;
+    loadedCount = gLoadedGroupEntryCount;
     gGroupSearchKey[0] = groupKey;
     match = binarySearchRecords(gGroupSearchKey - 2, &gLoadedGroups, loadedCount, 12, compareSceneGroupKey);
     gLastGroupMatch = match;

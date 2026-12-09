@@ -3,7 +3,7 @@ s32 randomIndex(s32);
 s32 randomSymmetric(s32);
 void *allocChunkData(s32);
 s32 randomRange(s32, s32);
-extern s32 D_8005A2E8[];
+extern s32 gGroundPuffColorTable[];
 extern s32 gMenuStateBlock;
 extern s32 updateGroundPuff;
 
@@ -20,7 +20,7 @@ extern s32 updateGroundPuff;
                 *(f32 *)((s8 *)puff + 0xA8) = *(f32 *)((s8 *)obj + 4) + 12.8f;
                 *(f32 *)((s8 *)puff + 0xAC) = *(f32 *)((s8 *)obj + 8);
                 *(f32 *)((s8 *)puff + 0xE0) = *(f32 *)((s8 *)puff + 0xE4) = (f32)randomRange(0xC8, 0x12C) / 100.0f;
-                *(s32 *)((s8 *)puff + 0x10C) = D_8005A2E8[randomIndex(9)] | 0x80000000;
+                *(s32 *)((s8 *)puff + 0x10C) = gGroundPuffColorTable[randomIndex(9)] | 0x80000000;
                 *(f32 *)((s8 *)puff + 0xF4) = (f32)((f64)randomSymmetric(0xA) * 256.0) / 100.0f;
                 *(f32 *)((s8 *)puff + 0xF8) = (f32)((f64)randomRange(0x32, 0x64) * 256.0) / 100.0f;
                 *(f32 *)((s8 *)puff + 0xFC) = (f32)((f64)randomSymmetric(0xA) * 256.0) / 100.0f;

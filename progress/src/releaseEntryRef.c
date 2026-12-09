@@ -16,10 +16,10 @@ typedef struct
 void workerLockAcquire(void);
 void workerLockRelease(void);
 extern s32 gSortedEntryCount;
-extern BucketField gSortedBuckets[];
-extern BucketField D_8007E182[];
-extern EntryField D_8007E984[];
-extern EntryField D_8007E986[];
+extern BucketField gSortedEntryBuckets[];
+extern BucketField gSortedEntryBucketStarts[];
+extern EntryField gSortedEntryKeyView[];
+extern EntryField gSortedEntryCountView[];
 extern TableEntry gSortedEntries[];
 /* Drops one reference to the entry with this id; at zero, removes it from the sorted table and shifts bucket starts down. */
 s32 releaseEntryRef(s32 entryId)
@@ -41,22 +41,22 @@ s32 releaseEntryRef(s32 entryId)
   workerLockAcquire();
   key = entryId & 0xffff;
   bucket = key >> 6;
-  bucketSize = gSortedBuckets[bucket].value;
+  bucketSize = gSortedEntryBuckets[bucket].value;
   if (bucketSize != 0)
   {
-    bucketBase = D_8007E182[bucket].value;
+    bucketBase = gSortedEntryBucketStarts[bucket].value;
     slot = 0;
     if (!(unsigned short)bucketSize) goto done;
-    scanLoop: if (D_8007E984[bucketBase + slot].value == key) goto foundSlot;
+    scanLoop: if (gSortedEntryKeyView[bucketBase + slot].value == key) goto foundSlot;
     if (++slot < bucketSize) goto scanLoop;
     foundSlot: ;
-    if (slot < gSortedBuckets[bucket].value)
+    if (slot < gSortedEntryBuckets[bucket].value)
     {
       entryIdx = bucketBase + slot;
-      refs = D_8007E986[entryIdx].value;
+      refs = gSortedEntryCountView[entryIdx].value;
  do { entries = gSortedEntries; } while (0);
       refs--;
-      D_8007E986[entryIdx].value = refs;
+      gSortedEntryCountView[entryIdx].value = refs;
       if (refs == 0)
       {
         TableEntry *prev = entries - 1;
@@ -74,11 +74,11 @@ s32 releaseEntryRef(s32 entryId)
           }
           while (slot < gSortedEntryCount);
         }
-        bucketPtr = gSortedBuckets;
+        bucketPtr = gSortedEntryBuckets;
         offset = 0;
         do
         {
-          nextStart = ((BucketField *) (((char *) D_8007E182) + offset))->value;
+          nextStart = ((BucketField *) (((char *) gSortedEntryBucketStarts) + offset))->value;
           if (bucketBase < nextStart)
           {
             bucketPtr->pad = nextStart - 1;
@@ -87,7 +87,7 @@ s32 releaseEntryRef(s32 entryId)
           bucketPtr++;
         }
         while (offset < 0x800);
-        gSortedBuckets[bucket].value--;
+        gSortedEntryBuckets[bucket].value--;
         gSortedEntryCount--;
       }
     }

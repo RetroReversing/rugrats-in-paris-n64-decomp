@@ -1,11 +1,11 @@
 void setChannelRamp(u8, u16, u8, u8, s32);
 extern unsigned char gSequencePlayers[];
 extern unsigned char D_8006B40C[];
-extern unsigned char gSequenceDone[];
-extern unsigned char D_8006BEA8[];
+extern unsigned char gSequencePlayerBusy[];
+extern unsigned char gSoundSlot0Byte[];
 extern unsigned char D_8006BEC4[];
 extern unsigned char D_8006BED2[];
-extern unsigned char D_8006BED4[];
+extern unsigned char gSndSlotPendingHandlePtr[];
 
 /* Finds the sequence player with the given id (low 31 bits) among the 8 player slots, skipping
  * finished ones. A non-negative id ramps that player's channels with setChannelRamp. A negative
@@ -29,7 +29,7 @@ void applySequenceChannelMode(s32 channel, s32 rampTime, s32 playerId, s32 mode)
   scanOffset = 0;
   do
   {
-    if ((gSequenceDone[scanOffset] == 0) && ((*((s32 *) (gSequencePlayers + scanOffset))) == temp_a2_2))
+    if ((gSequencePlayerBusy[scanOffset] == 0) && ((*((s32 *) (gSequencePlayers + scanOffset))) == temp_a2_2))
     {
       playerId = playerIndex | (playerId & 0x80000000);
       goto found;
@@ -49,7 +49,7 @@ void applySequenceChannelMode(s32 channel, s32 rampTime, s32 playerId, s32 mode)
       playerIndex = (u32)playerId << 9;
       playerIndex -= playerId;
       playerIndex <<= 3;
-      setChannelRamp(firstSound, rampTime & 0xFFFF, *(D_8006BEA8 + playerIndex), mode & 0xFF, originalKey);
+      setChannelRamp(firstSound, rampTime & 0xFFFF, *(gSoundSlot0Byte + playerIndex), mode & 0xFF, originalKey);
       do
       {
  do { __repair_phase_temp_a2_2 = playerIndex; cursor = D_8006B40C + __repair_phase_temp_a2_2; } while (0);
@@ -59,7 +59,7 @@ void applySequenceChannelMode(s32 channel, s32 rampTime, s32 playerId, s32 mode)
       do
       {
         rampChannel = *cursor;
-        if (rampChannel != (*(D_8006BEA8 + __repair_phase_temp_a2_2)))
+        if (rampChannel != (*(gSoundSlot0Byte + __repair_phase_temp_a2_2)))
         {
           setChannelRamp(channel & 0xFF, rampTime & 0xFFFF, rampChannel, 0, 0);
         }
@@ -78,7 +78,7 @@ void applySequenceChannelMode(s32 channel, s32 rampTime, s32 playerId, s32 mode)
           return;
 
         case 1:
-          *((s32 *) (D_8006BED4 + (playerId * 0xFF8))) = 0;
+          *((s32 *) (gSndSlotPendingHandlePtr + (playerId * 0xFF8))) = 0;
           return;
 
         case 2:

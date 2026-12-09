@@ -22,7 +22,7 @@ s32 randomRange(s32, s32); /* matched callee */
 void waitFrames(s32); /* matched callee */
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
-extern s32 D_8005A38C;
+extern s32 gEffectSpriteDescTable;
 extern void *gCurrentTask;
 extern s32 gMenuStateBlock;
 extern s32 advanceEffectOffsets;
@@ -52,7 +52,7 @@ void emitVehicleParticles(void) {
         for (i = 0; i < 2; i++) {
             effect = spawnEffectObject(0x1FF, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
             if (effect != NULL) {
-                (*(s32 **)((s8 *)effect + 0xA0)) = &D_8005A38C;
+                (*(s32 **)((s8 *)effect + 0xA0)) = &gEffectSpriteDescTable;
                 scale = (f32) randomRange(0x578, 0x708) / 100.0f;
                 (*(f32 *)((s8 *)effect + 0xE4)) = scale;
                 (*(f32 *)((s8 *)effect + 0xE0)) = scale;

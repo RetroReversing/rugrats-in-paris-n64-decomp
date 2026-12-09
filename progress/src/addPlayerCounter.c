@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 s32 findTaskByMaskedId(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 extern u16 gMenuChoice;
-extern u16 D_8011F7F8;
+extern u16 gSecondaryCounter;
 extern s8 gSfxVariant;
 extern M2C_UNK runTitleScreen;
 
-/* Adds delta to the menu counter (gMenuChoice, capped at 999) or, when the low half of mode is set, to D_8011F7F8, and may spawn a title effect first. */
+/* Adds delta to the menu counter (gMenuChoice, capped at 999) or, when the low half of mode is set, to gSecondaryCounter, and may spawn a title effect first. */
 void addPlayerCounter(s32 delta, s32 mode) {
     u64 scratch;
     u16 newValue;
@@ -51,7 +51,7 @@ u16 *counter = &gMenuChoice;
         }
     } else {
 {
-u16 *counter = &D_8011F7F8;
+u16 *counter = &gSecondaryCounter;
 (*counter) += delta;
 }
     }

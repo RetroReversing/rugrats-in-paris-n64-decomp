@@ -12,7 +12,7 @@ void listInsertNode(Node2798C **, Node2798C *, s32, s32 *);
 void removeFromList(Node2798C **, Node2798C *, s32, s32 *);
 void heapFree(void *);
 void func_800285B0(void *);
-extern u8 D_80066E50[];
+extern u8 gSavedTaskContext[];
 extern Node2798C *gActiveTaskNodes;
 extern Node2798C *gFreeTaskNodes;
 extern Node2798C *gTaskIterPrev;
@@ -37,5 +37,5 @@ extern Task2798C *gCurrentTask;
     }
     removeFromList(&gActiveTaskNodes, node, 1, &unusedIndex);
     listInsertNode(&gFreeTaskNodes, node, 1, &unusedIndex);
-    func_800285B0(D_80066E50);
+    func_800285B0(gSavedTaskContext);
 }

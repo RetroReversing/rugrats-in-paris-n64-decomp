@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK spawnSpritePair(s32 *, M2C_UNK, M2C_UNK *);   /* extern */
-extern s32 D_80058848;
-extern s32 D_8005884C;
+extern s32 gSpritePairEffectX;
+extern s32 gSpritePairEffectY;
 extern M2C_UNK setSpriteTintGreen;
 
 /* Sets the two sprite parameter globals and spawns sprite pair 0xA004/0xA005 with the callback setSpriteTintGreen. Called through a table, not directly. */ void initSpritePairEffect(void) {
     s32 *spriteTable;
     __repair_rows: {
-        spriteTable = &D_80058848;
+        spriteTable = &gSpritePairEffectX;
         (*spriteTable) = 0x46;
-        D_8005884C = 0xAF;
+        gSpritePairEffectY = 0xAF;
         spawnSpritePair((s32 *) ((s8 *) spriteTable - 8), 0xA004, &setSpriteTintGreen);
     }
 if (0) goto __repair_rows;

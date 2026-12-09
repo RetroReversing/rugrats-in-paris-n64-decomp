@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 processDataBankSlot();
 extern u8 gDataBankUpdateEnabled;
 extern u8 gDataBankReady[];
-extern char gDataBankSlots[];
+extern char gAudioStreamSerials[];
 
 /* Finds the active data bank slot (of 2) holding bankId and processes it; returns 1 if found, else 0. */
 s32 processDataBankById(s32 bankId) {
@@ -27,7 +27,7 @@ s32 processDataBankById(s32 bankId) {
         if (gDataBankUpdateEnabled != 0) {
             byteOffset = 0;
 loop_3:
-            if ((*(gDataBankReady + byteOffset) == 0) || (*(s32 *)(gDataBankSlots + byteOffset) != bankId)) {
+            if ((*(gDataBankReady + byteOffset) == 0) || (*(s32 *)(gAudioStreamSerials + byteOffset) != bankId)) {
                 slotIndex += 1;
                 byteOffset += 0x1228;
                 if (slotIndex >= 2U) {

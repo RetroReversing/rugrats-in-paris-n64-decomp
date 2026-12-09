@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_8011B8F8;
+extern M2C_UNK gGfxTaskDoneQueue;
 
-/* Blocks until a message arrives on D_8011B8F8 and discards it. */ void waitForQueueMessage(void) {
+/* Blocks until a message arrives on gGfxTaskDoneQueue and discards it. */ void waitForQueueMessage(void) {
     M2C_UNK sp10;
 
-    osRecvMesg(&D_8011B8F8, &sp10, 1);
+    osRecvMesg(&gGfxTaskDoneQueue, &sp10, 1);
 }

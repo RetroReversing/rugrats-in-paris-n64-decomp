@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 gWorkerLockDepth;
-extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMesgQueue;
 
-/* Drops one level of the worker lock; when the depth reaches zero, posts a message to gAudioSyncQueue to wake the waiter. */ void workerLockRelease(void) {
+/* Drops one level of the worker lock; when the depth reaches zero, posts a message to gAudioSyncMesgQueue to wake the waiter. */ void workerLockRelease(void) {
     s32 newDepth;
 
     if (gWorkerLockDepth > 0) {
         newDepth = gWorkerLockDepth - 1;
         gWorkerLockDepth = newDepth;
         if (newDepth == 0) {
-            osSendMesg(&gAudioSyncQueue, 0, 0);
+            osSendMesg(&gAudioSyncMesgQueue, 0, 0);
         }
     }
 }

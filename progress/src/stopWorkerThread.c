@@ -18,9 +18,9 @@ extern u8 gAudioReady;
 extern s32 gSilenceThreadStack;
 extern M2C_UNK gAudioMsgQueue;
 extern s32 gAudioBufferRing;
-extern u16 gAudioRingCount;
+extern u16 gAudioRingBufferCount;
 extern s32 gVoiceTable;
-extern volatile u8 gAudioBufferReady;
+extern volatile u8 gAudioLogTransferPending;
 extern u8 gAudioFlushPending;
 extern s32 gMixBufferA;
 extern s32 gMixBufferB;
@@ -31,9 +31,9 @@ extern s32 gSlotPool;
 extern s32 gSlotBufferBase;
 extern s32 gSampleBufferBase;
 extern s32 gBufferNodes;
-extern volatile u16 D_8006968A;
+extern volatile u16 gAudioRingBufferPending;
 extern M2C_UNK (*gAudioFlushCallback)();
-extern M2C_UNK (*D_800855F4)(M2C_UNK *);
+extern M2C_UNK (*gAudioRemoveUpdateCallbackFn)(M2C_UNK *);
 extern M2C_UNK (*gAudioFreeFn)(s32);
 extern s32 gAudioBuffer;
 extern M2C_UNK updateAudioFrame;
@@ -44,11 +44,11 @@ void stopWorkerThread(void) {
     u8 quitMsg;
 
     if (gAudioReady != 0) {
-        D_8006968A = gAudioRingCount;
+        gAudioRingBufferPending = gAudioRingBufferCount;
         do {
 
-        } while ((D_8006968A << 0x10) > 0);
-        D_800855F4(&updateAudioFrame);
+        } while ((gAudioRingBufferPending << 0x10) > 0);
+        gAudioRemoveUpdateCallbackFn(&updateAudioFrame);
         if (gAudioFlushPending != 0) {
             gAudioFlushCallback();
             osYieldThread();
@@ -64,7 +64,7 @@ void stopWorkerThread(void) {
         }
         do {
 
-        } while (gAudioBufferReady != 0);
+        } while (gAudioLogTransferPending != 0);
         gAudioFreeFn(gAudioBuffer);
         gAudioFreeFn(gSlotBufferBase);
         gAudioFreeFn(gSlotPool);

@@ -19,13 +19,13 @@ typedef struct Part202EC {
 } Part202EC;
 
 void freeEffectObject(Part202EC *);
-extern Part202EC *gScriptNodeList;
+extern Part202EC *gEffectList;
 
 /* Advances each effect in the list by its velocity and acceleration, and frees it when its timer runs out. */ void updateEffectList(void) {
     Part202EC *node;
     Part202EC *expired;
 
-    for (node = gScriptNodeList; node != NULL; ) {
+    for (node = gEffectList; node != NULL; ) {
         node->x += node->vx;
         node->y += node->vy;
         node->z += node->vz;

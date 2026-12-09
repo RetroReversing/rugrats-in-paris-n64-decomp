@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK freeEffectObject(void *);                      /* extern */
-extern void *gScriptNodeList;
+extern void *gEffectList;
 
-/* Frees every effect in gScriptNodeList whose 16-bit type at offset 0x126 matches effectType. */ void freeEffectsByType(s32 effectType) {
+/* Frees every effect in gEffectList whose 16-bit type at offset 0x126 matches effectType. */ void freeEffectsByType(s32 effectType) {
     void *current;
     void *node;
 
-    node = gScriptNodeList;
+    node = gEffectList;
     if (node != NULL) {
         do {
             current = node;

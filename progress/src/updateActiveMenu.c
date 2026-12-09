@@ -20,7 +20,7 @@ void menuSetRoot(void *); /* matched callee */
 M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
 s32 getConnectedPadMask();                                /* extern */
-extern M2C_UNK D_8005CADC;
+extern M2C_UNK gNoControllerNoticeSpriteList;
 extern u8 D_80066D60;
 extern void *gActiveMenu;
 extern M2C_UNK initCursorSprite;
@@ -31,7 +31,7 @@ extern M2C_UNK initCursorSprite;
     }
     if (D_80066D60 == 0) {
         if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-            spawnSpriteList(&D_8005CADC, 0x180);
+            spawnSpriteList(&gNoControllerNoticeSpriteList, 0x180);
             applyToObjectsById(0x180, &initCursorSprite);
         }
     } else if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {

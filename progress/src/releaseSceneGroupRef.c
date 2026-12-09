@@ -1,6 +1,6 @@
 typedef struct { s32 data; u16 id; u16 pad; u16 ref; u16 pad2; } Entry;
 typedef struct { u16 id; u16 a; u16 b; u16 c; u16 d; u16 e; } Entry2;
-extern s32 gLoadedGroupCount;
+extern s32 gLoadedGroupEntryCount;
 extern Entry gLoadedGroups[];
 extern Entry2 gLoadedGroupIds[];
 void workerLockAcquire(void);
@@ -12,17 +12,17 @@ s32 releaseSceneGroupRef(u16 groupId) {
     s32 shiftSlot;
 
     workerLockAcquire();
-    for (groupSlot = 0; groupSlot < gLoadedGroupCount; groupSlot++) {
+    for (groupSlot = 0; groupSlot < gLoadedGroupEntryCount; groupSlot++) {
         if (gLoadedGroupIds[groupSlot].id == groupId) {
             break;
         }
     }
-    if (groupSlot != gLoadedGroupCount) {
+    if (groupSlot != gLoadedGroupEntryCount) {
         if (--gLoadedGroups[groupSlot].ref == 0) {
-            for (shiftSlot = groupSlot + 1; shiftSlot < gLoadedGroupCount; shiftSlot++) {
+            for (shiftSlot = groupSlot + 1; shiftSlot < gLoadedGroupEntryCount; shiftSlot++) {
                 gLoadedGroups[shiftSlot - 1] = gLoadedGroups[shiftSlot];
             }
-            gLoadedGroupCount--;
+            gLoadedGroupEntryCount--;
             workerLockRelease();
             return 1;
         }

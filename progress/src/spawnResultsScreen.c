@@ -11,10 +11,10 @@ void setSpriteTintDefault(void *);
 void setSpriteTintGreen(void *);
 void setSpriteTintSpecial(void *);
 void setSpriteTintBlue(void *);
-extern s32 D_8005A228[];
-extern s32 D_800C00E8[];
+extern s32 gPlayerPortraitSpriteIds[];
+extern s32 gMenuPlayerRecordScratch[];
 extern u16 gSelectedSfxSlot;
-extern u16 D_8011F7FA;
+extern u16 gResultsBaseCount;
 extern TextLabel D_80123F98;
 extern struct { u8 pad[0x38C]; Goal *v[9]; } runDebrisSpawnTask;
 extern s32 D_801254C0;
@@ -33,12 +33,12 @@ extern struct { u8 pad[5]; u8 flag; u8 pad2[0x2E]; LevelInfo *info; } quadHitsEn
     D_801254C4 = 0;
     leftSprite = spawnSpritePos(0xCD00, 0x11000014, 25.0f, 40.0f, 0);
     rightSprite = spawnSpritePos(0xCD00, 0x11000015, (f32)((u16)getPendingEntryByte14(0x11000014) + 0x19), 40.0f, 0);
-    iconSprite = spawnSpritePos(0xCD00, D_8005A228[gSelectedSfxSlot], 61.0f, 145.0f, 0);
+    iconSprite = spawnSpritePos(0xCD00, gPlayerPortraitSpriteIds[gSelectedSfxSlot], 61.0f, 145.0f, 0);
     setSpriteLayer(leftSprite, 0x12C);
     setSpriteLayer(rightSprite, 0x12C);
     setSpriteLayer(iconSprite, 0x12B);
     buf = D_80123F98.buf;
-    writeDecimalInt(buf, D_8011F7FA, 1);
+    writeDecimalInt(buf, gResultsBaseCount, 1);
     D_80123F98.x = 0xB6;
     D_80123F98.y = 0x47;
     spawnSpriteList(&D_80123F98, 0xCD03);
@@ -58,10 +58,10 @@ extern struct { u8 pad[5]; u8 flag; u8 pad2[0x2E]; LevelInfo *info; } quadHitsEn
     D_80123F98.y = 0x81;
     D_801254C4 = 0;
     for (k = 0; k < quadHitsEntity.info->count; k++) {
-        if (D_800C00E8[k] == 0 && k < quadHitsEntity.info->count - 1) {
+        if (gMenuPlayerRecordScratch[k] == 0 && k < quadHitsEntity.info->count - 1) {
             value = runDebrisSpawnTask.v[k]->value;
         } else {
-            value = D_800C00E8[k];
+            value = gMenuPlayerRecordScratch[k];
         }
         D_801254C4 += value;
         writeDecimalInt(buf, value, 0);

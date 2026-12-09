@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK buildLookAtMatrix(s32, s32, s32, s32);          /* extern */
-extern s32 gViewMatrix;
+extern s32 gActiveViewMatrix;
 extern s32 gActiveView;
 
-/* If the slot holds a view, rebuilds gViewMatrix as a look-at matrix from its eye, target and up vectors and makes it the active view. */ void updateLookAtView(s32 *viewSlot) {
+/* If the slot holds a view, rebuilds gActiveViewMatrix as a look-at matrix from its eye, target and up vectors and makes it the active view. */ void updateLookAtView(s32 *viewSlot) {
     s32 view;
 
     view = *viewSlot;
     if (view != 0) {
-        buildLookAtMatrix(view, view + 0xC, view + 0x18, gViewMatrix);
+        buildLookAtMatrix(view, view + 0xC, view + 0x18, gActiveViewMatrix);
         gActiveView = view;
     }
 }

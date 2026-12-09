@@ -21,7 +21,7 @@ extern u8 gKeptVoiceCount;
 extern u8 gTransientVoiceCount;
 extern u8 gVoiceLastIndex;
 extern char gVoiceLinks[];
-extern char D_8011FC79[];
+extern char gVoiceSlotByIndex[];
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
 /* Releases an audio voice: unlinks it from its group, clears its handles and returns its slot to the free list. */ /* Releases an audio voice: frees its handles, clears its state and returns its slot to the free table. */ void releaseAudioVoice(void *voice) {
@@ -38,7 +38,7 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
         if (gVoiceFreeHead != 0xFF) {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
             ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) gVoiceLastIndex;
-            *(D_8011FC79 + (gVoiceLastIndex * 4)) = slotIndex;
+            *(gVoiceSlotByIndex + (gVoiceLastIndex * 4)) = slotIndex;
         } else {
             ((__repair_record_temp_a0*)slotEntry)->field_1 = 0xFF;
             ((__repair_record_temp_a0*)slotEntry)->field_0 = 0xFFU;

@@ -34,8 +34,8 @@ void transformPointByMtx(Mtx4 *, Vec3 *, Vec3 *);
 void transformVtxByMatrix(s32, Vec3 *, Vtx *, Mtx4 *);
 extern u8 D_11F318[];
 extern volatile s32 gDlCurrentSlot;
-extern Mtx4 *gViewMatrix;
-extern BackdropNode *gScriptNodeList;
+extern Mtx4 *gActiveViewMatrix;
+extern BackdropNode *gEffectList;
 extern Gfx *gDlWritePtr;
 extern u8 gBackdropEnabled;
 
@@ -69,7 +69,7 @@ void drawBackdropTask(void) {
     GFX2(gDlWritePtr++, 0xD7000002, -1);
     GFX2(gDlWritePtr++, 0xFC121824, 0xFF33FFFF);
     GFX2(gDlWritePtr++, 0xDA380003, D_11F318);
-    for (backdropNode = gScriptNodeList; backdropNode != NULL; backdropNode = backdropNode->next) {
+    for (backdropNode = gEffectList; backdropNode != NULL; backdropNode = backdropNode->next) {
         if (backdropNode->flags & 0x20) {
             continue;
         }
@@ -94,7 +94,7 @@ void drawBackdropTask(void) {
         if (backdropNode->flags & 0x80) {
             GFX2(dlCursor++, 0xD9FFFFFF, 0x200000);
             for (i = 0; i < 4; i++) {
-                transformPointByMtx(gViewMatrix, &backdropNode->pos[i], &viewPos);
+                transformPointByMtx(gActiveViewMatrix, &backdropNode->pos[i], &viewPos);
                 vtxArray[i].ob[0] = viewPos.v[0];
                 vtxArray[i].ob[1] = viewPos.v[1];
                 vtxArray[i].ob[2] = viewPos.v[2];
@@ -207,9 +207,9 @@ void drawBackdropTask(void) {
                 mtx.m[3][0] = backdropNode->pos[0].v[0];
                 mtx.m[3][1] = backdropNode->pos[0].v[1];
                 mtx.m[3][2] = backdropNode->pos[0].v[2];
-                multiplyMtx4(&mtx, gViewMatrix, &mtx);
+                multiplyMtx4(&mtx, gActiveViewMatrix, &mtx);
             } else {
-                transformPointByMtx(gViewMatrix, &backdropNode->pos[0], &viewPos);
+                transformPointByMtx(gActiveViewMatrix, &backdropNode->pos[0], &viewPos);
                 if (backdropNode->flags & 8) {
                     quadX = -((f32)(texEntry->w - texEntry->offX) * backdropNode->scaleX);
                     vtxArray[0].tc[0] = (texEntry->w - 0.5f) * 32.0f;

@@ -1,7 +1,7 @@
 void *spawnEffectObject(s32, s32, f32, f32, f32, s32);
 s32 randomIndex(s32);
 void *allocChunkData(s32);
-extern s32 gSparkColors[];
+extern s32 gSparkColorTable[];
 extern s32 gSparkFrameList;
 extern s32 gMenuStateBlock;
 extern s32 updateSparkLanding;
@@ -39,7 +39,7 @@ typedef struct { f32 x, y, z; } Vec3;
                 } else {
                     *(f32 *)((s8 *)spark + 0xE0) = 3.0f;
                     *(f32 *)((s8 *)spark + 0xE4) = 5.0f;
-                    *(s32 *)((s8 *)spark + 0x10C) = gSparkColors[randomIndex(7)] | 0x80000000;
+                    *(s32 *)((s8 *)spark + 0x10C) = gSparkColorTable[randomIndex(7)] | 0x80000000;
                     *(void **)((s8 *)spark + 0x90) = &updateSparkLanding;
                 }
             }

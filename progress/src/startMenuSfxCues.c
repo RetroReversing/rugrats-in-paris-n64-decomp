@@ -23,7 +23,7 @@ M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
 M2C_UNK loadSfxBank(u16);                         /* extern */
 M2C_UNK startSfxCue(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK startSfxCueAlt(s32, M2C_UNK *, M2C_UNK *);   /* extern */
-extern M2C_UNK D_8005DAAC;
+extern M2C_UNK gMenuSfxAltCueIds;
 extern u16 gSelectedSfxSlot[];
 
 /* Starts the menu sound cues, using the sound slot's table entry for the alternate cue. */ void startMenuSfxCues(void) {
@@ -40,7 +40,7 @@ extern u16 gSelectedSfxSlot[];
     startSfxCue(0x8A, &cueParamA, &cueParamB);
     startSfxCue(0xB9, &cueParamA, &cueParamB);
     startSfxCueAlt(0x7A, &cueParamA, &cueParamB);
-    startSfxCueAlt(*(s32 *)((u8 *)&D_8005DAAC + (gSelectedSfxSlot[0] * 4)), &cueParamA, &cueParamB);
+    startSfxCueAlt(*(s32 *)((u8 *)&gMenuSfxAltCueIds + (gSelectedSfxSlot[0] * 4)), &cueParamA, &cueParamB);
     startSfxCueFromSecondTable(gSelectedSfxSlot[0], 0, 1);
     loadSfxBank(gSelectedSfxSlot[0]);
     loadSfxBank(7U);

@@ -1,6 +1,6 @@
 extern u8 gAudioReady;
 extern s16 gSceneGroupCount;
-extern char *gSceneGroups[];
+extern char *gSceneGroupStack[];
 void workerLockAcquire(void);
 void workerLockRelease(void);
 s32 allocSoundEntity();
@@ -18,7 +18,7 @@ s32 startSceneGroupSound(u16 groupId, u16 entryId, s32 param2, s32 param3, u8 sk
 
     if (gAudioReady) {
         for (groupIndex = 0; groupIndex < gSceneGroupCount; groupIndex++) {
-            group = *((char **) (((char *) gSceneGroups) + (groupIndex << 2)));
+            group = *((char **) (((char *) gSceneGroupStack) + (groupIndex << 2)));
             if ((*((u16 *) (group + 4))) == groupId) {
                 if (*((u16 *) (group + 6))) {
                     return -1;

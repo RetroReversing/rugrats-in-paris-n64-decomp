@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void popMenuToNode(s32); /* matched callee */
-extern s8 D_8005B990;
+extern s8 gMenuAltActiveFlag;
 extern M2C_UNK gMenuAltRootNode;
 
-/* Clears the menu flag at D_8005B990 and pops the menu stack back to the alternate root node. */ void clearAltMenuFlagAndPop(void) {
-    D_8005B990 = 0;
+/* Clears the menu flag at gMenuAltActiveFlag and pops the menu stack back to the alternate root node. */ void clearAltMenuFlagAndPop(void) {
+    gMenuAltActiveFlag = 0;
     popMenuToNode((s32) &gMenuAltRootNode);
 }

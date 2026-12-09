@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK freeEffectObject(void *);                      /* extern */
-extern void *gScriptNodeList;
+extern void *gEffectList;
 
-/* Frees every effect node in gScriptNodeList whose group byte (high byte of the u16 at 0x126) matches group. */ void freeEffectsByGroup(s32 group) {
+/* Frees every effect node in gEffectList whose group byte (high byte of the u16 at 0x126) matches group. */ void freeEffectsByGroup(s32 group) {
     void *curNode;
     void *node;
 
-    node = gScriptNodeList;
+    node = gEffectList;
     if (node != NULL) {
         do {
             curNode = node;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 dmaReadRom(s32, s32, s32, s32, u8 *); /* matched callee */
 extern u8 D_800C01D8;
 extern s32 gStreamErrorFlag;
-extern M2C_UNK D_80117898;
+extern M2C_UNK gStreamDmaMesgQueue;
 
 /* Reads size bytes from the stream's current position into dest over DMA, after checking the request is aligned and in range; sets gStreamErrorFlag on failure. */ s32 readStreamEntry(void *stream, s32 dest, s32 size) {
     s32 streamPos;
@@ -29,7 +29,7 @@ extern M2C_UNK D_80117898;
         if (dest & 7) {
             goto block_6;
         }
-        return dmaReadRom(M2C_FIELD(stream, s32 *, 0x10) + streamPos, dest, size, (s32) &D_80117898, &D_800C01D8) & 0xFF;
+        return dmaReadRom(M2C_FIELD(stream, s32 *, 0x10) + streamPos, dest, size, (s32) &gStreamDmaMesgQueue, &D_800C01D8) & 0xFF;
     }
 block_6:
     gStreamErrorFlag = 8;

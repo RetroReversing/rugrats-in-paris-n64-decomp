@@ -24,9 +24,9 @@ M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
 s32 getMemCardMenuCode();                                /* extern */
 M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
 extern M2C_UNK gMemCardMenu;
-extern M2C_UNK D_8005B01C;
-extern M2C_UNK D_8005B038;
-extern M2C_UNK D_8005CA2C;
+extern M2C_UNK gMenuNodeDefault;
+extern M2C_UNK gMenuSuccessState;
+extern M2C_UNK gMenuIntroSpriteList;
 extern s32 gTransitionSpeed;
 extern s32 gMenuIntroTimer;
 extern void *gActiveMenu;
@@ -36,7 +36,7 @@ extern void *gActiveMenu;
     s32 variant;
 
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-        spawnMenuSprites(&D_8005CA2C);
+        spawnMenuSprites(&gMenuIntroSpriteList);
         gMenuIntroTimer = 0x168;
         return;
     }
@@ -49,9 +49,9 @@ extern void *gActiveMenu;
     }
     variant = getMemCardMenuCode();
     freeObjectsById(0x180);
-    nextState = &D_8005B01C;
+    nextState = &gMenuNodeDefault;
     if (variant == 0) {
-        nextState = &D_8005B038;
+        nextState = &gMenuSuccessState;
     }
     pushMenuState(nextState);
     menuOpenWindow(gActiveMenu, 0);

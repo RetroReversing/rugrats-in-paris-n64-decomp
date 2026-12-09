@@ -1,6 +1,6 @@
 extern s8 gDataBankUpdateEnabled;
 extern u8 gDataBankOwnsTable, gDataBankReady[];
-extern s32 gDataBankTable, gDataBankBufs[], gDataBankMode, gDataBankUpdateHook;
+extern s32 gDataBankTable, gDataBankBufs[], gAudioStreamMode, gDataBankUpdateHook;
 extern void (*gAudioFreeFn)(s32);
 void processDataBankSlot();
 void workerLockAcquire(void);
@@ -32,7 +32,7 @@ checked:
     clearDmaQueueReady();
     workerLockRelease();
     if (gDataBankTable && gDataBankOwnsTable) gAudioFreeFn(gDataBankTable);
-    if (gDataBankMode & 1) {
+    if (gAudioStreamMode & 1) {
         bankPtr = gDataBankBufs;
         for (bankIndex = 0; bankIndex < 2; bankIndex++) gAudioFreeFn(*bankPtr++);
     }

@@ -30,20 +30,20 @@ void setNegatedDepth(f32);
 void initScriptState(s32);
 void initSpriteSystem(s32);
 
-extern Struct18 D_800BCC7C[2];
-extern s16 gPlayerIndex;
+extern Struct18 gDebrisSlotOwnerHandle[2];
+extern s16 gMenuPlayerIndex;
 extern s32 gSlotEventHandles[2];
-extern f32 gEffectOriginX;
+extern f32 gEffectOrigin;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
-extern f32 gEffectTargetX;
-extern f32 gEffectTargetY;
-extern f32 gEffectTargetZ;
+extern f32 gEffectTargetPosX;
+extern f32 gEffectTargetPosY;
+extern f32 gEffectTargetPosZ;
 extern Struct28 D_800BFE84[2];
 extern s32 gFrameCounter;
 extern Controller gControllers[4];
 extern s32 gTextureCursor;
-extern Struct34 D_801177D0[2];
+extern Struct34 gSceneSlotRecords[2];
 extern s16 gMenuSlot;
 extern s32 gTextureBufferBase;
 extern struct { s32 flags; } gSpriteSequenceFlags;
@@ -56,8 +56,8 @@ extern void buildFrameSetupDl(void);
     clearMemCardReady();
     gFrameCounter = 0;
     for (i = 0; i < 2; i++) {
-        D_800BCC7C[i].unk0 = -1;
-        D_801177D0[i].unk0 = -1;
+        gDebrisSlotOwnerHandle[i].unk0 = -1;
+        gSceneSlotRecords[i].unk0 = -1;
         gSlotEventHandles[i] = -1;
         D_800BFE84[i].unk0 = -1;
     }
@@ -73,11 +73,11 @@ extern void buildFrameSetupDl(void);
     initResourceHandlers();
     queueCallbackEvent(0x10001, buildFrameSetupDl, 0);
     gEffectOriginZ = 0.0f;
-    gEffectTargetX = 0.0f;
-    gEffectTargetZ = 0.0f;
-    gEffectOriginX = -1280.0f;
+    gEffectTargetPosX = 0.0f;
+    gEffectTargetPosZ = 0.0f;
+    gEffectOrigin = -1280.0f;
     gEffectOriginY = 512.0f;
-    gEffectTargetY = 512.0f;
+    gEffectTargetPosY = 512.0f;
     initRandomWords();
     gSpriteSequenceFlags.flags = 0;
     resetMenuState();
@@ -93,8 +93,8 @@ extern void buildFrameSetupDl(void);
             nextRandom();
             gTextureCursor = gTextureBufferBase;
             readControllerInput(gSpriteSequenceFlags.flags & 0x40);
-            if (gMenuSlot >= 0 && gPlayerIndex > 0 && !(gSpriteSequenceFlags.flags & 2)) {
-                gControllers[0] = gControllers[gPlayerIndex];
+            if (gMenuSlot >= 0 && gMenuPlayerIndex > 0 && !(gSpriteSequenceFlags.flags & 2)) {
+                gControllers[0] = gControllers[gMenuPlayerIndex];
             }
             exitMenuOnButtonPress();
             if (!(gSpriteSequenceFlags.flags & 1)) {

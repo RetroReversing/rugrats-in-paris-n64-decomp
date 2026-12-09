@@ -22,21 +22,21 @@ M2C_UNK pushMenuState(M2C_UNK *);                   /* extern */
 M2C_UNK menuSetRoot(s32);                         /* extern */
 s32 queryMemCardStatus();                                /* extern */
 s32 checkMemCardStatus(M2C_UNK);                         /* extern */
-extern u8 D_8005B990;
-extern M2C_UNK D_8005CB10;
-extern M2C_UNK D_8005D5D8;
-extern M2C_UNK D_8005D624;
-extern M2C_UNK D_8005D670;
-extern M2C_UNK D_8005D6A4;
-extern M2C_UNK D_8005D6D8;
-extern M2C_UNK D_8005D724;
-extern M2C_UNK D_8005D758;
-extern M2C_UNK D_8005D7A4;
-extern M2C_UNK D_8005D858;
+extern u8 gMenuAltActiveFlag;
+extern M2C_UNK gMenuHeaderSpriteList;
+extern M2C_UNK gMemCardAltRootMenu;
+extern M2C_UNK gMemCardRootMenuState1;
+extern M2C_UNK gMemCardRootMenuState9;
+extern M2C_UNK gMemCardRootMenuState10;
+extern M2C_UNK gMemCardRootMenuState6;
+extern M2C_UNK gMemCardNoCardRootMenu;
+extern M2C_UNK gMemCardAltInactiveMenu;
+extern M2C_UNK gMemCardStatus3Menu;
+extern M2C_UNK gMemCardAltActiveMenu;
 extern s32 gButtonsHeld;
 extern u8 gMemCardReady;
 extern void *gActiveMenu;
-extern s32 D_8011BD34;
+extern s32 gMenuToggleFlag;
 extern struct { s32 value; } gSpriteSequenceFlags;
 
 /* Runs the memory-card menu each frame: handles the A-press flag and opens the dialog matching the card status. */ void updateMemCardMenu(void) {
@@ -47,15 +47,15 @@ extern struct { s32 value; } gSpriteSequenceFlags;
     menuFlags = M2C_FIELD(gActiveMenu, s32 *, 8);
     if (!(menuFlags & 4)) {
         if ((gButtonsHeld & 1) && !(gSpriteSequenceFlags.value & 0x80)) {
-            D_8011BD34 = 0;
-            D_8005B990 = 1;
+            gMenuToggleFlag = 0;
+            gMenuAltActiveFlag = 1;
         }
         gSpriteSequenceFlags.value |= 0x80;
         return;
     }
     if (menuFlags & 1) {
         if (!(isMemCardPlugged() & 0xFF)) {
-            dialog = &D_8005D724;
+            dialog = &gMemCardNoCardRootMenu;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
@@ -69,49 +69,49 @@ return;
         }
         switch (cardStatus) {
         case 6:
-            dialog = &D_8005D6D8;
+            dialog = &gMemCardRootMenuState6;
 
             pushMenuState(dialog);
             menuOpenWindow(gActiveMenu, 0);
             return;
         case 0:
-            dialog = &D_8005D724;
+            dialog = &gMemCardNoCardRootMenu;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 2:
-            dialog = &D_8005D5D8;
+            dialog = &gMemCardAltRootMenu;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 1:
-            dialog = &D_8005D624;
+            dialog = &gMemCardRootMenuState1;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 9:
-            dialog = &D_8005D670;
+            dialog = &gMemCardRootMenuState9;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 10:
-            dialog = &D_8005D6A4;
+            dialog = &gMemCardRootMenuState10;
             {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 4:
-            if (D_8005B990 == 0) {
-                dialog = &D_8005D758;
+            if (gMenuAltActiveFlag == 0) {
+                dialog = &gMemCardAltInactiveMenu;
                 {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
@@ -119,12 +119,12 @@ return;
 }
             }
 
-            pushMenuState(&D_8005D858);
-            menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
+            pushMenuState(&gMemCardAltActiveMenu);
+            menuOpenWindow(gActiveMenu, (s32) &gMenuHeaderSpriteList);
             return;
         case 3:
-            if (D_8005B990 == 0) {
-                dialog = &D_8005D7A4;
+            if (gMenuAltActiveFlag == 0) {
+                dialog = &gMemCardStatus3Menu;
                 {
 pushMenuState(dialog);
 menuOpenWindow(gActiveMenu, 0);
@@ -132,15 +132,15 @@ return;
 }
             }
             {
-pushMenuState(&D_8005D858);
-menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
+pushMenuState(&gMemCardAltActiveMenu);
+menuOpenWindow(gActiveMenu, (s32) &gMenuHeaderSpriteList);
 return;
 }
         default:
-            if (D_8005B990 != 0) {
+            if (gMenuAltActiveFlag != 0) {
                 {
-pushMenuState(&D_8005D858);
-menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
+pushMenuState(&gMemCardAltActiveMenu);
+menuOpenWindow(gActiveMenu, (s32) &gMenuHeaderSpriteList);
 return;
 }
             }

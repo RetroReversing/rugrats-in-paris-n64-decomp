@@ -23,8 +23,8 @@ M2C_UNK showRecordEntryText(s32, void *, M2C_UNK);        /* extern */
 s32 memCardDeleteResultToMsg(void *);                          /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern M2C_UNK gMenuPanelSpriteDefs;
-extern M2C_UNK D_8005CBE4;
-extern M2C_UNK D_8005CC08;
+extern M2C_UNK gMenuTwoEntrySpriteList;
+extern M2C_UNK gMenuTwoEntrySpriteListB;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern u8 gMenuItemRecords[];
@@ -41,11 +41,11 @@ extern M2C_UNK setSpriteTintBlue;
         showRecordEntryText(gMenuItemIndex, &gMenuItemRecords[*(&gMenuItemSlotMap + gMenuItemIndex) << 5], 0x32);
         if (memCardDeleteResultToMsg(&gMenuItemRecords[*(&gMenuItemSlotMap + gMenuItemIndex) << 5]) == 0)
         {
-          spawnMenuSprites(&D_8005CBE4);
+          spawnMenuSprites(&gMenuTwoEntrySpriteList);
         }
         else
         {
-          spawnMenuSprites(&D_8005CC08);
+          spawnMenuSprites(&gMenuTwoEntrySpriteListB);
         }
         unlinkNextNode(gActiveMenu);
         return;

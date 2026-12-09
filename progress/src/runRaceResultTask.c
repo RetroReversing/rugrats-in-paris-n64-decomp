@@ -23,8 +23,8 @@ void freeSpritesByGroup(s32); /* matched callee */
 void waitFrames(s32); /* matched callee */
 void endCurrentTask(void); /* matched callee */
 M2C_UNK runCollectBurstEffect(M2C_UNK *, f32 *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_80058CAC;
-extern M2C_UNK D_80058CE0;
+extern M2C_UNK gRaceWinSpriteGroupDefs;
+extern M2C_UNK gRaceLoseSpriteGroupDefs;
 extern s32 gTimeStepFrames;
 extern void *gLinkedActors[4];
 extern M2C_UNK gControllers;
@@ -65,7 +65,7 @@ extern s32 setSpriteTintGreen;
     }
     if (leader == gLinkedActors[0]) {
         racer = M2C_FIELD(leader, M2C_UNK **, 0x1EC);
-        spawnSpriteGroup((s32) &D_80058CAC, 0x301, &setSpriteTintGreen);
+        spawnSpriteGroup((s32) &gRaceWinSpriteGroupDefs, 0x301, &setSpriteTintGreen);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);
         freeSpritesByGroup(0x300);
         spawnPos[0] = M2C_FIELD(leader, f32 *, 0x68);
@@ -76,7 +76,7 @@ extern s32 setSpriteTintGreen;
     } else {
         racer = M2C_FIELD(gLinkedActors[0], M2C_UNK **, 0x1EC);
         playSfxFromBank(M2C_FIELD(racer, s32 *, 8), 0x18);
-        spawnSpriteGroup((s32) &D_80058CE0, 0x301, &setSpriteTintDefault);
+        spawnSpriteGroup((s32) &gRaceLoseSpriteGroupDefs, 0x301, &setSpriteTintDefault);
         waitSpriteFrames(&gControllers, 0x64, 8U, 0);
     }
     waitFrames(0x3C / (s32) gTimeStepFrames);

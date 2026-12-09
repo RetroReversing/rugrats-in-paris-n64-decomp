@@ -23,18 +23,18 @@ s32 checkMenuIndexStep(s32, M2C_UNK);                    /* extern */
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
 M2C_UNK applyToObjectsById();      /* extern */
-extern M2C_UNK D_8005CB10;
+extern M2C_UNK gMenuHeaderSpriteList;
 extern void *gMenuCursor;
 extern s32 gMenuItemCount;
 extern s32 gButtonsHeld;
 extern s32 gButtonsPressed;
-extern s32 D_800C0C78;
+extern s32 gMenuUnlockedEntryCount;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
 extern u16 gMenuFirstItem;
 extern s8 gMenuRunState;
-extern s32 D_8011BD34;
+extern s32 gMenuToggleFlag;
 extern M2C_UNK setSpriteTintRgb;
 extern M2C_UNK setSpriteTintDefault;
 extern M2C_UNK setSpriteTintMauve;
@@ -121,22 +121,22 @@ typedef struct {
             return;
         }
     } else if (gButtonsPressed & 0xC0) {
-        if (D_800C0C78 < 8) {
+        if (gMenuUnlockedEntryCount < 8) {
             return;
         }
         playSfx(0x18);
         (((Rec_func_8001157C_D_80117818 *) gActiveMenu)->m8) = (s32) ((((Rec_func_8001157C_D_80117818 *) gActiveMenu)->m8) | 8);
-        if (D_8011BD34 == 0) {
-            D_8011BD34 = 8;
+        if (gMenuToggleFlag == 0) {
+            gMenuToggleFlag = 8;
         } else {
-            D_8011BD34 = 0;
+            gMenuToggleFlag = 0;
         }
     }
     {
         if (gButtonsPressed & 0x400) {
             pushSelectedSubMenu();
             gMenuRunState = 2;
-            menuOpenWindow(gActiveMenu, (s32) &D_8005CB10);
+            menuOpenWindow(gActiveMenu, (s32) &gMenuHeaderSpriteList);
         }
         (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m118) = 16.0f;
         (((Rec_func_8001157C_D_800BEC1C *) gMenuCursor)->m11C) = (f32) ((gMenuItemIndex * 0xD) + 0x30);

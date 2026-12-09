@@ -22,21 +22,21 @@ typedef struct { u8 data[0x20]; } Entry;
 typedef struct { s32 e; } Label;
 
 extern s32 gMemCardMenu;
-extern s32 D_8005CB10;
+extern s32 gMenuHeaderSpriteList;
 extern s32 gMenuPanelSpriteDefs;
-extern Label D_8005CB9C;
+extern Label gMenuPageCounterSprite;
 extern void (*gMenuNextHandler)(void);
 extern s32 gMenuItemCount;
-extern s32 D_800C0C78;
+extern s32 gMenuUnlockedEntryCount;
 extern s32 gMenuItemIndex;
 extern Menu *gActiveMenu;
 extern s32 gMenuSelected;
 extern u16 gMenuFirstItem;
-extern s32 D_80117848[16];
+extern s32 gMenuItemMemCardStates[16];
 extern Entry gMenuItemRecords[16];
 extern s32 gMenuItemSlotMap[16];
-extern s32 D_8011BD34;
-extern s32 D_8011BE84;
+extern s32 gMenuToggleFlag;
+extern s32 gMenuMemCardQueryResult;
 
 /* Per-frame update for a 16-entry paged menu: shows up to 8 unlocked rows (flag 0) starting at the saved page, and handles init, refresh and idle polling. */
 void updatePagedMenu(void) {
@@ -47,58 +47,58 @@ void updatePagedMenu(void) {
         gMenuItemIndex = -1;
         gMenuSelected = 1;
         gMenuNextHandler = updateMenuCursor;
-        queryMemCardFileStates(gMenuItemRecords, D_80117848, &D_8011BE84);
-        spawnSpriteList(&D_8005CB10, 0x1FF);
+        queryMemCardFileStates(gMenuItemRecords, gMenuItemMemCardStates, &gMenuMemCardQueryResult);
+        spawnSpriteList(&gMenuHeaderSpriteList, 0x1FF);
         applyToObjectsById(0x1FF, setSpriteTintBlue);
         spawnSpriteList(&gMenuPanelSpriteDefs, 0x180);
-        D_800C0C78 = 0;
+        gMenuUnlockedEntryCount = 0;
         for (i = 0; i < 16; i++) {
-            if (D_80117848[i] == 0) {
-                D_800C0C78++;
+            if (gMenuItemMemCardStates[i] == 0) {
+                gMenuUnlockedEntryCount++;
             }
         }
-        if (D_800C0C78 >= 9) {
+        if (gMenuUnlockedEntryCount >= 9) {
             gActiveMenu->m1C = (gActiveMenu->m1C & 0x0FFFFFFF) | 0x40000000;
         } else {
-            D_8011BD34 = 0;
+            gMenuToggleFlag = 0;
             gActiveMenu->m1C = (gActiveMenu->m1C & 0x0FFFFFFF) | 0x50000000;
         }
-        for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
-            if (D_80117848[i] == 0) {
+        for (i = gMenuToggleFlag, count = 0; (i < 16) & (count < 8); i++) {
+            if (gMenuItemMemCardStates[i] == 0) {
                 showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                 gMenuItemSlotMap[count] = i;
                 count++;
             }
         }
-        writeDecimalInt(D_8005CB9C.e, D_8011BE84 / 256, 0);
-        spawnSpriteList((u8 *)&D_8005CB9C - 0x10, 0x114);
+        writeDecimalInt(gMenuPageCounterSprite.e, gMenuMemCardQueryResult / 256, 0);
+        spawnSpriteList((u8 *)&gMenuPageCounterSprite - 0x10, 0x114);
         gMenuItemCount = count;
         return;
     }
     if (gActiveMenu->m8 & 8) {
-        queryMemCardFileStates(gMenuItemRecords, D_80117848, &D_8011BE84);
-        for (i = 0, D_800C0C78 = 0; i < 16; i++) {
+        queryMemCardFileStates(gMenuItemRecords, gMenuItemMemCardStates, &gMenuMemCardQueryResult);
+        for (i = 0, gMenuUnlockedEntryCount = 0; i < 16; i++) {
             freeObjectsById((u16)(i + 0x104));
-            if (D_80117848[i] == 0) {
-                D_800C0C78++;
+            if (gMenuItemMemCardStates[i] == 0) {
+                gMenuUnlockedEntryCount++;
             }
         }
         freeObjectsById(0x114);
-        if (D_800C0C78 >= 9) {
+        if (gMenuUnlockedEntryCount >= 9) {
             gActiveMenu->m1C = (gActiveMenu->m1C & 0x0FFFFFFF) | 0x40000000;
         } else {
-            D_8011BD34 = 0;
+            gMenuToggleFlag = 0;
             gActiveMenu->m1C = (gActiveMenu->m1C & 0x0FFFFFFF) | 0x50000000;
         }
-        for (i = D_8011BD34, count = 0; (i < 16) & (count < 8); i++) {
-            if (D_80117848[i] == 0) {
+        for (i = gMenuToggleFlag, count = 0; (i < 16) & (count < 8); i++) {
+            if (gMenuItemMemCardStates[i] == 0) {
                 showRecordEntryText(count, &gMenuItemRecords[i], count * 0xD + 0x32);
                 gMenuItemSlotMap[count] = i;
                 count++;
             }
         }
-        writeDecimalInt(D_8005CB9C.e, D_8011BE84 / 256, 0);
-        spawnSpriteList((u8 *)&D_8005CB9C - 0x10, 0x114);
+        writeDecimalInt(gMenuPageCounterSprite.e, gMenuMemCardQueryResult / 256, 0);
+        spawnSpriteList((u8 *)&gMenuPageCounterSprite - 0x10, 0x114);
         gMenuItemIndex = -1;
         gMenuItemCount = count;
         gMenuSelected = 1;

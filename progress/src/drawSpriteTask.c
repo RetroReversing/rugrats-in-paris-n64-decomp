@@ -72,7 +72,7 @@ f32 getFrustumNear(void);
 s32 popSecondaryNodeById(s32, s32 *);
 SprTex *getPendingFreeEntry(s32);
 s32 isImageOverTileLimit(SprTex *);
-void func_80032364(SprObj *, SprTex *);
+void buildTiledSpriteDisplayList(SprObj *, SprTex *);
 void guMtxF2L(f32 (*)[4], void *);
 extern volatile s32 gDlCurrentSlot;
 extern s32 gSpriteHeap;
@@ -188,7 +188,7 @@ void drawSpriteTask(void) {
                     texEntry = getPendingFreeEntry(sprite->id.word);
                     if ((isImageOverTileLimit(texEntry) & 0xFF)
                         || (sprite->roll == 0.0f && sprite->sx == 1.0f && sprite->sy == 1.0f && sprite->z == gBackdropDepth)) {
-                        func_80032364(sprite, texEntry);
+                        buildTiledSpriteDisplayList(sprite, texEntry);
                         goto emit;
                     }
                     if (sprite->flags & 4) {

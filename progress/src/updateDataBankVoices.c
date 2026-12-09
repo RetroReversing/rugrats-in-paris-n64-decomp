@@ -8,22 +8,22 @@ s32 osSendMesg(s32 *, s32, s32);
 s32 startAudioVoice(u8, s32, s32, s32, s32, s32, s32, s32, s32 *, s32);
 extern f64 D_80066560;
 extern u16 D_80068080;
-extern u8 D_800680E1;
-extern u8 D_800680E2;
-extern u8 D_800680E3;
+extern u8 gDataBankValue1;
+extern u8 gDataBankValue2;
+extern u8 gDataBankValue3;
 extern u8 D_800680E4;
 extern s32 D_800680F4;
-extern u8 D_800680F8;
+extern u8 gDataBankLoadState;
 extern u8 D_800680F9;
 extern s32 gDataBankElapsedTicks;
-extern f32 D_80068100;
+extern f32 gDataBankPlaybackRate;
 extern s32 advanceDataBankByTicks;
 extern s32 (*gAudioFreeFn)(s32);
 extern volatile u8 gDataBankReady;
 extern u8 gDataBankUpdateEnabled;
 extern s32 gDataBankMsgQueue;
-extern s32 gDataBankMode;
-extern u8 gDataBanks;
+extern s32 gAudioStreamMode;
+extern u8 gAudioStreamSlots;
 inline static u8 inline_fn(s32 arg0)
 {
   return *((u8 *) (((u8 *) (&D_800680E4)) + arg0));
@@ -31,7 +31,7 @@ inline static u8 inline_fn(s32 arg0)
 
 inline static u8 *inline_fn2(s32 arg0)
 {
-  return (u8 *) (((u8 *) (&D_800680E1)) + arg0);
+  return (u8 *) (((u8 *) (&gDataBankValue1)) + arg0);
 }
 
 /* Per-frame update of both data banks: runs each active bank's streaming state machine (start voice, finish, free). */ /* Per-frame update of both data banks: runs each active bank's streaming state machine (start voice, finish, free). */ void updateDataBankVoices(void)
@@ -56,17 +56,17 @@ inline static u8 *inline_fn2(s32 arg0)
     osRecvMesg(&gDataBankMsgQueue, 0, 1);
     bankNum = 0;
     stateLoading = 2;
-    bankStateCursor = &D_800680F8;
-    var_s6 = (s32 *) ((&D_800680F8) - 0xC);
-    var_s3 = (s32 *) ((&D_800680F8) - 8);
-    bankStatusCursor = (&D_800680F8) + (-0x3B);
-    var_s4 = (s32 *) ((&D_800680F8) - 0x10);
+    bankStateCursor = &gDataBankLoadState;
+    var_s6 = (s32 *) ((&gDataBankLoadState) - 0xC);
+    var_s3 = (s32 *) ((&gDataBankLoadState) - 8);
+    bankStatusCursor = (&gDataBankLoadState) + (-0x3B);
+    var_s4 = (s32 *) ((&gDataBankLoadState) - 0x10);
     bankByteOffset = 0;
     do
     {
       if ((*((volatile u8 *) (((u8 *) (&gDataBankReady)) + bankByteOffset))) != 0)
       {
-        bank = (&gDataBanks) + bankByteOffset;
+        bank = (&gAudioStreamSlots) + bankByteOffset;
         do
         {
           updateAudioStream(bank);
@@ -98,14 +98,14 @@ inline static u8 *inline_fn2(s32 arg0)
               do
               {
                 *((volatile u8 *) (((u8 *) (&gDataBankReady)) + bankByteOffset)) = stateLoading;
-                *((f32 *) (((u8 *) (&D_80068100)) + bankByteOffset)) = playbackRate;
+                *((f32 *) (((u8 *) (&gDataBankPlaybackRate)) + bankByteOffset)) = playbackRate;
                 advanceStreamStateToThree(bank);
                 {
                   s32 arg0 = inline_fn(bankByteOffset);
                   s32 arg1 = *var_s3;
                   s32 arg2 = *((s32 *) (((u8 *) (&D_800680F4)) + bankByteOffset));
                   s32 arg3 = *var_s4;
-                  voiceId = startAudioVoice(arg0, arg1, arg2, arg3, (s32) (*inline_fn2(bankByteOffset)), (s32) (*((u8 *) (((u8 *) (&D_800680E2)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&D_800680E3)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&D_800680F9)) + bankByteOffset))), &advanceDataBankByTicks, bankNum);
+                  voiceId = startAudioVoice(arg0, arg1, arg2, arg3, (s32) (*inline_fn2(bankByteOffset)), (s32) (*((u8 *) (((u8 *) (&gDataBankValue2)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&gDataBankValue3)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&D_800680F9)) + bankByteOffset))), &advanceDataBankByTicks, bankNum);
                 }
               }
               while (0);
@@ -135,7 +135,7 @@ inline static u8 *inline_fn2(s32 arg0)
           if (temp_v0_2 == 0)
           {
             block_17:
-            if (!(gDataBankMode & 1))
+            if (!(gAudioStreamMode & 1))
             {
               if (bankByteOffset)
               {

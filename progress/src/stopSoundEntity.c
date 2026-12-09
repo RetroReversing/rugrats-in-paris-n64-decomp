@@ -44,7 +44,7 @@ static inline s32 find_snd(s32 id) {
     return -1;
 }
 
-extern SndNode *gFreeNodeList;
+extern SndNode *gSndFreeNodeList;
 void stopSoundHandle(s32);
 
 /* Stops the sound entry for an id. A plain entry is stopped and its node lists freed; a handle with the high bit set only clears its wFF0 field. */ /* Stops a sound entity: stops its active nodes, then moves both of its node lists onto the free list; if it is not busy, the entry is only cleared for the non-entity case. */ /* Stops a sound entity's nodes and returns both node lists to the free list; otherwise clears its wFF0 when not busy. */ /* Stops the sound entry for id: stops its active nodes and moves both node lists onto the free list; otherwise clears the entry's wFF0 when not busy. */ void stopSoundEntity(s32 slot) {
@@ -73,11 +73,11 @@ void stopSoundHandle(s32);
                 while (tail->next != NULL) {
                     tail = tail->next;
                 }
-                if (gFreeNodeList != NULL) {
-                    tail->next = gFreeNodeList;
-                    gFreeNodeList->prev = tail;
+                if (gSndFreeNodeList != NULL) {
+                    tail->next = gSndFreeNodeList;
+                    gSndFreeNodeList->prev = tail;
                 }
-                gFreeNodeList = entSlot->listF78;
+                gSndFreeNodeList = entSlot->listF78;
                 entSlot->listF78 = NULL;
             }
             tail = entSlot->listF7C;
@@ -85,11 +85,11 @@ void stopSoundHandle(s32);
                 while (tail->next != NULL) {
                     tail = tail->next;
                 }
-                if (gFreeNodeList != NULL) {
-                    tail->next = gFreeNodeList;
-                    gFreeNodeList->prev = tail;
+                if (gSndFreeNodeList != NULL) {
+                    tail->next = gSndFreeNodeList;
+                    gSndFreeNodeList->prev = tail;
                 }
-                gFreeNodeList = entSlot->listF7C;
+                gSndFreeNodeList = entSlot->listF7C;
                 entSlot->listF7C = NULL;
             }
         }

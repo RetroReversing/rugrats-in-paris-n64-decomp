@@ -20,14 +20,14 @@ void menuSetRoot(void *); /* matched callee */
 M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
 extern s32 osTvType;
-extern M2C_UNK D_8005CAA8;
+extern M2C_UNK gTvTypeWarningSpriteList;
 extern void *gActiveMenu;
 extern M2C_UNK initCursorSprite;
 
 /* On PAL-style TV types (osTvType not NTSC or MPAL), sets up the cursor sprite list when the menu lacks flag 4; otherwise, when flag 1 is set, re-roots the menu. */ void updateMenuForTvType(void) {
     if ((u32) (osTvType - 1) >= 2U) {
         if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-            spawnSpriteList(&D_8005CAA8, 0x180);
+            spawnSpriteList(&gTvTypeWarningSpriteList, 0x180);
             applyToObjectsById(0x180, &initCursorSprite);
         }
     } else if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {

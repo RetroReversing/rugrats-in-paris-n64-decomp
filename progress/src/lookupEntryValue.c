@@ -4,7 +4,7 @@
 /* identical to func_8009846C (matched), with its names changed by decompdecomp */
 extern u16 entryKeyScratch[];
 extern s32 *lastEntryMatch;
-extern volatile s32 countedEntryCount;
+extern volatile s32 gCountedEntryCount;
 extern s32 countedEntryTable;
 extern s32 compareEntryKey(s32, s32);
 extern s32 binarySearchRecords(s32, s32, s32, s32, s32 (*)(s32, s32));
@@ -14,7 +14,7 @@ extern s32 binarySearchRecords(s32, s32, s32, s32, s32 (*)(s32, s32));
     s32 *match;
     s32 entryValue;
 
-    count = countedEntryCount;
+    count = gCountedEntryCount;
     entryKeyScratch[0] = entryId;
     match = (s32 *)binarySearchRecords((s32)(entryKeyScratch - 2), (s32)&countedEntryTable, count, 8, compareEntryKey);
     lastEntryMatch = match;

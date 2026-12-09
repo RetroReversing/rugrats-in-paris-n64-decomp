@@ -19,9 +19,9 @@ typedef struct VoiceUser {
     u8 handleIndex;     /* 0x63 */
 } VoiceUser;
 
-extern VoiceHandle D_800BEC20[];
+extern VoiceHandle gVoiceSlotLinks[];
 extern u8 gVoiceLookupTable[];
-extern VoiceLink D_8011B928[];
+extern VoiceLink gVoiceGroupLinks[];
 extern u16 gVoiceScanHead;
 
 /* Releases a voice's handle: unlinks it from its owner chain and from the voice link list, then marks it unused. */
@@ -33,31 +33,31 @@ extern u16 gVoiceScanHead;
     VoiceHandle *handle;
     VoiceLink *ownerLink;
 
-    handle = &D_800BEC20[voice->handleIndex];
+    handle = &gVoiceSlotLinks[voice->handleIndex];
     if (handle->state == 1) {
         slot = handle->slot;
         if (slot != 0xFF) {
-            D_800BEC20[slot].chain = handle->chain;
+            gVoiceSlotLinks[slot].chain = handle->chain;
         } else {
             gVoiceLookupTable[voice->owner] = handle->chain;
         }
         nextHandleIndex = handle->chain;
         if (nextHandleIndex != 0xFF) {
-            D_800BEC20[nextHandleIndex].slot = handle->slot;
+            gVoiceSlotLinks[nextHandleIndex].slot = handle->slot;
             handle->state = 0U;
             return;
         }
         if (handle->slot == nextHandleIndex) {
-            ownerLink = &D_8011B928[voice->owner];
+            ownerLink = &gVoiceGroupLinks[voice->owner];
             nextLinkIndex = ownerLink->next;
             if (nextLinkIndex != 0xFFFF) {
-                D_8011B928[nextLinkIndex].prev = ownerLink->prev;
+                gVoiceGroupLinks[nextLinkIndex].prev = ownerLink->prev;
             } else {
                 gVoiceScanHead = ownerLink->prev;
             }
             prevLinkIndex = ownerLink->prev;
             if (prevLinkIndex != 0xFFFF) {
-                D_8011B928[prevLinkIndex].next = ownerLink->next;
+                gVoiceGroupLinks[prevLinkIndex].next = ownerLink->next;
             }
         }
         handle->state = 0U;

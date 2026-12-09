@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 s32 allocChunkData(s32); /* matched callee */
-extern s32 gScriptNodeList;
+extern s32 gEffectList;
 
-/* Allocates a 0x250-byte effect object of the given kind, initialises its fields and pushes it onto the front of gScriptNodeList; returns NULL if the allocation fails. */ s32 createEffectObject(s16 kind) {
+/* Allocates a 0x250-byte effect object of the given kind, initialises its fields and pushes it onto the front of gEffectList; returns NULL if the allocation fails. */ s32 createEffectObject(s16 kind) {
     s32 effect;
     f32 zero;
     s32 prevHead;
 
     effect = allocChunkData(0x250);
     if (effect != 0) {
-    prevHead = gScriptNodeList;
+    prevHead = gEffectList;
     M2C_FIELD(effect, s32 *, 0xAC) = 0;
     zero = M2C_FIELD(effect, f32 *, 0xAC);
     M2C_FIELD(effect, s32 *, 0x10C) = 0x80808080;
@@ -36,7 +36,7 @@ extern s32 gScriptNodeList;
     M2C_FIELD(effect, s32 *, 0x120) = -1;
     M2C_FIELD(effect, s16 *, 0x124) = 0x300;
     M2C_FIELD(effect, s32 *, 4) = (s32) (effect + 0x130);
-    gScriptNodeList = effect;
+    gEffectList = effect;
     M2C_FIELD(effect, s16 *, 0x126) = kind;
     M2C_FIELD(effect, s32 *, 0x11C) = 0;
     M2C_FIELD(effect, s32 *, 0xA4) = 0;

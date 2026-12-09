@@ -18,12 +18,12 @@ s32 osInvalDCache();
 s32 osCreateMesgQueue();
 s32 osSendMesg();
 extern s8 gDataBankUpdateEnabled;
-extern char gDataBanks[];
+extern char gAudioStreamSlots[];
 extern char gDataBankReady[];
-extern s32 D_80069330;
+extern s32 gDataBankNextSerial;
 extern s32 gDataBankTable;
 extern s32 gDataBankBufs;
-extern s32 gDataBankMode;
+extern s32 gAudioStreamMode;
 extern char gDataBankMsgQueue[];
 extern char gDataBankMsgBuf[];
 extern s32 (*gAudioAlloc)(s32, s32);
@@ -42,9 +42,9 @@ void initDataBankBuffers(s32 mode) {
     s32 bankOffset;
 
     bankIndex = 0;
-    bank = gDataBanks;
+    bank = gAudioStreamSlots;
     bankOffset = 0;
-    gDataBankMode = mode;
+    gAudioStreamMode = mode;
     gDataBankTable = 0;
     do {
         initAudioStreamState(bank, 0, 0, 0, 0);
@@ -59,7 +59,7 @@ void initDataBankBuffers(s32 mode) {
     osCreateMesgQueue(gDataBankMsgQueue, gDataBankMsgBuf, 1);}else{
     osCreateMesgQueue(gDataBankMsgQueue, gDataBankMsgBuf, 1);}
     osSendMesg(gDataBankMsgQueue, 0, 0);
-    if (gDataBankMode & 1) {
+    if (gAudioStreamMode & 1) {
         bufSize = dataBankBufSize(0x10E0);
         bufIndex = 0;
         bufSlot = (char *) &gDataBankBufs;
@@ -73,5 +73,5 @@ void initDataBankBuffers(s32 mode) {
     }
     gDataBankUpdateHook = &updateDataBankVoices;
     gDataBankUpdateEnabled = 1;
-    D_80069330 = 0;
+    gDataBankNextSerial = 0;
 }

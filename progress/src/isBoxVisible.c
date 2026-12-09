@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3;
 
 void projectToBackdrop(s32, Vec3 *, Vec3 *, void *);
-extern f32 D_800BCCA8;
+extern f32 gFrustumNegFarZ;
 extern f32 gScreenHalfHeight;
 extern f32 gScreenHalfWidth;
 
@@ -34,7 +34,7 @@ s32 isBoxVisible(Vec3 *bounds, void *mtx) {
         maxZ = MAX(maxZ, viewCorners[i].z);
     }
 
-    if ((maxZ < D_800BCCA8) | (minZ > 0.0f)) {
+    if ((maxZ < gFrustumNegFarZ) | (minZ > 0.0f)) {
         return 0;
     }
     if (minX > gScreenHalfWidth || maxX < -gScreenHalfWidth || minY > gScreenHalfHeight || maxY < -gScreenHalfHeight) {

@@ -7,7 +7,7 @@ s32 workerLockRelease();
 s32 allocSoundEntity();
 extern u8 gAudioReady;
 extern s16 gSceneGroupCount;
-extern u8 gSceneGroups[];
+extern u8 gSceneGroupStack[];
 
 /* Finds the scene group with the given id and runs its entry with the given id under the worker lock; returns -1 if nothing ran. */
 /* Finds the scene group with the given id and runs its entry with the given id under the worker lock; returns -1 if nothing ran. */ s32 runSceneGroupEntry(s32 groupId, s32 entryId, s32 param2, s32 param3) {
@@ -26,7 +26,7 @@ extern u8 gSceneGroups[];
         if (groupIndex < gSceneGroupCount) {
         groupId &= 0xFFFF;
         do {
-            group = *(Bank **)((groupIndex << 2) + gSceneGroups);
+            group = *(Bank **)((groupIndex << 2) + gSceneGroupStack);
             if (group->id == groupId) {
                 if (group->busy != 0) {
                     return -1;

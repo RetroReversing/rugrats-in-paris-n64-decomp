@@ -5,8 +5,8 @@ s32 workerLockAcquire();
 s32 workerLockRelease();
 extern s32 gWorkerEntryCount;
 extern char gWorkerEntryIds[];
-extern char D_80082986[];
-extern char D_80082988[];
+extern char gWorkerEntryFlagsView[];
+extern char gWorkerEntryDataView[];
 
 /* Registers a worker entry by id: reuses a matching slot or appends a new one (max 128), then tags the data block's byte 9 with 0x1F for each flag count. */ /* Registers a worker entry by id: reuses a matching slot or appends a new one (max 128), then tags the data block's byte 9 with 0x1F for each flag count. */ s32 registerWorkerEntry(s32 id, void *data, s16 flags) {
     s16 temp_s1;
@@ -46,8 +46,8 @@ s32 __repair_phase_var_v1_2;
             __repair_phase_temp_a2 = storedFlags & 0xFFFF;
             entry_offset = gWorkerEntryCount * 8;
             *(u16 *)(gWorkerEntryIds + (unsigned)entry_offset) = entryId;
-            *(u16 *)(D_80082986 + entry_offset) = storedFlags;
-            *(void **)(D_80082988 + entry_offset) = dataCursor;
+            *(u16 *)(gWorkerEntryFlagsView + entry_offset) = storedFlags;
+            *(void **)(gWorkerEntryDataView + entry_offset) = dataCursor;
             __repair_phase_var_v1_2 = 0;
             if (__repair_phase_temp_a2 > 0) {
                 do {

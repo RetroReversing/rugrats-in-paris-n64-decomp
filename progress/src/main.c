@@ -6,7 +6,7 @@ void noopMainInitHook(void);
 void resetHeapState(void);
 extern s32 frameSkipFlag;
 extern s32 gVsyncFrames;
-extern s32 D_800606E8;
+extern s32 gGfxTaskInFlight;
 extern char gLightList[];
 extern char bootThread[];
 extern s32 bootSystem;
@@ -15,7 +15,7 @@ extern s32 bootSystem;
 void main(void) {
     frameSkipFlag = 0;
     gVsyncFrames = 0;
-    D_800606E8 = 0;
+    gGfxTaskInFlight = 0;
     osInitialize();
     noopMainInitHook();
     osAiSetFrequency(0xAC44);

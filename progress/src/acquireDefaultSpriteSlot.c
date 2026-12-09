@@ -21,8 +21,8 @@ void spawnSpriteList(s32 *, s32); /* matched callee */
 void freeObjectsById(s32); /* matched callee */
 void freeSpritesByGroup(s32); /* matched callee */
 s32 findFreeSpriteSlot(M2C_UNK);             /* extern */
-extern M2C_UNK D_80059A24;
-extern s32 D_80059A70;
+extern M2C_UNK gDefaultSpriteSlotGroupDefs;
+extern s32 gDefaultSpriteListDefs;
 extern s32 setSpriteTintDefault;
 extern M2C_UNK stepEntityPhysics;
 
@@ -41,8 +41,8 @@ extern M2C_UNK stepEntityPhysics;
                     freeSpritesByGroup(0x8000);
                     freeObjectsById(0x1FE);
                     freeObjectsById(0x1FD);
-                    spawnSpriteGroup((s32) &D_80059A24, 0x8000, &setSpriteTintDefault);
-                    spawnSpriteList(&D_80059A70, 0x1FE);
+                    spawnSpriteGroup((s32) &gDefaultSpriteSlotGroupDefs, 0x8000, &setSpriteTintDefault);
+                    spawnSpriteList(&gDefaultSpriteListDefs, 0x1FE);
                 }
             }
         }

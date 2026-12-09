@@ -6,8 +6,8 @@ extern u32 (*gAudioAlloc)(s32, s32);
 extern Voice *gAudioVoices, *gVoiceTable;
 extern u32 gMixBufferA, gMixBufferB, gAudioStateBlock;
 extern u16 gAudioVoiceCount, gAudioFrameCount;
-extern s16 D_80069648, D_8006964A;
-extern u8 D_80069606;
+extern s16 gAudioCmdCounts, D_8006964A;
+extern u8 gAudioCmdBufCursor;
 extern u8 gAudioHighRate;
 extern int bzero();
 extern int osWritebackDCache();
@@ -22,7 +22,7 @@ extern int osWritebackDCache();
     p = (Voice *)gAudioAlloc(voiceCount * 0x68, 0);
     gVoiceTable = p;
     gAudioVoices = p;
-    D_80069606 = 0;
+    gAudioCmdBufCursor = 0;
     for (i = 0; i < gAudioVoiceCount; i++) {
         gVoiceTable[i].a = 0;
         gVoiceTable[i].b61 = 0;
@@ -40,7 +40,7 @@ extern int osWritebackDCache();
         gMixBufferA = (*al)(gAudioFrameCount * 0xA10, 0);
         gMixBufferB = (*al)(gAudioFrameCount * 0xA10, 0);
         D_8006964A = 0;
-        D_80069648 = 0;
+        gAudioCmdCounts = 0;
         p = (Voice *)(*al)(0x298, 0);
     }
     gAudioStateBlock = (u32) p;

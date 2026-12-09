@@ -5,7 +5,7 @@ struct Entry989 {
     u32 key;
     s32 value;
 };
-extern Entry989 *gSoundHandleList;
+extern Entry989 *gActiveVoiceList;
 
 /* Resolves a sound handle to its stored value by walking the sorted handle list; returns -1 if the handle is invalid or absent. */
 s32 soundResolveHandle(u32 handle) {
@@ -13,7 +13,7 @@ s32 soundResolveHandle(u32 handle) {
     u32 found;
 
     if (handle != -1U) {
-        node = gSoundHandleList;
+        node = gActiveVoiceList;
         found = 0;
         if (node != 0) {
             for (;;) {

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 gWorkerLockDepth;
-extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMesgQueue;
 
-/* Takes the worker lock. The first holder (gWorkerLockDepth at 0) waits for a message on gAudioSyncQueue; each call then increments gWorkerLockDepth, so nested acquires only count up. */ void workerLockAcquire(void) {
+/* Takes the worker lock. The first holder (gWorkerLockDepth at 0) waits for a message on gAudioSyncMesgQueue; each call then increments gWorkerLockDepth, so nested acquires only count up. */ void workerLockAcquire(void) {
     if (gWorkerLockDepth == 0) {
-        osRecvMesg(&gAudioSyncQueue, 0, 1);
+        osRecvMesg(&gAudioSyncMesgQueue, 0, 1);
     }
     gWorkerLockDepth += 1;
 }

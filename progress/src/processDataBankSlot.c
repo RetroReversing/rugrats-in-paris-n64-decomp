@@ -1,8 +1,8 @@
 s32 markDataBankSlotLoaded();
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char gDataBanks[], gDataBankReady[], D_800680F0[], D_800680F8[], gDataBankMsgQueue[];
-extern s32 gDataBankMode;
+extern char gAudioStreamSlots[], gDataBankReady[], D_800680F0[], gDataBankLoadState[], gDataBankMsgQueue[];
+extern s32 gAudioStreamMode;
 extern s32 (*gAudioFreeFn)(s32);
 
 /* Advances the state of a data bank slot. State 1 frees the slot's data through gAudioFreeFn unless the bank mode has bit 0 set. State 2 waits on the bank's message queue, finishes loading the slot and signals completion. */
@@ -12,7 +12,7 @@ void processDataBankSlot(s32 slot, s32 unused) {
     switch (*(volatile unsigned char *)(gDataBankReady + slotOffset) & 0xff) {
     case 1:
         gDataBankReady[slotOffset] = 0;
-        if (!(gDataBankMode & 1)) {
+        if (!(gAudioStreamMode & 1)) {
             s32 value = *(volatile s32 *)(D_800680F0 + slotOffset);
             gAudioFreeFn((s32)value);
         }
@@ -20,9 +20,9 @@ void processDataBankSlot(s32 slot, s32 unused) {
     case 2:
         osRecvMesg(gDataBankMsgQueue, 0, 1);
         do {} while (0);
-        markDataBankSlotLoaded(gDataBanks + slotOffset);
+        markDataBankSlotLoaded(gAudioStreamSlots + slotOffset);
         ((volatile char *)gDataBankReady)[slotOffset] = 3;
-        D_800680F8[slot * 0x1228] = 4;
-        osSendMesg((char *)&gDataBankMode + 4, 0, 0);
+        gDataBankLoadState[slot * 0x1228] = 4;
+        osSendMesg((char *)&gAudioStreamMode + 4, 0, 0);
     }
 }

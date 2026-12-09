@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 gDataBankReady[];
-extern u8 gDataBankSlots[];
-extern s32 D_80069330;
+extern u8 gAudioStreamSerials[];
+extern s32 gDataBankNextSerial;
 
 /* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ /* Stamps the slot with the next serial number, skipping serials already used by other active slots, and returns it. */ s32 assignDataBankSerial(s32 slotIndex) {
     u8 *bankState;
@@ -35,10 +35,10 @@ s32 currentSerial;
         slotsChecked = 0;
 loop_2:
         ;
-        currentSerial = D_80069330;
+        currentSerial = gDataBankNextSerial;
         scanOffset = 0;
         for (;;) {
-            if ((*((bankState = gDataBankReady) + scanOffset) == 0) || (slotsChecked == slotIndex) || (*(s32 *)(gDataBankSlots + scanOffset) != currentSerial)) {
+            if ((*((bankState = gDataBankReady) + scanOffset) == 0) || (slotsChecked == slotIndex) || (*(s32 *)(gAudioStreamSerials + scanOffset) != currentSerial)) {
                 slotsChecked += 1;
                 scanOffset += 0x1228;
                 if (slotsChecked < 2U) {
@@ -48,11 +48,11 @@ loop_2:
             break;
         }
         if (slotsChecked != 2) {
-            __repair_phase___repair_phase_temp_a0 = D_80069330 + 1;
-            D_80069330 = __repair_phase___repair_phase_temp_a0;
+            __repair_phase___repair_phase_temp_a0 = gDataBankNextSerial + 1;
+            gDataBankNextSerial = __repair_phase___repair_phase_temp_a0;
             slotsChecked = 0;
             if (__repair_phase___repair_phase_temp_a0 == -1) {
-                D_80069330 = 0;
+                gDataBankNextSerial = 0;
                 continue;
             }
             goto loop_2;
@@ -60,11 +60,11 @@ loop_2:
         break;
     }
     __repair_phase_temp_a0 = slotIndex * 0x1228;
-    *(s32 *)(gDataBankSlots + __repair_phase_temp_a0) = D_80069330;
-    nextSerial = D_80069330 + 1;
-    D_80069330 = nextSerial;
+    *(s32 *)(gAudioStreamSerials + __repair_phase_temp_a0) = gDataBankNextSerial;
+    nextSerial = gDataBankNextSerial + 1;
+    gDataBankNextSerial = nextSerial;
     if (nextSerial == -1) {
-        D_80069330 = 0;
+        gDataBankNextSerial = 0;
     }
-    return *(s32 *)(gDataBankSlots + __repair_phase_temp_a0);
+    return *(s32 *)(gAudioStreamSerials + __repair_phase_temp_a0);
 }

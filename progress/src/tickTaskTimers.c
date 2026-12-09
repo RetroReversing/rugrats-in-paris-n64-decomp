@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK saveTaskContext(s32, M2C_UNK *, M2C_UNK);     /* extern */
-extern M2C_UNK D_80066E50;
+extern M2C_UNK gSavedTaskContext;
 extern void *gActiveTaskNodes;
 extern void *gTaskIterPrev;
 extern void *gCurrentTask;
@@ -50,7 +50,7 @@ typedef struct {
                 (((Rec_func_80027A64_temp_v1 *) task)->m10) = remaining;
                 if (remaining <= 0) {
                     (((Rec_func_80027A64_temp_v1 *) task)->m10) = 0;
-                    saveTaskContext((((Rec_func_80027A64_temp_v1 *) task)->m4), &D_80066E50, 2);
+                    saveTaskContext((((Rec_func_80027A64_temp_v1 *) task)->m4), &gSavedTaskContext, 2);
                 }
             }
             nextNode = (((Rec_func_80027A64_D_800BF254 *) gTaskIterPrev)->m0);

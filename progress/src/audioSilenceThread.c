@@ -8,9 +8,9 @@ extern s32 osRecvMesg(void *, u8 **, s32);
 extern u8 gAudioMsgQueue[24];
 extern s32 gAudioBufferRing[24];
 extern volatile u8 gAudioRingIndex;
-extern u32 gStreamRateScale;
+extern u32 gAudioOutputRateHz;
 extern u8 gAudioHaltFlag;
-extern volatile u16 gAudioRingCount;
+extern volatile u16 gAudioRingBufferCount;
 extern s32 (*gAudioAlloc)(s32, s32);
 extern u8 gAudioHighRate;
 
@@ -24,12 +24,12 @@ extern u8 gAudioHighRate;
     u8 shouldQuit;
 
     bufferCount = (-(gAudioHighRate != 0) & 0x18) | 0x10;
-    gAudioRingCount = bufferCount;
-    if (gStreamRateScale < 0x5623U) {
-        gAudioRingCount = bufferCount >> 1;
+    gAudioRingBufferCount = bufferCount;
+    if (gAudioOutputRateHz < 0x5623U) {
+        gAudioRingBufferCount = bufferCount >> 1;
     }
-    gAudioBufferRing[0] = gAudioAlloc(gAudioRingCount * 0x300, 0x80);
-    ringCount = *(u16 *)&gAudioRingCount;
+    gAudioBufferRing[0] = gAudioAlloc(gAudioRingBufferCount * 0x300, 0x80);
+    ringCount = *(u16 *)&gAudioRingBufferCount;
     i = 1;
     if (i < ringCount) {
         s32 ringEnd = ringCount;
@@ -38,9 +38,9 @@ extern u8 gAudioHighRate;
             i++;
         } while (i < ringEnd);
     }
-    bzero((void *)gAudioBufferRing[0], gAudioRingCount * 0x300);
+    bzero((void *)gAudioBufferRing[0], gAudioRingBufferCount * 0x300);
     shouldQuit = 0;
-    osWritebackDCache(gAudioBufferRing[0], gAudioRingCount * 0x300);
+    osWritebackDCache(gAudioBufferRing[0], gAudioRingBufferCount * 0x300);
     gAudioRingIndex = 0;
     osAiSetNextBuffer(gAudioBufferRing[0], 0x300);
     do {
@@ -48,7 +48,7 @@ extern u8 gAudioHighRate;
         if (!gAudioHaltFlag) {
             switch (*message) {
             case 1:
-                gAudioRingIndex = (gAudioRingIndex + 1) % (s32)gAudioRingCount;
+                gAudioRingIndex = (gAudioRingIndex + 1) % (s32)gAudioRingBufferCount;
                 osAiSetNextBuffer(gAudioBufferRing[gAudioRingIndex], 0x300);
                 break;
             case 255:

@@ -22,8 +22,8 @@ extern Vec3f gSparkOffsetA;
 extern Vec3f gSparkOffsetB;
 extern Vec3f D_80127C88;
 extern Vec3f D_80127C94;
-extern u16 gMenuItemWidthA;
-extern u16 gMenuItemWidthB;
+extern u16 gMenuItemWidthPrimary;
+extern u16 gMenuItemWidthSecondary;
 extern struct { u8 pad[0x164]; u16 animB[10]; u16 animA[1]; } runLinkedPairTask;
 
 /* Task body for a spark: builds a spark object, waits up to 3 frames for a poly-edge hit, turns the struck actor and plays its hit animation, then spawns particles at the joint and ends the task. */ void runSparkEffectTask(void) {
@@ -84,9 +84,9 @@ extern struct { u8 pad[0x164]; u16 animB[10]; u16 animA[1]; } runLinkedPairTask;
             while (headingDiff > 3.1415925f) headingDiff -= 6.283185f;
             while (headingDiff <= -3.1415925f) headingDiff += 6.283185f;
             canHit = 1;
-            if (gMenuItemWidthA == 0 && other == gLinkedActors[0]) {
+            if (gMenuItemWidthPrimary == 0 && other == gLinkedActors[0]) {
                 canHit = 0;
-            } else if (gMenuItemWidthB == 0 && other != gLinkedActors[0]) {
+            } else if (gMenuItemWidthSecondary == 0 && other != gLinkedActors[0]) {
                 canHit = 0;
             }
             if (canHit) {

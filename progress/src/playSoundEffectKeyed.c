@@ -5,7 +5,7 @@ s32 soundVoiceStart(s32 *, f32, s32, s32, f32, f32);
 s32 playSoundVoice(u16, s32, s32);
 extern u8 gAudioReady;
 extern s32 gSoundScratchSlot;
-extern s32 *gSlotListHead;
+extern s32 *gActiveSoundList;
 
 typedef struct
 {
@@ -69,7 +69,7 @@ s32 playSoundEffectKeyed(s32 *voice, void *pos, void *vel, f32 pitch, f32 reverb
     }
     else
     {
-      oldHead = gSlotListHead;
+      oldHead = gActiveSoundList;
       *((s32 *) (((char *) sound) + 0)) = (s32) oldHead;
       if (oldHead != NULL)
       {
@@ -78,7 +78,7 @@ s32 playSoundEffectKeyed(s32 *voice, void *pos, void *vel, f32 pitch, f32 reverb
       savedFlags = *((s32 *) (((char *) sound) + 8));
       *((s32 *) (((char *) sound) + 0x34)) = -1;
       *((s32 *) (((char *) sound) + 4)) = 0;
-      gSlotListHead = sound;
+      gActiveSoundList = sound;
       *((s16 *) (((char *) sound) + 0x3E)) = 0;
       *((s32 *) (((char *) sound) + 8)) = savedFlags | 0x30000;
     }

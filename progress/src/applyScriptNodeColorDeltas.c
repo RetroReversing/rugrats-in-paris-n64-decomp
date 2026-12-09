@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gScriptNodeList;
+extern void *gEffectList;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ /* Adds the signed per-channel delta at node+0x11C to each colour set at node+0x10C (1 or 4 sets), clamps to 0..255, then sets flags 0x300. */ void applyScriptNodeColorDeltas(void) {
@@ -35,7 +35,7 @@ static inline int repair_nonzero(int value) { return value != 0; }
     s32 mask;
     void *node;
 
-    node = gScriptNodeList;
+    node = gEffectList;
     if (node != NULL) {
         do {
             flags = M2C_FIELD(node, u16 *, 0x124);

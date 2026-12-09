@@ -5,7 +5,7 @@ void *allocChunkData(s32);
 s32 randomRange(s32, s32);
 void waitFrames(s32);
 void endCurrentTask(void);
-extern s32 gSparkColors[];
+extern s32 gSparkColorTable[];
 extern void *gCurrentTask;
 extern s32 updateSparkExpire;
 
@@ -18,7 +18,7 @@ extern s32 updateSparkExpire;
     for (sparkIdx = 0; sparkIdx < 10; sparkIdx++) {
         spark = spawnEffectObject(0x5488, 0x1F000017, 0.0f, 0.0f, 0.0f, 0x45);
         if (spark != NULL) {
-            *(s32 *)(spark + 0x10C) = gSparkColors[randomIndex(8)] | 0x80000000;
+            *(s32 *)(spark + 0x10C) = gSparkColorTable[randomIndex(8)] | 0x80000000;
             *(f32 *)(spark + 0xA4) = srcPos[0];
             *(f32 *)(spark + 0xA8) = srcPos[1];
             *(f32 *)(spark + 0xAC) = srcPos[2];

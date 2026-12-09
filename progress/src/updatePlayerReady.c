@@ -2,12 +2,12 @@ void markActiveMenuDirty(void);
 void pushMenuState(void *);
 void spawnPlayerCountTitle(void);
 void adjustMenuItemValue(void);
-extern s32 D_8005D144;
+extern s32 gAllPlayersReadyMenuState;
 extern s32 gControllers;
 extern s32 gButtonsHeld;
-extern s32 D_800C0164;
-extern s32 D_800C0188;
-extern s32 D_800C01AC;
+extern s32 gPlayer2ReadyInput;
+extern s32 gPlayer3ReadyInput;
+extern s32 gPlayer4ReadyInput;
 extern u8 gNumPlayers;
 extern s8 gSfxVariant;
 
@@ -21,18 +21,18 @@ extern s8 gSfxVariant;
                 markActiveMenuDirty();
                 break;
             case 2:
-                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000)) {
-                    pushMenuState(&D_8005D144);
+                if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000)) {
+                    pushMenuState(&gAllPlayersReadyMenuState);
                 }
                 break;
             case 3:
-                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000)) {
-                    pushMenuState(&D_8005D144);
+                if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000) && (gPlayer3ReadyInput & 0x100000)) {
+                    pushMenuState(&gAllPlayersReadyMenuState);
                 }
                 break;
             case 4:
-                if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000) && (D_800C01AC & 0x100000)) {
-                    pushMenuState(&D_8005D144);
+                if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000) && (gPlayer3ReadyInput & 0x100000) && (gPlayer4ReadyInput & 0x100000)) {
+                    pushMenuState(&gAllPlayersReadyMenuState);
                 }
                 break;
         }

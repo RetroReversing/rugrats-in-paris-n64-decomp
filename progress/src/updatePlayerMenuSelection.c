@@ -20,21 +20,21 @@ void setSpriteDrawCommandPlayer4(void);
 void pulsePlayerCursors(void);
 void pulseSelectedItems(void);
 extern Tbl6 D_80065E5C;
-extern s32 D_8005C17C;
-extern char D_8005D128[];
+extern s32 gMenuRoundCounter;
+extern char gSlotMenuState[];
 extern s16 gShuffledSlots[4];
-extern s16 gPlayerIndex;
+extern s16 gMenuPlayerIndex;
 extern PadState gButtonsPressed[];
-extern s16 gMenuChoices[][4];
+extern s16 gPlayerMenuChoices[][4];
 extern u8 gPlayerInputLock[];
 extern s8 gMenuRunState;
 extern u16 gPlayerCursorIds[];
 extern s16 gMenuSlot;
-extern u16 D_8011BE90[];
-extern s32 D_8011F7E0;
+extern u16 gPlayerMenuChoice[];
+extern s32 gCollectedBitsLo;
 extern u16 gSelectedSfxSlot;
 extern s16 gMenuChoice[];
-extern s16 D_8011F7FA;
+extern s16 gResultsBaseCount;
 extern u8 gMenuActiveSlots;
 extern u8 gNumPlayers[];
 extern u8 gPickupTimers[];
@@ -86,7 +86,7 @@ extern u8 gPickupTimers[];
                 playSfx(2);
                 *createEffectTask(pulsePlayerCursors, 0, 0xF4332211, 0xC3, 0x800, 0x80, 0)->data = i;
                 gPlayerInputLock[i] = 1;
-                D_8011BE90[i] = choiceTable.v[(s16)curChoice];
+                gPlayerMenuChoice[i] = choiceTable.v[(s16)curChoice];
             }
         }
         if (gButtonsPressed[i].pressed & 0x800) {
@@ -143,20 +143,20 @@ extern u8 gPickupTimers[];
             gShuffledSlots[i] = randSlot;
         }
         gMenuSlot = 0;
-        gPlayerIndex = 0;
+        gMenuPlayerIndex = 0;
         for (randSlot = 0; randSlot < gNumPlayers[0]; randSlot++) {
             for (i = 0; i < 4; i++) {
-                gMenuChoices[i][randSlot] = 0;
+                gPlayerMenuChoices[i][randSlot] = 0;
             }
         }
-        D_8005C17C = 0x14;
-        D_8011F7E0 = -1;
+        gMenuRoundCounter = 0x14;
+        gCollectedBitsLo = -1;
         gMenuChoice[0] = 0;
-        gSelectedSfxSlot = D_8011BE90[gPlayerIndex];
-        D_8011F7FA = 0x19 - gMenuActiveSlots;
+        gSelectedSfxSlot = gPlayerMenuChoice[gMenuPlayerIndex];
+        gResultsBaseCount = 0x19 - gMenuActiveSlots;
         for (i = 0; i < 0x11E; i++) {
             gPickupTimers[i] = 0;
         }
-        menuSetRoot(D_8005D128);
+        menuSetRoot(gSlotMenuState);
     }
 }

@@ -21,8 +21,8 @@ typedef struct CacheLoadEntry
   s32 data;
 } CacheLoadEntry;
 s32 func_800607F0();
-extern CacheBlock *D_8006967C;
-extern CacheBlock *D_80069680;
+extern CacheBlock *gCacheLruTail;
+extern CacheBlock *gCacheLruHead;
 extern CacheBlock *gBufferListHead;
 extern CacheLoadEntry *gAudioBuffer;
 extern u16 gAudioLogCount;
@@ -44,7 +44,7 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
   CacheBlock *freeBlock;
   s32 newChannel;
 
-  block = D_80069680;
+  block = gCacheLruHead;
   endAddr = addr + length;
   minAddr = addr - 0x600;
   partCount = 0;
@@ -72,17 +72,17 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
           gAudioLogCount++;
           block->len += fillOffset;
         }
-        if (block != D_80069680)
+        if (block != gCacheLruHead)
         {
           if (block->prev != NULL)
             block->prev->next = block->next;
           if (block->next != NULL)
             block->next->prev = block->prev;
           else
-            D_8006967C = block->prev;
-          D_80069680->prev = block;
-          block->next = D_80069680;
-          D_80069680 = block;
+            gCacheLruTail = block->prev;
+          gCacheLruHead->prev = block;
+          block->next = gCacheLruHead;
+          gCacheLruHead = block;
           block->prev = NULL;
         }
         blockLen = block->addr;
@@ -132,36 +132,36 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
         gBufferListHead = freeBlock->prev;
         if (gBufferListHead != NULL)
           gBufferListHead->next = NULL;
-        if (D_80069680 == NULL)
+        if (gCacheLruHead == NULL)
         {
-          freeBlock->prev = D_8006967C;
-          if (D_8006967C != NULL)
-            D_8006967C->next = freeBlock;
-          D_8006967C = freeBlock;
+          freeBlock->prev = gCacheLruTail;
+          if (gCacheLruTail != NULL)
+            gCacheLruTail->next = freeBlock;
+          gCacheLruTail = freeBlock;
         }
         else
         {
           freeBlock->prev = NULL;
-          freeBlock->next = D_80069680;
-          D_80069680->prev = freeBlock;
+          freeBlock->next = gCacheLruHead;
+          gCacheLruHead->prev = freeBlock;
         }
-        D_80069680 = freeBlock;
+        gCacheLruHead = freeBlock;
         block = freeBlock;
       }
       else
       {
         CacheBlock *oldHead;
         CacheBlock *newPrev;
-        freeBlock = D_8006967C;
+        freeBlock = gCacheLruTail;
         freeBlock->prev->next = NULL;
         newPrev = freeBlock->prev;
-        oldHead = D_80069680;
+        oldHead = gCacheLruHead;
         block = freeBlock;
-        D_80069680 = block;
+        gCacheLruHead = block;
         oldHead->prev = block;
         block->next = oldHead;
         block->prev = NULL;
-        D_8006967C = newPrev;
+        gCacheLruTail = newPrev;
       }
       block->addr = addr - fillOffset;
       block->tag = tag;

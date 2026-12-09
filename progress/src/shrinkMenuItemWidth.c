@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSfxFromBank(s32, s32); /* matched callee */
-extern u16 gMenuItemWidthA;
-extern u16 gMenuItemWidthB;
+extern u16 gMenuItemWidthPrimary;
+extern u16 gMenuItemWidthSecondary;
 
 /* Plays the menu click for the item's side, then shrinks that side's width by amount, never below zero. */ void shrinkMenuItemWidth(void *menuItem, s32 amount) {
     s32 sfxIndex;
@@ -28,11 +28,11 @@ extern u16 gMenuItemWidthB;
 
     menuSide = M2C_FIELD(menuItem, s32 *, 0x1EC);
     if (menuSide == 0) {
-        widthPtr = &gMenuItemWidthA;
+        widthPtr = &gMenuItemWidthPrimary;
         sfxIndex = 0;
       playSfxFromBank(7, sfxIndex);
     } else {
-        widthPtr = &gMenuItemWidthB;
+        widthPtr = &gMenuItemWidthSecondary;
         sfxIndex = 7;
       playSfxFromBank(7, sfxIndex);
     }

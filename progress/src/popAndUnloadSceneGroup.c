@@ -22,7 +22,7 @@ s32 removeWorkerEntry();
 s32 releaseEntryRef();
 extern u8 gAudioReady;
 extern s16 gSceneGroupCount;
-extern char gSceneGroups[];
+extern char gSceneGroupStack[];
 
 /* A scene group record: offsets to five ID lists (each 0xFFFF-terminated) plus a flag and an argument for removeWorkerEntry. */
 typedef struct { unsigned char pad_0[4]; unsigned short argument; unsigned short flag; int listOffsetA; int listOffsetB; int listOffsetC; int listOffsetD; int listOffsetE; } SceneGroupRecord;
@@ -51,7 +51,7 @@ typedef struct { unsigned char pad_0[4]; unsigned short argument; unsigned short
 
     if ((gAudioReady != 0) && (gSceneGroupCount != 0)) {
         topIndex = gSceneGroupCount - 1;
-        group = *((s32 *)((s8 *)gSceneGroups + ((s32) (topIndex << 0x10) >> 0xE)));
+        group = *((s32 *)((s8 *)gSceneGroupStack + ((s32) (topIndex << 0x10) >> 0xE)));
         gSceneGroupCount = topIndex;
         listA = (void *)(((SceneGroupRecord*)group)->listOffsetA); listA = (void *)((char *)listA + (s32)(group));
         listA = (char *)listA + 8;

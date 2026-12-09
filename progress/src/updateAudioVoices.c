@@ -23,14 +23,14 @@ s32 getChannelOctonaryModulation(s32 *);
 s32 getChannelNonaryModulation(s32 *);
 s32 runVoiceSequence(s32 *);
 s32 stopSoundEntity(s32);
-extern s32 D_800BF200;
+extern s32 gSoundVoiceVolume;
 extern u8 D_800C0114;
 extern s32 D_800C0760;
 extern s32 D_800C0764;
 extern s32 gSequencePlayerFlags;
-extern s32 gSequencePlayerData;
-extern s32 D_800C0770;
-extern s32 D_800C0775;
+extern s32 gSequencePlayerTicks;
+extern s32 gSequencePlayerFadeEnd;
+extern s32 gSequencePlayerRampFlag;
 extern s32 gSlotVolume;
 extern s32 gSlotRampTarget;
 extern s32 gSlotRampStep;
@@ -381,7 +381,7 @@ extern s32 gVoicePool;
           volume = tsh0 * (*((s16 *) (((char *) (&D_800C0760)) + var_a0_4)));
           if (temp_a0_5 != 0xFF)
           {
-            volume = (volume >> 7) * (*((u8 *) (((char *) (&D_800BF200)) + temp_a0_5)));
+            volume = (volume >> 7) * (*((u8 *) (((char *) (&gSoundVoiceVolume)) + temp_a0_5)));
           }
           if (D_800C0114 == 0)
           {
@@ -466,7 +466,7 @@ extern s32 gVoicePool;
   fadeOffset = 0;
   do
   {
-    temp_v1_10 = *((s32 *) (((char *) (&gSequencePlayerData)) + fadeOffset));
+    temp_v1_10 = *((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset));
     if (temp_v1_10 != 0)
     {
       do
@@ -480,26 +480,26 @@ extern s32 gVoicePool;
       {
         *((s32 *) (((char *) (&D_800C0760)) + fadeOffset)) = 0;
       }
-      temp_v1_11 = (*((s32 *) (((char *) (&gSequencePlayerData)) + fadeOffset))) - gSeqTickInterval;
-      *((s32 *) (((char *) (&gSequencePlayerData)) + fadeOffset)) = temp_v1_11;
+      temp_v1_11 = (*((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset))) - gSeqTickInterval;
+      *((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset)) = temp_v1_11;
       if (temp_v1_11 <= 0)
       {
         temp_v0_7 = *((s32 *) (((char *) (&D_800C0764)) + fadeOffset));
-        temp_v1_12 = *((u8 *) (((char *) (&D_800C0775)) + fadeOffset));
-        *((s32 *) (((char *) (&gSequencePlayerData)) + fadeOffset)) = 0;
+        temp_v1_12 = *((u8 *) (((char *) (&gSequencePlayerRampFlag)) + fadeOffset));
+        *((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset)) = 0;
         *((s32 *) (((char *) (&D_800C0760)) + fadeOffset)) = temp_v0_7;
         switch (temp_v1_12)
         {
           case 1:
-            stopSoundEntity(*((s32 *) (((char *) (&D_800C0770)) + fadeOffset)));
+            stopSoundEntity(*((s32 *) (((char *) (&gSequencePlayerFadeEnd)) + fadeOffset)));
             break;
 
           case 2:
-            releaseSoundEntity(*((s32 *) (((char *) (&D_800C0770)) + fadeOffset)));
+            releaseSoundEntity(*((s32 *) (((char *) (&gSequencePlayerFadeEnd)) + fadeOffset)));
             break;
 
           case 3:
-            setSoundEntityValues(*((s32 *) (((char *) (&D_800C0770)) + fadeOffset)), 0, 0);
+            setSoundEntityValues(*((s32 *) (((char *) (&gSequencePlayerFadeEnd)) + fadeOffset)), 0, 0);
             break;
 
         }

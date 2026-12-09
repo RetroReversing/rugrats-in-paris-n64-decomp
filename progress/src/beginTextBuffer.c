@@ -1,6 +1,6 @@
 s32 findStringLastChar(u8 *);
 s32 putTextChar(s32);
-extern s32 gTextBufLimit;
+extern s32 gTextBufRemaining;
 extern s32 gTextBufMode;
 extern u8 *gTextBufCursor;
 extern u8 *gTextBufStaged;
@@ -14,6 +14,6 @@ extern u8 *gTextBufStaged;
         gTextBufCursor = gTextBufStaged;
         for (cursor = gTextBufStaged; *cursor != 0; ) { putTextChar(*cursor++); }
     }
-    gTextBufLimit = 0x7F;
+    gTextBufRemaining = 0x7F;
     *gTextBufCursor++ = ch;
 }

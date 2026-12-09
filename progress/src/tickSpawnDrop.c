@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gEffectAnimSeq;
+extern M2C_UNK gEffectAnimSequence;
 extern M2C_UNK actorHandleLandingOrTrigger;
 
 /* Advances the actor's 0.1 per-frame timer, mirrors it into the second timer field, and after it passes 1.0 switches the actor to its drop state with a -7.68 vertical speed. */ void tickSpawnDrop(void *actor) {
@@ -26,7 +26,7 @@ extern M2C_UNK actorHandleLandingOrTrigger;
     M2C_FIELD(actor, f32 *, 0xE0) = timer;
     M2C_FIELD(actor, f32 *, 0xE4) = timer;
     if (M2C_FIELD(actor, f32 *, 0xE0) > 1.0f) {
-        M2C_FIELD(actor, M2C_UNK **, 0xA0) = &gEffectAnimSeq;
+        M2C_FIELD(actor, M2C_UNK **, 0xA0) = &gEffectAnimSequence;
         M2C_FIELD(actor, M2C_UNK **, 0x90) = &actorHandleLandingOrTrigger;
         M2C_FIELD(actor, f32 *, 0x104) = -7.68f;
     }

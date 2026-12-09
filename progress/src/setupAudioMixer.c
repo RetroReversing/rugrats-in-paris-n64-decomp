@@ -4,14 +4,14 @@
 void initAudioMixer(s32 *, u16, u16, s32);
 void initAudioSyncQueue(void);
 s32 osAiSetFrequency(s32);
-extern s32 gStreamRateScale;
+extern s32 gAudioOutputRateHz;
 
-/* Sets the output sample rate, stores it in gStreamRateScale, picks the rate mode from the flag bits and initializes the audio mixer with that configuration. */ s32 setupAudioMixer(s32 *sampleRate, u16 voices, u16 streamMs, s32 flags) {
+/* Sets the output sample rate, stores it in gAudioOutputRateHz, picks the rate mode from the flag bits and initializes the audio mixer with that configuration. */ s32 setupAudioMixer(s32 *sampleRate, u16 voices, u16 streamMs, s32 flags) {
     s32 rateMode;
 
     initAudioSyncQueue();
     rateMode = osAiSetFrequency(*sampleRate);
-    gStreamRateScale = rateMode;
+    gAudioOutputRateHz = rateMode;
     *sampleRate = rateMode;
     if (flags & 0x10000) {
         rateMode = 2;

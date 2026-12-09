@@ -16,17 +16,17 @@ typedef struct
   u16 index;
   u16 pad;
 } IndexLink;
-extern SlotLinks D_800BEC20[];
+extern SlotLinks gVoiceSlotLinks[];
 extern u8 gVoiceLookupTable[];
 extern u16 gVoiceScanHead;
-extern IndexLink D_8011B928[];
-extern IndexLink D_8011B92A[];
+extern IndexLink gVoiceGroupLinks[];
+extern IndexLink gVoiceGroupPrevLinks[];
 extern void unlinkVoiceFromGroup(void *);
 /* Moves a voice slot to the front of its group's list, adding the group to the sorted list of non-empty groups if needed. */
 void linkVoiceIntoGroup(Voice *voice, s32 groupId)
 {
   u32 slot = voice->slot;
-  SlotLinks *links = &D_800BEC20[slot];
+  SlotLinks *links = &gVoiceSlotLinks[slot];
   u16 firstGroup;
   u16 newGroup;
   u16 insertKey;
@@ -47,7 +47,7 @@ void linkVoiceIntoGroup(Voice *voice, s32 groupId)
   links->next = oldHeadSlot;
   if (oldHeadSlot != 0xFF)
   {
-    D_800BEC20[gVoiceLookupTable[(u8) groupId]].previous = slot;
+    gVoiceSlotLinks[gVoiceLookupTable[(u8) groupId]].previous = slot;
   }
   else
   {
@@ -64,7 +64,7 @@ insertKey = newGroup;
           if (insertKey >= curGroup)
           {
             prevGroup = curGroup;
-            curGroup = D_8011B928[curGroup].index;
+            curGroup = gVoiceGroupLinks[curGroup].index;
             if (curGroup != 0xFFFF)
             {
               continue;
@@ -72,26 +72,26 @@ insertKey = newGroup;
           }
           break;
         }
-        D_8011B928[prevGroup].index = insertKey;
-        D_8011B92A[(u8) groupId].index = prevGroup;
-        D_8011B928[(u8) groupId].index = curGroup;
+        gVoiceGroupLinks[prevGroup].index = insertKey;
+        gVoiceGroupPrevLinks[(u8) groupId].index = prevGroup;
+        gVoiceGroupLinks[(u8) groupId].index = curGroup;
         if (curGroup != 0xFFFF)
         {
-          D_8011B92A[curGroup].index = insertKey;
+          gVoiceGroupPrevLinks[curGroup].index = insertKey;
         }
       }
       else
       {
-        D_8011B928[(u8) groupId].index = firstGroup;
-        D_8011B92A[(u8) groupId].index = 0xFFFF;
-        D_8011B92A[firstGroup].index = newGroup;
+        gVoiceGroupLinks[(u8) groupId].index = firstGroup;
+        gVoiceGroupPrevLinks[(u8) groupId].index = 0xFFFF;
+        gVoiceGroupPrevLinks[firstGroup].index = newGroup;
         gVoiceScanHead = newGroup;
       }
     }
     else
     {
-      D_8011B928[(u8) groupId].index = 0xFFFF;
-      D_8011B92A[(u8) groupId].index = 0xFFFF;
+      gVoiceGroupLinks[(u8) groupId].index = 0xFFFF;
+      gVoiceGroupPrevLinks[(u8) groupId].index = 0xFFFF;
       gVoiceScanHead = (u8) groupId;
     }
   }

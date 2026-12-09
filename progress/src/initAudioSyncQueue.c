@@ -19,10 +19,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMesgQueue;
 extern M2C_UNK gAudioSyncMsgBuf;
 
 /* Creates the audio sync message queue with one message slot, then sends one empty message to it. */ /* Creates the audio sync message queue with one message slot, then posts one empty message to it so the first waiter wakes up. */ void initAudioSyncQueue(void) {
-    osCreateMesgQueue(&gAudioSyncQueue, &gAudioSyncMsgBuf, 1);
-    osSendMesg(&gAudioSyncQueue, 0, 0);
+    osCreateMesgQueue(&gAudioSyncMesgQueue, &gAudioSyncMsgBuf, 1);
+    osSendMesg(&gAudioSyncMesgQueue, 0, 0);
 }

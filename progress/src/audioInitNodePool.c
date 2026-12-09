@@ -1,9 +1,9 @@
 typedef struct N9 { struct N9 *next; struct N9 *prev; s32 pad[4]; } N9;
 typedef struct S9 { u8 a; u8 b; u8 pad[0xFF6]; } S9;
 extern N9 gAudioNodePool[];
-extern N9 *gFreeNodeList;
-extern S9 gSequencePlaying[];
-extern s32 D_80072EB0;
+extern N9 *gSndFreeNodeList;
+extern S9 gSoundEntitySlots[];
+extern s32 gSoundEntitySerial;
 
 /* Resets the eight playing-sequence slots, then links the 256 audio nodes into the free list. */
 void audioInitNodePool(void) {
@@ -13,11 +13,11 @@ void audioInitNodePool(void) {
     N9 *node;
 
     for (seqIndex = 0; seqIndex < 8; seqIndex++) {
-        gSequencePlaying[seqIndex].a = 0;
-        gSequencePlaying[seqIndex].b = 1;
+        gSoundEntitySlots[seqIndex].a = 0;
+        gSoundEntitySlots[seqIndex].b = 1;
     }
     prev = NULL;
-    gFreeNodeList = gAudioNodePool;
+    gSndFreeNodeList = gAudioNodePool;
     nodeIndex = 0;
     node = gAudioNodePool;
     for (; nodeIndex < 0x100; nodeIndex++) {
@@ -29,5 +29,5 @@ void audioInitNodePool(void) {
         node++;
     }
     prev->next = NULL;
-    D_80072EB0 = 0;
+    gSoundEntitySerial = 0;
 }

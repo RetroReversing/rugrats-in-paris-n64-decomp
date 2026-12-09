@@ -5,7 +5,7 @@
 #define PROCESS(off,tab,call)     key = inline_fn((u16 *)((u32)WORD(group + off) + (u32)group) + 4);     while ((lookup = *key) != 0xffff) {         entry = data + WORD(data + tab);         while (WORD(entry) != -1) { if (HALF(entry + 4) == (u16)lookup) { found = entry; goto done##off; } entry += WORD(entry); } found = 0; done##off:;         if (found) { call; }         key++;     }
 extern u8 gAudioReady;
 extern s16 gSceneGroupCount;
-extern u8 *gSceneGroups[];
+extern u8 *gSceneGroupStack[];
 extern s32 resolveRomAddr(s32);
 extern u8 keyTableRegister(s32, s32);
 extern void acquireResourceEntry(u16, s32);
@@ -39,7 +39,7 @@ inline static u16 *inline_fn(u16 *arg0)
     {
       if (HALF(group + 4) == ((u16) groupId))
       {
-        gSceneGroups[gSceneGroupCount] = group;
+        gSceneGroupStack[gSceneGroupCount] = group;
         PROCESS(8, 0, insertSortedEntry(HALF(key), found + 8));
         key = inline_fn((u16 *)((u32)WORD(group + 12) + (u32)group) + 4);
         if (keyTableRegister(table, resolveRomAddr(resource)))

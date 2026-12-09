@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 s32 playSfxVolume(s32, s16);                        /* extern */
 f32 vec3DistanceBetween(M2C_UNK, M2C_UNK *);              /* extern */
-extern M2C_UNK gEffectOriginX;
+extern M2C_UNK gEffectOrigin;
 
 /* Plays a sound effect at full volume within fullVolumeDist of the effect origin, fades linearly out to maxDist, and is silent beyond that (returns -1). */ s32 playSfxAtDistance(s32 sfxId, s16 baseVolume, M2C_UNK sourcePos, f32 fullVolumeDist, f32 maxDist) {
     f32 dist;
     s16 volume;
 
-    dist = vec3DistanceBetween(sourcePos, &gEffectOriginX);
+    dist = vec3DistanceBetween(sourcePos, &gEffectOrigin);
     if (maxDist < dist) {
         return -1;
     }

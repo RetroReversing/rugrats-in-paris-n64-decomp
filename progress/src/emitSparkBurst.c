@@ -11,7 +11,7 @@ typedef struct {
 } OffsetVec3;
 
 extern OffsetVec3 D_80123080[];
-extern s32 gSparkColors[];
+extern s32 gSparkColorTable[];
 extern const f64 D_801234E0;
 extern const f64 D_801234E8;
 
@@ -44,7 +44,7 @@ extern const f64 D_801234E8;
         *(f32 *)(sparkObj + 0xF8) = (f32)((f64)randomRange(0x23, 0x46) * D_801234E0) / 1000.0f;
         *(f32 *)(sparkObj + 0xFC) = (f32)((f64)randomSymmetric(0x32) * D_801234E0) / 1000.0f;
         *(f32 *)(sparkObj + 0x104) = -2.048f;
-        *(s32 *)(sparkObj + 0x10C) = gSparkColors[randomIndex(8)] | 0x80000000;
+        *(s32 *)(sparkObj + 0x10C) = gSparkColorTable[randomIndex(8)] | 0x80000000;
         *(s16 *)(sparkObj + 0x12A) = 0x1A;
         *(s8 *)(sparkObj + 0x11C) = -4;
     }

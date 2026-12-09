@@ -5,9 +5,9 @@
 
 s32 playSoundById(u16, s32, s32);           /* extern */
 s32 soundVoiceStart(void *, f32, s32, s32, f32, f32); /* extern */
-extern s32 D_80073118;
-extern s32 D_8007311C;
-extern u8 D_80073294;
+extern s32 gSoundGroupTable;
+extern s32 gSoundGroupAuxVoice;
+extern u8 gSoundGroupCount;
 
 /* Walks each sound group's voice list, starting or refreshing voices depending on how far each sits from the group's aux voices. */ /* Walks each sound group's voice queue and refreshes or starts voices based on distance to the group's aux voices. */ void soundGroupsUpdateVoices(void) {
 
@@ -25,14 +25,14 @@ extern u8 D_80073294;
     void *voice;
 
     group = 0;
-    if (group < (s32) D_80073294) {
+    if (group < (s32) gSoundGroupCount) {
         groupOffset = 0;
         do {
-            voice = *((s32 *)((s8 *)&D_80073118 + groupOffset));
+            voice = *((s32 *)((s8 *)&gSoundGroupTable + groupOffset));
             if (voice != NULL) {
                 auxOffset = groupOffset;
                 do {
-                    auxVoice = *((s32 *)((s8 *)&D_8007311C + auxOffset));
+                    auxVoice = *((s32 *)((s8 *)&gSoundGroupAuxVoice + auxOffset));
                     if (auxVoice != NULL) {
                         distDelta = (*(f32 *)((char *)(voice) + 4)) - (*(f32 *)((char *)(auxVoice) + 4));
                         if (!(distDelta <= 0.08f)) {
@@ -67,9 +67,9 @@ block_10:
                             (*(s32 *)((char *)(slotPtr) + 8)) = flags;
                             do { soundVoiceStart(slotPtr, (*(f32 *)((char *)(voice) + 4)), (*(s32 *)((char *)(voice) + 8)), (*(s32 *)((char *)(voice) + 0xC)), (*(f32 *)((char *)(voice) + 0x10)), (*(f32 *)((char *)(voice) + 0x14))); } while (0);
                             (*(s32 *)((char *)(slotPtr) + 8)) = (s32) ((*(s32 *)((char *)(slotPtr) + 8)) & 0xFFFDFFFF);
-                            nextAux = *((s32 *)((s8 *)&D_8007311C + auxOffset));
+                            nextAux = *((s32 *)((s8 *)&gSoundGroupAuxVoice + auxOffset));
                             if (nextAux != NULL) {
-                                *((s32 *)((s8 *)&D_8007311C + auxOffset)) = *nextAux;
+                                *((s32 *)((s8 *)&gSoundGroupAuxVoice + auxOffset)) = *nextAux;
                             }
                         }
                     }
@@ -78,6 +78,6 @@ block_10:
             }
             group += 1;
             groupOffset += 0xC;
-        } while (group < (s32) D_80073294);
+        } while (group < (s32) gSoundGroupCount);
     }
 }

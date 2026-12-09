@@ -18,7 +18,7 @@ s32 listInsertNode(void *, void *, s32, s32 *);
 u8 extractMatchingNodes(void *, Res304E4 **, s32, void *, Res304E4 *, s32 *);
 Res304E4 *loadSecondaryResourceEntry(Res304E4 *);
 extern u8 gInUseSecondaryList[];
-extern u8 gCachedSecondaryList[];
+extern u8 gCachedSecondaryHead[];
 extern void matchSecondaryResourceId(void);
 
 /* Secondary-pool variant of acquireHeaderResources: reuses or loads each referenced resource, bumps its refcount, clears the entry's pending flag and returns the header. */ s32 acquireSecondaryResources(void *header, Arg1_304E4 *entry, void **outHeader) {
@@ -30,7 +30,7 @@ extern void matchSecondaryResourceId(void);
     headerView = (Header304E4 *)header;
     listInsertNode(gInUseSecondaryList, header, 1, &scratchCount);
     for (idx = 0; idx < headerView->count; idx++) {
-        if (!extractMatchingNodes(gCachedSecondaryList, &resource, 5, matchSecondaryResourceId, headerView->items[idx], &scratchCount)) {
+        if (!extractMatchingNodes(gCachedSecondaryHead, &resource, 5, matchSecondaryResourceId, headerView->items[idx], &scratchCount)) {
             resource = loadSecondaryResourceEntry(headerView->items[idx]);
         }
         resource->refcount++;

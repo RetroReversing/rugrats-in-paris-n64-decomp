@@ -9,14 +9,14 @@ s32 updateSeqPitchBend();
 s32 updateSeqChannels();
 s32 advanceSequenceTracks();
 s32 validateSoundHandle();
-extern void *gFreeNodeList;
+extern void *gSndFreeNodeList;
 extern char gSequencePlayers[];
-extern u8 gSequencePlaying;
-extern char gSequenceDone[];
-extern u8 D_8006BEA8[];
+extern u8 gSoundEntitySlots;
+extern char gSequencePlayerBusy[];
+extern u8 gSoundSlot0Byte[];
 extern u32 gCurrentPlayerIndex;
 extern u8 D_80072EA7;
-extern s8 D_80072EA8;
+extern s8 gSeqPlayerFlagBit;
 extern void *gSequenceState;
 extern s32 gSeqTempo;
 extern s32 gAudioOutputRate;
@@ -66,9 +66,9 @@ typedef struct
     playerIndex = 0;
     do
     {
-      if (((u8 *) &gSequencePlaying)[playerIndex * 0xFF8] != 0)
+      if (((u8 *) &gSoundEntitySlots)[playerIndex * 0xFF8] != 0)
       {
-        gSequenceState = playerIndex * 0xFF8 + gSequencePlayers; gCurrentPlayerIndex = playerIndex; tickRate = getSequencePlayerFlagBit(D_8006BEA8[playerIndex * 0xFF8]); player = gSequenceState; t0 = *((s32 *) (((char *) player) + 0xF68)); D_80072EA8 = tickRate;
+        gSequenceState = playerIndex * 0xFF8 + gSequencePlayers; gCurrentPlayerIndex = playerIndex; tickRate = getSequencePlayerFlagBit(gSoundSlot0Byte[playerIndex * 0xFF8]); player = gSequenceState; t0 = *((s32 *) (((char *) player) + 0xF68)); gSeqPlayerFlagBit = tickRate;
         if (t0 != 0)
         {
           while ((*((u32 *) (((char *) (*((void **) (((char *) player) + 0xF6C)))) + 0))) != (-1U))
@@ -120,12 +120,12 @@ typedef struct
               {
                 *((void **) (((char *) gSequenceState) + 0xF7C)) = ((R *) node)->field_0;
               }
-              ((R *) node)->field_0 = (void *) gFreeNodeList;
-              if (gFreeNodeList != NULL)
+              ((R *) node)->field_0 = (void *) gSndFreeNodeList;
+              if (gSndFreeNodeList != NULL)
               {
-                *((void ***) (((char *) gFreeNodeList) + 4)) = node;
+                *((void ***) (((char *) gSndFreeNodeList) + 4)) = node;
               }
-              *((void ***) (((char *) node) + 4)) = NULL; gFreeNodeList = node;
+              *((void ***) (((char *) node) + 4)) = NULL; gSndFreeNodeList = node;
             }
             node = nextNode;
           }
@@ -133,8 +133,8 @@ typedef struct
         }
         if (((!(advanceDone & 0xFF)) & (!(stepDone & 0xFF))) && (!(fxDone & 0xFF)))
         {
-          ((u8 *) &gSequencePlaying)[playerIndex * 0xFF8] = 0;
-          gSequenceDone[playerIndex * 0xFF8] = 1;
+          ((u8 *) &gSoundEntitySlots)[playerIndex * 0xFF8] = 0;
+          gSequencePlayerBusy[playerIndex * 0xFF8] = 1;
         }
       }
       playerIndex++;

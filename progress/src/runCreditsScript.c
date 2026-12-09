@@ -5,7 +5,7 @@ void setSpriteSlot(s32 gridBase, s32 col, s32 row, s32 slotValue, u16 gridWidth,
 void *spawnSpriteFull(s32 layer, f32 x, f32 y, s32 extraFlags, u16 width, u16 height, u8 r, u8 g, u8 b);
 s32 updateSpriteFadeLife(void *);
 s32 resetSpriteStateAndFlags(void *);
-extern u8 D_8005B8F0[];
+extern u8 gTimingRecordTable[];
 extern u16 gMenuFlags;
 extern s32 gSpriteDefaultState;
 extern s32 *gCreditsScript;
@@ -63,7 +63,7 @@ void runCreditsScript(void) {
                     gSpriteDefaultState = *q;
                     applyToObjectsById((u16)(gCreditsSpriteIndex + 0x101), resetSpriteStateAndFlags);
                     spriteId = gCreditsSpriteIndex;
-                    holdFrames = *(s32 *)(D_8005B8F0 + timingKind * 0x18);
+                    holdFrames = *(s32 *)(gTimingRecordTable + timingKind * 0x18);
                     gCreditsSpriteIndex = spriteId + 1;
                     gCreditsHoldFrames = holdFrames;
                     break;
@@ -82,7 +82,7 @@ void runCreditsScript(void) {
                     gCreditsSpriteIndex++;
                     q = gCreditsScript++;
                     n = *q;
-                    gCreditsHoldFrames = *(s32 *)(D_8005B8F0 + timingKind * 0x18) + n;
+                    gCreditsHoldFrames = *(s32 *)(gTimingRecordTable + timingKind * 0x18) + n;
                     break;
                 }
                 case 3: {

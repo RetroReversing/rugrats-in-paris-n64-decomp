@@ -7,9 +7,9 @@ extern s32 gTextureBufferSize;
 extern s32 gTextureCursor;
 extern s32 gTimeStepMode;
 extern s32 D_800BCB60;
-extern f32 gEffectOriginX, gEffectOriginY, gEffectTargetY;
-extern s32 gEffectOriginZ, gEffectTargetX, gEffectTargetZ;
-extern u8 gSpriteValueSource;
+extern f32 gEffectOrigin, gEffectOriginY, gEffectTargetPosY;
+extern s32 gEffectOriginZ, gEffectTargetPosX, gEffectTargetPosZ;
+extern u8 gMainVolumeLevel;
 extern u8 D_8011F810;
 extern u8 runPickupScript[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];
 extern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], runDebrisSpawnTask[];
@@ -72,12 +72,12 @@ void endCurrentTask(void);
         createEffectTask(runPressStartBlink, 0, 0xFAD40922, 0xFF, 0x800, 0, 2);
     }
     gEffectOriginZ = 0;
-    gEffectTargetX = 0;
-    gEffectTargetZ = 0;
-    gEffectOriginX = -1280.0f;
+    gEffectTargetPosX = 0;
+    gEffectTargetPosZ = 0;
+    gEffectOrigin = -1280.0f;
     gEffectOriginY = 512.0f;
-    gEffectTargetY = 512.0f;
-    setVolumeClamped(gSpriteValueSource);
+    gEffectTargetPosY = 512.0f;
+    setVolumeClamped(gMainVolumeLevel);
     setSfxMasterVolume(D_8011F810);
     switch (gSfxVariant) {
     case 7:

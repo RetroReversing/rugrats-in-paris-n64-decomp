@@ -31,8 +31,8 @@ extern s32 *gGfxPendingTask;
 extern volatile s32 gDlLastSlot;
 extern volatile s32 gDlSlotIndex;
 extern volatile s32 pendingFrameBuffer;
-extern s32 D_800606E8;
-extern u8 D_800606EC;
+extern s32 gGfxTaskInFlight;
+extern u8 gGfxTaskDoneFlag;
 extern Task gGfxTask;
 extern u64 lastFrameTime;
 extern u64 gPrevFrameTimeStamp;
@@ -57,17 +57,17 @@ extern SlotB frameBuffers[2];
         gGfxPendingTask = pendingTask;
         gGfxPumpParam = NULL;
         if (gDlSlotIndex >= 0) {
-            D_800606E8 = 1;
-            D_800606EC = 0;
+            gGfxTaskInFlight = 1;
+            gGfxTaskDoneFlag = 0;
             writeSpStatusBit400();
             return;
         }
-        D_800606EC = 1;
+        gGfxTaskDoneFlag = 1;
         startGfxTask(pendingTask);
         return;
     }
-    if (D_800606E8 != 0) {
-        D_800606E8 = 0;
+    if (gGfxTaskInFlight != 0) {
+        gGfxTaskInFlight = 0;
         startGfxTask(&gGfxTask);
         return;
     }

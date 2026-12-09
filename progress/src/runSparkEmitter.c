@@ -5,7 +5,7 @@ s32 randomRange(s32, s32);
 u8 rollPercent(s32);
 void *allocChunkData(s32);
 void waitFrames(s32);
-extern s32 gSparkColors[];
+extern s32 gSparkColorTable[];
 extern void *gCurrentTask;
 extern s32 updateSparkExpire;
 
@@ -18,7 +18,7 @@ void runSparkEmitter(void) {
     while (1) {
         spark = spawnEffectObject(0x7FEF, 0x1F000017, 0.0f, 0.0f, 0.0f, 0x45);
         if (spark != NULL) {
-            *(s32 *)((s8 *)spark + 0x10C) = gSparkColors[randomIndex(8)] | 0x80000000;
+            *(s32 *)((s8 *)spark + 0x10C) = gSparkColorTable[randomIndex(8)] | 0x80000000;
             *(f32 *)((s8 *)spark + 0xA4) = *(f32 *)((s8 *)owner + 0);
             *(f32 *)((s8 *)spark + 0xA8) = *(f32 *)((s8 *)owner + 4);
             if (rollPercent(0x32)) {

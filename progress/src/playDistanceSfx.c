@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 s32 playBankSfx(s32, M2C_UNK, s16);               /* extern */
 f32 vec3DistanceBetween(M2C_UNK, M2C_UNK *);              /* extern */
-extern M2C_UNK gEffectOriginX;
+extern M2C_UNK gEffectOrigin;
 
 /* Plays a sound at full volume within nearDist, fades it linearly out to farDist, and stays silent beyond that; returns -1 when silent. */ s32 playDistanceSfx(s32 bank, M2C_UNK sfxId, M2C_UNK pos, f32 nearDist, f32 farDist) {
     f32 dist;
     s32 volume;
     s32 result;
 
-    dist = vec3DistanceBetween(pos, &gEffectOriginX);
+    dist = vec3DistanceBetween(pos, &gEffectOrigin);
     result = -1;
     if (!(farDist < dist)) {
         if (dist <= nearDist) { volume = 0x7F; } else { volume = (s32) (((farDist - dist) * 127.0f) / (farDist - nearDist)); }
