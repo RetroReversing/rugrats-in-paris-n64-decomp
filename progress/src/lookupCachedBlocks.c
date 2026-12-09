@@ -23,10 +23,10 @@ typedef struct CacheLoadEntry
 s32 func_800607F0();
 extern CacheBlock *gCacheLruTail;
 extern CacheBlock *gCacheLruHead;
-extern CacheBlock *gBufferListHead;
+extern CacheBlock *gFreeCacheBlockHead;
 extern CacheLoadEntry *gAudioBuffer;
 extern u16 gAudioLogCount;
-extern s32 gAudioLogCursor;
+extern s32 gAudioLogWritePos;
 extern s32 gAudioLogBytes;
 /* Looks up an address range in the 0x600-byte block LRU cache, loading missing blocks; outputs up to two (data, length) pieces ordered by address. */
 void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
@@ -65,7 +65,7 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
           else
             fillOffset = ((fillOffset - (blockAddr + blockLen)) + 0xFF) & ~0xFF;
           gAudioLogBytes += 0xC;
-          gAudioLogCursor = func_800607F0(gAudioLogCursor, gAudioLogBytes);
+          gAudioLogWritePos = func_800607F0(gAudioLogWritePos, gAudioLogBytes);
           gAudioBuffer[gAudioLogCount].addr = block->addr + block->len;
           gAudioBuffer[gAudioLogCount].length = fillOffset;
           gAudioBuffer[gAudioLogCount].data = block->data + block->len;
@@ -126,12 +126,12 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
     fillOffset = (addr - tag) % 0x600;
     do
     {
-      if (gBufferListHead != NULL)
+      if (gFreeCacheBlockHead != NULL)
       {
-        freeBlock = gBufferListHead;
-        gBufferListHead = freeBlock->prev;
-        if (gBufferListHead != NULL)
-          gBufferListHead->next = NULL;
+        freeBlock = gFreeCacheBlockHead;
+        gFreeCacheBlockHead = freeBlock->prev;
+        if (gFreeCacheBlockHead != NULL)
+          gFreeCacheBlockHead->next = NULL;
         if (gCacheLruHead == NULL)
         {
           freeBlock->prev = gCacheLruTail;
@@ -171,7 +171,7 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
         u32 overshoot;
         block->len = 0x600;
         gAudioLogBytes += 0xC;
-        gAudioLogCursor = func_800607F0(gAudioLogCursor, gAudioLogBytes);
+        gAudioLogWritePos = func_800607F0(gAudioLogWritePos, gAudioLogBytes);
         gAudioBuffer[gAudioLogCount].addr = block->addr;
         gAudioBuffer[gAudioLogCount].length = 0x600;
         gAudioBuffer[gAudioLogCount].data = block->data;
@@ -189,11 +189,11 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
       {
         block->len = (length + fillOffset + 0xFF) & ~0xFF;
         gAudioLogBytes += 0xC;
-        newChannel = func_800607F0(gAudioLogCursor, gAudioLogBytes);
+        newChannel = func_800607F0(gAudioLogWritePos, gAudioLogBytes);
         gAudioBuffer[gAudioLogCount].addr = block->addr;
         gAudioBuffer[gAudioLogCount].length = block->len;
         gAudioBuffer[gAudioLogCount].data = block->data;
-        gAudioLogCursor = newChannel;
+        gAudioLogWritePos = newChannel;
         pieces[0][(u16) partCount] = block->data + fillOffset;
         pieces[2][(u16) partCount] = block->addr + fillOffset;
         gAudioLogCount++;

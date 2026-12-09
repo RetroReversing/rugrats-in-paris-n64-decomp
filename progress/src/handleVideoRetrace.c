@@ -10,7 +10,7 @@ extern volatile s32 gDisplayedBufferIdx;
 extern s32 frameSkipFlag;
 extern volatile s32 gVsyncFrames;
 extern s32 gFrameMsgQueue;
-extern FbInfo frameBuffers[2];
+extern FbInfo gFrameBufferSlots[2];
 
 /* Runs on each video retrace: when frame skipping, resets the RSP PC; otherwise signals the frame queue, finds the frame buffer the VI is showing, marks the previous one ready and updates the retrace counters. */ void handleVideoRetrace(void) {
     s32 fb;
@@ -26,13 +26,13 @@ extern FbInfo frameBuffers[2];
     fb = getActiveViFramebuffer();
     bufIdx = -1;
     for (i = 0; i < 2; i++) {
-        if (fb == frameBuffers[i].fb) {
+        if (fb == gFrameBufferSlots[i].fb) {
             bufIdx = i;
         }
     }
     if (bufIdx != gDisplayedBufferIdx) {
         if (gDisplayedBufferIdx >= 0) {
-            frameBuffers[gDisplayedBufferIdx].ready = 1;
+            gFrameBufferSlots[gDisplayedBufferIdx].ready = 1;
         }
         gDisplayedBufferIdx = bufIdx;
         requestGfxPump();

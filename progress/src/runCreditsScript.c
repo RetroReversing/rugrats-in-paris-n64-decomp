@@ -12,7 +12,7 @@ extern s32 *gCreditsScript;
 extern u32 gButtonsPressed;
 extern s16 gCreditsHoldFrames;
 extern u16 gCreditsSpriteIndex;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 gMenuActiveSlots;
 extern u8 gCreditsFinished;
 extern s16 gCreditsFadeFrames;
@@ -34,7 +34,7 @@ void runCreditsScript(void) {
     gCreditsHoldFrames = 10;
     gCreditsSpriteIndex = 0;
     gMenuFlags |= 2;
-    gCreditsFadeFrames = D_8011F810;
+    gCreditsFadeFrames = gSfxMasterVolume;
     do {
         if (gCreditsFadeFrames > 0) {
             gCreditsFadeFrames--;

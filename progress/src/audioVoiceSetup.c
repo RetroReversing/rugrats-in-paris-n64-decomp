@@ -6,7 +6,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-extern f64 D_80066630;
+extern f64 sF64TwoPow32CursorWrap;
 extern s32 gAudioVoices;
 
 /* Resets audio voice record voiceId and copies the sample descriptor (start, cursor, end, loop) into it; resetGain requests a gain reset. */
@@ -53,7 +53,7 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
     descCursor = *(s32 *)((s8 *)desc + 8);
     posFrac = (f64) descCursor;
     if (descCursor < 0) {
-        posFrac += D_80066630;
+        posFrac += sF64TwoPow32CursorWrap;
     }
     descVoice->pos = posFrac;
     descEnd = *(s32 *)((s8 *)desc + 8);

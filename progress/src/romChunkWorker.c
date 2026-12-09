@@ -23,12 +23,12 @@ extern s32 gRomChunkCount;
 extern char gRomChunkTable[];
 extern s32 gRomChunkDoneQueue;
 extern char gRomChunkBuffer[];
-extern char D_80112378[];
+extern char gRomDmaScratch[];
 extern char gRomRequestQueue[];
 
 /* Worker loop: waits for a request on gRomRequestQueue, reads each ROM chunk into RAM, then posts a done message. */ void romChunkWorker(void) {
     char *chunkTable = gRomChunkTable;
-    char *dmaScratch = D_80112378;
+    char *dmaScratch = gRomDmaScratch;
     char recvMsg[0x10];
     char *chunk;
     s32 chunkIndex;

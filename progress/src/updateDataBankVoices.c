@@ -6,15 +6,15 @@ s32 markDataBankSlotLoaded(void *);
 s32 osRecvMesg(s32 *, s32, s32);
 s32 osSendMesg(s32 *, s32, s32);
 s32 startAudioVoice(u8, s32, s32, s32, s32, s32, s32, s32, s32 *, s32);
-extern f64 D_80066560;
-extern u16 D_80068080;
+extern f64 sU32ToF64MagicBias;
+extern u16 gDataBankBaseRate;
 extern u8 gDataBankValue1;
 extern u8 gDataBankValue2;
 extern u8 gDataBankValue3;
-extern u8 D_800680E4;
-extern s32 D_800680F4;
+extern u8 gDataBankVoiceGroup;
+extern s32 gDataBankSampleEnd;
 extern u8 gDataBankLoadState;
-extern u8 D_800680F9;
+extern u8 gDataBankGain3;
 extern s32 gDataBankElapsedTicks;
 extern f32 gDataBankPlaybackRate;
 extern s32 advanceDataBankByTicks;
@@ -26,7 +26,7 @@ extern s32 gAudioStreamMode;
 extern u8 gAudioStreamSlots;
 inline static u8 inline_fn(s32 arg0)
 {
-  return *((u8 *) (((u8 *) (&D_800680E4)) + arg0));
+  return *((u8 *) (((u8 *) (&gDataBankVoiceGroup)) + arg0));
 }
 
 inline static u8 *inline_fn2(s32 arg0)
@@ -93,7 +93,7 @@ inline static u8 *inline_fn2(s32 arg0)
             state1:
             if (((s8) (*bankStatusCursor)) == stateLoading)
             {
-              temp_v1_2 = *var_s4; playbackRate = (((f32) (*((u16 *) (((u8 *) (&D_80068080)) + bankByteOffset)))) * 160.0f) / ((f32) ((f64) ((u32) temp_v1_2)));
+              temp_v1_2 = *var_s4; playbackRate = (((f32) (*((u16 *) (((u8 *) (&gDataBankBaseRate)) + bankByteOffset)))) * 160.0f) / ((f32) ((f64) ((u32) temp_v1_2)));
               *((s32 *) (((u8 *) (&gDataBankElapsedTicks)) + bankByteOffset)) = 0;
               do
               {
@@ -103,9 +103,9 @@ inline static u8 *inline_fn2(s32 arg0)
                 {
                   s32 arg0 = inline_fn(bankByteOffset);
                   s32 arg1 = *var_s3;
-                  s32 arg2 = *((s32 *) (((u8 *) (&D_800680F4)) + bankByteOffset));
+                  s32 arg2 = *((s32 *) (((u8 *) (&gDataBankSampleEnd)) + bankByteOffset));
                   s32 arg3 = *var_s4;
-                  voiceId = startAudioVoice(arg0, arg1, arg2, arg3, (s32) (*inline_fn2(bankByteOffset)), (s32) (*((u8 *) (((u8 *) (&gDataBankValue2)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&gDataBankValue3)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&D_800680F9)) + bankByteOffset))), &advanceDataBankByTicks, bankNum);
+                  voiceId = startAudioVoice(arg0, arg1, arg2, arg3, (s32) (*inline_fn2(bankByteOffset)), (s32) (*((u8 *) (((u8 *) (&gDataBankValue2)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&gDataBankValue3)) + bankByteOffset))), (s32) (*((u8 *) (((u8 *) (&gDataBankGain3)) + bankByteOffset))), &advanceDataBankByTicks, bankNum);
                 }
               }
               while (0);

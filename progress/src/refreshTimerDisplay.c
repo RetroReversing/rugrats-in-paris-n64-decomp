@@ -10,9 +10,9 @@ typedef struct {
     s32 unkC;
 } S5ACA0;
 extern S5ACA0 gTimerDisplay;
-extern s32 gTimerSeconds;
+extern s32 gCountdownSecondsLeft;
 
-/* Rewrites the timer display text as M:SS from gTimerSeconds, respawns its sprite list, and applies a callback to the timer's objects. */ void refreshTimerDisplay(s32 timerBaseId, s32 arg1, s32 arg2, s32 arg3, s32 onEachObject) {
+/* Rewrites the timer display text as M:SS from gCountdownSecondsLeft, respawns its sprite list, and applies a callback to the timer's objects. */ void refreshTimerDisplay(s32 timerBaseId, s32 arg1, s32 arg2, s32 arg3, s32 onEachObject) {
     u16 spriteId;
     s8 *text;
 
@@ -20,9 +20,9 @@ extern s32 gTimerSeconds;
     gTimerDisplay.unk8 = arg1;
     gTimerDisplay.unkC = arg2;
     text = gTimerDisplay.unk0;
-    writeDecimalInt(text, gTimerSeconds / 60, 1);
+    writeDecimalInt(text, gCountdownSecondsLeft / 60, 1);
     text[1] = 0x3A;
-    writeDecimalInt(text + 2, gTimerSeconds % 60, 2);
+    writeDecimalInt(text + 2, gCountdownSecondsLeft % 60, 2);
     spriteId = timerBaseId - 0x4153;
     freeObjectsById(spriteId);
     spawnSpriteList(&gTimerDisplay, spriteId);

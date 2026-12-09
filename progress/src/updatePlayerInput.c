@@ -15,7 +15,7 @@ float sinRad(float);
 float cosRad(float);
 extern s32 gSpriteSequenceFlags;
 extern s16 gPlayerInputActive;
-extern s16 gPlayerControlLocked;
+extern s16 gPlayerInputLocked;
 extern s16 gLinkedOnGround;
 extern s16 gAirborneFrames;
 
@@ -38,7 +38,7 @@ extern s16 gAirborneFrames;
     }
     state = STATE(actor);
     if (state != 0x900 && state != 0xB00 && state != 0xC00 && state != 0x600 && state != 0xE00
-        && state != 0xF00 && state != 0x1000 && state != 0x1100 && gPlayerControlLocked == 0) {
+        && state != 0xF00 && state != 0x1000 && state != 0x1100 && gPlayerInputLocked == 0) {
       if (state != 0xA00) {
         if ((input->held & 0x10000) && (input->stickX != 0.0f || input->stickY != 0.0f)) {
             computeSteerHeading(actor, input->stickX, input->stickY, &stickMag, &heading, 0);
@@ -114,7 +114,7 @@ extern s16 gAirborneFrames;
             setActorAnimation(actor, 0xA00, 0);
         }
     }
-    if (gPlayerControlLocked != 0) {
+    if (gPlayerInputLocked != 0) {
         playSfxFromBank(1, 0x2F);
         setActorAnimation(actor, 0xE00, 0);
     }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getEntry(s32); /* matched callee */
-/* ORs the low 16 bits of flags into the flag word at +0xC of entry index in gEntryTable. */ void setEntryFlags(s32 index, s32 flags) {
+/* ORs the low 16 bits of flags into the flag word at +0xC of entry index in gEntryPoolBase. */ void setEntryFlags(s32 index, s32 flags) {
     void *entry;
 
     flags &= 0xFFFF;

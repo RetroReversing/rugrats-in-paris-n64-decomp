@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 runSceneGroupEntry();
 s32 setSoundChannelMode();
 extern char gLoopSoundTable[];
-extern u16 D_800BFEB2;
+extern u16 gLoopSoundGroupId;
 extern s32 gLoopSoundPlayerId;
 extern u8 gLoopSoundChannel;
 
@@ -29,7 +29,7 @@ extern u8 gLoopSoundChannel;
 
     if (gLoopSoundPlayerId == -1) {
         entry = (entryIndex * 0xC) + gLoopSoundTable;
-        soundId = runSceneGroupEntry((s32) D_800BFEB2, (s32) M2C_FIELD(entry, u16 *, 6), M2C_FIELD(entry, s32 *, 8), 0);
+        soundId = runSceneGroupEntry((s32) gLoopSoundGroupId, (s32) M2C_FIELD(entry, u16 *, 6), M2C_FIELD(entry, s32 *, 8), 0);
         gLoopSoundPlayerId = soundId;
         setSoundChannelMode(gLoopSoundChannel, 0, soundId, 0);
     }

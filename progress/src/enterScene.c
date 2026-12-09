@@ -20,19 +20,19 @@ typedef struct {
 s32 loadStreamToNewChunk(s32);
 void pushSceneGroup(u8 *, u16, s32, s32, u8 *);
 
-extern s32 gScenePushCount;
+extern s32 gSceneStackDepth;
 extern Slot gSceneSlots[];
-extern Entry sceneTable[];
+extern Entry sSceneTable[];
 extern u8 *gStreamBufferCF;
 extern s32 gCurrentSceneId;
-extern s32 gStreamBufferD1;
-extern u8 *gStreamBufferD0;
+extern s32 gStreamChunkD1;
+extern u8 *gStreamChunkD0;
 extern Entry *gCurrentSceneEntry;
 extern char D_D40530[];
 
 /* Enters the scene with the given ID: pushes its primary and secondary scene groups, fills its slots, then pushes the base group 0x12. */
 void enterScene(s32 sceneId) {
-    Entry *entry = sceneTable;
+    Entry *entry = sSceneTable;
     s32 i;
 
     gCurrentSceneEntry = NULL;
@@ -40,9 +40,9 @@ void enterScene(s32 sceneId) {
         entry++;
     }
     if (entry->primaryScene != -1) {
-        pushSceneGroup(gStreamBufferCF, entry->primaryScene, (s32)D_D40530, gStreamBufferD1, gStreamBufferD0);
+        pushSceneGroup(gStreamBufferCF, entry->primaryScene, (s32)D_D40530, gStreamChunkD1, gStreamChunkD0);
         gCurrentSceneEntry = entry;
-        gScenePushCount++;
+        gSceneStackDepth++;
         gCurrentSceneId = entry->primaryScene;
         if (entry->count > 0) {
             Item *item = entry->items;
@@ -52,9 +52,9 @@ void enterScene(s32 sceneId) {
         }
     }
     if (entry->secondaryScene != -1) {
-        gScenePushCount++;
-        pushSceneGroup(gStreamBufferCF, entry->secondaryScene, (s32)D_D40530, gStreamBufferD1, gStreamBufferD0);
+        gSceneStackDepth++;
+        pushSceneGroup(gStreamBufferCF, entry->secondaryScene, (s32)D_D40530, gStreamChunkD1, gStreamChunkD0);
     }
-    gScenePushCount++;
-    pushSceneGroup(gStreamBufferCF, 0x12, (s32)D_D40530, gStreamBufferD1, gStreamBufferD0);
+    gSceneStackDepth++;
+    pushSceneGroup(gStreamBufferCF, 0x12, (s32)D_D40530, gStreamChunkD1, gStreamChunkD0);
 }

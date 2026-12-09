@@ -7,12 +7,12 @@ typedef struct { u32 w0; s32 w4; } EvA20C;
 extern s32 gVoiceSourceA;
 extern s32 gVoiceSourceB;
 extern u32 gVoiceVolume;
-extern u32 gVoiceVolumeMax;
+extern u32 gVoiceVolumeLimit;
 s32 lookupKeyRecord(u16, s32 *);
 void audioVoiceSetup(u8, u32 *, s32);
 
 /* Computes the voice volume from an envelope entry (mode in byte 0, value in w4), clamps it, and sets up the voice. */
-/* Sets the voice volume from an envelope entry (mode in byte 0, value in w4), clamps it to gVoiceVolumeMax, and applies it to the voice. Does nothing if the lookup fails. */ /* Sets the voice volume from an envelope entry (mode in byte 0, value in w4), clamps it to gVoiceVolumeMax, and applies it to the voice; returns 0 unless the lookup failed. */ s32 audioVoiceApplyEnvelope(VoiceA20C *voice, EvA20C *envelope) {
+/* Sets the voice volume from an envelope entry (mode in byte 0, value in w4), clamps it to gVoiceVolumeLimit, and applies it to the voice. Does nothing if the lookup fails. */ /* Sets the voice volume from an envelope entry (mode in byte 0, value in w4), clamps it to gVoiceVolumeLimit, and applies it to the voice; returns 0 unless the lookup failed. */ s32 audioVoiceApplyEnvelope(VoiceA20C *voice, EvA20C *envelope) {
     s32 flag;
     u32 *volumePtr;
     u8 channel;
@@ -35,8 +35,8 @@ void audioVoiceSetup(u8, u32 *, s32);
         break;
     }
     volumePtr = &gVoiceVolume;
-    if (*volumePtr >= gVoiceVolumeMax) {
-        *volumePtr = gVoiceVolumeMax - 1;
+    if (*volumePtr >= gVoiceVolumeLimit) {
+        *volumePtr = gVoiceVolumeLimit - 1;
     }
     channel = voice->b63;
     if (!(voice->f24 & 0x200)) {

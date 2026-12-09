@@ -22,7 +22,7 @@ s32 osPfsFileState(M2C_UNK *, s32, M2C_UNK *);      /* extern */
 s32 osPfsFreeBlocks(M2C_UNK *, u32 *);              /* extern */
 extern s32 osTvType;
 extern M2C_UNK gMemCardGameTitle;
-extern M2C_UNK D_8005E2E0;
+extern M2C_UNK gMemCardFileExtName;
 extern M2C_UNK gMemCardPfs;
 
 /* Reports the state of the memory card: 1 = no card, 2 = bad/unformatted card, 3 = not ready,
@@ -44,7 +44,7 @@ s32 queryMemCardStatus(void) {
     {
         gameId = 0x4E524B50;
     }
-    lookupStatus = findMemCardFile(&gMemCardPfs, 0x3738, gameId, &gMemCardGameTitle, &D_8005E2E0, &fileIndex);
+    lookupStatus = findMemCardFile(&gMemCardPfs, 0x3738, gameId, &gMemCardGameTitle, &gMemCardFileExtName, &fileIndex);
     switch (lookupStatus)
     {
     case 1:

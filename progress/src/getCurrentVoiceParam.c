@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 s32 soundResolveHandle();                                /* extern */
 extern M2C_UNK gVoiceFlags;
 extern M2C_UNK gVoiceHandle;
-extern M2C_UNK D_8011BFDA;
+extern M2C_UNK gVoiceParam;
 
 /* Returns the u16 field of the current voice slot if its handle still matches and it is not flagged 2; otherwise returns 0. */ u16 getCurrentVoiceParam(void) {
     s32 handle;
@@ -28,7 +28,7 @@ extern M2C_UNK D_8011BFDA;
     if (handle != -1) {
         slotOffset = (handle & 0xFF) * 0x1A0;
         if ((*((M2C_UNK *)((s8 *)&gVoiceHandle + slotOffset)) == handle) && !(*((M2C_UNK *)((s8 *)&gVoiceFlags + slotOffset)) & 2)) {
-            return *((u16 *)((s8 *)&D_8011BFDA + slotOffset));
+            return *((u16 *)((s8 *)&gVoiceParam + slotOffset));
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0U;

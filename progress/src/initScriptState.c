@@ -1,9 +1,9 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 createEffectTask();
 s32 guMtxIdent();
-extern s32 D_800BECB4;
+extern s32 gBackdropTaskId1;
 extern s32 gEffectList;
-extern char D_8011F318[];
+extern char gScriptMtxIdent[];
 extern s32 runScriptFrameLoop;
 
 /* Resets the script node list, creates its effect task, sets an identity matrix, and fills two script slots with -1 to mark them unused. */ void initScriptState(void) {
@@ -13,10 +13,10 @@ extern s32 runScriptFrameLoop;
 
     gEffectList = 0;
     createEffectTask(&runScriptFrameLoop, 0, 0, 1, 0x800, 0, 3);
-    guMtxIdent(D_8011F318);
+    guMtxIdent(gScriptMtxIdent);
     unset = -1;
     remaining = 1;
-    slot = &D_800BECB4;
+    slot = &gBackdropTaskId1;
     do {
         *(s32 *)slot = unset;
         remaining -= 1;

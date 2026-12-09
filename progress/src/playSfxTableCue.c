@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK startSfxCueDiscard(s32, s32, s32);               /* extern */
-extern M2C_UNK gSfxCueTable;
+extern M2C_UNK gSfxTableCueIds;
 
-/* Looks up the sound cue for bank, group and slot in gSfxCueTable (a 3-D table of 32-bit entries) and starts it via startSfxCueDiscard. */ void playSfxTableCue(s32 bank, s32 group, s32 slot) {
+/* Looks up the sound cue for bank, group and slot in gSfxTableCueIds (a 3-D table of 32-bit entries) and starts it via startSfxCueDiscard. */ void playSfxTableCue(s32 bank, s32 group, s32 slot) {
     s32 groupCopy;
     u16 slotIndex;
     s32 groupIndex;
@@ -27,5 +27,5 @@ extern M2C_UNK gSfxCueTable;
     groupIndex = group & 0xFFFF;
     groupCopy = groupIndex;
     slotIndex = slot;
-    startSfxCueDiscard(*((M2C_UNK *)((s8 *)&gSfxCueTable + (((groupCopy * 0x12) + ((bank & 0xFFFF) * 3) + slotIndex) * 4))), groupCopy, slotIndex);
+    startSfxCueDiscard(*((M2C_UNK *)((s8 *)&gSfxTableCueIds + (((groupCopy * 0x12) + ((bank & 0xFFFF) * 3) + slotIndex) * 4))), groupCopy, slotIndex);
 }

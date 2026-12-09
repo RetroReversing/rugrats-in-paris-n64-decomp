@@ -7,7 +7,7 @@ s32 loadSfxBank();
 s32 startSfxCue();
 s32 startSfxCueAlt();
 void *bounceActorOnHit();
-extern s16 gSfxSlotIndex;
+extern s16 gSecondarySfxSlotIndex;
 extern u16 gSelectedSfxSlot[];
 extern u8 gSfxVariant;
 
@@ -18,8 +18,8 @@ extern u8 gSfxVariant;
 
     obj = bounceActorOnHit();
     playSfxTableCue(gSelectedSfxSlot[0], 0, 1);
-    if (gSfxSlotIndex >= 0) {
-        playSfxTableCue(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
+    if (gSecondarySfxSlotIndex >= 0) {
+        playSfxTableCue(gSelectedSfxSlot[gSecondarySfxSlotIndex + 9], 0, 1);
     }
     startSfxCueDiscard(0xBA);
     startSfxCueDiscard(*(s32 *)((s8 *)obj + 4));
@@ -30,9 +30,9 @@ extern u8 gSfxVariant;
     }
     startSfxCueFromTable(gSelectedSfxSlot[0], 0, 1);
     startSfxCueFromSecondTable(gSelectedSfxSlot[0], 0, 1);
-    if (gSfxSlotIndex >= 0) {
-        startSfxCueFromTable(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
-        startSfxCueFromSecondTable(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
+    if (gSecondarySfxSlotIndex >= 0) {
+        startSfxCueFromTable(gSelectedSfxSlot[gSecondarySfxSlotIndex + 9], 0, 1);
+        startSfxCueFromSecondTable(gSelectedSfxSlot[gSecondarySfxSlotIndex + 9], 0, 1);
     }
     startSfxCue(0xB9, &sfxVolume, &sfxPan);
     startSfxCueAlt(*(s32 *)((s8 *)obj + 8), &sfxVolume, &sfxPan);
@@ -43,8 +43,8 @@ extern u8 gSfxVariant;
     }
     startCharBlink(gSelectedSfxSlot[0], 0, 1);
     loadSfxBank(gSelectedSfxSlot[0]);
-    if (gSfxSlotIndex >= 0) {
-        startCharBlink(gSelectedSfxSlot[gSfxSlotIndex + 9], 0, 1);
-        loadSfxBank(gSelectedSfxSlot[gSfxSlotIndex + 9]);
+    if (gSecondarySfxSlotIndex >= 0) {
+        startCharBlink(gSelectedSfxSlot[gSecondarySfxSlotIndex + 9], 0, 1);
+        loadSfxBank(gSelectedSfxSlot[gSecondarySfxSlotIndex + 9]);
     }
 }

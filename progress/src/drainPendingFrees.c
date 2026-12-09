@@ -20,8 +20,8 @@ s32 heapFree(s32); /* matched callee */
 M2C_UNK extractMatchingNodes(M2C_UNK *, s32 *, M2C_UNK, M2C_UNK *, void *, M2C_UNK *); /* extern */
 M2C_UNK pack4bppInPlace(s32, u8, u8);                 /* extern */
 M2C_UNK memcpy(s32, s32, s32);                      /* extern */
-extern M2C_UNK gPendingFreeC;
-extern void *gPendingFreeHead;
+extern M2C_UNK gResourcePendingFreeList;
+extern void *gPendingFreeList;
 extern M2C_UNK matchNodeId;
 
 /* Drains the pending-free list: for each node, copies its rows into the matching entry's buffer, then frees the node. */ void drainPendingFrees(void) {
@@ -33,11 +33,11 @@ extern M2C_UNK matchNodeId;
     void *node;
     void *nodeRows;
 
-    if (gPendingFreeHead != NULL) {
+    if (gPendingFreeList != NULL) {
         __repair_rows: {
-            node = gPendingFreeHead;
+            node = gPendingFreeList;
             nodeRows = node + 4;
-            extractMatchingNodes(&gPendingFreeC, &rowIndex, 5, &matchNodeId, nodeRows, &rowCtx);
+            extractMatchingNodes(&gResourcePendingFreeList, &rowIndex, 5, &matchNodeId, nodeRows, &rowCtx);
             if (rowIndex != 0) {
                 entry = M2C_FIELD(((M2C_FIELD(node, s16 *, 8) * 4) + rowIndex), M2C_UNK **, 8);
                 entryKind = M2C_FIELD(entry, s32 *, 8) & 3;
@@ -55,9 +55,9 @@ extern M2C_UNK matchNodeId;
                 }
                 memcpy(M2C_FIELD(entry, s32 *, 0xC), M2C_FIELD(node, s32 *, 0xC), byteCount * M2C_FIELD(entry, u8 *, 0x15));
             }
-            gPendingFreeHead = M2C_FIELD(node, M2C_UNK **, 0);
+            gPendingFreeList = M2C_FIELD(node, M2C_UNK **, 0);
             heapFree((s32) node);
         }
-if (gPendingFreeHead != NULL) goto __repair_rows;
+if (gPendingFreeList != NULL) goto __repair_rows;
     }
 }

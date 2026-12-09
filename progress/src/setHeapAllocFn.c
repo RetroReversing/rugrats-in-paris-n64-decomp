@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gHeapAllocFnTable;
+extern M2C_UNK sHeapAllocFnTable;
 extern s32 gHeapAllocFn;
 
-/* Sets gHeapAllocFn to the entry at index in gHeapAllocFnTable. */ void setHeapAllocFn(s32 index) {
-    gHeapAllocFn = *(&gHeapAllocFnTable + index);
+/* Sets gHeapAllocFn to the entry at index in sHeapAllocFnTable. */ void setHeapAllocFn(s32 index) {
+    gHeapAllocFn = *(&sHeapAllocFnTable + index);
 }

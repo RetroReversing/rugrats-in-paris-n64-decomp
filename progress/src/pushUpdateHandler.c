@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 void *allocChunkData(M2C_UNK);                       /* extern */
-extern void *gUpdateHandlerList;
+extern void *gUpdateHandlerHead;
 
-/* Pushes a 12-byte handler node {next, handler, kind} onto the front of gUpdateHandlerList. Returns 1. */
+/* Pushes a 12-byte handler node {next, handler, kind} onto the front of gUpdateHandlerHead. Returns 1. */
 s32 pushUpdateHandler(s8 kind, s32 handler) {
     void *node;
     void *oldHead;
 
     node = allocChunkData(0xC);
     M2C_FIELD(node, s8 *, 8) = kind;
-    oldHead = gUpdateHandlerList;
+    oldHead = gUpdateHandlerHead;
     M2C_FIELD(node, s32 *, 4) = handler;
-    gUpdateHandlerList = node;
+    gUpdateHandlerHead = node;
     M2C_FIELD(node, M2C_UNK **, 0) = oldHead;
     return 1;
 }

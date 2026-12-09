@@ -36,20 +36,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_800BEB74;
+extern s8 gPiBusTimingDefault;
 extern s8 gPiDom2Latency;
 extern s8 gPiDom2PageSize;
 extern s8 gPiDom2Release;
 extern s8 gPiDom2PulseWidth;
-extern s8 D_8011772C;
+extern s8 gPiBusTimingScratchB;
 extern s8 gPiDom1Latency;
 extern s8 gPiDom1PageSize;
 extern s8 gPiDom1Release;
 extern s8 gPiDom1PulseWidth;
 
 /* Saves the PI bus timing registers (cartridge DOM1 and DOM2) into globals, after setting two state bytes to 7. */ void savePiBusTiming(void) {
-    D_8011772C = 7;
-    D_800BEB74 = 7;
+    gPiBusTimingScratchB = 7;
+    gPiBusTimingDefault = 7;
     gPiDom1Latency = (s8) *(volatile u32 *)0xA4600014;
     gPiDom1PulseWidth = (s8) *(volatile u32 *)0xA4600018;
     gPiDom1PageSize = (s8) *(volatile u32 *)0xA460001C;

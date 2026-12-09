@@ -20,14 +20,14 @@ s32 heapBlockSizeFor(s32); /* matched callee */
 s32 heapSealBlock(s32);                             /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, s32);              /* extern */
 extern s32 (*gHeapAllocFn)(void *, s32);
-extern M2C_UNK D_800663A8;
+extern M2C_UNK gHeapOutOfHandlesFmt;
 
 /* Allocates size bytes from a heap region through gHeapAllocFn and seals the block; returns the sealed result, or 0 if the allocation fails. */ s32 heapRegionAlloc(void *region, s32 size) {
     s32 block;
     s32 result;
 
     if (M2C_FIELD(region, s32 *, 4) == 0) {
-        debugPrintf(&D_800663A8, M2C_FIELD(region, s32 *, 0x24));
+        debugPrintf(&gHeapOutOfHandlesFmt, M2C_FIELD(region, s32 *, 0x24));
 loop_2:
         goto loop_2;
     }

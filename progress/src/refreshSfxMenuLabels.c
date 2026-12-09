@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
 M2C_UNK startLoopSoundEntry(M2C_UNK);                     /* extern */
 extern M2C_UNK gSfxVariantLabels;
-extern M2C_UNK gSfxSlotLabelTable;
+extern M2C_UNK gSfxSlotNameTable;
 extern void *gActiveMenu;
 extern u16 gSelectedSfxSlot;
 extern s8 gSfxVariant;
@@ -32,5 +32,5 @@ extern s8 gSfxVariant;
     }
     menu = gActiveMenu;
     strcpyToEnd(M2C_FIELD(menu, s32 *, 0x18) + 7, *(&gSfxVariantLabels + gSfxVariant));
-    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 8, *(&gSfxSlotLabelTable + gSelectedSfxSlot));
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 8, *(&gSfxSlotNameTable + gSelectedSfxSlot));
 }

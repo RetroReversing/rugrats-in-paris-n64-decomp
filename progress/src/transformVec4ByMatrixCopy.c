@@ -2,7 +2,7 @@
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec4 { f32 v[4]; } Vec4;
 extern Mtx4 gCurrentMatrix;
-extern Vec4 gVec4Scratch;
+extern Vec4 gXformInPlaceScratch;
 
 /* Same as transformVec4ByMatrix: multiplies src by matrix into dst, with a NULL matrix reusing gCurrentMatrix. */ void transformVec4ByMatrixCopy(Mtx4 *matrix, Vec4 *src, Vec4 *dst) {
     Vec4 *out;
@@ -12,7 +12,7 @@ extern Vec4 gVec4Scratch;
     } else {
         matrix = &gCurrentMatrix;
     }
-    out = (src == dst) ? &gVec4Scratch : dst;
+    out = (src == dst) ? &gXformInPlaceScratch : dst;
     for (row = 0; row < 4; row++) {
         out->v[row] = matrix->m[0][row] * src->v[0]
                   + matrix->m[1][row] * src->v[1]

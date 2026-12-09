@@ -1,4 +1,4 @@
-extern f32 gVolumeCurve[], D_80060C44[], gGainCurve[];
+extern f32 sVolumeCurve[], gVolumeCurveAlt[], gGainCurve[];
 
 /* Converts volume, pan and reverb inputs into 16-bit mixer gains by interpolating
  * the volume and pan curve tables. */
@@ -18,7 +18,7 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     }
     curveIndex = volume >> 16;
     fraction = (f32)(volume & 0xffff) * 0.000015258789f;
-    volumeGain = (1.0f - fraction) * gVolumeCurve[curveIndex] + fraction * D_80060C44[curveIndex];
+    volumeGain = (1.0f - fraction) * sVolumeCurve[curveIndex] + fraction * gVolumeCurveAlt[curveIndex];
 
     curveIndex = fade >> 22;
     fraction = (f32)(fade & 0x3fffff) * 0.00000023841858f;
@@ -58,6 +58,6 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     }
     curveIndex = reverb >> 16;
     fraction = (f32)(reverb & 0xffff) * 0.000015258789f;
-    volumeGain = (1.0f - fraction) * gVolumeCurve[curveIndex] + fraction * D_80060C44[curveIndex];
+    volumeGain = (1.0f - fraction) * sVolumeCurve[curveIndex] + fraction * gVolumeCurveAlt[curveIndex];
     *reverbGain = (s32)(volumeGain * 23195.76f);
 }

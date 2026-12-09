@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void *allocChunkData(s32); /* matched callee */
 extern void *gNodePool;
 extern void *gFreeListTail;
-extern void *gFreeListHead;
+extern void *gNodeFreeListHead;
 extern s32 gNodePoolCount;
 
 /* Allocates a pool of nodeCount 0x54-byte nodes and a matching free list of 8-byte links, then records the pool and list heads. */
@@ -34,7 +34,7 @@ void initNodePool(s32 nodeCount) {
     link = allocChunkData(nodeCount * 8);
     nodeAddr = (s32)gNodePool;
     lastIndex = nodeCount - 1;
-    gFreeListHead = link;
+    gNodeFreeListHead = link;
     gFreeListTail = link;
     i = 0;
     if (i < lastIndex) {

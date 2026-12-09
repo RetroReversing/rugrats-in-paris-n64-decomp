@@ -2,14 +2,14 @@
 void stopAllSoundSlots(void); /* matched callee */
 extern u16 gMenuFlags;
 extern s32 gButtonsPressed;
-extern s8 gMenuState;
+extern s8 gMenuScreenState;
 extern s32 gSpriteSequenceFlags;
 
 /* Called each frame from gameMain: when button 1 is pressed and no sprite sequence is busy, leaves the menu and stops all sound slots. */ void exitMenuOnButtonPress(void) {
     s32 *spriteFlags;
     if ((gButtonsPressed & 1) && !((*(spriteFlags = &gSpriteSequenceFlags)) & 0x1F03)) {
         (*spriteFlags) |= 1;
-        gMenuState = 0;
+        gMenuScreenState = 0;
         gMenuFlags |= 4;
         stopAllSoundSlots();
     }

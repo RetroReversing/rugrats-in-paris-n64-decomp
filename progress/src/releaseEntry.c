@@ -20,9 +20,9 @@ void pushFreeEntry(void *); /* matched callee */
 s32 getEntry(s32); /* matched callee */
 M2C_UNK freeEntryChain(s32);                         /* extern */
 s32 unlinkEntry(M2C_UNK *, void *);               /* extern */
-extern M2C_UNK *gActiveEntryList;
+extern M2C_UNK *gActiveEntryHead;
 
-/* Releases entry index: unlinks it from its group (if it is a child, flag 0x10000) or from gActiveEntryList, then frees it and its child chain. Returns 1 if it was found and released. */ s32 releaseEntry(s32 index) {
+/* Releases entry index: unlinks it from its group (if it is a child, flag 0x10000) or from gActiveEntryHead, then frees it and its child chain. Returns 1 if it was found and released. */ s32 releaseEntry(s32 index) {
     M2C_UNK *groupListHead;
     M2C_UNK *group;
     s32 childListArg;
@@ -36,7 +36,7 @@ extern M2C_UNK *gActiveEntryList;
         freeEntryChain(childListArg);
     }
     if (M2C_FIELD(entry, s32 *, 0xC) & 0x10000) {
-        group = gActiveEntryList;
+        group = gActiveEntryHead;
         if (group != NULL) {
             while (1) {
 groupListHead = (s8 *) group + 4;
@@ -54,7 +54,7 @@ groupListHead = (s8 *) group + 4;
         /* Duplicate return node #11. Try simplifying control flow for better match */
         return 0;
     }
-    if ((unlinkEntry(&gActiveEntryList, entry) & 0xFF) == 1) {
+    if ((unlinkEntry(&gActiveEntryHead, entry) & 0xFF) == 1) {
 block_9:
         pushFreeEntry(entry);
         return 1;

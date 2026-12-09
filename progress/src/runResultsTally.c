@@ -1,14 +1,14 @@
 typedef struct { char *text; s32 pad; s32 x; s32 y; } TextSprite;
 extern u16 D_80085830;
 extern struct { u8 pad[4]; u16 level; } D_8008582C;
-extern s8 D_8011B8D0;
+extern s8 gTallyActiveFlag;
 extern TextSprite gRoundLabelTextSprite;
 extern TextSprite gRoundLabelTextSpriteRound3;
 extern TextSprite D_800587EC[2];
 extern TextSprite gCounterSpriteA;
 extern char gResultsSlotSpriteDefs[];
 extern char gResultsSpriteGroupDefs[];
-extern char D_80058668[];
+extern char gResultsRetrySpriteGroupDefs[];
 extern char gResultsSpriteGroupDefsAlt[];
 extern char gResultsGreenSpriteGroupDefs[];
 extern s32 splashSetBaseId[];
@@ -55,7 +55,7 @@ u8 isTallyRowShown(u16);
     char *t2;
     char *t3;
 
-    D_8011B8D0 = 1;
+    gTallyActiveFlag = 1;
     if (D_80085830 == 3) {
         spawnSpriteGroup(&gRoundLabelTextSpriteRound3, 0x301, setSpriteTintSpecial);
     } else {
@@ -188,7 +188,7 @@ u8 isTallyRowShown(u16);
     } else {
         playSfx(0x43);
         if (D_80085830 < 3) {
-            spawnSpriteGroup(D_80058668, 0x301, setSpriteTintDefault);
+            spawnSpriteGroup(gResultsRetrySpriteGroupDefs, 0x301, setSpriteTintDefault);
         } else {
             spawnSpriteGroup(gResultsSpriteGroupDefsAlt, 0x301, setSpriteTintDefault);
         }

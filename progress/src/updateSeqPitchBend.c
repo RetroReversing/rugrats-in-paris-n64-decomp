@@ -4,7 +4,7 @@
 typedef struct { u32 start; u8 pad4[8]; u8 *ptr; u8 pad10[4]; u16 pitch; u8 pad16[2]; u32 time; u8 pad1C[4]; u8 chan; u8 pad21[7]; } Ent010C;
 typedef struct { u8 pad0[0x120]; u32 now; u8 pad124[0x448]; Ent010C ents[64]; } Seq010C;
 s32 voiceStoreParam(s32, u8, u8, s32);
-extern u8 D_80072EA7;
+extern u8 gSeqMidiBankIndex;
 extern Seq010C *gSequenceState;
 
 /* Advances each sequence channel's event stream and sends 0x80/0x81 pitch-bend messages when due. */ /* Sibling of updateSeqChannels: advances each sequence channel's event stream and sends 0x80/0x81 pitch-bend messages when due. */ void updateSeqPitchBend(void) {
@@ -52,8 +52,8 @@ extern Seq010C *gSequenceState;
                         gSequenceState->ents[channel].ptr = nextEvent + 1;
                     }
                     gSequenceState->ents[channel].pitch += pitchDelta;
-                    voiceStoreParam(0x80, gSequenceState->ents[channel].chan, D_80072EA7, (gSequenceState->ents[channel].pitch >> 7) & 0xFF);
-                    voiceStoreParam(0x81, gSequenceState->ents[channel].chan, D_80072EA7, ((u8 *)&gSequenceState->ents[channel].pitch)[1] & 0x7F);
+                    voiceStoreParam(0x80, gSequenceState->ents[channel].chan, gSeqMidiBankIndex, (gSequenceState->ents[channel].pitch >> 7) & 0xFF);
+                    voiceStoreParam(0x81, gSequenceState->ents[channel].chan, gSeqMidiBankIndex, ((u8 *)&gSequenceState->ents[channel].pitch)[1] & 0x7F);
                 } else {
                     channelDone = 1;
                 }

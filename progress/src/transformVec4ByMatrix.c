@@ -1,9 +1,9 @@
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec4 { f32 v[4]; } Vec4;
 extern Mtx4 gCurrentMatrix;
-extern Vec4 gVec4Scratch;
+extern Vec4 gXformInPlaceScratch;
 
-/* Multiplies src by matrix into dst. A NULL matrix reuses gCurrentMatrix, and a non-NULL one is cached there. When src and dst are the same, the result goes through gVec4Scratch. */ void transformVec4ByMatrix(Mtx4 *matrix, Vec4 *src, Vec4 *dst) {
+/* Multiplies src by matrix into dst. A NULL matrix reuses gCurrentMatrix, and a non-NULL one is cached there. When src and dst are the same, the result goes through gXformInPlaceScratch. */ void transformVec4ByMatrix(Mtx4 *matrix, Vec4 *src, Vec4 *dst) {
     Vec4 *out;
     s32 row;
     if (matrix != NULL) {
@@ -11,7 +11,7 @@ extern Vec4 gVec4Scratch;
     } else {
         matrix = &gCurrentMatrix;
     }
-    out = (src == dst) ? &gVec4Scratch : dst;
+    out = (src == dst) ? &gXformInPlaceScratch : dst;
     for (row = 0; row < 4; row++) {
         out->v[row] = matrix->m[0][row] * src->v[0]
                   + matrix->m[1][row] * src->v[1]

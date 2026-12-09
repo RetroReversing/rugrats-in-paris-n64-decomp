@@ -21,7 +21,7 @@ u32 randomIndex();
 void * createEffectTask();
 void updatePeakValue(f32); /* matched callee */
 extern s32 gEffectSpawnCountdown;
-extern void *gEffectTrackTable;
+extern void *gEffectTrackSetTable;
 extern s32 gEffectSequenceDesc;
 
 /* Counts down gEffectSpawnCountdown each frame; when it reaches zero, spawns a sequence effect at the actor's position, sets nextState, and rearms the timer to 90 to 189 frames. */ void tickEffectSpawnTimer(void *actor, s32 *nextState) {
@@ -31,7 +31,7 @@ extern s32 gEffectSequenceDesc;
     remaining = gEffectSpawnCountdown - 1;
     gEffectSpawnCountdown = remaining;
     if (remaining == 0) {
-        initTrackSet(getTableItem(gEffectTrackTable, 0x10002U), M2C_FIELD(M2C_FIELD(actor, s32 **, 4), s32 **, 0x10), 0);
+        initTrackSet(getTableItem(gEffectTrackSetTable, 0x10002U), M2C_FIELD(M2C_FIELD(actor, s32 **, 4), s32 **, 0x10), 0);
         effect = M2C_FIELD(createEffectTask(&gEffectSequenceDesc, 0, 0, 0xFA, 0x800, 0, 0), s32 **, 0x24);
         M2C_FIELD(effect, f32 *, 0) = (f32) M2C_FIELD(actor, f32 *, 0x68);
         M2C_FIELD(effect, f32 *, 4) = 140.8f;

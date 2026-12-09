@@ -38,7 +38,7 @@ void transformBoxToLocal(void *, void *, void *);
 u8 aabbOverlaps(void *, void *);
 u8 segmentHitsMesh(Vec3 *, s32, Mesh *, s32, s32 *, Vec3 *, s32 *, s32, s32);
 extern u32 gSectorCount;
-extern Sector *gSectors;
+extern Sector *gSectorList;
 
 /* Finds the first sector mesh that the entity's segment (p0 to p1) hits. Writes the
    surface id to outSurface and the hit point to outHitPoint (0 surface if none). */
@@ -82,7 +82,7 @@ void traceEntityCollision(Entity *entity, s32 *outSurface, Vec3 *outHitPoint, s3
     segDelta.y = entity->p0.y - entity->p1.y;
     segDelta.z = entity->p0.z - entity->p1.z;
 
-    sector = gSectors;
+    sector = gSectorList;
     for (sectorIndex = 0; sectorIndex < gSectorCount; sectorIndex++, sector++) {
         if (aabbOverlaps(segBounds, sector->aabb)) {
             for (objIndex = 0; objIndex < sector->count && hitSurface == 0; objIndex++) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 dmaReadRom(s32, s32, s32, s32, u8 *); /* matched callee */
-extern u8 D_800C01D8;
+extern u8 gStreamDmaIoMesg;
 extern s32 gStreamErrorFlag;
 extern M2C_UNK gStreamDmaMesgQueue;
 
@@ -29,7 +29,7 @@ extern M2C_UNK gStreamDmaMesgQueue;
         if (dest & 7) {
             goto block_6;
         }
-        return dmaReadRom(M2C_FIELD(stream, s32 *, 0x10) + streamPos, dest, size, (s32) &gStreamDmaMesgQueue, &D_800C01D8) & 0xFF;
+        return dmaReadRom(M2C_FIELD(stream, s32 *, 0x10) + streamPos, dest, size, (s32) &gStreamDmaMesgQueue, &gStreamDmaIoMesg) & 0xFF;
     }
 block_6:
     gStreamErrorFlag = 8;

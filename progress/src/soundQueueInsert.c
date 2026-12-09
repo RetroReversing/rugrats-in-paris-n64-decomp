@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80073114;
+extern s8 gSoundGroupKey;
 extern s8 gSoundGroupTable;
 extern s8 gSoundGroupAuxVoice;
 extern u8 gSoundGroupCount;
-extern s8 D_80073298;
-extern s8 D_8007329C;
-extern s8 D_800732A0;
-extern s8 D_800732A4;
-extern s8 D_800732A8;
-extern s8 D_800732AC;
-extern s8 D_800732B0;
+extern s8 gSoundQueueNodePool;
+extern s8 gSoundQueueNode0Priority;
+extern s8 gSoundQueueNode0Param2;
+extern s8 gSoundQueueNode0Param3;
+extern s8 gSoundQueueNode0Param4;
+extern s8 gSoundQueueNode0Param5;
+extern s8 gSoundQueueNode0Sound;
 extern u8 gSoundQueueNodeCount;
 
 s32 soundQueueInsert(void *sound, f32 priority, f32 param2, f32 param3, f32 param4, f32 param5) {
@@ -45,7 +45,7 @@ s32 soundQueueInsert(void *sound, f32 priority, f32 param2, f32 param3, f32 para
         s32 groupTotal = gSoundGroupCount;
         keyOffset = 0;
         for (;;) {
-            if (slotKey != *((s32 *)(&D_80073114 + keyOffset))) {
+            if (slotKey != *((s32 *)(&gSoundGroupKey + keyOffset))) {
                 groupIndex += 1;
                 keyOffset += 0xC;
                 if (groupIndex < groupTotal) {
@@ -63,7 +63,7 @@ s32 soundQueueInsert(void *sound, f32 priority, f32 param2, f32 param3, f32 para
             {
                 s32 slotKey = M2C_FIELD(sound, s32 *, 0x38);
                 gSoundGroupCount += 1;
-                *((s32 *)(&D_80073114 + groupOffset)) = slotKey;
+                *((s32 *)(&gSoundGroupKey + groupOffset)) = slotKey;
             }
             goto block_7;
         }
@@ -87,20 +87,20 @@ loop_11:
             }
         }
         nodeOffsetC = gSoundQueueNodeCount * 0x1C;
-        *((M2C_UNK * *)(&D_80073298 + nodeOffsetC)) = (M2C_UNK *)*queueLink;
-        *queueLink = (s32)(&D_80073298 + nodeOffsetC);
+        *((M2C_UNK * *)(&gSoundQueueNodePool + nodeOffsetC)) = (M2C_UNK *)*queueLink;
+        *queueLink = (s32)(&gSoundQueueNodePool + nodeOffsetC);
     } else {
         nodeOffsetD = gSoundQueueNodeCount * 0x1C;
-        *((M2C_UNK * *)(&D_80073298 + nodeOffsetD)) = 0;
-        *((M2C_UNK * *)(&gSoundGroupTable + nodeOffset)) = (M2C_UNK *)(&D_80073298 + nodeOffsetD);
+        *((M2C_UNK * *)(&gSoundQueueNodePool + nodeOffsetD)) = 0;
+        *((M2C_UNK * *)(&gSoundGroupTable + nodeOffset)) = (M2C_UNK *)(&gSoundQueueNodePool + nodeOffsetD);
     }
     nodeOffsetB = gSoundQueueNodeCount * 0x1C;
-    *((s32 *)(&D_800732B0 + nodeOffsetB)) = (s32)sound;
-    *((f32 *)(&D_800732AC + nodeOffsetB)) = param5;
-    *((f32 *)(&D_800732A0 + nodeOffsetB)) = param2;
-    *((f32 *)(&D_800732A4 + nodeOffsetB)) = param3;
-    *((f32 *)(&D_800732A8 + nodeOffsetB)) = param4;
+    *((s32 *)(&gSoundQueueNode0Sound + nodeOffsetB)) = (s32)sound;
+    *((f32 *)(&gSoundQueueNode0Param5 + nodeOffsetB)) = param5;
+    *((f32 *)(&gSoundQueueNode0Param2 + nodeOffsetB)) = param2;
+    *((f32 *)(&gSoundQueueNode0Param3 + nodeOffsetB)) = param3;
+    *((f32 *)(&gSoundQueueNode0Param4 + nodeOffsetB)) = param4;
     gSoundQueueNodeCount += 1;
-    *((f32 *)(&D_8007329C + nodeOffsetB)) = priority;
+    *((f32 *)(&gSoundQueueNode0Priority + nodeOffsetB)) = priority;
     return 1;
 }

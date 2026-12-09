@@ -31,20 +31,20 @@ s32 computeSaveChecksum(void *);
 s32 pushMenuState();
 s32 memCardSaveGame();
 extern char gMemCardMenu[];
-extern char D_8005B070[];
+extern char gMemCardMenuPage3[];
 extern char gMemCardMenuPage_LoadResult2[];
 extern char gMemCardMenuPage_LoadResult10[];
 extern char gMemCardMenuPage_LoadResult11[];
 extern char gMemCardMenuPage_LoadResult7[];
-extern char D_8005B288[];
+extern char gMemCardMenuPage_Default[];
 extern void *gLinkedActors;
-extern s32 D_800BE918;
+extern s32 gSaveGameBuffer;
 extern s32 gSaveDataChecksum;
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
 extern BufBE93C gMenuStateSnapshot;
 extern s32 gMenuSnapshotCollectedBitsLo;
 extern s32 gMenuSnapshotCollectedBitsHi;
-extern s32 D_800BE948;
+extern s32 gMenuSnapshotStateWord;
 extern s32 gMenuSnapshotFreeSlotMask;
 extern u16 gMenuSnapshotSelectedSfxSlot;
 extern u16 gMenuSnapshotSecondaryCounter;
@@ -55,19 +55,19 @@ extern u8 gMenuSnapshotMainVolume;
 extern u8 gMenuSnapshotActiveSlots;
 extern char gMenuSnapshotPickupTimers[];
 extern u8 gMenuSnapshotSfxVariant;
-extern s8 D_800BEA8E;
+extern s8 gMemCardSaveStatus;
 extern void *gActiveMenu;
 typedef struct { s32 unk0; u8 pad[0x20]; u16 unk24[5]; u16 unk2E[5]; } SaveF7D8;
 extern SaveF7D8 gMenuStateBlock;
 extern s32 gCollectedBitsLo;
 extern s32 gCollectedBitsHi;
-extern s32 D_8011F7EC;
+extern s32 gProgressStateWord;
 extern s32 gFreeSlotMask;
 extern u16 gSelectedSfxSlot;
 extern u16 gMenuChoice;
 extern u16 gSecondaryCounter;
 extern u16 gResultsBaseCount;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 gMainVolumeLevel;
 extern u8 gMenuActiveSlots;
 extern char gPickupTimers[];
@@ -91,9 +91,9 @@ extern u8 gSfxVariant;
             popMenuToNode((s32) &gMemCardMenu);
         }
         
-        D_800BEA8E = -3;
+        gMemCardSaveStatus = -3;
         gMenuStateSnapshot.unk0 = gMenuStateBlock.unk0;
-        gMenuSnapshotUnkF810 = D_8011F810;
+        gMenuSnapshotUnkF810 = gSfxMasterVolume;
         gMenuSnapshotMainVolume = gMainVolumeLevel;
         gMenuSnapshotActiveSlots = gMenuActiveSlots;
         gMenuSnapshotResultsBaseCount = gResultsBaseCount;
@@ -105,7 +105,7 @@ extern u8 gSfxVariant;
         gMenuSnapshotChoice = gMenuChoice;
         gMenuSnapshotActorBlock = *(Hdr24 *)((u8 *)gLinkedActors + 0x68);
 
-        D_800BE948 = D_8011F7EC;
+        gMenuSnapshotStateWord = gProgressStateWord;
 
 
         gMenuSnapshotFreeSlotMask = gFreeSlotMask;
@@ -118,11 +118,11 @@ extern u8 gSfxVariant;
             *(gMenuSnapshotPickupTimers + var_t8) = *(gPickupTimers + var_t8);
             var_t8 += 1;
         } while (var_t8 < 0x11E);
-        gSaveDataChecksum = computeSaveChecksum(&D_800BE918);
-        textIndex = memCardSaveGame(&D_800BE918);
+        gSaveDataChecksum = computeSaveChecksum(&gSaveGameBuffer);
+        textIndex = memCardSaveGame(&gSaveGameBuffer);
         switch (textIndex) {
         case 3:
-            menuText = D_8005B070;
+            menuText = gMemCardMenuPage3;
             break;
         case 2:
             menuText = gMemCardMenuPage_LoadResult2;
@@ -137,7 +137,7 @@ extern u8 gSfxVariant;
             menuText = gMemCardMenuPage_LoadResult7;
             break;
         default:
-            menuText = D_8005B288;
+            menuText = gMemCardMenuPage_Default;
             break;
         }
         pushMenuState(menuText);

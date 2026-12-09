@@ -14,8 +14,8 @@ extern char gSequencePlayers[];
 extern u8 gSoundEntitySlots;
 extern char gSequencePlayerBusy[];
 extern u8 gSoundSlot0Byte[];
-extern u32 gCurrentPlayerIndex;
-extern u8 D_80072EA7;
+extern u32 gCurrentSeqPlayerIndex;
+extern u8 gSeqMidiBankIndex;
 extern s8 gSeqPlayerFlagBit;
 extern void *gSequenceState;
 extern s32 gSeqTempo;
@@ -68,7 +68,7 @@ typedef struct
     {
       if (((u8 *) &gSoundEntitySlots)[playerIndex * 0xFF8] != 0)
       {
-        gSequenceState = playerIndex * 0xFF8 + gSequencePlayers; gCurrentPlayerIndex = playerIndex; tickRate = getSequencePlayerFlagBit(gSoundSlot0Byte[playerIndex * 0xFF8]); player = gSequenceState; t0 = *((s32 *) (((char *) player) + 0xF68)); gSeqPlayerFlagBit = tickRate;
+        gSequenceState = playerIndex * 0xFF8 + gSequencePlayers; gCurrentSeqPlayerIndex = playerIndex; tickRate = getSequencePlayerFlagBit(gSoundSlot0Byte[playerIndex * 0xFF8]); player = gSequenceState; t0 = *((s32 *) (((char *) player) + 0xF68)); gSeqPlayerFlagBit = tickRate;
         if (t0 != 0)
         {
           while ((*((u32 *) (((char *) (*((void **) (((char *) player) + 0xF6C)))) + 0))) != (-1U))
@@ -80,7 +80,7 @@ typedef struct
             }
             a = *((s32 *) (((char *) event) + 4));
             ((T *) player)->value = a;
-            setSlotDuration(a, D_80072EA7);
+            setSlotDuration(a, gSeqMidiBankIndex);
             eventCursor = *((void **) (((char *) gSequenceState) + 0xF6C));
             *((void **) (((char *) gSequenceState) + 0xF6C)) = eventCursor + 8;
             player = gSequenceState;

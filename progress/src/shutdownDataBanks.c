@@ -1,6 +1,6 @@
 extern s8 gDataBankUpdateEnabled;
 extern u8 gDataBankOwnsTable, gDataBankReady[];
-extern s32 gDataBankTable, gDataBankBufs[], gAudioStreamMode, gDataBankUpdateHook;
+extern s32 gDataBankTable, gDataBankBufs[], gAudioStreamMode, gDataBankUpdateFn;
 extern void (*gAudioFreeFn)(s32);
 void processDataBankSlot();
 void workerLockAcquire(void);
@@ -28,7 +28,7 @@ checked:
     if (slot != expectedSlot) goto again;
     gDataBankUpdateEnabled = 0;
     workerLockAcquire();
-    gDataBankUpdateHook = 0;
+    gDataBankUpdateFn = 0;
     clearDmaQueueReady();
     workerLockRelease();
     if (gDataBankTable && gDataBankOwnsTable) gAudioFreeFn(gDataBankTable);

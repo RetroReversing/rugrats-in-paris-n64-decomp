@@ -20,10 +20,10 @@ M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
 M2C_UNK playSfx(M2C_UNK, u16 *);              /* extern */
 extern M2C_UNK gMsgThankYouLicensedDescs;
 extern void *gActiveMenu;
-extern s32 D_8011BE78;
+extern s32 gMenuCursorStep;
 extern u16 gMenuChoice;
 extern u16 gSecondaryCounter;
-extern u8 D_8011FD80;
+extern u8 gMenuUseSecondaryCounter;
 
 /* Moves the menu selection by the current step and plays a click, unless the active menu has bit 4 set; then redraws the cursor sprites. */ void stepMenuCursor(void) {
     u16 *__base_D_8011F7F6;
@@ -35,16 +35,16 @@ extern u8 D_8011FD80;
     lockBits = M2C_FIELD(gActiveMenu, s32 *, 8) & 4;
     if (!lockBits) {
         do { sfxId = 0xC3; } while (0);
-        if (D_8011FD80 != 0) {
+        if (gMenuUseSecondaryCounter != 0) {
           s32 var_v0_1;
             valuePtr = &gSecondaryCounter;
-            *valuePtr = *valuePtr - D_8011BE78;
+            *valuePtr = *valuePtr - gMenuCursorStep;
           playSfx(sfxId, valuePtr);
         } else {
             __base_D_8011F7F6 = &gMenuChoice;
             valuePtr = __base_D_8011F7F6;
             do { sfxId = 0xC2; } while (0);
-            *valuePtr = (*__base_D_8011F7F6) - D_8011BE78;
+            *valuePtr = (*__base_D_8011F7F6) - gMenuCursorStep;
           playSfx(sfxId, valuePtr);
         }
         

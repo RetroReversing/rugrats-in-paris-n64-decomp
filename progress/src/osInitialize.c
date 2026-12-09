@@ -26,9 +26,9 @@ extern ExceptionPreamble D_80000000;
 extern s32 osTvType, osResetType;
 extern u8 osAppNMIBuffer[];
 extern u64 D_80061870;
-extern s32 osClockRate, D_8011F964;
-extern u8 D_800BEB74, gPiDom2Latency, gPiDom2PageSize, gPiDom2Release, gPiDom2PulseWidth;
-extern u8 D_8011772C, gPiDom1Latency, gPiDom1PageSize, gPiDom1Release, gPiDom1PulseWidth;
+extern s32 osClockRate, gOsInitialized;
+extern u8 gPiBusTimingDefault, gPiDom2Latency, gPiDom2PageSize, gPiDom2Release, gPiDom2PulseWidth;
+extern u8 gPiBusTimingScratchB, gPiDom1Latency, gPiDom1PageSize, gPiDom1Release, gPiDom1PulseWidth;
 
 /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ void osInitialize(void)
 {
@@ -37,7 +37,7 @@ extern u8 D_8011772C, gPiDom1Latency, gPiDom1PageSize, gPiDom1Release, gPiDom1Pu
     u32 dom2Latency, dom2Pulse, dom2Page, dom2Release;
     s32 clock;
 
-    D_8011F964 = 1;
+    gOsInitialized = 1;
     __osSetSR(__osGetSR() | 0x20000000);
     __osSetFpcCsr(0x01000800);
     __osSetWatchLo(0x04900000);
@@ -59,8 +59,8 @@ extern u8 D_8011772C, gPiDom1Latency, gPiDom1PageSize, gPiDom1Release, gPiDom1Pu
     dom2Pulse = MMIO32(0xA4600028);
     dom2Page = MMIO32(0xA460002C);
     dom2Release = MMIO32(0xA4600030);
-    D_8011772C = 7;
-    D_800BEB74 = 7;
+    gPiBusTimingScratchB = 7;
+    gPiBusTimingDefault = 7;
     gPiDom1Latency = dom1Latency;
     gPiDom1PulseWidth = dom1Pulse;
     gPiDom1PageSize = dom1Page;

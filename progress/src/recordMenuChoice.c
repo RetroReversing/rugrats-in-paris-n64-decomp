@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void queueMainMenu();
 s32 createEffectTask();
-extern u8 D_8005C16C[];
+extern u8 gSlotStageCounters[];
 extern s16 gShuffledSlots[];
 extern s16 gMenuPlayerIndex;
 extern s32 gMenuPlayerRecordScratch;
@@ -71,7 +71,7 @@ storedSfxVariant = (*held_D_8011F93A);
             nextPlayer = gMenuPlayerIndex + 1;
             gMenuPlayerIndex = nextPlayer;
             if (nextPlayer >= (s32) gNumPlayers) {
-                slotCounter = (gShuffledSlots[gMenuSlot] * 4) + D_8005C16C;
+                slotCounter = (gShuffledSlots[gMenuSlot] * 4) + gSlotStageCounters;
                 slotCount = *slotCounter;
                 gMenuPlayerIndex = 0;
                 if ((u32) (slotCount - 0x14) < 8U) {

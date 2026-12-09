@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK getChainLinkValue(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK assetSubTableHead;
+extern M2C_UNK gAssetSubTableHead;
 
-/* Looks up the asset sub-table chain link for tableIndex, starting from assetSubTableHead. */ void getAssetSubTable(s32 tableIndex) {
-    getChainLinkValue(&assetSubTableHead, tableIndex);
+/* Looks up the asset sub-table chain link for tableIndex, starting from gAssetSubTableHead. */ void getAssetSubTable(s32 tableIndex) {
+    getChainLinkValue(&gAssetSubTableHead, tableIndex);
 }

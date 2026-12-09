@@ -15,23 +15,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gSinTable;
+extern M2C_UNK sSinQuarterTable;
 
-/* Returns sin of a 12-bit angle (4096 steps per turn) in fixed point, read from a quarter-wave table in gSinTable. */ s16 fixedSin(s32 angle) {
+/* Returns sin of a 12-bit angle (4096 steps per turn) in fixed point, read from a quarter-wave table in sSinQuarterTable. */ s16 fixedSin(s32 angle) {
     s32 tableIndex;
     u32 quarterAngle;
 
     quarterAngle = angle & 0xFFF;
     if (quarterAngle < 0x400U) {
-        return *((s16 *)((s8 *)&gSinTable + (quarterAngle * 2)));
+        return *((s16 *)((s8 *)&sSinQuarterTable + (quarterAngle * 2)));
     }
     if (quarterAngle < 0x800U) {
-        return *((s16 *)((s8 *)&gSinTable + ((~angle & 0x3FF) * 2)));
+        return *((s16 *)((s8 *)&sSinQuarterTable + ((~angle & 0x3FF) * 2)));
     }
     if (quarterAngle >= 0xC00U) {
         tableIndex = ~angle & 0x3FF;
     } else {
         tableIndex = angle & 0x3FF;
     }
-    return (s16) ((s32) *((u16 *)((s8 *)&gSinTable + (tableIndex * 2))) * -1);
+    return (s16) ((s32) *((u16 *)((s8 *)&sSinQuarterTable + (tableIndex * 2))) * -1);
 }

@@ -18,7 +18,7 @@ extern Menu gMainMenu;
 extern u16 gMenuFlags;
 extern Cursor *gMenuCursor;
 extern s32 gMenuItemIndex;
-extern u8 gMenuState;
+extern u8 gMenuScreenState;
 extern Menu *gActiveMenu;
 extern s32 gMenuSelected;
 extern struct { s32 flags; } gSpriteSequenceFlags;
@@ -30,7 +30,7 @@ extern void setSpriteLayerFromStored(void);
     Menu *prevMenu = NULL;
     s32 selectionCount;
 
-    switch (gMenuState) {
+    switch (gMenuScreenState) {
         case 0:
             if (gSfxVariant == 0 || gSfxVariant == 1 || gSfxVariant == 2 || gSfxVariant == 3 ||
                 gSfxVariant == 4 || gSfxVariant == 0x25 || gSfxVariant == 5 || gSfxVariant == 6) {
@@ -46,11 +46,11 @@ extern void setSpriteLayerFromStored(void);
             spawnPanelSprites(0xFE01, 160.0f, 120.0f, 160.0f, 96.0f);
             gMenuCursor = spawnMenuCursor();
             moveMenuCursorToItem(gActiveMenu, countMenuItems(gActiveMenu));
-            gMenuState = 1;
+            gMenuScreenState = 1;
             break;
         case 1:
             if (gActiveMenu->flags & 0x10) {
-                gMenuState = 3;
+                gMenuScreenState = 3;
             } else {
                 if (gActiveMenu->flags & 4) {
                     prevMenu = gActiveMenu;

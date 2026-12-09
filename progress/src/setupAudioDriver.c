@@ -25,7 +25,7 @@ s32 resetAudioResourceTables();
 extern s8 gAudioReady;
 extern s8 gTransientVoiceLimit;
 extern s8 gKeptVoiceLimit;
-extern s8 gVoiceAllocDisabled;
+extern s8 gVoiceAllocLocked;
 extern u8 gVoiceCount;
 
 /* Sets up the audio driver with at most 32 voices; if the hardware init succeeds it finishes the audio state setup and marks audio ready. Returns the hardware init result. */ s32 setupAudioDriver(s32 workArea, u8 voiceRequest, s8 arg2, s8 arg3, u16 arg4, s32 arg5) {
@@ -46,7 +46,7 @@ extern u8 gVoiceCount;
         resetSceneGroupCount();
         resetAudioResourceTables();
         audioInitNodePool();
-        gVoiceAllocDisabled = 0;
+        gVoiceAllocLocked = 0;
         audioInitState(__repair_arg0);
         clearAudioVoices();
         resetAudioListHeads();

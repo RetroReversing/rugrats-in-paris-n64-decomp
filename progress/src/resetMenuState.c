@@ -2,16 +2,16 @@ extern s32 gMenuStateBlock;
 extern s32 gSpriteSequenceFlags;
 extern s32 gCollectedBitsLo;
 extern s32 gCollectedBitsHi;
-extern s32 D_8011F7EC;
+extern s32 gProgressStateWord;
 extern s32 gFreeSlotMask;
 extern s16 gSelectedSfxSlot;
 extern s16 gMenuChoice;
 extern s16 gSecondaryCounter;
 extern s16 gResultsBaseCount;
-extern s8 D_8011F810;
+extern s8 gSfxMasterVolume;
 extern s8 gMainVolumeLevel;
 extern s8 gMenuRowCountA;
-extern s8 gMenuRowCountB;
+extern s8 gMenuVolumeRowCount;
 extern s8 gSfxNameIndex;
 extern s8 gSfxTestNumber;
 extern s8 gSfxLabelIndex;
@@ -27,10 +27,10 @@ void resetMenuState(void) {
 
     if (!(gSpriteSequenceFlags & 0x80)) {
         gMenuStateBlock = 0x36;
-        D_8011F810 = 0x5F;
+        gSfxMasterVolume = 0x5F;
         gMainVolumeLevel = 0x2A;
         gMenuRowCountA = 7;
-        gMenuRowCountB = 3;
+        gMenuVolumeRowCount = 3;
         gMenuActiveSlots = 2;
     }
     i = 0;
@@ -43,7 +43,7 @@ void resetMenuState(void) {
     gSfxVariant = 0;
     gCollectedBitsLo = 0;
     gCollectedBitsHi = 0;
-    D_8011F7EC = 0;
+    gProgressStateWord = 0;
     gMenuChoice = 0;
     gSecondaryCounter = 0;
     gSelectedListEntry = 0;

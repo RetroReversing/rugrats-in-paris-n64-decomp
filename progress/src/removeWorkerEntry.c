@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 
 s32 workerLockAcquire();
 s32 workerLockRelease();
-extern char D_8008297C[];
+extern char gWorkerEntryBlock[];
 extern s32 gWorkerEntryCount;
 extern char gWorkerEntryIds[];
 
@@ -56,8 +56,8 @@ typedef struct { s32 w[2]; } __repair_words2;
         shiftIndex = entryIndex + 1;
         temp_v1 = shiftIndex * 8;
         if (shiftIndex < gWorkerEntryCount) {
-            var_t0 = temp_v1 + D_8008297C;
-            var_a3 = temp_v1 + (D_8008297C + 8);
+            var_t0 = temp_v1 + gWorkerEntryBlock;
+            var_a3 = temp_v1 + (gWorkerEntryBlock + 8);
             do {
                 M2C_FIELD(var_t0, __repair_words2 *, 0x0) = *(__repair_words2 *) ((s8 *) var_a3 + 0x0);
                 var_t0 += 8;

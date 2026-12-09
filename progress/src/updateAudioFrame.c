@@ -14,17 +14,17 @@ s32 osYieldThread();
 s32 updateVoiceRingBuffers();
 extern s32 gRspMainUcode;
 extern s32 gRspUcodeDataSection;
-extern s32 D_80062110;
-extern s32 D_80069370;
-extern s32 D_80069374;
-extern s32 *D_80069378;
-extern s32 D_8006937C;
-extern s32 *D_80069380;
-extern s32 D_80069384;
-extern s32 *D_80069388;
-extern s32 D_8006938C;
-extern s16 *D_800693A0;
-extern s32 D_800693A4;
+extern s32 gAudioRspDataTable;
+extern s32 gAudioRspTaskType;
+extern s32 gAudioRspTaskFlags;
+extern s32 *gAudioRspBootUcodePtr;
+extern s32 gAudioRspUcodeSize;
+extern s32 *gAudioRspUcodeDataPtr;
+extern s32 gAudioRspUcodeDataSize;
+extern s32 *gAudioRspDataPtr;
+extern s32 gAudioRspTaskUcodeDataSize;
+extern s16 *gAudioRspCmdBufPtr;
+extern s32 gAudioRspTaskBufCount;
 extern s32 gAudioSeqTickCountdown;
 extern s32 gAudioSeqTickPeriod;
 extern s32 gAudioMesgQueue;
@@ -34,11 +34,11 @@ extern s32 gAudioCmdCounts;
 extern u16 gAudioRingMixIndex;
 extern s32 (*gAudioConfigCopy)(s32 *);
 extern s32 (*gAudioFlushCallback)(s16 *, u8);
-extern s32 (*D_800855F8)(s32, u16, s32 *);
-extern s32 gAudioLogCursor;
+extern s32 (*gAudioLogTransferFn)(s32, u16, s32 *);
+extern s32 gAudioLogWritePos;
 extern s32 gAudioLogBytes;
 extern s32 gAudioCmdBufAligned;
-extern s32 (*gDataBankUpdateHook)();
+extern s32 (*gDataBankUpdateFn)();
 extern s32 gAudioCmdWritePtr;
 extern s32 (*gDmaQueueReady)(s32);
 extern s32 gRspBootUcode;
@@ -86,9 +86,9 @@ void updateAudioFrame(void)
   u32 pendingCallbackArg;
   u32 startBufIndex;
   void *callbackNode;
-  if (gDataBankUpdateHook != NULL)
+  if (gDataBankUpdateFn != NULL)
   {
-    gDataBankUpdateHook();
+    gDataBankUpdateFn();
   }
   waitForAudioSync();
   savedIrqMask = __osDisableInt();
@@ -107,7 +107,7 @@ void updateAudioFrame(void)
       osYieldThread();
     }
     {
-      gAudioLogCount = 0; gAudioLogCursor = gAudioBuffer & (~0xF); gAudioLogBytes = gAudioBuffer;
+      gAudioLogCount = 0; gAudioLogWritePos = gAudioBuffer & (~0xF); gAudioLogBytes = gAudioBuffer;
       if (gDmaQueueReady != NULL)
       {
         ((void (*)(void)) gDmaQueueReady)();
@@ -233,7 +233,7 @@ void updateAudioFrame(void)
         if (gAudioLogCount != 0)
         {
           gAudioLogTransferPending = 1;
-          D_800855F8(gAudioBuffer, gAudioLogCount, &gAudioMesgQueue);
+          gAudioLogTransferFn(gAudioBuffer, gAudioLogCount, &gAudioMesgQueue);
         }
         gAudioRingMixIndex = bufIndex; gAudioRingBufferPending -= unitsMixedCount;
       }
@@ -256,17 +256,17 @@ void updateAudioFrame(void)
     nextCmdBuf = gAudioFrameBase;
     if (taskBufCount != 0)
     {
-      s32 *rspTask = &D_80069370;
+      s32 *rspTask = &gAudioRspTaskType;
       *rspTask = 2;
-      D_8006937C = ((s32) (&gRspMainUcode)) - inline_fn2();
-      D_80069380 = &gRspUcodeDataSection;
-      D_80069384 = 0x1000;
-      D_80069388 = &D_80062110;
-      D_80069374 = 0;
-      D_80069378 = &gRspBootUcode;
-      D_8006938C = 0x800;
-      D_800693A0 = nextCmdBuf;
-      D_800693A4 = (s32) taskBufCount;
+      gAudioRspUcodeSize = ((s32) (&gRspMainUcode)) - inline_fn2();
+      gAudioRspUcodeDataPtr = &gRspUcodeDataSection;
+      gAudioRspUcodeDataSize = 0x1000;
+      gAudioRspDataPtr = &gAudioRspDataTable;
+      gAudioRspTaskFlags = 0;
+      gAudioRspBootUcodePtr = &gRspBootUcode;
+      gAudioRspTaskUcodeDataSize = 0x800;
+      gAudioRspCmdBufPtr = nextCmdBuf;
+      gAudioRspTaskBufCount = (s32) taskBufCount;
       osWritebackDCache(nextCmdBuf, taskBufCount * 0xA10, taskBufCount);
       gAudioConfigCopy(rspTask);
       gAudioFlushPending = 1;

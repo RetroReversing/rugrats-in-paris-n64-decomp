@@ -20,7 +20,7 @@ typedef struct VoiceUser {
 } VoiceUser;
 
 extern VoiceHandle gVoiceSlotLinks[];
-extern u8 gVoiceLookupTable[];
+extern u8 gVoiceGroupHeadSlot[];
 extern VoiceLink gVoiceGroupLinks[];
 extern u16 gVoiceScanHead;
 
@@ -39,7 +39,7 @@ extern u16 gVoiceScanHead;
         if (slot != 0xFF) {
             gVoiceSlotLinks[slot].chain = handle->chain;
         } else {
-            gVoiceLookupTable[voice->owner] = handle->chain;
+            gVoiceGroupHeadSlot[voice->owner] = handle->chain;
         }
         nextHandleIndex = handle->chain;
         if (nextHandleIndex != 0xFF) {

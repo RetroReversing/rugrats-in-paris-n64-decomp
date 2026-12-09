@@ -20,20 +20,20 @@ void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 extern u8 gResourceCacheReady;
 extern s32 gCachedResourceList;
 extern s32 gInUseSecondaryList;
-extern s32 gPendingFreeC;
+extern s32 gResourcePendingFreeList;
 extern M2C_UNK gResourceCacheMsgBuf;
 extern s32 gCachedSecondaryHead;
 extern M2C_UNK gResourceCacheMsgQueue;
-extern s32 gPendingFreeHead;
+extern s32 gPendingFreeList;
 
 /* Runs once: clears the resource cache lists and creates the message queue used for resource requests. Always returns 1. */ s32 initResourceCache(void) {
     if (gResourceCacheReady != 1) {
         gResourceCacheReady = 1;
         gCachedResourceList = 0;
-        gPendingFreeC = 0;
+        gResourcePendingFreeList = 0;
         gCachedSecondaryHead = 0;
         gInUseSecondaryList = 0;
-        gPendingFreeHead = 0;
+        gPendingFreeList = 0;
         osCreateMesgQueue(&gResourceCacheMsgQueue, (s32) &gResourceCacheMsgBuf, 2);
     }
     return 1;

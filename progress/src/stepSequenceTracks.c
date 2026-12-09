@@ -1,7 +1,7 @@
 s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 processSoundRequest(void *, s32, s32);
 s32 voiceStoreParam(s32, u8, u8, s32);
-extern u8 D_80072EA7;
+extern u8 gSeqMidiBankIndex;
 extern u8 gSeqPlayerFlagBit;
 
 typedef struct { s32 w[2]; } Pair;
@@ -92,7 +92,7 @@ s32 stepSequenceTracks(void)
                                 }
                             }
                         } else if ((((u32)evA >> 7) & 1) & (evB == 1)) {
-                            voiceStoreParam(0x82, chan, D_80072EA7, evA & 0x7F);
+                            voiceStoreParam(0x82, chan, gSeqMidiBankIndex, evA & 0x7F);
                         } else if ((evA & 0x80) && (evB & 0x80)) {
                             s32 cmd = evB & 0x7F;
                             if (cmd == 0x68) {
@@ -101,7 +101,7 @@ s32 stepSequenceTracks(void)
                                     gSequenceState->fF4 = 0;
                                 }
                             } else {
-                                voiceStoreParam(cmd, chan, D_80072EA7, evA & 0x7F);
+                                voiceStoreParam(cmd, chan, gSeqMidiBankIndex, evA & 0x7F);
                             }
                         } else if ((evA != 0) | (evB != 0)) {
                             s32 key;
@@ -133,7 +133,7 @@ s32 stepSequenceTracks(void)
                                     }
                                     voice = node;
                                     if (voice) {
-                                        patch = startSoundNote(patch, evA & 0xFF, evB & 0xFF, 0x40, chan, D_80072EA7, 0, key, gSequenceState->ctab[key], gSeqPlayerFlagBit ? -1 : 0);
+                                        patch = startSoundNote(patch, evA & 0xFF, evB & 0xFF, 0x40, chan, gSeqMidiBankIndex, 0, key, gSequenceState->ctab[key], gSeqPlayerFlagBit ? -1 : 0);
                                         if (patch != -1) {
                                             voice->id = patch;
                                             { EV *q = (EV *)((char *)gSequenceState + trackBase);

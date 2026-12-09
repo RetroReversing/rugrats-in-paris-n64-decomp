@@ -3,9 +3,9 @@ typedef struct {
 } TableEntry;
 
 extern volatile s32 gLoadedGroupEntryCount;
-extern s32 gLoadedGroups;
-extern u16 gLoadedGroupIds, sortedEntryExtras, sortedEntryRefs;
-extern TableEntry sortedEntries[];
+extern s32 gSceneGroupTable;
+extern u16 gLoadedGroupIds, gSceneGroupExtras, sortedEntryRefs;
+extern TableEntry gSceneGroupTableShifted[];
 void workerLockAcquire(void);
 void workerLockRelease(void);
 
@@ -41,7 +41,7 @@ scanned:
     shiftIndex = entryCount - 1;
     if (shiftIndex >= insertIndex) {
         volatile s64 padding;
-        TableEntry *base = sortedEntries;
+        TableEntry *base = gSceneGroupTableShifted;
         dst = &base[shiftIndex];
         --base;
         src = &base[shiftIndex];
@@ -73,8 +73,8 @@ insert:
     {
     s32 insertOffset = insertIndex * 12;
     *(u16 *)((u8 *)&gLoadedGroupIds + insertOffset) = key;
-    *(const void **)((u8 *)&gLoadedGroups + insertOffset) = value;
-    *(u16 *)((u8 *)&sortedEntryExtras + insertOffset) = extra;
+    *(const void **)((u8 *)&gSceneGroupTable + insertOffset) = value;
+    *(u16 *)((u8 *)&gSceneGroupExtras + insertOffset) = extra;
     *(u16 *)((u8 *)&sortedEntryRefs + insertOffset) = 1;
     }
     workerLockRelease();

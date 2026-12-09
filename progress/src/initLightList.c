@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
 s32 allocChunkData(s32);                             /* extern */
 extern s32 gLightList;
-extern s8 gAmbientSaturated;
+extern s8 gAmbientSaturatedFlag;
 extern s32 gFreeLightList;
 extern s32 gLightPoolBase;
 extern f32 gAmbientColor;
@@ -35,7 +35,7 @@ void initLightList(s32 lightCount) {
     gFreeLightList = pool;
     linkStridedChain(pool, lightCount, 8);
     gLightList = 0;
-    gAmbientSaturated = 1;
+    gAmbientSaturatedFlag = 1;
     gAmbientColor = 1.0f;
     gAmbientColorG = 1.0f;
     gAmbientColorB = 1.0f;

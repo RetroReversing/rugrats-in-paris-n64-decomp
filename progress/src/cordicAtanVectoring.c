@@ -1,5 +1,5 @@
 /* CORDIC vectoring-mode arctangent: rotates (x, y) toward the x axis with shrinking steps and accumulates the angle in z. */
-extern s64 cordicAtanTable[]; extern f64 D_80066B80; extern f64 func_80055CD0(s64);
+extern s64 cordicAtanTable[]; extern f64 sF64FixedScale2p60; extern f64 func_80055CD0(s64);
 void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
     s64 x = xin;
     s64 angle = 0;
@@ -18,5 +18,5 @@ void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
         x = nextX;
         i++;
     } while (i < 52);
-    *out = func_80055CD0(angle) / D_80066B80;
+    *out = func_80055CD0(angle) / sF64FixedScale2p60;
 }

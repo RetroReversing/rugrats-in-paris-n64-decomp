@@ -8,7 +8,7 @@ extern s32 *gSlotActiveList;
 extern s32 *gSlotFreeList;
 extern s32 gAudioBuffer;
 extern u16 gAudioLogCount;
-extern s32 gAudioLogCursor;
+extern s32 gAudioLogWritePos;
 extern s32 gAudioLogBytes;
 
 typedef struct { int field_0; int field_4; int field_8; } __repair_record_temp_v1;
@@ -54,7 +54,7 @@ loop_11:
         }
     }
     newLogBytes = gAudioLogBytes + 0xC;
-    logCursor = gAudioLogCursor;
+    logCursor = gAudioLogWritePos;
     (*(s16 *)((char *)(entry) + 0x10)) = 2;
     (*(s32 *)((char *)(entry) + 0xC)) = key;
     gAudioLogBytes = newLogBytes;
@@ -62,7 +62,7 @@ loop_11:
     logRecord = (((gAudioLogCount * 0xC))) + ((gAudioBuffer));
     (((__repair_record_temp_v1*)logRecord)->field_4) = key;
     (((__repair_record_temp_v1*)logRecord)->field_0) = 0x100;
-    gAudioLogCursor = logCursor;
+    gAudioLogWritePos = logCursor;
     ++gAudioLogCount;
     (((__repair_record_temp_v1*)logRecord)->field_8) = (s32) (((__repair_field_8 *)entry)->value);
     return (((__repair_field_8 *)entry)->value);

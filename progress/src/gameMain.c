@@ -39,7 +39,7 @@ extern f32 gEffectOriginZ;
 extern f32 gEffectTargetPosX;
 extern f32 gEffectTargetPosY;
 extern f32 gEffectTargetPosZ;
-extern Struct28 D_800BFE84[2];
+extern Struct28 gDebrisSlotHandles[2];
 extern s32 gFrameCounter;
 extern Controller gControllers[4];
 extern s32 gTextureCursor;
@@ -59,7 +59,7 @@ extern void buildFrameSetupDl(void);
         gDebrisSlotOwnerHandle[i].unk0 = -1;
         gSceneSlotRecords[i].unk0 = -1;
         gSlotEventHandles[i] = -1;
-        D_800BFE84[i].unk0 = -1;
+        gDebrisSlotHandles[i].unk0 = -1;
     }
     initMainHeapAndPools();
     bootGameSystems(0x140, 0xF0);

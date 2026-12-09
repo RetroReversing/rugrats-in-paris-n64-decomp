@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
-extern M2C_UNK gSfxSlotLabelTable;
+extern M2C_UNK gSfxSlotNameTable;
 extern void *gActiveMenu;
 extern u16 gSelectedSfxSlot;
 
 /* Copies the label of the currently selected SFX slot to the end of the active menu's text buffer. */ void appendSelectedSfxLabel(void) {
-    strcpyToEnd(M2C_FIELD(gActiveMenu, s32 *, 0x18) + 8, *(&gSfxSlotLabelTable + gSelectedSfxSlot));
+    strcpyToEnd(M2C_FIELD(gActiveMenu, s32 *, 0x18) + 8, *(&gSfxSlotNameTable + gSelectedSfxSlot));
 }

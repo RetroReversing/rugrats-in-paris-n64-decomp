@@ -29,7 +29,7 @@ extern void *gMenuCursor;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern u8 gMenuRunState;
-extern s16 gMenuFocusedItem;
+extern s16 gMenuFocusedItemId;
 extern M2C_UNK fadeSpriteAlpha;
 extern M2C_UNK setSpriteTintMauve;
 extern M2C_UNK setObjectPulseHigh;
@@ -119,7 +119,7 @@ block_26:
                 if ((M2C_FIELD(menuItem, s32 *, 8) & 0xF0000) != (M2C_FIELD(gActiveMenu, s32 *, 8) & 0xF0000)) {
                     createEffectTask(&runSpriteFadeOutTask, 0, 0, 0xC3, 0x800, 0x80, 0);
                 }
-                gMenuFocusedItem = itemId;
+                gMenuFocusedItemId = itemId;
                 runSpriteSlideTasks(menuItem, focused);
                 break;
             case 0x5000:

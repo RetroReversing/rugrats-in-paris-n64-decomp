@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK heapFree(M2C_UNK *);                   /* extern */
 extern M2C_UNK *gCachedResourceList;
 extern M2C_UNK *gInUseSecondaryList;
-extern M2C_UNK *gPendingFreeC;
+extern M2C_UNK *gResourcePendingFreeList;
 extern M2C_UNK *gCachedSecondaryHead;
-extern M2C_UNK *gPendingFreeHead;
+extern M2C_UNK *gPendingFreeList;
 
 /* Frees every block still queued on the five pending-free lists, emptying each list as it goes. */ s32 freePendingBlockLists(void) {
     M2C_UNK *block;
@@ -39,9 +39,9 @@ loop_1:
             goto loop_1;
         }
     }
-    while (gPendingFreeC != NULL) {
-        blockB = gPendingFreeC;
-        gPendingFreeC = *blockB;
+    while (gResourcePendingFreeList != NULL) {
+        blockB = gResourcePendingFreeList;
+        gResourcePendingFreeList = *blockB;
         heapFree(blockB);
     }
     if (gCachedSecondaryHead != NULL) {
@@ -58,12 +58,12 @@ loop_6:
         gInUseSecondaryList = *blockD;
         heapFree(blockD);
     }
-    if (gPendingFreeHead != NULL) {
+    if (gPendingFreeList != NULL) {
         do {
-            blockE = gPendingFreeHead;
-            gPendingFreeHead = *blockE;
+            blockE = gPendingFreeList;
+            gPendingFreeList = *blockE;
             heapFree(blockE);
-        } while (gPendingFreeHead != NULL);
+        } while (gPendingFreeList != NULL);
     }
     return 1;
 }

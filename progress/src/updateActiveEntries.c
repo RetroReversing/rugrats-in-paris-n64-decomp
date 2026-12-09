@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateNodeList(s32);                         /* extern */
-extern s32 gActiveEntryList;
+extern s32 gActiveEntryHead;
 
 /* Runs one update pass over the active entry list each frame. */ void updateActiveEntries(void) {
-    updateNodeList(gActiveEntryList);
+    updateNodeList(gActiveEntryHead);
 }

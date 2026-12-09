@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 
 M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
 s32 allocChunkData(s32);                             /* extern */
-extern s32 gUpdateHandlerList;
-extern s32 D_800BDCB0;
+extern s32 gUpdateHandlerHead;
+extern s32 gEntryPoolCount;
 extern s32 gCallbackSlotList;
-extern s32 gEntryTable;
+extern s32 gEntryPoolBase;
 extern s32 gFreeEntryList;
-extern s32 gActiveEntryList;
+extern s32 gActiveEntryHead;
 
 /* Allocates a pool of count 0x1C-byte entries, chains them into the free list, and clears the active and callback lists. */ void initEntryPoolSlots(s32 count) {
     s32 pool;
 
     pool = allocChunkData(count * 0x1C);
-    gEntryTable = pool;
+    gEntryPoolBase = pool;
     linkStridedChain(pool, count, 0x1C);
-    gActiveEntryList = 0;
+    gActiveEntryHead = 0;
     gCallbackSlotList = 0;
-    gUpdateHandlerList = 0;
-    D_800BDCB0 = count;
-    gFreeEntryList = gEntryTable;
+    gUpdateHandlerHead = 0;
+    gEntryPoolCount = count;
+    gFreeEntryList = gEntryPoolBase;
 }

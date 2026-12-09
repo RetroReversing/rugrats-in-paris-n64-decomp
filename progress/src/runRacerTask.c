@@ -116,7 +116,7 @@ extern s32 gDebrisOwner;
 extern s32 gResourceRequestList;
 extern s32 splashSetBaseId[];
 extern f32 D_801235C8[];
-extern RcVec3 gWaypointPositions[];
+extern RcVec3 gRacerWaypointPositions[];
 extern u8 bounceActorOnHit[];
 extern u8 spawnDebrisAtFixedPos[];
 extern s32 D_80123538[];
@@ -126,7 +126,7 @@ extern u16 D_80123BCE[];
 extern u16 D_80123BDA;
 extern f32 D_80123BE4;
 extern RcActor *D_80123BE8;
-extern void *gEffectTrackTable;
+extern void *gEffectTrackSetTable;
 
 extern RcVec3 D_80123640[];
 #define gPathPoints D_80123640
@@ -221,9 +221,9 @@ extern RcRow D_801234C0[];
         obj->pos.z = gLinkedActors[0]->pos.z + s * 256.0f;
         obj->rot = gLinkedActors[0]->rot;
     } else {
-        obj->pos.x = gWaypointPositions[start].x;
-        obj->pos.y = gWaypointPositions[start].y;
-        obj->pos.z = gWaypointPositions[start].z;
+        obj->pos.x = gRacerWaypointPositions[start].x;
+        obj->pos.y = gRacerWaypointPositions[start].y;
+        obj->pos.z = gRacerWaypointPositions[start].z;
         obj->rot = gStartAngles[start];
     }
     obj->unk194 = 4;
@@ -234,7 +234,7 @@ extern RcRow D_801234C0[];
     *(RcActor **)gCurrentTask->data = obj;
     initTrackTiming(obj, gRaceRows[rowIdx].timingA, gRaceRows[rowIdx].timingB, 10, 0, 8);
     obj->inst->track->flags |= 4;
-    initTrackSet(getTableItem(gEffectTrackTable, D_80123538[rowIdx * 2]), obj->inst->track, 0);
+    initTrackSet(getTableItem(gEffectTrackSetTable, D_80123538[rowIdx * 2]), obj->inst->track, 0);
     hopTimer = 0x12;
     hopVel = 10.24f;
     voice = playSfx(gRaceRows[rowIdx].sfx);
@@ -300,9 +300,9 @@ extern RcRow D_801234C0[];
                     seg = *path++;
                     if (seg == 0xFE) {
                         point = *path;
-                        waypoint.x = gWaypointPositions[point].x;
-                        waypoint.y = gWaypointPositions[point].y;
-                        waypoint.z = gWaypointPositions[point].z;
+                        waypoint.x = gRacerWaypointPositions[point].x;
+                        waypoint.y = gRacerWaypointPositions[point].y;
+                        waypoint.z = gRacerWaypointPositions[point].z;
                         path++;
                     } else {
                         waypoint.x = gPathPoints[seg].x;
@@ -347,7 +347,7 @@ extern RcRow D_801234C0[];
                 } else {
                     advanceRacerRow(obj, rowIdx);
                 }
-                initTrackSet(getTableItem(gEffectTrackTable, D_80123538[rowIdx * 2 + 1]), obj->inst->track, 0);
+                initTrackSet(getTableItem(gEffectTrackSetTable, D_80123538[rowIdx * 2 + 1]), obj->inst->track, 0);
                 do {
                     obj->pos.x = D_80123BC0.x;
                     obj->pos.y = D_80123BC0.y;

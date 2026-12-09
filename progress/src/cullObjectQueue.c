@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 s32 boxVisibleWithDepth(void *, void *, s32, void *);
 void updateMirroredCoord(void *, void *);
 extern s32 gSkippedObjCount;
-extern s32 gCullCounter;
+extern s32 gCulledObjectCount;
 
 /* Walks the active object list, moving each object with no owner, a skip flag, or no visible box onto freeList; gSkippedObjCount receives the running cull total. */ void cullObjectQueue(s32 **activeList, s32 **freeList) {
     s32 *obj;
@@ -28,7 +28,7 @@ extern s32 gCullCounter;
                 *cursor = M2C_FIELD(obj, s32 **, 0);
                 M2C_FIELD(obj, s32 **, 0) = *freeList;
                 *freeList = obj;
-                gCullCounter += 1;
+                gCulledObjectCount += 1;
                 continue;
             }
             visible = boxVisibleWithDepth((s8 *)owner + 0x14, (s8 *)obj + 0x10, M2C_FIELD(owner, s32 *, 0x2C) + 0x14, (s8 *)obj + 0x18);
@@ -38,12 +38,12 @@ extern s32 gCullCounter;
                 *cursor = M2C_FIELD(obj, s32 **, 0);
                 M2C_FIELD(obj, s32 **, 0) = *freeList;
                 *freeList = obj;
-                gCullCounter += 1;
+                gCulledObjectCount += 1;
                 continue;
             }
             M2C_FIELD(obj, s32 *, 4) |= 0x10000;
             cursor = (s32 **)obj;
         } while (*cursor != NULL);
     }
-    gSkippedObjCount = gCullCounter;
+    gSkippedObjCount = gCulledObjectCount;
 }

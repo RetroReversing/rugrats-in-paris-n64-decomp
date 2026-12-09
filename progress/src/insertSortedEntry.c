@@ -3,7 +3,7 @@ s32 workerLockRelease();
 typedef struct { s32 value; u16 key; u16 count; } Entry;
 typedef struct { u16 cnt; u16 start; } Bucket;
 extern s32 gSortedEntryCount;
-extern u16 gSortedNextFree;
+extern u16 gSortedNextFreeSlot;
 extern Bucket gSortedEntryBuckets[];
 extern Entry gSortedEntries[];
 
@@ -26,8 +26,8 @@ s32 insertSortedEntry(u16 key, s32 value)
     bucket = wideKey >> 6;
     cnt = gSortedEntryBuckets[bucket].cnt;
     if (cnt == 0) {
-        idx = gSortedNextFree;
-        gSortedEntryBuckets[bucket].start = gSortedNextFree;
+        idx = gSortedNextFreeSlot;
+        gSortedEntryBuckets[bucket].start = gSortedNextFreeSlot;
         start = idx;
     } else {
         start = gSortedEntryBuckets[bucket].start;

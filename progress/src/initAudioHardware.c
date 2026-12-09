@@ -1,7 +1,7 @@
 extern s32 gSilenceThreadObj;
 extern s32 gSilenceThreadStack;
 extern s32 gAudioMsgBuf;
-extern s8 gAudioEventMsg;
+extern s8 gAudioAiEventPayload;
 s32 initAudioMixer(s32 *, s32, s32, s32);
 unsigned int initAudioSyncQueue();
 s32 osAiSetFrequency(s32);
@@ -25,7 +25,7 @@ s32 initAudioHardware(s32 *sampleRate, u16 param1, u16 param2, u32 flags)
   s32 actualRate;
   s32 stack;
   u8 mode;
-  s8 *eventMsg = &gAudioEventMsg;
+  s8 *eventMsg = &gAudioAiEventPayload;
   gAudioHaltFlag = 0;
   initAudioSyncQueue();
   gAudioHighRate = (flags >> 0x14) & 1;

@@ -118,7 +118,7 @@ extern u16 D_80125AD0;
 extern s16 D_80125AD4;
 extern u16 D_80125AE4;
 extern s16 gLinkedGroundStage;
-extern s16 gPlayerControlLocked;
+extern s16 gPlayerInputLocked;
 extern s32 *D_80125AF8;
 extern s16 D_80125AFC;
 extern s32 freeEffectDebris;
@@ -267,10 +267,10 @@ extern Actor_8012C7CC *gLinkedActors;
                             playerActor->velX = cosRad(playerActor->rotY) * -256.0f;
                             playerActor->velZ = sinRad(playerActor->rotY) * -256.0f;
                         }
-                        if ((D_80125AFC > 0) && (gPlayerControlLocked == 0)) {
+                        if ((D_80125AFC > 0) && (gPlayerInputLocked == 0)) {
                             D_80125AFC -= 1;
                         }
-                        gPlayerControlLocked = 1;
+                        gPlayerInputLocked = 1;
                     }
                 }
             }
