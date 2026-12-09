@@ -23,7 +23,7 @@ s32 randomSymmetric(s32); /* matched callee */
 s32 rollPercent(s32); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern f64 D_80063B58;
-extern f64 D_80063B60;
+extern f64 gDebrisFallScale;
 extern s32 gMenuStateBlock;
 
 /* Spawns count debris objects scattered around origin, each with a random scale, fall speed and colour set chosen by colorStyle. */ void func_80003CAC(void *origin, s32 count, s16 yOffset, s16 colorStyle) {
@@ -62,7 +62,7 @@ if (i < (count & 0xFFFF)) {
                         M2C_FIELD(debris, f32 *, 0xF4) = (f32) ((f32) ((f64) randomSymmetric(1) * unitScale) / 100.0f);
                         M2C_FIELD(debris, f32 *, 0xF8) = (f32) ((f32) ((f64) randomRange(0, 3) * unitScale) / 100.0f);
                         M2C_FIELD(debris, f32 *, 0xFC) = (f32) ((f32) ((f64) randomSymmetric(1) * unitScale) / 100.0f);
-                        fallSpeed = (f64) randomSymmetric(0x14) * D_80063B60;
+                        fallSpeed = (f64) randomSymmetric(0x14) * gDebrisFallScale;
                         M2C_FIELD(debris, s16 *, 0x12A) = 0x11;
                         M2C_FIELD(debris, s8 *, 0x11C) = -7;
                         M2C_FIELD(debris, f32 *, 0x104) = -2.048f;

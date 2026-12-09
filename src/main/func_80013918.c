@@ -21,7 +21,7 @@ void setSpriteDrawCommandPlayer3(void);
 void setSpriteDrawCommandPlayer4(void);
 void pulsePlayerCursors(void);
 void pulseSelectedItems(void);
-extern Tbl6 D_80065E5C;
+extern Tbl6 gPlayerCursorToChoiceMap;
 extern s32 gMenuRoundCounter;
 extern char gSlotMenuState[];
 extern s16 gShuffledSlots[4];
@@ -42,7 +42,7 @@ extern u8 gNumPlayers[];
 extern u8 gPickupTimers[];
 
 /* Moves each player's menu cursor from the pad input, locks in choices, and once every player has locked in, reshuffles the slots and resets the menu. */ void func_80013918(void) {
-    Tbl6 choiceTable = D_80065E5C;
+    Tbl6 choiceTable = gPlayerCursorToChoiceMap;
     u32 i;
     u32 j;
     u32 k;

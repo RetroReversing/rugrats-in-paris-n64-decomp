@@ -6,8 +6,8 @@
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */
 extern s32 gPitchUpRatios;
 extern s32 gPitchDownRatios;
-extern f64 D_80066680;
-extern f64 D_80066688;
+extern f64 sF64TwoPow32PitchWrap;
+extern f64 sF64TwoPow32PitchWrapEq;
 extern s32 gAudioOutputRate;
 
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */ s32 func_80039B28(s32 targetNote, u32 pitch) {
@@ -34,7 +34,7 @@ extern s32 gAudioOutputRate;
         fraction = pitchValue & 0xFFFFFF;
         fractionF64 = (f64) fraction;
         if (fraction < 0) {
-            fractionF64 += D_80066680;
+            fractionF64 += sF64TwoPow32PitchWrap;
         }
         fractionF32 = (f32) fractionF64;
         if (currentNote < targetNoteIdx) {
@@ -46,7 +46,7 @@ extern s32 gAudioOutputRate;
         fractionEq = pitchValue & 0xFFFFFF;
         fractionF64Eq = (f64) fractionEq;
         if (fractionEq < 0) {
-            fractionF64Eq += D_80066688;
+            fractionF64Eq += sF64TwoPow32PitchWrapEq;
         }
         fractionF32Scaled = (f32) fractionF64Eq;
     }

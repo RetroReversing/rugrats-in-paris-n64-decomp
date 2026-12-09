@@ -22,7 +22,7 @@ M2C_UNK setAudioVoiceRate(s32, s32);
 M2C_UNK updateVoiceGains(s32, s32, s32, s32, s32);
 s32 claimVoiceSlot(s32);
 extern u8 gAudioReady;
-extern f64 D_800666D0;
+extern f64 sF64TwoPow32UnsignedCvt;
 extern M2C_UNK gAudioVoiceTable;
 extern M2C_UNK gAudioVoiceLoopStart;
 extern M2C_UNK D_801123A0;

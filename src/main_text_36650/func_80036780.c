@@ -19,7 +19,7 @@ typedef struct AudioEnvelope {
     u8 state5C;
 } AudioEnvelope;
 
-extern f64 D_800665A8;
+extern f64 sF64TwoPow32EnvTimer;
 extern u32 gAudioOutputRateHz;
 
 /* Advances an audio envelope's fade one tick: it starts a new ramp from its peak when
@@ -73,7 +73,7 @@ block_18:
             timer = env->timer50;
             timerFraction64 = (f64) timer;
             if (timer < 0) {
-                timerFraction64 += D_800665A8;
+                timerFraction64 += sF64TwoPow32EnvTimer;
             }
             timerFraction = (f32) timerFraction64 / ((f32) env->stepCount48 * 65536.0f);
         } else {

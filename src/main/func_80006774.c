@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80063BD8;
+extern f64 gSparkDebrisSpinDegToRad;
 
 /* Spawns count spark debris pieces around origin, each with random scale, drift, and spin. */ void func_80006774(s32 count, void *origin) {
     f32 __repair_pin_0;
@@ -49,7 +49,7 @@ extern f64 D_80063BD8;
                 M2C_FIELD(debris, f32 *, 0xF4) = (f32) -velX;
             }
             M2C_FIELD(debris, f32 *, 0xF8) = (f32) ((f32) randomRange(0xC00, 0x1200) / (__repair_pin_0 = 1000.0f));
-            spin = (f64) randomSymmetric(0xA) * D_80063BD8;
+            spin = (f64) randomSymmetric(0xA) * gSparkDebrisSpinDegToRad;
             i += 1;
             M2C_FIELD(debris, s16 *, 0x12A) = 8;
             M2C_FIELD(debris, s8 *, 0x11C) = -0x10;

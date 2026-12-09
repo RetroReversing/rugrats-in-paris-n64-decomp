@@ -24,8 +24,8 @@ float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(s32, s32);                /* extern */
 extern s32 gEffectSpriteDescTable;
-extern f64 D_80063B90;
-extern f64 D_80063B98;
+extern f64 gSparkFanVelocityScale;
+extern f64 gSparkSpinDegToRad;
 extern s32 gMenuStateBlock;
 
 /* Spawns a fan of short-lived sparks at origin, spread across a half circle around baseAngle, each with random size, speed and spin. */ void func_80005798(void *origin, f32 baseAngle, s32 count) {
@@ -70,7 +70,7 @@ extern s32 gMenuStateBlock;
         (*(f32 *)((s8 *)spark + 0xFC)) = (f32) (spreadSpeed * sinDir);
         (*(f32 *)((s8 *)spark + 0xF8)) = velY;
         i += 1;
-        spin = (f64) randomSymmetric(0xA) * D_80063B98;
+        spin = (f64) randomSymmetric(0xA) * gSparkSpinDegToRad;
         (*(s32 *)((s8 *)spark + 0x10C)) = 0x80606060;
         (*(s16 *)((s8 *)spark + 0x12A)) = 0xA;
         (*(s8 *)((s8 *)spark + 0x11C)) = -0xC;

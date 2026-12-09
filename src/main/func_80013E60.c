@@ -34,7 +34,7 @@ void updatePlayerMenuSelection(void);
 
 extern Item gBonusItemTable[];
 extern char gMsgChoosePlayerDesc[];
-extern Table D_80065E68;
+extern Table gPlayerSelectItemTable;
 extern void (*gMenuNextHandler)(void);
 extern u8 gPlayerInputLock[4];
 extern s32 gMenuItemIndex;
@@ -47,7 +47,7 @@ extern struct { u8 value; } gNumPlayers;
 
 /* Scene setup: spawns the static item table and the bonus table as objects, then one indicator object per player (count in gNumPlayers), and installs the update handler. */
 void func_80013E60(void) {
-    Table staticItems = D_80065E68;
+    Table staticItems = gPlayerSelectItemTable;
     u32 idx;
     Item *cursor;
     Obj *obj;

@@ -16,7 +16,7 @@ s32 osYieldThread();
 s32 updateVoiceRingBuffers();
 extern s32 gRspMainUcode;
 extern s32 gRspUcodeDataSection;
-extern s32 D_80062110;
+extern s32 gAudioRspDataTable;
 extern s32 D_80069370;
 extern s32 D_80069374;
 extern s32 *D_80069378;
@@ -263,7 +263,7 @@ void func_8003814C(void)
       D_8006937C = ((s32) (&gRspMainUcode)) - inline_fn2();
       D_80069380 = &gRspUcodeDataSection;
       D_80069384 = 0x1000;
-      D_80069388 = &D_80062110;
+      D_80069388 = &gAudioRspDataTable;
       D_80069374 = 0;
       D_80069378 = &gRspBootUcode;
       D_8006938C = 0x800;

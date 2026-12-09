@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK debugPrintf(M2C_UNK *, s32, s32, s32);    /* extern */
-extern M2C_UNK D_8006649C;
+extern M2C_UNK gHeapBlockRangeFmt;
 
 /* Debug-prints a heap block's start address, end address and size. */ void func_80027650(void *block) {
     s32 start;
@@ -27,5 +27,5 @@ extern M2C_UNK D_8006649C;
 
     start = M2C_FIELD(block, s32 *, 4);
     size = M2C_FIELD(block, s32 *, 8);
-    debugPrintf(&D_8006649C, start, (start + size) - 1, size);
+    debugPrintf(&gHeapBlockRangeFmt, start, (start + size) - 1, size);
 }

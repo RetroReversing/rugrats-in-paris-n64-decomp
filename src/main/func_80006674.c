@@ -22,7 +22,7 @@ void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 void *allocChunkData(s32); /* matched callee */
 M2C_UNK updateEffectObject(void *);                      /* extern */
-extern f64 D_80063BD0;
+extern f64 gEffectSpinDegToRad;
 
 /* Spawns an effect object at pos with the given lifetime, a random upward velocity, and a chunk data block that drives its update. */ void func_80006674(void *pos, f32 lifetime) {
     void *chunk;
@@ -34,7 +34,7 @@ extern f64 D_80063BD0;
         M2C_FIELD(effect, f32 *, 0xA4) = (f32) M2C_FIELD(pos, f32 *, 0);
         M2C_FIELD(effect, f32 *, 0xA8) = (f32) M2C_FIELD(pos, f32 *, 4);
         M2C_FIELD(effect, f32 *, 0xAC) = (f32) M2C_FIELD(pos, f32 *, 8);
-        randomVel = (f64) randomSymmetric(0xA) * D_80063BD0;
+        randomVel = (f64) randomSymmetric(0xA) * gEffectSpinDegToRad;
         M2C_FIELD(effect, f32 *, 0xE4) = lifetime;
         M2C_FIELD(effect, f32 *, 0xE0) = lifetime;
         M2C_FIELD(effect, M2C_UNK (**)(void *), 0x90) = updateEffectObject;

@@ -8,7 +8,7 @@ s32 markDataBankSlotLoaded(void *);
 s32 osRecvMesg(s32 *, s32, s32);
 s32 osSendMesg(s32 *, s32, s32);
 s32 startAudioVoice(u8, s32, s32, s32, s32, s32, s32, s32, s32 *, s32);
-extern f64 D_80066560;
+extern f64 sU32ToF64MagicBias;
 extern u16 D_80068080;
 extern u8 gDataBankValue1;
 extern u8 gDataBankValue2;

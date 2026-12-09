@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
-extern f64 D_80066358;
+extern f64 gDoubleConst_2_0_EulerHalf;
 
 /* Converts three Euler angles to a quaternion stored as x, y, z, w at quat. Each angle is halved before its sine and cosine. */
 void func_80023664(f32 angleX, f32 angleY, f32 angleZ, void *quat) {
@@ -37,9 +37,9 @@ void func_80023664(f32 angleX, f32 angleY, f32 angleZ, void *quat) {
     f32 sinYcosZ;
     f32 cosYsinZ;
 
-    halfX = (f32) ((f64) angleX / D_80066358);
-    halfY = (f32) ((f64) angleY / D_80066358);
-    halfZ = (f32) ((f64) angleZ / D_80066358);
+    halfX = (f32) ((f64) angleX / gDoubleConst_2_0_EulerHalf);
+    halfY = (f32) ((f64) angleY / gDoubleConst_2_0_EulerHalf);
+    halfZ = (f32) ((f64) angleZ / gDoubleConst_2_0_EulerHalf);
     sinX = sinRad(halfX);
     sinY = sinRad(halfY);
     sinZ = sinRad(halfZ);

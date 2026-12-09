@@ -6,8 +6,8 @@
 s32 osRecvMesg(s32 *, s32, s32);    /* extern */
 s32 osSendMesg(s32 *, s32, s32);    /* extern */
 extern u8 gDataBankUpdateEnabled;
-extern f64 D_80066568;
-extern f64 D_80066570;
+extern f64 gF64TwoPow32;
+extern f64 sU32ToF64MagicBiasAlt;
 extern s32 gDataBankReady;
 extern s32 D_800680E8;
 extern s32 gDataBankElapsedTicks;

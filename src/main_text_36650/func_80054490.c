@@ -15,8 +15,8 @@ char *strcpy(char *dst, const char *src);
 void *memcpy(void *dst, const void *src, u32 n);
 
 extern char gCharTypeTable[];
-extern char D_80061C30[];
-extern char D_80061C44[];
+extern char gDigitCharsLower[];
+extern char gDigitCharsUpper[];
 extern char gExponentLetter;
 extern s32 gTextBufRemaining;
 extern char *gTextBufCursor;
@@ -25,7 +25,7 @@ extern s8 gKeepFractionZeros;
 extern char D_801171B0[];
 extern char D_801171B1[];
 extern char gFreeListHead[];
-extern char D_80066C20[];
+extern char sStrNullPointer[];
 
 /* printf-style formatter: copies literal text into buffer and expands each %-conversion
  * (flags, width, precision, integers, floats, strings) using the varargs in args. Returns the count written. */
@@ -102,7 +102,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         }
         isFloat = 0;
         isSigned = 0;
-        gDigitChars = D_80061C30;
+        gDigitChars = gDigitCharsLower;
         base = 10;
     again:
         switch (ch) {
@@ -114,7 +114,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             base = 8;
             goto unsign;
         case 'X':
-            gDigitChars = D_80061C44;
+            gDigitChars = gDigitCharsUpper;
         case 'x':
             base = 16;
         unsign:
@@ -128,7 +128,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         case 's':
             str = VA_ARG(args, char *);
             if (str == 0) {
-                str = D_80066C20;
+                str = sStrNullPointer;
             }
             strLen = strlen(str);
             if (prec != 0 && prec < strLen) {
@@ -252,7 +252,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         case 'p':
             flags = 0;
             prec = 8;
-            gDigitChars = D_80061C44;
+            gDigitChars = gDigitCharsUpper;
             base = 16;
             goto integer;
         case 'h':

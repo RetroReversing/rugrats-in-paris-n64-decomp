@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 extern M2C_UNK gEffectSpriteDescTable;
-extern f64 D_80063B68;
+extern f64 gSpinDegToRad;
 
 /* Spawns a short-lived effect at pos with the given scale and a random spin, if the spawn succeeds. */ void func_80004C88(void *pos, f32 scale) {
     f64 spin;
@@ -32,7 +32,7 @@ extern f64 D_80063B68;
         M2C_FIELD(effect, f32 *, 0xA4) = (f32) M2C_FIELD(pos, f32 *, 0);
         M2C_FIELD(effect, f32 *, 0xA8) = (f32) M2C_FIELD(pos, f32 *, 4);
         M2C_FIELD(effect, f32 *, 0xAC) = (f32) M2C_FIELD(pos, f32 *, 8);
-        spin = (f64) randomSymmetric(0xA) * D_80063B68;
+        spin = (f64) randomSymmetric(0xA) * gSpinDegToRad;
         M2C_FIELD(effect, s16 *, 0x12A) = 0xA;
         M2C_FIELD(effect, f32 *, 0xE4) = scale;
         M2C_FIELD(effect, f32 *, 0xE0) = scale;

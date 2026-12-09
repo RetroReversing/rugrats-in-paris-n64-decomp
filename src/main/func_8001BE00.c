@@ -28,7 +28,7 @@ extern M2C_UNK D_5E8E8;
 extern M2C_UNK D_5E928;
 extern s32 gFrameSetupFillColorCmd;
 extern s32 gFrameSetupRdpCmds;
-extern f64 D_800661D0;
+extern f64 gPerspNormNumerator;
 extern M2C_UNK D_800BECB8;
 extern u8 gSceneParamA;
 extern s32 D_80119878;
@@ -80,7 +80,7 @@ void func_8001BE00(void) {
     M2C_FIELD(dl1, s32 *, 0) = 0xDA380007;
     M2C_FIELD(dl1, M2C_UNK **, 4) = &D_119878;
     farPlane = getFrustumNear();
-    scale = D_800661D0 / (f64) (-farPlane - getFrustumFar());
+    scale = gPerspNormNumerator / (f64) (-farPlane - getFrustumFar());
     dl2 = gDlWritePtr;
     gDlWritePtr = dl2 + 8;
     M2C_FIELD(dl2, s32 *, 0) = 0xDB0E0000;

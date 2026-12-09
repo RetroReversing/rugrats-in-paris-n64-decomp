@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80066690;
-extern f64 D_80066698;
+extern f64 sF64TwoPow31Trunc;
+extern f64 sF64TwoPow32Trunc;
 
 /* Truncates a double to u32 and converts it back to a double. */
 f64 func_80039C44(f64 value) {

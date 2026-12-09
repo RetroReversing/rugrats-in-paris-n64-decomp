@@ -6,9 +6,9 @@ s32 slotFindOrAlloc();
 s32 lookupCachedBlocks();
 f64 truncToU32Float();
 s32 func_800607F0();
-extern f64 D_800665F0;
-extern f64 D_800665F8;
-extern f64 D_80066600;
+extern f64 sF64TwoPow31;
+extern f64 sF64Scale65536;
+extern f64 sF64TwoPow31Threshold;
 extern u8 *gAudioFrameBase;
 extern u16 *gAudioFrameIndex;
 extern s32 gAudioCmdBufAligned;
@@ -101,13 +101,13 @@ void func_8003741C(Voice *voice, s32 arg1, s8 pan)
   windowLen = ((u32) (((voice->m4) * 0xC0) + 0xFFF)) >> 0xC;
   temp_fv0 = truncToU32Float(voice->m8);
   windowLen = windowLen + 6;
-  if (!(D_800665F0 <= temp_fv0))
+  if (!(sF64TwoPow31 <= temp_fv0))
   {
     startPos = (s32) temp_fv0;
   }
   else
   {
-    startPos = (s32) (temp_fv0 - D_800665F0); startPos |= 0x80000000;
+    startPos = (s32) (temp_fv0 - sF64TwoPow31); startPos |= 0x80000000;
   }
   endPos = ((*(volatile u32 *) &voice->m34)) + ((*(volatile u32 *) &voice->m38));
   temp_a3_2 = (*(volatile u32 *) &voice->m38);
@@ -361,15 +361,15 @@ void func_8003741C(Voice *voice, s32 arg1, s8 pan)
     cmd->m1C = (s32) (((temp_fv1_8 << 0x10) - (cmd->mC)) / 192);
   }
   cmd->m22 = (u16) (voice->m4);
-  temp_fv1_9 = ((voice->m8) - truncToU32Float(voice->m8)) * D_800665F8;
-  if (!(D_80066600 <= temp_fv1_9))
+  temp_fv1_9 = ((voice->m8) - truncToU32Float(voice->m8)) * sF64Scale65536;
+  if (!(sF64TwoPow31Threshold <= temp_fv1_9))
   {
     var_a0_2 = (s32) temp_fv1_9;
     cmd->m20 = var_a0_2;
   }
   else
   {
-    var_a0_2 = (s32) (temp_fv1_9 - D_80066600); var_a0_2 |= 0x80000000;
+    var_a0_2 = (s32) (temp_fv1_9 - sF64TwoPow31Threshold); var_a0_2 |= 0x80000000;
     cmd->m20 = var_a0_2;
   }
   cmd->m4C = (s16) (var_a0_2 + (((voice->m4) << 4) * window[4]));

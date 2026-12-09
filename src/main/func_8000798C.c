@@ -25,8 +25,8 @@ s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK transformPointByMtx(void *, s32, f32 *);          /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK endCurrentTask();                            /* extern */
-extern f64 D_80063C08;
-extern f64 D_80063C10;
+extern f64 gSparkParticleVelocityScale;
+extern f64 gSparkLifetimeScale;
 extern f32 gEffectOrigin;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
@@ -67,7 +67,7 @@ extern void *gCurrentTask;
     M2C_FIELD(spark, f32 *, 0xA4) = (f32) (gEffectOrigin + localOffset[0]);
     M2C_FIELD(spark, f32 *, 0xA8) = (f32) (gEffectOriginY + localOffset[1]);
     M2C_FIELD(spark, f32 *, 0xAC) = (f32) (gEffectOriginZ + localOffset[2]);
-    lifeSeconds = (f64) randomRange(6, 0xA) * D_80063C10;
+    lifeSeconds = (f64) randomRange(6, 0xA) * gSparkLifetimeScale;
     fadeInFrame = 0;
     M2C_FIELD(spark, s32 *, 0x10C) = 0x808080;
     M2C_FIELD(spark, f32 *, 0xE4) = 0.0f;

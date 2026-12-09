@@ -4,7 +4,7 @@
 /* identical to atan in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 cordicAtanVectoring(u64,u64,f64 *);
 u64 doubleToFixedBits(f64);
-extern f64 D_80066B88,atanOne,D_80066B98,D_80066BA0;
+extern f64 sF64AtanSmallThreshold,atanOne,sF64FixedScale2p60Copy,sF64FixedScale2p60Copy2;
 /* Arctangent of x: CORDIC vectoring on a range-reduced fixed-point ratio, then sign restored. */
 f64 func_800535B8(f64 x) {
     f64 angle;
@@ -20,17 +20,17 @@ f64 func_800535B8(f64 x) {
         sign = 1;
     }
 
-    threshold = D_80066B88;
+    threshold = sF64AtanSmallThreshold;
     if (threshold < x) {
         ratio = atanOne;
         if (x >= ratio) {
             fixedY = 0x1000000000000000ULL;
             ratio /= x;
-            threshold = D_80066B98;
+            threshold = sF64FixedScale2p60Copy;
             fixedX = doubleToFixedBits(ratio * threshold);
         } else {
             fixedX = 0x1000000000000000ULL;
-            fixedY = doubleToFixedBits(x * D_80066BA0);
+            fixedY = doubleToFixedBits(x * sF64FixedScale2p60Copy2);
         }
         cordicAtanVectoring(fixedX, fixedY, &angle);
     } else {

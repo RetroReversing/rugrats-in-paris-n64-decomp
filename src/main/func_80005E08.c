@@ -22,7 +22,7 @@ s32 randomSymmetric(s32); /* matched callee */
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80063BA0;
+extern f64 gSparkRingVelocityScale;
 extern f64 gDegToRad;
 extern s32 gMenuStateBlock;
 

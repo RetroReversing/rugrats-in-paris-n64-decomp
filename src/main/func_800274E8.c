@@ -13,12 +13,12 @@ s32 sumRawBlockSizes(void *);
 s32 countHeapRegionNodes(s32 *);
 Heap *findHeapRegion(s32 *);
 void debugPrintf(const char *, ...);
-extern char D_800663CC[];
-extern char D_800663E8[];
-extern char D_800663F4[];
-extern char D_80066414[];
-extern char D_80066440[];
-extern char D_8006646C[];
+extern char gUnableFindRegionFmt[];
+extern char gHeapRegionNameFmt[];
+extern char gHeapHandleListFmt[];
+extern char gHeapFreeBlocksFmt[];
+extern char gHeapAllocBlocksFmt[];
+extern char sDebugHeapTotalsFmt[];
 
 /* Debug dump: prints one heap region's name, its handle, free and allocated block counts and sizes, and the totals. */
 void func_800274E8(s32 *regionId) {
@@ -26,20 +26,20 @@ void func_800274E8(s32 *regionId) {
     s32 count, size, totalCount, totalSize;
 
     if (region == NULL) {
-        debugPrintf(D_800663CC, regionId);
+        debugPrintf(gUnableFindRegionFmt, regionId);
         return;
     }
-    debugPrintf(D_800663E8, region->name);
+    debugPrintf(gHeapRegionNameFmt, region->name);
     totalCount = countHeapRegionNodes(region->list4);
-    debugPrintf(D_800663F4, region->list4, totalCount);
+    debugPrintf(gHeapHandleListFmt, region->list4, totalCount);
     count = countHeapRegionNodes(region->list8);
     totalSize = sumRawBlockSizes(region->list8);
-    debugPrintf(D_80066414, region->list8, count, totalSize);
+    debugPrintf(gHeapFreeBlocksFmt, region->list8, count, totalSize);
     totalCount += count;
     count = countHeapRegionNodes(region->listC);
     totalCount += count;
     size = sumRawBlockSizes(region->listC);
     totalSize += size;
-    debugPrintf(D_80066440, region->listC, count, size);
-    debugPrintf(D_8006646C, totalCount, totalSize, totalSize + totalCount * 0xC);
+    debugPrintf(gHeapAllocBlocksFmt, region->listC, count, size);
+    debugPrintf(sDebugHeapTotalsFmt, totalCount, totalSize, totalSize + totalCount * 0xC);
 }

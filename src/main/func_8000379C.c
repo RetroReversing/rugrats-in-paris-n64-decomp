@@ -24,7 +24,7 @@ float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern f64 D_80063B38;
-extern f64 D_80063B40;
+extern f64 gPuffVelocityScale;
 extern s32 gMenuStateBlock;
 
 /* Spawns count puff effects trailing behind obj, opposite its heading, with randomized speed, lifetime and spin. Only runs while gMenuStateBlock bit 4 is set. */ void func_8000379C(void *obj, s32 count) {

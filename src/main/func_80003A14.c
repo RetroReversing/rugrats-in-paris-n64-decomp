@@ -25,7 +25,7 @@ float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 extern f64 D_80063B48;
-extern f64 D_80063B50;
+extern f64 gDegToRadDouble2;
 extern s32 gMenuStateBlock;
 
 /* Spawns count dust particles around pos, fanned out along heading with randomised speed, size and lifetime, when the menu state flag 4 is set. */ void func_80003A14(void *pos, f32 heading, s32 count) {
@@ -76,7 +76,7 @@ __repair_literal = 0;
                     M2C_FIELD(particle, f32 *, 0xF4) = (f32) ((f32) ((f64) randomSymmetric(1) * temp_fs2) / 100.0f);
                     M2C_FIELD(particle, f32 *, 0xF8) = (f32) ((f32) ((f64) randomRange(0, 3) * temp_fs2) / 100.0f);
                     M2C_FIELD(particle, f32 *, 0xFC) = (f32) ((f32) ((f64) randomSymmetric(1) * temp_fs2) / 100.0f);
-                    temp_fv1 = (f64) randomSymmetric(0x14) * D_80063B50;
+                    temp_fv1 = (f64) randomSymmetric(0x14) * gDegToRadDouble2;
                     M2C_FIELD(particle, s16 *, 0x12A) = 7;
                     M2C_FIELD(particle, s8 *, 0x11C) = -0x10;
                     M2C_FIELD(particle, f32 *, 0x104) = -2.048f;

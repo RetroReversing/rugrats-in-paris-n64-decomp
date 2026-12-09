@@ -23,7 +23,7 @@ void setSfxMasterVolume(s16); /* matched callee */
 void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
 s32 applyToObjectsById(s32, s32 *);              /* extern */
 s32 applyToSpritesInGroup(s32, s32 *);          /* extern */
-typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[20]; } S5CB8; extern S5CB8 D_80065CB8;
+typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[20]; } S5CB8; extern S5CB8 gMenuWidgetPositions;
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
 extern u8 D_8011F810;
@@ -34,8 +34,8 @@ extern s32 resetSpriteState;
 extern s32 setSpriteDimmed;
 extern s32 clearSpriteDimmed;
 
-/* On first entry to a menu (flag 4 clear) creates the menu's widgets from the D_80065CB8 position table; then sets each widget's highlight from the selection and row counts, and updates the two cached row values. */ void func_80012CC4(void) {
-    S5CB8 sp18 = D_80065CB8;
+/* On first entry to a menu (flag 4 clear) creates the menu's widgets from the gMenuWidgetPositions position table; then sets each widget's highlight from the selection and row counts, and updates the two cached row values. */ void func_80012CC4(void) {
+    S5CB8 sp18 = gMenuWidgetPositions;
     s32 *var_a1;
     s32 *var_a1_2;
     s32 *var_a1_3;

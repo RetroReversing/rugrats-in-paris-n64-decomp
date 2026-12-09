@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
-extern f64 D_80066360;
+extern f64 gDoubleConst_2_0_Half;
 
 /* Divides the first three words of inVec by cos(angle/2) into outVec, storing sin(angle/2) in outVec's fourth word. */ void func_800237B0(void *inVec, f32 angle, void *outVec) {
     f32 inZ;
@@ -28,7 +28,7 @@ extern f64 D_80066360;
     f32 cosHalf;
     f32 sinHalf;
 
-    halfAngle = (f32) ((f64) angle / D_80066360);
+    halfAngle = (f32) ((f64) angle / gDoubleConst_2_0_Half);
     cosHalf = cosRad(halfAngle);
     sinHalf = sinRad(halfAngle);
     M2C_FIELD(outVec, f32 *, 0) = (f32) (M2C_FIELD(inVec, f32 *, 0) / cosHalf);

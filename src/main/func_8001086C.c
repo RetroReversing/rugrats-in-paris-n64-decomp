@@ -23,15 +23,15 @@ M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
 s32 getConnectedPadMask();                                /* extern */
 extern M2C_UNK gNoControllerNoticeSpriteList;
-extern u8 D_80066D60;
+extern u8 gPad1Connected;
 extern void *gActiveMenu;
 extern M2C_UNK initCursorSprite;
 
-/* Per-frame menu update. While the menu is not in flag 4, it refreshes D_80066D60 from getConnectedPadMask. When that flag is clear it spawns the cursor sprite list. When it is set and the menu has flag 1, it sets the menu root. */ void func_8001086C(void) {
+/* Per-frame menu update. While the menu is not in flag 4, it refreshes gPad1Connected from getConnectedPadMask. When that flag is clear it spawns the cursor sprite list. When it is set and the menu has flag 1, it sets the menu root. */ void func_8001086C(void) {
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-        D_80066D60 = getConnectedPadMask() & 1;
+        gPad1Connected = getConnectedPadMask() & 1;
     }
-    if (D_80066D60 == 0) {
+    if (gPad1Connected == 0) {
         if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
             spawnSpriteList(&gNoControllerNoticeSpriteList, 0x180);
             applyToObjectsById(0x180, &initCursorSprite);

@@ -43,8 +43,8 @@ s32 randomRange(s32, s32);
 u8 rollPercent(s32);
 void *allocChunkData(s32);
 extern s32 gEffectAnimSequence;
-extern const f64 D_80063B70;
-extern const f64 D_80063B78;
+extern const f64 gEffectDegToRad;
+extern const f64 gEffectFixedPointScale;
 extern s32 gMenuStateBlock;
 
 /* Spawns `count` particle effects at pos, fanned around angle; kind picks the particle style (only when gMenuStateBlock bit 2 is set). */ void func_80004FB0(f32 *pos, f32 angle, u16 count, u16 kind) {

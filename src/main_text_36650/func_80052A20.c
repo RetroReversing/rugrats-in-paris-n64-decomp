@@ -59,7 +59,7 @@ extern u8 gViContextBuf[];
 extern s16 D_800618C2;
 extern s32 D_800618C4;
 extern s16 D_800618F2;
-extern s32 D_800618F4;
+extern s32 gViPendingFramebuffer;
 extern V *gViModeTable;
 extern u8 *gViActiveContext;
 extern V *gViPendingContext;
@@ -75,7 +75,7 @@ extern void bzero(void *, s32);
     gViPendingContext = (V *)(gViContextBuf + 0x30);
     D_800618F2 = 1;
     D_800618C2 = 1;
-    D_800618F4 = 0x80000000;
+    gViPendingFramebuffer = 0x80000000;
     D_800618C4 = 0x80000000;
     if (osTvType == 0) {
         gViModeTable = (V *)viModePal;

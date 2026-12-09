@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_800662B0;
-extern f64 D_800662B8;
-extern f64 D_800662C0;
+extern f64 gDoubleConst_1_0_ClampUnit;
+extern f64 gDoubleConst_1_0_Clamp;
+extern f64 gDoubleConst_1_0_ClampZ;
 
 /* Clamps the x, y and z floats of a vector to the range 0 to 1. */ void func_80020D50(void *vec) {
     f32 x;
@@ -28,19 +28,19 @@ extern f64 D_800662C0;
     f32 z;
 
     x = M2C_FIELD(vec, f32 *, 0);
-    if (D_800662B0 < (f64) x) {
+    if (gDoubleConst_1_0_ClampUnit < (f64) x) {
         M2C_FIELD(vec, f32 *, 0) = 1.0f;
     } else if (x < 0.0f) {
         M2C_FIELD(vec, f32 *, 0) = 0.0f;
     }
     y = M2C_FIELD(vec, f32 *, 4);
-    if (D_800662B8 < (f64) y) {
+    if (gDoubleConst_1_0_Clamp < (f64) y) {
         M2C_FIELD(vec, f32 *, 4) = 1.0f;
     } else if (y < 0.0f) {
         M2C_FIELD(vec, f32 *, 4) = 0.0f;
     }
     z = M2C_FIELD(vec, f32 *, 8);
-    if (D_800662C0 < (f64) z) {
+    if (gDoubleConst_1_0_ClampZ < (f64) z) {
         M2C_FIELD(vec, f32 *, 8) = 1.0f;
         return;
     }

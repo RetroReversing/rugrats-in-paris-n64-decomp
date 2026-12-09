@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric();
 s32 randomRange();
-extern f64 D_80063B80;
-extern f64 D_80063B88;
+extern f64 gSparkVelocityScale;
+extern f64 gSparkDegToRad;
 extern s32 gMenuStateBlock;
 
 /* Spawns up to count spark objects at the given position with random lifetime, velocity and angle; does nothing unless menu flag bit 4 is set. */ void func_800055BC(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
@@ -49,7 +49,7 @@ extern s32 gMenuStateBlock;
                 M2C_FIELD(spark, f32 *, 0xF8) = (f32) ((f32) ((f64) randomRange(0x14, 0x28) * scale) / 100.0f);
                 M2C_FIELD(spark, f32 *, 0xFC) = (f32) ((f32) ((f64) randomSymmetric(0x14) * scale) / 100.0f);
                 spawned += 1;
-                angle = (f64) randomSymmetric(0xA) * D_80063B88;
+                angle = (f64) randomSymmetric(0xA) * gSparkDegToRad;
                 M2C_FIELD(spark, s32 *, 0x10C) = 0x80606060;
                 M2C_FIELD(spark, s16 *, 0x12A) = 9;
                 M2C_FIELD(spark, s8 *, 0x11C) = -0xE;

@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80063C80;
+extern f64 gEffectBurstSpinDegToRad;
 
 /* Spawns count effect objects at origin, each with a random scale, drift, lift and spin. */ void func_80009AEC(s32 count, void *origin) {
     f32 __repair_pin_0;
@@ -52,7 +52,7 @@ extern f64 D_80063C80;
                 M2C_FIELD(effect, f32 *, 0xF4) = (f32) -driftX;
             }
             M2C_FIELD(effect, f32 *, 0xF8) = (f32) ((f32) randomRange(0xC00, 0x1200) / (__repair_pin_0 = 1000.0f));
-            spin = (f64) randomSymmetric(0xA) * D_80063C80;
+            spin = (f64) randomSymmetric(0xA) * gEffectBurstSpinDegToRad;
             i += 1;
             M2C_FIELD(effect, s16 *, 0x12A) = 0xA;
             M2C_FIELD(effect, s8 *, 0x11C) = -0xC;

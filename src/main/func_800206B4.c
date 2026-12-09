@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 clampVec3Unit(f32 *);                       /* extern */
-extern f64 D_800662A0;
+extern f64 gDoubleConst_1_0_Ambient;
 extern s8 gAmbientSaturated;
 extern f32 gAmbientColor;
 extern f32 gAmbientColorG;
@@ -32,7 +32,7 @@ extern f32 gAmbientColorB;
     (*ambient) = r;
     gAmbientColorG = g;
     gAmbientColorB = b; do { clampVec3Unit(ambient); } while (0); }
-    if (((f64) (*ambient) == D_800662A0) && ((f64) gAmbientColorG == D_800662A0) && ((f64) gAmbientColorB == D_800662A0)) {
+    if (((f64) (*ambient) == gDoubleConst_1_0_Ambient) && ((f64) gAmbientColorG == gDoubleConst_1_0_Ambient) && ((f64) gAmbientColorB == gDoubleConst_1_0_Ambient)) {
         gAmbientSaturated = 1;
         return;
     }

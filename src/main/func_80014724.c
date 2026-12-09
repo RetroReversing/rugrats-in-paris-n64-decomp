@@ -22,8 +22,8 @@ extern s32 gScoreTableSpriteIds[];
 extern s32 D_8005C16C[];
 extern s32 gMenuRoundCounter;
 extern s32 gResultsMenuRoot;
-extern SpriteDesc D_80065EE4;
-extern SpriteDesc D_80065F00;
+extern SpriteDesc gScoreSlotSpriteTemplate;
+extern SpriteDesc gScoreNumberSpriteTemplate;
 extern s16 gShuffledSlots[4];
 extern s16 gMenuPlayerIndex;
 extern Rec9 gMenuPlayerRecordScratch;
@@ -43,8 +43,8 @@ extern s8 gPendingMenuAction;
 
 /* Per-frame score table menu: lays out slot, player and total sprites, highlights the best scores, and on select stores the choice and returns to the root menu. */ void func_80014724(void) {
     s16 playerTotals[4];
-    SpriteDesc slotSpriteDesc = D_80065EE4;
-    SpriteDesc numberSpriteDesc = D_80065F00;
+    SpriteDesc slotSpriteDesc = gScoreSlotSpriteTemplate;
+    SpriteDesc numberSpriteDesc = gScoreNumberSpriteTemplate;
     u32 rowCount;
     u32 i;
     u32 j;

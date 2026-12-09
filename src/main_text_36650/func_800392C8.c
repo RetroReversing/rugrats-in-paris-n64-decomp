@@ -11,7 +11,7 @@ typedef struct {
 } Entry8C;
 
 extern Entry8C *gAudioVoices;
-extern f64 D_80066638;
+extern f64 sF64InvScale65536;
 
 /* Writes four 16-bit params from data into the audio voice entry at voiceIndex; the third param is scaled to float. */ void func_800392C8(s32 voiceIndex, u16 *params) {
     u32 voiceTableBase = (u32)gAudioVoices;
@@ -20,7 +20,7 @@ extern f64 D_80066638;
     Entry8C *voice = (Entry8C *)((u32)(voiceOffsetUnits * 8) + voiceTableBase);
     voice->a = a;
     voice->b = params[1];
-    voice->scale = (f64)(f32)params[2] * D_80066638;
+    voice->scale = (f64)(f32)params[2] * sF64InvScale65536;
     voice->c = params[3];
 }
 
