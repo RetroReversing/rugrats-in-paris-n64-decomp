@@ -4,7 +4,7 @@ s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 processSoundRequest(void *, s32, s32);
 s32 voiceStoreParam(s32, u8, u8, s32);
 extern u8 D_80072EA7;
-extern u8 D_80072EA8;
+extern u8 gSeqPlayerFlagBit;
 
 typedef struct { s32 w[2]; } Pair;
 typedef struct { u16 hi; u8 mid; u8 lo; u8 pad[4]; } TabEnt;
@@ -47,7 +47,7 @@ typedef struct {
     u8 fF4;
 } SeqPlayer;
 extern SeqPlayer *gSequenceState;
-extern SndNode *gFreeNodeList;
+extern SndNode *gSndFreeNodeList;
 
 /* Advances every active sequencer track: runs events whose time has come (patch changes, controller params, note-ons); returns 1 if any track is still playing. */
 s32 func_8003CA10(void)
@@ -121,11 +121,11 @@ s32 func_8003CA10(void)
                                     evA = (evA < 0x80) ? (evA & ((~evA) >> 31)) : 0x7F;
                                     evB = evB + ((EV *)((char *)gSequenceState + trackBase))->e.sA;
                                     evB = (evB < 0x80) ? (evB & ((~evB) >> 31)) : 0x7F;
-                                    node = gFreeNodeList;
+                                    node = gSndFreeNodeList;
                                     if (node) {
                                         SndNode *nextNode = node->next;
                                         SndNode *oldHead;
-                                        gFreeNodeList = nextNode;
+                                        gSndFreeNodeList = nextNode;
                                         if (nextNode) nextNode->prev = 0;
                                         node->prev = 0;
                                         oldHead = gSequenceState->head;
@@ -135,7 +135,7 @@ s32 func_8003CA10(void)
                                     }
                                     voice = node;
                                     if (voice) {
-                                        patch = startSoundNote(patch, evA & 0xFF, evB & 0xFF, 0x40, chan, D_80072EA7, 0, key, gSequenceState->ctab[key], D_80072EA8 ? -1 : 0);
+                                        patch = startSoundNote(patch, evA & 0xFF, evB & 0xFF, 0x40, chan, D_80072EA7, 0, key, gSequenceState->ctab[key], gSeqPlayerFlagBit ? -1 : 0);
                                         if (patch != -1) {
                                             voice->id = patch;
                                             { EV *q = (EV *)((char *)gSequenceState + trackBase);
@@ -145,10 +145,10 @@ s32 func_8003CA10(void)
                                             if (voice->next) voice->next->prev = voice->prev;
                                             if (voice->prev) voice->prev->next = voice->next;
                                             else gSequenceState->head = voice->next;
-                                            voice->next = gFreeNodeList;
-                                            if (gFreeNodeList) gFreeNodeList->prev = voice;
+                                            voice->next = gSndFreeNodeList;
+                                            if (gSndFreeNodeList) gSndFreeNodeList->prev = voice;
                                             voice->prev = 0;
-                                            gFreeNodeList = voice;
+                                            gSndFreeNodeList = voice;
                                         }
                                     }
                                 }

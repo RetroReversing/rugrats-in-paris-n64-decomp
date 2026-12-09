@@ -15,7 +15,7 @@ void freeObjectsById(u16);
 void freeSpritesByGroup(u16);
 void forEachSprite(void (*)(void));
 void sortSpriteList(void);
-extern Menu D_8005AF38;
+extern Menu gFallbackMenu;
 extern Menu gMainMenu;
 extern u16 gMenuFlags;
 extern Cursor *gMenuCursor;
@@ -25,7 +25,7 @@ extern Menu *gActiveMenu;
 extern s32 gMenuSelected;
 extern struct { s32 flags; } gSpriteSequenceFlags;
 extern s8 gSfxVariant;
-extern u8 D_8011FD45;
+extern u8 gMenuCloseFrame;
 extern void setSpriteLayerFromStored(void);
 
 /* Runs one frame of the menu state machine: 0 opens the menu and sets up the cursor, 1 handles selection and callbacks, 2 waits for the fade-out, 3 requests exit (returns 1). */ s32 func_8000FF90(void) {
@@ -39,7 +39,7 @@ extern void setSpriteLayerFromStored(void);
                 gActiveMenu = &gMainMenu;
                 freeSpritesByGroup(0x3100);
             } else {
-                gActiveMenu = &D_8005AF38;
+                gActiveMenu = &gFallbackMenu;
             }
             forEachSprite(setSpriteLayerFromStored);
             gMenuItemIndex = -1;
@@ -84,7 +84,7 @@ extern void setSpriteLayerFromStored(void);
             }
             break;
         case 2:
-            if (D_8011FD45 == 0) {
+            if (gMenuCloseFrame == 0) {
                 freeSpritesByGroup(0x100);
                 freeObjectsById(0xFE01);
             } else {
@@ -92,7 +92,7 @@ extern void setSpriteLayerFromStored(void);
                 gSpriteSequenceFlags.flags &= ~1;
                 resetSoundSlots();
             }
-            D_8011FD45++;
+            gMenuCloseFrame++;
             break;
         case 3:
             gSpriteSequenceFlags.flags = (gSpriteSequenceFlags.flags & ~1) | 0x200;

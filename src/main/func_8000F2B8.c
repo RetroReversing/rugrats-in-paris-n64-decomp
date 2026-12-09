@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK spawnSpriteList(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK returnToMainMenu();                            /* extern */
 M2C_UNK applyToObjectsById(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_800589A8;
+extern M2C_UNK gMenuIntroSpriteDescs;
 extern s32 gTransitionSpeed;
 extern s32 gMenuIntroTimer;
 extern void *gActiveMenu;
@@ -31,7 +31,7 @@ extern M2C_UNK setSpriteTintGreen;
     s32 timerLeft;
 
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-        spawnSpriteList(&D_800589A8, 0x180);
+        spawnSpriteList(&gMenuIntroSpriteDescs, 0x180);
         applyToObjectsById(0x180, &setSpriteTintGreen);
         gMenuIntroTimer = 0x168;
         return;

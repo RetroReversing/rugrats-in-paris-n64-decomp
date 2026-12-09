@@ -56,9 +56,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMesgQueue;
 
-/* Posts a sync message on gAudioSyncQueue to wake waitForAudioSync. */ void func_80039078(void) {
-    osSendMesg(&gAudioSyncQueue, 0, 0);
+/* Posts a sync message on gAudioSyncMesgQueue to wake waitForAudioSync. */ void func_80039078(void) {
+    osSendMesg(&gAudioSyncMesgQueue, 0, 0);
 }
 

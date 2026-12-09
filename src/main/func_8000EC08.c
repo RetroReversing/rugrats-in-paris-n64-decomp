@@ -28,8 +28,8 @@ s32 memCardDeleteResultToMsg(void *);                          /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern M2C_UNK gMemCardMenu;
 extern M2C_UNK gMenuPanelSpriteDefs;
-extern M2C_UNK D_8005CBE4;
-extern M2C_UNK D_8005CC08;
+extern M2C_UNK gMenuTwoEntrySpriteList;
+extern M2C_UNK gMenuTwoEntrySpriteListB;
 extern s32 gTransitionSpeed;
 extern s32 gMenuIntroTimer;
 extern s32 gMenuItemIndex;
@@ -48,11 +48,11 @@ extern M2C_UNK setSpriteTintBlue;
         applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintBlue);
         if (memCardDeleteResultToMsg((gMenuItemSlotMap[gMenuItemIndex] << 5) + (u8 *)&gMenuItemRecords) == 0)
         {
-          spawnMenuSprites(&D_8005CBE4);
+          spawnMenuSprites(&gMenuTwoEntrySpriteList);
         }
         else
         {
-          spawnMenuSprites(&D_8005CC08);
+          spawnMenuSprites(&gMenuTwoEntrySpriteListB);
         }
         unlinkNextNode(gActiveMenu);
         gMenuIntroTimer = 0x168;

@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 
 s32 advanceDataBankPlayback();
 extern u8 gDataBankUpdateEnabled;
-extern char gDataBanks[];
+extern char gAudioStreamSlots[];
 extern char gDataBankElapsedTicks[];
 
 /* Advances the given data bank's playback by ticks plus extraTicks and adds that to its elapsed tick counter; always returns 0. */ /* Advances the given data bank's playback by ticks + extraTicks and adds that to its elapsed tick counter; always returns 0. */ s32 func_80033E84(s32 unused0, s32 ticks, s32 unused2, s32 extraTicks, s32 bankIndex) {
@@ -26,7 +26,7 @@ extern char gDataBankElapsedTicks[];
 
     if (gDataBankUpdateEnabled != 0) {
         bankOffset = bankIndex * 0x1228;
-        advanceDataBankPlayback(bankOffset + gDataBanks, (totalTicks = ticks + extraTicks));
+        advanceDataBankPlayback(bankOffset + gAudioStreamSlots, (totalTicks = ticks + extraTicks));
         *(s32 *)(gDataBankElapsedTicks + bankOffset) = *(s32 *)(gDataBankElapsedTicks + bankOffset) + totalTicks;
     }
     return 0;

@@ -9,8 +9,8 @@ extern u16 *gAudioFrameIndex;
 extern s32 gAudioStateBlock;
 extern void *gAudioStream;
 extern s32 gAudioStreamOffset;
-extern s32 D_8011BE6C;
-extern s32 D_8011BE74;
+extern s32 gAudioCmdBufAligned;
+extern s32 gAudioCmdWritePtr;
 void updateAudioVoice(u8 *, s32, s32);
 
 /* Updates active voices, then finalizes the current audio frame's entry (voice slot mask, stream chunk) and advances to the next frame buffer. */
@@ -72,8 +72,8 @@ void func_80037DBC(s32 cmdListEnd, u16 sampleCount) {
     *gAudioFrameIndex += 1;
     frameIndex = *gAudioFrameIndex;
     if (frameIndex < (u16) gAudioFrameCount) {
-        D_8011BE6C = (gAudioFrameBase + (frameIndex * 0xA10) + 0x10) & ~0xF;
-        D_8011BE74 = gAudioFrameBase + (*gAudioFrameIndex * 0xA10) + 0x10;
+        gAudioCmdBufAligned = (gAudioFrameBase + (frameIndex * 0xA10) + 0x10) & ~0xF;
+        gAudioCmdWritePtr = gAudioFrameBase + (*gAudioFrameIndex * 0xA10) + 0x10;
         *(u16 *)((*gAudioFrameIndex * 0xA10) + gAudioFrameBase) = 0;
     }
 }

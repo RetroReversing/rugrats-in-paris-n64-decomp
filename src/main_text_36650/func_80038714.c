@@ -6,12 +6,12 @@ void audioInitVoices(u16, u32);
 void audioSetupRateBuffer(u16, u32, u8);
 extern const char D_80066610[];
 extern f64 D_80066628;
-extern s32 D_80069608;
-extern s32 D_8006960C;
+extern s32 gAudioSeqTickCountdown;
+extern s32 gAudioSeqTickPeriod;
 extern s32 gAudioStream;
 extern s32 gStreamBuffer;
 extern s32 gStreamBufferSize;
-extern u16 D_80069688;
+extern u16 gAudioRingMixIndex;
 extern s32 (*D_800855F0)(s32 *);
 extern s32 gSeqTempo;
 extern s32 gAudioStateBlockData;
@@ -75,7 +75,7 @@ inline static u32 *inline_fn(u32 *arg0)
   {
     gStreamBuffer = 0;
   }
-  D_80069688 = 0xFFFF;
+  gAudioRingMixIndex = 0xFFFF;
   gDmaQueueReady = 0;
   gDataBankUpdateHook = 0;
   D_800855F0(&updateAudioFrame);
@@ -88,8 +88,8 @@ inline static u32 *inline_fn(u32 *arg0)
   blocksPerTickF = ((((f32) rateDouble) * 0.016666668f) * 0.0052083335f) + 0.5f;
   blocksPerVideoFrame = (u32) blocksPerTickF;
   alignedSamples = blocksPerVideoFrame * 2;
-  D_8006960C = blocksPerVideoFrame;
-  D_80069608 = blocksPerVideoFrame;
+  gAudioSeqTickPeriod = blocksPerVideoFrame;
+  gAudioSeqTickCountdown = blocksPerVideoFrame;
   gSeqTempo = (alignedSamples + blocksPerVideoFrame) << 6;
   rate = *sampleRatePtr;
   firstChar = D_80066610[0];

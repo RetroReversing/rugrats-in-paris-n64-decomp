@@ -5,16 +5,16 @@ void func_8000E370(void *, u16);
 void freeObjectsById(u16);
 void applyToObjectsById(u16, void (*)(void));
 
-extern u8 D_8005C1D4[];
-extern u8 D_8005C218[];
-extern u8 D_8005C25C[];
-extern u8 D_8005C2A0[];
-extern u8 D_8005C2E4[];
-extern u8 D_8005C328[];
+extern u8 gReadyPanelTextDescs[];
+extern u8 gReadyPanelSpriteListAllReady[];
+extern u8 gReadyPanelHintTextDescs[];
+extern u8 gReadyPanelHintAltTextDescs[];
+extern u8 gReadyPanelSpriteList3PNotReady[];
+extern u8 gReadyPanelSpriteList4PNotReady[];
 extern s32 gControllers;
-extern s32 D_800C0164;
-extern s32 D_800C0188;
-extern s32 D_800C01AC;
+extern s32 gPlayer2ReadyInput;
+extern s32 gPlayer3ReadyInput;
+extern s32 gPlayer4ReadyInput;
 extern u8 gNumPlayers;
 extern void setSpriteTintDefault(void);
 extern void setSpriteTintGreen(void);
@@ -28,37 +28,37 @@ void func_800126E8(void)
     switch (gNumPlayers) {
         case 1:
             if (gControllers & 0x100000) {
-                spawnSpriteList(D_8005C1D4, panelId);
+                spawnSpriteList(gReadyPanelTextDescs, panelId);
                 applyToObjectsById(panelId, setSpriteTintGreen);
             } else {
-                spawnSpriteList(D_8005C25C, panelId);
+                spawnSpriteList(gReadyPanelHintTextDescs, panelId);
                 applyToObjectsById(panelId, setSpriteTintDefault);
             }
             break;
         case 2:
-            if ((gControllers & 0x100000) && (D_800C0164 & 0x100000)) {
-                spawnSpriteList(D_8005C218, panelId);
+            if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000)) {
+                spawnSpriteList(gReadyPanelSpriteListAllReady, panelId);
                 applyToObjectsById(panelId, setSpriteTintGreen);
             } else {
-                spawnSpriteList(D_8005C2A0, panelId);
+                spawnSpriteList(gReadyPanelHintAltTextDescs, panelId);
                 applyToObjectsById(panelId, setSpriteTintDefault);
             }
             break;
         case 3:
-            if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000)) {
-                spawnSpriteList(D_8005C218, panelId);
+            if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000) && (gPlayer3ReadyInput & 0x100000)) {
+                spawnSpriteList(gReadyPanelSpriteListAllReady, panelId);
                 applyToObjectsById(panelId, setSpriteTintGreen);
             } else {
-                spawnSpriteList(D_8005C2E4, panelId);
+                spawnSpriteList(gReadyPanelSpriteList3PNotReady, panelId);
                 applyToObjectsById(panelId, setSpriteTintDefault);
             }
             break;
         case 4:
-            if ((gControllers & 0x100000) && (D_800C0164 & 0x100000) && (D_800C0188 & 0x100000) && (D_800C01AC & 0x100000)) {
-                spawnSpriteList(D_8005C218, panelId);
+            if ((gControllers & 0x100000) && (gPlayer2ReadyInput & 0x100000) && (gPlayer3ReadyInput & 0x100000) && (gPlayer4ReadyInput & 0x100000)) {
+                spawnSpriteList(gReadyPanelSpriteListAllReady, panelId);
                 applyToObjectsById(panelId, setSpriteTintGreen);
             } else {
-                spawnSpriteList(D_8005C328, panelId);
+                spawnSpriteList(gReadyPanelSpriteList4PNotReady, panelId);
                 applyToObjectsById(panelId, setSpriteTintDefault);
             }
             break;

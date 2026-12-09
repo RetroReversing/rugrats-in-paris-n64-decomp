@@ -23,9 +23,9 @@ s32 voiceListRemove();
 s32 linkVoiceIntoGroup();
 s32 allocVoiceSlot();
 extern char gVoicePool[];
-extern char D_8011BF64[];
+extern char gVoiceKeepFlag[];
 extern char gVoiceHandle[];
-extern char D_8011BFD5[];
+extern char gVoiceInUseFlag[];
 
 /* Allocates a free voice slot for a group, resets its flags and handle, and links it into that group's list; returns the slot index or -1. */ s32 func_800463A4(s32 groupId) {
     s32 voiceOffset;
@@ -37,8 +37,8 @@ extern char D_8011BFD5[];
     voiceIndex = allocVoiceSlot(group, 0xFF, 0xFFFF, 1);
     if (voiceIndex != -1) {{ s32 __repair_value; __repair_value = voiceIndex * 0x1A0; voiceOffset = __repair_value; }
         voice = voiceOffset + gVoicePool;
-        *(D_8011BFD5 + voiceOffset) = 1;
-        *(D_8011BF64 + voiceOffset) = 1;
+        *(gVoiceInUseFlag + voiceOffset) = 1;
+        *(gVoiceKeepFlag + voiceOffset) = 1;
         voiceListRemove(voice);
         *(s32 *)(gVoiceHandle + voiceOffset) = voiceIndex | ~0xFF;
         if (audioVoiceIsActive(voiceIndex) & 0xFF) {

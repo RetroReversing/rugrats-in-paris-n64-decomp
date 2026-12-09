@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK freeEffectObject(M2C_UNK *);                   /* extern */
-extern M2C_UNK *gScriptNodeList;
+extern M2C_UNK *gEffectList;
 
-/* Frees every node in gScriptNodeList, reading each node's link before the node is freed. */ void func_8001FFB4(void) {
+/* Frees every node in gEffectList, reading each node's link before the node is freed. */ void func_8001FFB4(void) {
     M2C_UNK *node;
     M2C_UNK *next;
 
-    next = gScriptNodeList;
+    next = gEffectList;
     if (next != NULL) {
         node = next;
         do {

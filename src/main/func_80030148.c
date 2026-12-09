@@ -16,7 +16,7 @@ u8 removeFromList(void *, void *, s32, s32 *);
 void heapFree(void *);
 void heapReleaseBlock(void *);
 extern u8 gInUseSecondaryList[];
-extern u8 gCachedSecondaryList[];
+extern u8 gCachedSecondaryHead[];
 extern void matchSecondaryNodeId(void);
 
 /* Drops one reference on each in-use secondary resource with this id. Unreferenced resources leave the cache and are released. */
@@ -29,7 +29,7 @@ void func_80030148(s32 resourceId) {
     if (matches != NULL) {
         for (i = 0; i < matches->count; i++) {
             Res30148 *res = matches->items[i];
-            if (--res->refcount == 0 && removeFromList(gCachedSecondaryList, res, 1, &status)) {
+            if (--res->refcount == 0 && removeFromList(gCachedSecondaryHead, res, 1, &status)) {
                 heapReleaseBlock(res);
             }
         }

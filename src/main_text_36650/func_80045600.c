@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 extern s32 gVoiceSerialCounter;
 extern s32 *gVoiceNodePool;
 extern char gVoiceNodePoolLinks[];
-extern s32 gSoundHandleList;
+extern s32 gActiveVoiceList;
 extern s32 *gFreeVoiceNodes;
 
 /* Resets the voice counter and sound handle list, then links the 32 voice nodes in gVoiceNodePool into the free list gFreeVoiceNodes. */ void func_80045600(void) {
@@ -30,7 +30,7 @@ extern s32 *gFreeVoiceNodes;
 
     prevNode = NULL;
     gVoiceSerialCounter = 0;
-    gSoundHandleList = 0;
+    gActiveVoiceList = 0;
     gFreeVoiceNodes = &gVoiceNodePool;
     nodeCursor = &gVoiceNodePool;
     byteOffset = 0;

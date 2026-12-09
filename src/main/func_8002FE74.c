@@ -22,7 +22,7 @@ M2C_UNK heapFree(M2C_UNK *);                   /* extern */
 extern M2C_UNK *gCachedResourceList;
 extern M2C_UNK *gInUseSecondaryList;
 extern M2C_UNK *gPendingFreeC;
-extern M2C_UNK *gCachedSecondaryList;
+extern M2C_UNK *gCachedSecondaryHead;
 extern M2C_UNK *gPendingFreeHead;
 
 /* Frees every block still queued on the five pending-free lists, emptying each list as it goes. */ s32 func_8002FE74(void) {
@@ -46,12 +46,12 @@ loop_1:
         gPendingFreeC = *blockB;
         heapFree(blockB);
     }
-    if (gCachedSecondaryList != NULL) {
+    if (gCachedSecondaryHead != NULL) {
 loop_6:
-        blockC = gCachedSecondaryList;
-        gCachedSecondaryList = *blockC;
+        blockC = gCachedSecondaryHead;
+        gCachedSecondaryHead = *blockC;
         heapFree(blockC);
-        if (gCachedSecondaryList != NULL) {
+        if (gCachedSecondaryHead != NULL) {
             goto loop_6;
         }
     }

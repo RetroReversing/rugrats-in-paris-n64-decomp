@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 
 M2C_UNK spawnMenuSprites(M2C_UNK *);                   /* extern */
 M2C_UNK playSfx(M2C_UNK, u16 *);              /* extern */
-extern M2C_UNK D_8005C3F8;
+extern M2C_UNK gMsgThankYouLicensedDescs;
 extern void *gActiveMenu;
 extern s32 D_8011BE78;
 extern u16 gMenuChoice;
-extern u16 D_8011F7F8;
+extern u16 gSecondaryCounter;
 extern u8 D_8011FD80;
 
 /* Moves the menu selection by the current step and plays a click, unless the active menu has bit 4 set; then redraws the cursor sprites. */ void func_80010498(void) {
@@ -39,7 +39,7 @@ extern u8 D_8011FD80;
         do { sfxId = 0xC3; } while (0);
         if (D_8011FD80 != 0) {
           s32 var_v0_1;
-            valuePtr = &D_8011F7F8;
+            valuePtr = &gSecondaryCounter;
             *valuePtr = *valuePtr - D_8011BE78;
           playSfx(sfxId, valuePtr);
         } else {
@@ -50,7 +50,7 @@ extern u8 D_8011FD80;
           playSfx(sfxId, valuePtr);
         }
         
-        spawnMenuSprites(&D_8005C3F8);
+        spawnMenuSprites(&gMsgThankYouLicensedDescs);
     }
 }
 

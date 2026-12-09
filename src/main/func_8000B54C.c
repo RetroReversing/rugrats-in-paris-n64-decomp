@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 s32 queueLookAtViewEvent(s32, s32); /* matched callee */
 s32 initDebrisOwnerEntry(void *, s32); /* matched callee */
 extern u8 gDebrisOwner[];
-extern M2C_UNK D_800BCC7C;
-extern M2C_UNK gEffectOriginX;
+extern M2C_UNK gDebrisSlotOwnerHandle;
+extern M2C_UNK gEffectOrigin;
 extern M2C_UNK D_800BFE78;
 extern M2C_UNK D_800BFE7C;
 extern M2C_UNK D_800BFE80;
@@ -41,9 +41,9 @@ extern M2C_UNK gWobbleObj;
     *(s32 *)((u8 *)&D_800BFE78 + slotOff) = x;
     *(s32 *)((u8 *)&D_800BFE7C + slotOff) = y;
     *(s32 *)((u8 *)&D_800BFE80 + slotOff) = z;
-    *(s32 *)((u8 *)&gWobbleObj + objOff) = slotOff + (u8 *)&gEffectOriginX;
+    *(s32 *)((u8 *)&gWobbleObj + objOff) = slotOff + (u8 *)&gEffectOrigin;
     *(s32 *)((u8 *)&D_800BFE84 + slotOff) = queueLookAtViewEvent((s32) (objOff + (u8 *)&gWobbleObj), slot);
     ownerOff = slot * 0x18;
-    *(s32 *)((u8 *)&D_800BCC7C + ownerOff) = initDebrisOwnerEntry(ownerOff + gDebrisOwner, slot);
+    *(s32 *)((u8 *)&gDebrisSlotOwnerHandle + ownerOff) = initDebrisOwnerEntry(ownerOff + gDebrisOwner, slot);
 }
 

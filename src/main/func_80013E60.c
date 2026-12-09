@@ -32,8 +32,8 @@ void setSpriteDrawCommandPlayer3(void);
 void setSpriteDrawCommandPlayer4(void);
 void updatePlayerMenuSelection(void);
 
-extern Item D_8005C0C0[];
-extern char D_8005C1C0[];
+extern Item gBonusItemTable[];
+extern char gMsgChoosePlayerDesc[];
 extern Table D_80065E68;
 extern void (*gMenuNextHandler)(void);
 extern u8 gPlayerInputLock[4];
@@ -41,7 +41,7 @@ extern s32 gMenuItemIndex;
 extern u8 *gActiveMenu;
 extern s32 gMenuSelected;
 extern s16 gPlayerCursorIds[4];
-extern s16 D_8011BE90[4];
+extern s16 gPlayerMenuChoice[4];
 extern Obj *gPlayerCursorObjs[4];
 extern struct { u8 value; } gNumPlayers;
 
@@ -53,10 +53,10 @@ void func_80013E60(void) {
     Obj *obj;
 
     if (!(*(s32 *)(gActiveMenu + 8) & 4)) {
-        spawnSpriteGroup(D_8005C1C0, 0x180, setSpriteTintGreen);
+        spawnSpriteGroup(gMsgChoosePlayerDesc, 0x180, setSpriteTintGreen);
         for (idx = 0; idx < 4; idx++) {
             gPlayerInputLock[idx] = 0;
-            D_8011BE90[idx] = -1;
+            gPlayerMenuChoice[idx] = -1;
         }
         idx = 0;
         cursor = staticItems.items;
@@ -68,7 +68,7 @@ void func_80013E60(void) {
             idx++;
             cursor++;
         }
-        cursor = D_8005C0C0;
+        cursor = gBonusItemTable;
         idx = 0;
         while (cursor->id != 0) {
             obj = spawnSpritePos((u16)(idx + 0xFE0B), cursor->id, (f32)cursor->x, (f32)cursor->y, cursor->unk12);

@@ -4,7 +4,7 @@ s32 audioReleaseVoice();
 s32 voiceListRemove();
 s32 unlinkVoiceFromGroup();
 extern u8 gAudioReady;
-extern void *gSoundHandleList;
+extern void *gActiveVoiceList;
 extern u8 gVoiceFreeHead;
 extern u8 gKeptVoiceCount;
 extern u8 gTransientVoiceCount;
@@ -13,7 +13,7 @@ extern char gVoiceNextHandle[];
 extern char gVoiceHandle[];
 extern u8 gVoiceLastIndex;
 extern char gVoiceLinks[];
-extern char D_8011FC79[];
+extern char gVoiceSlotByIndex[];
 
 typedef struct Node { struct Node *next; s32 pad; u32 key; s32 head; } Node;
 typedef struct { u8 a; u8 b; u16 c; } Rec;
@@ -39,7 +39,7 @@ s32 func_800465F8(u32 handle) {
         }
         {
             foundNode = NULL;
-            node = gSoundHandleList;
+            node = gActiveVoiceList;
             if (node != NULL) {
                 for (;;) {
                     nodeKey = node->key;
@@ -85,7 +85,7 @@ no_head:
                         if (gVoiceFreeHead != 0xFF) {
                             channelRec->b = 0xFF;
                             channelRec->a = gVoiceLastIndex;
-                            D_8011FC79[gVoiceLastIndex << 2] = channel;
+                            gVoiceSlotByIndex[gVoiceLastIndex << 2] = channel;
                         } else {
                             channelRec->b = 0xFF;
                             channelRec->a = 0xFF;

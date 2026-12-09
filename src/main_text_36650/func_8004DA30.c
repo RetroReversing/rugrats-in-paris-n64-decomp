@@ -41,7 +41,7 @@ typedef struct {
     OSMesgQueue *evtQueue;
 } OSDevMgr;
 
-extern u16 viRetraceCountdown; extern u32 viRetraceTotal,viLastTimerCount; extern u64 viTimerElapsed;
+extern u16 viRetraceCountdown; extern u32 viRetraceTotal,viLastTimerCount; extern u64 gViTimerElapsed;
 void *viGetCurrentContext(void); void __osViSwapContext(void); u32 osGetCount(void); void __osTimerInterrupt(void); void osRecvMesg(OSMesgQueue *,void*,s32);void osSendMesg(OSMesgQueue *,OSMesg,s32);
 
 /* VI manager thread. Blocks on the event queue; each VI retrace (message 13)
@@ -57,7 +57,7 @@ void *viGetCurrentContext(void); void __osViSwapContext(void); u32 osGetCount(vo
  mgrCopy=devMgr;
  for(;;){osRecvMesg(mgrCopy->evtQueue,&msg,1);switch(*msg){case 13:
  __osViSwapContext(); if(--viRetraceCountdown==0){ctx=viGetCurrentContext();if(ctx->msgq)osSendMesg(ctx->msgq,ctx->msg,0);viRetraceCountdown=ctx->retraceCount;}
- viRetraceTotal++;if(firstFrame){firstFrame=0;ticks=osGetCount();viTimerElapsed=ticks;}
- ticks=viLastTimerCount;viLastTimerCount=osGetCount();ticks=viLastTimerCount-ticks;viTimerElapsed+=ticks;break;
+ viRetraceTotal++;if(firstFrame){firstFrame=0;ticks=osGetCount();gViTimerElapsed=ticks;}
+ ticks=viLastTimerCount;viLastTimerCount=osGetCount();ticks=viLastTimerCount-ticks;gViTimerElapsed+=ticks;break;
  case 14:__osTimerInterrupt();break;}}}
 

@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 s32 playSfxVolume(s32, s16);                        /* extern */
 f32 vec3DistanceBetween(M2C_UNK, M2C_UNK *);              /* extern */
-extern M2C_UNK gEffectOriginX;
+extern M2C_UNK gEffectOrigin;
 
-/* Sets a playing sfx's volume from its distance to gEffectOriginX: full inside nearRadius, falling off linearly to farRadius, and silent beyond it. Returns the result of playSfxVolume, or -1 when out of range. */ s32 func_8000C88C(s32 sfxId, M2C_UNK pos, f32 nearRadius, f32 farRadius) {
+/* Sets a playing sfx's volume from its distance to gEffectOrigin: full inside nearRadius, falling off linearly to farRadius, and silent beyond it. Returns the result of playSfxVolume, or -1 when out of range. */ s32 func_8000C88C(s32 sfxId, M2C_UNK pos, f32 nearRadius, f32 farRadius) {
     f32 dist;
     s32 volume;
     s32 result;
 
-    dist = vec3DistanceBetween(pos, &gEffectOriginX);
+    dist = vec3DistanceBetween(pos, &gEffectOrigin);
     result = -1;
     if (!(farRadius < dist))
     {

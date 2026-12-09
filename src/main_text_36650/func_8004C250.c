@@ -3448,7 +3448,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_80066B30;
+extern float	gSinCosNanResult;
 
 
 
@@ -3544,7 +3544,7 @@ func_8004C250 ( float angle )
 
 	if ( angle != angle )
 	{
-		return ( D_80066B30 );
+		return ( gSinCosNanResult );
 	}
 
 	return ( zero.f );

@@ -3,7 +3,7 @@
 void spawnTitleMeter(s32, u16, f32, f32);
 int abs(int);
 extern u16 gMenuChoice;
-extern u16 D_8011F7F8;
+extern u16 gSecondaryCounter;
 
 /* Moves two title-screen meter values one step (a quarter of the gap, at least 1) toward their targets, redrawing each that changes; returns 1 if either moved. */ s32 func_80009304(u16 *valueA, u16 *valueB, f32 posYB, f32 posYA) {
     s16 step;
@@ -25,16 +25,16 @@ extern u16 D_8011F7F8;
         changed = 1;
     }
 
-    step = abs(D_8011F7F8 - *valueB);
+    step = abs(gSecondaryCounter - *valueB);
     if (step != 0) {
         step >>= 2;
         if (step == 0) step = 1;
     }
-    if (*valueB < D_8011F7F8) {
+    if (*valueB < gSecondaryCounter) {
         *valueB += step;
         spawnTitleMeter(0x8900, *valueB, 64.0f, posYB + -8.0f);
         changed = 1;
-    } else if (*valueB > D_8011F7F8) {
+    } else if (*valueB > gSecondaryCounter) {
         *valueB -= step;
         spawnTitleMeter(0x8900, *valueB, 64.0f, posYB + -8.0f);
         changed = 1;

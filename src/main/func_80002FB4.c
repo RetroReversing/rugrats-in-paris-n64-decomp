@@ -2,16 +2,16 @@
 #line 1 "func.c"
 extern s32 gMenuStateBlock;
 extern s32 gSpriteSequenceFlags;
-extern s32 D_8011F7E0;
-extern s32 D_8011F7E4;
+extern s32 gCollectedBitsLo;
+extern s32 gCollectedBitsHi;
 extern s32 D_8011F7EC;
 extern s32 gFreeSlotMask;
 extern s16 gSelectedSfxSlot;
 extern s16 gMenuChoice;
-extern s16 D_8011F7F8;
-extern s16 D_8011F7FA;
+extern s16 gSecondaryCounter;
+extern s16 gResultsBaseCount;
 extern s8 D_8011F810;
-extern s8 gSpriteValueSource;
+extern s8 gMainVolumeLevel;
 extern s8 gMenuRowCountA;
 extern s8 gMenuRowCountB;
 extern s8 gSfxNameIndex;
@@ -30,7 +30,7 @@ void func_80002FB4(void) {
     if (!(gSpriteSequenceFlags & 0x80)) {
         gMenuStateBlock = 0x36;
         D_8011F810 = 0x5F;
-        gSpriteValueSource = 0x2A;
+        gMainVolumeLevel = 0x2A;
         gMenuRowCountA = 7;
         gMenuRowCountB = 3;
         gMenuActiveSlots = 2;
@@ -43,13 +43,13 @@ void func_80002FB4(void) {
     gSfxTestNumber = 0;
     gSfxLabelIndex = 0;
     gSfxVariant = 0;
-    D_8011F7E0 = 0;
-    D_8011F7E4 = 0;
+    gCollectedBitsLo = 0;
+    gCollectedBitsHi = 0;
     D_8011F7EC = 0;
     gMenuChoice = 0;
-    D_8011F7F8 = 0;
+    gSecondaryCounter = 0;
     gSelectedListEntry = 0;
-    D_8011F7FA = 0x1C - gMenuActiveSlots;
+    gResultsBaseCount = 0x1C - gMenuActiveSlots;
     do {
         *(gPickupTimers + (i & 0xFFFF)) = 0;
         i += 1;

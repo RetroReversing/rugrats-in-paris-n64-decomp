@@ -33,9 +33,9 @@ void osSetEventMesg(u32, void *, void *);
 s32 osSetTimer(void *, u64, u64, void *, void *);
 
 extern s32 osTvType;
-extern u8 D_80056190[];
+extern u8 gRspBootUcode[];
 extern u8 data_80056260[];
-extern u8 D_80056260[];
+extern u8 gRspMainUcode[];
 extern volatile s32 gDlCurrentSlot;
 extern volatile s32 gDlLastSlot;
 extern volatile s32 gDlSlotIndex;
@@ -51,13 +51,13 @@ extern u8 gVsyncMsgQueue[];
 extern OSTask gGfxTask;
 extern u8 D_800BCC98[];
 extern u8 D_800BDCC0[];
-extern u8 gEffectOriginX[];
+extern u8 gEffectOrigin[];
 extern u8 D_800C00C0[];
 extern u8 D_800C01F0[];
-extern s32 D_800C0D88;
+extern s32 gScreenWidthPx;
 extern u8 gSeqTickInterval[];
 extern Gfx gDisplayLists[2][0x4B0];
-extern s32 D_8011782C;
+extern s32 gScreenHeightPx;
 extern u8 D_80118AC0[];
 extern SlotA gDlSlots[2];
 extern s32 gScreenHeight;
@@ -74,8 +74,8 @@ extern void main(void);
 
     gScreenWidth = screenWidth;
     gScreenHeight = screenHeight;
-    D_800C0D88 = screenWidth;
-    D_8011782C = screenHeight;
+    gScreenWidthPx = screenWidth;
+    gScreenHeightPx = screenHeight;
     cacheScreenHalfSize();
 
     for (slot = 0; slot < 2; slot++) {
@@ -97,9 +97,9 @@ extern void main(void);
 
     gGfxTask.type = 1;
     gGfxTask.flags = 0;
-    gGfxTask.ucode_boot = D_80056190;
-    gGfxTask.ucode_boot_size = (u32)data_80056260 - (u32)D_80056190;
-    gGfxTask.ucode = D_80056260;
+    gGfxTask.ucode_boot = gRspBootUcode;
+    gGfxTask.ucode_boot_size = (u32)data_80056260 - (u32)gRspBootUcode;
+    gGfxTask.ucode = gRspMainUcode;
     gGfxTask.ucode_size = 0x1000;
     gGfxTask.ucode_data = D_80061CF0;
     gGfxTask.ucode_data_size = 0x800;
@@ -115,7 +115,7 @@ extern void main(void);
     osSetEventMesg(4, gGfxMsgQueue, (void *)1);
     osSetEventMesg(9, gGfxMsgQueue, (void *)2);
     osViSetEvent(gGfxMsgQueue, (void *)3, 1);
-    osCreateThread(D_8011F370, 3, runGfxMessageLoop, 0, gEffectOriginX, 0x5A);
+    osCreateThread(D_8011F370, 3, runGfxMessageLoop, 0, gEffectOrigin, 0x5A);
     osStartThread(D_8011F370);
     if (osTvType == 0) {
         osCreateMesgQueue(gVsyncMsgQueue, D_800BCC98, 2);

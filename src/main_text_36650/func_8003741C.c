@@ -11,8 +11,8 @@ extern f64 D_800665F8;
 extern f64 D_80066600;
 extern u8 *gAudioFrameBase;
 extern u16 *gAudioFrameIndex;
-extern s32 D_8011BE6C;
-extern s32 D_8011BE74;
+extern s32 gAudioCmdBufAligned;
+extern s32 gAudioCmdWritePtr;
 typedef struct Voice {
   u8 m0; u8 m1; u16 m2; u16 m4; u16 pad6; f64 m8; u8 pad10[8];
   s16 m18; s16 m1A; s16 m1C; s16 m1E; u8 pad20[12];
@@ -91,13 +91,13 @@ void func_8003741C(Voice *voice, s32 arg1, s8 pan)
   AudioCmd *cmd;
   u16 cmdCount;
   u16 *cmdList;
-  s32 prevState = D_8011BE6C;
+  s32 prevState = gAudioCmdBufAligned;
   cmdList = (u16 *) (gAudioFrameBase + ((*gAudioFrameIndex) * 0xA10));
   cmdCount = *cmdList;
-  bufferPos = D_8011BE74 + 0x50;
-  D_8011BE74 = bufferPos;
+  bufferPos = gAudioCmdWritePtr + 0x50;
+  gAudioCmdWritePtr = bufferPos;
   cmd = (AudioCmd *) (((char *) cmdList) + (cmdCount * 0x50 + 0x10));
-  D_8011BE6C = func_800607F0(prevState, bufferPos);
+  gAudioCmdBufAligned = func_800607F0(prevState, bufferPos);
   windowLen = ((u32) (((voice->m4) * 0xC0) + 0xFFF)) >> 0xC;
   temp_fv0 = truncToU32Float(voice->m8);
   windowLen = windowLen + 6;

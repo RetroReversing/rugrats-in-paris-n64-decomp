@@ -22,12 +22,12 @@ M2C_UNK setIdentityMtx(s32);                         /* extern */
 M2C_UNK buildEulerMatrixReversed(s32, f32 *);                  /* extern */
 f32 vec3Length(f32 *);                           /* extern */
 f64 atan2(f64, f64);                        /* extern */
-extern f32 gEffectOriginX;
+extern f32 gEffectOrigin;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
-extern f32 gEffectTargetX;
-extern f32 gEffectTargetY;
-extern f32 gEffectTargetZ;
+extern f32 gEffectTargetPosX;
+extern f32 gEffectTargetPosY;
+extern f32 gEffectTargetPosZ;
 
 /* Builds a rotation matrix that aims the effect origin at the target point, from pitch and yaw computed from the offset. */ void func_80003138(s32 mtx) {
     f32 angles[3];
@@ -36,11 +36,11 @@ extern f32 gEffectTargetZ;
     f64 horizDist;
 
     delta[1] = 0.0f;
-    delta[0] = gEffectTargetX - gEffectOriginX;
-    delta[2] = gEffectTargetZ - gEffectOriginZ;
+    delta[0] = gEffectTargetPosX - gEffectOrigin;
+    delta[2] = gEffectTargetPosZ - gEffectOriginZ;
     {    horizDist = (f64) vec3Length(delta);
-    delta[1] = (gEffectTargetY - gEffectOriginY);
-    angles[0] = -(f32) atan2((f64) (gEffectTargetY - gEffectOriginY), horizDist);
+    delta[1] = (gEffectTargetPosY - gEffectOriginY);
+    angles[0] = -(f32) atan2((f64) (gEffectTargetPosY - gEffectOriginY), horizDist);
     angles[1] = (f32) atan2((f64) delta[0], (f64) delta[2]);
     angles[2] = 0;
     setIdentityMtx(mtx);

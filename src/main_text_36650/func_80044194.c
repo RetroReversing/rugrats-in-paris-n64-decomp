@@ -4,7 +4,7 @@ typedef struct {
     s32 words[3];
 } TableEntry;
 
-extern volatile s32 gLoadedGroupCount;
+extern volatile s32 gLoadedGroupEntryCount;
 extern s32 gLoadedGroups;
 extern u16 gLoadedGroupIds, sortedEntryExtras, sortedEntryRefs;
 extern TableEntry sortedEntries[];
@@ -18,7 +18,7 @@ s32 func_80044194(u16 key, const void *value, u16 extra) {
     TableEntry *dst, *src;
 
     workerLockAcquire();
-    entryCount = gLoadedGroupCount;
+    entryCount = gLoadedGroupEntryCount;
     insertIndex = 0;
     if (entryCount <= 0)
         goto append;
@@ -32,7 +32,7 @@ scan:
     if (insertIndex < entryCount)
         goto scan;
 scanned:
-    entryCount = gLoadedGroupCount;
+    entryCount = gLoadedGroupEntryCount;
     if (insertIndex >= entryCount)
         goto append;
     byteOffset = insertIndex * 12;
@@ -54,14 +54,14 @@ scanned:
             src--;
         } while (shiftIndex >= insertIndex);
     }
-    newCount = gLoadedGroupCount + 1;
+    newCount = gLoadedGroupEntryCount + 1;
     goto insert;
 exists:
     ++*(u16 *)((u8 *)&sortedEntryRefs + byteOffset);
     goto fail;
 append:
     {
-        s32 appendCount = gLoadedGroupCount;
+        s32 appendCount = gLoadedGroupEntryCount;
         if (appendCount < 256) {
             newCount = appendCount + 1;
             goto insert;
@@ -71,7 +71,7 @@ fail:
     workerLockRelease();
     return 0;
 insert:
-    do { gLoadedGroupCount = newCount; } while (0);
+    do { gLoadedGroupEntryCount = newCount; } while (0);
     {
     s32 insertOffset = insertIndex * 12;
     *(u16 *)((u8 *)&gLoadedGroupIds + insertOffset) = key;

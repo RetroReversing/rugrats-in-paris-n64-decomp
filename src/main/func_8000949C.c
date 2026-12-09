@@ -31,7 +31,7 @@ extern char gSparkFrameList[];
 extern void *gCurrentTask;
 extern u8 D_8011B8D0;
 extern u16 gMenuChoice;
-extern u16 D_8011F7F8[];
+extern u16 gSecondaryCounter[];
 extern u8 gTitleRestart;
 extern s32 advanceTransitionProgress;
 extern s32 advanceTitleTransition;
@@ -59,7 +59,7 @@ extern s32 retreatTitleTransition;
     M2C_FIELD(leftSprite, f32 *, 0x11C) = -70.0f;
     M2C_FIELD(leftSprite, f32 *, 0x128) = 0.5f;
     M2C_FIELD(leftSprite, f32 *, 0x124) = 0.5f;
-    spawnTitleMeter(0x8900, D_8011F7F8[0], 64.0f, -78.0f);
+    spawnTitleMeter(0x8900, gSecondaryCounter[0], 64.0f, -78.0f);
     rightSprite = spawnSpritePos(0x8801, 0x1F000028, 0.0f, 0.0f, 0);
     M2C_FIELD(rightSprite, s32 *, 0x154) = 0x1F000036;
     M2C_FIELD(rightSprite, s32 **, 0x114) = gSparkFrameList;
@@ -70,7 +70,7 @@ extern s32 retreatTitleTransition;
     spawnTitleMeter(0x8A00, gMenuChoice, 244.0f, -78.0f);
     D_8011B8D0 = 0;
     sp18 = gMenuChoice;
-    sp1A = D_8011F7F8[0];
+    sp1A = gSecondaryCounter[0];
     do {
         if ((frame < 0xC8U) != 0) {
             applyToObjectsById(0x8800, &advanceTransitionProgress);

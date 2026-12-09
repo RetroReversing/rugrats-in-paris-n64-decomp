@@ -20,11 +20,11 @@ extern f32 m2c_fbits;
 
 extern void *gActiveMenu;
 extern s16 gMenuSlot;
-extern s8 D_8011F93A;
+extern s8 gPendingMenuAction;
 
-/* Clears the menu slot and D_8011F93A, and sets flag 0x10 in the active menu's word at +8. */ void func_8000FF44(void) {
+/* Clears the menu slot and gPendingMenuAction, and sets flag 0x10 in the active menu's word at +8. */ void func_8000FF44(void) {
     gMenuSlot = -1;
     M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, const s32 *, 8) | 0x10);
-    D_8011F93A = -1;
+    gPendingMenuAction = -1;
 }
 

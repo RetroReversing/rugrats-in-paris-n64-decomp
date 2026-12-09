@@ -22,17 +22,17 @@ void queueMainMenu();
 s32 createEffectTask();
 extern u8 D_8005C16C[];
 extern s16 gShuffledSlots[];
-extern s16 gPlayerIndex;
-extern s32 D_800C00E8;
-extern s32 D_800C0C80;
+extern s16 gMenuPlayerIndex;
+extern s32 gMenuPlayerRecordScratch;
+extern s32 gPlayerMenuRecords;
 extern s16 gMenuSlot;
 extern u16 gMenuChoice;
 extern u8 gNumPlayers;
 extern u8 gSfxVariant;
-extern s8 D_8011F93A;
+extern s8 gPendingMenuAction;
 extern s32 setupLevelScene;
 
-extern u16 gMenuChoices[][4];
+extern u16 gPlayerMenuChoices[][4];
 
 /* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ /* Records the current menu choice for the active player, advancing to the next player and menu slot; otherwise starts the sub-menu task */ void func_8000BF64(void) {
     s32 *__base_D_800C0C80;
@@ -48,7 +48,7 @@ extern u16 gMenuChoices[][4];
 
     prevSfxVariant = gSfxVariant;
 {
-s8 *held_D_8011F93A = &D_8011F93A;
+s8 *held_D_8011F93A = &gPendingMenuAction;
 storedSfxVariant = (*held_D_8011F93A);
     (*held_D_8011F93A) = (s8) prevSfxVariant;
 }
@@ -58,9 +58,9 @@ storedSfxVariant = (*held_D_8011F93A);
         if (gMenuSlot >= 0) {
             i = 0;
             if ((u32) (prevSfxVariant - 0x14) < 9U) {
-                src = &D_800C00E8;
-                __base_D_800C0C80 = &D_800C0C80;
-                dst = (void *) (((gPlayerIndex * 0x24)) + (s32) __base_D_800C0C80);
+                src = &gMenuPlayerRecordScratch;
+                __base_D_800C0C80 = &gPlayerMenuRecords;
+                dst = (void *) (((gMenuPlayerIndex * 0x24)) + (s32) __base_D_800C0C80);
                 do {
                     value = *src;
                     src += 1;
@@ -69,13 +69,13 @@ storedSfxVariant = (*held_D_8011F93A);
                     dst += 1;
                 } while (i < 9);
             }
-            gMenuChoices[gMenuSlot][gPlayerIndex] = gMenuChoice;
-            nextPlayer = gPlayerIndex + 1;
-            gPlayerIndex = nextPlayer;
+            gPlayerMenuChoices[gMenuSlot][gMenuPlayerIndex] = gMenuChoice;
+            nextPlayer = gMenuPlayerIndex + 1;
+            gMenuPlayerIndex = nextPlayer;
             if (nextPlayer >= (s32) gNumPlayers) {
                 slotCounter = (gShuffledSlots[gMenuSlot] * 4) + D_8005C16C;
                 slotCount = *slotCounter;
-                gPlayerIndex = 0;
+                gMenuPlayerIndex = 0;
                 if ((u32) (slotCount - 0x14) < 8U) {
                     *slotCounter = slotCount + 1;
                 } else {

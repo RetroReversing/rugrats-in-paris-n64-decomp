@@ -42,7 +42,7 @@ s32 randomSymmetric(s32);
 s32 randomRange(s32, s32);
 u8 rollPercent(s32);
 void *allocChunkData(s32);
-extern s32 gEffectAnimSeq;
+extern s32 gEffectAnimSequence;
 extern const f64 D_80063B70;
 extern const f64 D_80063B78;
 extern s32 gMenuStateBlock;
@@ -110,7 +110,7 @@ extern s32 gMenuStateBlock;
             particle->gravity = -25.6f;
             particle->spin = randomSymmetric(20) * 0.017453291681077746;
             data->floor = 76.8f;
-            particle->anim = &gEffectAnimSeq;
+            particle->anim = &gEffectAnimSequence;
             break;
         case 4:
             scale = randomRange(180, 220) / 100.0f;

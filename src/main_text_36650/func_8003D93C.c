@@ -44,7 +44,7 @@ static inline s32 find_snd(s32 id) {
     return -1;
 }
 
-extern SndNode *gFreeNodeList;
+extern SndNode *gSndFreeNodeList;
 void stopSoundHandle(s32);
 
 /* Releases a sound entity slot: deactivates it, stops its two playing lists, and moves those lists onto the free list. A handle with the high bit set only sets the entry's flag 0x8. */ /* Releases a sound entity slot: deactivates it, stops its two playing lists, and moves those lists onto the free list. */ void func_8003D93C(s32 entId) {
@@ -73,11 +73,11 @@ void stopSoundHandle(s32);
                 while (listTail->next != NULL) {
                     listTail = listTail->next;
                 }
-                if (gFreeNodeList != NULL) {
-                    listTail->next = gFreeNodeList;
-                    gFreeNodeList->prev = listTail;
+                if (gSndFreeNodeList != NULL) {
+                    listTail->next = gSndFreeNodeList;
+                    gSndFreeNodeList->prev = listTail;
                 }
-                gFreeNodeList = entFree->listF78;
+                gSndFreeNodeList = entFree->listF78;
                 entFree->listF78 = NULL;
             }
             listTail = entFree->listF7C;
@@ -85,11 +85,11 @@ void stopSoundHandle(s32);
                 while (listTail->next != NULL) {
                     listTail = listTail->next;
                 }
-                if (gFreeNodeList != NULL) {
-                    listTail->next = gFreeNodeList;
-                    gFreeNodeList->prev = listTail;
+                if (gSndFreeNodeList != NULL) {
+                    listTail->next = gSndFreeNodeList;
+                    gSndFreeNodeList->prev = listTail;
                 }
-                gFreeNodeList = entFree->listF7C;
+                gSndFreeNodeList = entFree->listF7C;
                 entFree->listF7C = NULL;
             }
         }

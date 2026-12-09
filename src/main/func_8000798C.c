@@ -27,7 +27,7 @@ M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK endCurrentTask();                            /* extern */
 extern f64 D_80063C08;
 extern f64 D_80063C10;
-extern f32 gEffectOriginX;
+extern f32 gEffectOrigin;
 extern f32 gEffectOriginY;
 extern f32 gEffectOriginZ;
 extern void *gCurrentTask;
@@ -64,7 +64,7 @@ extern void *gCurrentTask;
     M2C_FIELD(taskPayload, f32 *, 0x48) = (f32) (M2C_FIELD(taskPayload, f32 *, 0x48) + velY);
     M2C_FIELD(taskPayload, f32 *, 0x4C) = (f32) (M2C_FIELD(taskPayload, f32 *, 0x4C) + 1.024f);
     transformPointByMtx(taskPayload, posPtr, localOffset);
-    M2C_FIELD(spark, f32 *, 0xA4) = (f32) (gEffectOriginX + localOffset[0]);
+    M2C_FIELD(spark, f32 *, 0xA4) = (f32) (gEffectOrigin + localOffset[0]);
     M2C_FIELD(spark, f32 *, 0xA8) = (f32) (gEffectOriginY + localOffset[1]);
     M2C_FIELD(spark, f32 *, 0xAC) = (f32) (gEffectOriginZ + localOffset[2]);
     lifeSeconds = (f64) randomRange(6, 0xA) * D_80063C10;

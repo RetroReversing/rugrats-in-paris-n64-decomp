@@ -7,7 +7,7 @@ s32 checkMemCardStatus(s32);
 u32 memCardAllocateFile(void *, s32, s32, void *, void *, s32, s32 *);
 u32 writeMemCardFile(void *, s32, s32, s32);
 extern s32 osTvType;
-extern s32 D_8005E2D0;
+extern s32 gMemCardGameTitle;
 extern s32 D_8005E2E0;
 extern s32 gMemCardPfs;
 extern u8 gMemCardReady;
@@ -35,7 +35,7 @@ extern u8 gMemCardReady;
     while (1) {
         switch (step) {
         case 1:
-            result = memCardAllocateFile(&gMemCardPfs, 0x3738, gameCode, &D_8005E2D0, &D_8005E2E0, 0x200, &fileHandle);
+            result = memCardAllocateFile(&gMemCardPfs, 0x3738, gameCode, &gMemCardGameTitle, &D_8005E2E0, 0x200, &fileHandle);
             switch (result) {
             case 0:
                 step = 2;

@@ -14,7 +14,7 @@ s32 transformPointByMtx();
 f32 getFrustumNear();
 s32 strcpy();
 extern s32 gPopupSuffix;
-extern s32 gViewMatrix;
+extern s32 gActiveViewMatrix;
 extern s32 gPopupSpriteId;
 extern u16 gPopupDelayId;
 extern s32 gPopupCountDefault;
@@ -47,7 +47,7 @@ void func_80008CCC(s32 worldPos, u32 value) {
     sz = 0x12;
     gPickupScore += value;
     rebuildCounterSprite();
-    transformPointByMtx(gViewMatrix, worldPos, viewPos);
+    transformPointByMtx(gActiveViewMatrix, worldPos, viewPos);
     textWidth = getFrustumNear() / viewPos[2];
     x = viewPos[0] * textWidth;
     y = viewPos[1] * textWidth;

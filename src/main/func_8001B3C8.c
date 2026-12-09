@@ -23,7 +23,7 @@ u32 findMemCardFile(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32 *); /
 s32 osPfsFileState(M2C_UNK *, s32, M2C_UNK *);      /* extern */
 s32 osPfsFreeBlocks(M2C_UNK *, u32 *);              /* extern */
 extern s32 osTvType;
-extern M2C_UNK D_8005E2D0;
+extern M2C_UNK gMemCardGameTitle;
 extern M2C_UNK D_8005E2E0;
 extern M2C_UNK gMemCardPfs;
 
@@ -46,7 +46,7 @@ s32 func_8001B3C8(void) {
     {
         gameId = 0x4E524B50;
     }
-    lookupStatus = findMemCardFile(&gMemCardPfs, 0x3738, gameId, &D_8005E2D0, &D_8005E2E0, &fileIndex);
+    lookupStatus = findMemCardFile(&gMemCardPfs, 0x3738, gameId, &gMemCardGameTitle, &D_8005E2E0, &fileIndex);
     switch (lookupStatus)
     {
     case 1:

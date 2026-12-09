@@ -4,7 +4,7 @@
 s32 createEffectTask();
 s32 guMtxIdent();
 extern s32 D_800BECB4;
-extern s32 gScriptNodeList;
+extern s32 gEffectList;
 extern char D_8011F318[];
 extern s32 runScriptFrameLoop;
 
@@ -13,7 +13,7 @@ extern s32 runScriptFrameLoop;
     s32 remaining;
     s32 unset;
 
-    gScriptNodeList = 0;
+    gEffectList = 0;
     createEffectTask(&runScriptFrameLoop, 0, 0, 1, 0x800, 0, 3);
     guMtxIdent(D_8011F318);
     unset = -1;

@@ -27,48 +27,48 @@ void freeObjectsById();
 s32 pushMenuState();
 s32 memCardLoad();
 s32 waitFrames();
-extern char D_8005C198[];
-extern char D_8005C1AC[];
-extern char D_8005D408[];
-extern char D_8005D454[];
-extern char D_8005D4A0[];
-extern char D_8005D4D4[];
-extern char D_8005D508[];
-extern char D_8005D53C[];
-extern char D_8005D588[];
+extern char gMsgRetrievingGameDataDesc[];
+extern char gMsgGameDataRestoredDesc[];
+extern char gMemCardLoadResult3Menu[];
+extern char gMemCardRestoreMenuState2[];
+extern char gMemCardRestoreMenuState10[];
+extern char gMemCardRestoreMenuState11[];
+extern char gMemCardNotPluggedMenu[];
+extern char gMemCardRestoreMenuState7[];
+extern char gMemCardLoadResult8Menu[];
 extern char D_800BE918[];
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
-extern BufBE93C D_800BE93C;
-extern s32 D_800BE940;
-extern s32 D_800BE944;
+extern BufBE93C gMenuStateSnapshot;
+extern s32 gMenuSnapshotCollectedBitsLo;
+extern s32 gMenuSnapshotCollectedBitsHi;
 extern s32 D_800BE948;
-extern s32 D_800BE94C;
-extern u16 D_800BE950;
-extern u16 D_800BE952;
-extern u16 D_800BE954;
-extern u16 D_800BE956;
-extern u8 D_800BE96C;
-extern u8 D_800BE96D;
-extern u8 D_800BE96E;
-extern char D_800BE96F[];
-extern u8 D_800BEA8D;
+extern s32 gMenuSnapshotFreeSlotMask;
+extern u16 gMenuSnapshotSelectedSfxSlot;
+extern u16 gMenuSnapshotSecondaryCounter;
+extern u16 gMenuSnapshotChoice;
+extern u16 gMenuSnapshotResultsBaseCount;
+extern u8 gMenuSnapshotUnkF810;
+extern u8 gMenuSnapshotMainVolume;
+extern u8 gMenuSnapshotActiveSlots;
+extern char gMenuSnapshotPickupTimers[];
+extern u8 gMenuSnapshotSfxVariant;
 extern void *gActiveMenu;
 typedef struct { s32 unk0; u8 pad[0x20]; u16 unk24[5]; u16 unk2E[5]; } SaveF7D8;
 extern SaveF7D8 gMenuStateBlock;
-extern s32 D_8011F7E0;
-extern s32 D_8011F7E4;
+extern s32 gCollectedBitsLo;
+extern s32 gCollectedBitsHi;
 extern s32 D_8011F7EC;
 extern s32 gFreeSlotMask;
 extern u16 gSelectedSfxSlot;
 extern u16 gMenuChoice;
-extern u16 D_8011F7F8;
-extern u16 D_8011F7FA;
+extern u16 gSecondaryCounter;
+extern u16 gResultsBaseCount;
 extern u8 D_8011F810;
-extern u8 gSpriteValueSource;
+extern u8 gMainVolumeLevel;
 extern u8 gMenuActiveSlots;
 extern char gPickupTimers[];
 extern u8 gSfxVariant;
-extern s8 D_8011F93A;
+extern s8 gPendingMenuAction;
 
 /* When the active menu has flag 1 set, copies the snapshot in the D_800BE9xx block back into the save state, then shows the menu for the current id, or the default menu. */ void func_80010D08(void) {
     s32 *menuAsset;
@@ -85,7 +85,7 @@ extern s8 D_8011F93A;
 
     if (M2C_FIELD(gActiveMenu, s32 *, 8) & 1) {
         if (!(isMemCardPlugged() & 0xFF)) {
-            menuAsset = D_8005D508;
+            menuAsset = gMemCardNotPluggedMenu;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
@@ -95,76 +95,76 @@ return;
         menuId = memCardLoad(D_800BE918);
         switch (menuId) {
         case 3:
-            menuAsset = D_8005D408;
+            menuAsset = gMemCardLoadResult3Menu;
 
             pushMenuState(menuAsset);
             menuOpenWindow(gActiveMenu, 0);
             return;
         case 2:
-            menuAsset = D_8005D454;
+            menuAsset = gMemCardRestoreMenuState2;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 10:
-            menuAsset = D_8005D4A0;
+            menuAsset = gMemCardRestoreMenuState10;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 11:
-            menuAsset = D_8005D4D4;
+            menuAsset = gMemCardRestoreMenuState11;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 8:
-            menuAsset = D_8005D588;
+            menuAsset = gMemCardLoadResult8Menu;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         case 7:
-            menuAsset = D_8005D53C;
+            menuAsset = gMemCardRestoreMenuState7;
             {
 pushMenuState(menuAsset);
 menuOpenWindow(gActiveMenu, 0);
 return;
 }
         default:
-            spawnMenuSprites((s32) &D_8005C198);
+            spawnMenuSprites((s32) &gMsgRetrievingGameDataDesc);
             waitFrames(0x14);
             freeObjectsById(0x180);
-            spawnMenuSprites((s32) &D_8005C1AC);
+            spawnMenuSprites((s32) &gMsgGameDataRestoredDesc);
             waitFrames(0x14);
-            D_8011F93A = -3;
-            gMenuStateBlock.unk0 = D_800BE93C.unk0;
-            D_8011F810 = D_800BE96C;
-            gSpriteValueSource = D_800BE96D;
-            gMenuActiveSlots = D_800BE96E;
-            gSelectedSfxSlot = D_800BE950;
-            gSfxVariant = D_800BEA8D;
-            D_8011F7F8 = D_800BE952;
-            D_8011F7E0 = D_800BE940;
-            D_8011F7E4 = D_800BE944;
-            gMenuChoice = D_800BE954;
-            D_8011F7FA = D_800BE956;
+            gPendingMenuAction = -3;
+            gMenuStateBlock.unk0 = gMenuStateSnapshot.unk0;
+            D_8011F810 = gMenuSnapshotUnkF810;
+            gMainVolumeLevel = gMenuSnapshotMainVolume;
+            gMenuActiveSlots = gMenuSnapshotActiveSlots;
+            gSelectedSfxSlot = gMenuSnapshotSelectedSfxSlot;
+            gSfxVariant = gMenuSnapshotSfxVariant;
+            gSecondaryCounter = gMenuSnapshotSecondaryCounter;
+            gCollectedBitsLo = gMenuSnapshotCollectedBitsLo;
+            gCollectedBitsHi = gMenuSnapshotCollectedBitsHi;
+            gMenuChoice = gMenuSnapshotChoice;
+            gResultsBaseCount = gMenuSnapshotResultsBaseCount;
             D_8011F7EC = D_800BE948;
-            gFreeSlotMask = D_800BE94C;
+            gFreeSlotMask = gMenuSnapshotFreeSlotMask;
             for (i = 0; i < 5; i++) {
-                gMenuStateBlock.unk2E[i] = D_800BE93C.unk26[i];
-                gMenuStateBlock.unk24[i] = D_800BE93C.unk1C[i];
+                gMenuStateBlock.unk2E[i] = gMenuStateSnapshot.unk26[i];
+                gMenuStateBlock.unk24[i] = gMenuStateSnapshot.unk1C[i];
             }
             do { i = 0; } while (0);
             do {
-                *(gPickupTimers + i) = *(D_800BE96F + i);
+                *(gPickupTimers + i) = *(gMenuSnapshotPickupTimers + i);
                 i += 1;
             } while (i < 0x11E);
-            setVolumeClamped((s16) gSpriteValueSource);
+            setVolumeClamped((s16) gMainVolumeLevel);
             setSfxMasterVolume((s16) D_8011F810);
             M2C_FIELD(gActiveMenu, s32 *, 8) |= 0x18;
             break;

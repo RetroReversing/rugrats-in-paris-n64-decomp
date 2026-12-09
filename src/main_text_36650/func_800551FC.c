@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK beginTextBuffer(M2C_UNK);
 s32 formatToBuffer(M2C_UNK *, s32, s32 *);
-extern s32 gTextBufLimit;
+extern s32 gTextBufRemaining;
 extern s32 gTextBufMode;
 extern M2C_UNK *gTextBufCursor;
 extern M2C_UNK *gTextBufStaged;
@@ -26,7 +26,7 @@ s32 func_800551FC(s32 fmt, ...) {
     char stagingBuf[0x80];
     s32 result;
 
-    gTextBufLimit = 0x80;
+    gTextBufRemaining = 0x80;
     gTextBufMode = 2;
     gTextBufStaged = stagingBuf;
     gTextBufCursor = stagingBuf;

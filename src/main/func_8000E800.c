@@ -38,7 +38,7 @@ extern u16 gMenuFirstItem;
 extern s8 gMenuRunState;
 extern s8 gCurrentSpriteSet;
 extern char gSpriteSequenceFlags[];
-extern s8 D_8011F93A;
+extern s8 gPendingMenuAction;
 extern s32 setupLevelScene;
 
 typedef struct {
@@ -124,7 +124,7 @@ break;
     exitFlags = (((Rec_func_8000E800_var_s0 *) menu)->m8);
     if (!(exitFlags & 0x20)) {
         if (!(exitFlags & 8)) {
-            D_8011F93A = -1;
+            gPendingMenuAction = -1;
         }
         createEffectTask(&setupLevelScene, 0, 0, 0xFF, 0x800, 0, 1);
     }

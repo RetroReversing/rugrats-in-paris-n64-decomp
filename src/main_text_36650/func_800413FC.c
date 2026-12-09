@@ -10,14 +10,14 @@ typedef struct Node8009450C {
     char pad[0x34 - 0xC];
     s32 unk34;
 } Node8009450C;
-extern Node8009450C *gSlotListHead;
+extern Node8009450C *gActiveSoundList;
 extern u8 gAudioReady;
 void workerLockAcquire(void);
 void workerLockRelease(void);
 void markVoicesByHandle(s32);
 
-/* Walks gSlotListHead while audio is ready, unlinks each slot, and calls markVoicesByHandle on its handle when it is set. */ void func_800413FC(void) {
-    Node8009450C *node = gSlotListHead;
+/* Walks gActiveSoundList while audio is ready, unlinks each slot, and calls markVoicesByHandle on its handle when it is set. */ void func_800413FC(void) {
+    Node8009450C *node = gActiveSoundList;
     Node8009450C *next;
     while (node != NULL) {
         next = node->next;
@@ -29,7 +29,7 @@ void markVoicesByHandle(s32);
             if (node->prev != NULL) {
                 node->prev->next = node->next;
             } else {
-                gSlotListHead = node->next;
+                gActiveSoundList = node->next;
             }
             node->unk8 = *(u16 *)((u8 *)node + 0xA);
             if (node->unk34 != -1) {

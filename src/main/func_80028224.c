@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 *gEntryPool;
+extern s32 *gStreamEntryPool;
 
-/* Zeroes the first word of each of the first count entries in gEntryPool (entries are 0x14 bytes). */ void func_80028224(s32 count) {
+/* Zeroes the first word of each of the first count entries in gStreamEntryPool (entries are 0x14 bytes). */ void func_80028224(s32 count) {
     u8 __repair_frame[8];
     char *entry;
     s32 i;
 
     do { i = 0; } while (0);
     if (count > 0) {
-        entry = gEntryPool;
+        entry = gStreamEntryPool;
         do {
             *(s32 *)entry = 0;
             i += 1;

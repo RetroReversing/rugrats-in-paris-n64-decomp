@@ -7,13 +7,13 @@ void applyToObjectsById(u16, void (*)(void));
 void waitFrames(s32);
 void endCurrentTask(void);
 
-extern u8 D_800588EC[];
+extern u8 gPressStartSpriteGroupDefs[];
 extern s32 gButtonsPressed;
 extern s16 gMenuSlot;
 extern u8 gStartPressed;
 extern struct { s32 value; } gSpriteSequenceFlags;
 extern s8 gSfxVariant;
-extern s8 D_8011F93A;
+extern s8 gPendingMenuAction;
 extern void initCursorSprite(void);
 extern void setSpriteDimmed(void);
 extern void clearSpriteDimmed(void);
@@ -30,7 +30,7 @@ void func_8000AEB4(void) {
         } while (gSpriteSequenceFlags.value & 0x100);
         freeObjectsById(0x7717);
         freeObjectsById(0x7718);
-        spawnSpriteGroup(D_800588EC, 0x7717, initCursorSprite);
+        spawnSpriteGroup(gPressStartSpriteGroupDefs, 0x7717, initCursorSprite);
         do {
             u16 i;
             applyToObjectsById(0x7717, clearSpriteDimmed);
@@ -58,7 +58,7 @@ void func_8000AEB4(void) {
         } while (!(prev != gSfxVariant && gSfxVariant != 0x25));
     } while (gStartPressed == 0);
     gMenuSlot = -1;
-    D_8011F93A = -1;
+    gPendingMenuAction = -1;
     gSpriteSequenceFlags.value &= ~0x800;
     recordMenuChoice();
     endCurrentTask();

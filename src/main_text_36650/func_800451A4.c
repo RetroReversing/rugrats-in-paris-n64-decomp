@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
 #line 1 "func.c"
 typedef struct { u16 a; u16 b; } Pair982B4;
-extern Pair982B4 gSortedBuckets[];
+extern Pair982B4 gSortedEntryBuckets[];
 extern s32 gSoundBucketEntryBase;
 extern s32 gSoundBucketIndex;
 extern s16 gSoundSearchKey;
@@ -20,12 +20,12 @@ s32 func_800451A4(s16 id)
     s32 entryBase;
 
     gSoundBucketIndex = bucket;
-    if (gSortedBuckets[bucket].a != 0) {
-        entryBase = gSortedBuckets[bucket].b;
+    if (gSortedEntryBuckets[bucket].a != 0) {
+        entryBase = gSortedEntryBuckets[bucket].b;
         key = &gSoundSearchKey;
         *key = id;
         gSoundBucketEntryBase = entryBase;
-        record = binarySearchRecords((u8 *)key - 4, &gSortedEntries[entryBase * 8], gSortedBuckets[bucket].a, 8, compareSoundRecordKey);
+        record = binarySearchRecords((u8 *)key - 4, &gSortedEntries[entryBase * 8], gSortedEntryBuckets[bucket].a, 8, compareSoundRecordKey);
         gSoundSearchResult = record;
         if (record == NULL) {
             return 0;

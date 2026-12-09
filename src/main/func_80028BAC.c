@@ -22,7 +22,7 @@ typedef struct {
     s32 flag;
 } ButtonMap;
 
-extern ButtonMap D_80060640[];
+extern ButtonMap gPadButtonMap[];
 void updateStickInput(void *, void *);
 
 /* Copies a pad's buttons into its PadState, detects connect/disconnect, and computes the pressed and released edges since the last frame. */
@@ -43,8 +43,8 @@ void func_80028BAC(Pad *pad, PadState *state) {
     state->prevButtons = prevButtons;
     updateStickInput(pad, state);
     for (i = 0; i < 14; i++) {
-        if (pad->button & D_80060640[i].mask) {
-            state->buttons |= D_80060640[i].flag;
+        if (pad->button & gPadButtonMap[i].mask) {
+            state->buttons |= gPadButtonMap[i].flag;
         }
     }
     state->pressed = (state->buttons ^ state->prevButtons) & state->buttons;

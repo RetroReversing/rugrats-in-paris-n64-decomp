@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 s32 addResourceRequest();
 u32 *getChainLinkValue();
 s32 parseDecimalInt();
-extern char D_80085818[];
-extern char D_800C05F0[];
+extern char gBankTableHead[];
+extern char gExtraBankTableHead[];
 
 /* Resource handler for type 0x62: parses the request's file index, queues a load if one is given, then converts each table entry's 64-byte-unit offsets into pointers and clears the request's pending flag. */ s32 func_800299DC(s32 dest, void *request, s32 *outTable) {
     s32 *item;
@@ -38,9 +38,9 @@ extern char D_800C05F0[];
     fileIndex = 0;
     if (M2C_FIELD(request, u8 *, 8) != 0) {
         fileIndex = parseDecimalInt(request + 8);
-        addResourceRequest(D_800C05F0, fileIndex, dest);
+        addResourceRequest(gExtraBankTableHead, fileIndex, dest);
     }
-    table = getChainLinkValue(D_80085818, fileIndex);
+    table = getChainLinkValue(gBankTableHead, fileIndex);
     count = *table;
     entry = dest + 4;
     entryIndex = 0;

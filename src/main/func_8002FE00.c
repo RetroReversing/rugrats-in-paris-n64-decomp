@@ -24,7 +24,7 @@ extern s32 gCachedResourceList;
 extern s32 gInUseSecondaryList;
 extern s32 gPendingFreeC;
 extern M2C_UNK gResourceCacheMsgBuf;
-extern s32 gCachedSecondaryList;
+extern s32 gCachedSecondaryHead;
 extern M2C_UNK gResourceCacheMsgQueue;
 extern s32 gPendingFreeHead;
 
@@ -33,7 +33,7 @@ extern s32 gPendingFreeHead;
         gResourceCacheReady = 1;
         gCachedResourceList = 0;
         gPendingFreeC = 0;
-        gCachedSecondaryList = 0;
+        gCachedSecondaryHead = 0;
         gInUseSecondaryList = 0;
         gPendingFreeHead = 0;
         osCreateMesgQueue(&gResourceCacheMsgQueue, (s32) &gResourceCacheMsgBuf, 2);

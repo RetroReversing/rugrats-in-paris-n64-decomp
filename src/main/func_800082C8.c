@@ -60,15 +60,15 @@ void runTitleScreen(void);
 void updateSparkParticle(void);
 void updateOrbitEffect(Effect *);
 
-extern u8 D_80058758[];
-extern u8 D_8005877C[];
-extern u8 D_800587A0[];
-extern u8 D_8005A3E8[];
+extern u8 gCollectBurstSpriteGroupDefs[];
+extern u8 gCollectBurstSpriteGroupDefsSingle[];
+extern u8 gCollectBurstSpriteGroupDefsFallback[];
+extern u8 gCollectBurstFrameSequence[];
 extern u8 gSparkFrameList[];
 extern f32 D_800BFE80;
-extern u32 D_8011F7E0;
-extern u32 D_8011F7E4;
-extern Vec3 gEffectOriginX;
+extern u32 gCollectedBitsLo;
+extern u32 gCollectedBitsHi;
+extern Vec3 gEffectOrigin;
 extern s8 gSfxVariant;
 
 /* Collection burst: shows a row of sprites for a collected item, sparks them, then sends them orbiting toward the target point. */ void func_800082C8(s32 arg0, f32 *target, u16 count, u32 bit) {
@@ -104,31 +104,31 @@ extern s8 gSfxVariant;
     }
     if (bit != -1) {
         if (bit >= 32) {
-            collectFlags = &D_8011F7E4;
+            collectFlags = &gCollectedBitsHi;
             bit -= 32;
         } else {
-            collectFlags = &D_8011F7E0;
+            collectFlags = &gCollectedBitsLo;
         }
         flagMask = 1 << bit;
         if (*collectFlags & flagMask) {
             isFirstCollect = 0;
             if (count >= 2) {
-                spawnSpriteGroup(D_80058758, 0x301, setSpriteTintGreen);
+                spawnSpriteGroup(gCollectBurstSpriteGroupDefs, 0x301, setSpriteTintGreen);
             } else {
-                spawnSpriteGroup(D_8005877C, 0x301, setSpriteTintGreen);
+                spawnSpriteGroup(gCollectBurstSpriteGroupDefsSingle, 0x301, setSpriteTintGreen);
             }
         } else {
             *collectFlags |= flagMask;
             isFirstCollect = 1;
             count = 1;
-            spawnSpriteGroup(D_800587A0, 0x301, setSpriteTintGreen);
+            spawnSpriteGroup(gCollectBurstSpriteGroupDefsFallback, 0x301, setSpriteTintGreen);
         }
     } else {
         isFirstCollect = 0;
         if (count >= 2) {
-            spawnSpriteGroup(D_80058758, 0x301, setSpriteTintGreen);
+            spawnSpriteGroup(gCollectBurstSpriteGroupDefs, 0x301, setSpriteTintGreen);
         } else {
-            spawnSpriteGroup(D_8005877C, 0x301, setSpriteTintGreen);
+            spawnSpriteGroup(gCollectBurstSpriteGroupDefsSingle, 0x301, setSpriteTintGreen);
         }
     }
     rowWidth = (f32)(count - 1) * 30.72f;
@@ -165,9 +165,9 @@ extern s8 gSfxVariant;
         }
         pos[i].z = 256.0f;
         transformPointByMtx(&mtx, &pos[i], worldOffset);
-        sprites[i]->pos[0] = gEffectOriginX.x + worldOffset[0];
-        sprites[i]->pos[1] = gEffectOriginX.y + worldOffset[1];
-        sprites[i]->pos[2] = gEffectOriginX.z + worldOffset[2];
+        sprites[i]->pos[0] = gEffectOrigin.x + worldOffset[0];
+        sprites[i]->pos[1] = gEffectOrigin.y + worldOffset[1];
+        sprites[i]->pos[2] = gEffectOrigin.z + worldOffset[2];
         if (isFirstCollect == 0) {
             playSfx(0xF);
         }
@@ -191,7 +191,7 @@ extern s8 gSfxVariant;
     do {
         if (framesSinceSpawn == 4 && i < count) {
             playSfx(0x13);
-            sprites[i++]->frames = D_8005A3E8;
+            sprites[i++]->frames = gCollectBurstFrameSequence;
             framesSinceSpawn = 0;
         }
         if (rollPercent(30)) {

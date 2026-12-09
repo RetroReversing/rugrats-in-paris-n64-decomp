@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gScriptNodeList;
+extern void *gEffectList;
 
-/* Calls callback on each script node in gScriptNodeList whose id matches nodeId, then sets flags 0x300 on it. */
+/* Calls callback on each script node in gEffectList whose id matches nodeId, then sets flags 0x300 on it. */
 void func_8001FFF8(s32 nodeId, M2C_UNK (*callback)(void *)) {
     void *node;
     u16 nodeIdField;
 
-    node = gScriptNodeList;
+    node = gEffectList;
     if (node != NULL) {
         do {
             nodeIdField = M2C_FIELD(node, u16 *, 0x126);

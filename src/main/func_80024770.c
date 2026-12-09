@@ -20,14 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK linkStridedChain(s32, s32, M2C_UNK);           /* extern */
 s32 allocChunkData(s32);                             /* extern */
-extern s32 gChainPoolHead;
+extern s32 gChainNodePool;
 extern s32 gChainPoolFree;
 
-/* Allocates a pool of nodeCount 12-byte nodes, links them into a chain, and stores the pool in gChainPoolHead and gChainPoolFree. */ void func_80024770(s32 nodeCount) {
+/* Allocates a pool of nodeCount 12-byte nodes, links them into a chain, and stores the pool in gChainNodePool and gChainPoolFree. */ void func_80024770(s32 nodeCount) {
     s32 pool;
 
     pool = allocChunkData(nodeCount * 0xC);
-    gChainPoolHead = pool;
+    gChainNodePool = pool;
     gChainPoolFree = pool;
     linkStridedChain(pool, nodeCount, 0xC);
 }

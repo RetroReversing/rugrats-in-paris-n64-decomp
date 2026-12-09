@@ -20,11 +20,11 @@ typedef s32 M2C_UNK32;
 s32 noopAudioResetHook();
 extern s32 gKeyTableCount;
 extern s32 gSortedTableCount;
-extern s32 countedEntryCount;
-extern s32 gLoadedGroupCount;
+extern s32 gCountedEntryCount;
+extern s32 gLoadedGroupEntryCount;
 extern s32 gSortedEntryCount;
-extern char gSortedBuckets[];
-extern char D_8007E182[];
+extern char gSortedEntryBuckets[];
+extern char gSortedEntryBucketStarts[];
 extern s32 gWorkerEntryCount;
 
 /* Zeroes the audio lookup counters and the sorted and bucket tables, then runs the follow-up init noopAudioResetHook. */ void func_80045534(void) {
@@ -33,13 +33,13 @@ extern s32 gWorkerEntryCount;
     tableOffset = 0;
     gKeyTableCount = 0;
     gSortedTableCount = 0;
-    countedEntryCount = 0;
-    gLoadedGroupCount = 0;
+    gCountedEntryCount = 0;
+    gLoadedGroupEntryCount = 0;
     gWorkerEntryCount = 0;
     gSortedEntryCount = 0;
     do {
-        *(s16 *)(gSortedBuckets + tableOffset) = 0;
-        *(s16 *)(D_8007E182 + tableOffset) = 0;
+        *(s16 *)(gSortedEntryBuckets + tableOffset) = 0;
+        *(s16 *)(gSortedEntryBucketStarts + tableOffset) = 0;
         tableOffset += 4;
     } while (tableOffset < 0x800);
     noopAudioResetHook();

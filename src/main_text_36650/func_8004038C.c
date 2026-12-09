@@ -23,12 +23,12 @@ M2C_UNK updateVoiceGains(s32, s32, s32, s32, s32);
 s32 claimVoiceSlot(s32);
 extern u8 gAudioReady;
 extern f64 D_800666D0;
-extern M2C_UNK audioRingVoices;
-extern M2C_UNK D_8011239C;
+extern M2C_UNK gAudioVoiceTable;
+extern M2C_UNK gAudioVoiceLoopStart;
 extern M2C_UNK D_801123A0;
 extern M2C_UNK D_801123A4;
-extern M2C_UNK D_801123A8;
-extern M2C_UNK D_801123AC;
+extern M2C_UNK gAudioVoiceCursor;
+extern M2C_UNK gAudioVoiceLoopEnd;
 extern s32 gAudioOutputRate;
 
 /* Starts an audio voice: records its sample range and loop in the voice table, then sends the start commands. */
@@ -49,10 +49,10 @@ s32 func_8004038C(u8 voiceId, s32 dataStart, s32 dataEnd, s32 freq, u8 gain0, u8
             voiceOffset = voice * 0x6;
             *(&D_801123A0 + voiceOffset) = dataStart;
             *(&D_801123A4 + voiceOffset) = dataEnd;
-            *(&D_8011239C + voiceOffset) = loopStart;
-            *(u8 *)(&audioRingVoices + voiceOffset) = 1;
-            *(&D_801123A8 + voiceOffset) = 0;
-            *(&D_801123AC + voiceOffset) = loopEnd;
+            *(&gAudioVoiceLoopStart + voiceOffset) = loopStart;
+            *(u8 *)(&gAudioVoiceTable + voiceOffset) = 1;
+            *(&gAudioVoiceCursor + voiceOffset) = 0;
+            *(&gAudioVoiceLoopEnd + voiceOffset) = loopEnd;
             voiceParams.w[0] = freq | 0x400000;
             voiceParams.w[1] = dataStart;
             voiceParams.w[2] = 0;

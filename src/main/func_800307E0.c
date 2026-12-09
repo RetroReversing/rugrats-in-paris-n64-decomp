@@ -23,7 +23,7 @@ void *allocChunkData(s32);                           /* extern */
 M2C_UNK romReadChunk(void *, s32 *, s32, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK buildChunkDisplayList(s32 *, s32 *, s32);           /* extern */
 extern M2C_UNK D_385A50;
-extern M2C_UNK gCachedSecondaryList;
+extern M2C_UNK gCachedSecondaryHead;
 extern M2C_UNK gResourceCacheMsgQueue;
 extern M2C_UNK gResourceReplyMsg;
 
@@ -40,7 +40,7 @@ extern M2C_UNK gResourceReplyMsg;
     M2C_FIELD(chunk, s32 *, 0x10) = 0;
     romReadChunk(entryInfo[0] + (u8 *)&D_385A50, M2C_FIELD(chunk, s32 **, 8), entryInfo[1], &gResourceCacheMsgQueue, &gResourceReplyMsg);
     buildChunkDisplayList(entryInfo, M2C_FIELD(chunk, s32 **, 8), M2C_FIELD(chunk, s32 *, 0xC));
-    listInsertNode(&gCachedSecondaryList, chunk, 1, &insertFailed);
+    listInsertNode(&gCachedSecondaryHead, chunk, 1, &insertFailed);
     return (s32) chunk;
 }
 

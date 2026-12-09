@@ -23,7 +23,7 @@ s32 randomSymmetric(s32); /* matched callee */
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(s32, s32);                /* extern */
-extern s32 D_8005A38C;
+extern s32 gEffectSpriteDescTable;
 extern f64 D_80063B90;
 extern f64 D_80063B98;
 extern s32 gMenuStateBlock;
@@ -52,7 +52,7 @@ extern s32 gMenuStateBlock;
       do
       {
         spark = spawnEffectObject(0x1FF, 0x1F00000C, 0.0f, 0.0f, 0.0f, 0x45);
-        (*(s32 **)((s8 *)spark + 0xA0)) = &D_8005A38C;
+        (*(s32 **)((s8 *)spark + 0xA0)) = &gEffectSpriteDescTable;
         sparkSize = (f32) randomRange(0x44C, 0x514) / 100.0f;
         rangeScale = 256.0;
         (*(f32 *)((s8 *)spark + 0xE4)) = sparkSize;

@@ -19,10 +19,10 @@ s32 popSecondaryNodeById(s32, s32 *);
 Gfx *heapResizeBlock(Gfx *, s32);
 s32 heapFree(u8 *);
 void drawModelPass(s32, RenderObj *, u8 *, Gfx **, s32, s32);
-extern u32 D_80060760[];
-extern u32 D_80060778[];
-extern u32 D_80060790[];
-extern u32 D_800607A8[];
+extern u32 gRenderModeSetDefault[];
+extern u32 gRenderModePresetA[];
+extern u32 gRenderModeSetFlag40[];
+extern u32 gRenderModeSetFlag60[];
 extern u32 gLastRenderMode;
 extern s8 gRenderModeOverride;
 extern u32 *gRenderModeTable;
@@ -61,16 +61,16 @@ extern s32 gRenderModeIndex;
     }
     switch (obj->flags & 0x60000000) {
     case 0:
-        gRenderModeTable = D_80060760;
+        gRenderModeTable = gRenderModeSetDefault;
         break;
     case 0x20000000:
-        gRenderModeTable = D_80060778;
+        gRenderModeTable = gRenderModePresetA;
         break;
     case 0x40000000:
-        gRenderModeTable = D_80060790;
+        gRenderModeTable = gRenderModeSetFlag40;
         break;
     case 0x60000000:
-        gRenderModeTable = D_800607A8;
+        gRenderModeTable = gRenderModeSetFlag60;
         break;
     }
     buf = allocChunkData(obj->count * 2);

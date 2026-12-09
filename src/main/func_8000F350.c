@@ -24,14 +24,14 @@ M2C_UNK spawnMenuSprites(s32);                         /* extern */
 M2C_UNK spawnTintedMenuSprites();                            /* extern */
 M2C_UNK returnToMainMenu();                            /* extern */
 extern M2C_UNK gMemCardMenu;
-extern M2C_UNK D_8005CA74;
+extern M2C_UNK gMenuTintedSpriteList;
 extern s32 gTransitionSpeed;
 extern s32 gMenuIntroTimer;
 extern void *gActiveMenu;
 
 /* Drives the menu intro transition toward target: when the active menu has its transition flag set, waits out gMenuIntroTimer before switching, otherwise starts the transition and resets the timer. */ void func_8000F350(s32 target) {
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
-        if (target == &D_8005CA74) {
+        if (target == &gMenuTintedSpriteList) {
             spawnTintedMenuSprites();
         } else {
             spawnMenuSprites(target);
@@ -46,7 +46,7 @@ extern void *gActiveMenu;
         gMenuIntroTimer -= gTransitionSpeed;
         return;
     }
-    if (target == &D_8005CA74) {
+    if (target == &gMenuTintedSpriteList) {
         returnToMainMenu();
         return;
     }

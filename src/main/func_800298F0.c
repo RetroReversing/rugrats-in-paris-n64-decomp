@@ -22,8 +22,8 @@ M2C_UNK addResourceRequest(M2C_UNK *, s32, u32 *);       /* extern */
 s32 getChainLinkValue(M2C_UNK *, s32);                  /* extern */
 M2C_UNK resolveIndexTables(void *, s32, void **);        /* extern */
 s32 parseDecimalInt(void *);                          /* extern */
-extern u8 D_80085818[];
-extern M2C_UNK gResourceRequests;
+extern u8 gBankTableHead[];
+extern M2C_UNK gResourceRequestHead;
 
 /* Resolves each 64-byte part of a loaded resource block's index tables against the handler table, queues a resource request when the descriptor has a numeric id, and returns the block through outBlock. */ s32 func_800298F0(u32 *resBlock, void *entryDesc, u32 **outBlock) {
     void *partTables[4];
@@ -38,9 +38,9 @@ extern M2C_UNK gResourceRequests;
     resourceId = 0;
     if (M2C_FIELD(entryDesc, u8 *, 8) != 0) {
         resourceId = parseDecimalInt(entryDesc + 8);
-        addResourceRequest(D_80085818, resourceId, resBlock);
+        addResourceRequest(gBankTableHead, resourceId, resBlock);
     }
-    handlers = getChainLinkValue(&gResourceRequests, resourceId);
+    handlers = getChainLinkValue(&gResourceRequestHead, resourceId);
     handlers += 4;
     resourceId = 0;
     if (partCount != 0) {

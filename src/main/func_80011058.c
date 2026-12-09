@@ -24,9 +24,9 @@ M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
 s32 getMemCardMenuCode();                                /* extern */
 M2C_UNK freeObjectsById(M2C_UNK);                     /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
-extern M2C_UNK D_8005CA2C;
-extern M2C_UNK D_8005CA40;
-extern M2C_UNK D_8005CA74;
+extern M2C_UNK gMenuIntroSpriteList;
+extern M2C_UNK gMenuSuccessSpriteList;
+extern M2C_UNK gMenuTintedSpriteList;
 extern M2C_UNK *gMenuNextHandler;
 extern void *gActiveMenu;
 extern M2C_UNK updateMenuBackInputAlt;
@@ -38,7 +38,7 @@ extern M2C_UNK updateMenuBackInputAlt;
     flags = M2C_FIELD(gActiveMenu, s32 *, 8);
     if (!(flags & 4)) {
         gMenuNextHandler = &updateMenuBackInputAlt;
-        spawnMenuSprites(&D_8005CA2C);
+        spawnMenuSprites(&gMenuIntroSpriteList);
         return;
     }
     if ((flags & 1) && !(flags & 8)) {
@@ -46,9 +46,9 @@ extern M2C_UNK updateMenuBackInputAlt;
         result = getMemCardMenuCode();
         freeObjectsById(0x180);
         if (result == 0) {
-            spawnMenuSprites(&D_8005CA40);
+            spawnMenuSprites(&gMenuSuccessSpriteList);
         } else {
-            spawnTintedMenuSprites(&D_8005CA74);
+            spawnTintedMenuSprites(&gMenuTintedSpriteList);
         }
         M2C_FIELD(gActiveMenu, s32 *, 8) = (s32) (M2C_FIELD(gActiveMenu, s32 *, 8) | 8);
     }

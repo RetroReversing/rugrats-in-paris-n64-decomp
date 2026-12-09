@@ -27,7 +27,7 @@ typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[20]; } S5CB8; extern 
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
 extern u8 D_8011F810;
-extern u8 gSpriteValueSource;
+extern u8 gMainVolumeLevel;
 extern u8 gMenuRowCountA;
 extern u8 gMenuRowCountB;
 extern s32 resetSpriteState;
@@ -109,8 +109,8 @@ extern s32 clearSpriteDimmed;
         D_8011F810 = (gMenuRowCountA * 0xD);
         setSfxMasterVolume((gMenuRowCountA * 0xD) & 0xFF);
     }
-    if ((gMenuRowCountB * 0xD) != gSpriteValueSource) {
-        gSpriteValueSource = (gMenuRowCountB * 0xD);
+    if ((gMenuRowCountB * 0xD) != gMainVolumeLevel) {
+        gMainVolumeLevel = (gMenuRowCountB * 0xD);
         setVolumeClamped((gMenuRowCountB * 0xD) & 0xFF);
     }
 }

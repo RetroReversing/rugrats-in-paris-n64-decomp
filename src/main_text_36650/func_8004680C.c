@@ -24,14 +24,14 @@ extern u8 gKeptVoiceCount;
 extern u8 gTransientVoiceCount;
 extern char gVoicePool[];
 extern s32 gVoiceFlags;
-extern u8 D_8011BF64[];
+extern u8 gVoiceKeepFlag[];
 extern u8 gVoiceLastIndex;
 extern char gVoiceLinks[];
-extern struct { char value; char pad[3]; } D_8011FC79[];
+extern struct { char value; char pad[3]; } gVoiceSlotByIndex[];
 extern u8 gVoiceCount;
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
-/* Stops active voices (all, or only those not flagged in D_8011BF64 when keepFlagged is set) and returns their slots to the free pool. */ /* Stops active voices (all, or only those not flagged in D_8011BF64) and returns their slots to the pool. */ void func_8004680C(s32 keepFlagged) {
+/* Stops active voices (all, or only those not flagged in gVoiceKeepFlag when keepFlagged is set) and returns their slots to the free pool. */ /* Stops active voices (all, or only those not flagged in gVoiceKeepFlag) and returns their slots to the pool. */ void func_8004680C(s32 keepFlagged) {
 int slotId;
 
     char *activeMaskCursor;
@@ -53,7 +53,7 @@ slotId = 0;
         voiceByteOffset = 0;
         do {
             if (*(s32 *)activeFlagCursor != 0) {
-                if (!(keepFlagged & 0xff) || (*(D_8011BF64 + voiceByteOffset) == 0)) {
+                if (!(keepFlagged & 0xff) || (*(gVoiceKeepFlag + voiceByteOffset) == 0)) {
                     voice = voiceByteOffset + gVoicePool;
                     voiceListRemove(voice);
                     M2C_FIELD(voice, s32 *, 0x28) = 0;
@@ -68,7 +68,7 @@ slotId = 0;
                         if (gVoiceFreeHead != kNoSlot) {
                             ((__repair_record_temp_a0*)slotEntry)->field_1 = kNoSlot;
                             ((__repair_record_temp_a0*)slotEntry)->field_0 = (u8) gVoiceLastIndex;
-                            D_8011FC79[gVoiceLastIndex].value = slotId;
+                            gVoiceSlotByIndex[gVoiceLastIndex].value = slotId;
                         } else {
                             ((__repair_record_temp_a0*)slotEntry)->field_1 = kNoSlot;
                             ((__repair_record_temp_a0*)slotEntry)->field_0 = kNoSlot;

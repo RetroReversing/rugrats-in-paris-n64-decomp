@@ -9,7 +9,7 @@ void workerLockAcquire(void);
 void workerLockRelease(void);
 extern volatile s32 gSortedTableCount;
 extern char gSortedTable[];
-extern char D_80078D78[];
+extern char gSortedTableIdView[];
 extern char D_80078D7C[];
 
 /* Under the worker lock, inserts key into the sorted table (kept ordered by key), or bumps its refcount if already present; returns 1 if inserted, 0 if full or duplicate. */
@@ -35,7 +35,7 @@ s32 func_8004446C(u16 key, s32 value) {
         keyValue = key & 0xFFFF;
         scanOffset = 0;
 loop_2:
-        if ((u16) *(u16 *)(D_80078D78 + scanOffset) < keyValue) {
+        if ((u16) *(u16 *)(gSortedTableIdView + scanOffset) < keyValue) {
             insertIndex += 1;
             scanOffset += 8;
             if (insertIndex < oldCount) {
@@ -44,7 +44,7 @@ loop_2:
         }
         insertOffset = insertIndex * 8;
         if (insertIndex < (count = gSortedTableCount)) {
-            if (*(u16 *)(D_80078D78 + insertOffset) != keyValue) {
+            if (*(u16 *)(gSortedTableIdView + insertOffset) != keyValue) {
                 shiftIndex = count - 1;
                 if (count < SORTED_TABLE_MAX) {
                     shiftOffset = shiftIndex * 8;
@@ -64,7 +64,7 @@ loop_2:
                 goto block_14;
             }
             workerLockRelease();
-            *(u16 *)(D_80078D78 + 2 + insertOffset) = *(u16 *)(D_80078D78 + 2 + insertOffset) + 1;
+            *(u16 *)(gSortedTableIdView + 2 + insertOffset) = *(u16 *)(gSortedTableIdView + 2 + insertOffset) + 1;
             return 0;
         }
         goto check_capacity;
@@ -81,9 +81,9 @@ block_14:
 block_15:
     gSortedTableCount = newCount;
     slotOffset = insertIndex * 8;
-    *(u16 *)(D_80078D78 + slotOffset) = key;
+    *(u16 *)(gSortedTableIdView + slotOffset) = key;
     *(s32 *)(gSortedTable + slotOffset) = value;
-    *(u16 *)(D_80078D78 + 2 + slotOffset) = 1;
+    *(u16 *)(gSortedTableIdView + 2 + slotOffset) = 1;
     workerLockRelease();
     return 1;
 }

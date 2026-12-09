@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 void setIdentityMtx(void *); /* matched callee */
-extern M2C_UNK *gViewMatrix;
+extern M2C_UNK *gActiveViewMatrix;
 extern M2C_UNK gViewMatrixData;
 extern s32 gActiveView;
 
-/* Sets the shared view matrix storage to identity, points gViewMatrix at it, and selects view 0. */ void func_8001E630(void) {
+/* Sets the shared view matrix storage to identity, points gActiveViewMatrix at it, and selects view 0. */ void func_8001E630(void) {
     setIdentityMtx(&gViewMatrixData);
-    gViewMatrix = &gViewMatrixData;
+    gActiveViewMatrix = &gViewMatrixData;
     gActiveView = 0;
 }

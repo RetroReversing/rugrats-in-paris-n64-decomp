@@ -27,7 +27,7 @@ void bzero(void *, s32);
 void osWritebackDCache(void *, s32);
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u32 gStreamRateScale;
+extern u32 gAudioOutputRateHz;
 extern void *gAudioStream;
 extern s32 gAudioStreamOffset;
 extern void *gStreamBuffer;
@@ -41,7 +41,7 @@ extern void *(*gAudioAlloc)(s32, s32);
   u32 i;
   if (gStreamBuffer != NULL)
   {
-    u32 scaledRate = params->rate * gStreamRateScale;
+    u32 scaledRate = params->rate * gAudioOutputRateHz;
     rate = scaledRate / 1000;
     rate = ((rate / 192) * 192) + 192;
     streamDesc = gAudioAlloc(0x48, 0);
@@ -54,7 +54,7 @@ extern void *(*gAudioAlloc)(s32, s32);
     streamDesc->count = params->count;
     for (i = 0; i < params->count; i++)
     {
-      streamDesc->lens[i] = (rate = (short) (((gStreamRateScale * params->lens[i]) / 1000) + 3)) & 0xFFFC;
+      streamDesc->lens[i] = (rate = (short) (((gAudioOutputRateHz * params->lens[i]) / 1000) + 3)) & 0xFFFC;
       streamDesc->vol[i] = params->vol[i] << 8;
     }
 

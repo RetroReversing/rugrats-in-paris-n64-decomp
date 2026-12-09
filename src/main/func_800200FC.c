@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_b59054884619d3e95e3b.h"
 #line 1 "func.c"
-extern s8 *gScriptNodeList;
+extern s8 *gEffectList;
 
 /* Walks the script node list and runs each node's command stream until it hits a wait or end, handling jump, halt and bit-flag opcodes. */ void func_800200FC(void) {
-    s8 *node = gScriptNodeList;
+    s8 *node = gEffectList;
     while (node != NULL) {
         u32 *script = *(u32 **)(node + 0xA0);
         if (script != NULL) {

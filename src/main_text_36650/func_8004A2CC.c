@@ -6,8 +6,8 @@ s32 osInvalDCache();
 s32 osCreateMesgQueue();
 extern volatile u8 gDmaRequestCount;
 extern char gDmaRequests[];
-extern char D_80082FD8[];
-extern char D_80082FDC[];
+extern char gDmaRequestRamAddr[];
+extern char gDmaRequestSize[];
 extern char gDmaMesgQueue[];
 extern char gDmaMesgBuf[];
 extern s32 *gDmaQueueReady;
@@ -24,8 +24,8 @@ void func_8004A2CC(s32 romAddr, s32 ramAddr, s32 size) {
     }
     if ((u8) gDmaRequestCount < 4U) {
         *(s32 *)(gDmaRequests + (gDmaRequestCount * 0xC)) = romAddr;
-        *(s32 *)(D_80082FD8 + (gDmaRequestCount * 0xC)) = ramAddr;
-        *(s32 *)(D_80082FDC + (gDmaRequestCount * 0xC)) = (size + 0xF) & ~0xF;
+        *(s32 *)(gDmaRequestRamAddr + (gDmaRequestCount * 0xC)) = ramAddr;
+        *(s32 *)(gDmaRequestSize + (gDmaRequestCount * 0xC)) = (size + 0xF) & ~0xF;
         gDmaRequestCount++;
         osInvalDCache(romAddr, size);
     }

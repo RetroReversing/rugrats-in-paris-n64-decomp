@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK saveTaskContext(M2C_UNK *, s32, M2C_UNK);     /* extern */
-extern M2C_UNK D_80066E50;
+extern M2C_UNK gSavedTaskContext;
 extern void *gTaskIterPrev;
 extern void *gCurrentTask;
 
 /* Yields the current task by saving its context for the scheduler to resume; the argument is not used by the matched code. */ void func_800278F8(s32 arg0) {
     __repair_rows: { M2C_FIELD(M2C_FIELD(gTaskIterPrev, M2C_UNK **, 4), s32 *, 0x10) = arg0; }
 if (0) goto __repair_rows;
-    saveTaskContext(&D_80066E50, M2C_FIELD(gCurrentTask, s32 *, 4), 1);
+    saveTaskContext(&gSavedTaskContext, M2C_FIELD(gCurrentTask, s32 *, 4), 1);
 }
 

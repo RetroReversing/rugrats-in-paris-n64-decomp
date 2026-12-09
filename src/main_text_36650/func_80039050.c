@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK gAudioSyncQueue;
+extern M2C_UNK gAudioSyncMesgQueue;
 
-/* Blocks until the audio thread posts a sync message on gAudioSyncQueue. */ void func_80039050(void) {
-    osRecvMesg(&gAudioSyncQueue, 0, 1);
+/* Blocks until the audio thread posts a sync message on gAudioSyncMesgQueue. */ void func_80039050(void) {
+    osRecvMesg(&gAudioSyncMesgQueue, 0, 1);
 }
 

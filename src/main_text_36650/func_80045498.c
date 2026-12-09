@@ -20,8 +20,8 @@ typedef s32 M2C_UNK32;
 s32 binarySearchRecords();
 extern s16 gSoundRecordKey;
 extern s32 gWorkerEntryCount;
-extern char D_80082986[];
-extern char D_80082988[];
+extern char gWorkerEntryFlagsView[];
+extern char gWorkerEntryDataView[];
 extern s32 compareSoundRecordId;
 
 /* Searches each sound bank's sorted records for soundId and returns the matching record, or 0 if no bank has it. */ /* Searches each sound bank's sorted records for soundId; returns the record or 0. */ s32 func_80045498(s16 soundId) {
@@ -39,7 +39,7 @@ __repair_literal = 0;
         s32 *callback = &compareSoundRecordId;
         bankByteOffset = 0;
         for (;;) {
-            foundRecord = binarySearchRecords(&gSoundRecordKey, *(s32 *)(D_80082988 + bankByteOffset), *(u16 *)(D_80082986 + bankByteOffset), 0xC, callback);
+            foundRecord = binarySearchRecords(&gSoundRecordKey, *(s32 *)(gWorkerEntryDataView + bankByteOffset), *(u16 *)(gWorkerEntryFlagsView + bankByteOffset), 0xC, callback);
             bankIndex += 1;
             if (foundRecord != 0) {
                 break;

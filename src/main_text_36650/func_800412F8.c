@@ -21,7 +21,7 @@ M2C_UNK workerLockAcquire();                            /* extern */
 M2C_UNK workerLockRelease();                            /* extern */
 M2C_UNK markVoicesByHandle(s32);                         /* extern */
 extern u8 gAudioReady;
-extern void *gSlotListHead;
+extern void *gActiveSoundList;
 
 /* Unlinks node from the doubly linked slot list (next at 0, prev link at 4) under the worker lock,
  * then marks the voices of its handle at 0x34 unless it is -1. Returns 1 if audio is ready, else 0. */
@@ -40,7 +40,7 @@ s32 func_800412F8(void *node) {
         if (prevLink != NULL) {
             *prevLink = M2C_FIELD(node, void **, 0);
         } else {
-            gSlotListHead = M2C_FIELD(node, void **, 0);
+            gActiveSoundList = M2C_FIELD(node, void **, 0);
         }
         voiceHandle = M2C_FIELD(node, s32 *, 0x34);
         M2C_FIELD(node, s32 *, 8) = (s32) M2C_FIELD(node, u16 *, 0xA);

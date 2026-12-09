@@ -25,10 +25,10 @@ M2C_UNK initLightList(M2C_UNK);                     /* extern */
 M2C_UNK initChunkPool(M2C_UNK);                     /* extern */
 M2C_UNK initChainPool(M2C_UNK);                     /* extern */
 s32 queueCallbackEvent(M2C_UNK, M2C_UNK *, M2C_UNK);     /* extern */
-extern M2C_UNK D_80085818;
+extern M2C_UNK gBankTableHead;
 extern M2C_UNK gResourceRequestQueue;
-extern M2C_UNK D_800C05F0;
-extern M2C_UNK gResourceRequests;
+extern M2C_UNK gExtraBankTableHead;
+extern M2C_UNK gResourceRequestHead;
 extern s32 D_800C1E34;
 extern M2C_UNK gTextureTable;
 extern M2C_UNK assetSubTableHead;
@@ -46,9 +46,9 @@ extern M2C_UNK finishDisplayList;
     initNodePool(0x80);
     resetListHead(&gResourceRequestList);
     resetListHead(&gSpawnRequestList);
-    resetListHead(&gResourceRequests);
-    resetListHead(&D_80085818);
-    resetListHead(&D_800C05F0);
+    resetListHead(&gResourceRequestHead);
+    resetListHead(&gBankTableHead);
+    resetListHead(&gExtraBankTableHead);
     resetListHead(&assetSubTableHead);
     resetListHead(&gResourceRequestQueue);
     resetListHead(&gTextureTable);

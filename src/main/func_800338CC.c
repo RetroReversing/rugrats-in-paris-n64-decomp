@@ -11,8 +11,8 @@ extern f64 D_80066570;
 extern s32 gDataBankReady;
 extern s32 D_800680E8;
 extern s32 gDataBankElapsedTicks;
-extern s32 D_80068100;
-extern s32 gDataBankSlots;
+extern s32 gDataBankPlaybackRate;
+extern s32 gAudioStreamSerials;
 extern s32 gDataBankMsgQueue;
 
 /* Finds the data bank slot whose id is slotId; returns its loaded/total fraction (0 if it is not loading) and stores the slot's extra value in outValue */ /* Finds the data bank slot holding slotId; returns its loaded/total fraction (0 if not loading) and stores the slot's extra float in outValue. Returns 0 if not found. */ f32 func_800338CC(s32 slotId, f32 *outValue) {
@@ -32,7 +32,7 @@ extern s32 gDataBankMsgQueue;
             scanOffset = 0;
             do {
                 if (*(u8 *)((u8 *)&gDataBankReady + scanOffset) != 0) {
-                    if (*(s32 *)((u8 *)&gDataBankSlots + scanOffset) == slotId) {
+                    if (*(s32 *)((u8 *)&gAudioStreamSerials + scanOffset) == slotId) {
                         goto found;
                     }
                 }
@@ -50,7 +50,7 @@ found:
                 } else {
                     progress = 0.0f;
                 }
-                *outValue = *(f32 *)((u8 *)&D_80068100 + (slotId * 0x1228));
+                *outValue = *(f32 *)((u8 *)&gDataBankPlaybackRate + (slotId * 0x1228));
                 osSendMesg(&gDataBankMsgQueue, 0, 0);
                 return progress;
             }

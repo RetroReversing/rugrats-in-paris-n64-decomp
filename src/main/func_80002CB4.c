@@ -31,16 +31,16 @@ M2C_UNK enterScene(M2C_UNK);                     /* extern */
 M2C_UNK createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK endCurrentTask();                            /* extern */
-extern M2C_UNK D_8005D128;
-extern M2C_UNK D_8005D210;
-extern M2C_UNK D_8005D8DC;
+extern M2C_UNK gSlotMenuState;
+extern M2C_UNK gEmptySlotMenuState;
+extern M2C_UNK gMainMenuDefaultNode;
 extern s32 gTimeStepFrames;
 extern M2C_UNK *gActiveMenu;
 extern s32 gMenuSelected;
 extern s16 gMenuSlot;
 extern struct { s32 value; } gSpriteSequenceFlags;
 extern u8 D_8011F810;
-extern u8 gSpriteValueSource;
+extern u8 gMainVolumeLevel;
 extern M2C_UNK runMenuLoop;
 
 /* Sets up the main menu scene and starts its menu loop; picks the menu layout from the saved-game flags and the selected save slot */ void func_80002CB4(void) {
@@ -60,16 +60,16 @@ extern M2C_UNK runMenuLoop;
     if (gSpriteSequenceFlags.value & 0x80) {
         if (gMenuSlot >= 0) {
           M2C_UNK *slotMenu;
-            slotMenu = &D_8005D128;
+            slotMenu = &gSlotMenuState;
           gActiveMenu = slotMenu;
         } else {
           M2C_UNK *emptySlotMenu;
-            emptySlotMenu = &D_8005D210;
+            emptySlotMenu = &gEmptySlotMenuState;
           gActiveMenu = emptySlotMenu;
         }
     } else {
       M2C_UNK *defaultMenu;
-        defaultMenu = &D_8005D8DC;
+        defaultMenu = &gMainMenuDefaultNode;
       gActiveMenu = defaultMenu;
     }
     
@@ -82,7 +82,7 @@ loop_8:
     gSpriteSequenceFlags.value &= ~0x200;
     enableBackdrop();
     setSceneParams(0, 0, 0);
-    setVolumeClamped((s16) gSpriteValueSource);
+    setVolumeClamped((s16) gMainVolumeLevel);
     setSfxMasterVolume((s16) D_8011F810);
     createEffectTask(&runMenuLoop, 0, 0, 0xFF, 0xC00, 0, 1);
     endCurrentTask();

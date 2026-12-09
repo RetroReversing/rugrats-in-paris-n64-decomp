@@ -34,13 +34,13 @@ extern s32 osRecvMesg(void *, void **, s32);
 extern s32 osSendMesg(void *, void *, s32);
 extern void requestDmaAndNotify(void);
 extern unsigned char gDataBankUpdateEnabled;
-extern AudioSlot gDataBanks[];
+extern AudioSlot gAudioStreamSlots[];
 extern u8 gDataBankReady[];
 extern u32 gDataBankAuxBase;
 extern AudioFile *gDataBankTable;
 extern u32 gDataBankCount;
 extern void *gDataBankBufs[];
-extern u32 gDataBankMode;
+extern u32 gAudioStreamMode;
 extern u32 gDataBankMsgQueue[6];
 extern void *(*gAudioAlloc)(s32, s32);
 extern u8 gAudioHighRate;
@@ -67,7 +67,7 @@ extern u8 gAudioHighRate;
 
     if (slotIndex != 2)
     {
-      slot = &gDataBanks[slotIndex];
+      slot = &gAudioStreamSlots[slotIndex];
       osCreateMesgQueue(slot->queue, slot->messages, 2);
       if (rate == 0)
       {
@@ -80,7 +80,7 @@ extern u8 gAudioHighRate;
       slot->arg6 = arg6;
       slot->rate = rate;
       length = (((rate * 8) / 30) + 159) / 160; length = (length * 5) << 5; slot->length = length;
-      if ((*((s32 *) (&gDataBankMode))) & 1)
+      if ((*((s32 *) (&gAudioStreamMode))) & 1)
       {
         slot->buffer = gDataBankBufs[slotIndex];
       }

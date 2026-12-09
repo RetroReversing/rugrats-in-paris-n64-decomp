@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void popMenuToNode(s32); /* matched callee */
 s32 isMemCardPlugged(void); /* matched callee */
 M2C_UNK spawnTintedMenuSprites(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8005C8E0;
+extern M2C_UNK gMsgTintedTextDescs;
 extern M2C_UNK gMenuRootNode;
 extern M2C_UNK gRootMenu;
 extern void *gActiveMenu;
@@ -33,7 +33,7 @@ extern u16 gMenuTimer;
 
     flags = M2C_FIELD(gActiveMenu, s32 *, 8);
     if (!(flags & 4)) {
-        spawnTintedMenuSprites(&D_8005C8E0);
+        spawnTintedMenuSprites(&gMsgTintedTextDescs);
         gMenuTimer = 0x12C;
         return;
     }

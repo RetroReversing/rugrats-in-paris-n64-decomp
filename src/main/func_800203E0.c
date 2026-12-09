@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gScriptNodeList;
+extern void *gEffectList;
 
-/* Walks gScriptNodeList and calls each node's callback at offset 0x90 with that node. The next node is read before the callback runs. */
+/* Walks gEffectList and calls each node's callback at offset 0x90 with that node. The next node is read before the callback runs. */
 void func_800203E0(void) {
     M2C_UNK (*callback)(void *);
     void *current;
     void *node;
 
-    node = gScriptNodeList;
+    node = gEffectList;
     if (node != NULL) {
         do {
             current = node;

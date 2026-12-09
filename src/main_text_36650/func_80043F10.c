@@ -2,9 +2,9 @@
 #line 1 "func.c"
 s32 workerLockAcquire();
 s32 workerLockRelease();
-extern s32 countedEntryCount;
+extern s32 gCountedEntryCount;
 extern char countedEntryTable[];
-extern char D_8007CD7C[];
+extern char gCountedEntryIdView[];
 extern char D_8007CD80[];
 typedef struct { s32 w[2]; } __repair_words2;
 
@@ -16,23 +16,23 @@ s32 func_80043F10(u16 key, s32 value) {
     void *srcEntry, *dstEntry;
 
     workerLockAcquire();
-    entryCount = countedEntryCount;
+    entryCount = gCountedEntryCount;
     insertIndex = 0;
 __repair_literal = 0;
     if (entryCount > __repair_literal) {
         keyValue = key & 0xFFFF;
         scanOffset = 0;
 loop_2:
-        if ((u16)*(u16 *)(D_8007CD7C + scanOffset) < keyValue) {
+        if ((u16)*(u16 *)(gCountedEntryIdView + scanOffset) < keyValue) {
             insertIndex += 1;
             scanOffset += 8;
             if (insertIndex < entryCount) goto loop_2;
         }
         entryCount = insertIndex * 8;
-        if (insertIndex < countedEntryCount) {
-            if (*(u16 *)(D_8007CD7C + entryCount) != keyValue) {
-                shiftIndex = countedEntryCount - 1;
-                if (countedEntryCount < 0x800) {
+        if (insertIndex < gCountedEntryCount) {
+            if (*(u16 *)(gCountedEntryIdView + entryCount) != keyValue) {
+                shiftIndex = gCountedEntryCount - 1;
+                if (gCountedEntryCount < 0x800) {
                     shiftOffset = shiftIndex * 8;
                     if (shiftIndex >= insertIndex) {
                         dstEntry = shiftOffset + D_8007CD80;
@@ -44,18 +44,18 @@ loop_2:
                             srcEntry -= 8;
                         } while (shiftIndex >= insertIndex);
                     }
-                    nextCount = countedEntryCount + 1;
+                    nextCount = gCountedEntryCount + 1;
                     goto block_15;
                 }
                 goto block_14;
             }
-            *(u16 *)(D_8007CD7C + 2 + entryCount) = *(u16 *)(D_8007CD7C + 2 + entryCount) + 1;
+            *(u16 *)(gCountedEntryIdView + 2 + entryCount) = *(u16 *)(gCountedEntryIdView + 2 + entryCount) + 1;
             goto block_14;
         }
         goto block_13;
     }
 block_13:
-    currentCount = countedEntryCount;
+    currentCount = gCountedEntryCount;
     if (currentCount < 0x800) {
         nextCount = currentCount + 1;
         goto block_15;
@@ -64,11 +64,11 @@ block_14:
     workerLockRelease();
     return 0;
 block_15:
-    countedEntryCount = nextCount;
+    gCountedEntryCount = nextCount;
     newCount = insertIndex * 8;
-    *(u16 *)(D_8007CD7C + newCount) = key;
+    *(u16 *)(gCountedEntryIdView + newCount) = key;
     *(s32 *)(countedEntryTable + newCount) = value;
-    *(u16 *)(D_8007CD7C + 2 + newCount) = 1;
+    *(u16 *)(gCountedEntryIdView + 2 + newCount) = 1;
     workerLockRelease();
     return 1;
 }

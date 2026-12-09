@@ -17,7 +17,7 @@ s32 workerLockAcquire();
 s32 workerLockRelease();
 s32 voiceRelease();
 extern u8 gAudioReady;
-extern u8 audioRingVoices[];
+extern u8 gAudioVoiceTable[];
 
 /* Releases ring voice slot voiceIndex if it is in state 1 (active), and marks the slot free. Does nothing until audio is ready. */
 void func_80040648(s32 voiceIndex) {
@@ -26,8 +26,8 @@ void func_80040648(s32 voiceIndex) {
     if (gAudioReady != 0) {
         workerLockAcquire();
         entryOffset = voiceIndex * 0x18;
-        if (*(audioRingVoices + entryOffset) == 1) {
-            *(audioRingVoices + entryOffset) = 0;
+        if (*(gAudioVoiceTable + entryOffset) == 1) {
+            *(gAudioVoiceTable + entryOffset) = 0;
             voiceRelease(voiceIndex);
         }
         workerLockRelease();

@@ -8,9 +8,9 @@ s32 setSlotDuration(s32, s32);
 s32 setChannelRamp(u8, u16, u8, s32, s32);
 void setSequencePlayerMode(s32, s8);
 void voiceStoreParam(u8, unsigned char, u8, u8);
-extern u8 gSequenceDone;
-extern s32 D_80072EB0;
-extern u8 D_800BF200;
+extern u8 gSequencePlayerBusy;
+extern s32 gSoundEntitySerial;
+extern u8 gSoundVoiceVolume;
 extern s32 gSequencePlayers;
 typedef struct 
 {
@@ -80,7 +80,7 @@ typedef struct
   slotOffset = 0;
   for (;;)
   {
-    if ((*((&gSequenceDone) + slotOffset)) == 0)
+    if ((*((&gSequencePlayerBusy) + slotOffset)) == 0)
     {
       slotIndex += 1;
       slotOffset += 0xFF8;
@@ -229,7 +229,7 @@ typedef struct
     seqOffsets = (void *) ((*((s32 *) (((char *) seqData) + 0))) + ((s32) seqData));
     do
     {
-      *((&D_800BF200) + i) = 0x7F;
+      *((&gSoundVoiceVolume) + i) = 0x7F;
       *((s32 *) (((char *)entity + i * 0x10) + 0x130)) = 0;
       *((s32 *) (((char *)entity + i * 0x10) + 0x134)) = 0;
       *((s32 *) (((char *)entity + i * 0x28) + 0x574)) = 0;
@@ -346,11 +346,11 @@ typedef struct
     {
       activeCount = 0;
       channelIdx = 0;
-      temp_v0_4 = D_80072EB0;
-      D_80072EB0 = (temp_v0_4 + 1) & 0x7FFFFFFF;
+      temp_v0_4 = gSoundEntitySerial;
+      gSoundEntitySerial = (temp_v0_4 + 1) & 0x7FFFFFFF;
       newEntityId = temp_v0_4;
       for (;;) {
-          if ((*((&gSequenceDone) + channelIdx)) != 0)
+          if ((*((&gSequencePlayerBusy) + channelIdx)) != 0)
           {
             activeCount += 1;
             goto block_70;

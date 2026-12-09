@@ -3,7 +3,7 @@
 /* identical to isSlotActiveById in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gDataBankUpdateEnabled;
 extern u8 gDataBankReady;
-extern s32 gDataBankSlots;
+extern s32 gAudioStreamSerials;
 
 static inline s32 find_active_slot(s32 id) {
     u32 i = 0;
@@ -11,7 +11,7 @@ static inline s32 find_active_slot(s32 id) {
 
     for (; i < 2; i++, offset += 0x1228) {
         if (*(u8 *)((u8 *)&gDataBankReady + offset) != 0 &&
-            *(s32 *)((u8 *)&gDataBankSlots + offset) == id) {
+            *(s32 *)((u8 *)&gAudioStreamSerials + offset) == id) {
             return i;
         }
     }
@@ -27,7 +27,7 @@ static inline s32 find_active_slot(s32 id) {
         slotByteOffset = 0;
         do {
             if (*(u8 *)((u8 *)&gDataBankReady + slotByteOffset) != 0 &&
-                *(s32 *)((u8 *)&gDataBankSlots + slotByteOffset) == wantedId) {
+                *(s32 *)((u8 *)&gAudioStreamSerials + slotByteOffset) == wantedId) {
                 goto found;
             }
             id++;

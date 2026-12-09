@@ -5,7 +5,7 @@ s32 randomIndex(s32);
 s32 randomSymmetric(s32);
 s32 rollPercent(s32);
 s32 randomRange(s32, s32);
-extern s32 gSparkColors[];
+extern s32 gSparkColorTable[];
 extern f64 D_80063C20;
 
 /* Spawns count spark effect objects at origin, each with randomised velocity, size, lifetime and colour. */ void func_80007F44(u16 count, f32 *origin) {
@@ -30,7 +30,7 @@ extern f64 D_80063C20;
         *(f32 *)(spark + 0xF8) = (f32)((f64)randomRange(0x23, 0x32) * 256.0) / 1000.0f;
         *(f32 *)(spark + 0xFC) = (f32)((f64)randomSymmetric(0x14) * 256.0) / 1000.0f;
         *(f32 *)(spark + 0x104) = -1.024f;
-        *(s32 *)(spark + 0x10C) = gSparkColors[randomIndex(8)] | 0x80000000;
+        *(s32 *)(spark + 0x10C) = gSparkColorTable[randomIndex(8)] | 0x80000000;
         *(s16 *)(spark + 0x12A) = 0x1A;
         *(s8 *)(spark + 0x11C) = -4;
     }

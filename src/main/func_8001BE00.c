@@ -26,8 +26,8 @@ extern M2C_UNK D_119878;
 extern M2C_UNK D_5E830;
 extern M2C_UNK D_5E8E8;
 extern M2C_UNK D_5E928;
-extern s32 D_8005E928;
-extern s32 D_8005E92C;
+extern s32 gFrameSetupFillColorCmd;
+extern s32 gFrameSetupRdpCmds;
 extern f64 D_800661D0;
 extern M2C_UNK D_800BECB8;
 extern u8 gSceneParamA;
@@ -37,7 +37,7 @@ extern u8 gSceneParamC;
 extern u8 gSceneParamB;
 extern M2C_UNK D_BECB8;
 
-/* Builds the frame's setup display list: the cached mode words (D_8005E928/92C, chosen by
+/* Builds the frame's setup display list: the cached mode words (gFrameSetupFillColorCmd/92C, chosen by
  * isBackdropEnabled), then a 320x240 perspective frustum and the matrix / identity pushes. */
 void func_8001BE00(void) {
     s32 cmd;
@@ -52,13 +52,13 @@ void func_8001BE00(void) {
     s32 temp;
 
     if (isBackdropEnabled() & 0xFF) {
-        D_8005E928 = 0xF7000000;
+        gFrameSetupFillColorCmd = 0xF7000000;
         modeBits = ((gSceneParamA << 8) & 0xF800) | ((gSceneParamB * 8) & 0x7C0) | (((u8) gSceneParamC >> 2) & 0x3E);
         temp = ((modeBits | 1) << 0x10) | 1;
-        D_8005E92C = temp | modeBits;
+        gFrameSetupRdpCmds = temp | modeBits;
     } else {
-        D_8005E928 = 0xF7000000;
-        D_8005E92C = 0x10001;
+        gFrameSetupFillColorCmd = 0xF7000000;
+        gFrameSetupRdpCmds = 0x10001;
     }
     do {
     dl0 = gDlWritePtr;

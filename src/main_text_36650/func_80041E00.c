@@ -25,12 +25,12 @@ M2C_UNK soundGroupAddEntry(void *, f32);                 /* extern */
 s32 soundQueueInsert(void *, f32, s32, s32, f32, f32); /* extern */
 M2C_UNK soundGroupsUpdateVoices();                            /* extern */
 s32 validateSoundHandle(s32);                             /* extern */
-extern s8 D_80073294;
-extern s8 D_80073618;
-extern s8 D_8007379C;
-extern void *gSlotListHead;
+extern s8 gSoundGroupCount;
+extern s8 gSoundQueueNodeCount;
+extern s8 gSoundGroupEntryCount;
+extern void *gActiveSoundList;
 
-/* Walks the slot list at gSlotListHead, updating each slot's state flags and fades; unlinks and releases slots that finished. */ /* Walks the slot list at gSlotListHead, updating each slot's state flags and fades; unlinks and releases slots that finished. */ void func_80041E00(void) {
+/* Walks the slot list at gActiveSoundList, updating each slot's state flags and fades; unlinks and releases slots that finished. */ /* Walks the slot list at gActiveSoundList, updating each slot's state flags and fades; unlinks and releases slots that finished. */ void func_80041E00(void) {
     f32 attenuation;
     f32 sp1C;
     s32 sp20;
@@ -50,10 +50,10 @@ extern void *gSlotListHead;
     void *next_slot;
     void *currentSlot;
 
-    currentSlot = gSlotListHead;
-    D_80073294 = 0;
-    D_80073618 = 0;
-    D_8007379C = 0;
+    currentSlot = gActiveSoundList;
+    gSoundGroupCount = 0;
+    gSoundQueueNodeCount = 0;
+    gSoundGroupEntryCount = 0;
     if (currentSlot != NULL) {
         do {
             temp_v1 = M2C_FIELD(currentSlot, s32 *, 8);
@@ -66,7 +66,7 @@ extern void *gSlotListHead;
                 if (temp_v1_6 != NULL) {
                     *temp_v1_6 = M2C_FIELD(currentSlot, void **, 0);
                 } else {
-                    gSlotListHead = M2C_FIELD(currentSlot, void **, 0);
+                    gActiveSoundList = M2C_FIELD(currentSlot, void **, 0);
                 }
                 temp_a0 = M2C_FIELD(currentSlot, s32 *, 0x34);
                 M2C_FIELD(currentSlot, s32 *, 8) = (s32) M2C_FIELD(currentSlot, u16 *, 0xA);
