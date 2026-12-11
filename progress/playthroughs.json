@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "game": "7a80199973c42b08490da1f6255b5f17569ba15e",
+  "playthroughs": {
+    "default": {
+      "name": "Main playthrough",
+      "file": "playthrough/default.json"
+    },
+    "antigravity-progress": {
+      "name": "Antigravity Progress",
+      "file": "playthrough/antigravity-progress.json"
+    },
+    "playthrough-2": {
+      "name": "Playthrough 2",
+      "file": "playthrough/playthrough-2.json"
+    }
+  }
+}

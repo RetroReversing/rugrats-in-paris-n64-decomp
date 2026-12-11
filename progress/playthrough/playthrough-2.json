@@ -1,0 +1,62 @@
+{
+  "id": "playthrough-2",
+  "name": "Playthrough 2",
+  "inputs": "300:START,320:,600:START,620:,900:START,920:,1000:A,1010:,1100:A,1110:,1200:A,1210:,1300:A,1310:,1400:A,1410:,1500:A,1510:,1600:A,1610:,1700:A,1710:,1800:A,1810:,1900:A,1910:,2000:A,2010:,2100:A,2110:",
+  "target": "port",
+  "dev_boot": false,
+  "milestones": [
+    {
+      "name": "level-57-loaded",
+      "vi": 3000,
+      "checks": [
+        {
+          "symbol": "gSfxVariant",
+          "address": 2148661561,
+          "width": "s8",
+          "op": "==",
+          "value": 57
+        },
+        {
+          "symbol": "gSceneLayerMask",
+          "address": 2148256608,
+          "width": "s32",
+          "op": "==",
+          "value": 12
+        },
+        {
+          "symbol": "gSceneStackDepth",
+          "address": 2147871072,
+          "width": "s32",
+          "op": "==",
+          "value": 2
+        }
+      ],
+      "note": "Title -> main menu; A presses at ~2100 chose an item; gSfxVariant=57 set and a scene (gPlayerActor set) loaded around VI 2400. Screen at VI 3000-3360 shows only a top sky gradient, unverified visually.",
+      "final": false
+    }
+  ],
+  "notes": [
+    "[timing] Boot: logos skip with START (~300, 600, 900). Main menu cursor starts on last item; A presses at 1000-2100 (every 100 VI) produced gSfxVariant=57 and pendingMenuAction -1 by VI ~2120. Scene loads ~VI 2400 (gPlayerActor set, gSceneLayerMask=12). Idle timer in runMenuLoop is 0x578 VIs.",
+    "[state] VI ~2400-4000 on the milestone script is the 'Select Your Character' screen (sky background, Choose=A, Back=B), not gameplay. gSfxVariant=57 is the character-select mode. Stick SX=80 at VI 3000 changes RAM massively but no visible change in frames by VI 3960.",
+    "[softlock] Softlock candidate: after choosing a character at VI ~3600 (A), gSfxVariant=0, gSceneStackDepth=3, gSceneLayerMask=19, gPlayerActor=0, and the screen is solid black from ~VI 4300 onward. START/A/B/stick at 4300-5300 change no watched global. Triggering input: A at 3600 (character choose) from the 'Select Your Character' screen.",
+    "[mismatch] Port mismatch: the same script to VI 6000 on target=port keeps sceneStack=3, layerMask=19 and gPlayerActor=0 with only ~11 changed pages per sample (emulator: ~70-90 pages, continuous activity). Port looks frozen around VI 4200 on the post-character-select black screen; emulator continues. Continuing on emulator.",
+    "[softlock] Softlock confirmed on emulator: after character select (A at VI 3600 or 3700, any character) the game sits on a black screen with gSceneStackDepth=3, gSceneLayerMask=19, gSfxVariant=0, gPlayerActor=0 from ~VI 4000 to 14000+. START/A/B/Z/L/R/stick presses change nothing; RAM keeps churning. Log: softlock at VI ~4000, triggered by character choice.",
+    "[state] Re-test: the black stack-3 state is reached by any character commit, including after DOWN/RIGHT on the character screen (A at VI 3800 -> gSfxVariant 0, sceneStack 3, layerMask 19 by VI 4100). The earlier 'stick then A' tests that failed lacked the A presses at 3000 and 3300 from the saved prefix, so they did not prove anything about character choice. START does not choose. Repeated A pulses from 3600 do nothing without the 3000/3300 presses.",
+    "[input] UP at 1500 then A at 1600 (after the saved A presses 1000-1400) makes the boot restart: frames at VI 1800-2160 show the Klasky Csupo and THQ logos again. So UP+A on the main menu does not open a new game path; it appears to select an item that returns to the attract/boot sequence. Logo timing differs between scripts, so use RAM (gSfxVariant, gSceneStackDepth) instead of frames to time menu steps.",
+    "[state] gSfxVariantLabels (0x8005B994, 58 pointers) maps gSfxVariant to scene names: 0 Prize Hub, 1 Bumper Hub, 2 Golf Hub, 3 Ooey Hub, 4 Theatre Hub, 5 Warehouse, 6 Warehouse2, 7 Reptar Bumper Cars, 8 Lick Em Stick Em, 9 Baseball Toss, 10 Ooey Collection, 11 Ooey Start the Music, 12 Ooey Slide, 13 Ooey Ninja Race, 14 Bowl Cano, 15 Whack A Ninja. Variant 57 (the character-select milestone) is near the end of the list. So the black stack-3 state after a character commit is gSfxVariant=0 = Prize Hub: the hub loads and never draws. gMainMenu (0x8005AF9C) is the in-game pause menu (Continue, Save Game\u2026",
+    "[state] Title root menu decoded (gRootMenu 0x8005D1AC, three items each pushSelectedSubMenu): item 0 -> submenu D_8005D178, whose first item calls updatePlayerReady, i.e. the player/character select that the milestone reaches. Item 1 -> gMenuRootNode (likely Load, memory-card path, unverified). Item 2 -> submenu D_8005D02C with adjustMenuItemValue entries (Options, volume sliders). Load and Options cannot give gameplay without a save or the hub spawning the player, so the only route found is item 0 -> character -> Prize Hub (black).",
+    "[mismatch] After the hang fix (user report), re-ran the saved route. Emulator: unchanged (char select at VI 2400-3600, Prize Hub black from VI 4000). Port: now runs without freezing (RAM activity continues), but it diverges early: gSceneStackDepth=1 and gSfxVariant=0 from VI 2000 to 6000, gPlayerActor=0, so the port never reaches the character-select state the emulator reaches at VI 2400. Port full-length run to VI 12000 returned no RAM values. Logged as a mismatch; the verified milestone cannot be cross-checked on port until the port follows the same menu path.",
+    "[softlock] Port softlock after the hang fix: with START pulses at 300-1000 and A from 1200, the port reports gSceneStackDepth=1, gSfxVariant=0 at VI 2000-2400 and then returns no RAM values from VI 2800 on (the run stops producing dumps). Triggering setup: boot with START pulses then A presses every ~300 VIs. Emulator is unaffected. Port remains blocked for cross-checking.",
+    "[mismatch] Port rerun (saved route to VI 3000): RAM dumps are back and the port runs, but gSceneStackDepth=1 and gSfxVariant=0 the whole time, gPlayerActor=0. The port never reaches the menu or character select the emulator reaches at VI ~2000-2400. Mismatch persists; the verified milestone cannot be cross-checked on port.",
+    "[blocked] Milestone 'The character select -> black screen' path blocked: any route through main menu A -> character select -> A leads to the stack-3 black softlock. Tried: stick before choose, B/Z/L/R/START mash after. Tried 4 variants.",
+    "[blocked] Blocked: the Prize Hub black state (gSfxVariant=0, sceneStack 3, gPlayerActor=0) persists after START at VI 4300 and A at 4500. No watched global changes, and gPlayerActor stays 0 through VI 5600. Path after character commit is a dead end on the emulator.",
+    "[blocked] Load test: DOWN at VI 1000 then A at VI 1100 and 1400 leaves gSfxVariant=0, gSceneStackDepth=2, gPlayerActor=0 through VI 2700. gActiveMenu moves through a submenu chain, consistent with a memory-card notice. No gameplay route found from the title menu. Blocked.",
+    "[goal] Next goal: no controller-only route is left from the title menu. Ideas already ruled out: START/A/B/Z/L/R/stick on the Prize Hub black state; A pulses and directional input before character commit; UP/DOWN+A on the root menu; the Load path (no save path reached). Next session: confirm whether the Prize Hub spawns the player on a longer wait (past VI 20000) on emulator, and otherwise record the playthrough as blocked at the Prize Hub until a port or engine fix is made.",
+    "[blocked] Long-wait check (emulator, same route to commit at VI 3600): from VI 4000 to VI 19400 the Prize Hub state is unchanged: gSfxVariant=0, gSceneStackDepth=3, gSceneLayerMask=19, gPlayerActor=0, gMenuRunState=2. RAM keeps changing (70-107 pages per sample) but no watched global moves. The player never spawns on this path. Result: blocked at the Prize Hub, as the goal note predicted.",
+    "[blocked] Expansion Pak test (emulator, expansion_pak=true, same route to commit at VI 3600): the Prize Hub state is unchanged through VI 12000 (gSfxVariant=0, gSceneStackDepth=3, gSceneLayerMask=19, gPlayerActor=0). The Expansion Pak is not the cause. Still blocked at the Prize Hub.",
+    "[blocked] Port run check: the saved route on target=port now returns no RAM values at any sampled VI (1000-3000). The port produces no dumps for this script, so the port state is unknown. Emulator unaffected. Blocked on port until it produces RAM dumps again."
+  ],
+  "issues": [],
+  "complete": false,
+  "dead_end": false
+}

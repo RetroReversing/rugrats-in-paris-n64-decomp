@@ -1,0 +1,155 @@
+{
+  "id": "default",
+  "name": "Main playthrough",
+  "inputs": "454:START,458:,541:B,546:,597:B,606:,627:A,636:,2203:START,2213:,2319:DOWN+SY=-80,2325:,2359:DOWN+SY=-80,2369:,2400:A,2402:,2559:RIGHT+SX=80,2570:,2605:DOWN+SY=-80,2618:,2640:RIGHT+SX=80,2649:,2681:DOWN+SY=-80,2689:,2733:A,2743:,2836:RIGHT+SX=80,2841:,2883:RIGHT+SX=80,2890:,2942:LEFT+SX=-80,2950:,2973:LEFT+SX=-80,2980:,3034:A,3042:,3089:A,3096:,3116:B,3125:,3204:DOWN+SY=-80,3211:,3241:DOWN+SY=-80,3245:,3329:B,3335:,3434:DOWN+SY=-80,3443:,3482:A,3491:,3602:DOWN+SY=-80,3610:,3647:RIGHT+SX=80,3653:,3691:RIGHT+SX=80,3702:,3724:RIGHT+SX=80,3735:,3743:LEFT+SX=-80,3749:,3757:LEFT+SX=-80,3763:,3775:LEFT+SX=-80,3783:,3807:A,3816:,8000:START,8010:,8500:A,8510:,10000:START,10010:,11500:A,11510:",
+  "target": "emulator",
+  "dev_boot": false,
+  "milestones": [
+    {
+      "name": "scene stack depth 3 after START@8000 and A@8500 (emulator)",
+      "vi": 10000,
+      "checks": [
+        {
+          "symbol": "gSceneStackDepth",
+          "address": 2147871072,
+          "width": "s32",
+          "op": "==",
+          "value": 3
+        },
+        {
+          "symbol": "gSfxVariant",
+          "address": 2148661561,
+          "width": "s8",
+          "op": "==",
+          "value": 0
+        },
+        {
+          "symbol": "gActiveMenu",
+          "address": 2148628504,
+          "width": "u32",
+          "op": "==",
+          "value": 2147864952
+        }
+      ],
+      "note": "Stack depth 2->3 and gSfxVariant 57->0 between VI 8500 and 8800; stable through 10000. Port is frozen at ~4300 so no cross-check. Which of START@8000 or A@8500 caused it is not isolated yet.",
+      "final": false
+    },
+    {
+      "name": "START@10000 opens menu screen 1 on depth-3 screen (emulator)",
+      "vi": 11000,
+      "checks": [
+        {
+          "symbol": "gSceneStackDepth",
+          "address": 2147871072,
+          "width": "s32",
+          "op": "==",
+          "value": 3
+        },
+        {
+          "symbol": "gActiveMenu",
+          "address": 2148628504,
+          "width": "u32",
+          "op": "==",
+          "value": 2147856284
+        },
+        {
+          "symbol": "gMenuScreenState",
+          "address": 2148628184,
+          "width": "u8",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "symbol": "gMenuRunState",
+          "address": 2148645058,
+          "width": "s8",
+          "op": "==",
+          "value": 2
+        }
+      ],
+      "note": "START at 10000 on the depth-3 screen changes gMenuScreenState 0->1 and gActiveMenu to 2147856284; settled from ~10100 through 11500.",
+      "final": false
+    },
+    {
+      "name": "A@11500 advances menu to screen state 2 (emulator)",
+      "vi": 12000,
+      "checks": [
+        {
+          "symbol": "gSceneStackDepth",
+          "address": 2147871072,
+          "width": "s32",
+          "op": "==",
+          "value": 3
+        },
+        {
+          "symbol": "gActiveMenu",
+          "address": 2148628504,
+          "width": "u32",
+          "op": "==",
+          "value": 2147856284
+        },
+        {
+          "symbol": "gMenuScreenState",
+          "address": 2148628184,
+          "width": "u8",
+          "op": "==",
+          "value": 2
+        },
+        {
+          "symbol": "gMenuRunState",
+          "address": 2148645058,
+          "width": "s8",
+          "op": "==",
+          "value": 2
+        }
+      ],
+      "note": "A at 11500 changes gMenuScreenState 1->2 by VI 11600; settled through 12400 (gActiveMenu unchanged).",
+      "final": false
+    }
+  ],
+  "notes": [
+    "Boot dialog (No Controller Pak) is not dismissed by RAM-visible inputs: gActiveMenu stays 2147864952 and gPendingMenuAction -1 from VI ~4000 to 12000 under A/START presses at 900-7020 (A every 400 VI and START variants). Capture frames show dialog -> Klasky Csupo -> THQ logo at wall-clock 0/8/16/24s",
+    "Session 2026-12-09 probes: (1) No-input run to VI 18000 leaves every watched global static (gActiveMenu 2147866404, gSpriteSequenceFlags 130, gPendingMenuAction 0), so the boot dialog has no headless idle timeout. (2) Each A press during the boot menu chain steps gActiveMenu deeper: 2147866404 -> 21",
+    "Discovered via capture (not RAM-checked): the 'No Controller Pak' dialog concern was wrong for this path. Script 900:A,910:,1100:A,1110:,1400:START,1410: reaches title 'Press Start' at VI ~3060 and the main menu (New Game / Load Game / Options, A=Choose) by VI ~3420 (START at 1400 advances title). Main menu is at ~VI 3600-3960 with no further input.",
+    "Main-menu path: after title START(1400) and main menu, A@4200 opens Players select (1 player default), A@4800 chooses it. RAM: gSfxVariant goes 0 -> 57 between VI 4700 and 4900 (scene/level variant set), gPendingMenuAction -1 from ~4900, gSceneStackDepth=2, gActiveMenu static 2147864952 from 4500. Captures are wall-clock estimates, not reliable VI. Capture from VI 5000 returned 0 frames (port drew nothing in 95s) \u2014 investigate by longer interval/count or RAM.",
+    "Human recorded 66 input changes up to VI 3816. Continue exploring from around VI 3816.",
+    "[softlock] Saved script (human-recorded, ends VI 3816) plus the Players-select A at VI 3807 leads to gSfxVariant 0->57 around VI 4600 (RAM activity drops to 0 after ~5400). From VI ~5400 the port is FROZEN: RAM identical at every sample out to VI 11800, and A/START presses at 6000-6600 change nothing. Looks like a port hang in scene load (no frames drawn after VI 5000), not an input problem.",
+    "[state] Freeze chain after Players-select A (VI 3807): gSfxVariant is written at VI 3808 by updatePlayerReady (1-player case sets 0x39, not 57 as the old note said; 57 == 0x39). runMenuLoop then calls createEffectTask(&setupLevelScene) and endCurrentTask. setupLevelScene(gSfxVariant=0x39): sets gTextureBufferSize += 0x6000 (+0x1000 = 28672, matches port RAM), loadStreamEntry(0x39), enterScene, then allocChunkData(gTextureBufferSize) -> heapRegionAlloc(gLastHeapRegion, size). heapRegionAlloc contains a debugPrintf('%s out of Handles.') followed by an unconditional spin (loop_2: goto loop_2) when\u2026",
+    "[softlock] Confirmed again (test_controller_script target=port, VI 4000-12000 with saved script ending A@3807): gSfxVariant=57 static, gTextureBufferSize=28672 static, RAM activity 0 at every 1000-VI sample. Frozen, not waiting on input. Target 'emulator' is unavailable: 'Original ROM file not found for this project', so the port cannot be compared against the reference here. The reference-side check (does the original reach heapRegionAlloc's 'out of Handles' spin at this point?) needs the ROM.",
+    "[state] heapRegionAlloc spin condition is region+4 == 0. region+4 is NOT a count: it is the head of a free-node list (pushHeapRegion sets region+4=poolBase and heapPoolPop(region+4,...) pops nodes; heapAllocBlock, heapAllocFromFree, heapResizeBlock also pop; frees push back). So 'out of Handles' means the region's free-node list is empty. resetHeapRegionPool only sets up the 4 HeapRegion records (gFreeHeapRegions list), it does not fill handle lists. gLastHeapRegion is set by enterHeapRegion; releaseHeapRegion clears it if it is the current region.",
+    "[state] Port RAM at SAVED script (ends VI 3816): gLastHeapRegion = 2148030620 (0x80085B1C), constant from VI 3900 onward. gSfxVariant 57 from 3900. gTextureBufferSize 0 at 3900 -> 28672 by 4300, so setupLevelScene's allocChunkData runs between VI 3900 and 4300. RAM activity 475 pages at 4300, then 0 at 4700, 5000, 6000. The freeze starts around VI 4300, earlier than the 5400 in the old note. gMainHeap=2, gSceneStackDepth=2 constant.",
+    "[state] Port RAM, SAVED script (ends A@3807, VI 3816): region+4 (0x80085B20, the heapRegionAlloc spin word) = 192 at VI 3850 and 3950, then 49168 at VI 4100 and 4300. gLastHeapRegion (0x800C1DC8) = 0x80085B1C constant. gTextureBufferSize 0 -> 28672 between 3950 and 4100. RAM activity 116 pages at 3950, 431 at 4100, 0 at 4300. heapRegionAlloc spins only when region+4 == 0 (candidate C, m2c draft); the sampled values are nonzero, so the spin is NOT the freeze at 4300. The word changing 192 -> 49168 during the allocation suggests a write into the region struct (possible heap corruption), not an emptied\u2026",
+    "[state] Bracket run (SAVED, samples 3960-4080 step ~20): 0x80085B20 = 192 at 3980, 39488 at 4000, 4020-4080 39488 static; gTextureBufferSize 0 -> 28672 between VI 3980 and 4000. RAM activity 412 pages in 3980-4000, 0 in 4020-4080. A later run had it at 49168 by 4100 with 431 pages active 3950-4100, so the word is still changing near 4080-4100. The write that clobbers region+4 happens in VI 3980-4000, at the same time as the gTextureBufferSize update (setupLevelScene's allocChunkData path). Freeze activity starts after ~4020.",
+    "[state] Source read (session 2026-12-09): heapPoolPop(freeList,start,size) pops the head node: *freeList = node->next (offset 0), clears node->next, sets node+4=start, node+8=size. So region+4 (0x80085B20) is a free-list head POINTER, and its valid values are 0x80xxxxxx addresses or 0. The observed port values 192 (0xC0), 39488 (0x9A40), 49168 (0xC010) are not addresses. Likely cause: the free-list head was overwritten, or the free node at the old head was overwritten by data (loadStreamEntry/DMA into the heap block) so node->next is garbage. Heap pops then follow garbage. heapSealBlock only writes\u2026",
+    "[softlock] Port freezes after SAVED script (ends A@3807): gTextureBufferSize 0->28672 around VI 3984-3988, then RAM activity 0 on port from ~4020 onward (static to VI 12000). Triggering input: Players-select A at 3807 (1-player, updatePlayerReady sets gSfxVariant 0x39=57).",
+    "[mismatch] Emulator is now available (earlier 'ROM not found' no longer true). Same SAVED script: emulator keeps running after VI 4000 (RAM activity 565 pages at 4200, ~80-110 pages per 300 VI through 6000) with gSfxVariant=57, gTextureBufferSize=28672, gActiveMenu=2147864952, gPendingMenuAction=-1. Port is frozen at the same point, so this is a port-only divergence. Continue scripting on target='emulator'.",
+    "[state] Emulator observations (SAVED script ends A@3807): gSfxVariant 57 stays until an A press; START at 4500 causes a fade (gFadeAlpha 0->255->0) but gActiveMenu, gSceneStackDepth, gMenuRunState=2, gMenuScreenState=0 do not change. A at 5000 sets gSfxVariant 57->0 by ~5050 and gDrawnObjCount flickers 0/21/40 (objects drawn in bursts). After that, RIGHT stick at 6000 changes no watched global; gPlayerInputActive is static at -24576 and gPlayerInputLocked stays 0. Port draws 0 frames here, so the screen cannot be seen; capture_playthrough_frames is port-only.",
+    "[state] Emulator (SAVED@7900 + A@8500): gSceneStackDepth 2->3 and gSfxVariant 57->0 between VI 8500 and 8800, then stable to 10000. A@8500 alone is the trigger (START@8000 not needed). gActiveMenu=2147864952, gMenuRunState=2, gMenuScreenState=0 unchanged throughout. gPendingMenuAction=-1 throughout. Milestone 'scene stack depth 3 after START@8000 and A@8500 (emulator)' verified at VI 10000.",
+    "[mismatch] Port freezes ~4300 with the SAVED script; the emulator keeps running and reaches stack depth 3 at VI ~8800. No cross-check was run for the depth-3 milestone because the port cannot reach VI 8800. Emulator at VI 4000-12000 with SAVED: gSfxVariant 57 steady, gMenuRunState 2 steady, RAM activity 70-550 pages/1000 VI (animating, not frozen).",
+    "[input] Depth-3 screen (emulator, after A@8500): DOWN stick at 10000 for 10 VIs changes none of gSceneStackDepth, gSfxVariant, gActiveMenu, gMenuRunState, gMenuScreenState, gPendingMenuAction through VI 11500. Still to try: A, B, START, RIGHT/LEFT stick at ~10000 on the same watch list.",
+    "[input] Emulator, from saved script (ends A@8510, depth 3): at VI 10000 START changes gActiveMenu 2147864952 -> 2147856284 and gMenuScreenState 0 -> 1 (by VI 10050); gSceneStackDepth stays 3. A, B, RIGHT stick at 10000 change nothing in the watch list.",
+    "[input] Emulator, depth-3 screen: gMenuScreenState toggles with START (1<->2) and A moves 1->2. From screen state 2 (VI 12500+), A, DOWN, RIGHT stick and B change nothing in the watch list (B on state 1 at 11500 drops gMenuRunState 2->1 and is a back/exit-like press). START at 12500 on state 2 goes back to state 1.",
+    "[state] Verified on emulator (no cross-check; port frozen ~4300): milestone chain now ends SAVED,10000:START,10010:,11500:A,11510: \u2014 depth 3, gActiveMenu 2147856284, gMenuScreenState 2 at VI 12000. Earlier milestone START@10000 (screen state 1) also verified at VI 11000.",
+    "[input] Depth-3 screen, emulator, from milestone script (ends A@11510, VI 12000+). Four watch runs found no response for gSceneStackDepth (stays 3) or gSfxVariant (stays 0): (1) LEFT stick, UP stick, L, R, Z, CU/CD/CL/CR, A, B, START on screen state 2 at 12500-13140; only START changed gMenuScreenState 2->1 (by 13200). (2) START to state 1, then L, R, Z, C-buttons, UP, LEFT, DOWN, A; only the START returned state 1->2 (by 13300). (3) Combined A+SX=80, CR+SY=-80, L+R, Z+A, B, START, DOWN, A on state 2: no watched global changed. (4) B at 12700 on state 2 drops gMenuRunState 2->1 and it stays 1 through\u2026",
+    "[state] Depth-3 screen menu is gMainMenu (0x8005AF9C = 2147856284), items in order: 0 Continue (cb closeMenuToTitle: sets gMenuScreenState=2, starts runTitleScreen, a ~260-frame title animation that ends with endCurrentTask; no scene push), 1 Save Game (cb pushSelectedSubMenu -> gMemCardMenu, submenu at 2147856752, no change to depth/sfx; stalls waiting), 2 Quit (cb pushSelectedSubMenu -> D_8005AEA0 submenu at 2147856032). Quit submenu: 0 No (menuGoBack), 1 Yes (clearActiveMenuSlot, fade, exit).",
+    "[input] Depth-3 menu (emulator, from SAVED ending A@11510, state 1 after START@12500): DOWN (digital, not stick) moves gMenuSelected 0->1->2. A on index 2 (Quit) opens the Quit submenu (gActiveMenu 2147856032). In that submenu DOWN then A on index 1 (Yes) sets gMenuScreenState 3 and gPendingMenuAction 0; gSceneStackDepth drops 3->2 by ~13300, fades (gFadeAlpha 255 at 15000), and depth is back to 3 by 15000 with gActiveMenu 2147865104 and gMenuScreenState stuck at 3 through 17000. Quit leads to a transition, but depth never reaches 4. A on index 1 (Save Game) opens the memory-card submenu and stalls\u2026",
+    "[state] gCurrentSceneId (0x800BFEB0) on emulator with SAVED: 5 at VI 4000-8000 (gSfxVariant 57, depth 2), changes to 4 between VI 8000 and 8600 together with the depth 2->3 and gSfxVariant 57->0 transition (A@8500), stays 4 through 12000. Scene 5 is the scene loaded by the Players-select A at 3807; scene 4 is the depth-3 menu scene. Not yet confirmed which scene is a playable level (no scene-to-name map checked).",
+    "[state] Scene 5 probe (emulator, SAVED@8000): gCurrentSceneId stays 5 at depth 2 with gSfxVariant 57 from 4000 to 8800 with no input. Watch list shows no controllable player response: gPlayerInputActive static at -24576, gPlayerInputLocked 0, gNumPlayers 1. A at 9000 alone (SAVED@8000,9000:A,9010:) triggers fade 9050-9400, scene 5->4, depth 2->3 and gSfxVariant 57->0 by 9400. START/DOWN/UP stick at 8300-8700 do nothing. So A confirms scene 5 and enters the depth-3 gMainMenu scene (scene 4). Scene 5 is not confirmed as a playable level: no object/player activity (gDrawnObjCount 0-17).",
+    "[input] Emulator, branch SAVED@3400 on title/main menu: DOWN(3500) then A(3560) moves gActiveMenu 2147865004->2147864952 by ~3600 (no depth, scene 5, sfx or fade change through 4400). DOWN,DOWN(3560-3570) then A(3620) moves gActiveMenu to 2147865864 by ~3700 (submenu; no depth, scene, sfx, menu-state change through 4400). Neither alternative leads to a new scene. Not milestone-worthy.",
+    "[state] setupLevelScene (candidate 8e72b4caf4c84f4edebb, score 0) switches on gSfxVariant to choose the level background task and texture size. Groups: 0x0-0x6 set gTimeStepFrames=3, gTimeStepMode=1, gSceneLayerMask=0x13, gTextureBufferSize+=0x2800 (likely gameplay levels, unconfirmed). 0x39 (57) sets gSceneLayerMask=0xC, +=0x6000, task D_80120B78 (the scene-5 cutscene-like state seen after Players-select A). 0x26-0x38 share a result-task group. Hypothesis only: scene 5 (fade plus object bursts after New Game Players-select) is an intro cutscene that A skips into the depth-3 menu scene 4. Nothing\u2026",
+    "[state] gSfxVariantLabels (0x8005B994, 58 pointers) maps gSfxVariant index to a level name. Index 0 Prize_Hub, 1 Bumper_Hub, 2 Golf_Hub, 3 Ooey_Hub, 4 Theatre_Hub, 5 Warehouse, 6 Warehouse2, 7 Reptar_Bumper_Cars, 8 Lick_Em_Stick_Em, 9 Baseball_Toss, 10 Ooey_Collection, 11 Ooey_Start_the_Music, 12 Ooey_Slide, 13 Ooey_Ninja_Race, 14 Bowl_Cano, 15 Whack_A_Ninja. So 0x0-0x6 (the gameplay-shaped group in setupLevelScene) are the hub levels. gSfxVariant 57 (0x39) is the intro/cutscene entry seen after Players-select. Labels read from the table pointers, not from a verified in-game screen.",
+    "[blocked] probe_input_effect on emulator at VI 6000 (A, START, DOWN) reports ~8550 changed words for every button, the same set each time. The emulator is still animating after the fade, so the diff is timing noise, not press-specific. Use test_controller_script with a watch list instead of probe_input_effect until the scene is settled.",
+    "[blocked] Milestone 'depth 4 / gSfxVariant nonzero on depth-3 menu screen' given up after 4 watch runs (emulator, from SAVED ending A@11510, VI 12000). Every button tested (sticks, L, R, Z, C-buttons, A, B, START, combos) only toggles gMenuScreenState (START) or gMenuRunState (B on state 2 -> 1, which does not return). No depth or sfx change. Not retrying these without a new idea.",
+    "[blocked] Depth-3 screen (emulator, SAVED ending A@11510, screen state 2): probes at VI 12500 show A and B change 0 words, START changes the menu state (expected). A timed sweep 12500-13410 (A, B, L, Z, CU, DOWN stick, RIGHT stick, START, A) keeps gSceneStackDepth at 3 and gSfxVariant at 0; gMenuScreenState only moves with START. Idle run with no input 12500-20000 (sampled every 500) also shows no change in gSceneStackDepth, gSfxVariant, gFadeAlpha, gPendingMenuAction, gMenuScreenState, gActiveMenu. Depth 4 is not reached by any button or by waiting. Gave up on button sweeps for this milestone.",
+    "[blocked] Depth-4 milestone (emulator, depth-3 screen) blocked. Checked the gMainMenu handlers: Continue runs the title animation only; Save Game and Quit only open submenus; Quit>Yes drops depth 3->2 and returns to 3 with a fade, never 4. Idle waiting, button sweeps and the menu items above were all tested with no depth-4 result. Stop trying depth 4 from this screen.",
+    "[blocked] Depth-4 milestone given up (emulator). Session probe: SAVED ending A@11510, then the Quit>Yes path (12500 START, DOWN/DOWN, A, DOWN, A at 13200). Depth 2->3 with a fade at ~14870, settled at depth 3 with gActiveMenu 2147865104 and gMenuScreenState 3 through 15900. Sweep on that screen (A 16000, B 16200, START 16400, DOWN 16600, A 16800, L 17000, Z 17200, CU 17400, A+SX=80 17600, RIGHT 17800, A 18000): gSceneStackDepth dropped 3->2 by ~16500 and gActiveMenu moved to 2147864952 by ~17800. gSfxVariant stayed 0 and no depth 4 at any sample to 18412. Depth 4 not reached from the gMainMenu, Quit or\u2026",
+    "[blocked] Continue/title route after the menu chain (emulator, SAVED ending A@11510): START at 12500/13500 only toggles gMenuScreenState 1<->2; A at 13000/14000 changes nothing; gCurrentSceneId stays 4, gSceneStackDepth stays 3, gSfxVariant 0, gActiveMenu static through 15000. No new route. Do not repeat.",
+    "[blocked] Main-menu alternative route (title/main menu items at VI ~3400-3620 on emulator, DOWN/A branches) tried twice: both open a submenu (gActiveMenu changes) with no scene load, no gSfxVariant change, and no depth change through VI 4400. Given up for this session.",
+    "[blocked] Load Game route (session 2026-12-09 review): the DOWN,A branch from the main menu at ~3500-3560 sets gActiveMenu to 2147864952, the same value as the boot 'No Controller Pak / Continue Without Saving' dialog noted earlier. Inferred from RAM values only, not separately probed. Treat Load Game as a dead end unless the memory-card state changes. Do not retry without a new idea.",
+    "[blocked] Scene 5 (emulator, SAVED@7900 branch, no A at 8500) probe with B 8100, L 8300, Z 8500, RIGHT stick 8700, LEFT stick 8900, CU 9100, CL 9300, R 9500, sampled 8000-9800: gCurrentSceneId stays 5, gSceneStackDepth 2, gSfxVariant 57, gPlayerInputActive -24576, gPlayerInputLocked 0, gActiveMenu and gMenuScreenState static. Only change: a fade (gFadeAlpha 0->255->115->0 at 8120-8480) and gDrawnObjCount bursts (7-40), i.e. a cutscene-like animation. No scene change and no controllable player. Scene 5 still only leaves on A. Not retrying these buttons on scene 5.",
+    "[goal] Stopping point for this session. Verified: SAVED...,10000:START,10010:,11500:A,11510: (emulator, VI 12000, depth-3 gMainMenu, scene 4). Next goal, waiting on the user: (a) accept that as the stopping point, or (b) pursue a playable level. For (b), the untested idea is to find what sets gSfxVariant to 0x0-0x6 (gameplay-shaped setup: gTimeStepFrames=3, texture +0x2800) and whether any input path from the depth-3 menu or scene 5 reaches it, on target='emulator' only. Port is frozen past ~4300, so no cross-check."
+  ],
+  "issues": [],
+  "complete": false,
+  "dead_end": false
+}
