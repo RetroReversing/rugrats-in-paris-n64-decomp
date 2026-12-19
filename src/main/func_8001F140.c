@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK getChainLinkValue(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK assetSubTableHead;
+extern M2C_UNK gAssetSubTableHead;
 
 /* Takes the sub-table index from bits 16-23 of packedWord and looks it up in the asset chain. */ void func_8001F140(u32 packedWord) {
-    getChainLinkValue(&assetSubTableHead, (packedWord >> 0x10) & 0xFF);
+    getChainLinkValue(&gAssetSubTableHead, (packedWord >> 0x10) & 0xFF);
 }

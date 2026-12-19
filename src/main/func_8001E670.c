@@ -22,7 +22,7 @@ M2C_UNK multiplyMtx4(s32, M2C_UNK *, M2C_UNK *);   /* extern */
 s32 isBoxVisible(s32, M2C_UNK *);                  /* extern */
 extern M2C_UNK *gActiveViewMatrix;
 
-/* Builds a view matrix (multiplied into the global one when useMtxFlag is set), stores its depth in outDepth and returns whether the box is visible. */ s32 func_8001E670(s32 boxIndex, f32 *outDepth, s32 useMtxFlag, M2C_UNK *outMtx) {
+/* Builds a view matrix (multiplied into the global one when useMtxFlag is set), stores its depth in outDepth and returns whether the box is visible. */ u8 func_8001E670(s32 boxIndex, f32 * outDepth, s32 useMtxFlag, s32 outMtx) {
     u8 sp10[0x40];
     M2C_UNK *mtx;
 

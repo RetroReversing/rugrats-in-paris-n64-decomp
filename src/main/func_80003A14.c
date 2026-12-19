@@ -24,7 +24,7 @@ s32 rollPercent(s32); /* matched callee */
 float sinRad(float); /* matched callee */
 float cosRad(float); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80063B48;
+extern f64 gF64Const256Dust;
 extern f64 gDegToRadDouble2;
 extern s32 gMenuStateBlock;
 
@@ -49,7 +49,7 @@ int __repair_literal;
 __repair_literal = 0;
 
         if ((count & 0xFFFF) > __repair_literal) {
-            temp_fs2 = D_80063B48;
+            temp_fs2 = gF64Const256Dust;
             do {
                 particle = spawnEffectObject(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);
                 if (particle != NULL) {

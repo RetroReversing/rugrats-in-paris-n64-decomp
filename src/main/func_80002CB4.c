@@ -39,7 +39,7 @@ extern M2C_UNK *gActiveMenu;
 extern s32 gMenuSelected;
 extern s16 gMenuSlot;
 extern struct { s32 value; } gSpriteSequenceFlags;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 gMainVolumeLevel;
 extern M2C_UNK runMenuLoop;
 
@@ -83,7 +83,7 @@ loop_8:
     enableBackdrop();
     setSceneParams(0, 0, 0);
     setVolumeClamped((s16) gMainVolumeLevel);
-    setSfxMasterVolume((s16) D_8011F810);
+    setSfxMasterVolume((s16) gSfxMasterVolume);
     createEffectTask(&runMenuLoop, 0, 0, 0xFF, 0xC00, 0, 1);
     endCurrentTask();
 }

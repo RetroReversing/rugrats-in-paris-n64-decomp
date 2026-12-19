@@ -17,14 +17,14 @@ void *memcpy(void *dst, const void *src, u32 n);
 extern char gCharTypeTable[];
 extern char gDigitCharsLower[];
 extern char gDigitCharsUpper[];
-extern char gExponentLetter;
+extern char gFloatExponentChar;
 extern s32 gTextBufRemaining;
 extern char *gTextBufCursor;
-extern char *gDigitChars;
+extern char *gActiveDigitChars;
 extern s8 gKeepFractionZeros;
-extern char D_801171B0[];
-extern char D_801171B1[];
-extern char gFreeListHead[];
+extern char gFormatCharBuf[];
+extern char gFloatFormatBuf[];
+extern char gNodeFreeListHead[];
 extern char sStrNullPointer[];
 
 /* printf-style formatter: copies literal text into buffer and expands each %-conversion
@@ -102,7 +102,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         }
         isFloat = 0;
         isSigned = 0;
-        gDigitChars = gDigitCharsLower;
+        gActiveDigitChars = gDigitCharsLower;
         base = 10;
     again:
         switch (ch) {
@@ -114,14 +114,14 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             base = 8;
             goto unsign;
         case 'X':
-            gDigitChars = gDigitCharsUpper;
+            gActiveDigitChars = gDigitCharsUpper;
         case 'x':
             base = 16;
         unsign:
             flags &= ~0xA;
             goto integer;
         case 'c':
-            str = D_801171B0;
+            str = gFormatCharBuf;
             *str = VA_ARG(args, s32);
             strLen = 1;
             goto out;
@@ -147,7 +147,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             if (sign) {
                 flags |= 0x100;
             }
-            str = D_801171B1;
+            str = gFloatFormatBuf;
             p = str;
             if (decpt == 0x7FFFFFFF) {
                 strcpy(str, digits);
@@ -214,7 +214,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             char *p;
 
             digits = convertNumberToDigits(value, floatPrec, &decpt, &sign);
-            str = D_801171B1;
+            str = gFloatFormatBuf;
             p = str;
             if (sign) {
                 flags |= 0x100;
@@ -222,9 +222,9 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             if (decpt == 0x7FFFFFFF) {
                 strcpy(p, digits);
             } else {
-                gExponentLetter = ch;
+                gFloatExponentChar = ch;
                 formatExponentDigits(digits, floatPrec, decpt - 1, p);
-                gExponentLetter = 'e';
+                gFloatExponentChar = 'e';
             }
             goto numeric;
         }
@@ -237,9 +237,9 @@ s32 func_80054490(char *buffer, const char *format, char *args)
                 g = -g;
                 flags |= 0x100;
             }
-            gExponentLetter = ch - 2;
-            str = formatFloatGeneral(g, floatPrec, D_801171B1);
-            gExponentLetter = 'e';
+            gFloatExponentChar = ch - 2;
+            str = formatFloatGeneral(g, floatPrec, gFloatFormatBuf);
+            gFloatExponentChar = 'e';
         }
         numeric:
             strLen = strlen(str);
@@ -252,7 +252,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         case 'p':
             flags = 0;
             prec = 8;
-            gDigitChars = gDigitCharsUpper;
+            gActiveDigitChars = gDigitCharsUpper;
             base = 16;
             goto integer;
         case 'h':
@@ -309,7 +309,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
             }
             str = formatUnsignedBackward(v, base);
         }
-        strLen = gFreeListHead - str;
+        strLen = gNodeFreeListHead - str;
     common:
         prefix = 0;
         if (gKeepFractionZeros && base != 10 && !isSigned && *str != '0') {
@@ -351,7 +351,7 @@ s32 func_80054490(char *buffer, const char *format, char *args)
         }
         if (prefix != 0) {
             if (prefix == 2) {
-                *--str = gDigitChars[16];
+                *--str = gActiveDigitChars[16];
             }
             *--str = '0';
             strLen += prefix;

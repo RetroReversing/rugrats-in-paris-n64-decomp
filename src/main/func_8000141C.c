@@ -80,7 +80,7 @@ float cosRad(float);
 
 extern s32 gTransitionSpeed;
 extern struct { u32 v; } gSectorCount;
-extern struct { Group *v; } gSectors;
+extern struct { Group *v; } gSectorList;
 
 // Places the follow camera behind the player, then moves its eye to the nearest level geometry
 // hit on the segment from the eye to the look-at point.
@@ -163,7 +163,7 @@ void func_8000141C(Cam *cam, Player *followTarget) {
     query.verts = localSeg;
     query.count = 2;
     query.flags = 0x200;
-    sector = gSectors.v;
+    sector = gSectorList.v;
     for (i = 0; i < gSectorCount.v; i++, sector++) {
         if (aabbOverlaps(&box, &sector->aabb)) {
             for (j = 0; j < sector->count; j++) {

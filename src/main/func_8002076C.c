@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK clampVec3Unit(f32 *);                       /* extern */
 extern f64 gDoubleConst_1_0_AmbientStep;
-extern s8 gAmbientSaturated;
+extern s8 gAmbientSaturatedFlag;
 extern f32 gAmbientColor;
 extern f32 gAmbientColorG;
 extern f32 gAmbientColorB;
 
-/* Adds a delta to the ambient color, clamps it to the unit range, and sets gAmbientSaturated when all three channels are at full. */ void func_8002076C(f32 deltaR, f32 deltaG, f32 deltaB) {
+/* Adds a delta to the ambient color, clamps it to the unit range, and sets gAmbientSaturatedFlag when all three channels are at full. */ void func_8002076C(f32 deltaR, f32 deltaG, f32 deltaB) {
     f32 *ambient;
     { ambient = &gAmbientColor;
  (*ambient) += deltaR;
@@ -33,9 +33,9 @@ extern f32 gAmbientColorB;
     gAmbientColorB += deltaB; }
     clampVec3Unit(ambient);
     if (((f64) (*ambient) == gDoubleConst_1_0_AmbientStep) && ((f64) gAmbientColorG == gDoubleConst_1_0_AmbientStep) && ((f64) gAmbientColorB == gDoubleConst_1_0_AmbientStep)) {
-        gAmbientSaturated = 1;
+        gAmbientSaturatedFlag = 1;
         return;
     }
-    gAmbientSaturated = 0;
+    gAmbientSaturatedFlag = 0;
 }
 

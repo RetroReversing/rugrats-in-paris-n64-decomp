@@ -36,10 +36,10 @@ extern volatile s32 pendingFrameBuffer;
 extern s32 gGfxTaskInFlight;
 extern u8 gGfxTaskDoneFlag;
 extern Task gGfxTask;
-extern u64 lastFrameTime;
+extern u64 gLastFrameTimestamp;
 extern u64 gPrevFrameTimeStamp;
 extern SlotA gDlSlots[2];
-extern SlotB frameBuffers[2];
+extern SlotB gFrameBufferSlots[2];
 
 /* Advances the graphics task queue once per frame: starts a pending task, or claims a free display-list buffer for the last filled slot and submits it. */ void func_8002AEBC(void) {
     s32 *pendingTask;
@@ -75,8 +75,8 @@ extern SlotB frameBuffers[2];
     }
     if (pendingFrameBuffer < 0 && gDlSlotIndex < 0 && gDlLastSlot >= 0) {
         for (bufSlot = 0; bufSlot < 2; bufSlot++) {
-            if (frameBuffers[bufSlot].flag != 0) {
-                frameBuffers[bufSlot].flag = 0;
+            if (gFrameBufferSlots[bufSlot].flag != 0) {
+                gFrameBufferSlots[bufSlot].flag = 0;
                 gDlSlotIndex = gDlLastSlot;
                 pendingFrameBuffer = bufSlot;
                 gDlLastSlot = -1;
@@ -87,12 +87,12 @@ extern SlotB frameBuffers[2];
                 {
                     s32 bufIndex = pendingFrameBuffer;
                     dl[0] = 0xDB060004;
-                    dl[1] = frameBuffers[bufIndex].buf - 0x80000000;
+                    dl[1] = gFrameBufferSlots[bufIndex].buf - 0x80000000;
                 }
                 writeRdpStatus(0x3C0);
                 startGfxTask(&gGfxTask);
                 now = osGetTime();
-                lastFrameTime = now;
+                gLastFrameTimestamp = now;
                 gPrevFrameTimeStamp = now;
                 break;
             }

@@ -36,12 +36,12 @@ extern char gMemCardRestoreMenuState11[];
 extern char gMemCardNotPluggedMenu[];
 extern char gMemCardRestoreMenuState7[];
 extern char gMemCardLoadResult8Menu[];
-extern char D_800BE918[];
+extern char gSaveGameBuffer[];
 typedef struct { s32 unk0; u8 pad[0x18]; u16 unk1C[5]; u16 unk26[5]; } BufBE93C;
 extern BufBE93C gMenuStateSnapshot;
 extern s32 gMenuSnapshotCollectedBitsLo;
 extern s32 gMenuSnapshotCollectedBitsHi;
-extern s32 D_800BE948;
+extern s32 gMenuSnapshotStateWord;
 extern s32 gMenuSnapshotFreeSlotMask;
 extern u16 gMenuSnapshotSelectedSfxSlot;
 extern u16 gMenuSnapshotSecondaryCounter;
@@ -57,13 +57,13 @@ typedef struct { s32 unk0; u8 pad[0x20]; u16 unk24[5]; u16 unk2E[5]; } SaveF7D8;
 extern SaveF7D8 gMenuStateBlock;
 extern s32 gCollectedBitsLo;
 extern s32 gCollectedBitsHi;
-extern s32 D_8011F7EC;
+extern s32 gProgressStateWord;
 extern s32 gFreeSlotMask;
 extern u16 gSelectedSfxSlot;
 extern u16 gMenuChoice;
 extern u16 gSecondaryCounter;
 extern u16 gResultsBaseCount;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 gMainVolumeLevel;
 extern u8 gMenuActiveSlots;
 extern char gPickupTimers[];
@@ -92,7 +92,7 @@ menuOpenWindow(gActiveMenu, 0);
 return;
 }
         }
-        menuId = memCardLoad(D_800BE918);
+        menuId = memCardLoad(gSaveGameBuffer);
         switch (menuId) {
         case 3:
             menuAsset = gMemCardLoadResult3Menu;
@@ -143,7 +143,7 @@ return;
             waitFrames(0x14);
             gPendingMenuAction = -3;
             gMenuStateBlock.unk0 = gMenuStateSnapshot.unk0;
-            D_8011F810 = gMenuSnapshotUnkF810;
+            gSfxMasterVolume = gMenuSnapshotUnkF810;
             gMainVolumeLevel = gMenuSnapshotMainVolume;
             gMenuActiveSlots = gMenuSnapshotActiveSlots;
             gSelectedSfxSlot = gMenuSnapshotSelectedSfxSlot;
@@ -153,7 +153,7 @@ return;
             gCollectedBitsHi = gMenuSnapshotCollectedBitsHi;
             gMenuChoice = gMenuSnapshotChoice;
             gResultsBaseCount = gMenuSnapshotResultsBaseCount;
-            D_8011F7EC = D_800BE948;
+            gProgressStateWord = gMenuSnapshotStateWord;
             gFreeSlotMask = gMenuSnapshotFreeSlotMask;
             for (i = 0; i < 5; i++) {
                 gMenuStateBlock.unk2E[i] = gMenuStateSnapshot.unk26[i];
@@ -165,7 +165,7 @@ return;
                 i += 1;
             } while (i < 0x11E);
             setVolumeClamped((s16) gMainVolumeLevel);
-            setSfxMasterVolume((s16) D_8011F810);
+            setSfxMasterVolume((s16) gSfxMasterVolume);
             M2C_FIELD(gActiveMenu, s32 *, 8) |= 0x18;
             break;
         }

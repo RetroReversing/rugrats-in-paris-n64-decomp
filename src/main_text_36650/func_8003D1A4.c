@@ -3,7 +3,7 @@
 typedef struct { u8 pad0[4]; u32 start; u8 pad8[0xC]; u8 *ptr; u8 pad18[2]; u16 pitch; u8 pad1C[4]; u32 time; u8 chan; u8 pad25[3]; } Ent010C;
 typedef struct { u8 pad0[0x120]; u32 now; u8 pad124[0x444]; Ent010C ents[64]; } Seq010C;
 s32 voiceStoreParam(s32, u8, u8, s32);
-extern u8 D_80072EA7;
+extern u8 gSeqMidiBankIndex;
 extern Seq010C *gSequenceState;
 
 /* Advances each active sequence channel's delta-time event stream and sends pitch-bend updates when events are due. */
@@ -50,8 +50,8 @@ void func_8003D1A4(void) {
                         gSequenceState->ents[channel].ptr = next + 1;
                     }
                     gSequenceState->ents[channel].pitch += value;
-                    voiceStoreParam(1, gSequenceState->ents[channel].chan, D_80072EA7, (gSequenceState->ents[channel].pitch >> 7) & 0xFF);
-                    voiceStoreParam(0x21, gSequenceState->ents[channel].chan, D_80072EA7, ((u8 *)&gSequenceState->ents[channel].pitch)[1] & 0x7F);
+                    voiceStoreParam(1, gSequenceState->ents[channel].chan, gSeqMidiBankIndex, (gSequenceState->ents[channel].pitch >> 7) & 0xFF);
+                    voiceStoreParam(0x21, gSequenceState->ents[channel].chan, gSeqMidiBankIndex, ((u8 *)&gSequenceState->ents[channel].pitch)[1] & 0x7F);
                 } else {
                     finished = 1;
                 }

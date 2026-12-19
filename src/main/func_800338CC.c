@@ -9,7 +9,7 @@ extern u8 gDataBankUpdateEnabled;
 extern f64 gF64TwoPow32;
 extern f64 sU32ToF64MagicBiasAlt;
 extern s32 gDataBankReady;
-extern s32 D_800680E8;
+extern s32 gDataBankTotalTicks;
 extern s32 gDataBankElapsedTicks;
 extern s32 gDataBankPlaybackRate;
 extern s32 gAudioStreamSerials;
@@ -46,7 +46,7 @@ found:
                 osRecvMesg(&gDataBankMsgQueue, 0, 1);
                 slotOffset = (slotId * 0x1228);
                 if ((*(volatile unsigned char *)((u8 *)&gDataBankReady + slotOffset) & 0xffU) == 2) {
-                    progress = (f32)*(u32 *)((u8 *)&gDataBankElapsedTicks + (slotId * 0x1228)) / (f32)*(u32 *)((u8 *)&D_800680E8 + (slotId * 0x1228));
+                    progress = (f32)*(u32 *)((u8 *)&gDataBankElapsedTicks + (slotId * 0x1228)) / (f32)*(u32 *)((u8 *)&gDataBankTotalTicks + (slotId * 0x1228));
                 } else {
                     progress = 0.0f;
                 }

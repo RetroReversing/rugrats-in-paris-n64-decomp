@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 
 M2C_UNK setHeapFindFreeFn();                            /* extern */
 M2C_UNK setHeapAllocFn(s32);                         /* extern */
-extern M2C_UNK D_80060624;
+extern M2C_UNK gHeapBackendAllocFns;
 
 /* Picks the heap backend at backendIndex: sets the find-free and alloc function pointers from their tables. */ void func_80026610(s32 backendIndex) {
     setHeapFindFreeFn();
-    setHeapAllocFn(*(&D_80060624 + backendIndex));
+    setHeapAllocFn(*(&gHeapBackendAllocFns + backendIndex));
 }

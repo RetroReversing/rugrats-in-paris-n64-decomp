@@ -20,7 +20,7 @@ s32 listInsertNode(void *, void *, s32, s32 *);
 u8 extractMatchingNodes(void *, Res303C4 **, s32, void *, Res303C4 *, s32 *);
 Res303C4 *loadResourceEntry(Res303C4 *);
 extern u8 gCachedResourceList[];
-extern u8 gPendingFreeC[];
+extern u8 gResourcePendingFreeList[];
 extern void matchResourceId(void);
 
 /* Binds every resource referenced by a header: reuses a cached copy when one matches, otherwise loads it, bumps each refcount, then clears the entry's pending flag and returns the header. */ s32 func_800303C4(void *header, Arg1_303C4 *entry, void **outHeader) {
@@ -30,7 +30,7 @@ extern void matchResourceId(void);
     s16 idx;
 
     headerView = (Header303C4 *)header;
-    listInsertNode(gPendingFreeC, header, 1, &scratchCount);
+    listInsertNode(gResourcePendingFreeList, header, 1, &scratchCount);
     for (idx = 0; idx < headerView->count; idx++) {
         if (!extractMatchingNodes(gCachedResourceList, &resource, 5, matchResourceId, headerView->items[idx], &scratchCount)) {
             resource = loadResourceEntry(headerView->items[idx]);

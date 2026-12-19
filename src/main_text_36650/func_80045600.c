@@ -19,7 +19,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gVoiceSerialCounter;
 extern s32 *gVoiceNodePool;
-extern char gVoiceNodePoolLinks[];
+extern char gVoiceNodePoolLinkWords[];
 extern s32 gActiveVoiceList;
 extern s32 *gFreeVoiceNodes;
 
@@ -35,7 +35,7 @@ extern s32 *gFreeVoiceNodes;
     nodeCursor = &gVoiceNodePool;
     byteOffset = 0;
     do {
-        *(s32 *)(gVoiceNodePoolLinks + byteOffset) = prevNode;
+        *(s32 *)(gVoiceNodePoolLinkWords + byteOffset) = prevNode;
         if (prevNode != NULL) {
             *prevNode = nodeCursor;
         }

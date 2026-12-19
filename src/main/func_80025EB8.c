@@ -6,14 +6,14 @@ typedef struct UpdateHandler {
     u8 id;
 } UpdateHandler;
 
-extern UpdateHandler *gUpdateHandlerList;
+extern UpdateHandler *gUpdateHandlerHead;
 
 /* Walks the update handler list and returns the handler registered for id, or 0 if none. */
 s32 func_80025EB8(s32 id) {
     UpdateHandler *node;
     u8 nodeId;
 
-    node = gUpdateHandlerList;
+    node = gUpdateHandlerHead;
     if (node != NULL) {
         for (;;) {
             nodeId = node->id;

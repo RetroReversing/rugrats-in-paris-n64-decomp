@@ -4,7 +4,7 @@
 /* identical to func_80036EF8 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to computePitchStep in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */
-extern s32 gPitchUpRatios;
+extern s32 sPitchUpRatios;
 extern s32 gPitchDownRatios;
 extern f64 sF64TwoPow32PitchWrap;
 extern f64 sF64TwoPow32PitchWrapEq;
@@ -38,7 +38,7 @@ extern s32 gAudioOutputRate;
         }
         fractionF32 = (f32) fractionF64;
         if (currentNote < targetNoteIdx) {
-            fractionF32Scaled = fractionF32 * *((f32 *)((s8 *)&gPitchUpRatios + ((targetNoteIdx - currentNote) * 4)));
+            fractionF32Scaled = fractionF32 * *((f32 *)((s8 *)&sPitchUpRatios + ((targetNoteIdx - currentNote) * 4)));
         } else {
             fractionF32Scaled = fractionF32 * *((f32 *)((s8 *)&gPitchDownRatios + ((currentNote - targetNoteIdx) * 4)));
         }

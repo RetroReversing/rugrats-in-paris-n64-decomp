@@ -19,6 +19,6 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getEntry(s32); /* matched callee */
-/* Returns 1 if any bit in mask is set in the flag word at +0xC of entry index in gEntryTable. */ s32 func_80025CA0(s32 index, s32 mask) {
+/* Returns 1 if any bit in mask is set in the flag word at +0xC of entry index in gEntryPoolBase. */ s32 func_80025CA0(s32 index, s32 mask) {
     return (M2C_FIELD(getEntry(index), s32 *, 0xC) & mask) != 0;
 }

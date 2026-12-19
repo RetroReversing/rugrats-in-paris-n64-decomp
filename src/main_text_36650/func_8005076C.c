@@ -21,7 +21,7 @@ u32 __osContRamRead(void *, s32, u16, u8 *);
 u32 __osContRamWrite(void *, s32, u16, u8 *, s32);
 void bcopy(void *, void *, s32);
 extern s32 gCachedInodeChannel;
-extern u8 gCachedInodeBank;
+extern u8 gPfsCachedInodeBank;
 extern u8 gInodeCache[];
 
 static __inline__ u16 sumcalc(u8 *ptr, int len)
@@ -49,7 +49,7 @@ s32 func_8005076C(OSPfsX *pfs, u8 *inodeBuf, u8 isWrite, u8 bankIndex)
     u8 *blockAddr;
     int startOffset;
 
-    if (isWrite == 0 && bankIndex == gCachedInodeBank && pfs->channel == gCachedInodeChannel) {
+    if (isWrite == 0 && bankIndex == gPfsCachedInodeBank && pfs->channel == gCachedInodeChannel) {
         bcopy(gInodeCache + 0x7062, inodeBuf, 0x100);
         return 0;
     }
@@ -92,7 +92,7 @@ s32 func_8005076C(OSPfsX *pfs, u8 *inodeBuf, u8 isWrite, u8 bankIndex)
             }
         }
     }
-    gCachedInodeBank = bankIndex;
+    gPfsCachedInodeBank = bankIndex;
     bcopy(inodeBuf, gInodeCache + 0x7062, 0x100);
     gCachedInodeChannel = pfs->channel;
     return 0;

@@ -7,7 +7,7 @@ extern s32 memcpy(u8 *, u8 *, s32);
 extern void formatExponentDigits(u8 *, s32, s32, u8 *);
 
 /* Formats a number into outBuf in %g style: numDigits significant digits, a leading '-' for negatives, trailing zeros stripped unless the flag at D_8007EA70+0x6b24 is set, and exponent form for large or small magnitudes. Returns outBuf. */
-u8 *func_80054290(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)
+char *func_80054290(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)
 {
     s32 decimalPos;
     s32 isNegative;

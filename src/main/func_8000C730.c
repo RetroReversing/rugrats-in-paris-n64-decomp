@@ -4,7 +4,7 @@ u8 *getChainLinkValue(s32 *, s32);
 s32 decodeTextureBlocks(void *, void *, s32, s32);
 s32 queuePendingFree(u32, s16, s32);
 extern s32 gTextureCursor;
-extern s32 gTextureTable;
+extern s32 gTextureRequestQueue;
 extern s32 gTextureBufferBase;
 extern s32 gTextureBufferSize;
 
@@ -16,7 +16,7 @@ s32 func_8000C730(s32 resourceId, u32 arg1, s32 frameIndex) {
     s32 size;
 
     if (gTextureBufferBase != 0 && gTextureCursor != 0) {
-        hdr = getChainLinkValue(&gTextureTable, resourceId);
+        hdr = getChainLinkValue(&gTextureRequestQueue, resourceId);
         if (hdr != NULL) {
             void *pal = hdr + *(s32 *)hdr;
             entry = (u16 *)(hdr + ((s32 *)hdr)[frameIndex + 1]);

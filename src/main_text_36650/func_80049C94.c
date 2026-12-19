@@ -12,10 +12,10 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 s32 audioVoiceIsActive(s32);
 unsigned int isAudioVoiceBusy(void);
 extern u8 gAudioReady;
-extern s8 gVoiceAllocDisabled;
+extern s8 gVoiceAllocLocked;
 extern u8 gVoiceCount;
 
-/* Returns 1 when no audio voice is busy; sets gVoiceAllocDisabled while it checks. */
+/* Returns 1 when no audio voice is busy; sets gVoiceAllocLocked while it checks. */
 s32 func_80049C94(void) {
     s32 voiceIndex;
     s32 status = 0;
@@ -24,7 +24,7 @@ s32 func_80049C94(void) {
     s64 checkState;
     s64 *checkStatePtr = &checkState;
     if (gAudioReady == 0) goto done;
-    gVoiceAllocDisabled = 1;
+    gVoiceAllocLocked = 1;
     if ((u8)isAudioVoiceBusy() == 0) {
         if ((count = gVoiceCount) > 0) {
             voiceIndex = 0;
@@ -37,7 +37,7 @@ s32 func_80049C94(void) {
         status = 1;
     }
 clear:
-    gVoiceAllocDisabled = 0;
+    gVoiceAllocLocked = 0;
 done:
     return (u8)status == 0;
 }

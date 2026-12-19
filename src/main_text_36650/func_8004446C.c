@@ -10,7 +10,7 @@ void workerLockRelease(void);
 extern volatile s32 gSortedTableCount;
 extern char gSortedTable[];
 extern char gSortedTableIdView[];
-extern char D_80078D7C[];
+extern char gSortedTableEntries1Up[];
 
 /* Under the worker lock, inserts key into the sorted table (kept ordered by key), or bumps its refcount if already present; returns 1 if inserted, 0 if full or duplicate. */
 s32 func_8004446C(u16 key, s32 value) {
@@ -49,8 +49,8 @@ loop_2:
                 if (count < SORTED_TABLE_MAX) {
                     shiftOffset = shiftIndex * 8;
                     if (shiftIndex >= insertIndex) {
-                        dstPtr = shiftOffset + D_80078D7C;
-                        srcPtr = shiftOffset + (D_80078D7C - 8);
+                        dstPtr = shiftOffset + gSortedTableEntries1Up;
+                        srcPtr = shiftOffset + (gSortedTableEntries1Up - 8);
                         do {
                             *(EntryWords *)dstPtr = *(EntryWords *)srcPtr;
                             dstPtr -= 8;

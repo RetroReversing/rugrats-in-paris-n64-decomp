@@ -30,7 +30,7 @@ extern char gDataBankMsgQueue[];
 extern char gDataBankMsgBuf[];
 extern s32 (*gAudioAlloc)(s32, s32);
 extern u8 gAudioHighRate;
-extern s32 *gDataBankUpdateHook;
+extern s32 *gDataBankUpdateFn;
 extern s32 updateDataBankVoices;
 
 /* Resets both data bank slots, creates their message queue and enables data banks. Mode bit 1 allocates the two shared audio buffers. */
@@ -73,7 +73,7 @@ void func_80033BF0(s32 mode) {
             bufSlot += 4;
         } while (bufIndex < 2);
     }
-    gDataBankUpdateHook = &updateDataBankVoices;
+    gDataBankUpdateFn = &updateDataBankVoices;
     gDataBankUpdateEnabled = 1;
     gDataBankNextSerial = 0;
 }

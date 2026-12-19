@@ -20,6 +20,6 @@ extern f32 m2c_fbits;
 
 void *getPendingFreeEntry();                              /* extern */
 
-/* Returns the byte at offset 0x14 of the entry that getPendingFreeEntry() returns. */ u8 func_80031510(void) {
+/* Returns the byte at offset 0x14 of the entry that getPendingFreeEntry() returns. */ s32 func_80031510(s32 arg0) {
     return M2C_FIELD(getPendingFreeEntry(), u8 *, 0x14);
 }

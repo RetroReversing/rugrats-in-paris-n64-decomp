@@ -23,7 +23,7 @@ M2C_UNK startSfxCueDiscard(M2C_UNK);                     /* extern */
 M2C_UNK setupSfxCue(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK startSfxCueAlt(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 extern M2C_UNK gDebrisOwner;
-extern M2C_UNK gOverlapSets;
+extern M2C_UNK gOverlapSetPool;
 extern M2C_UNK isObjectBoxVisible;
 
 /* Restarts debris cue 0x77 as 0x76 with the debris owner, stops 0x7D, and starts 0x7C. */ void func_8001B17C(void) {
@@ -31,7 +31,7 @@ extern M2C_UNK isObjectBoxVisible;
     M2C_UNK statusCode;
 
     replaceSfxCue(0x77, 0x76, 0x3E8);
-    setupSfxCue(&gDebrisOwner, &gOverlapSets, 0x3E8, &isObjectBoxVisible);
+    setupSfxCue(&gDebrisOwner, &gOverlapSetPool, 0x3E8, &isObjectBoxVisible);
     startSfxCueDiscard(0x7D);
     startSfxCueAlt(0x7C, &voiceId, &statusCode);
 }

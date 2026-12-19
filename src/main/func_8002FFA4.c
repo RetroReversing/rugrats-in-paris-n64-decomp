@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK extractMatchingNodes(M2C_UNK *, s32 *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *); /* extern */
-extern M2C_UNK gPendingFreeC;
+extern M2C_UNK gResourcePendingFreeList;
 extern M2C_UNK matchNodeId;
 
 /* Unlinks the first pending-free node whose id matches and stores its payload pointer (node + 8) in outPayload. */ s32 func_8002FFA4(s32 id, s32 *outPayload) {
     s32 node;
     M2C_UNK sp1C;
 
-    extractMatchingNodes(&gPendingFreeC, &node, 5, &matchNodeId, &id, &sp1C);
+    extractMatchingNodes(&gResourcePendingFreeList, &node, 5, &matchNodeId, &id, &sp1C);
     *outPayload = node + 8;
     return 1;
 }

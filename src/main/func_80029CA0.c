@@ -43,27 +43,27 @@ extern volatile s32 pendingFrameBuffer;
 extern volatile s32 shownFrameBuffer;
 extern volatile s32 gDisplayedBufferIdx;
 extern u8 gRspUcodeDataBuf[];
-extern u8 D_80085660[];
+extern u8 gVsyncThread[];
 extern u8 D_8009E960[];
-extern u8 D_800BC968[];
+extern u8 gGfxMsgBuffer[];
 extern s32 gScreenWidth;
 extern u8 gVsyncMsgQueue[];
 extern OSTask gGfxTask;
-extern u8 D_800BCC98[];
+extern u8 gVsyncMsgBuffer[];
 extern u8 D_800BDCC0[];
 extern u8 gEffectOrigin[];
-extern u8 D_800C00C0[];
+extern u8 gVsyncTimer[];
 extern u8 D_800C01F0[];
 extern s32 gScreenWidthPx;
 extern u8 gSeqTickInterval[];
 extern Gfx gDisplayLists[2][0x4B0];
 extern s32 gScreenHeightPx;
-extern u8 D_80118AC0[];
+extern u8 gMainThreadStack[];
 extern SlotA gDlSlots[2];
 extern s32 gScreenHeight;
 extern u8 gGfxMsgQueue[];
-extern u8 D_8011F370[];
-extern SlotB frameBuffers[2];
+extern u8 gGfxThread[];
+extern SlotB gFrameBufferSlots[2];
 extern u16 D_803B5000[];
 extern void vsyncThreadMain(void *);
 extern void runGfxMessageLoop(void *);
@@ -84,8 +84,8 @@ extern void main(void);
     }
 
     for (slot = 0; slot < 2; slot++) {
-        frameBuffers[slot].buf = &D_803B5000[slot * (screenWidth * screenHeight)];
-        frameBuffers[slot].flag = 1;
+        gFrameBufferSlots[slot].buf = &D_803B5000[slot * (screenWidth * screenHeight)];
+        gFrameBufferSlots[slot].flag = 1;
     }
 
     gDlCurrentSlot = -1;
@@ -110,20 +110,20 @@ extern void main(void);
     gGfxTask.yield_data_ptr = (void *)((((u32)D_800BDCC0 + 15) >> 4) << 4);
     gGfxTask.yield_data_size = 0xC00;
 
-    osCreateMesgQueue(gGfxMsgQueue, D_800BC968, 10);
+    osCreateMesgQueue(gGfxMsgQueue, gGfxMsgBuffer, 10);
     osSetEventMesg(0xE, gGfxMsgQueue, (void *)5);
     osSetEventMesg(4, gGfxMsgQueue, (void *)1);
     osSetEventMesg(9, gGfxMsgQueue, (void *)2);
     osViSetEvent(gGfxMsgQueue, (void *)3, 1);
-    osCreateThread(D_8011F370, 3, runGfxMessageLoop, 0, gEffectOrigin, 0x5A);
-    osStartThread(D_8011F370);
+    osCreateThread(gGfxThread, 3, runGfxMessageLoop, 0, gEffectOrigin, 0x5A);
+    osStartThread(gGfxThread);
     if (osTvType == 0) {
-        osCreateMesgQueue(gVsyncMsgQueue, D_800BCC98, 2);
-        osSetTimer(D_800C00C0, 0, 0xBEBA2ULL, gVsyncMsgQueue, 0);
-        osCreateThread(D_80085660, 4, vsyncThreadMain, 0, gSeqTickInterval, 0x55);
-        osStartThread(D_80085660);
+        osCreateMesgQueue(gVsyncMsgQueue, gVsyncMsgBuffer, 2);
+        osSetTimer(gVsyncTimer, 0, 0xBEBA2ULL, gVsyncMsgQueue, 0);
+        osCreateThread(gVsyncThread, 4, vsyncThreadMain, 0, gSeqTickInterval, 0x55);
+        osStartThread(gVsyncThread);
     }
-    noopBootHook(main, D_80118AC0);
+    noopBootHook(main, gMainThreadStack);
     initResourceCache(0);
     return 1;
 }

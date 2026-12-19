@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to func_8023BC38 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to getSequencePlayerFlagBit in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern s32 gSequencePlayerFlags;
+extern s32 gSequencePlayerRampStep;
 extern s32 gSequencePlayerTicks;
 extern s32 gSequencePlayerMode;
 /* Returns the top bit of a sequence player's first flag word, or 0 if the player's mode is 4 or its data pointer is null. */ /* Returns the top bit of a 40-byte-stride player entry's first word, or 0 if the entry's state is 4 or its pointer is null. */ s8 func_8003BE08(s32 playerIndex)
@@ -26,12 +26,12 @@ extern s32 gSequencePlayerMode;
   }
   if (entryData + entryData == 2)
   {
-    entryFlags = *((u32 *) (((s8 *) (&gSequencePlayerFlags)) + entryOffset));
+    entryFlags = *((u32 *) (((s8 *) (&gSequencePlayerRampStep)) + entryOffset));
     return entryFlags >> 31;
   }
   else
   {
-    entryFlags = *((u32 *) (((s8 *) (&gSequencePlayerFlags)) + entryOffset));
+    entryFlags = *((u32 *) (((s8 *) (&gSequencePlayerRampStep)) + entryOffset));
     return entryFlags >> 31;
   }
 }

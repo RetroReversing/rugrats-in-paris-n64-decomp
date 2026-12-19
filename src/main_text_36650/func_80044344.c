@@ -3,7 +3,7 @@
 typedef struct { s32 data; u16 id; u16 pad; u16 ref; u16 pad2; } Entry;
 typedef struct { u16 id; u16 a; u16 b; u16 c; u16 d; u16 e; } Entry2;
 extern s32 gLoadedGroupEntryCount;
-extern Entry gLoadedGroups[];
+extern Entry gSceneGroupTable[];
 extern Entry2 gLoadedGroupIds[];
 void workerLockAcquire(void);
 void workerLockRelease(void);
@@ -20,9 +20,9 @@ s32 func_80044344(u16 groupId) {
         }
     }
     if (groupSlot != gLoadedGroupEntryCount) {
-        if (--gLoadedGroups[groupSlot].ref == 0) {
+        if (--gSceneGroupTable[groupSlot].ref == 0) {
             for (shiftSlot = groupSlot + 1; shiftSlot < gLoadedGroupEntryCount; shiftSlot++) {
-                gLoadedGroups[shiftSlot - 1] = gLoadedGroups[shiftSlot];
+                gSceneGroupTable[shiftSlot - 1] = gSceneGroupTable[shiftSlot];
             }
             gLoadedGroupEntryCount--;
             workerLockRelease();

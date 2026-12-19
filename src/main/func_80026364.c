@@ -6,7 +6,7 @@ typedef struct Node {
 
 void listInsertNode(Node **, Node *, s32, s32 *);
 
-/* Walks a node list, unlinks every node the predicate matches, and hands them back through the out list (flags pick first-match-only and keep-link behaviour). */ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s32 arg4) {
+/* Walks a node list, unlinks every node the predicate matches, and hands them back through the out list (flags pick first-match-only and keep-link behaviour). */ s32 func_80026364(Node **arg0, Node **arg1, s32 arg2, u8 (*arg3)(Node *, s32), s32 arg4, s32 arg5) {
     Node *matchedList = NULL;
     s32 scratchCount;
     Node *cur = *arg0;

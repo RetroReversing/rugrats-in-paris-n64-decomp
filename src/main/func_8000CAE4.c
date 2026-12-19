@@ -4,7 +4,7 @@
 s32 playSfxFromBank();                                /* extern */
 extern s32 gTransitionTimer;
 
-/* When gTransitionTimer has run out, plays the bank sound effect for the transition and, if it started, sets the timer to 0x708. */ void func_8000CAE4(void) {
+/* When gTransitionTimer has run out, plays the bank sound effect for the transition and, if it started, sets the timer to 0x708. */ void func_8000CAE4(int arg0, int arg1) {
     if ((gTransitionTimer <= 0) && (playSfxFromBank() != -1)) {
         gTransitionTimer = 0x708;
     }

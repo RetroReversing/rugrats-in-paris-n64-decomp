@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 aabbOverlaps();
-extern char gOverlapSets[];
+extern char gOverlapSetPool[];
 
 /* Clears obj's four overlap slots, then fills them with the entries of overlap set setIdx whose bounding box overlaps obj's (up to four). */ void func_80000888(void *obj, s32 setIdx) {
     volatile u64 frameFill;
@@ -30,7 +30,7 @@ extern char gOverlapSets[];
     void *slot;
     void *clearPtr;
 
-    set = (setIdx * 0x34) + gOverlapSets;
+    set = (setIdx * 0x34) + gOverlapSetPool;
     found = 3;
     clearPtr = obj + 0xC;
     do {

@@ -5,7 +5,7 @@ extern unsigned char gSequencePlayers[];
 extern unsigned char D_8006B40C[];
 extern unsigned char gSequencePlayerBusy[];
 extern unsigned char gSoundSlot0Byte[];
-extern unsigned char D_8006BEC4[];
+extern unsigned char gSndSlotChannel[];
 extern unsigned char D_8006BED2[];
 extern unsigned char gSndSlotPendingHandlePtr[];
 
@@ -13,7 +13,7 @@ extern unsigned char gSndSlotPendingHandlePtr[];
  * finished ones. A non-negative id ramps that player's channels with setChannelRamp. A negative
  * id (bit 31 set) applies the mode in the low nibble of arg3 to the player's slot: 0 sets the
  * channel word, 1 clears the flags word, 2 and 3 set bit 3 or bit 7 of the flag byte. */
-void func_8003E544(s32 channel, s32 rampTime, s32 playerId, s32 mode)
+void func_8003E544(u8 channel, u16 rampTime, s32 playerId, s32 mode)
 {
   s32 temp_a2_2;
   s32 __repair_phase_temp_a2_2;
@@ -76,7 +76,7 @@ void func_8003E544(s32 channel, s32 rampTime, s32 playerId, s32 mode)
       switch (__repair_phase_temp_a3)
       {
         case 0:
-          *(D_8006BEC4 + (playerId * 0xFF8)) = channel;
+          *(gSndSlotChannel + (playerId * 0xFF8)) = channel;
           return;
 
         case 1:
@@ -85,14 +85,14 @@ void func_8003E544(s32 channel, s32 rampTime, s32 playerId, s32 mode)
 
         case 2:
           playerOffset = playerId * 0xFF8;
-          *(D_8006BEC4 + playerOffset) = channel;
+          *(gSndSlotChannel + playerOffset) = channel;
           flagByte = (*(D_8006BED2 + playerOffset)) | 8;
           *(D_8006BED2 + playerOffset) = flagByte;
           break;
 
         case 3:
           __repair_phase_var_v0 = playerId * 0xFF8;
-          *(D_8006BEC4 + __repair_phase_var_v0) = channel;
+          *(gSndSlotChannel + __repair_phase_var_v0) = channel;
           flagByte = (*(D_8006BED2 + __repair_phase_var_v0)) | 0x80;
           *(D_8006BED2 + __repair_phase_var_v0) = flagByte;
           break;

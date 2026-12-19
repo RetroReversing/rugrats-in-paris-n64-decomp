@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK buildLookAtMatrix(s32, s32, s32, s32);          /* extern */
 extern s32 gActiveViewMatrix;
-extern s32 gActiveView;
+extern s32 gActiveViewRecord;
 
 /* If the slot holds a view, rebuilds gActiveViewMatrix as a look-at matrix from its eye, target and up vectors and makes it the active view. */ void func_8001E7EC(s32 *viewSlot) {
     s32 view;
@@ -28,6 +28,6 @@ extern s32 gActiveView;
     view = *viewSlot;
     if (view != 0) {
         buildLookAtMatrix(view, view + 0xC, view + 0x18, gActiveViewMatrix);
-        gActiveView = view;
+        gActiveViewRecord = view;
     }
 }

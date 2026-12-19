@@ -23,13 +23,13 @@ s32 allocChunkData(s32);                             /* extern */
 M2C_UNK clearEntryPool(s32);                         /* extern */
 M2C_UNK osCreatePiManager(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 gStreamEntryPoolCount;
-extern M2C_UNK D_800BCC08;
+extern M2C_UNK gPiManagerMesgQueue;
 extern s32 gStreamOffsets;
 extern s32 gStreamErrorFlag;
 extern M2C_UNK gStreamDmaMesgQueue;
 extern s32 gStreamEntryPool;
-extern M2C_UNK D_8011F6D0;
-extern M2C_UNK D_8011FD94;
+extern M2C_UNK gPiManagerMsgBuf;
+extern M2C_UNK gStreamDmaMsgBuf;
 
 /* Sets up the entry pool with entryCount zeroed 0x14-byte entries, stores table, and creates the PI manager and message queue used by the loader. */ void func_80027DD0(s32 entryCount, s32 table) {
     gStreamEntryPoolCount = entryCount;
@@ -40,7 +40,7 @@ extern M2C_UNK D_8011FD94;
     }
     clearEntryPool(gStreamEntryPoolCount);
     gStreamOffsets = table;
-    osCreatePiManager(0x96, &D_800BCC08, &D_8011F6D0, 0x40);
-    osCreateMesgQueue(&gStreamDmaMesgQueue, (s32) &D_8011FD94, 1);
+    osCreatePiManager(0x96, &gPiManagerMesgQueue, &gPiManagerMsgBuf, 0x40);
+    osCreateMesgQueue(&gStreamDmaMesgQueue, (s32) &gStreamDmaMsgBuf, 1);
     gStreamErrorFlag = 0;
 }

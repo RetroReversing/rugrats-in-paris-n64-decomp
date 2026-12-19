@@ -16,7 +16,7 @@ u8 removeFromList(void *, void *, s32, s32 *);
 void heapFree(void *);
 void heapReleaseBlock(void *);
 extern u8 gCachedResourceList[];
-extern u8 gPendingFreeC[];
+extern u8 gResourcePendingFreeList[];
 extern void matchNodeId(void);
 
 /* Drops one reference on each pending-free resource with this id. Unreferenced resources leave the cache and are released. */
@@ -25,7 +25,7 @@ void func_8003006C(s32 resourceId) {
     s32 status;
     s32 i;
 
-    extractMatchingNodes(gPendingFreeC, &matches, 1, matchNodeId, &resourceId, &status);
+    extractMatchingNodes(gResourcePendingFreeList, &matches, 1, matchNodeId, &resourceId, &status);
     if (matches != NULL) {
         for (i = 0; i < matches->count; i++) {
             Res3006C *res = matches->items[i];

@@ -25,7 +25,7 @@ void freeObjectsById(s32); /* matched callee */
 void * spawnSpriteFull(s32, f32, f32, s32, u16, u16, u8, u8, u8); /* matched callee */
 M2C_UNK pushMenuState(M2C_UNK *);                   /* extern */
 s32 memCardLoad(M2C_UNK *);                       /* extern */
-extern M2C_UNK D_8005B070;
+extern M2C_UNK gMemCardMenuPage3;
 extern M2C_UNK gMemCardMenuPage_LoadResult2;
 extern M2C_UNK gMemCardMenuPage_LoadResult10;
 extern M2C_UNK gMemCardMenuPage_LoadResult11;
@@ -51,7 +51,7 @@ extern void *gActiveMenu;
         loadResult = memCardLoad(loadBuf);
         switch (loadResult) {
         case 3:
-            menuPage = &D_8005B070;
+            menuPage = &gMemCardMenuPage3;
             break;
         case 2:
             menuPage = &gMemCardMenuPage_LoadResult2;

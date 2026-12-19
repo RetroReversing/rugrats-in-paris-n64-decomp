@@ -26,10 +26,10 @@ s32 applyToSpritesInGroup(s32, s32 *);          /* extern */
 typedef struct { f32 x, y; } Pos2; typedef struct { Pos2 p[20]; } S5CB8; extern S5CB8 gMenuWidgetPositions;
 extern void *gActiveMenu;
 extern s32 gMenuSelected;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 gMainVolumeLevel;
 extern u8 gMenuRowCountA;
-extern u8 gMenuRowCountB;
+extern u8 gMenuVolumeRowCount;
 extern s32 resetSpriteState;
 extern s32 setSpriteDimmed;
 extern s32 clearSpriteDimmed;
@@ -95,7 +95,7 @@ extern s32 clearSpriteDimmed;
     var_s0_3 = 0;
     do {
         temp_a0_3 = var_s0_3 + 0xFE15;
-        if ((u32) (var_s0_3 & 0xFFFF) < (u8) gMenuRowCountB) {
+        if ((u32) (var_s0_3 & 0xFFFF) < (u8) gMenuVolumeRowCount) {
             var_a1_3 = &clearSpriteDimmed;
             var_a0_4 = temp_a0_3 & 0xFFFF;
         } else {
@@ -105,13 +105,13 @@ extern s32 clearSpriteDimmed;
         var_s0_3 += 1;
         applyToObjectsById(var_a0_4, var_a1_3);
     } while ((u32) (var_s0_3 & 0xFFFF) < 0xAU);
-    if ((gMenuRowCountA * 0xD) != D_8011F810) {
-        D_8011F810 = (gMenuRowCountA * 0xD);
+    if ((gMenuRowCountA * 0xD) != gSfxMasterVolume) {
+        gSfxMasterVolume = (gMenuRowCountA * 0xD);
         setSfxMasterVolume((gMenuRowCountA * 0xD) & 0xFF);
     }
-    if ((gMenuRowCountB * 0xD) != gMainVolumeLevel) {
-        gMainVolumeLevel = (gMenuRowCountB * 0xD);
-        setVolumeClamped((gMenuRowCountB * 0xD) & 0xFF);
+    if ((gMenuVolumeRowCount * 0xD) != gMainVolumeLevel) {
+        gMainVolumeLevel = (gMenuVolumeRowCount * 0xD);
+        setVolumeClamped((gMenuVolumeRowCount * 0xD) & 0xFF);
     }
 }
 

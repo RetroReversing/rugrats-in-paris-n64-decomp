@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 void *allocChunkData(M2C_UNK);                       /* extern */
-extern void *gPendingFreeHead;
+extern void *gPendingFreeList;
 
-/* Allocates a 16-byte record holding handle, kind and data and pushes it onto the gPendingFreeHead list; returns 0 if allocation fails. */ s32 func_80030224(s32 handle, s16 kind, s32 data) {
+/* Allocates a 16-byte record holding handle, kind and data and pushes it onto the gPendingFreeList list; returns 0 if allocation fails. */ s32 func_80030224(s32 handle, s16 kind, s32 data) {
     void *rec;
     void *prevHead;
 
@@ -29,11 +29,11 @@ extern void *gPendingFreeHead;
     if (rec == NULL) {
         return 0;
     }
-    prevHead = gPendingFreeHead;
+    prevHead = gPendingFreeList;
     M2C_FIELD(rec, s32 *, 4) = handle;
     M2C_FIELD(rec, s16 *, 8) = kind;
     M2C_FIELD(rec, s32 *, 0xC) = data;
-    gPendingFreeHead = rec;
+    gPendingFreeList = rec;
     M2C_FIELD(rec, M2C_UNK **, 0) = prevHead;
     return 1;
 }

@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK setRollMtx(M2C_UNK *);                   /* extern */
 M2C_UNK multiplyMtx4(s32, M2C_UNK *, s32);         /* extern */
 
-/* Builds a roll rotation matrix and multiplies it into mtx. */ void func_80022DD4(s32 mtx) {
+/* Builds a roll rotation matrix and multiplies it into mtx. */ void func_80022DD4(s32 mtx, s32 arg1) {
     u8 rollMtx[0x40];
 
     setRollMtx(rollMtx);

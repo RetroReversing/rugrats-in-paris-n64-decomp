@@ -6,10 +6,10 @@ typedef struct {
     u16 field6;
 } LookupResult;
 
-extern u16 gGroupSearchKey[];
-extern LookupResult *gLastGroupMatch;
+extern u16 gSceneGroupSearchKey[];
+extern LookupResult *gLastSceneGroupMatch;
 extern volatile s32 gLoadedGroupEntryCount;
-extern s32 gLoadedGroups;
+extern s32 gSceneGroupTable;
 extern s32 compareSceneGroupKey(void *, void *);
 extern LookupResult *binarySearchRecords(void *, void *, s32, s32, s32 (*)(void *, void *));
 
@@ -22,14 +22,14 @@ s32 func_8004541C(u16 groupKey, u16 *outField6) {
     s32 groupValue;
 
     loadedCount = gLoadedGroupEntryCount;
-    gGroupSearchKey[0] = groupKey;
-    match = binarySearchRecords(gGroupSearchKey - 2, &gLoadedGroups, loadedCount, 12, compareSceneGroupKey);
-    gLastGroupMatch = match;
+    gSceneGroupSearchKey[0] = groupKey;
+    match = binarySearchRecords(gSceneGroupSearchKey - 2, &gSceneGroupTable, loadedCount, 12, compareSceneGroupKey);
+    gLastSceneGroupMatch = match;
     if (match == NULL) {
         groupValue = 0;
     } else {
         *outField6 = match->field6;
-        groupValue = gLastGroupMatch->value;
+        groupValue = gLastSceneGroupMatch->value;
     }
     return groupValue;
 }

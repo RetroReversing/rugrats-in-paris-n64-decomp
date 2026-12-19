@@ -68,7 +68,7 @@ u8 findMeshFaceHit(Query *);
 f32 vec3DistanceBetween(Vec3 *, Vec3 *);
 
 extern struct { u32 v; } gSectorCount;
-extern struct { Group *v; } gSectors;
+extern struct { Group *v; } gSectorList;
 
 /* Sweeps the entity's box-shaped path through nearby sector meshes and keeps the closest hit in the result. */ void func_800195C0(Entity *entity, Query *hitResult) {
     Query sweepQuery;
@@ -103,7 +103,7 @@ extern struct { Group *v; } gSectors;
     sweepQuery.flags = hitResult->flags | 0xA00;
     hitResult->hit = 0;
 
-    curSector = gSectors.v;
+    curSector = gSectorList.v;
     for (sectorIdx = 0; sectorIdx < gSectorCount.v; sectorIdx++, curSector++) {
         if (aabbOverlaps(&entity->aabb, &curSector->aabb)) {
             for (j = 0; j < curSector->count; j++) {

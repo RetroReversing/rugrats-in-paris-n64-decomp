@@ -19,7 +19,7 @@ typedef struct
   u16 pad;
 } IndexLink;
 extern SlotLinks gVoiceSlotLinks[];
-extern u8 gVoiceLookupTable[];
+extern u8 gVoiceGroupHeadSlot[];
 extern u16 gVoiceScanHead;
 extern IndexLink gVoiceGroupLinks[];
 extern IndexLink gVoiceGroupPrevLinks[];
@@ -45,11 +45,11 @@ void func_80045A04(Voice *voice, s32 groupId)
   }
   links->used = 1;
   links->previous = 0xFF;
-  oldHeadSlot = gVoiceLookupTable[(u8) groupId];
+  oldHeadSlot = gVoiceGroupHeadSlot[(u8) groupId];
   links->next = oldHeadSlot;
   if (oldHeadSlot != 0xFF)
   {
-    gVoiceSlotLinks[gVoiceLookupTable[(u8) groupId]].previous = slot;
+    gVoiceSlotLinks[gVoiceGroupHeadSlot[(u8) groupId]].previous = slot;
   }
   else
   {
@@ -97,7 +97,7 @@ insertKey = newGroup;
       gVoiceScanHead = (u8) groupId;
     }
   }
-  gVoiceLookupTable[(u8) groupId] = slot;
+  gVoiceGroupHeadSlot[(u8) groupId] = slot;
   voice->group = (u8) groupId;
 }
 

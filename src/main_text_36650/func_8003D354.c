@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void resetTimedSequence(s32); /* extern */
 s32 voiceStoreParam(s32, u8, u8, u8);       /* extern */
-extern u8 D_80072EA7;
+extern u8 gSeqMidiBankIndex;
 extern void *gSequenceState;
 
 /* Advances every sequence track's event cursor up to the current tick: starts new voices from events, loops or ends tracks, and returns nonzero if any track is still active. */
@@ -141,7 +141,7 @@ play:
                       }
                       temp_a3_2 = (*(u8 *)((char *)(temp_a3) + 5));
                       if (temp_a3_2 != noValue) {
-                          voiceStoreParam(7, (*(u8 *)((char *)((gSequenceState + voiceOffset)) + 0x58C)), D_80072EA7, temp_a3_2);
+                          voiceStoreParam(7, (*(u8 *)((char *)((gSequenceState + voiceOffset)) + 0x58C)), gSeqMidiBankIndex, temp_a3_2);
                       }
                       temp_v1_5 = gSequenceState + trackOffset;
                       (*(s32 *)((char *)(temp_v1_5) + 0x12C)) = (s32) ((*(s32 *)((char *)(temp_v1_5) + 0x12C)) + 0xC);

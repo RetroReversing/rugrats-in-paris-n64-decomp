@@ -6,7 +6,7 @@ s32 convertNumberToDigits(s32 value, s32 numDigits, s32 digitCount, s32 *decPoin
 
 /* Formats value into a 40-digit string: converts it to 20 digits, then either pads the fraction with zeros or
  * rounds the digits, and returns the shared result string in D_8007EA70. */
-void *func_800541E4(s32 value, s32 numDigits, s32 scale, s32 *decPoint, s32 sign)
+char *func_800541E4(s32 value, s32 numDigits, s32 scale, s32 *decPoint, s32 sign)
 {
     s8 *digits;
     s32 exponent;

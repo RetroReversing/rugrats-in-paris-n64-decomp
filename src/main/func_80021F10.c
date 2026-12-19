@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void *allocSpriteSlot(s32);                           /* extern */
 
-/* Allocates a sprite slot for spriteId, stores its data pointer and X/Y position, ORs flagBits into its flags, and returns it (NULL if none free). */ void *func_80021F10(s32 spriteId, s32 spriteData, f32 posX, f32 posY, s32 flagBits) {
+/* Allocates a sprite slot for spriteId, stores its data pointer and X/Y position, ORs flagBits into its flags, and returns it (NULL if none free). */ void *func_80021F10(u16 spriteId, s32 spriteData, f32 posX, f32 posY, s32 flagBits) {
     void *sprite;
 
     sprite = allocSpriteSlot(spriteId & 0xFFFF);

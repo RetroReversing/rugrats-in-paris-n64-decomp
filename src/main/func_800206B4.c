@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 s32 clampVec3Unit(f32 *);                       /* extern */
 extern f64 gDoubleConst_1_0_Ambient;
-extern s8 gAmbientSaturated;
+extern s8 gAmbientSaturatedFlag;
 extern f32 gAmbientColor;
 extern f32 gAmbientColorG;
 extern f32 gAmbientColorB;
 
-/* Sets the global ambient light color from r, g, b, clamps it to unit range, and sets gAmbientSaturated when all three channels are at full 1.0. */ void func_800206B4(f32 r, f32 g, f32 b) {
+/* Sets the global ambient light color from r, g, b, clamps it to unit range, and sets gAmbientSaturatedFlag when all three channels are at full 1.0. */ void func_800206B4(f32 r, f32 g, f32 b) {
     f32 *ambient;
     {
     ambient = &gAmbientColor;
@@ -33,9 +33,9 @@ extern f32 gAmbientColorB;
     gAmbientColorG = g;
     gAmbientColorB = b; do { clampVec3Unit(ambient); } while (0); }
     if (((f64) (*ambient) == gDoubleConst_1_0_Ambient) && ((f64) gAmbientColorG == gDoubleConst_1_0_Ambient) && ((f64) gAmbientColorB == gDoubleConst_1_0_Ambient)) {
-        gAmbientSaturated = 1;
+        gAmbientSaturatedFlag = 1;
         return;
     }
-    gAmbientSaturated = 0;
+    gAmbientSaturatedFlag = 0;
 }
 

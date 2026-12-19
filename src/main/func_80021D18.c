@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK freeSprite(void *);                      /* extern */
 extern void *gSpriteList;
 
-/* Frees every sprite in gSpriteList whose group byte (high byte of the u16 at 0x15A) matches group. */ void func_80021D18(s32 group) {
+/* Frees every sprite in gSpriteList whose group byte (high byte of the u16 at 0x15A) matches group. */ void func_80021D18(u16 group) {
     void *curSprite;
     void *sprite;
 

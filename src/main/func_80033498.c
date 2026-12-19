@@ -8,7 +8,7 @@ extern u8 gDataBankReady[];
 extern char gDataBankValue1[];
 extern char gDataBankValue2[];
 extern char gDataBankValue3[];
-extern char D_800680EC[];
+extern char gDataBankRingVoiceId[];
 extern char gAudioStreamSerials[];
 extern char gDataBankMsgQueue[];
 
@@ -31,7 +31,7 @@ found:
         if (slotIndex != -1) {
             osRecvMesg(gDataBankMsgQueue, 0, 1);
             slotIndex *= 0x1228;
-            oldHandle = *(s32 *)(D_800680EC + slotIndex);
+            oldHandle = *(s32 *)(gDataBankRingVoiceId + slotIndex);
             if (oldHandle != -1) {
                 setVoiceGainsLocked(oldHandle, value1 & 0xFF, value2 & 0xFF, value3 & 0xFF, (s32) value4);
             }

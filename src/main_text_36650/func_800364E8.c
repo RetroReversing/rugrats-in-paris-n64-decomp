@@ -7,7 +7,7 @@ extern s8 gAudioLogTransferPending;
 extern s32 (*gAudioAlloc)(s32,s32);
 extern u8 gAudioHighRate;
 extern s32 gAudioBuffer;
-extern u16 gAudioBufferRateTable[];
+extern u16 sAudioBufferRateScale[];
 extern f64 sF64TwoPow32Rates, sF64TwoPow32SampleWrap, sF64TwoPow32NegWrap;
 void audioInitSlotPool(s32);
 void audioInitBufferPool(u16);
@@ -35,6 +35,6 @@ void func_800364E8(u16 rate, u32 sampleRate, u8 rateIndex) {
     osCreateMesgQueue(gAudioMesgQueue, gAudioMesgBuffer, 1);
     gAudioLogTransferPending = 0;
     audioInitSlotPool(gAudioBufferRate);
-    audioInitBufferPool(gAudioBufferRateTable[rateIndex] * rate);
+    audioInitBufferPool(sAudioBufferRateScale[rateIndex] * rate);
 }
 

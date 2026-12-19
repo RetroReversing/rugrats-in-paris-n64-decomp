@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK heapFree(s32);                         /* extern */
 M2C_UNK heapFreeThunk(s32);                         /* extern */
 extern M2C_UNK *gFreeListTail;
-extern M2C_UNK *gFreeListHead;
+extern M2C_UNK *gNodeFreeListHead;
 extern s32 gNodePoolCount;
 
 /* Finds the pool node that tracks owner, frees owner's two buffers at +0xC and +0x10, and returns the node to the free list tail. */ void func_8001F024(void *owner) {
@@ -32,7 +32,7 @@ extern s32 gNodePoolCount;
     s32 index;
     s32 nodeOwner;
 
-    node = gFreeListHead;
+    node = gNodeFreeListHead;
     index = 0;
     if (index < gNodePoolCount) {
 do {

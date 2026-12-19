@@ -16,7 +16,7 @@ typedef struct {
     u16 scale;   /* 0xFC2 */
 } Seq;
 void setSlotDuration(s32, u8, Seq *);
-extern u8 D_80072EA7;
+extern u8 gSeqMidiBankIndex;
 extern Seq *gSequenceState;
 extern s32 gSeqTempo;
 extern s32 gAudioOutputRate;
@@ -40,7 +40,7 @@ void func_8003D6C0(s32 base) {
             if ((u32)(gSequenceState->base + gSequenceState->half) >= gSequenceState->next->time) {
                 { s32 val = gSequenceState->next->value;
                 gSequenceState->cur = val;
-                setSlotDuration(val, D_80072EA7, gSequenceState); }
+                setSlotDuration(val, gSeqMidiBankIndex, gSequenceState); }
                 gSequenceState->next = gSequenceState->next + 1;
                 if (gSequenceState->next->time != noTime) {
                     goto loop;

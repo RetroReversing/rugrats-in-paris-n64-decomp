@@ -23,10 +23,10 @@ s32 initDebrisOwnerEntry(void *, s32); /* matched callee */
 extern u8 gDebrisOwner[];
 extern M2C_UNK gDebrisSlotOwnerHandle;
 extern M2C_UNK gEffectOrigin;
-extern M2C_UNK D_800BFE78;
-extern M2C_UNK D_800BFE7C;
-extern M2C_UNK D_800BFE80;
-extern M2C_UNK D_800BFE84;
+extern M2C_UNK gDebrisSlotPosX;
+extern M2C_UNK gDebrisSlotPosY;
+extern M2C_UNK gDebrisSlotPosZ;
+extern M2C_UNK gDebrisSlotHandles;
 extern M2C_UNK gWobbleObj;
 
 /* Initializes debris slot slot: stores its position, links it to the effect origin and object record, and sets up its owner entry. */ void func_8000B54C(s32 slot, s32 x, s32 y, s32 z) {
@@ -38,11 +38,11 @@ extern M2C_UNK gWobbleObj;
     objStride = slot * 0x6C;
     objOff = objStride;
     slotOff = slot * 0x28;
-    *(s32 *)((u8 *)&D_800BFE78 + slotOff) = x;
-    *(s32 *)((u8 *)&D_800BFE7C + slotOff) = y;
-    *(s32 *)((u8 *)&D_800BFE80 + slotOff) = z;
+    *(s32 *)((u8 *)&gDebrisSlotPosX + slotOff) = x;
+    *(s32 *)((u8 *)&gDebrisSlotPosY + slotOff) = y;
+    *(s32 *)((u8 *)&gDebrisSlotPosZ + slotOff) = z;
     *(s32 *)((u8 *)&gWobbleObj + objOff) = slotOff + (u8 *)&gEffectOrigin;
-    *(s32 *)((u8 *)&D_800BFE84 + slotOff) = queueLookAtViewEvent((s32) (objOff + (u8 *)&gWobbleObj), slot);
+    *(s32 *)((u8 *)&gDebrisSlotHandles + slotOff) = queueLookAtViewEvent((s32) (objOff + (u8 *)&gWobbleObj), slot);
     ownerOff = slot * 0x18;
     *(s32 *)((u8 *)&gDebrisSlotOwnerHandle + ownerOff) = initDebrisOwnerEntry(ownerOff + gDebrisOwner, slot);
 }

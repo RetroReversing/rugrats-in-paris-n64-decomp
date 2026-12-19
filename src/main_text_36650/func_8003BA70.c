@@ -6,9 +6,9 @@
 extern void shiftSampleLength8(u32 *);
 extern u8 gSequencePlayerMode, gSequencePlayerRampFlag;
 extern s32 gSequencePlayerFadeEnd;
-extern s32 D_800C0760;
-extern s32 D_800C0764;
-extern s32 gSequencePlayerFlags;
+extern s32 gSequencePlayerCurrentLevel;
+extern s32 gSequencePlayerTargetLevel;
+extern s32 gSequencePlayerRampStep;
 extern s32 gSequencePlayerTicks;
 
 /* Sets a ramp on the slots whose state matches stateSelector (0xFF = every slot, 0xFC = states 2-3, 0xFA-0xFE = one state), or on a single slot index otherwise. Each ramp's rate is (targetLevel - previousLevel) / duration. */
@@ -46,17 +46,17 @@ void func_8003BA70(u8 targetLevel, u16 duration, u8 stateSelector, u8 flagByte, 
         tick = tickTime;
         divisor = (u16)durationOrDefault;
         sentinel = -1;
-        slotLevel = &D_800C0764;
+        slotLevel = &gSequencePlayerTargetLevel;
         slotOffset = 0;
         do {
             if ((u8) *(&gSequencePlayerMode + slotOffset) < 2U) {
                 *slotLevel = value;
                 *((s32 *)((u8 *)&gSequencePlayerTicks + slotOffset)) = tick;
                 current = *slotLevel;
-                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset));
+                previous = *((s32 *)((u8 *)&gSequencePlayerCurrentLevel + slotOffset));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&gSequencePlayerFadeEnd + slotOffset)) = sentinel;
-                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset)) = quotient;
+                *((s32 *)((u8 *)&gSequencePlayerRampStep + slotOffset)) = quotient;
             }
             slotLevel += 0xA;
             slotCount += 1;
@@ -72,17 +72,17 @@ void func_8003BA70(u8 targetLevel, u16 duration, u8 stateSelector, u8 flagByte, 
         tick = tickTime;
         divisor = (u16)durationOrDefault;
         sentinel = -1;
-        slotLevel_2 = &D_800C0764;
+        slotLevel_2 = &gSequencePlayerTargetLevel;
         slotOffset_2 = 0;
         do {
             if ((u32) (*(&gSequencePlayerMode + slotOffset_2) - 2) < 2U) {
                 *slotLevel_2 = value;
                 *((s32 *)((u8 *)&gSequencePlayerTicks + slotOffset_2)) = tick;
                 current = *slotLevel_2;
-                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset_2));
+                previous = *((s32 *)((u8 *)&gSequencePlayerCurrentLevel + slotOffset_2));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&gSequencePlayerFadeEnd + slotOffset_2)) = sentinel;
-                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset_2)) = quotient;
+                *((s32 *)((u8 *)&gSequencePlayerRampStep + slotOffset_2)) = quotient;
             }
             slotLevel_2 += 0xA;
             slotCount_2 += 1;
@@ -110,17 +110,17 @@ block_18: {
         tick = tickTime;
         divisor = (u16)durationOrDefault;
         sentinel = -1;
-        slotLevel_3 = &D_800C0764;
+        slotLevel_3 = &gSequencePlayerTargetLevel;
         slotOffset_3 = 0;
         do {
             if (*(&gSequencePlayerMode + slotOffset_3) == selectedState) {
                 *slotLevel_3 = value;
                 *((s32 *)((u8 *)&gSequencePlayerTicks + slotOffset_3)) = tick;
                 current = *slotLevel_3;
-                previous = *((s32 *)((u8 *)&D_800C0760 + slotOffset_3));
+                previous = *((s32 *)((u8 *)&gSequencePlayerCurrentLevel + slotOffset_3));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&gSequencePlayerFadeEnd + slotOffset_3)) = sentinel;
-                *((s32 *)((u8 *)&gSequencePlayerFlags + slotOffset_3)) = quotient;
+                *((s32 *)((u8 *)&gSequencePlayerRampStep + slotOffset_3)) = quotient;
             }
             slotLevel_3 += 0xA;
             slotCount_3 += 1;
@@ -132,15 +132,15 @@ block_18: {
         s32 previous, current, quotient;
         u32 tick;
         slotIndex = stateSelector * 0x28;
-        *((volatile s32 *)((u8 *)&D_800C0764 + slotIndex)) = (targetLevel & 0xFF) << 0x10;
-        current = *((volatile s32 *)((u8 *)&D_800C0764 + slotIndex));
-        previous = *((s32 *)((u8 *)&D_800C0760 + slotIndex));
+        *((volatile s32 *)((u8 *)&gSequencePlayerTargetLevel + slotIndex)) = (targetLevel & 0xFF) << 0x10;
+        current = *((volatile s32 *)((u8 *)&gSequencePlayerTargetLevel + slotIndex));
+        previous = *((s32 *)((u8 *)&gSequencePlayerCurrentLevel + slotIndex));
         quotient = (current - previous) / durationTicks;
         tick = tickTime;
         *(&gSequencePlayerRampFlag + slotIndex) = flagByte;
         *((s32 *)((u8 *)&gSequencePlayerFadeEnd + slotIndex)) = holdValue;
         *((s32 *)((u8 *)&gSequencePlayerTicks + slotIndex)) = tick;
-        *((s32 *)((u8 *)&gSequencePlayerFlags + slotIndex)) = quotient;
+        *((s32 *)((u8 *)&gSequencePlayerRampStep + slotIndex)) = quotient;
         return;
     }
     }

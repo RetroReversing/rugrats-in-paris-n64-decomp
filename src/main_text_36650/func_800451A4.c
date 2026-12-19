@@ -3,9 +3,9 @@
 typedef struct { u16 a; u16 b; } Pair982B4;
 extern Pair982B4 gSortedEntryBuckets[];
 extern s32 gSoundBucketEntryBase;
-extern s32 gSoundBucketIndex;
-extern s16 gSoundSearchKey;
-extern s32 *gSoundSearchResult;
+extern s32 gSoundLookupBucket;
+extern s16 gSoundSearchId;
+extern s32 *gSoundSearchRecord;
 extern u8 gSortedEntries[];
 s32 *binarySearchRecords(void *, void *, s32, s32, void *);
 s32 compareSoundRecordKey(void *, void *);
@@ -19,14 +19,14 @@ s32 func_800451A4(s16 id)
     s32 *record;
     s32 entryBase;
 
-    gSoundBucketIndex = bucket;
+    gSoundLookupBucket = bucket;
     if (gSortedEntryBuckets[bucket].a != 0) {
         entryBase = gSortedEntryBuckets[bucket].b;
-        key = &gSoundSearchKey;
+        key = &gSoundSearchId;
         *key = id;
         gSoundBucketEntryBase = entryBase;
         record = binarySearchRecords((u8 *)key - 4, &gSortedEntries[entryBase * 8], gSortedEntryBuckets[bucket].a, 8, compareSoundRecordKey);
-        gSoundSearchResult = record;
+        gSoundSearchRecord = record;
         if (record == NULL) {
             return 0;
         }

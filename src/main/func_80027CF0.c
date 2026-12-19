@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK debugPrintNoop(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK gFatalDebugFormat;
 
-/* Sends a fatal heap message to the debug output through gFatalDebugFormat. */ void func_80027CF0(s32 message) {
+/* Sends a fatal heap message to the debug output through gFatalDebugFormat. */ void func_80027CF0(s32 * message) {
     debugPrintNoop(&gFatalDebugFormat, message);
 }
 

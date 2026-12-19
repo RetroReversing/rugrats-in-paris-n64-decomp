@@ -3,7 +3,7 @@
 s32 markDataBankSlotLoaded();
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char gAudioStreamSlots[], gDataBankReady[], D_800680F0[], gDataBankLoadState[], gDataBankMsgQueue[];
+extern char gAudioStreamSlots[], gDataBankReady[], gDataBankSlotBuffer[], gDataBankLoadState[], gDataBankMsgQueue[];
 extern s32 gAudioStreamMode;
 extern s32 (*gAudioFreeFn)(s32);
 
@@ -15,7 +15,7 @@ void func_80033270(s32 slot, s32 unused) {
     case 1:
         gDataBankReady[slotOffset] = 0;
         if (!(gAudioStreamMode & 1)) {
-            s32 value = *(volatile s32 *)(D_800680F0 + slotOffset);
+            s32 value = *(volatile s32 *)(gDataBankSlotBuffer + slotOffset);
             gAudioFreeFn((s32)value);
         }
         return;

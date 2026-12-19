@@ -29,11 +29,11 @@ extern M2C_UNK D_5E928;
 extern s32 gFrameSetupFillColorCmd;
 extern s32 gFrameSetupRdpCmds;
 extern f64 gPerspNormNumerator;
-extern M2C_UNK D_800BECB8;
-extern u8 gSceneParamA;
-extern s32 D_80119878;
+extern M2C_UNK gFrameIdentityMtx;
+extern u8 gBackdropColorR;
+extern s32 gFrustumMtx;
 extern void *gDlWritePtr;
-extern u8 gSceneParamC;
+extern u8 gScenePackedParamC;
 extern u8 gSceneParamB;
 extern M2C_UNK D_BECB8;
 
@@ -53,7 +53,7 @@ void func_8001BE00(void) {
 
     if (isBackdropEnabled() & 0xFF) {
         gFrameSetupFillColorCmd = 0xF7000000;
-        modeBits = ((gSceneParamA << 8) & 0xF800) | ((gSceneParamB * 8) & 0x7C0) | (((u8) gSceneParamC >> 2) & 0x3E);
+        modeBits = ((gBackdropColorR << 8) & 0xF800) | ((gSceneParamB * 8) & 0x7C0) | (((u8) gScenePackedParamC >> 2) & 0x3E);
         temp = ((modeBits | 1) << 0x10) | 1;
         gFrameSetupRdpCmds = temp | modeBits;
     } else {
@@ -74,7 +74,7 @@ void func_8001BE00(void) {
     M2C_FIELD(dl0, M2C_UNK **, 0x14) = &D_5E928;
     } while (0);
     nearPlane = -getFrustumNear();
-    guFrustum(&D_80119878, -160.0f, 160.0f, -120.0f, 120.0f, nearPlane, -getFrustumFar(), 1.0f);
+    guFrustum(&gFrustumMtx, -160.0f, 160.0f, -120.0f, 120.0f, nearPlane, -getFrustumFar(), 1.0f);
     dl1 = gDlWritePtr;
     gDlWritePtr = dl1 + 8;
     M2C_FIELD(dl1, s32 *, 0) = 0xDA380007;
@@ -85,7 +85,7 @@ void func_8001BE00(void) {
     gDlWritePtr = dl2 + 8;
     M2C_FIELD(dl2, s32 *, 0) = 0xDB0E0000;
     M2C_FIELD(dl2, s32 *, 4) = (s32) (s16) (s32) scale;
-    guMtxIdent(&D_800BECB8);
+    guMtxIdent(&gFrameIdentityMtx);
     dl3 = gDlWritePtr;
     gDlWritePtr = dl3 + 8;
     M2C_FIELD(dl3, s32 *, 0) = 0xDA380003;

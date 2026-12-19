@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *gChainPoolFree;
+extern M2C_UNK *gChainPoolFreeHead;
 
 typedef struct {
     char pad0[0x8];
@@ -31,7 +31,7 @@ void func_80024A04(void *owner, M2C_UNK **link) {
 
     node = *link;
     *link = *node;
-    *node = gChainPoolFree;
+    *node = gChainPoolFreeHead;
     ((ChainOwner *) owner)->nodeCount = (s32) (((ChainOwner *) owner)->nodeCount - 1);
-    gChainPoolFree = node;
+    gChainPoolFreeHead = node;
 }

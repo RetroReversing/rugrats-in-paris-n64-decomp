@@ -18,7 +18,7 @@ u8 isSlotActiveById(s32);
 s32 loadDataBank(s32, s32);
 s32 startAudioStream(u32, u32, s32, u8, u8, u8, u8);
 Sfx1DF58 *pickRandomSfxEntry(Sfx1DF58 *);
-extern s32 sfxBankOffsets[];
+extern s32 gSfxBankRomOffsets[];
 extern Bank1DF58 sfxBanks[];
 extern s16 lastSfxVolume;
 extern s32 gSfxVoiceId;
@@ -48,7 +48,7 @@ extern s16 sfxMasterVolume;
             }
         }
         if (sfxEntry->id != -1U) {
-            loadDataBank(bankEntry->bank, sfxBankOffsets[bankEntry->f0]);
+            loadDataBank(bankEntry->bank, gSfxBankRomOffsets[bankEntry->f0]);
             vol = (volume * sfxMasterVolume) / 127;
             lastSfxVolume = vol;
             gSfxVoiceId = startAudioStream(sfxEntry->id, 0, 0xFF, vol, 0x40, 0x40, 0);

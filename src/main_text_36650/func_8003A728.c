@@ -26,10 +26,10 @@ s32 getChannelNonaryModulation(s32 *);
 s32 runVoiceSequence(s32 *);
 s32 stopSoundEntity(s32);
 extern s32 gSoundVoiceVolume;
-extern u8 D_800C0114;
-extern s32 D_800C0760;
-extern s32 D_800C0764;
-extern s32 gSequencePlayerFlags;
+extern u8 gVoiceModulationBypass;
+extern s32 gSequencePlayerCurrentLevel;
+extern s32 gSequencePlayerTargetLevel;
+extern s32 gSequencePlayerRampStep;
 extern s32 gSequencePlayerTicks;
 extern s32 gSequencePlayerFadeEnd;
 extern s32 gSequencePlayerRampFlag;
@@ -370,7 +370,7 @@ extern s32 gVoicePool;
           temp_v1_9 = (*((u8 *) (((char *) voiceEnd) + (-4)))) * 0x28;
           volume = *((s32 *) (((char *) voiceEnd) + (-0x92)));
           volume = (volume >> 7) * (*((s16 *) (((char *) (&gSlotVolume)) + temp_v1_9)));
-          volume = (volume >> 7) * (*((s16 *) (((char *) (&D_800C0760)) + temp_v1_9)));
+          volume = (volume >> 7) * (*((s16 *) (((char *) (&gSequencePlayerCurrentLevel)) + temp_v1_9)));
           var_s2 = *((s32 *) (((char *) voiceEnd) + (-0x8A)));
           slotIdx = *((u8 *) (((char *) voiceEnd) + (-0x78)));
           tsh0 = volume >> 7;
@@ -380,12 +380,12 @@ extern s32 gVoicePool;
             var_a0_4 = 0x370;
           }
           temp_a0_5 = *((u8 *) (((char *) voiceEnd) + (-0x93)));
-          volume = tsh0 * (*((s16 *) (((char *) (&D_800C0760)) + var_a0_4)));
+          volume = tsh0 * (*((s16 *) (((char *) (&gSequencePlayerCurrentLevel)) + var_a0_4)));
           if (temp_a0_5 != 0xFF)
           {
             volume = (volume >> 7) * (*((u8 *) (((char *) (&gSoundVoiceVolume)) + temp_a0_5)));
           }
-          if (D_800C0114 == 0)
+          if (gVoiceModulationBypass == 0)
           {
             if (slotIdx != 0xFF)
             {
@@ -476,20 +476,20 @@ extern s32 gVoicePool;
         tsh = temp_v1_10 >> 8;
       }
       while (0);
-      temp_v0_7 = (*((s32 *) (((char *) (&D_800C0764)) + fadeOffset))) - (tsh * (*((s32 *) (((char *) (&gSequencePlayerFlags)) + fadeOffset))));
-      *((s32 *) (((char *) (&D_800C0760)) + fadeOffset)) = temp_v0_7;
+      temp_v0_7 = (*((s32 *) (((char *) (&gSequencePlayerTargetLevel)) + fadeOffset))) - (tsh * (*((s32 *) (((char *) (&gSequencePlayerRampStep)) + fadeOffset))));
+      *((s32 *) (((char *) (&gSequencePlayerCurrentLevel)) + fadeOffset)) = temp_v0_7;
       if (temp_v0_7 < 0)
       {
-        *((s32 *) (((char *) (&D_800C0760)) + fadeOffset)) = 0;
+        *((s32 *) (((char *) (&gSequencePlayerCurrentLevel)) + fadeOffset)) = 0;
       }
       temp_v1_11 = (*((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset))) - gSeqTickInterval;
       *((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset)) = temp_v1_11;
       if (temp_v1_11 <= 0)
       {
-        temp_v0_7 = *((s32 *) (((char *) (&D_800C0764)) + fadeOffset));
+        temp_v0_7 = *((s32 *) (((char *) (&gSequencePlayerTargetLevel)) + fadeOffset));
         temp_v1_12 = *((u8 *) (((char *) (&gSequencePlayerRampFlag)) + fadeOffset));
         *((s32 *) (((char *) (&gSequencePlayerTicks)) + fadeOffset)) = 0;
-        *((s32 *) (((char *) (&D_800C0760)) + fadeOffset)) = temp_v0_7;
+        *((s32 *) (((char *) (&gSequencePlayerCurrentLevel)) + fadeOffset)) = temp_v0_7;
         switch (temp_v1_12)
         {
           case 1:

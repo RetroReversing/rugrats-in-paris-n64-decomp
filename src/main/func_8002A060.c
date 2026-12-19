@@ -12,7 +12,7 @@ u64 osGetTime(void);
 extern u32 gDlMaxEntries;
 extern volatile s32 gDlCurrentSlot;
 extern volatile s32 gDlLastSlot;
-extern char gDlWarningHeader[];
+extern char gDlOverflowWarningMsg[];
 extern char gDlBufferSizeFmt[];
 extern char gDlGfxSizeFmt[];
 extern f32 gFpsBeforeDraw;
@@ -34,7 +34,7 @@ extern u64 gLastTimestamp;
         gDlWritePtr++;
         entryCount = ((s32)gDlWritePtr - (s32)gDlSlots[gDlCurrentSlot].ptr) >> 3;
         if (entryCount > 0x4B0) {
-            debugPrintf(gDlWarningHeader);
+            debugPrintf(gDlOverflowWarningMsg);
             debugPrintf(gDlBufferSizeFmt, 0x4B0);
             debugPrintf(gDlGfxSizeFmt, entryCount);
         }

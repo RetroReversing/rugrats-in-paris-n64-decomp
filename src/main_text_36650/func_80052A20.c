@@ -55,7 +55,7 @@
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
 extern s32 osTvType;
-extern u8 gViContextBuf[];
+extern u8 sViContextBuf[];
 extern s16 D_800618C2;
 extern s32 D_800618C4;
 extern s16 D_800618F2;
@@ -70,9 +70,9 @@ extern s32 __osViSwapContext(void);
 extern void bzero(void *, s32);
 
 /* Zeroes the VI context buffer, picks the per-TV-type mode table, and resets the VI controller. */ /* Zeroes the VI context buffer, picks the per-TV-type context table, and resets the VI controller. */ void func_80052A20(void) {
-    bzero(gViContextBuf, 0x60);
-    gViActiveContext = gViContextBuf;
-    gViPendingContext = (V *)(gViContextBuf + 0x30);
+    bzero(sViContextBuf, 0x60);
+    gViActiveContext = sViContextBuf;
+    gViPendingContext = (V *)(sViContextBuf + 0x30);
     D_800618F2 = 1;
     D_800618C2 = 1;
     gViPendingFramebuffer = 0x80000000;

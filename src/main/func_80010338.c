@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 
-/* Stores the global byte D_8011F810 scaled by 150/128 into the sprite's 0x15E field. */ void func_80010338(void *sprite) {
-    M2C_FIELD(sprite, s16 *, 0x15E) = (s16) ((s32) (D_8011F810 * 0x96) / 128);
+/* Stores the global byte gSfxMasterVolume scaled by 150/128 into the sprite's 0x15E field. */ void func_80010338(void *sprite) {
+    M2C_FIELD(sprite, s16 *, 0x15E) = (s16) ((s32) (gSfxMasterVolume * 0x96) / 128);
 }
 

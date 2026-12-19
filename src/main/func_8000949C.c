@@ -29,10 +29,10 @@ s32 waitFrames();
 s32 endCurrentTask();
 extern char gSparkFrameList[];
 extern void *gCurrentTask;
-extern u8 D_8011B8D0;
+extern u8 gTallyActiveFlag;
 extern u16 gMenuChoice;
 extern u16 gSecondaryCounter[];
-extern u8 gTitleRestart;
+extern u8 gTitleRestartRequest;
 extern s32 advanceTransitionProgress;
 extern s32 advanceTitleTransition;
 extern s32 retreatTransitionProgress;
@@ -68,7 +68,7 @@ extern s32 retreatTitleTransition;
     M2C_FIELD(rightSprite, f32 *, 0x124) = 0.5f;
     M2C_FIELD(rightSprite, f32 *, 0x118) = 230.0f;
     spawnTitleMeter(0x8A00, gMenuChoice, 244.0f, -78.0f);
-    D_8011B8D0 = 0;
+    gTallyActiveFlag = 0;
     sp18 = gMenuChoice;
     sp1A = gSecondaryCounter[0];
     do {
@@ -83,22 +83,22 @@ extern s32 retreatTitleTransition;
             applyToSpritesInGroup(0x8900, &retreatTitleTransition);
             applyToSpritesInGroup(0x8A00, (&retreatTitleTransition));
     }
-        if (D_8011B8D0 != 0) {
+        if (gTallyActiveFlag != 0) {
             if (frame < 0xC8U) {
                 frame = 0xC8;
             }
         } else {
             frame = frame & -((stepTitleMeters(&sp18, &sp1A, M2C_FIELD(leftSprite, s32 *, 0x11C), M2C_FIELD(rightSprite, f32 *, 0x11C)) & 0xFF) == 0) & -(mode != 1);
-            if (gTitleRestart != 0) {
+            if (gTitleRestartRequest != 0) {
                 frame = 0;
-                gTitleRestart = 0;
+                gTitleRestartRequest = 0;
             }
         }
         waitFrames(1);
         frame += 1;
         
     } while (frame < 0x104U);
-    D_8011B8D0 = 0;
+    gTallyActiveFlag = 0;
     freeObjectsById(0x8800);
     freeObjectsById(0x8801);
     freeSpritesByGroup(0x8900);

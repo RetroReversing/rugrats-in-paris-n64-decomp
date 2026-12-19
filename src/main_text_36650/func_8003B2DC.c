@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 s32 startSoundNote(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *findSoundRecord(s32);                           /* extern */
 
-/* Looks up the sound record for soundId and starts it as a note. A volume or pan of 0xFF uses the record's default. Returns the note id, or -1 if there is no record. */ s32 func_8003B2DC(s32 soundId, u8 volume, u8 pan) {
+/* Looks up the sound record for soundId and starts it as a note. A volume or pan of 0xFF uses the record's default. Returns the note id, or -1 if there is no record. */ s32 func_8003B2DC(u16 soundId, s32 volume, s32 pan) {
     s32 noteId;
     u8 vol;
     u8 panValue;

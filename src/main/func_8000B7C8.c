@@ -20,27 +20,27 @@ void heapFreeThunk(s32);
 void freeSubObjectBuffers(void *);
 void freePendingBlockLists(s32);
 
-extern ChainNode *D_8008581C;
+extern ChainNode *gChainListHead;
 extern s32 gLinkedActors[];
 extern s32 gPlayerActor[];
 extern DebrisSlot gDebrisOwner[];
-extern s32 D_800BCC6C[];
-extern s32 D_800BCC74[];
+extern s32 gDebrisOwnerLinkA[];
+extern s32 gDebrisOwnerLinkB[];
 extern s32 gDebrisSlotOwnerHandle[];
 extern u16 gMenuFlags;
-extern ChainNode *D_800BEB24;
+extern ChainNode *gSceneExtraChainHead;
 extern s32 gSlotEventHandles[];
-extern s32 D_800BFE84[];
-extern ChainNode *D_800C05F4;
-extern ChainNode *D_800C0D80;
+extern s32 gDebrisSlotHandles[];
+extern ChainNode *gSceneHeapChainHead;
+extern ChainNode *gSceneItemChainHead;
 extern s32 gSceneSlotRecords[];
-extern ChainNode *D_8011B8E0;
-extern ChainNode *D_8011BD2C;
+extern ChainNode *gSceneMiscChainHead;
+extern ChainNode *gSceneAuxChainHead;
 extern void *gTextureBufferBase;
 extern s32 gTransitionTimer;
-extern ChainNode *D_8011BF0C;
+extern ChainNode *gSceneSubObjChainHead;
 extern s32 gTextureBufferSize;
-extern ChainNode *D_8011FD8C;
+extern ChainNode *gSceneBufferChainHead;
 
 /* Frees everything a scene owns before the next one loads: pending block lists, sprites, script nodes, lights, sound, and each chain of heap-allocated lists and textures, then zeroes the linked-actor tables. */ void func_8000B7C8(void) {
     ChainNode *node;
@@ -83,20 +83,20 @@ extern ChainNode *D_8011FD8C;
     slotByteOff = 0;
     for (; i < 2; i++) {
         releaseBackdropTaskSlot(i);
-        h = *(s32 *)((u8 *)D_800BCC74 + slotByteOff);
+        h = *(s32 *)((u8 *)gDebrisOwnerLinkB + slotByteOff);
         if (h != 0) {
             chainByteOff = slotByteOff;
             do {
                 releaseSlotHandle((void *)(chainByteOff + (s32)slotOwnerBase), h);
-                h = *(s32 *)((u8 *)D_800BCC74 + chainByteOff);
+                h = *(s32 *)((u8 *)gDebrisOwnerLinkB + chainByteOff);
             } while (h != 0);
         }
-        h = *(s32 *)((u8 *)D_800BCC6C + slotByteOff);
+        h = *(s32 *)((u8 *)gDebrisOwnerLinkA + slotByteOff);
         if (h != 0) {
             chainByteOff = slotByteOff;
             do {
                 releaseSlotHandle((void *)(chainByteOff + (s32)slotOwnerBase), h);
-                h = *(s32 *)((u8 *)D_800BCC6C + chainByteOff);
+                h = *(s32 *)((u8 *)gDebrisOwnerLinkA + chainByteOff);
             } while (h != 0);
         }
         if (*(s32 *)((u8 *)gDebrisSlotOwnerHandle + slotByteOff) != noHandle) {
@@ -113,34 +113,34 @@ extern ChainNode *D_8011FD8C;
             releaseEntry(*slot);
             *slot = noHandle;
         }
-        if (*(s32 *)((u8 *)D_800BFE84 + slotStride28Off) != noHandle) {
-            releaseEntry(*(s32 *)((u8 *)D_800BFE84 + slotStride28Off));
-            *(s32 *)((u8 *)D_800BFE84 + slotStride28Off) = noHandle;
+        if (*(s32 *)((u8 *)gDebrisSlotHandles + slotStride28Off) != noHandle) {
+            releaseEntry(*(s32 *)((u8 *)gDebrisSlotHandles + slotStride28Off));
+            *(s32 *)((u8 *)gDebrisSlotHandles + slotStride28Off) = noHandle;
         }
         slotStride28Off += 0x28;
         slotStride34Off += 0x34;
         slotByteOff += 0x18;
     }
-    head = &D_800C05F4;
+    head = &gSceneHeapChainHead;
     node = *head;
     if (node != NULL) {
         b1 = (u8 *)head - 4;
         do {
             heapFree(node->data);
             releaseChainHead(b1, node->data);
-        node = D_800C05F4;
+        node = gSceneHeapChainHead;
         } while (node != NULL);
     }
-    head = &D_8008581C;
+    head = &gChainListHead;
     node = *head;
     if (node != NULL) {
         b2 = (u8 *)head - 4;
         do {
             releaseChainHead(b2, node->data);
-        node = D_8008581C;
+        node = gChainListHead;
         } while (node != NULL);
     }
-    head = &D_800C0D80;
+    head = &gSceneItemChainHead;
     node = *head;
     if (node != NULL) {
         b3 = (u8 *)head - 4;
@@ -160,10 +160,10 @@ extern ChainNode *D_8011FD8C;
                 } while (j < n);
             }
             releaseChainHead(b3, node->data);
-        node = D_800C0D80;
+        node = gSceneItemChainHead;
         } while (node != NULL);
     }
-    head = &D_8011BF0C;
+    head = &gSceneSubObjChainHead;
     node = *head;
     if (node != NULL) {
         b4 = (u8 *)head - 4;
@@ -181,10 +181,10 @@ extern ChainNode *D_8011FD8C;
             }
             heapFree(node->data);
             releaseChainHead(b4, node->data);
-        node = D_8011BF0C;
+        node = gSceneSubObjChainHead;
         } while (node != NULL);
     }
-    head = &D_8011FD8C;
+    head = &gSceneBufferChainHead;
     node = *head;
     if (node != NULL) {
         b5 = (u8 *)head - 4;
@@ -192,37 +192,37 @@ extern ChainNode *D_8011FD8C;
             freeSubObjectBuffers(node->data);
             heapFree(node->data);
             releaseChainHead(b5, node->data);
-        node = D_8011FD8C;
+        node = gSceneBufferChainHead;
         } while (node != NULL);
     }
-    head = &D_8011BD2C;
+    head = &gSceneAuxChainHead;
     node = *head;
     if (node != NULL) {
         b6 = (u8 *)head - 4;
         do {
             heapFree(node->data);
             releaseChainHead(b6, node->data);
-        node = D_8011BD2C;
+        node = gSceneAuxChainHead;
         } while (node != NULL);
     }
-    head = &D_800BEB24;
+    head = &gSceneExtraChainHead;
     node = *head;
     if (node != NULL) {
         b7 = (u8 *)head - 4;
         do {
             heapFree(node->data);
             releaseChainHead(b7, node->data);
-        node = D_800BEB24;
+        node = gSceneExtraChainHead;
         } while (node != NULL);
     }
-    head = &D_8011B8E0;
+    head = &gSceneMiscChainHead;
     node = *head;
     if (node != NULL) {
         b8 = (u8 *)head - 4;
         do {
             heapFree(node->data);
             releaseChainHead(b8, node->data);
-        node = D_8011B8E0;
+        node = gSceneMiscChainHead;
         } while (node != NULL);
     }
     if (gTextureBufferBase != NULL) {

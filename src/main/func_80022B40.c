@@ -3,7 +3,7 @@
 typedef struct Mtx4 { f32 m[4][4]; } Mtx4;
 typedef struct Vec3 { f32 v[3]; } Vec3;
 extern Mtx4 gCurrentMatrix;
-extern Vec3 gVec4Scratch;
+extern Vec3 gXformInPlaceScratch;
 
 /* Transforms the point in by mtx (a NULL mtx means gCurrentMatrix, which is then kept) and stores the result in out; in-place use is safe. */ void func_80022B40(Mtx4 *mtx, Vec3 *in, Vec3 *out) {
     Vec3 *result;
@@ -13,7 +13,7 @@ extern Vec3 gVec4Scratch;
     } else {
         mtx = &gCurrentMatrix;
     }
-    result = (in == out) ? &gVec4Scratch : out;
+    result = (in == out) ? &gXformInPlaceScratch : out;
     for (i = 0; i < 3; i++) {
         result->v[i] = mtx->m[0][i] * in->v[0]
                   + mtx->m[1][i] * in->v[1]

@@ -11,7 +11,7 @@ extern s32 gVoiceNextHandle;
 extern s32 D_8011BF2C;
 extern s32 D_8011BF30;
 
-/* Unlinks a voice from its channel list and from the global voice node list, returning its node to the free list. */ /* Unlinks a voice from its channel list and from the global voice node list, returning its node to the free list. */ /* Unlinks a voice from its channel list and from the global voice node list. */ void func_8004565C(void *voice, s32 arg1) {
+/* Unlinks a voice from its channel list and from the global voice node list, returning its node to the free list. */ /* Unlinks a voice from its channel list and from the global voice node list, returning its node to the free list. */ /* Unlinks a voice from its channel list and from the global voice node list. */ void func_8004565C(void * voice, s32 arg1) {
     s32 **prevLinkPtr;
 
     s32 * voiceNode;

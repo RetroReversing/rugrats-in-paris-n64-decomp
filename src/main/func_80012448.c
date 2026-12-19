@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
 M2C_UNK writeDecimalInt(s32, u8, M2C_UNK);            /* extern */
 extern M2C_UNK gSfxVariantLabels;
-extern M2C_UNK gSfxNames;
+extern M2C_UNK sSfxNameTable;
 extern void *gActiveMenu;
 extern u8 gSfxNameIndex;
 extern u8 gSfxTestNumber;
@@ -32,7 +32,7 @@ extern u8 gSfxLabelIndex;
 
     menu = gActiveMenu;
     strcpyToEnd(M2C_FIELD(menu, s32 *, 0x18) + 0xC, *(&gSfxVariantLabels + gSfxLabelIndex));
-    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 0xA, *(&gSfxNames + gSfxNameIndex));
+    strcpyToEnd(M2C_FIELD(menu, s32 *, 0x30) + 0xA, *(&sSfxNameTable + gSfxNameIndex));
     writeDecimalInt(M2C_FIELD(menu, s32 *, 0x48) + 0xC, gSfxTestNumber, 3);
 }
 

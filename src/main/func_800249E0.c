@@ -19,15 +19,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *gChainPoolFree;
+extern M2C_UNK *gChainPoolFreeHead;
 
-/* Pops the first node off gChainPoolFree and returns it, or NULL when the pool is empty. */ M2C_UNK *func_800249E0(void) {
+/* Pops the first node off gChainPoolFreeHead and returns it, or NULL when the pool is empty. */ M2C_UNK *func_800249E0(void) {
     M2C_UNK *node;
-    node = gChainPoolFree;
-    if (gChainPoolFree != NULL)
+    node = gChainPoolFreeHead;
+    if (gChainPoolFreeHead != NULL)
     {
-        node = gChainPoolFree;
-        gChainPoolFree = *gChainPoolFree;
+        node = gChainPoolFreeHead;
+        gChainPoolFreeHead = *gChainPoolFreeHead;
     }
     return node;
 }

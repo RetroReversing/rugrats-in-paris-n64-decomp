@@ -26,7 +26,7 @@ M2C_UNK showRecordEntryText(s32, void *, M2C_UNK);        /* extern */
 M2C_UNK applyToObjectsById(s32, M2C_UNK *);              /* extern */
 extern M2C_UNK gMemCardMenu;
 extern M2C_UNK gMenuPanelSpriteDefs;
-extern M2C_UNK gMenuItemSpriteDefs;
+extern M2C_UNK gMenuThreeEntrySpriteList;
 extern s32 gMenuItemIndex;
 extern void *gActiveMenu;
 extern u8 gMenuItemRecords[];
@@ -37,7 +37,7 @@ extern M2C_UNK setSpriteTintBlue;
     if (!(M2C_FIELD(gActiveMenu, s32 *, 8) & 4)) {
         spawnSpriteList(&gMenuPanelSpriteDefs, 0x180);
         showRecordEntryText(gMenuItemIndex, &gMenuItemRecords[*(&gMenuItemSlotMap + gMenuItemIndex) << 5], 0x32);
-        spawnTintedMenuSprites(&gMenuItemSpriteDefs);
+        spawnTintedMenuSprites(&gMenuThreeEntrySpriteList);
         return;
     }
     applyToObjectsById((gMenuItemIndex + 0x104) & 0xFFFF, &setSpriteTintBlue);

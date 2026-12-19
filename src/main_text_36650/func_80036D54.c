@@ -11,7 +11,7 @@ typedef struct AudioBufferNode {
 
 extern u8 *gSampleBufferBase;
 extern AudioBufferNode *gBufferNodes;
-extern AudioBufferNode *gBufferListHead;
+extern AudioBufferNode *gFreeCacheBlockHead;
 extern s32 gCacheLruTail;
 extern s32 gCacheLruHead;
 extern void *(*gAudioAlloc)(s32, s32);
@@ -28,7 +28,7 @@ void func_80036D54(u16 nodeCount) {
     gBufferNodes = (*allocFn)(nodeCount * sizeof(AudioBufferNode), 0);
     gCacheLruTail = 0;
     gCacheLruHead = 0;
-    gBufferListHead = gBufferNodes;
+    gFreeCacheBlockHead = gBufferNodes;
     gBufferNodes[0].prev = NULL;
     gBufferNodes[0].buf = gSampleBufferBase;
     for (i = 1; i < nodeCount; i++) {

@@ -22,6 +22,6 @@ s32 nextRandom();                                /* extern */
 M2C_UNK moduloU32(s32, s32);                    /* extern */
 
 /* Returns a random value in 0..maxIndex. */
-u32 func_8002050C(s32 maxIndex) {
+s32 func_8002050C(s32 maxIndex) {
     return moduloU32(nextRandom(), maxIndex + 1);
 }

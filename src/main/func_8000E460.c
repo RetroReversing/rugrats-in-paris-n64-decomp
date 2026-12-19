@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK setSpriteSlot(s32, M2C_UNK, M2C_UNK, s32, s32, u32); /* extern */
 
-/* Initializes count sprite slots in the grid at gridBase by calling setSpriteSlot for each index. */ void func_8000E460(s32 gridBase, s32 count) {
+/* Initializes count sprite slots in the grid at gridBase by calling setSpriteSlot for each index. */ void func_8000E460(void * gridBase, u16 count) {
     s32 var_v0;
     u16 slotCount;
     u32 i;

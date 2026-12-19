@@ -8,11 +8,11 @@ extern s32 gTextureBufferBase;
 extern s32 gTextureBufferSize;
 extern s32 gTextureCursor;
 extern s32 gTimeStepMode;
-extern s32 D_800BCB60;
+extern s32 gSceneLayerMask;
 extern f32 gEffectOrigin, gEffectOriginY, gEffectTargetPosY;
 extern s32 gEffectOriginZ, gEffectTargetPosX, gEffectTargetPosZ;
 extern u8 gMainVolumeLevel;
-extern u8 D_8011F810;
+extern u8 gSfxMasterVolume;
 extern u8 runPickupScript[], D_801204A8[], spawnScaledHudSprite[], D_80120B4C[], D_8011FE4C[], D_8011FE6C[];
 extern u8 shrinkMenuItemWidth[], D_80124CB0[], updateObjPhysics[], func_80124D3C_raw_slot_07[], runDebrisSpawnTask[];
 extern u8 D_8011FFDC[], runResultTask[], D_80121388[], noopCallback130794[], D_80120B78[], quadHitsEntity[];
@@ -80,49 +80,49 @@ void endCurrentTask(void);
     gEffectOriginY = 512.0f;
     gEffectTargetPosY = 512.0f;
     setVolumeClamped(gMainVolumeLevel);
-    setSfxMasterVolume(D_8011F810);
+    setSfxMasterVolume(gSfxMasterVolume);
     switch (gSfxVariant) {
     case 7:
         setBackdropDepth(256.0f);
         setNegatedDepth(10240.0f);
         sceneTask = runPickupScript;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x23;
+        gSceneLayerMask = 0x23;
         break;
     case 0x23:
         setBackdropDepth(256.0f);
         setNegatedDepth(15360.0f);
         sceneTask = D_801204A8;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x23;
+        gSceneLayerMask = 0x23;
         break;
     case 0x24:
         setBackdropDepth(256.0f);
         setNegatedDepth(15360.0f);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x23;
+        gSceneLayerMask = 0x23;
         break;
     case 8:
         setBackdropDepth(256.0f);
         sceneTask = D_80120B4C;
         setNegatedDepth(4352.0f);
         initDebrisSlot(0, 0.0f, 1.0f, -1.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 9:
         setBackdropDepth(256.0f);
         setNegatedDepth(4352.0f);
         sceneTask = D_8011FE4C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0xA:
         setBackdropDepth(256.0f);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         sceneTask = spawnScaledHudSprite;
-        D_800BCB60 = 0xC0;
+        gSceneLayerMask = 0xC0;
         gTextureBufferSize += 0x1800;
         break;
     case 0xB:
@@ -130,7 +130,7 @@ void endCurrentTask(void);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         sceneTask = spawnScaledHudSprite;
-        D_800BCB60 = 0xC0;
+        gSceneLayerMask = 0xC0;
         gTextureBufferSize += 0x1800;
         break;
     case 0xE:
@@ -138,7 +138,7 @@ void endCurrentTask(void);
         setNegatedDepth(6400.0f);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         gTimeStepMode = 1;
         break;
     case 0x11:
@@ -146,7 +146,7 @@ void endCurrentTask(void);
         setNegatedDepth(25600.0f);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x0:
     case 0x1:
@@ -160,7 +160,7 @@ void endCurrentTask(void);
         setNegatedDepth(26880.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         sceneTask = spawnScaledHudSprite;
-        D_800BCB60 = 0x13;
+        gSceneLayerMask = 0x13;
         gTimeStepMode = 1;
         gTextureBufferSize += 0x2800;
         break;
@@ -169,21 +169,21 @@ void endCurrentTask(void);
         setNegatedDepth(6400.0f);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x10:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
         sceneTask = D_8011FE6C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x12:
         setBackdropDepth(256.0f);
         setNegatedDepth(11520.0f);
         sceneTask = shrinkMenuItemWidth + 0x1C;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x14:
         gTimeStepFrames = 3;
@@ -192,7 +192,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(D_80124CB0);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x15:
@@ -202,7 +202,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(updateObjPhysics + 0x3C);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x16:
@@ -212,7 +212,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(func_80124D3C_raw_slot_07);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x17:
@@ -222,7 +222,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x274);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x18:
@@ -232,7 +232,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0xD0);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x19:
@@ -242,7 +242,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x15C);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x1A:
@@ -252,7 +252,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x300);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x1B:
@@ -262,7 +262,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x1E8);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x1C:
@@ -272,7 +272,7 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         SETTASK(runDebrisSpawnTask + 0x44);
-        D_800BCB60 = 5;
+        gSceneLayerMask = 5;
         gTimeStepMode = 1;
         break;
     case 0x1D:
@@ -280,7 +280,7 @@ void endCurrentTask(void);
         setNegatedDepth(11520.0f);
         sceneTask = D_8011FFDC;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x26:
     case 0x27:
@@ -305,7 +305,7 @@ void endCurrentTask(void);
         setNegatedDepth(11520.0f);
         sceneTask = runResultTask + 0x24;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x1E:
     case 0x1F:
@@ -315,14 +315,14 @@ void endCurrentTask(void);
         sceneTask = spawnScaledHudSprite;
         setNegatedDepth(1280.0f);
         initDebrisSlot(0, 0.0f, 1.0f, -1.0f);
-        D_800BCB60 = 0x44;
+        gSceneLayerMask = 0x44;
         break;
     case 0x22:
         setBackdropDepth(256.0f);
         setNegatedDepth(6400.0f);
         sceneTask = spawnScaledHudSprite;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0;
+        gSceneLayerMask = 0;
         break;
     case 0x25:
         setBackdropDepth(256.0f);
@@ -334,7 +334,7 @@ void endCurrentTask(void);
         setNegatedDepth(11520.0f);
         sceneTask = noopCallback130794;
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
-        D_800BCB60 = 0x40;
+        gSceneLayerMask = 0x40;
         break;
     case 0x39:
         gTimeStepFrames = 2;
@@ -342,7 +342,7 @@ void endCurrentTask(void);
         setNegatedDepth(25600.0f);
         initDebrisSlot(0, 0.0f, 1.0f, 0.0f);
         sceneTask = D_80120B78;
-        D_800BCB60 = 0xC;
+        gSceneLayerMask = 0xC;
         gTextureBufferSize += 0x6000;
         break;
     }

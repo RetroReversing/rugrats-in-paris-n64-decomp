@@ -10,7 +10,7 @@ extern u8 gDmaQueueBusy;
 extern char gDmaMesgQueue[];
 extern T9D100 *gAudioBuffer;
 extern u16 gAudioLogCount;
-extern s32 gAudioLogCursor;
+extern s32 gAudioLogWritePos;
 extern s32 gAudioLogBytes;
 
 /* Moves queued DMA requests into the audio log, advancing the log cursor, and marks the queue busy until the next flush. */ /* Moves queued DMA requests into the slot log, advancing the log cursor, and marks the queue busy until the next flush. */ void func_80049FF0(void) {
@@ -23,7 +23,7 @@ extern s32 gAudioLogBytes;
     if (gDmaRequestCount != 0) {
         for (requestIndex = 0; requestIndex < gDmaRequestCount; requestIndex++) {
             gAudioLogBytes += 0xC;
-            gAudioLogCursor = func_800607F0(gAudioLogCursor, gAudioLogBytes);
+            gAudioLogWritePos = func_800607F0(gAudioLogWritePos, gAudioLogBytes);
             logEntry = (T9D100 *)(gAudioLogCount * (s32)sizeof(*logEntry) + (u32)gAudioBuffer);
             logEntry->b = gDmaRequests[requestIndex].b;
             logEntry->a = gDmaRequests[requestIndex].c;

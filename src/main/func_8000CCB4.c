@@ -23,11 +23,11 @@ M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 M2C_UNK endCurrentTask(void);                         /* extern */
 s32 isBackdropEnabled();                                /* extern */
 extern s32 gTransitionSpeed;
-extern s32 gTimerSeconds;
+extern s32 gCountdownSecondsLeft;
 extern s32 gCountdownSubTicks;
 extern s32 gSpriteSequenceFlags;
 
-/* Countdown task: while the backdrop is up and the 0x100 pause flag is clear, ticks a 60-frame sub-counter and decrements gTimerSeconds each time it wraps, warning below 10 seconds; at zero it sets 0x20 (time up) and ends itself. */ void func_8000CCB4(void) {
+/* Countdown task: while the backdrop is up and the 0x100 pause flag is clear, ticks a 60-frame sub-counter and decrements gCountdownSecondsLeft each time it wraps, warning below 10 seconds; at zero it sets 0x20 (time up) and ends itself. */ void func_8000CCB4(void) {
     s32 *flagsPtr = &gSpriteSequenceFlags;
     s32 flags;
     s32 secondsLeft;
@@ -40,9 +40,9 @@ loop_1:
             subTicks = gCountdownSubTicks - gTransitionSpeed;
             gCountdownSubTicks = subTicks;
             if (subTicks < 0) {
-                if (gTimerSeconds > 0) {
-                    secondsLeft = gTimerSeconds - 1;
-                    gTimerSeconds = secondsLeft;
+                if (gCountdownSecondsLeft > 0) {
+                    secondsLeft = gCountdownSecondsLeft - 1;
+                    gCountdownSecondsLeft = secondsLeft;
                     if (secondsLeft < 0xA) {
                         playSfxVolume(0x17, 0x50);
                     }

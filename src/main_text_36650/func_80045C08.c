@@ -6,7 +6,7 @@ extern u8 gKeptVoiceLimit;
 typedef struct { u8 previous; u8 next; u16 used; } SlotLinks;
 typedef struct { u16 index; u16 pad; } IndexLink;
 extern SlotLinks gVoiceSlotLinks[];
-extern u8 gVoiceLookupTable[];
+extern u8 gVoiceGroupHeadSlot[];
 extern u16 gVoiceScanHead;
 extern IndexLink gVoiceGroupLinks[];
 extern u8 gKeptVoiceCount;
@@ -15,10 +15,10 @@ extern char gVoiceFlags[];
 extern char gVoiceStartStamp[];
 extern char gVoicePriority[];
 extern u8 gVoiceKeepFlag[];
-extern char D_8011BFD2[];
+extern char gVoiceSoundId[];
 extern u8 gVoiceInUseFlag[];
 extern u8 gVoiceLastIndex;
-extern u8 gVoiceAllocDisabled;
+extern u8 gVoiceAllocLocked;
 extern SlotLinks gVoiceLinks[];
 extern u8 gVoiceCount;
 
@@ -47,7 +47,7 @@ inline static int inline_fn(s32 arg0)
   s32 t;
   s32 u;
 
-  if (gVoiceAllocDisabled == 0)
+  if (gVoiceAllocLocked == 0)
   {
   if (keepFlag & 0xFF)
   {
@@ -82,13 +82,13 @@ inline static int inline_fn(s32 arg0)
         pos = cur & 0xFFFF;
         if (((priority & 0xFF) >= pos) & ((~best) == 0))
         {
-          idx = *(gVoiceLookupTable + pos);
+          idx = *(gVoiceGroupHeadSlot + pos);
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
               if (*(gVoiceInUseFlag + off) == 0)
               {
-                if (*((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF))
+                if (*((u16 *) (gVoiceSoundId + off)) == (soundId & 0xFFFF))
                 {
                   count += 1;
                   if ((strict == 0) || (*(gVoiceKeepFlag + off) == (keepFlag & 0xFF)))
@@ -124,13 +124,13 @@ inline static int inline_fn(s32 arg0)
           {
             goto commit;
           }
-          idx = *(gVoiceLookupTable + (cur & 0xFFFF));
+          idx = *(gVoiceGroupHeadSlot + (cur & 0xFFFF));
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
               if (*(gVoiceInUseFlag + off) == 0)
               {
-                count += *((u16 *) (D_8011BFD2 + off)) == (soundId & 0xFFFF);
+                count += *((u16 *) (gVoiceSoundId + off)) == (soundId & 0xFFFF);
               }
               idx = gVoiceSlotLinks[idx].next;
           }
@@ -173,7 +173,7 @@ inline static int inline_fn(s32 arg0)
       t1 = cur & 0xFFFF;
       if (((priority & 0xFF) >= t1) & ((~best) == 0))
       {
-        idx = *(gVoiceLookupTable + t1);
+        idx = *(gVoiceGroupHeadSlot + t1);
         while (idx != 0xFF)
         {
             t1 = idx * 0x1A0;

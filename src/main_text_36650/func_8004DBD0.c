@@ -74,7 +74,7 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *gViPendingContext;
 
-/* Stores the retrace message queue, message and count in the pending VI context, with interrupts disabled. */ void func_8004DBD0(s32 msgQueue, s32 retraceMsg, s16 retraceCount) {
+/* Stores the retrace message queue, message and count in the pending VI context, with interrupts disabled. */ void func_8004DBD0(void * msgQueue, void * retraceMsg, u16 retraceCount) {
     s32 saved;
 
     saved = __osDisableInt();

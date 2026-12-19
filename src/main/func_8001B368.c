@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gSfxVariantTable;
+extern M2C_UNK sSfxVariantTable;
 extern s8 gSfxVariant;
 
-/* Finds the gSfxVariantTable entry whose key matches gSfxVariant and calls its handler with that variant. */ void func_8001B368(void) {
+/* Finds the sSfxVariantTable entry whose key matches gSfxVariant and calls its handler with that variant. */ void func_8001B368(void) {
     M2C_UNK *entry;
 
-    entry = &gSfxVariantTable;
+    entry = &sSfxVariantTable;
     while (1) {
         if (M2C_FIELD(entry, s32 *, 0) != gSfxVariant) {
             entry += 2;

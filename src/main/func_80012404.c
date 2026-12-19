@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 u8 * strcpyToEnd(u8 *, u8 *); /* matched callee */
-extern M2C_UNK gListLabelTable;
+extern M2C_UNK gSelectedListLabels;
 extern void *gActiveMenu;
 extern u8 gSelectedListEntry;
 
 /* Copies the label of the selected list entry to the end of the active menu's text buffer. */ void func_80012404(void) {
-    strcpyToEnd(M2C_FIELD(gActiveMenu, s32 *, 0x48) + 7, *(&gListLabelTable + gSelectedListEntry));
+    strcpyToEnd(M2C_FIELD(gActiveMenu, s32 *, 0x48) + 7, *(&gSelectedListLabels + gSelectedListEntry));
 }
 

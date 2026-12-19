@@ -9,7 +9,7 @@ typedef struct Script {
     s32 *pc;
 } Script;
 typedef s32 (*ScriptOp)(Script *, s32 **);
-extern ScriptOp gScriptOps[];
+extern ScriptOp sScriptOpTable[];
 
 /* Advances a script: waits out its timer, then runs opcodes until one returns 1. */
 void func_8001E75C(Script *script) {
@@ -21,7 +21,7 @@ void func_8001E75C(Script *script) {
     }
     do {
         s32 *p = script->pc;
-        ScriptOp fn = gScriptOps[*(u16 *)p];
+        ScriptOp fn = sScriptOpTable[*(u16 *)p];
         script->pc = p + 1;
         if (fn(script, &script->pc) == 1) {
             break;

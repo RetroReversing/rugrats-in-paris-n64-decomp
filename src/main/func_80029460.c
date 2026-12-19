@@ -3,7 +3,7 @@
 void addResourceRequest(void *, s32, s32);
 s32 rebaseTableOffsets(s32, s32);
 s32 parseDecimalInt(void *);
-extern u8 assetSubTableHead[];
+extern u8 gAssetSubTableHead[];
 
 /* Handler for resource type 0x100: queues the entry's decimal sub-table id if set, rebases the table's offsets by its base, clears the entry's pending bit, and returns the table through outTable. */ s32 func_80029460(s32 table, void *entry, s32 *outTable) {
     s32 header;
@@ -12,7 +12,7 @@ extern u8 assetSubTableHead[];
     s32 tmp;
     u32 i;
     if (*((u8 *)entry + 8) != 0) {
-        addResourceRequest(assetSubTableHead, parseDecimalInt((u8 *)entry + 8), table);
+        addResourceRequest(gAssetSubTableHead, parseDecimalInt((u8 *)entry + 8), table);
     }
     i = 0;
     (void)&tmp;

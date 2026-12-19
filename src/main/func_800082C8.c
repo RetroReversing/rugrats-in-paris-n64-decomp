@@ -65,7 +65,7 @@ extern u8 gCollectBurstSpriteGroupDefsSingle[];
 extern u8 gCollectBurstSpriteGroupDefsFallback[];
 extern u8 gCollectBurstFrameSequence[];
 extern u8 gSparkFrameList[];
-extern f32 D_800BFE80;
+extern f32 gDebrisSlotPosZ;
 extern u32 gCollectedBitsLo;
 extern u32 gCollectedBitsHi;
 extern Vec3 gEffectOrigin;
@@ -132,7 +132,7 @@ extern s8 gSfxVariant;
         }
     }
     rowWidth = (f32)(count - 1) * 30.72f;
-    if (D_800BFE80 == -1.0f) {
+    if (gDebrisSlotPosZ == -1.0f) {
         startX = -(rowWidth / 2.0f);
     } else {
         startX = rowWidth / 2.0f;
@@ -151,12 +151,12 @@ extern s8 gSfxVariant;
         e = sprites[i];
         *(f32 *)((u8 *)e + 0xE4) = 1.0f;
         *(f32 *)((u8 *)e + 0xE0) = 1.0f;
-        if (D_800BFE80 == -1.0f) {
+        if (gDebrisSlotPosZ == -1.0f) {
             pos[i].x = startX + (f32)i * 30.72f;
         } else {
             pos[i].x = startX - (f32)i * 30.72f;
         }
-        if (D_800BFE80 == -1.0f) {
+        if (gDebrisSlotPosZ == -1.0f) {
             pos[i].y = 46.08f;
         } else if (gSfxVariant == 0x10) {
             pos[i].y = -122.88f;

@@ -22,7 +22,7 @@ void * spawnEffectObject(s32, s32, f32, f32, f32, s32); /* matched callee */
 s32 randomSymmetric(s32); /* matched callee */
 s32 rollPercent(s32); /* matched callee */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-extern f64 D_80063B58;
+extern f64 gF64ConstScale256Copy;
 extern f64 gDebrisFallScale;
 extern s32 gMenuStateBlock;
 
@@ -38,7 +38,7 @@ extern s32 gMenuStateBlock;
         
 i = 0;
 if (i < (count & 0xFFFF)) {
-    unitScale = D_80063B58;
+    unitScale = gF64ConstScale256Copy;
     for (; i < (count & 0xFFFF); i += 1) {
 
                     debris = spawnEffectObject(0x5488, 0x1E000126, 0.0f, 0.0f, 0.0f, 0x45);

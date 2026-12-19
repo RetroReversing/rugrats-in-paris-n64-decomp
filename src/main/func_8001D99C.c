@@ -29,7 +29,7 @@ typedef struct {
     u8 pad[0xC];
 } Entry2;
 
-extern s32 gScenePushCount;
+extern s32 gSceneStackDepth;
 extern Slot gSceneSlots[];
 extern Entry2 gGlobalSlots[10];
 extern s32 gCurrentSceneId;
@@ -42,9 +42,9 @@ void func_8001D99C(void) {
 
     waitForAnyDataBankFlag();
     stopAudioIfReady();
-    while (gScenePushCount != 0) {
+    while (gSceneStackDepth != 0) {
         popAndUnloadSceneGroup();
-        gScenePushCount--;
+        gSceneStackDepth--;
     }
     if (gCurrentSceneEntry != NULL) {
         if (gCurrentSceneEntry->count > 0) {
