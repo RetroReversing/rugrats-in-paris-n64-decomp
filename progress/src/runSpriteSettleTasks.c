@@ -14,7 +14,7 @@ s32 scanSpriteListForBackdrop();
 void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 extern M2C_UNK settleSpritesMatchingTask;
 
-/* For each present sprite id (the three UI ids first, then 0x101-0x1FD), starts a settle task for it 6 frames apart, then waits until the backdrop scan finds nothing. */ void runSpriteSettleTasks(void) {
+/* For each present sprite id (the three UI ids first, then 0x101-0x1FD), starts a settle task for it 6 frames apart, then waits until the backdrop scan finds nothing. */ void runSpriteSettleTasks(void * arg0, s32 arg1) {
     s16 spriteId;
     s32 *taskSpriteId;
 

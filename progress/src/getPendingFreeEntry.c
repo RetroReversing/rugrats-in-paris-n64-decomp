@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK popPendingFreeById(u32, s32 **);                 /* extern */
 
-/* Decodes a handle whose top byte selects a pending-free table (via popPendingFreeById) and whose low 16 bits index it, and returns that entry. */ s32 getPendingFreeEntry(u32 handle) {
+/* Decodes a handle whose top byte selects a pending-free table (via popPendingFreeById) and whose low 16 bits index it, and returns that entry. */ void *getPendingFreeEntry(u32 handle) {
     s32 *table;
     s32 *entry;
 

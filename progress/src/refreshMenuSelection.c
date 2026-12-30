@@ -22,7 +22,7 @@ extern void *gActiveMenu;
 extern s32 gMenuSelected;
 
 /* Rebuilds the sprite slot for the selected menu entry and moves the cursor to the active menu's item count. */
-void refreshMenuSelection(void) {
+void refreshMenuSelection(void * arg0) {
     s32 itemCount;
     s32 itemCount16;
 

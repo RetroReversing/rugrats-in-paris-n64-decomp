@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern s32 gStreamErrorFlag;
 
-/* Sets the stream's read position if it is even and within the stream length; otherwise flags a stream error and returns 0. */ s32 seekStreamEntry(void *stream, s32 position) {
+/* Sets the stream's read position if it is even and within the stream length; otherwise flags a stream error and returns 0. */ s32 seekStreamEntry(void * stream, s32 position) {
     if ((position < 0) || (M2C_FIELD(stream, s32 *, 8) < position) || (position & 1)) {
         gStreamErrorFlag = 2;
         return 0;

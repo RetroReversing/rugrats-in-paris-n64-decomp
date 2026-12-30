@@ -2,7 +2,7 @@
 /* identical to func_80039564 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F2A4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 gAudioReady; extern u8 gSequencePlayerMode[];
-/* Sets the sequence player mode byte for playerIndex, once audio is ready. */ void setSequencePlayerMode(s32 playerIndex,s8 mode){if(gAudioReady) gSequencePlayerMode[(playerIndex&255)*40]=mode;}
+/* Sets the sequence player mode byte for playerIndex, once audio is ready. */ void setSequencePlayerMode(s32 playerIndex, s8 mode){if(gAudioReady) gSequencePlayerMode[(playerIndex&255)*40]=mode;}
 void stopWorkerThread(); void func_80095274();
 void func_800959D0(void){if(gAudioReady){stopWorkerThread();func_80095274();gAudioReady=0;}}
 extern int D_800CE570; extern signed char D_800E1A90; extern int D_80102CB8;

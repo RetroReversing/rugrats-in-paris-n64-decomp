@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void *findHeapRegion();                              /* extern */
 extern void *gLastHeapRegion;
 
-/* Makes the heap region found by findHeapRegion the current one and returns the previous region's id (-1 if none). */ s32 enterHeapRegion(void) {
+/* Makes the heap region found by findHeapRegion the current one and returns the previous region's id (-1 if none). */ s32 enterHeapRegion(s32 arg0) {
     s32 prevRegionId;
 
     prevRegionId = -1;

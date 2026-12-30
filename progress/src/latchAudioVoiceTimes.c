@@ -4,7 +4,7 @@
 typedef struct { u8 active; u8 pad[7]; f64 time; u32 now; u32 prev; u8 rest[0x50]; } E8B1C0;
 extern E8B1C0 *gAudioVoices;
 extern u16 gAudioVoiceCount;
-/* For each active audio voice, shifts its timestamps: prev takes the old now, and now takes the latest time. */ void latchAudioVoiceTimes(void) {
+/* For each active audio voice, shifts its timestamps: prev takes the old now, and now takes the latest time. */ void latchAudioVoiceTimes(u16 * arg0) {
     s32 voiceIndex;
     E8B1C0 *voice;
     for (voiceIndex = 0; voiceIndex < gAudioVoiceCount; voiceIndex++) {

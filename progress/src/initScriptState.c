@@ -6,7 +6,7 @@ extern s32 gEffectList;
 extern char gScriptMtxIdent[];
 extern s32 runScriptFrameLoop;
 
-/* Resets the script node list, creates its effect task, sets an identity matrix, and fills two script slots with -1 to mark them unused. */ void initScriptState(void) {
+/* Resets the script node list, creates its effect task, sets an identity matrix, and fills two script slots with -1 to mark them unused. */ void initScriptState(s32 arg0) {
     char *slot;
     s32 remaining;
     s32 unset;

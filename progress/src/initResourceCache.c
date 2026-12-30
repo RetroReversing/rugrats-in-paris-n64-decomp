@@ -26,7 +26,7 @@ extern s32 gCachedSecondaryHead;
 extern M2C_UNK gResourceCacheMsgQueue;
 extern s32 gPendingFreeList;
 
-/* Runs once: clears the resource cache lists and creates the message queue used for resource requests. Always returns 1. */ s32 initResourceCache(void) {
+/* Runs once: clears the resource cache lists and creates the message queue used for resource requests. Always returns 1. */ s32 initResourceCache(s32 arg0) {
     if (gResourceCacheReady != 1) {
         gResourceCacheReady = 1;
         gCachedResourceList = 0;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK multiplyMtx4(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK grTranslateF(M2C_UNK *);                    /* extern */
 
-/* Builds a translation matrix and multiplies it into mtx. */ void translateMtx(s32 mtx) {
+/* Builds a translation matrix and multiplies it into mtx. */ void translateMtx(s32 mtx, s32 arg1, s32 arg2, s32 arg3) {
     u8 translationMtx[0x40];
 
     grTranslateF(translationMtx);

@@ -11,7 +11,7 @@ extern unsigned char gSndSlotPendingHandlePtr[];
  * finished ones. A non-negative id ramps that player's channels with setChannelRamp. A negative
  * id (bit 31 set) applies the mode in the low nibble of arg3 to the player's slot: 0 sets the
  * channel word, 1 clears the flags word, 2 and 3 set bit 3 or bit 7 of the flag byte. */
-void applySequenceChannelMode(s32 channel, s32 rampTime, s32 playerId, s32 mode)
+void applySequenceChannelMode(u8 channel, u16 rampTime, s32 playerId, s32 mode)
 {
   s32 temp_a2_2;
   s32 __repair_phase_temp_a2_2;

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 M2C_UNK freeSprite(void *);                      /* extern */
 extern void *gSpriteList;
 
-/* Frees every sprite in gSpriteList whose 16-bit id at offset 0x15A matches id. */ void freeObjectsById(s32 id) {
+/* Frees every sprite in gSpriteList whose 16-bit id at offset 0x15A matches id. */ void freeObjectsById(u16 id) {
     void *current;
     void *sprite;
 

@@ -19,7 +19,7 @@ typedef s32 M2C_UNK32;
 s32 returnZeroCallback56020();
 extern s32 gMathErrno;
 
-/* libm error handler: calls the matherr hook, and if it does not handle the error, sets gMathErrno to ERANGE or EDOM; returns the result. */ f64 libmMathError(s32 errType, s32 arg1, s32 arg2, s32 arg3, f64 x, f64 result) {
+/* libm error handler: calls the matherr hook, and if it does not handle the error, sets gMathErrno to ERANGE or EDOM; returns the result. */ double libmMathError(s32 errType, s32 arg1, s32 arg2, s32 arg3, f64 x, f64 result) {
     struct {
         s32 f10;
         s32 f14;

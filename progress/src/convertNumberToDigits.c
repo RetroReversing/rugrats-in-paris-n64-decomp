@@ -9,7 +9,7 @@ typedef union {
     u32 w[2];
 } DBits;
 
-/* Converts a double to a string of ndigit decimal digits (into gDigitBuf), setting *decpt to the decimal point position and *sign to the sign; handles 0, NaN and infinity. */ char *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
+/* Converts a double to a string of ndigit decimal digits (into gDigitBuf), setting *decpt to the decimal point position and *sign to the sign; handles 0, NaN and infinity. */ u8 *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
     DBits bits;
     volatile f64 scaled;
     f64 intPart;

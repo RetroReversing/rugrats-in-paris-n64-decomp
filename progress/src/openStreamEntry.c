@@ -12,7 +12,7 @@ typedef struct {
     s32 m10;
 } Rec_func_80027E8C_temp_v0;
 
-/* Opens a stream entry for fileIndex: marks it in use and records its size and archive offset. Returns 0 and sets *errOut if no entry is free. */ s32 openStreamEntry(s32 fileIndex, s32 *errOut) {
+/* Opens a stream entry for fileIndex: marks it in use and records its size and archive offset. Returns 0 and sets *errOut if no entry is free. */ s32 openStreamEntry(s32 fileIndex, s32 * errOut) {
     void *entry;
 
     entry = allocStreamEntry();

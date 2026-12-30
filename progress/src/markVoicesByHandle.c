@@ -6,7 +6,7 @@ extern s32 gVoiceHandle;
 
 /* Resolves the current sound handle, then walks the chain of voices that carry it and sets flag 0x8 on each one.
  * Returns 0 if a voice matched, otherwise -1. */
-s32 markVoicesByHandle(void)
+s32 markVoicesByHandle(s32 arg0)
 {
     s32 handle;
     s32 result;

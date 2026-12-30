@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void setSpriteLayer(void *, s16); /* matched callee */
 void * spawnSpritePos(s32, s32, f32, f32, s32); /* matched callee */
-/* Spawns sprite 0xA000 at a fixed screen position, scales it to 0.4 and sets its layer to 0x7D0. */ void spawnScaledHudSprite(void) {
+/* Spawns sprite 0xA000 at a fixed screen position, scales it to 0.4 and sets its layer to 0x7D0. */ void spawnScaledHudSprite(void * arg0, u16 arg1) {
     void *sprite;
 
     sprite = spawnSpritePos(0xA000, 0x3E, 252.0f, 198.0f, 0);

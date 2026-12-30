@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK spawnSpriteList(s32, M2C_UNK);                /* extern */
 extern M2C_UNK gMenuItemSpriteLists;
 
-/* Respawns the sprite list for a menu item's slot, offset by 8 when the menu's flag is set; does nothing for empty slots. */ void refreshMenuItem(void *menu, s32 itemIndex) {
+/* Respawns the sprite list for a menu item's slot, offset by 8 when the menu's flag is set; does nothing for empty slots. */ void refreshMenuItem(void * menu, u16 itemIndex) {
     u32 slotWord;
     u32 slotIndex;
 

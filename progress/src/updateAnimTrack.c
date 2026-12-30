@@ -23,7 +23,7 @@ void quatToMatrix(void *, void *);
 void quatLerpShortPath(void *, void *, f32, void *);
 void quatSlerp(void *, void *, f32, void *);
 
-/* Advances an animation player one frame, sampling each bone's keyframes (or blending between them) into its pose and rebuilding the bone world matrices. */ s32 updateAnimTrack(void *animPlayer) {
+/* Advances an animation player one frame, sampling each bone's keyframes (or blending between them) into its pose and rebuilding the bone world matrices. */ s32 updateAnimTrack(void * animPlayer) {
     f32 boneMtx[16];
     f32 blendT;
     f32 blendInv;

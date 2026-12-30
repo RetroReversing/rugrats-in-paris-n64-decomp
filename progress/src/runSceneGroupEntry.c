@@ -10,7 +10,7 @@ extern s16 gSceneGroupCount;
 extern u8 gSceneGroupStack[];
 
 /* Finds the scene group with the given id and runs its entry with the given id under the worker lock; returns -1 if nothing ran. */
-/* Finds the scene group with the given id and runs its entry with the given id under the worker lock; returns -1 if nothing ran. */ s32 runSceneGroupEntry(s32 groupId, s32 entryId, s32 param2, s32 param3) {
+/* Finds the scene group with the given id and runs its entry with the given id under the worker lock; returns -1 if nothing ran. */ s32 runSceneGroupEntry(u16 groupId, u16 entryId, s32 param2, s32 * param3) {
     s32 sub;
     s32 groupIndex;
     s32 off;

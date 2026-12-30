@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 extern char gBankSlotBindMap[];
 extern char gGlobalSlotBindMap[];
 
-/* Writes one byte of the slot bind map: the per-bank map when bankId is not 255, otherwise the global map. */ void setSlotBindEntry(s32 slot, s32 bankId, s8 value) {
+/* Writes one byte of the slot bind map: the per-bank map when bankId is not 255, otherwise the global map. */ void setSlotBindEntry(u8 slot, u8 bankId, s32 value) {
     s32 bankIndex = (u8)bankId;
     if (bankIndex != 0xFF) {
         char *bankMap = gBankSlotBindMap;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796847151.167312,
- "revision": 5799,
+ "saved_at": 1798663846.526609,
+ "revision": 5810,
  "title": "RUGRATS IN PARIS",
  "platform": "n64",
  "game": {
@@ -19101,7 +19101,8 @@
   "main": {
    "vram": 2147654672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/core/main.c"
   },
   "bootGameSystems": {
    "vram": 2147654816,
@@ -22283,6 +22284,11 @@
    "matched_by": "manual-99bfc165437f4a08",
    "readable": true
   },
+  "func_80121D48": {
+   "vram": 2148670792,
+   "best_score": 7486,
+   "best_by": "permuter"
+  },
   "claimSteerOverlapEffect": {
    "vram": 2148670792,
    "matched_by": "manual-b37c5d79f9204a65",
@@ -22315,8 +22321,8 @@
   },
   "func_80121F5C": {
    "vram": 2148671324,
-   "best_score": 7346,
-   "best_by": ""
+   "best_score": 6801,
+   "best_by": "permuter"
   },
   "claimOverlappingEffect": {
    "vram": 2148671324,
@@ -43864,9 +43870,2091 @@
    "kind": "data"
   },
   {
+   "name": "s_Go_80062350",
+   "address": 2147885904,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Set_80062354",
+   "address": 2147885908,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ready_8006235C",
+   "address": 2147885916,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_next_round_80062364",
+   "address": 2147885924,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_points_to_get_to_80062374",
+   "address": 2147885940,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_scored_enough_80062388",
+   "address": 2147885960,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Excellent_8006239C",
+   "address": 2147885980,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Try_again_800623A8",
+   "address": 2147885992,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_continue_800623B4",
+   "address": 2147886004,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_not_score_enough_800623C4",
+   "address": 2147886020,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sorry_you_did_800623D8",
+   "address": 2147886040,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_round_800623E8",
+   "address": 2147886056,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_win_the_bonus_800623F0",
+   "address": 2147886064,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_for_the_bonus_round_80062404",
+   "address": 2147886084,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_score_You_qualify_8006241C",
+   "address": 2147886108,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_have_a_perfect_80062430",
+   "address": 2147886128,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Congratulations_80062444",
+   "address": 2147886148,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ticket_function_here_80062458",
+   "address": 2147886168,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_need_to_call_80062470",
+   "address": 2147886192,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_some_red_tickets_80062484",
+   "address": 2147886212,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Great_job_You_won_80062498",
+   "address": 2147886232,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_a_red_ticket_800624AC",
+   "address": 2147886252,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Good_job_You_won_800624BC",
+   "address": 2147886268,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_won_a_gold_ticket_800624D0",
+   "address": 2147886288,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Superb_You_have_800624E4",
+   "address": 2147886308,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ROUND_X_RESULTS_800624F8",
+   "address": 2147886328,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_BONUS_ROUND_RESULTS_8006250C",
+   "address": 2147886348,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_3d_00_80062520",
+   "address": 2147886368,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_78_00_80062524",
+   "address": 2147886372,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_XXXXX_80062528",
+   "address": 2147886376,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_POINTS_80062530",
+   "address": 2147886384,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_SCORE_80062538",
+   "address": 2147886392,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_XXXXXXXXXXXXXXXXXXXXXXXX_80062540",
+   "address": 2147886400,
+   "size": 42,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_can_t_use_that_here_8006256C",
+   "address": 2147886444,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Basketball_80062588",
+   "address": 2147886472,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Mug_8006259C",
+   "address": 2147886492,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Pencil_800625A8",
+   "address": 2147886504,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Yo_Yo_800625B8",
+   "address": 2147886520,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Doll_800625C8",
+   "address": 2147886536,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Puzzle_Piece_800625D4",
+   "address": 2147886548,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Spy_Scope_800625E4",
+   "address": 2147886564,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Control_Helmet_800625F0",
+   "address": 2147886576,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Frog_80062608",
+   "address": 2147886600,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Football_80062610",
+   "address": 2147886608,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Select_Your_Character_80062620",
+   "address": 2147886624,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Total_80062638",
+   "address": 2147886648,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_TIMED_OUT_80062640",
+   "address": 2147886656,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Press_Start_to_begin_8006264C",
+   "address": 2147886668,
+   "size": 27,
+   "kind": "string"
+  },
+  {
+   "name": "s_DEMO_MODE_80062668",
+   "address": 2147886696,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Loading_80062674",
+   "address": 2147886708,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Game_Paused_80062680",
+   "address": 2147886720,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_want_to_quit_game_8006268C",
+   "address": 2147886732,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Are_you_sure_you_800626A0",
+   "address": 2147886752,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_quit_activity_800626B4",
+   "address": 2147886772,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Do_you_really_want_800626C8",
+   "address": 2147886792,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Save_Failed_800626DC",
+   "address": 2147886812,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Game_Saved_800626E8",
+   "address": 2147886824,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_0_Select_Use_800626F4",
+   "address": 2147886836,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Use_8006270C",
+   "address": 2147886860,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Z_Button_Inventory_80062714",
+   "address": 2147886868,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Talk_80062728",
+   "address": 2147886888,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Help_80062730",
+   "address": 2147886896,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Map_80062738",
+   "address": 2147886904,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Exit_80062740",
+   "address": 2147886912,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Exit_80062748",
+   "address": 2147886920,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_at_the_Prize_Center_80062750",
+   "address": 2147886928,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Trade_tickets_for_prizes_80062768",
+   "address": 2147886952,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Your_inventory_is_empty_80062784",
+   "address": 2147886980,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Stick_Em_800627A0",
+   "address": 2147887008,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lick_Em_800627B0",
+   "address": 2147887024,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Good_luck_800627C0",
+   "address": 2147887040,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_next_round_800627CC",
+   "address": 2147887052,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_more_to_get_to_the_800627D8",
+   "address": 2147887064,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_75_points_or_800627EC",
+   "address": 2147887084,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ROUND_1_80062800",
+   "address": 2147887104,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_go_to_round_3_80062808",
+   "address": 2147887112,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_down_Score_80_points_8006281C",
+   "address": 2147887132,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_they_will_slow_you_80062834",
+   "address": 2147887156,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Don_t_eat_the_bees_80062848",
+   "address": 2147887176,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_bugs_get_faster_8006285C",
+   "address": 2147887196,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ROUND_2_80062874",
+   "address": 2147887220,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_90_points_to_win_8006287C",
+   "address": 2147887228,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_eat_them_Score_80062890",
+   "address": 2147887248,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_hit_the_fat_bugs_twice_800628A4",
+   "address": 2147887268,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_fast_now_You_must_800628BC",
+   "address": 2147887292,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_bugs_are_very_800628D0",
+   "address": 2147887312,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ROUND_3_800628E4",
+   "address": 2147887332,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_get_them_all_800628EC",
+   "address": 2147887340,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_re_going_to_have_80062900",
+   "address": 2147887360,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_bugs_yet_Good_luck_80062918",
+   "address": 2147887384,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_These_are_the_nastiest_80062930",
+   "address": 2147887408,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_BONUS_ROUND_80062948",
+   "address": 2147887432,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bug_Caught_Value_Score_80062954",
+   "address": 2147887444,
+   "size": 38,
+   "kind": "string"
+  },
+  {
+   "name": "s_Cars_8006297C",
+   "address": 2147887484,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bumper_8006298C",
+   "address": 2147887500,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_8006299C",
+   "address": 2147887516,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_get_bumped_Good_luck_800629AC",
+   "address": 2147887532,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_gold_ticket_Don_t_800629C4",
+   "address": 2147887556,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_balloons_to_get_the_800629D8",
+   "address": 2147887576,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Collect_the_most_800629EC",
+   "address": 2147887596,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_balloons_80062A00",
+   "address": 2147887616,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_collected_the_most_80062A0C",
+   "address": 2147887628,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Nice_driving_You_80062A20",
+   "address": 2147887648,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_next_time_80062A34",
+   "address": 2147887668,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_balloons_Better_luck_80062A40",
+   "address": 2147887680,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_collect_the_most_80062A58",
+   "address": 2147887704,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Too_bad_You_didn_t_80062A6C",
+   "address": 2147887724,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Hockey_80062A80",
+   "address": 2147887744,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_win_the_game_Don_t_80062A90",
+   "address": 2147887760,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_most_pucks_to_80062AA4",
+   "address": 2147887780,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Feed_your_Reptar_80062AB8",
+   "address": 2147887800,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_pucks_Great_bumping_80062ACC",
+   "address": 2147887820,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_loved_all_those_80062AE4",
+   "address": 2147887844,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_bumped_You_scored_80062AFC",
+   "address": 2147887868,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_skills_for_next_time_80062B14",
+   "address": 2147887892,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Practice_your_goalie_80062B2C",
+   "address": 2147887916,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tag_80062B44",
+   "address": 2147887940,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_balloons_so_tag_fast_80062B54",
+   "address": 2147887956,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ninjas_can_get_back_80062B6C",
+   "address": 2147887980,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_can_keep_5_pucks_80062B88",
+   "address": 2147888008,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_puck_three_times_to_win_80062BA0",
+   "address": 2147888032,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tag_each_ninja_with_a_80062BBC",
+   "address": 2147888060,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_pucks_to_tag_the_ninjas_80062BD4",
+   "address": 2147888084,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Collect_balloons_to_get_80062BF0",
+   "address": 2147888112,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Way_to_go_80062C08",
+   "address": 2147888136,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_who_runs_the_playground_80062C14",
+   "address": 2147888148,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_showed_those_ninjas_80062C30",
+   "address": 2147888176,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_them_next_time_80062C48",
+   "address": 2147888200,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_drivers_You_ll_get_80062C58",
+   "address": 2147888216,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_were_pretty_good_80062C6C",
+   "address": 2147888236,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Awww_Those_ninjas_80062C80",
+   "address": 2147888256,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Cookies_80062C98",
+   "address": 2147888280,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Toss_Your_80062CA4",
+   "address": 2147888292,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Good_Job_80062CB0",
+   "address": 2147888304,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_at_least_700_80062CBC",
+   "address": 2147888316,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_next_round_Good_luck_80062CD0",
+   "address": 2147888336,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_800_points_or_80062CE8",
+   "address": 2147888360,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_ninjas_get_faster_80062CFC",
+   "address": 2147888380,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_win_the_game_80062D14",
+   "address": 2147888404,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_score_900_points_to_80062D24",
+   "address": 2147888420,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_quick_now_You_must_80062D38",
+   "address": 2147888440,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_ninjas_are_really_80062D4C",
+   "address": 2147888460,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_fastest_ninjas_yet_80062D64",
+   "address": 2147888484,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_These_are_the_80062D78",
+   "address": 2147888504,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Toss_80062D88",
+   "address": 2147888520,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Baseball_80062D90",
+   "address": 2147888528,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_targets_to_get_to_80062D9C",
+   "address": 2147888540,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Hit_16_out_of_20_80062DB0",
+   "address": 2147888560,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_unlimited_baseballs_80062DC4",
+   "address": 2147888580,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_as_you_can_You_have_80062DDC",
+   "address": 2147888604,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Hit_as_many_targets_80062DF4",
+   "address": 2147888628,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_get_to_round_3_80062E08",
+   "address": 2147888648,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_out_of_31_targets_to_80062E18",
+   "address": 2147888664,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_as_you_can_Hit_25_80062E30",
+   "address": 2147888688,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_out_of_25_targets_80062E44",
+   "address": 2147888708,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_baseballs_Hit_20_80062E58",
+   "address": 2147888728,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_now_have_limited_80062E6C",
+   "address": 2147888748,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_fastest_targets_yet_80062E84",
+   "address": 2147888772,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Whack_A_Ninja_80062E9C",
+   "address": 2147888796,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_60_points_or_80062EAC",
+   "address": 2147888812,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_go_to_round_3_80062EC0",
+   "address": 2147888832,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_70_points_to_80062ED0",
+   "address": 2147888848,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_last_round_80062EE4",
+   "address": 2147888868,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_80_points_to_go_80062EF4",
+   "address": 2147888884,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_will_lose_points_80062F0C",
+   "address": 2147888908,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_Dummi_Bears_you_80062F20",
+   "address": 2147888928,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_faster_Don_t_hit_80062F38",
+   "address": 2147888952,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_ninjas_are_even_80062F4C",
+   "address": 2147888972,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_grand_prize_80062F60",
+   "address": 2147888992,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_90_points_to_get_80062F74",
+   "address": 2147889012,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_fast_now_Don_t_hit_80062F8C",
+   "address": 2147889036,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ROUND_4_80062FA4",
+   "address": 2147889060,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_be_faster_80062FAC",
+   "address": 2147889068,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ninjas_yet_You_have_80062FBC",
+   "address": 2147889084,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_These_are_the_fastest_80062FD4",
+   "address": 2147889108,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Popups_Whacked_Value_80062FEC",
+   "address": 2147889132,
+   "size": 39,
+   "kind": "string"
+  },
+  {
+   "name": "s_hole_in_one_80063014",
+   "address": 2147889172,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_That_was_a_80063024",
+   "address": 2147889188,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Fantastic_80063030",
+   "address": 2147889200,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_under_par_8006303C",
+   "address": 2147889212,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_scored_80063048",
+   "address": 2147889224,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_for_this_hole_80063054",
+   "address": 2147889236,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_scored_par_80063064",
+   "address": 2147889252,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Neato_80063074",
+   "address": 2147889268,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_make_par_8006307C",
+   "address": 2147889276,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_if_you_want_to_8006308C",
+   "address": 2147889292,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Practice_harder_8006309C",
+   "address": 2147889308,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_of_your_shots_800630AC",
+   "address": 2147889324,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_have_used_all_800630BC",
+   "address": 2147889340,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_for_the_course_800630D0",
+   "address": 2147889360,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_entire_course_800630E0",
+   "address": 2147889376,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_par_for_the_800630F0",
+   "address": 2147889392,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_scored_under_800630FC",
+   "address": 2147889404,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Impressive_80063110",
+   "address": 2147889424,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_do_even_better_8006311C",
+   "address": 2147889436,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_practice_you_can_8006312C",
+   "address": 2147889452,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_With_a_little_80063140",
+   "address": 2147889472,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Good_Game_80063150",
+   "address": 2147889488,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_minigolf_champion_8006315C",
+   "address": 2147889500,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_are_the_new_80063170",
+   "address": 2147889520,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_old_course_record_80063180",
+   "address": 2147889536,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_have_beaten_the_80063194",
+   "address": 2147889556,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Course_Record_XXX_800631A8",
+   "address": 2147889576,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Robosnail_800631BC",
+   "address": 2147889596,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_76_73_00_800631C8",
+   "address": 2147889608,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_800631CC",
+   "address": 2147889612,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_stop_him_800631D4",
+   "address": 2147889620,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_and_launch_fireballs_800631E4",
+   "address": 2147889636,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Paris_Use_your_claws_800631FC",
+   "address": 2147889660,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_in_the_streets_of_80063214",
+   "address": 2147889684,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Robosnail_is_loose_80063228",
+   "address": 2147889704,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Chuckie_Chan_8006323C",
+   "address": 2147889724,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_you_will_wake_up_8006324C",
+   "address": 2147889740,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_get_hit_too_much_or_80063260",
+   "address": 2147889760,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_and_board_men_Don_t_80063274",
+   "address": 2147889780,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Break_all_the_boards_8006328C",
+   "address": 2147889804,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_you_win_the_prize_800632A4",
+   "address": 2147889828,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Defeat_them_all_and_800632B8",
+   "address": 2147889848,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_a_number_of_times_800632CC",
+   "address": 2147889868,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_They_come_to_life_800632E0",
+   "address": 2147889888,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Beware_the_boardmen_800632F4",
+   "address": 2147889908,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_win_the_grand_prize_80063308",
+   "address": 2147889928,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Congratulations_You_80063320",
+   "address": 2147889952,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_boards_80063338",
+   "address": 2147889976,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_before_breaking_all_80063344",
+   "address": 2147889988,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sorry_you_woke_up_80063358",
+   "address": 2147890008,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Collection_8006336C",
+   "address": 2147890028,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_80063378",
+   "address": 2147890040,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Music_80063380",
+   "address": 2147890048,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_80063388",
+   "address": 2147890056,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Start_8006338C",
+   "address": 2147890060,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Gooey_Land_80063394",
+   "address": 2147890068,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_balloons_in_800633A8",
+   "address": 2147890088,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Find_and_pop_all_800633B8",
+   "address": 2147890104,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_at_once_to_win_800633CC",
+   "address": 2147890124,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Get_all_tunes_going_800633DC",
+   "address": 2147890140,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_start_his_tune_800633F0",
+   "address": 2147890160,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tag_a_gooey_creature_80063404",
+   "address": 2147890180,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Keep_the_music_going_8006341C",
+   "address": 2147890204,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_find_all_the_balloons_80063434",
+   "address": 2147890228,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sorry_You_did_not_8006344C",
+   "address": 2147890252,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_balloons_Good_job_80063460",
+   "address": 2147890272,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_found_all_the_80063474",
+   "address": 2147890292,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_at_the_same_time_80063488",
+   "address": 2147890312,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_creatures_to_play_8006349C",
+   "address": 2147890332,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_get_all_the_Gooey_800634B0",
+   "address": 2147890352,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_time_800634C4",
+   "address": 2147890372,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_tune_at_the_same_800634CC",
+   "address": 2147890380,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_creatures_play_their_800634E0",
+   "address": 2147890400,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_had_all_the_Gooey_800634F8",
+   "address": 2147890424,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Very_good_You_8006350C",
+   "address": 2147890444,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_red_tickets_8006351C",
+   "address": 2147890460,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_gold_tickets_80063528",
+   "address": 2147890472,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_need_80063538",
+   "address": 2147890488,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_trade_for_this_prize_80063544",
+   "address": 2147890500,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_closed_for_business_80063560",
+   "address": 2147890528,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_prize_center_is_80063578",
+   "address": 2147890552,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_0_2_Select_Trade_Exit_8006358C",
+   "address": 2147890572,
+   "size": 37,
+   "kind": "string"
+  },
+  {
+   "name": "s_Trade_Exit_800635B4",
+   "address": 2147890612,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Exit_800635C8",
+   "address": 2147890632,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Puzzle_Prize_800635D0",
+   "address": 2147890640,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Good_Luck_800635E0",
+   "address": 2147890656,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_pop_a_balloon_800635EC",
+   "address": 2147890668,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_A_wrong_guess_will_800635FC",
+   "address": 2147890684,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_piece_in_its_place_80063610",
+   "address": 2147890704,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Put_each_puzzle_80063624",
+   "address": 2147890724,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_puzzle_80063634",
+   "address": 2147890740,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Great_You_finished_80063640",
+   "address": 2147890752,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_out_of_balloons_80063654",
+   "address": 2147890772,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Awww_you_ran_80063668",
+   "address": 2147890792,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bowl_Cano_80063678",
+   "address": 2147890808,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_the_next_round_80063684",
+   "address": 2147890820,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_XXX_points_to_get_80063698",
+   "address": 2147890840,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_need_to_score_800636AC",
+   "address": 2147890860,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_into_Reptar_s_mouth_800636C0",
+   "address": 2147890880,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Get_the_balls_800636D8",
+   "address": 2147890904,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_the_last_round_800636E8",
+   "address": 2147890920,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Now_you_need_to_score_800636FC",
+   "address": 2147890940,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_balls_just_right_80063714",
+   "address": 2147890964,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Last_round_Roll_the_80063728",
+   "address": 2147890984,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_bonus_prize_80063740",
+   "address": 2147891008,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_top_corners_to_get_80063754",
+   "address": 2147891028,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_of_the_balls_in_8006376C",
+   "address": 2147891052,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bowl_Cano_Get_all_8006377C",
+   "address": 2147891068,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_sure_know_your_80063790",
+   "address": 2147891088,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Scoring_800637A4",
+   "address": 2147891108,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tongue_800637AC",
+   "address": 2147891116,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movement_800637B4",
+   "address": 2147891124,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Aim_800637C0",
+   "address": 2147891136,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Turn_800637C4",
+   "address": 2147891140,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Score_800637CC",
+   "address": 2147891148,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Off_800637D4",
+   "address": 2147891156,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Back_800637D8",
+   "address": 2147891160,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Putt_800637E0",
+   "address": 2147891168,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Kick_800637E8",
+   "address": 2147891176,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_55_70_00_800637F0",
+   "address": 2147891184,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_Left_800637F4",
+   "address": 2147891188,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Down_800637FC",
+   "address": 2147891196,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Right_80063804",
+   "address": 2147891204,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Flip_8006380C",
+   "address": 2147891212,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Forward_80063814",
+   "address": 2147891220,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Throw_8006381C",
+   "address": 2147891228,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Roll_80063824",
+   "address": 2147891236,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Exit_8006382C",
+   "address": 2147891244,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Next_80063834",
+   "address": 2147891252,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Swing_8006383C",
+   "address": 2147891260,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Launch_80063844",
+   "address": 2147891268,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Jump_Right_8006384C",
+   "address": 2147891276,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Jump_Left_80063858",
+   "address": 2147891288,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Faster_80063864",
+   "address": 2147891300,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Slower_8006386C",
+   "address": 2147891308,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Puck_80063874",
+   "address": 2147891316,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Hit_8006387C",
+   "address": 2147891324,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reset_80063880",
+   "address": 2147891328,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Camera_80063888",
+   "address": 2147891336,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Zoom_In_80063890",
+   "address": 2147891344,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Toggle_80063898",
+   "address": 2147891352,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Zoom_Out_800638A0",
+   "address": 2147891360,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Place_800638AC",
+   "address": 2147891372,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Trade_800638B4",
+   "address": 2147891380,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lick_Em_Stick_Em_800638BC",
+   "address": 2147891388,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Collection_800638D0",
+   "address": 2147891408,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Mini_Golf_800638E0",
+   "address": 2147891424,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Dream_Temple_800638EC",
+   "address": 2147891436,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Baseball_Toss_800638FC",
+   "address": 2147891452,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Toss_Your_Cookies_8006390C",
+   "address": 2147891468,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Bumper_Tag_80063920",
+   "address": 2147891488,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Bumper_Hockey_80063934",
+   "address": 2147891508,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ninja_Slide_Race_8006394C",
+   "address": 2147891532,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Gooey_Slide_80063960",
+   "address": 2147891552,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Puzzles_80063974",
+   "address": 2147891572,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Bumper_Cars_8006397C",
+   "address": 2147891580,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_vs_Robosnail_80063990",
+   "address": 2147891600,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Prize_Center_800639A4",
+   "address": 2147891620,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Spyview_800639B4",
+   "address": 2147891636,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Start_The_Music_800639BC",
+   "address": 2147891644,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Angelica_800639CC",
+   "address": 2147891660,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lil_800639D8",
+   "address": 2147891672,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Phil_800639DC",
+   "address": 2147891676,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Chuckie_800639E4",
+   "address": 2147891684,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tommy_800639EC",
+   "address": 2147891692,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_ANGELICA_800639F4",
+   "address": 2147891700,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_LIL_80063A00",
+   "address": 2147891712,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_PHIL_80063A04",
+   "address": 2147891716,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_CHUCKIE_80063A0C",
+   "address": 2147891724,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_TOMMY_80063A14",
+   "address": 2147891732,
+   "size": 9,
+   "kind": "string"
+  },
+  {
    "name": "gMainHeapName",
    "address": 2147891976,
    "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_xxxxxxxxxxxxxxxxxxxxx_80063B10",
+   "address": 2147891984,
+   "size": 22,
    "kind": "string"
   },
   {
@@ -44068,10 +46156,22 @@
    "kind": "data"
   },
   {
+   "name": "s_XXXXXXXXXXXXXXX_80063C30",
+   "address": 2147892272,
+   "size": 16,
+   "kind": "string"
+  },
+  {
    "name": "gPopupTemplate",
    "address": 2147892288,
    "size": 20,
    "kind": "data"
+  },
+  {
+   "name": "s_XXXXX_80063C54",
+   "address": 2147892308,
+   "size": 6,
+   "kind": "string"
   },
   {
    "name": "gTitleMeterTemplate",
@@ -44098,10 +46198,2692 @@
    "kind": "data"
   },
   {
+   "name": "s_0_00_80063C90",
+   "address": 2147892368,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_2_Select_Choose_80063C98",
+   "address": 2147892376,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_2_Select_Choose_0_More_80063CB0",
+   "address": 2147892400,
+   "size": 36,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_2_Select_0_Modify_80063CD4",
+   "address": 2147892436,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_Choose_80063CF0",
+   "address": 2147892464,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_0_2_Select_Choose_80063CFC",
+   "address": 2147892476,
+   "size": 28,
+   "kind": "string"
+  },
+  {
+   "name": "s_0_Select_Choose_80063D18",
+   "address": 2147892504,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_2_Select_Choose_Back_80063D30",
+   "address": 2147892528,
+   "size": 34,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_2_Select_0_Modify_Back_80063D54",
+   "address": 2147892564,
+   "size": 36,
+   "kind": "string"
+  },
+  {
+   "name": "s_Choose_Back_80063D78",
+   "address": 2147892600,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_1_0_2_Select_Choose_Back_80063D8C",
+   "address": 2147892620,
+   "size": 38,
+   "kind": "string"
+  },
+  {
+   "name": "s_0_Select_Choose_Back_80063DB4",
+   "address": 2147892660,
+   "size": 34,
+   "kind": "string"
+  },
+  {
+   "name": "s_new_note_now_80063DD8",
+   "address": 2147892696,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Do_you_want_to_create_a_80063DE8",
+   "address": 2147892712,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_2_pages_and_1_note_to_80063E00",
+   "address": 2147892736,
+   "size": 28,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rugrats_in_Paris_80063E1C",
+   "address": 2147892764,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_on_the_Controller_Pak_80063E38",
+   "address": 2147892792,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_in_Paris_game_saved_80063E50",
+   "address": 2147892816,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_There_is_not_a_Rugrats_80063E64",
+   "address": 2147892836,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_over_that_game_now_80063E7C",
+   "address": 2147892860,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Do_you_want_to_write_80063E90",
+   "address": 2147892880,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_game_is_already_saved_80063EA8",
+   "address": 2147892904,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_A_Rugrats_in_Paris_80063EC0",
+   "address": 2147892928,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Yes_80063F68",
+   "address": 2147893096,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_4e_6f_00_80063F6C",
+   "address": 2147893100,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_Quit_Game_80063F70",
+   "address": 2147893104,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Quit_Activity_80063F7C",
+   "address": 2147893116,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Continue_80063F8C",
+   "address": 2147893132,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Quit_80063F98",
+   "address": 2147893144,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Save_Game_80063FA0",
+   "address": 2147893152,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Attempt_Repair_80063FAC",
+   "address": 2147893164,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Continue_Without_Saving_80063FBC",
+   "address": 2147893180,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Create_Note_80063FD4",
+   "address": 2147893204,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Overwrite_80063FE0",
+   "address": 2147893216,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Manage_Controller_Pak_80063FEC",
+   "address": 2147893228,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Exit_80064004",
+   "address": 2147893252,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_20_00_8006400C",
+   "address": 2147893260,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_Delete_Note_80064010",
+   "address": 2147893264,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_66_00_8006401C",
+   "address": 2147893276,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_64_00_80064020",
+   "address": 2147893280,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_gjpqy_80064024",
+   "address": 2147893284,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_acemnorsuvwxz_8006402C",
+   "address": 2147893292,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_FVWR_8006403C",
+   "address": 2147893308,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_54_59_00_00_00_00_00_00_80064044",
+   "address": 2147893316,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Opening_Cinematic_80064050",
+   "address": 2147893328,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Music_Help_80064064",
+   "address": 2147893348,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Prize_Center_Help_80064074",
+   "address": 2147893364,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_SpyView_Scope_Help_80064088",
+   "address": 2147893384,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Skee_Ball_Help_8006409C",
+   "address": 2147893404,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Puzzle_Help_800640AC",
+   "address": 2147893420,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Coll_Help_800640B8",
+   "address": 2147893432,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Dream_Temple_Help_800640C8",
+   "address": 2147893448,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Chuckie_Chan_Help_800640DC",
+   "address": 2147893468,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ReptarVsSnail_Help_800640F0",
+   "address": 2147893488,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Help_80064104",
+   "address": 2147893508,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Whack_A_Ninja_Help_80064114",
+   "address": 2147893524,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Baseball_Toss_Help_80064128",
+   "address": 2147893544,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Cookies_Help_8006413C",
+   "address": 2147893564,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Tag_Help_8006414C",
+   "address": 2147893580,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Hockey_Help_8006415C",
+   "address": 2147893596,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Cars_Help_80064170",
+   "address": 2147893616,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ninja_Race_Help_80064184",
+   "address": 2147893636,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Slide_Help_80064194",
+   "address": 2147893652,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lick_Em_Help_800641A4",
+   "address": 2147893668,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Monorail_800641B4",
+   "address": 2147893684,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bumper_Tag_800641C0",
+   "address": 2147893696,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bumper_Hockey_800641CC",
+   "address": 2147893708,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Prize_Center_800641DC",
+   "address": 2147893724,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_River_Puzzle_800641EC",
+   "address": 2147893740,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Notre_Dame_Puzzle_800641FC",
+   "address": 2147893756,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Paris_Bike_Puzzle_80064210",
+   "address": 2147893776,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Paris_Puzzle_80064224",
+   "address": 2147893796,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_SpyView_Scope_80064234",
+   "address": 2147893812,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Dragon_80064244",
+   "address": 2147893828,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Village_80064258",
+   "address": 2147893848,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Windmill_8006426C",
+   "address": 2147893868,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Japan_80064280",
+   "address": 2147893888,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Gong_80064294",
+   "address": 2147893908,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Volcano_800642A4",
+   "address": 2147893924,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Paris_800642B8",
+   "address": 2147893944,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Garden_800642CC",
+   "address": 2147893964,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_OoeyGooey_800642E0",
+   "address": 2147893984,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Dream_Temple_800642F8",
+   "address": 2147894008,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Chuckie_Chan_80064308",
+   "address": 2147894024,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_vs_Robosnail_80064318",
+   "address": 2147894040,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Toss_Your_Cookies_8006432C",
+   "address": 2147894060,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Whack_A_Ninja_80064340",
+   "address": 2147894080,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bowl_Cano_80064350",
+   "address": 2147894096,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Ninja_Race_8006435C",
+   "address": 2147894108,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Slide_8006436C",
+   "address": 2147894124,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Start_the_Music_80064378",
+   "address": 2147894136,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Collection_80064390",
+   "address": 2147894160,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Baseball_Toss_800643A0",
+   "address": 2147894176,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lick_Em_Stick_Em_800643B0",
+   "address": 2147894192,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Bumper_Cars_800643C4",
+   "address": 2147894212,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Warehouse2_800643D8",
+   "address": 2147894232,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Warehouse_800643E4",
+   "address": 2147894244,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Theatre_Hub_800643F0",
+   "address": 2147894256,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ooey_Hub_800643FC",
+   "address": 2147894268,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Golf_Hub_80064408",
+   "address": 2147894280,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bumper_Hub_80064414",
+   "address": 2147894292,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Prize_Hub_80064420",
+   "address": 2147894304,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Kimi_8006442C",
+   "address": 2147894316,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Angelica_80064434",
+   "address": 2147894324,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lil_80064440",
+   "address": 2147894336,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Phil_80064444",
+   "address": 2147894340,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Chuckie_8006444C",
+   "address": 2147894348,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Tommy_80064454",
+   "address": 2147894356,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_14_8006445C",
+   "address": 2147894364,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_13_80064468",
+   "address": 2147894376,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_12_80064474",
+   "address": 2147894388,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_11_80064480",
+   "address": 2147894400,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_10_8006448C",
+   "address": 2147894412,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_9_80064498",
+   "address": 2147894424,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_8_800644A0",
+   "address": 2147894432,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_7_800644A8",
+   "address": 2147894440,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_6_800644B0",
+   "address": 2147894448,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_5_800644B8",
+   "address": 2147894456,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_4_800644C0",
+   "address": 2147894464,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_3_800644C8",
+   "address": 2147894472,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_2_800644D0",
+   "address": 2147894480,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Movie_1_800644D8",
+   "address": 2147894488,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Avalanche_800644E0",
+   "address": 2147894496,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Very_Hard_800644EC",
+   "address": 2147894508,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Hard_800644F8",
+   "address": 2147894520,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Normal_80064500",
+   "address": 2147894528,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "s_Easy_80064508",
+   "address": 2147894536,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Very_Easy_80064510",
+   "address": 2147894544,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_4f_6e_00_8006451C",
+   "address": 2147894556,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_Off_80064520",
+   "address": 2147894560,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Four_Player_Game_80064524",
+   "address": 2147894564,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Three_Player_Game_80064538",
+   "address": 2147894584,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Two_Player_Game_8006454C",
+   "address": 2147894604,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Adventure_Mode_8006455C",
+   "address": 2147894620,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Bumper_Cars_8006456C",
+   "address": 2147894636,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Start_the_Music_80064578",
+   "address": 2147894648,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Skee_Ball_80064588",
+   "address": 2147894664,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_Minigolf_Hole_x_80064594",
+   "address": 2147894676,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Lick_Em_Stick_Em_800645A8",
+   "address": 2147894696,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Retrieving_Game_Data_800645BC",
+   "address": 2147894716,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Game_Data_Restored_800645D4",
+   "address": 2147894740,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Choose_your_player_800645EC",
+   "address": 2147894764,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_and_save_the_princess_80064600",
+   "address": 2147894784,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_EUROREPTARLAND_to_defeat_80064618",
+   "address": 2147894808,
+   "size": 35,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rugrat_and_wander_8006463C",
+   "address": 2147894844,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_can_play_as_your_80064658",
+   "address": 2147894872,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_games_and_rides_in_the_80064678",
+   "address": 2147894904,
+   "size": 29,
+   "kind": "string"
+  },
+  {
+   "name": "s_the_most_red_tickets_80064698",
+   "address": 2147894936,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_who_is_the_best_by_800646B4",
+   "address": 2147894964,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_and_your_friends_can_800646D4",
+   "address": 2147894996,
+   "size": 31,
+   "kind": "string"
+  },
+  {
+   "name": "s_Socket_1_800646F4",
+   "address": 2147895028,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_plugged_into_Controller_80064700",
+   "address": 2147895040,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_you_have_a_Controller_80064718",
+   "address": 2147895064,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_This_feature_requires_80064730",
+   "address": 2147895088,
+   "size": 27,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sockets_1_and_2_8006474C",
+   "address": 2147895116,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_have_Controllers_80064760",
+   "address": 2147895136,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_This_feature_requires_80064774",
+   "address": 2147895156,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sockets_1_2_and_3_80064790",
+   "address": 2147895184,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sockets_1_2_3_and_4_800647A8",
+   "address": 2147895208,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_gold_ticket_for_it_800647C0",
+   "address": 2147895232,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_I_d_even_trade_this_800647D4",
+   "address": 2147895252,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Reptar_Basketball_800647E8",
+   "address": 2147895272,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_I_wish_I_had_a_800647FC",
+   "address": 2147895292,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_to_trade_for_this_prize_8006480C",
+   "address": 2147895308,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Are_you_sure_you_want_80064828",
+   "address": 2147895336,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_tickets_for_this_prize_80064840",
+   "address": 2147895360,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_do_not_have_enough_80064858",
+   "address": 2147895384,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_Enjoy_your_prize_80064870",
+   "address": 2147895408,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_Thank_you_80064884",
+   "address": 2147895428,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_LICENSED_BY_NINTENDO_80064890",
+   "address": 2147895440,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_THQ_Inc_All_rights_800648A8",
+   "address": 2147895464,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_THQ_are_registered_800648C8",
+   "address": 2147895496,
+   "size": 33,
+   "kind": "string"
+  },
+  {
+   "name": "s_Klasky_Csupo_Inc_The_THQ_800648EC",
+   "address": 2147895532,
+   "size": 36,
+   "kind": "string"
+  },
+  {
+   "name": "s_International_Inc_80064910",
+   "address": 2147895568,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_and_logos_are_trademarks_80064930",
+   "address": 2147895600,
+   "size": 35,
+   "kind": "string"
+  },
+  {
+   "name": "s_and_all_related_80064954",
+   "address": 2147895636,
+   "size": 36,
+   "kind": "string"
+  },
+  {
+   "name": "s_reserved_Nickelodeon_80064978",
+   "address": 2147895672,
+   "size": 33,
+   "kind": "string"
+  },
+  {
+   "name": "s_International_Inc_All_8006499C",
+   "address": 2147895708,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_Paramount_Pictures_and_800649BC",
+   "address": 2147895740,
+   "size": 30,
+   "kind": "string"
+  },
+  {
+   "name": "s_Viacom_International_Inc_800649DC",
+   "address": 2147895772,
+   "size": 32,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rugrats_in_Paris_The_800649FC",
+   "address": 2147895804,
+   "size": 32,
+   "kind": "string"
+  },
+  {
+   "name": "s_by_Factor_5_80064A1C",
+   "address": 2147895836,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_Musyx_Audio_Tools_80064A2C",
+   "address": 2147895852,
+   "size": 27,
+   "kind": "string"
+  },
+  {
+   "name": "s_LLC_All_rights_reserved_80064A48",
+   "address": 2147895880,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_LucasArts_Entertainment_80064A64",
+   "address": 2147895908,
+   "size": 32,
+   "kind": "string"
+  },
+  {
+   "name": "s_1998_Factor_5_LLC_and_80064A84",
+   "address": 2147895940,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_LucasArts_Entertainment_80064A9C",
+   "address": 2147895964,
+   "size": 33,
+   "kind": "string"
+  },
+  {
+   "name": "s_licensed_by_Factor_5_and_80064AC0",
+   "address": 2147896000,
+   "size": 25,
+   "kind": "string"
+  },
+  {
+   "name": "s_Voice_Compression_80064ADC",
+   "address": 2147896028,
+   "size": 29,
+   "kind": "string"
+  },
+  {
+   "name": "s_been_corrupted_80064AFC",
+   "address": 2147896060,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_retrieved_has_80064B0C",
+   "address": 2147896076,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_data_80064B1C",
+   "address": 2147896092,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_now_80064B28",
+   "address": 2147896104,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_You_may_insert_a_new_80064B3C",
+   "address": 2147896124,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_loss_of_data_80064B54",
+   "address": 2147896148,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Repairing_may_cause_80064B64",
+   "address": 2147896164,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_been_detected_80064B78",
+   "address": 2147896184,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_has_80064B88",
+   "address": 2147896200,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_A_physically_damaged_80064B9C",
+   "address": 2147896220,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_An_electronically_80064BB4",
+   "address": 2147896244,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_to_save_80064BD0",
+   "address": 2147896272,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Please_insert_a_80064BE8",
+   "address": 2147896296,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Game_cannot_be_saved_80064BF8",
+   "address": 2147896312,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_No_Controller_Pak_80064C10",
+   "address": 2147896336,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_saved_game_80064C24",
+   "address": 2147896356,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_a_Rugrats_in_Paris_80064C30",
+   "address": 2147896368,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_with_80064C44",
+   "address": 2147896388,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Game_cannot_be_loaded_80064C58",
+   "address": 2147896408,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rumble_Pak_detected_80064C70",
+   "address": 2147896432,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_N64_Transfer_Pak_80064C88",
+   "address": 2147896456,
+   "size": 27,
+   "kind": "string"
+  },
+  {
+   "name": "s_want_to_use_it_80064CA4",
+   "address": 2147896484,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_detected_Do_you_80064CB4",
+   "address": 2147896500,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Pak_has_been_80064CC8",
+   "address": 2147896520,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_A_new_Controller_80064CD8",
+   "address": 2147896536,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_in_Controller_1_80064CEC",
+   "address": 2147896556,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_on_the_Controller_Pak_80064D00",
+   "address": 2147896576,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_in_Paris_game_saved_80064D18",
+   "address": 2147896600,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_There_is_not_a_Rugrats_80064D2C",
+   "address": 2147896620,
+   "size": 23,
+   "kind": "string"
+  },
+  {
+   "name": "s_2_pages_and_1_note_to_80064D44",
+   "address": 2147896644,
+   "size": 28,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rugrats_in_Paris_80064D60",
+   "address": 2147896672,
+   "size": 26,
+   "kind": "string"
+  },
+  {
+   "name": "s_Not_enough_pages_in_the_80064D7C",
+   "address": 2147896700,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_is_full_80064D94",
+   "address": 2147896724,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Attempting_Repair_80064DAC",
+   "address": 2147896748,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_been_repaired_80064DC4",
+   "address": 2147896772,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_1_has_80064DD4",
+   "address": 2147896788,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_The_Controller_Pak_in_80064DE8",
+   "address": 2147896808,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_not_repaired_80064E00",
+   "address": 2147896832,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_1_was_80064E10",
+   "address": 2147896848,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_on_this_system_80064E24",
+   "address": 2147896868,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_designed_for_use_80064E34",
+   "address": 2147896884,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_This_game_is_not_80064E48",
+   "address": 2147896904,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Socket_1_80064E5C",
+   "address": 2147896924,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_connected_to_80064E74",
+   "address": 2147896948,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_No_Controller_is_80064E84",
+   "address": 2147896964,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_Controller_Pak_Menu_80064E98",
+   "address": 2147896984,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_Pages_80064EAC",
+   "address": 2147897004,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "s_Ext_80064EB4",
+   "address": 2147897012,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Note_Name_80064EB8",
+   "address": 2147897016,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_PPP_80064EC4",
+   "address": 2147897028,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_45_00_80064EC8",
+   "address": 2147897032,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_NNNNNNNNNNNNNNNN_80064ECC",
+   "address": 2147897036,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_FFF_80064EE0",
+   "address": 2147897056,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Unused_Pages_80064EE4",
+   "address": 2147897060,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_delete_this_note_80064EF4",
+   "address": 2147897076,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_you_want_to_80064F08",
+   "address": 2147897096,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_Are_you_sure_80064F14",
+   "address": 2147897108,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_been_deleted_80064F24",
+   "address": 2147897124,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_This_note_has_80064F34",
+   "address": 2147897140,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_not_deleted_80064F44",
+   "address": 2147897156,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_This_note_was_80064F54",
+   "address": 2147897172,
+   "size": 17,
+   "kind": "string"
+  },
+  {
    "name": "gTextCharTable",
    "address": 2147897276,
    "size": 52,
    "kind": "data"
+  },
+  {
+   "name": "s_ahPrizeHelmet_80064FF0",
+   "address": 2147897328,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPrizePurchase_80065000",
+   "address": 2147897344,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPrizeToggle_80065010",
+   "address": 2147897360,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPrizeDenied_80065020",
+   "address": 2147897376,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPuzzlePop_80065030",
+   "address": 2147897392,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPuzzleTurn_8006503C",
+   "address": 2147897404,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPuzzlePlace_8006504C",
+   "address": 2147897420,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfRightFootCave_8006505C",
+   "address": 2147897436,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfRightFoot_80065070",
+   "address": 2147897456,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfLeftFootCave_80065080",
+   "address": 2147897472,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfLeftFoot_80065094",
+   "address": 2147897492,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfWindmill_800650A4",
+   "address": 2147897508,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfDoorSwing2_800650B4",
+   "address": 2147897524,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfDoorSwing1_800650C8",
+   "address": 2147897544,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfDoorSwing_800650DC",
+   "address": 2147897564,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfGongSwing_800650EC",
+   "address": 2147897580,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfGong_800650FC",
+   "address": 2147897596,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfInCup_80065108",
+   "address": 2147897608,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfHitWall_80065114",
+   "address": 2147897620,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfPutt_80065124",
+   "address": 2147897636,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGolfClap_80065130",
+   "address": 2147897648,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanNinjaStep2_8006513C",
+   "address": 2147897660,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanNinjaStep1_80065150",
+   "address": 2147897680,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanWindowShatter_80065164",
+   "address": 2147897700,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCreak4_80065178",
+   "address": 2147897720,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCreak3_80065188",
+   "address": 2147897736,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCreak2_80065198",
+   "address": 2147897752,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCreak1_800651A8",
+   "address": 2147897768,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCreak_800651B8",
+   "address": 2147897784,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanStepRight_800651C4",
+   "address": 2147897796,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanStepLeft_800651D4",
+   "address": 2147897812,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanHitThud2_800651E4",
+   "address": 2147897828,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanHitThud1_800651F4",
+   "address": 2147897844,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical6_80065204",
+   "address": 2147897860,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical5_80065214",
+   "address": 2147897876,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical4_80065224",
+   "address": 2147897892,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical3_80065234",
+   "address": 2147897908,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical2_80065244",
+   "address": 2147897924,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical1_80065254",
+   "address": 2147897940,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanMystical_80065264",
+   "address": 2147897956,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanNinjaPop_80065274",
+   "address": 2147897972,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanDoorOpen_80065284",
+   "address": 2147897988,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanVaseBreak_80065294",
+   "address": 2147898004,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanKarateChop_800652A4",
+   "address": 2147898020,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanCookieThrow_800652B8",
+   "address": 2147898040,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahChanBoardBreak_800652CC",
+   "address": 2147898060,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboPrincess_800652E0",
+   "address": 2147898080,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboReptarDie_800652F0",
+   "address": 2147898096,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboSwing2_80065300",
+   "address": 2147898112,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboSwing1_80065310",
+   "address": 2147898128,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboSwing_80065320",
+   "address": 2147898144,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboCrateBreak_8006532C",
+   "address": 2147898156,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboCrateGrow_80065340",
+   "address": 2147898176,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRoboMove_80065350",
+   "address": 2147898192,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarSiren2_8006535C",
+   "address": 2147898204,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarSiren1_8006536C",
+   "address": 2147898220,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarSiren_8006537C",
+   "address": 2147898236,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarStepRight_8006538C",
+   "address": 2147898252,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarStepLeft_800653A0",
+   "address": 2147898272,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarStomp_800653B4",
+   "address": 2147898292,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarMissleHit_800653C4",
+   "address": 2147898308,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarMissleFly_800653D8",
+   "address": 2147898328,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarMissleShoot_800653EC",
+   "address": 2147898348,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballFly_80065400",
+   "address": 2147898368,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballShoot_80065414",
+   "address": 2147898388,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballHit3_8006542C",
+   "address": 2147898412,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballHit2_80065444",
+   "address": 2147898436,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballHit1_8006545C",
+   "address": 2147898460,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarFireballHit_80065474",
+   "address": 2147898484,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarClockTower_80065488",
+   "address": 2147898504,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahReptarCopterLoop_8006549C",
+   "address": 2147898524,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieDoorOpen_800654B0",
+   "address": 2147898544,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieDoorClose_800654C4",
+   "address": 2147898564,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieWarning_800654D8",
+   "address": 2147898584,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieThrow_800654E8",
+   "address": 2147898600,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieHitTarget_800654F8",
+   "address": 2147898616,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahCookieHitWall_8006550C",
+   "address": 2147898636,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackPopup_8006551C",
+   "address": 2147898652,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackGooHit_8006552C",
+   "address": 2147898668,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackSplat_8006553C",
+   "address": 2147898684,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackSwing_8006554C",
+   "address": 2147898700,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackMissTarget_8006555C",
+   "address": 2147898716,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackHitGoodTarget3_80065570",
+   "address": 2147898736,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackHitGoodTarget2_80065588",
+   "address": 2147898760,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackHitGoodTarget1_800655A0",
+   "address": 2147898784,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackHitGoodTarget_800655B8",
+   "address": 2147898808,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWhackHitBadTarget_800655D0",
+   "address": 2147898832,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSkeeballVolcano_800655E4",
+   "address": 2147898852,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSkeeballInHole_800655F8",
+   "address": 2147898872,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSkeeballBounce_8006560C",
+   "address": 2147898892,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSkeeballThump_80065620",
+   "address": 2147898912,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSkeeballRoll_80065630",
+   "address": 2147898928,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyFalls_80065640",
+   "address": 2147898944,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyBump_8006564C",
+   "address": 2147898956,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeySpin_80065658",
+   "address": 2147898968,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyGurgle_80065664",
+   "address": 2147898980,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyDrip_80065674",
+   "address": 2147898996,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeySlosh_80065680",
+   "address": 2147899008,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeySplat_8006568C",
+   "address": 2147899020,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyBoatIdle_80065698",
+   "address": 2147899032,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyBoatGo_800656A8",
+   "address": 2147899048,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyMusicOff_800656B8",
+   "address": 2147899064,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyBalloonPop_800656C8",
+   "address": 2147899080,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyConfettiDrips1_800656DC",
+   "address": 2147899100,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahOoeyConfettiDrips_800656F4",
+   "address": 2147899124,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballHitBell_80065708",
+   "address": 2147899144,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballBlimp_8006571C",
+   "address": 2147899164,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballPlane_8006572C",
+   "address": 2147899180,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballTrain_8006573C",
+   "address": 2147899196,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballCar_8006574C",
+   "address": 2147899212,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballTruck_8006575C",
+   "address": 2147899228,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballHit2_8006576C",
+   "address": 2147899244,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballHit1_8006577C",
+   "address": 2147899260,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballHit_8006578C",
+   "address": 2147899276,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballMiss_8006579C",
+   "address": 2147899292,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBaseballThrow_800657AC",
+   "address": 2147899308,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLickemDrip4_800657BC",
+   "address": 2147899324,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLickemDrip3_800657CC",
+   "address": 2147899340,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLickemDrip2_800657DC",
+   "address": 2147899356,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLickemDrip1_800657EC",
+   "address": 2147899372,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLickemDrip_800657FC",
+   "address": 2147899388,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogZap_8006580C",
+   "address": 2147899404,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogBurp2_80065818",
+   "address": 2147899416,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogBurp1_80065824",
+   "address": 2147899428,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogBurp_80065830",
+   "address": 2147899440,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogScore3_8006583C",
+   "address": 2147899452,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogScore2_8006584C",
+   "address": 2147899468,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogScore1_8006585C",
+   "address": 2147899484,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogScore_8006586C",
+   "address": 2147899500,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahFrogLose_80065878",
+   "address": 2147899512,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBugZap_80065884",
+   "address": 2147899524,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGrabBug_80065890",
+   "address": 2147899536,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTongueSlurp_8006589C",
+   "address": 2147899548,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTongueOut_800658AC",
+   "address": 2147899564,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBugBuzzHigh_800658B8",
+   "address": 2147899576,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBugBuzzLow_800658C8",
+   "address": 2147899592,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBugBuzz_800658D8",
+   "address": 2147899608,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperCrateBreak_800658E4",
+   "address": 2147899620,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperLoseBalloon_800658F8",
+   "address": 2147899640,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperSpeedUp_8006590C",
+   "address": 2147899660,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperSlowDown_8006591C",
+   "address": 2147899676,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperEngineLoop_80065930",
+   "address": 2147899696,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperGoal_80065944",
+   "address": 2147899716,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperNinjaScore_80065954",
+   "address": 2147899732,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperCheer_80065968",
+   "address": 2147899752,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperCrateGrow_80065978",
+   "address": 2147899768,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBrakeScreech_8006598C",
+   "address": 2147899788,
+   "size": 21,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBalloonPop_800659A4",
+   "address": 2147899812,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBoing7_800659B8",
+   "address": 2147899832,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBoing3_800659C8",
+   "address": 2147899848,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBoing2_800659D8",
+   "address": 2147899864,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBoing1_800659E8",
+   "address": 2147899880,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBumperBoing_800659F8",
+   "address": 2147899896,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubWarehouse_80065A08",
+   "address": 2147899912,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubDenied_80065A18",
+   "address": 2147899928,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubWaterfall_80065A24",
+   "address": 2147899940,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubBugBuzz_80065A34",
+   "address": 2147899956,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubGooSplat_80065A44",
+   "address": 2147899972,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahHubGooDrip_80065A54",
+   "address": 2147899988,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahJungleLoop_80065A64",
+   "address": 2147900004,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahForestLoop_80065A74",
+   "address": 2147900020,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMonorailSlow_80065A84",
+   "address": 2147900036,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMonorailFast_80065A94",
+   "address": 2147900052,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMonorailBrake_80065AA4",
+   "address": 2147900068,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahBonusRound_80065AB4",
+   "address": 2147900084,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMenuSwirlDown_80065AC4",
+   "address": 2147900100,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahWaterfall_80065AD4",
+   "address": 2147900116,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMenuTurn_80065AE0",
+   "address": 2147900128,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPoof_80065AEC",
+   "address": 2147900140,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPickup_80065AFC",
+   "address": 2147900156,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSelectUp_80065B0C",
+   "address": 2147900172,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSelectRight_80065B18",
+   "address": 2147900184,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSelectLeft_80065B28",
+   "address": 2147900200,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahSelectDown_80065B38",
+   "address": 2147900216,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceB3_80065B48",
+   "address": 2147900232,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceB2_80065B58",
+   "address": 2147900248,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceB1_80065B68",
+   "address": 2147900264,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceB_80065B78",
+   "address": 2147900280,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceA3_80065B88",
+   "address": 2147900296,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceA2_80065B98",
+   "address": 2147900312,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceA1_80065BA8",
+   "address": 2147900328,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahTicketPlaceA_80065BB8",
+   "address": 2147900344,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRedTicketSwirl_80065BC8",
+   "address": 2147900360,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRedTicketShimmer_80065BDC",
+   "address": 2147900380,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRightFootCave_80065BF0",
+   "address": 2147900400,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahRightFoot_80065C00",
+   "address": 2147900416,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLeftFootCave_80065C0C",
+   "address": 2147900428,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahLeftFoot_80065C1C",
+   "address": 2147900444,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPrintScr_80065C28",
+   "address": 2147900456,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahPerfectScore_80065C34",
+   "address": 2147900468,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGoldTicketShimmer_80065C44",
+   "address": 2147900484,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGoldTicketSwirl_80065C58",
+   "address": 2147900504,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGoldTicketGlitter_80065C6C",
+   "address": 2147900524,
+   "size": 20,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahGoldTicketWon_80065C80",
+   "address": 2147900544,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMenuChoose_80065C90",
+   "address": 2147900560,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahMenuBack_80065CA0",
+   "address": 2147900576,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_ahNoSound_80065CAC",
+   "address": 2147900588,
+   "size": 10,
+   "kind": "string"
   },
   {
    "name": "gMenuWidgetPositions",
@@ -44182,6 +48964,12 @@
    "kind": "data"
   },
   {
+   "name": "s_XXXXX_80065EF8",
+   "address": 2147901176,
+   "size": 6,
+   "kind": "string"
+  },
+  {
    "name": "gScoreNumberSpriteTemplate",
    "address": 2147901184,
    "size": 24,
@@ -44204,6 +48992,114 @@
    "address": 2147901224,
    "size": 8,
    "kind": "data"
+  },
+  {
+   "name": "s_Exit_80065F30",
+   "address": 2147901232,
+   "size": 5,
+   "kind": "string"
+  },
+  {
+   "name": "s_Test_Music_XXX_80065F38",
+   "address": 2147901240,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "s_Test_SFX_80065F48",
+   "address": 2147901256,
+   "size": 43,
+   "kind": "string"
+  },
+  {
+   "name": "s_Load_Level_80065F74",
+   "address": 2147901300,
+   "size": 40,
+   "kind": "string"
+  },
+  {
+   "name": "s_20_00_80065F9C",
+   "address": 2147901340,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "s_Options_80065FA0",
+   "address": 2147901344,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "s_Sound_Test_80065FA8",
+   "address": 2147901352,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "s_Rugrat_80065FB4",
+   "address": 2147901364,
+   "size": 28,
+   "kind": "string"
+  },
+  {
+   "name": "s_Level_80065FD0",
+   "address": 2147901392,
+   "size": 43,
+   "kind": "string"
+  },
+  {
+   "name": "s_Press_Start_80065FFC",
+   "address": 2147901436,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "s_4f_6b_00_80066008",
+   "address": 2147901448,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_4e_6f_00_8006600C",
+   "address": 2147901452,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "s_Yes_80066010",
+   "address": 2147901456,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "s_Continue_80066014",
+   "address": 2147901460,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "s_Attempt_Repair_80066020",
+   "address": 2147901472,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "s_Continue_Without_Saving_80066030",
+   "address": 2147901488,
+   "size": 24,
+   "kind": "string"
+  },
+  {
+   "name": "s_Manage_Controller_Pak_80066048",
+   "address": 2147901512,
+   "size": 22,
+   "kind": "string"
+  },
+  {
+   "name": "s_Delete_Note_80066060",
+   "address": 2147901536,
+   "size": 13,
+   "kind": "string"
   },
   {
    "name": "gDoubleConst_1_0",
@@ -55510,8 +60406,8 @@
   },
   {
    "address": 2148269753,
-   "type": "u8",
-   "source": "agent"
+   "type": "volatile char",
+   "source": "match"
   },
   {
    "address": 2148270010,
@@ -56015,8 +60911,8 @@
   },
   {
    "address": 2148627120,
-   "type": "void *",
-   "source": "agent"
+   "type": "char[]",
+   "source": "match"
   },
   {
    "address": 2148627124,
@@ -56496,7 +61392,7 @@
   {
    "address": 2148646524,
    "type": "s32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148646528,
@@ -63186,6 +68082,1580 @@
    "polished": true
   }
  ],
+ "source_folders": {
+  "__osCheckId": "libultra",
+  "__osCheckPackId": "libultra",
+  "__osContAddressCrc": "libultra",
+  "__osContDataCrc": "libultra",
+  "__osDequeueThread": "libultra",
+  "__osDevMgrMain": "libultra",
+  "__osEPiRawReadIo": "libultra",
+  "__osEPiRawWriteIo": "libultra",
+  "__osGetId": "libultra",
+  "__osInsertTimer": "libultra",
+  "__osMotorAccess": "libultra",
+  "__osPackReadData": "libultra",
+  "__osPackRequestData": "libultra",
+  "__osPfsGetOneChannelData": "libultra",
+  "__osPfsRWInode": "libultra",
+  "__osPfsSelectBank": "libultra",
+  "__osRepairPackId": "libultra",
+  "__osResetGlobalIntMask": "libultra",
+  "__osSetGlobalIntMask": "libultra",
+  "__osSiGetAccess": "libultra",
+  "__osSiRawStartDma": "libultra",
+  "__osSiRelAccess": "libultra",
+  "__osSpRawStartDma": "libultra",
+  "__osSpSetPc": "libultra",
+  "__osTimerInterrupt": "libultra",
+  "__osViInit": "libultra",
+  "__osViSwapContext": "libultra",
+  "aabbOverlaps": "collision",
+  "acquireDefaultSpriteSlot": "util",
+  "acquireDisplayListBuffer": "gfx",
+  "acquireHeaderResources": "resource",
+  "acquireResourceEntry": "audio",
+  "acquireResourceList": "audio",
+  "acquireSecondaryResources": "resource",
+  "activateSequencePlayer": "audio",
+  "actorHandleLandingOrTrigger": "actor",
+  "addFloatArray": "math",
+  "addFloatArrayAlt": "math",
+  "addLightNode": "gfx",
+  "addOwnerSlotEntry": "core",
+  "addPlayerCounter": "actor",
+  "addPolarOffsetXZ": "math",
+  "addPolarOffsetXZAlt": "math",
+  "addPolarOffsetXZCopy": "math",
+  "addResourceRequest": "resource",
+  "addScalarToFloats": "math",
+  "addToFloatArray": "math",
+  "addVec4": "math",
+  "adjustMenuItemUnlessHeld": "menu",
+  "adjustMenuItemValue": "menu",
+  "adjustMenuValueOrMarkDirty": "menu",
+  "adjustVoiceLevelAndRefreshClip": "audio",
+  "advanceDataBankByTicks": "audio",
+  "advanceDataBankPlayback": "audio",
+  "advanceEffectOffsets": "fx",
+  "advanceIfTypeMatches": "script",
+  "advanceLoopPosition": "audio",
+  "advanceRacerRow": "util",
+  "advanceRangeValue": "util",
+  "advanceSequenceRowTimers": "audio",
+  "advanceSequenceTracks": "audio",
+  "advanceSpriteBackdropFade": "gfx",
+  "advanceSpriteLayer": "fx",
+  "advanceStreamStateToThree": "audio",
+  "advanceTitleTransition": "menu",
+  "advanceTransitionProgress": "menu",
+  "aiDeviceBusy": "libultra",
+  "aimActorAtTarget": "actor",
+  "aimEffectMtxAtTarget": "fx",
+  "allocAudioBlock": "audio",
+  "allocChainPoolNode": "script",
+  "allocChunkData": "heap",
+  "allocChunkPoolNode": "script",
+  "allocEntryRecord": "script",
+  "allocFreeEntry": "script",
+  "allocLightNode": "gfx",
+  "allocPoolNode": "script",
+  "allocSoundEntity": "audio/sfx",
+  "allocSpriteSlot": "gfx",
+  "allocStreamEntry": "resource",
+  "allocVoiceNode": "audio",
+  "allocVoiceSlot": "audio",
+  "allocZeroedChunk": "util",
+  "animSampleTrack": "actor",
+  "animateMenuCursor": "menu",
+  "animateMenuItemSlide": "util",
+  "appendBackdropDl": "gfx/dl",
+  "appendSelectedListLabel": "menu",
+  "appendSelectedSfxLabel": "menu",
+  "applyEntityTracks": "script",
+  "applyFlagCommand": "script",
+  "applyScriptNodeColorDeltas": "script",
+  "applySequenceChannelMode": "audio",
+  "applyToObjectsById": "script",
+  "applyToScriptNodesById": "script",
+  "applyToScriptNodesInGroup": "script",
+  "applyToSpriteGroup": "gfx",
+  "applyToSpritesInGroup": "gfx",
+  "applyTrackFrameCommand": "script",
+  "applyTurnInput": "util",
+  "approxXZDistance": "math",
+  "assignDataBankSerial": "audio",
+  "atan2": "math",
+  "audioApplyVoiceConfig": "audio",
+  "audioClearVoiceClips": "audio",
+  "audioCmdNoteOn": "audio",
+  "audioFreeHook": "audio",
+  "audioInitBufferPool": "audio",
+  "audioInitNodePool": "audio",
+  "audioInitSlotPool": "audio",
+  "audioInitState": "audio",
+  "audioInitVoices": "audio",
+  "audioPitchUpSemitone": "audio",
+  "audioReleaseBuffer": "audio",
+  "audioReleaseVoice": "audio",
+  "audioSetupRateBuffer": "audio",
+  "audioShutdown": "audio",
+  "audioShutdownHook": "audio",
+  "audioShutdownIfReady": "audio",
+  "audioSilenceThread": "audio",
+  "audioUpdateClipSelection": "audio",
+  "audioVoiceApplyEnvelope": "audio",
+  "audioVoiceIsActive": "audio",
+  "audioVoiceSetFxLevel": "audio",
+  "audioVoiceSetPan": "audio",
+  "audioVoiceSetPitch": "audio",
+  "audioVoiceSetVolume": "audio",
+  "audioVoiceSetup": "audio",
+  "audioVoiceStepTimer": "audio",
+  "audioVoicesIdle": "audio",
+  "beginDisplayList": "gfx",
+  "beginStreamFile": "resource",
+  "beginStreamRead": "resource",
+  "beginTextBuffer": "util",
+  "binarySearchRecords": "util",
+  "bootGameSystems": "core",
+  "bootSystem": "core",
+  "bounceActorInBox": "physics",
+  "bounceActorOnHit": "physics",
+  "bounceActorOnHitMtx": "physics",
+  "bounceObjCoord": "physics",
+  "bounceOffBarrier": "physics",
+  "boxVisibleWithDepth": "collision",
+  "boxesOverlap": "collision",
+  "buildAxisTransform": "math",
+  "buildBackdropDisplayList": "gfx/dl",
+  "buildChunkDisplayList": "gfx/dl",
+  "buildEntityRotationMatrix": "physics",
+  "buildEulerMatrix": "math",
+  "buildEulerMatrixReversed": "math",
+  "buildFrameSetupDl": "gfx/dl",
+  "buildLookAtMatrix": "math",
+  "buildQuadDisplayList": "gfx",
+  "buildQuadPackets": "gfx",
+  "buildRenderDisplayList": "gfx",
+  "buildTiledSpriteDisplayList": "gfx/dl",
+  "buildTransformMtx": "math",
+  "cacheScreenHalfSize": "camera",
+  "callUpdateCallback": "script",
+  "captureTaskContextTemplate": "core",
+  "checkEffectFloorHit": "fx",
+  "checkHeapBlockGuards": "core",
+  "checkMemCardStatus": "memcard",
+  "checkMenuIndexStep": "menu",
+  "checkPointAgainstFacePlanes": "collision",
+  "checkPortalTrigger": "util",
+  "checkRacerLapCrossed": "util",
+  "checkWaypointProximity": "util",
+  "chooseAimTarget": "actor",
+  "claimFreeSlotIndex": "util",
+  "claimOverlappingEffect": "fx",
+  "claimSteerOverlapEffect": "fx",
+  "claimVoiceSlot": "audio",
+  "clampVec3Unit": "math",
+  "clearActiveMenuSlot": "menu",
+  "clearAltMenuFlagAndPop": "menu",
+  "clearAudioVoiceState": "audio",
+  "clearAudioVoices": "audio",
+  "clearDmaQueueReady": "audio",
+  "clearEntryFlags": "script",
+  "clearEntryPool": "core",
+  "clearEntryPoolFlags": "core",
+  "clearFirstType3TaskFlag": "util",
+  "clearFlagsFromCursor": "script",
+  "clearFrameCallback": "core",
+  "clearLinkTagBit": "script",
+  "clearLinkedFlagBit0": "script",
+  "clearMemCardReady": "memcard",
+  "clearMenuSprites": "menu",
+  "clearRequestDoneAndAck": "resource",
+  "clearSceneResources": "resource",
+  "clearSlotFlag": "core",
+  "clearSpriteDimmed": "fx",
+  "clearSpriteFlags5": "fx",
+  "clearSpriteLayer": "fx",
+  "clearSpriteLowFlags": "gfx",
+  "clearSpriteSequenceFlag8": "actor",
+  "clearStreamErrorFlag": "resource",
+  "clearStreamFlags": "resource",
+  "clearTrackUnk14": "script",
+  "clearVoiceClip": "audio",
+  "clearVoiceState": "audio",
+  "closeMenuToTitle": "menu",
+  "collectEntityMeshHits": "collision",
+  "collectOverlapSlots": "collision",
+  "compareEntryKey": "audio",
+  "compareMemory": "util",
+  "compareSceneGroupKey": "audio",
+  "compareSoundRecordId": "audio",
+  "compareSoundRecordKey": "audio",
+  "compareU16Key": "audio",
+  "compareWordArrays": "math",
+  "compareWordArraysAlt": "math",
+  "computeChannelModulation": "audio",
+  "computePitchStep": "audio",
+  "computePointLighting": "gfx",
+  "computeSaveChecksum": "memcard",
+  "computeSourceAttenuation": "audio",
+  "computeSteerHeading": "actor",
+  "computeTweenVelocity": "actor",
+  "computeVoiceGains": "audio",
+  "computeVoiceLevel": "audio",
+  "computeVoicePitchKey": "audio",
+  "consumeChunkBytes": "resource",
+  "consumeSfxChunk": "audio/sfx",
+  "convertNumberToDigits": "util",
+  "copyAudioConfig": "audio",
+  "copyBaseParamsToSlot": "audio",
+  "copyMidiController": "audio",
+  "copyNoteControllers": "audio",
+  "copyOrBuildMtx": "math",
+  "copySpawnPosition": "util",
+  "copyWords": "resource",
+  "cordicAtanVectoring": "math",
+  "cosRad": "math",
+  "countHeapRegionNodes": "core",
+  "countListNodes": "util",
+  "countMenuItems": "menu",
+  "countdownTask": "gfx",
+  "createEffectObject": "fx",
+  "createEffectTask": "core",
+  "crossVec3": "math",
+  "cullObjectQueue": "script",
+  "dataBankBufSize": "audio",
+  "dataBankUpdateSlot": "audio",
+  "deactivateAudioVoice": "audio",
+  "debugPortSendValue": "util",
+  "debugPrintHeapRegion": "core",
+  "debugPrintNoop": "util",
+  "debugPrintStub": "util",
+  "decSubObjectRefCount": "script",
+  "decodeAudioSubframes": "audio",
+  "decodeTextChars": "util",
+  "decodeTextureBlocks": "gfx",
+  "decodeTrackCommand": "script",
+  "defaultEntryEnter": "script",
+  "delayFrames": "util",
+  "delaySpriteLayer": "fx",
+  "delaySpriteLayerLong": "fx",
+  "deleteMemCardFile": "memcard",
+  "dequantizeSpectralSlot": "audio",
+  "disableBackdrop": "gfx",
+  "dispatchScriptOp": "script",
+  "dispatchSfxVariant": "audio/sfx",
+  "dispatchStreamCommand": "script",
+  "dispatchStreamOpcode": "script",
+  "dispatchVectorOpcode": "script",
+  "dmaReadRom": "resource",
+  "dmaRomToRam": "audio",
+  "drainPendingFrees": "resource",
+  "drainPendingObjects": "script",
+  "drawBackdropTask": "gfx",
+  "drawModelPass": "gfx",
+  "drawObjectList": "gfx",
+  "drawResourceRequest": "resource",
+  "drawSpriteTask": "gfx/dl",
+  "echoTextChar": "util",
+  "effectFadeTask": "gfx",
+  "emitIrisScissor": "gfx/dl",
+  "emitIrisWipeDisplayList": "gfx/dl",
+  "emitModelDrawList": "gfx",
+  "emitShadedQuad": "gfx/dl",
+  "emitShadedTriangle": "gfx",
+  "emitSparkBurst": "fx",
+  "emitTextCommand": "util",
+  "emitTextureLoadCommands": "gfx/dl",
+  "emitTexturedQuad": "gfx",
+  "emitTexturedTriangle": "gfx",
+  "emitTrailSegment": "fx",
+  "emitTriDisplayList": "gfx",
+  "emitTriangleCmds": "gfx",
+  "emitVehicleParticles": "fx",
+  "enableBackdrop": "gfx",
+  "endCurrentTask": "core",
+  "enqueueDmaRequest": "audio",
+  "enterHeapRegion": "heap",
+  "enterScene": "core",
+  "enterSelectedSubMenu": "menu",
+  "entityOverlapsBox": "collision",
+  "entryHasFlags": "script",
+  "entryIndexFromPtr": "script",
+  "eulerToQuat": "math",
+  "exitMenuOnButtonPress": "menu",
+  "extendObjectPair": "util",
+  "extractMatchingNodes": "util",
+  "faceOffActors": "actor",
+  "fadeInBackdrop": "transition",
+  "fadeSpriteAlpha": "fx",
+  "fadeSpriteAlphaStep": "gfx",
+  "fadeSpriteInStep": "gfx",
+  "fadeSpriteStep": "gfx",
+  "fillBufferBytes": "util",
+  "fillBytes": "util",
+  "findBestFitFreeBlock": "heap",
+  "findCallbackSlot": "script",
+  "findChainHeadLink": "script",
+  "findChainLink": "script",
+  "findChainNodeAtLeast": "heap",
+  "findChunkHandler": "resource",
+  "findDominantVec3Component": "math",
+  "findEntityMeshHit": "collision",
+  "findEntryByKey": "util",
+  "findFreeObjSlot": "physics",
+  "findFreeSpriteSlot": "util",
+  "findHeapRegion": "heap",
+  "findHighestFitBlock": "heap",
+  "findLargestAbsAxis": "math",
+  "findLastChainNodeAtLeast": "heap",
+  "findLowestAddrFreeBlock": "heap",
+  "findMemCardFile": "memcard",
+  "findMeshFaceHit": "collision",
+  "findMeshPolyOfType": "gfx",
+  "findNearestWaypoint": "util",
+  "findPlaneSlotContainingActor": "util",
+  "findPolyEdgeHit": "collision",
+  "findPoolItemLink": "script",
+  "findSceneGroupByKey": "audio",
+  "findSoundRecord": "audio",
+  "findStreamEntry": "resource",
+  "findStringLastChar": "util",
+  "findTaskByMaskedId": "core",
+  "findTopSurfaceHit": "collision",
+  "findUpdateHandler": "script",
+  "findUsedBlockContaining": "heap",
+  "finishDisplayList": "gfx",
+  "finishFrame": "gfx",
+  "fixedSin": "math",
+  "flushActiveAudioVoices": "audio",
+  "flushDmaRequestQueue": "audio",
+  "flushHeapRegionPendingBlocks": "heap",
+  "flushWorkerCallback": "audio",
+  "forEachSprite": "gfx",
+  "formatExponentDigits": "util",
+  "formatFloatGeneral": "util",
+  "formatNumberToBuffer": "util",
+  "formatToBuffer": "util",
+  "formatUnsignedBackward": "util",
+  "frameMessageLoop": "core",
+  "freeActorDebris": "actor",
+  "freeAllDebrisSlots": "fx",
+  "freeAllLights": "gfx",
+  "freeAttachedDebris": "util",
+  "freeAttachedDebrisB": "util",
+  "freeAudioHeapBlock": "audio",
+  "freeDebris": "fx",
+  "freeDebrisList": "fx",
+  "freeEffectDebris": "fx",
+  "freeEffectItems": "fx",
+  "freeEffectItemsAlt": "fx",
+  "freeEffectObject": "fx",
+  "freeEffectsByGroup": "fx",
+  "freeEffectsByType": "fx",
+  "freeEntryChain": "script",
+  "freeGroundPuff": "fx",
+  "freeLightNode": "gfx",
+  "freeLinkedPair": "util",
+  "freeObjectDebris": "util",
+  "freeObjectsById": "gfx",
+  "freeOwnerDebris": "fx",
+  "freeOwnerDebrisAlt": "fx",
+  "freeOwnerDebrisB": "util",
+  "freeOwnerDebrisC": "util",
+  "freePendingBlockLists": "resource",
+  "freePlayerDebris": "util",
+  "freeScriptNodeList": "script",
+  "freeSprite": "gfx",
+  "freeSpriteList": "gfx",
+  "freeSpritesByGroup": "gfx",
+  "freeSpritesInGroupExcept": "gfx",
+  "freeSubObjectBuffers": "script",
+  "gEffectSequenceDesc": "fx",
+  "gameMain": "core",
+  "getActiveViFramebuffer": "libultra",
+  "getAlignedTextX": "util",
+  "getAssetSubItem": "script",
+  "getAssetSubTable": "script",
+  "getAudioReady": "audio",
+  "getAudioStateBlock": "audio",
+  "getAudioVoiceLoopEnd": "audio",
+  "getAudioVoicePosition": "audio",
+  "getChainLinkValue": "script",
+  "getChainNodeValue": "script",
+  "getChannelModulation": "audio",
+  "getChannelNonaryModulation": "audio",
+  "getChannelOctonaryModulation": "audio",
+  "getChannelQuaternaryModulation": "audio",
+  "getChannelQuinaryModulation": "audio",
+  "getChannelSecondaryModulation": "audio",
+  "getChannelSenaryModulation": "audio",
+  "getChannelSeptenaryModulation": "audio",
+  "getChannelTertiaryModulation": "audio",
+  "getConnectedPadMask": "input",
+  "getCurrentVoiceParam": "audio",
+  "getDataBankLoadProgress": "audio",
+  "getDebrisHandle": "script",
+  "getEntry": "script",
+  "getEntryField0C": "script",
+  "getFrustumFar": "camera",
+  "getFrustumNear": "camera",
+  "getItemHeight": "menu",
+  "getJointMatrix": "gfx",
+  "getLevelTallyTarget": "util",
+  "getMemCardMenuCode": "memcard",
+  "getMenuItemWidth": "menu",
+  "getMidiControllerValue": "audio",
+  "getModelSkeleton": "script",
+  "getPackedChainLinkValue": "script",
+  "getPendingEntryByte14": "resource",
+  "getPendingEntryByte15": "resource",
+  "getPendingFreeEntry": "resource",
+  "getPendingFreeEntryFlags": "resource",
+  "getPendingFreeEntryKind": "resource",
+  "getPitchRatioTable": "audio",
+  "getPointAtAngle": "math",
+  "getRecordByKind": "script",
+  "getRequestPoolIndex": "resource",
+  "getResourceRequestValue": "resource",
+  "getSequencePlayerFlagBit": "audio",
+  "getSequencePlayerParam": "audio",
+  "getSlotBindEntry": "audio",
+  "getSlotLookupEntry": "audio",
+  "getSoundSlotFlag": "audio/sfx",
+  "getStackedItemY": "menu",
+  "getStatusByte": "core",
+  "getStreamErrorFlag": "resource",
+  "getStreamFileSize": "resource",
+  "getTableItem": "script",
+  "getTotalTallyTarget": "util",
+  "getVoiceRateEntry": "audio",
+  "getWorkerSlotValue": "audio",
+  "gfxSetRenderMode": "gfx/dl",
+  "grTranslateF": "math",
+  "groundPuffSpawnTask": "fx",
+  "guFrustum": "libultra",
+  "guFrustumF": "libultra",
+  "guLookAtF": "libultra",
+  "haltAudioForReset": "audio",
+  "haltDisplayForReset": "gfx",
+  "handleDecimalResourceEntry": "resource",
+  "handleMenuButtons": "menu",
+  "handleMenuInput": "menu",
+  "handleMenuValueInput": "menu",
+  "handleVideoRetrace": "gfx",
+  "hasFlaggedSprite": "gfx",
+  "hasObjFlag2": "core",
+  "hasSpriteWithId": "gfx",
+  "heapAllocBlock": "heap",
+  "heapAllocFromFree": "heap",
+  "heapBlockSizeFor": "heap",
+  "heapFindBlockAt": "core",
+  "heapFindRegion": "heap",
+  "heapFindUsedBlock": "core",
+  "heapFree": "heap",
+  "heapFreeThunk": "heap",
+  "heapInsertFreeBlock": "core",
+  "heapPoolPop": "heap",
+  "heapReallocMove": "heap",
+  "heapRegionAlloc": "heap",
+  "heapReleaseBlock": "heap",
+  "heapResizeBlock": "heap",
+  "heapSealBlock": "core",
+  "hzToPitchStep": "audio",
+  "initAudioHardware": "audio",
+  "initAudioMixer": "audio",
+  "initAudioStreamState": "audio",
+  "initAudioSyncQueue": "audio",
+  "initAudioSystem": "audio",
+  "initBackdropTaskSlot": "gfx",
+  "initChainPool": "script",
+  "initChunkPool": "script",
+  "initCursorSprite": "fx",
+  "initDataBankBuffers": "audio",
+  "initDebrisModel": "fx",
+  "initDebrisOwner": "fx",
+  "initDebrisOwnerEntry": "script",
+  "initDebrisSlot": "fx",
+  "initDmaQueue": "audio",
+  "initEnginePools": "script",
+  "initEntryColorBuffers": "script",
+  "initEntryPool": "core",
+  "initEntryPoolSlots": "script",
+  "initFirstSfxSlot": "audio/sfx",
+  "initGbPak": "memcard",
+  "initLightList": "gfx",
+  "initMainHeapAndPools": "core",
+  "initMemCardPak": "memcard",
+  "initMenuSprites": "menu",
+  "initMenuWidgets": "menu",
+  "initMotorPak": "memcard",
+  "initNodePool": "script",
+  "initOwnedTask": "core",
+  "initPads": "input",
+  "initPlayerChannels": "audio",
+  "initPoolObject": "core",
+  "initRandomWords": "util",
+  "initResourceCache": "resource",
+  "initResourceHandlers": "core",
+  "initScriptState": "script",
+  "initSecondSfxSlot": "audio/sfx",
+  "initSfxBankCues": "audio/sfx",
+  "initSiAccessLock": "libultra",
+  "initSlotAudioState": "audio/sfx",
+  "initSlotFlags": "core",
+  "initSoundAndSceneState": "audio/sfx",
+  "initSpritePairEffect": "fx",
+  "initSpriteSlots": "menu",
+  "initSpriteSystem": "script",
+  "initTaskContext": "core",
+  "initTaskPool": "core",
+  "initTrackSet": "actor",
+  "initTrackTiming": "script",
+  "initVoiceAllocator": "audio",
+  "initVoiceNodePool": "audio",
+  "initWorkerLockAlt": "audio",
+  "insertNodeByKey": "util",
+  "insertOrCountEntry": "audio",
+  "insertOrRefSortedEntry": "audio",
+  "insertPoolNodeSorted": "script",
+  "insertSortedByKey": "util",
+  "insertSortedEntry": "audio",
+  "insertSortedKeyEntry": "audio",
+  "insertSortedNode": "util",
+  "integrateObjMotion": "physics",
+  "intersectSegmentPlane": "collision",
+  "invertAffineTransform": "math",
+  "invertRigidMtxF": "math",
+  "isActorTargetValid": "actor",
+  "isAimTargetValid": "util",
+  "isAudioSlotActive": "audio",
+  "isAudioVoiceBusy": "audio",
+  "isBackdropEnabled": "gfx",
+  "isBoxListedAndVisible": "collision",
+  "isBoxVisible": "camera",
+  "isEntryVisible": "script",
+  "isEventInTimeRange": "script",
+  "isFlagBit0Set": "core",
+  "isFlagBitSet": "core",
+  "isGbPakReady": "memcard",
+  "isHalfFlagBit0Set": "core",
+  "isIdentityMtx": "math",
+  "isImageOverTileLimit": "gfx/dl",
+  "isKeyGreater": "util",
+  "isKeyLess": "util",
+  "isMemCardPlugged": "memcard",
+  "isMotorPakReady": "memcard",
+  "isObjectBoxVisible": "collision",
+  "isPakPlugged": "memcard",
+  "isSceneTransitionBusy": "transition",
+  "isSequenceActive": "audio",
+  "isSlotActiveById": "audio",
+  "isSlotFlagSet": "core",
+  "isSphereOffScreen": "camera",
+  "isSphereVisible": "camera",
+  "isTallyRowShown": "util",
+  "isTaskPriorityBetween": "core",
+  "isValidDbHeader": "resource",
+  "isValueNonNegativeOrNone": "audio",
+  "isValueOne": "core",
+  "isVoiceHandleCurrent": "audio",
+  "keyTableRegister": "audio",
+  "latchAudioVoiceTimes": "audio",
+  "libmAcos": "math",
+  "libmAsin": "math",
+  "libmMathError": "math",
+  "libmModf": "math",
+  "lightNodeIndex": "gfx",
+  "lightPoolEntry": "gfx",
+  "linkEntryRecord": "script",
+  "linkNodeRun": "heap",
+  "linkStridedChain": "util",
+  "linkVoiceIntoGroup": "audio",
+  "listInsertNode": "util",
+  "loadCharacterCueAssets": "util",
+  "loadDataBank": "audio",
+  "loadDefaultSfx": "audio/sfx",
+  "loadResourceEntry": "resource",
+  "loadResourceObject": "resource",
+  "loadResourceSet": "resource",
+  "loadResourceTable": "resource",
+  "loadSecondaryResourceEntry": "resource",
+  "loadSfxBank": "audio/sfx",
+  "loadSfxVariant": "audio/sfx",
+  "loadSpriteSet": "menu",
+  "loadStreamEntry": "resource",
+  "loadStreamFile": "resource",
+  "loadStreamToNewChunk": "resource",
+  "loadSubTableEntry": "resource",
+  "lookupCachedBlocks": "audio",
+  "lookupEntryValue": "audio",
+  "lookupKeyRecord": "audio",
+  "lookupSoundBank": "audio",
+  "lookupTableEntry": "util",
+  "lookupVoiceCurve": "audio",
+  "lzssDecompress": "util",
+  "main": "core",
+  "markActiveMenuDirty": "menu",
+  "markDataBankSlotLoaded": "audio",
+  "markVoicesByHandle": "audio",
+  "markVoicesByHandleLocked": "audio",
+  "matchByteClass": "util",
+  "matchNodeId": "resource",
+  "matchResourceId": "resource",
+  "matchSecondaryNodeId": "resource",
+  "matchSecondaryResourceId": "resource",
+  "mathAtan": "math",
+  "matrixToQuaternion": "math",
+  "maybeRegisterUpdateCallback": "script",
+  "maybeRunIrisTransition": "transition",
+  "measureLinkedPairDistance": "util",
+  "measureTextWidth": "util",
+  "memCardAllocateFile": "memcard",
+  "memCardDeleteResultToMsg": "memcard",
+  "memCardLoad": "memcard",
+  "memCardSave": "memcard",
+  "memCardSaveGame": "memcard",
+  "menuGoBack": "menu",
+  "menuOpenWindow": "menu",
+  "menuSetRoot": "menu",
+  "mixAudioBuffer": "audio",
+  "moveMenuCursorToItem": "menu",
+  "mtxTranspose": "math",
+  "multiplyMtx4": "math",
+  "newModelInstance": "script",
+  "nextRandom": "util",
+  "nextSequenceStep": "util",
+  "nodePoolPush": "core",
+  "noopAudioCallback": "audio",
+  "noopAudioHookA293C": "audio",
+  "noopAudioResetHook": "audio",
+  "noopAudioUpdateHook": "audio",
+  "noopBootHook": "core",
+  "noopCallback": "core",
+  "noopCallback130794": "util",
+  "noopCallback51AAC": "util",
+  "noopCallbackB3C0": "core",
+  "noopCallbackC520": "util",
+  "noopEntryInit": "audio",
+  "noopMainInitHook": "util",
+  "noopMenuCallback": "menu",
+  "normalizeQuat": "math",
+  "normalizeVec3": "math",
+  "normalizeVec3InPlace": "math",
+  "normalizeVec3Thunk": "math",
+  "offsetPointFromOrigin": "math",
+  "offsetPointToWorld": "math",
+  "onLinkedPairReleased": "util",
+  "onRacerPairRemoved": "util",
+  "opSetSfxVolume": "audio/sfx",
+  "openMainMenu": "menu",
+  "openMemCardMenu": "menu",
+  "openMenuWithSnapshot": "menu",
+  "openSelectedSubmenu": "menu",
+  "openStreamEntry": "resource",
+  "orSpriteFlags5": "fx",
+  "osAiSetNextBuffer": "libultra",
+  "osContGetQuery": "libultra",
+  "osContGetReadData": "libultra",
+  "osContStartQuery": "libultra",
+  "osContStartReadData": "libultra",
+  "osCreateMesgQueue": "libultra",
+  "osCreateThread": "libultra",
+  "osCreateViManager": "libultra",
+  "osGetThreadPri": "libultra",
+  "osInitialize": "libultra",
+  "osJamMesg": "libultra",
+  "osMotorInit": "libultra",
+  "osPfsChecker": "libultra",
+  "osPiGetCmdQueue": "libultra",
+  "osPiStartDma": "libultra",
+  "osRecvMesg": "libultra",
+  "osSendMesg": "libultra",
+  "osSetThreadPri": "libultra",
+  "osSpTaskLoad": "libultra",
+  "osSpTaskStartGo": "libultra",
+  "osSpTaskYielded": "libultra",
+  "osStartThread": "libultra",
+  "osViBlack": "libultra",
+  "osViSetEvent": "libultra",
+  "osViSetMode": "libultra",
+  "osViSetSpecialFeatures": "libultra",
+  "osViSwapBuffer": "libultra",
+  "osVirtualToPhysical": "libultra",
+  "osYieldThread": "libultra",
+  "pack4bppInPlace": "gfx",
+  "packNibblePair": "script",
+  "parseDecimalInt": "util",
+  "pfsCountInodePageCopies": "libultra",
+  "pfsGetFileStates": "memcard",
+  "piRawStartDma": "libultra",
+  "pickNearestWaypoint": "util",
+  "pickRandomSfxEntry": "audio/sfx",
+  "placePlayerCursor": "menu",
+  "playBankSfx": "audio/sfx",
+  "playCharacterSfx": "audio/sfx",
+  "playDistanceSfx": "audio/sfx",
+  "playLinkedActorAnimForState": "util",
+  "playRandomIdleAnim": "util",
+  "playSfx": "audio/sfx",
+  "playSfxAtDistance": "audio/sfx",
+  "playSfxCueBF": "audio/sfx",
+  "playSfxFadeTask": "audio/sfx",
+  "playSfxFromBank": "audio/sfx",
+  "playSfxIfIdle": "audio/sfx",
+  "playSfxIfVolumeSet": "audio/sfx",
+  "playSfxTableCue": "audio/sfx",
+  "playSfxVolume": "audio/sfx",
+  "playSoundById": "audio/sfx",
+  "playSoundEffect": "audio/sfx",
+  "playSoundEffectKeyed": "audio/sfx",
+  "playSoundVoice": "audio/sfx",
+  "playVariantSfx": "audio/sfx",
+  "playVariantSfxAlt": "audio/sfx",
+  "playVariantSfxVolume": "audio/sfx",
+  "playVariantVoiceSfx": "audio/sfx",
+  "pointInBox": "collision",
+  "pointInPolygon": "collision",
+  "pointPlaneDistance": "collision",
+  "pollActiveMenuPop": "menu",
+  "pollActiveMenuPopAlt": "menu",
+  "pollGfxTask": "gfx",
+  "pollMemCardAltRootPop": "menu",
+  "pollMemCardAltRootPopAlt": "menu",
+  "pollMemCardAltRootPopAlt2": "menu",
+  "pollMemCardMenuPop": "menu",
+  "pollMemCardRemovedPop": "menu",
+  "pollMemCardRootPop": "menu",
+  "pollMemCardRootPopAlt": "menu",
+  "popAndUnloadSceneGroup": "audio",
+  "popMenuToNode": "menu",
+  "popPendingFreeById": "resource",
+  "popSecondaryNodeById": "resource",
+  "postWorkerLockAlt": "audio",
+  "predictActorXZ": "actor",
+  "preloadSfxCues": "audio/sfx",
+  "printHeapBlock": "core",
+  "printHeapBlockList": "core",
+  "probeWallCollision": "collision",
+  "processDataBankById": "audio",
+  "processDataBankSlot": "audio",
+  "processSoundRequest": "audio/sfx",
+  "processSpawnRequests": "core",
+  "processStreamChunk": "resource",
+  "projectToBackdrop": "gfx/dl",
+  "pulseMenuSelection": "menu",
+  "pulsePlayerCursors": "menu",
+  "pulseSelectedItems": "menu",
+  "pumpGfxTaskQueue": "gfx",
+  "pushAndUnlinkActiveMenuNode": "menu",
+  "pushCallbackSlot": "script",
+  "pushFreeEntry": "script",
+  "pushHeapRegion": "heap",
+  "pushMenuState": "menu",
+  "pushResourceHandler": "resource",
+  "pushSceneGroup": "audio",
+  "pushSelectedSubMenu": "menu",
+  "pushUpdateHandler": "script",
+  "pushWorker": "audio",
+  "putTextChar": "util",
+  "quadHitsEntity": "actor",
+  "quatDot": "math",
+  "quatLerpShortPath": "math",
+  "quatMultiply": "math",
+  "quatSlerp": "math",
+  "quatToMatrix": "math",
+  "queryMemCardFileStates": "memcard",
+  "queryMemCardStatus": "memcard",
+  "queueActiveEvent": "script",
+  "queueCallbackEvent": "script",
+  "queueEntryEvent": "script",
+  "queueEntryVisibilityEvent": "script",
+  "queueLookAtViewEvent": "camera",
+  "queueMainMenu": "menu",
+  "queuePendingFree": "resource",
+  "queueSlotEvent": "audio/sfx",
+  "queueSortedEvent": "script",
+  "queueTextureRequestEntry": "resource",
+  "randomIndex": "util",
+  "randomRange": "util",
+  "randomSymmetric": "util",
+  "randomU16Next": "util",
+  "readAssetRecord": "resource",
+  "readAudioFrame": "audio",
+  "readChunkFromStream": "resource",
+  "readChunkHeader": "resource",
+  "readContStatus": "libultra",
+  "readControllerInput": "input",
+  "readCursorHalfword": "script",
+  "readCursorIntoField18": "script",
+  "readFloatToField44": "script",
+  "readFloatToField48": "script",
+  "readFloatToField4C": "script",
+  "readFloatToField50": "script",
+  "readFloatToField54": "script",
+  "readFloatToField58": "script",
+  "readFloatToField5C": "script",
+  "readFrameTableEntry": "resource",
+  "readIndexedCursor": "script",
+  "readIndexedCursorInverse": "script",
+  "readMemCardFile": "memcard",
+  "readOffsetVec3FromStream": "script",
+  "readPackedAssetEntry": "script",
+  "readPlugStatus": "libultra",
+  "readStreamBuffer": "resource",
+  "readStreamChunk": "resource",
+  "readStreamEntry": "resource",
+  "readTextureTableEntry": "resource",
+  "readTrackRecord": "script",
+  "readU16ToField60": "script",
+  "readVec3Cursor": "script",
+  "readVec3CursorAlt": "script",
+  "readVec3FromStream": "script",
+  "rebaseCursorByOffset": "script",
+  "rebaseTableOffsets": "resource",
+  "rebuildCounterSprite": "hud",
+  "recordMenuChoice": "menu",
+  "reflectActorInBox": "physics",
+  "refreshCounterDisplay": "util",
+  "refreshMenuItem": "menu",
+  "refreshMenuLabels": "menu",
+  "refreshMenuSelection": "menu",
+  "refreshMenuSlots": "menu",
+  "refreshReadyPanels": "menu",
+  "refreshSfxMenuLabels": "menu",
+  "refreshSfxTestLabels": "menu",
+  "refreshTimerDisplay": "hud",
+  "registerChunkEntries": "audio",
+  "registerChunksById": "audio",
+  "registerChunksFromIdList": "audio",
+  "registerSoundSlot": "audio/sfx",
+  "registerVoiceClip": "audio",
+  "registerWorkerEntry": "audio",
+  "registerWorkerFromRecord": "audio",
+  "releaseAudioStream": "audio",
+  "releaseAudioStreamIfReady": "audio",
+  "releaseAudioVoice": "audio",
+  "releaseBackdropTaskSlot": "gfx",
+  "releaseChainHead": "script",
+  "releaseChainNodeMatching": "script",
+  "releaseCountedEntry": "audio",
+  "releaseDebrisOwner": "fx",
+  "releaseEntry": "script",
+  "releaseEntryChildren": "script",
+  "releaseEntryRef": "audio",
+  "releaseHeapRegion": "heap",
+  "releaseLinkedEffect": "util",
+  "releaseNodeSlot": "script",
+  "releasePendingResource": "resource",
+  "releasePoolItem": "script",
+  "releaseResourceById": "audio",
+  "releaseRingVoice": "audio",
+  "releaseSceneGroupRef": "audio",
+  "releaseSecondaryResource": "resource",
+  "releaseSlotBlock": "script",
+  "releaseSlotHandle": "script",
+  "releaseSlotList": "audio",
+  "releaseSortedEntry": "audio",
+  "releaseSoundEntity": "audio/sfx",
+  "releaseSoundEntityLocked": "audio/sfx",
+  "releaseSoundSlots": "audio/sfx",
+  "releaseStreamBuffers": "resource",
+  "releaseTaskNode": "core",
+  "releaseTasksWithFlags": "core",
+  "releaseVoices": "audio",
+  "relocateNodeTree": "resource",
+  "relocateResourceBlock": "resource",
+  "relocateResourceHeader": "resource",
+  "remapSoundIndex": "audio",
+  "removeFromList": "util",
+  "removeKeyTableEntry": "audio",
+  "removeWorkerEntry": "audio",
+  "removeWorkerEntryId": "audio",
+  "repairMemCardThunk": "memcard",
+  "repelAndFacePlayer": "util",
+  "replaceSfxCue": "audio/sfx",
+  "reportFatalDebugMessage": "core",
+  "requestDmaAndNotify": "audio",
+  "requestGfxPump": "gfx",
+  "resetAltMenuRoot": "menu",
+  "resetAudioListHeads": "audio",
+  "resetAudioResourceTables": "audio",
+  "resetAudioSlot": "audio",
+  "resetAudioVoice": "audio",
+  "resetAudioVoiceRamp": "audio",
+  "resetCdSpriteGroup": "fx",
+  "resetHeapRegionPool": "heap",
+  "resetHeapState": "heap",
+  "resetListHead": "script",
+  "resetMemCardMenu": "menu",
+  "resetMenuState": "menu",
+  "resetRspPc": "libultra",
+  "resetSaveDataBlock": "memcard",
+  "resetSceneGroupCount": "audio",
+  "resetSceneState": "core",
+  "resetSfxChannels": "audio/sfx",
+  "resetSfxState": "audio/sfx",
+  "resetSfxStateAlt": "audio/sfx",
+  "resetSfxStateCue8C": "audio/sfx",
+  "resetSkeletonPose": "actor",
+  "resetSoundSlots": "audio/sfx",
+  "resetSpriteLayer": "gfx",
+  "resetSpriteLayerToBase": "util",
+  "resetSpriteState": "fx",
+  "resetSpriteStateAndFlags": "util",
+  "resetStreamState": "resource",
+  "resetTimedSequence": "audio",
+  "resetViewMatrix": "camera",
+  "resetWorkBuffers": "fx",
+  "resolveIndexTables": "resource",
+  "resolveProjectileCollision": "util",
+  "resolveResourceBlockTables": "resource",
+  "resolveRomAddr": "audio",
+  "resolveRuleWeight": "util",
+  "respawnVariantPickups": "pickup",
+  "restartDebrisSfx": "audio/sfx",
+  "restartDebrisSfxAlt": "audio/sfx",
+  "restartDebrisSfxB": "audio/sfx",
+  "restoreMenuState": "menu",
+  "retainChildRecord": "script",
+  "retargetMatchingVoices": "audio",
+  "retargetVoicesIfSlotUsed": "audio",
+  "retractObjectPair": "util",
+  "retreatTitleTransition": "menu",
+  "retreatTransitionProgress": "menu",
+  "returnChainNodeToPool": "script",
+  "returnOneCallback": "script",
+  "returnOneCallback2612C": "script",
+  "returnToMainMenu": "menu",
+  "returnToMemCardMenu": "menu",
+  "returnZeroCallback": "core",
+  "returnZeroCallback56020": "util",
+  "returnZeroCallbackB": "core",
+  "returnZeroCallbackC": "core",
+  "returnZeroCallbackD": "core",
+  "returnZeroCallbackE": "core",
+  "returnZeroCallbackEA90": "script",
+  "returnZeroCallbackEA98": "script",
+  "returnZeroCallbackEAA0": "script",
+  "returnZeroCallbackEAA8": "script",
+  "returnZeroCallbackEAB0": "script",
+  "returnZeroCallbackEAB8": "script",
+  "returnZeroCallbackEAC0": "script",
+  "returnZeroCallbackEAC8": "script",
+  "returnZeroCallbackEAD0": "script",
+  "returnZeroCallbackEAD8": "script",
+  "returnZeroCallbackEAE0": "script",
+  "returnZeroCallbackF": "core",
+  "returnZeroCallbackFE84": "audio",
+  "returnZeroCallbackG": "core",
+  "returnZeroCallbackH": "core",
+  "returnZeroCallbackI": "core",
+  "returnZeroCallbackJ": "core",
+  "returnZeroCallbackK": "core",
+  "returnZeroCallbackL": "core",
+  "returnZeroCallbackM": "core",
+  "returnZeroCallbackN": "core",
+  "returnZeroCallbackO": "core",
+  "returnZeroCallbackP": "core",
+  "returnZeroCallbackQ": "core",
+  "returnZeroCallbackR": "core",
+  "returnZeroCallbackS": "core",
+  "returnZeroCallbackT": "core",
+  "returnZeroStub": "core",
+  "rewindCursorIfFlagged": "script",
+  "rollObjFlag": "util",
+  "rollPercent": "util",
+  "romChunkWorker": "resource",
+  "romReadChunk": "resource",
+  "rotatePitchMtx": "math",
+  "rotateRollMtx": "math",
+  "rotateYawMtx": "math",
+  "roundDigitString": "util",
+  "runBannerSlideTask": "gfx",
+  "runBlinkLoop": "actor",
+  "runCollectBurstEffect": "fx",
+  "runCreditsScript": "script",
+  "runDebrisSpawnTask": "util",
+  "runDebrisTask": "util",
+  "runDuelResultTask": "util",
+  "runFadingSpriteTask": "gfx",
+  "runGfxMessageLoop": "gfx",
+  "runGroundPuff": "fx",
+  "runIrisCloseTransition": "transition",
+  "runIrisTransition": "transition",
+  "runLinkedActorTask": "util",
+  "runLinkedBumpTask": "actor",
+  "runLinkedPairTask": "actor",
+  "runMenuEffectSequence": "menu",
+  "runMenuIntro": "menu",
+  "runMenuLoop": "menu",
+  "runMenuPanelTransition": "menu",
+  "runMenuSelection": "menu",
+  "runMenuTransition": "menu",
+  "runMenuTransitionAlt": "menu",
+  "runPickupRespawnLoop": "pickup",
+  "runPickupScript": "pickup",
+  "runPickupTask": "pickup",
+  "runPressStartBlink": "menu",
+  "runProjectileTask": "util",
+  "runPuffGroupTask": "fx",
+  "runRaceResultTask": "util",
+  "runRacerTask": "util",
+  "runResultTask": "util",
+  "runResultsTally": "util",
+  "runSceneGroupEntry": "audio",
+  "runSceneTransition": "transition",
+  "runScript": "script",
+  "runScriptFrameLoop": "script",
+  "runScriptNodeCallbacks": "script",
+  "runScriptOpcode": "script",
+  "runScriptStep": "script",
+  "runSfxEmitterLoop": "audio/sfx",
+  "runSlotCountdownTask": "util",
+  "runSparkEffectTask": "fx",
+  "runSparkEmitter": "fx",
+  "runSpriteCallbacks": "gfx",
+  "runSpriteFadeOutTask": "gfx",
+  "runSpriteFadeTask": "fx",
+  "runSpriteFrameLoop": "gfx",
+  "runSpriteGroupStepTask": "gfx",
+  "runSpriteSequence": "fx",
+  "runSpriteSettleTasks": "gfx",
+  "runSpriteSlideTasks": "gfx",
+  "runStreamOpcode": "script",
+  "runThrownPuffTask": "fx",
+  "runTitleIntro": "menu",
+  "runTitleScreen": "menu",
+  "runTrailActorTask": "actor",
+  "runTripleSpriteSequence": "fx",
+  "runVectorOpcode": "script",
+  "runVoiceSequence": "audio",
+  "sampleLengthToTicks": "audio",
+  "sampleLightLevel": "gfx",
+  "savePiBusTiming": "libultra",
+  "saveTaskContext": "core",
+  "scaleFloatArray": "math",
+  "scaleFloatArrayAlt": "math",
+  "scaleObjectAxes": "physics",
+  "scaleSampleLengthByRate": "audio",
+  "scaleVecByHalfAngle": "math",
+  "scanSpriteListForBackdrop": "gfx",
+  "seekIndexedCursor": "script",
+  "seekStreamEntry": "resource",
+  "seekToTableEntry": "script",
+  "segmentHitsEntity": "collision",
+  "segmentHitsMesh": "collision",
+  "segmentIntersectXZ": "collision",
+  "selectHeapBackend": "heap",
+  "sendDebugPortFE01": "util",
+  "seqCmdCompareBranch": "audio",
+  "seqExecArithmetic": "audio",
+  "seqPlayRandomNote": "audio",
+  "seqReadIndirectVar": "audio",
+  "seqUpdateNoteList": "audio",
+  "seqWriteIndirectVar": "audio",
+  "setActiveMenuDirtyBit": "menu",
+  "setActorAnimation": "actor",
+  "setAmbientColor": "gfx",
+  "setAudioEmitter": "audio/sfx",
+  "setAudioHaltFlag": "audio",
+  "setAudioVoicePanLocked": "audio",
+  "setAudioVoiceParams": "audio",
+  "setAudioVoicePitchLocked": "audio",
+  "setAudioVoiceRate": "audio",
+  "setBackdropDepth": "gfx",
+  "setBackdropGradient": "gfx/dl",
+  "setChannelRamp": "audio",
+  "setChannelRampLocked": "audio",
+  "setChannelRamps": "audio",
+  "setCountdownTime": "hud",
+  "setCounterDisplay": "hud",
+  "setEffectEndpoints": "fx",
+  "setEntSndEnabled": "audio/sfx",
+  "setEntryFlags": "script",
+  "setFlagWithValue": "core",
+  "setFlagWordBit0": "core",
+  "setFrameCallback": "core",
+  "setGfxPumpParam": "gfx",
+  "setHeapAllocFn": "heap",
+  "setHeapFindFreeFn": "heap",
+  "setIdentityMtx": "math",
+  "setLinkedFlagBit0": "script",
+  "setLoopSoundLevel": "audio/sfx",
+  "setMenuCounterFromSlots": "menu",
+  "setNegatedDepth": "camera",
+  "setObjectPulseFull": "gfx",
+  "setObjectPulseHigh": "fx",
+  "setObjectPulseIdle": "fx",
+  "setObjectPulseLow": "fx",
+  "setObjectPulseMid": "fx",
+  "setPitchMtx": "math",
+  "setRollMtx": "math",
+  "setRootMenu": "menu",
+  "setRotationXMtx": "math",
+  "setRotationYMtx": "math",
+  "setSceneParams": "gfx",
+  "setSequenceParam": "audio",
+  "setSequencePlayerMode": "audio",
+  "setSequenceValue": "audio",
+  "setSfxMasterVolume": "audio/sfx",
+  "setSfxSlotVolume": "audio/sfx",
+  "setSfxVolumeByDistance": "audio/sfx",
+  "setSlotBindEntry": "audio",
+  "setSlotDuration": "audio",
+  "setSlotFlag": "core",
+  "setSlotGroupRamp": "audio",
+  "setSlotGroupRampLocked": "audio",
+  "setSlotLookupEntry": "audio",
+  "setSlotValueAndFlag": "script",
+  "setSoundChannelMode": "audio/sfx",
+  "setSoundEntityParams": "audio/sfx",
+  "setSoundEntityValues": "audio/sfx",
+  "setSoundSlotFxLevel": "audio/sfx",
+  "setSoundSlotPitch": "audio/sfx",
+  "setSoundSlotPitchFromValue": "audio/sfx",
+  "setSoundSlotVolume": "audio/sfx",
+  "setSoundVolume": "audio",
+  "setSpriteAlphaOpaque": "fx",
+  "setSpriteDimmed": "fx",
+  "setSpriteDrawCommand": "gfx",
+  "setSpriteDrawCommandAlt": "gfx",
+  "setSpriteDrawCommandAlt2": "gfx",
+  "setSpriteDrawCommandPlayer2": "gfx",
+  "setSpriteDrawCommandPlayer3": "gfx",
+  "setSpriteDrawCommandPlayer4": "gfx",
+  "setSpriteLayer": "gfx",
+  "setSpriteLayerAboveMid": "gfx",
+  "setSpriteLayerFromStored": "menu",
+  "setSpriteLayerHigh": "fx",
+  "setSpriteLayerMid": "gfx",
+  "setSpriteLayerOffsetDown": "menu",
+  "setSpriteSequenceFlagBit3": "actor",
+  "setSpriteSlot": "menu",
+  "setSpriteTintBlue": "fx",
+  "setSpriteTintDarkTeal": "fx",
+  "setSpriteTintDefault": "fx",
+  "setSpriteTintGreen": "fx",
+  "setSpriteTintGreenAlt": "gfx",
+  "setSpriteTintGrey": "fx",
+  "setSpriteTintMauve": "fx",
+  "setSpriteTintNeutral": "gfx",
+  "setSpriteTintRgb": "fx",
+  "setSpriteTintRose": "fx",
+  "setSpriteTintSpecial": "fx",
+  "setSpriteTintTeal": "fx",
+  "setSpriteValueFromGlobal": "menu",
+  "setSpriteValueFromSecondGlobal": "menu",
+  "setStatusByte": "core",
+  "setSteerAnimation": "util",
+  "setSteerAnimationAlt": "util",
+  "setStoredByte": "audio",
+  "setStreamFlags": "resource",
+  "setUniformScaleMtx": "gfx",
+  "setVoiceChainModulation": "audio",
+  "setVoiceGainsLocked": "audio",
+  "setVoicePitchChain": "audio",
+  "setVolumeClamped": "audio/sfx",
+  "setYawMtx": "math",
+  "settleSpriteFall": "gfx",
+  "settleSpritesMatchingTask": "gfx",
+  "setupAudioDriver": "audio",
+  "setupAudioDriverAlt": "audio",
+  "setupAudioMixer": "audio",
+  "setupAudioStream": "audio",
+  "setupAudioStreamIfReady": "audio",
+  "setupLevelScene": "core",
+  "setupMenuItemLayout": "menu",
+  "setupSfxCue": "audio/sfx",
+  "sfxFadeLoopTask": "audio/sfx",
+  "sfxFadeOutTask": "audio/sfx",
+  "shiftSampleLength8": "audio",
+  "showRecordEntryText": "menu",
+  "shrinkMenuItemWidth": "util",
+  "shutdownAudio": "audio",
+  "shutdownDataBanks": "audio",
+  "siDeviceBusy": "libultra",
+  "siRawReadIo": "libultra",
+  "siRawWriteIo": "libultra",
+  "signalAudioSync": "audio",
+  "sinRad": "math",
+  "skipChunkBytes": "resource",
+  "skipDecimalInt": "util",
+  "slideMenuItem": "menu",
+  "slideSpritesMatchingTask": "gfx",
+  "slotFindOrAlloc": "audio",
+  "smoothLinkedEndpoints": "util",
+  "snapshotMenuState": "menu",
+  "sortLinkedList": "util",
+  "sortSpriteList": "gfx",
+  "soundEntitySetParam": "audio/sfx",
+  "soundGroupAddEntry": "audio/sfx",
+  "soundGroupsUpdateVoices": "audio/sfx",
+  "soundQueueInsert": "audio/sfx",
+  "soundResolveHandle": "audio/sfx",
+  "soundVoiceStart": "audio/sfx",
+  "spDeviceBusy": "libultra",
+  "spGetStatus": "libultra",
+  "sparkSpawnerTask": "fx",
+  "spawnBottomRightSprite": "util",
+  "spawnBouncePickupEffect": "pickup",
+  "spawnDebrisAtFixedPos": "fx",
+  "spawnDebrisBurst": "fx",
+  "spawnDebrisEmitter": "fx",
+  "spawnDebrisPiece": "util",
+  "spawnDustBurst": "fx",
+  "spawnEffectBurst": "fx",
+  "spawnEffectIfIdle": "util",
+  "spawnEffectObject": "fx",
+  "spawnEffectParticles": "fx",
+  "spawnEffectTaskWithParam": "fx",
+  "spawnEffectTaskWithParamAlt": "fx",
+  "spawnEffectTaskWithParamB": "fx",
+  "spawnEffectTaskWithParamC": "fx",
+  "spawnGroundPuffs": "fx",
+  "spawnIdleDebrisEffect": "fx",
+  "spawnJointSparkVolleys": "fx",
+  "spawnLinkedEffect": "util",
+  "spawnMenuCursor": "menu",
+  "spawnMenuCursorEffect": "menu",
+  "spawnMenuEffect": "menu",
+  "spawnMenuLabel": "menu",
+  "spawnMenuSprites": "menu",
+  "spawnMenuSpritesIfMissing": "menu",
+  "spawnObjSlot": "core",
+  "spawnObjSlotAlt": "core",
+  "spawnObjSlotAlt2": "core",
+  "spawnObjSlotAlt3": "core",
+  "spawnObjectSparkTrail": "fx",
+  "spawnOrbitEffect": "fx",
+  "spawnPanelSprites": "fx",
+  "spawnParticleBurst": "fx",
+  "spawnPickupPopup": "pickup",
+  "spawnPlayerCountTitle": "menu",
+  "spawnPositionalSfx": "audio/sfx",
+  "spawnPositionedEffect": "fx",
+  "spawnProjectile": "actor",
+  "spawnQuadHitsSlot": "util",
+  "spawnRacerPairEffect": "fx",
+  "spawnResultsScreen": "menu",
+  "spawnRingBurst": "fx",
+  "spawnScaledHudSprite": "hud",
+  "spawnScaledSprite": "util",
+  "spawnSceneObjects": "menu",
+  "spawnSfxEmitter": "audio/sfx",
+  "spawnSparkBurst": "fx",
+  "spawnSparkDebris": "fx",
+  "spawnSparkDropEffect": "fx",
+  "spawnSparkEffects": "fx",
+  "spawnSparkFan": "fx",
+  "spawnSparkRing": "fx",
+  "spawnSparkVolley": "fx",
+  "spawnSparksAtJoint13": "fx",
+  "spawnSparksAtJoint17": "fx",
+  "spawnSparksFromObject": "fx",
+  "spawnSpinningEffect": "fx",
+  "spawnSplashAndFree": "fx",
+  "spawnSprayBurst": "fx",
+  "spawnSpriteFull": "gfx",
+  "spawnSpriteGroup": "fx",
+  "spawnSpriteList": "menu",
+  "spawnSpritePair": "fx",
+  "spawnSpritePos": "gfx",
+  "spawnStrongWobbleEffect": "fx",
+  "spawnTextSprites": "util",
+  "spawnTimedEffectAt": "fx",
+  "spawnTintedMenuSprites": "menu",
+  "spawnTintedMenuSpritesIfMissing": "menu",
+  "spawnTitleMeter": "menu",
+  "spawnTrailPuffs": "fx",
+  "spawnTrailSegment": "fx",
+  "spawnWobbleEffect": "fx",
+  "spheresOverlap": "collision",
+  "spinQuarterTurn": "util",
+  "sprintfToBuffer": "util",
+  "sqrt": "math",
+  "sqrtFloat": "math",
+  "startActorAnimFromTable": "util",
+  "startAudioStream": "audio",
+  "startAudioStreamFromSetup": "audio",
+  "startAudioVoice": "audio/sfx",
+  "startCharBlink": "actor",
+  "startCharacterChoiceCues": "util",
+  "startCountdown": "hud",
+  "startDistanceSfx": "audio/sfx",
+  "startEffectFloorCheck": "fx",
+  "startFormattedText": "util",
+  "startFormattedTextBlock": "util",
+  "startGfxTask": "gfx",
+  "startLoopSoundEntry": "audio/sfx",
+  "startMenuSfxCues": "audio/sfx",
+  "startPadReadData": "input",
+  "startRomChunkLoad": "resource",
+  "startSceneGroupSound": "audio/sfx",
+  "startSfxCue": "audio/sfx",
+  "startSfxCueAlt": "audio/sfx",
+  "startSfxCueDiscard": "audio/sfx",
+  "startSfxCueFromSecondTable": "audio/sfx",
+  "startSfxCueFromTable": "audio/sfx",
+  "startSfxCuesAndLoadBank": "audio/sfx",
+  "startSoundNote": "audio/sfx",
+  "startSoundRegionVoices": "audio/sfx",
+  "startSoundVoice": "audio/sfx",
+  "startVoiceParamRamp": "audio",
+  "steerActorTowardTarget": "actor",
+  "steerAroundObstacles": "actor",
+  "stepAmbientColor": "gfx",
+  "stepByteValue": "util",
+  "stepEffectFade": "fx",
+  "stepEntityPhysics": "physics",
+  "stepFlagBit": "util",
+  "stepIntValue": "util",
+  "stepLinkedActor": "actor",
+  "stepMenuCursor": "menu",
+  "stepMenuIntro": "menu",
+  "stepPlayerCursor": "menu",
+  "stepRangedValue": "util",
+  "stepScriptNodes": "script",
+  "stepSequenceTracks": "audio",
+  "stepSpriteScripts": "gfx",
+  "stepTitleMeters": "menu",
+  "stepTransformIndex": "resource",
+  "stepVectorOpcode": "script",
+  "stopAllSequencePlayers": "audio",
+  "stopAllSfx": "audio/sfx",
+  "stopAllSoundSlots": "audio/sfx",
+  "stopAudioIfReady": "audio",
+  "stopCurrentSfxVoice": "audio/sfx",
+  "stopEntitySound": "audio/sfx",
+  "stopLoopSound": "audio/sfx",
+  "stopObjectSfxVoice": "audio/sfx",
+  "stopSfxVoice": "audio/sfx",
+  "stopSoundEntity": "audio/sfx",
+  "stopSoundEntityLocked": "audio/sfx",
+  "stopSoundHandle": "audio/sfx",
+  "stopWorkerThread": "audio",
+  "storeMidiControllerValue": "audio",
+  "strcpy": "util",
+  "strcpyToEnd": "util",
+  "streamCmdPlaySfx": "audio/sfx",
+  "streamReadBlock": "resource",
+  "streamReadChunk": "resource",
+  "streamTryClose": "resource",
+  "strncmp": "util",
+  "subFloatArray": "math",
+  "subFloatArrayAlt": "math",
+  "subVec4": "math",
+  "submitSoundRequest": "audio/sfx",
+  "sumBlockSizes": "core",
+  "sumHeapRegionBlocks": "heap",
+  "sumRawBlockSizes": "core",
+  "sumSlotRowWords": "util",
+  "swapWorkerSlotValue": "audio",
+  "sweepEntityAgainstSectors": "collision",
+  "syncLinkedSprite": "gfx",
+  "takeListNode": "util",
+  "tickEffectSpawnTimer": "fx",
+  "tickMenuCursorBlink": "menu",
+  "tickSignalCounter": "util",
+  "tickSpawnDrop": "fx",
+  "tickTaskTimers": "core",
+  "tiltObjectDown": "physics",
+  "toUncachedAddress": "resource",
+  "toggleSlotFlag": "core",
+  "traceEntityCollision": "collision",
+  "transformAabbCorners": "gfx",
+  "transformBoxAabb": "collision",
+  "transformBoxToLocal": "collision",
+  "transformBoxToWorld": "collision",
+  "transformIndexedS16Vecs": "gfx",
+  "transformIndexedVec3s": "gfx",
+  "transformMeshVertices": "gfx",
+  "transformMeshVerticesS16": "gfx",
+  "transformPointByMatrix": "math",
+  "transformPointByMtx": "math",
+  "transformQuadVerts": "gfx",
+  "transformVec3ByMtx": "math",
+  "transformVec3sByMatrix": "gfx",
+  "transformVec3sX": "gfx",
+  "transformVec4ByMatrix": "math",
+  "transformVec4ByMatrixCopy": "math",
+  "transformVertexXs": "gfx",
+  "transformVtxByMatrix": "gfx",
+  "translateMtx": "math",
+  "triangleCrossX": "math",
+  "triangleCrossXAlt": "math",
+  "triangleSignedAreaXY": "math",
+  "triangleSignedAreaXYAlt": "math",
+  "triangleSignedAreaXZ": "math",
+  "triangleSignedAreaXZAlt": "math",
+  "truncToU32Float": "audio",
+  "tryLandOnSurface": "physics",
+  "tryPlayTransitionSfx": "audio/sfx",
+  "tryRewindFlaggedCursor": "script",
+  "tryRewindTrackCursor": "script",
+  "unlinkEntry": "util",
+  "unlinkHeapBlock": "core",
+  "unlinkNextNode": "util",
+  "unlinkNode": "core",
+  "unlinkSlotNode": "audio",
+  "unlinkTwoNextNodes": "util",
+  "unlinkVoiceFromGroup": "audio",
+  "unlinkWorkerEntry": "audio",
+  "unloadResourceEntry": "audio",
+  "unpackAndDecodeAudioFrame": "audio",
+  "unsignedToDigitString": "util",
+  "updateActiveEntries": "script",
+  "updateActiveMenu": "menu",
+  "updateActiveMenuFlags": "menu",
+  "updateActorAim": "actor",
+  "updateActorTarget": "actor",
+  "updateAnimBlend": "actor",
+  "updateAnimEndFlag": "actor",
+  "updateAnimTrack": "actor",
+  "updateAudioEnvelope": "audio",
+  "updateAudioFrame": "audio",
+  "updateAudioStream": "audio",
+  "updateAudioVoice": "audio",
+  "updateAudioVoiceParams": "audio",
+  "updateAudioVoices": "audio",
+  "updateBoneWorldMtx": "actor",
+  "updateBouncePickup": "pickup",
+  "updateCounterSprite": "menu",
+  "updateDataBankVoices": "audio",
+  "updateDebris": "fx",
+  "updateDistanceSfxVolume": "audio/sfx",
+  "updateEffectList": "fx",
+  "updateEffectObject": "fx",
+  "updateEffectOrigin": "fx",
+  "updateEntityFrame": "util",
+  "updateEntryVisibility": "script",
+  "updateFollowCamera": "camera",
+  "updateFrameTiming": "core",
+  "updateGroundPuff": "fx",
+  "updateLatchedDebris": "fx",
+  "updateLaunchPhase": "util",
+  "updateLaunchVelocity": "util",
+  "updateLinkedActorContacts": "collision",
+  "updateLinkedGroundStage": "actor",
+  "updateLookAtView": "camera",
+  "updateMemCardMenu": "menu",
+  "updateMemCardMenuFrame": "menu",
+  "updateMemCardMenuFrame2": "menu",
+  "updateMenuAutoReturn": "menu",
+  "updateMenuAutoReturnAlt": "menu",
+  "updateMenuBackInput": "menu",
+  "updateMenuBackInputAlt": "menu",
+  "updateMenuCancelInput": "menu",
+  "updateMenuCursor": "menu",
+  "updateMenuCursorBlink": "menu",
+  "updateMenuCursorFx": "menu",
+  "updateMenuEffectBox": "menu",
+  "updateMenuForTvType": "menu",
+  "updateMenuIdleReturn": "menu",
+  "updateMenuIntro": "menu",
+  "updateMenuItemFocus": "menu",
+  "updateMenuItemPanel": "menu",
+  "updateMenuItemSlide": "menu",
+  "updateMenuItemView": "menu",
+  "updateMenuLabelText": "menu",
+  "updateMenuScreen": "menu",
+  "updateMenuSpriteSelection": "menu",
+  "updateMenuSpriteStates": "menu",
+  "updateMenuTimer": "menu",
+  "updateMenuTransition": "menu",
+  "updateMirroredCoord": "script",
+  "updateMoverTarget": "actor",
+  "updateNode": "script",
+  "updateNodeList": "script",
+  "updateObjFrame": "util",
+  "updateObjSpeedAndHeading": "physics",
+  "updateObjectQueue": "script",
+  "updateOrbitCamera": "camera",
+  "updateOrbitEffect": "fx",
+  "updatePadButtonEdges": "input",
+  "updatePagedMenu": "menu",
+  "updatePagedMenuSecondary": "menu",
+  "updatePairProximity": "util",
+  "updatePatrolActorMotion": "actor",
+  "updatePeakValue": "util",
+  "updatePlayerInput": "input",
+  "updatePlayerMenuSelection": "menu",
+  "updatePlayerReady": "menu",
+  "updatePositionalSfxVolume": "audio/sfx",
+  "updateRacerTrackPhysics": "physics",
+  "updateResultsScreen": "menu",
+  "updateRingBurstEffect": "fx",
+  "updateRowBoundedMotion": "util",
+  "updateScoreTableMenu": "menu",
+  "updateSeqChannels": "audio",
+  "updateSeqPitchBend": "audio",
+  "updateSeqTempo": "audio",
+  "updateSequencePlayers": "audio",
+  "updateSlotFlag": "core",
+  "updateSlotList": "audio",
+  "updateSparkDrop": "fx",
+  "updateSparkExpire": "fx",
+  "updateSparkHitBurst": "fx",
+  "updateSparkLanding": "fx",
+  "updateSparkParticle": "fx",
+  "updateSpriteBackdrop": "gfx",
+  "updateSpriteFadeLife": "util",
+  "updateSpriteFall": "gfx",
+  "updateSpriteList": "gfx",
+  "updateSpriteRecede": "gfx",
+  "updateSteeredActor": "actor",
+  "updateStickInput": "input",
+  "updateTaskWaitState": "util",
+  "updateTrailSegment": "fx",
+  "updateTurnAngle": "actor",
+  "updateVehicleSteer": "physics",
+  "updateVoiceGains": "audio",
+  "updateVoiceRingBuffers": "audio",
+  "uploadTextureFrame": "gfx",
+  "validateSoundHandle": "audio/sfx",
+  "vec3AngleXZ": "math",
+  "vec3Cross": "math",
+  "vec3CrossProduct": "math",
+  "vec3DistanceBetween": "math",
+  "vec3Dot": "math",
+  "vec3Length": "math",
+  "vec3LengthSq": "math",
+  "vec3LengthSqB": "math",
+  "vec3Magnitude": "math",
+  "vec3Normalize": "math",
+  "vec3NormalizeThunk": "math",
+  "viGetCurrentContext": "libultra",
+  "viMgrMain": "libultra",
+  "visitNodesUntilFalse": "util",
+  "voiceListRemove": "audio",
+  "voiceRelease": "audio",
+  "voiceSetParam40ForHandle": "audio",
+  "voiceSetParamForHandle": "audio",
+  "voiceStoreParam": "audio",
+  "vsyncThreadMain": "core",
+  "waitForAnyDataBankFlag": "audio",
+  "waitForAudioSync": "audio",
+  "waitForPendingFrame": "gfx",
+  "waitForQueueMessage": "core",
+  "waitForVsyncFrames": "gfx",
+  "waitFrames": "core",
+  "waitSpriteFrames": "fx",
+  "wobbleObjectY": "actor",
+  "workerLockAcquire": "audio",
+  "workerLockAcquireInit": "audio",
+  "workerLockRelease": "audio",
+  "wrapAngle": "math",
+  "writeDecimalInt": "util",
+  "writeFloatDecimal": "util",
+  "writeMemCardFile": "memcard",
+  "writeRdpStatus": "libultra",
+  "writeSpStatus": "libultra",
+  "writeSpStatusBit400": "libultra",
+  "writebackDCacheHalfwords": "audio"
+ },
  "set_aside": [
   {
    "name": "moduloU32",
@@ -63384,7 +69854,27 @@
   {
    "name": "__osDisableInt",
    "vram": 2147787776,
-   "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "verified": false,
+    "kind": "sdk",
+    "from_c": false,
+    "alias_schema": 1,
+    "name": "__osDisableInt",
+    "names": [
+     "__osDisableInt"
+    ],
+    "corpus": "built in / decompals/ultralib e24c836796df",
+    "corpora": [
+     "built in / decompals/ultralib e24c836796df"
+    ],
+    "verification_method": "sdk-signature",
+    "signature": "e97694e2497921e2206b43dc8f5e787ec9763ec3",
+    "fingerprint": "adea3d50d06932116a292a3f6da973d14c4983ccd498a9cacfb7309b03d52a0f",
+    "target_sha256": "e547d03a52820d2d7a750b7dff80505f95fe3eea79e45007a606088c2e916d82",
+    "evidence": "exact relocation-normalized SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722607.055064
+   }
   },
   {
    "name": "__osRestoreInt",
@@ -63421,7 +69911,7 @@
     ],
     "name": "osCreatePiManager",
     "corpus": "libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629",
-    "fingerprint": "b88739d29470c34930b7512dee54736d38e018d802e897bf0c83cb213d097c6b",
+    "fingerprint": "5b5c783821ce03d482d53b1be7c69bb36b09907d0bd56ec6ee1a4da0aa34eeb9",
     "source_file": "/Users/a/RR/SDKs/N64/OS SDK/2.0H Nintendo_64_OS-PC_v2.0H/extracted/USR/LIB/LIBGULTRA_ROM.A",
     "source_stamp": [
      1792365346000000000,
@@ -63436,12 +69926,11 @@
     ],
     "target_sha256": "356245e07f3aaa79ef9a081446fbf4032052516eca6ae586796b795686beb606",
     "bytes": 400,
-    "evidence": "Exact linked SDK code and referenced data from your local SDK archive; set aside from C matching by this project's library setting, not matching C.",
-    "at": 1795860018.4238799,
-    "from_c": true,
+    "evidence": "Exact linked SDK code and referenced data; not matching C.",
+    "at": 1797722608.202707,
     "alias_note": ""
    },
-   "asm_code": "Library C your SDK archive reproduces byte for byte; set aside from C matching by this project's library setting."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "__osEPiRawStartDma",
@@ -63460,11 +69949,11 @@
      "built in / libultra 2.0D"
     ],
     "verification_method": "sdk-signature",
-    "signature": "1fd05c8ab85717d8819a0d8d4fc584dedb786d92",
-    "fingerprint": "8e3f4a746f5c29875028da3598cec5a92034bc4ae821cb03f11117639b2a6c84",
+    "signature": null,
+    "fingerprint": "da57ff80fef296c0f89c628260237721e8500e006814316753bbba26a30b6a38",
     "target_sha256": "607f5675a52f6d55e3ad5020d031675951f25cf427bc8bd0eb06101ea69ad1ba",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860018.434775
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.207946
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63486,10 +69975,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "7400d8b7cead745878ce080e442d43b8f380ec9d",
-    "fingerprint": "61528d5ad1155b6114c3d7d89c99b2e6ef82b95982cf1eb3e5e0e700021d082f",
+    "fingerprint": "3ab0f53f9aa163a757b3c8d29252c51ad7e8efd26891dd55978d15a4e61005c6",
     "target_sha256": "980a636f649f469cb80b8f42c7e636361a9765d6d16b5d9f773047546bca0bbe",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860018.4391391
+    "at": 1797722608.219222
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63603,10 +70092,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "687bc8c48a296298a9234a0d74112aecd529e82a",
-    "fingerprint": "5a1ff9c19ebff869586f53a4ba298d5543bd15251bb1b8770c9715715d01b557",
+    "fingerprint": "216031a984f4c217b11045a380736f35ad6eb7a303a36f08436143197c45c428",
     "target_sha256": "c5f798f276995879db1c344b8f3d4b630bfe79b4072d75481ad8bffb3556c5ea",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860018.443531
+    "at": 1797722608.22353
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63622,7 +70111,7 @@
     ],
     "name": "osContSetCh",
     "corpus": "LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413",
-    "fingerprint": "2362d852c9823fe0290a4531836bdc429499054b376d997dba2fcbd5c5e08f51",
+    "fingerprint": "cc5ea6eeb9af8372f42aaa2d3b43cc1a3573725739b10ecb08c6e401bac51340",
     "source_file": "/Users/a/RR/SDKs/N64/OS SDK/2.0H Nintendo_64_OS-PC_v2.0H/extracted/USR/LIB/LIBGULTR.A",
     "source_stamp": [
      1792365346000000000,
@@ -63637,18 +70126,17 @@
     ],
     "target_sha256": "a76358f6d575abd16b28bb6495a32a8d250196ffc6d0f544870c76aaad385762",
     "bytes": 96,
-    "evidence": "Exact linked SDK code and referenced data from your local SDK archive; set aside from C matching by this project's library setting, not matching C.",
-    "at": 1795860018.66032,
-    "from_c": true,
+    "evidence": "Exact linked SDK code and referenced data; not matching C.",
+    "at": 1797722608.2518559,
     "alias_note": ""
    },
-   "asm_code": "Library C your SDK archive reproduces byte for byte; set aside from C matching by this project's library setting."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "guLookAt",
    "vram": 2147794624,
    "verified_assembly": {
-    "verified": true,
+    "verified": false,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -63712,7 +70200,7 @@
     ],
     "name": "strchr",
     "corpus": "LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413",
-    "fingerprint": "93c63ddb3a7597127d6a156cc3cae95b21007bb000b6de55b04101a9c4bce626",
+    "fingerprint": "68adfc3aec2b62f1a32f3399a082d8e7050ff50ccaaaa2da94ee4f7fd440b018",
     "source_file": "/Users/a/RR/SDKs/N64/OS SDK/2.0H Nintendo_64_OS-PC_v2.0H/extracted/USR/LIB/LIBGULTR.A",
     "source_stamp": [
      1792365346000000000,
@@ -63727,12 +70215,11 @@
     ],
     "target_sha256": "d9013624caefad1e0082c50e62e123bd55439860a6bd8a63e0eee614fac40cf0",
     "bytes": 64,
-    "evidence": "Exact linked SDK code and referenced data from your local SDK archive; set aside from C matching by this project's library setting, not matching C.",
-    "at": 1795860019.010834,
-    "from_c": true,
+    "evidence": "Exact linked SDK code and referenced data; not matching C.",
+    "at": 1797722608.2837162,
     "alias_note": ""
    },
-   "asm_code": "Library C your SDK archive reproduces byte for byte; set aside from C matching by this project's library setting."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "strlen",
@@ -63800,10 +70287,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "4e097ff2158496dab97fea9158af4321443a2d49",
-    "fingerprint": "0232f0b141ed6f52fbe7ea15aa34cda50388efc6b6b9930f4bc82c352a1b88da",
+    "fingerprint": "857483e872e5da8bdc73ac60a42fe0f74bb513ea708bb22c41f96a6d71b0dfa7",
     "target_sha256": "fae4290d3c3702802eaa16def6742fdf72a85c7d3369b0cae270fe214d449c35",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.015052
+    "at": 1797722608.288023
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63843,7 +70330,7 @@
     ],
     "name": "osStopThread",
     "corpus": "LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413",
-    "fingerprint": "3e90e0f6d1413cf101107df5a48948f7cf96eee6ac69b86d70ac228efefc3307",
+    "fingerprint": "2ccb296e62f8fcd4dfd1e141315b8c51422e709f8b06f339c2d3ba9175c1db5f",
     "source_file": "/Users/a/RR/SDKs/N64/OS SDK/2.0H Nintendo_64_OS-PC_v2.0H/extracted/USR/LIB/LIBGULTR.A",
     "source_stamp": [
      1792365346000000000,
@@ -63858,12 +70345,11 @@
     ],
     "target_sha256": "1f07d7332c79e2a846ff70f9ba83c388fe5c9736878f0d12b93feac88d4a8bcd",
     "bytes": 180,
-    "evidence": "Exact linked SDK code and referenced data from your local SDK archive; set aside from C matching by this project's library setting, not matching C.",
-    "at": 1795860019.184181,
-    "from_c": true,
+    "evidence": "Exact linked SDK code and referenced data; not matching C.",
+    "at": 1797722608.319086,
     "alias_note": ""
    },
-   "asm_code": "Library C your SDK archive reproduces byte for byte; set aside from C matching by this project's library setting."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "osGetTime",
@@ -63877,7 +70363,7 @@
     ],
     "name": "osGetTime",
     "corpus": "LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413",
-    "fingerprint": "5f7c0e172ab9bea867138db2491ecfb9bb311bf11fc0225d53fba1cfe336e476",
+    "fingerprint": "e5bc40155846f3f2107304892e76a28c54fa010d9d2d082b3639ade1f7b07870",
     "source_file": "/Users/a/RR/SDKs/N64/OS SDK/2.0H Nintendo_64_OS-PC_v2.0H/extracted/USR/LIB/LIBGULTR.A",
     "source_stamp": [
      1792365346000000000,
@@ -63892,12 +70378,11 @@
     ],
     "target_sha256": "445079a1629561a248e86896e9b8e2b1ba8f2b55c57a970405eed6277af8f4b7",
     "bytes": 132,
-    "evidence": "Exact linked SDK code and referenced data from your local SDK archive; set aside from C matching by this project's library setting, not matching C.",
-    "at": 1795860019.427847,
-    "from_c": true,
+    "evidence": "Exact linked SDK code and referenced data; not matching C.",
+    "at": 1797722608.350037,
     "alias_note": ""
    },
-   "asm_code": "Library C your SDK archive reproduces byte for byte; set aside from C matching by this project's library setting."
+   "asm_code": "Verified SDK assembly; excluded from C matching."
   },
   {
    "name": "osSetTimer",
@@ -63917,10 +70402,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "47587ad4ba08bb2bb16788d731f32fc58fa4a09e",
-    "fingerprint": "158fe5d835112bd1035b8b134257e74f8bf065e71df1358e803c0d74428b0feb",
+    "fingerprint": "f87ca14d665c30ca4d6e9fe009d68283014622d6831c577516749d74a6990487",
     "target_sha256": "e6759790f2af380f60651f503c4a1630ab996771bd6aeec904a4275d48592c19",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.4324281
+    "at": 1797722608.3544261
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63946,10 +70431,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "7ab1bdea2234090aa92f09e3909f559673fb56f1",
-    "fingerprint": "874377c7b7ddd556c0ddb8e39cf4f36b5fb3bacbbe51de87f99eb507b9730fd1",
+    "fingerprint": "025526dc79e0b6cbacc56e62416bf36606a1991e4bf8b4bf63e75553c67728c6",
     "target_sha256": "8348a1f24f0953587c38f7d2646416370d392495bc629c0e2985f8d0922dd04a",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.6495092
+    "at": 1797722608.35861
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -63971,10 +70456,10 @@
     ],
     "verification_method": "sdk-signature",
     "signature": "47580525385c1a7ccec848e78fda3640212914ca",
-    "fingerprint": "9404abebb69e002550901fd4ec99b73df9a9de85b470a9a778eff8d0c2ae9207",
+    "fingerprint": "efd4340b51c4ecb2288494fa6e20d4a32d69cc296fe74dd7e52d6a8fe674aae3",
     "target_sha256": "89ddafefa9fe09a3ea00d4cd1d159cecc429dd3b461781e912eca297772f4b05",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.655465
+    "at": 1797722608.362769
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64087,11 +70572,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "658eafb0854325cd28c1afcc3dded2c956a131f9",
-    "fingerprint": "e9e6b41ae793f5924e8082056b7f0031138474405fb411bb17790324d9ffb7d2",
+    "signature": null,
+    "fingerprint": "042ee0e26ef328f09f63d631308b25d12847a28a7f905994c4ae19ae034c5ec7",
     "target_sha256": "61985aba546eadc676f920c92cd8a10a0e2be267ce2e5f0bea2f4bd87c145f85",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.658132
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.370233
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64112,11 +70597,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "68f1831767c3e4e49ff7476974ffa6b8995db08c",
-    "fingerprint": "7dba28ec0bc26022c628c0aa0a9e9d12bf41606d0f39d2543fb1c8350e803528",
+    "signature": null,
+    "fingerprint": "dd01be9fa8def2b52d266f62c8de69701dacd14642b9ed47ce6507184573589b",
     "target_sha256": "83b4f4ae9bc77a8cdf1cf2a9b72412275223b631d7e0fdac0a4b6346a4d4c93e",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.662455
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.374414
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64137,11 +70622,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "f7f490a7b7c7dbcc46f18d63cbacec7c432e066f",
-    "fingerprint": "d36b5a654230a4b57582c8d7e8a53729f7cf9c792af72672f9ef7bf98e057a91",
+    "signature": null,
+    "fingerprint": "884c030e732edf46c312ddcb0701350001304fe7fe0416f8fcdcb1c7346e2e63",
     "target_sha256": "d06003a4701691cb52b4f9aec4b46d37a2ab6d150a60a519f4ee5743616ffa79",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.666152
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.378708
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64162,11 +70647,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "543d523dec07b5f23d131b33b74fda895c63ae21",
-    "fingerprint": "e6df420876079618016cb742a60d9174c9831f71948f4ad8e0c811bebd63684b",
+    "signature": null,
+    "fingerprint": "e1ad3885fdfda52ba8aea9dd3fac2f358c65c31cb513099fa2a74180161b1341",
     "target_sha256": "1e99615ff59891ed653a10522370178936c8dd8c3bafca220b440e343e902370",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.671152
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.382772
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64211,11 +70696,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "5a3ccdfb139b6ac9a89de24973e924ec9800b623",
-    "fingerprint": "9702e5d8297c8d7026ea5919a0c1e2dd2c19eef4d34c1caf305842e421dbfe3c",
+    "signature": null,
+    "fingerprint": "228cc8052acfdad19efada4f3467c5cdd3049be3c55f91775188ef367fdb1c1c",
     "target_sha256": "8b2a254bd6f246fc39842e553b30e88299efd02713f4b35fb47ca102c7fce44c",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.674963
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.387014
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64236,11 +70721,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "1eadbdcd3ff9ee1ed00afe7939df2c0be009937e",
-    "fingerprint": "fb0c320f5f278d1bd0fa38ac050fb34ec62182b5844b896640b88a93181dfc48",
+    "signature": null,
+    "fingerprint": "9a6e12376e0db76127b301d44292888748e4074d727eca31d8604e72dc93ff7b",
     "target_sha256": "b5e8d7e4eb1d4dca4cbc20c41ad5da4e7628e1e39d2ea7cc61d74253eb709b46",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.679146
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.391351
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64261,11 +70746,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "ce19f8556317952d11161036a39ca99c185f1711",
-    "fingerprint": "d483fe2b79ee321494f16f8f939f9f18d3a3c3d91150b468218336ffbb633e80",
+    "signature": null,
+    "fingerprint": "3a26c4175c95ac6284bca27f42274e1f7751529572185a430fc8b1eeab5393d3",
     "target_sha256": "73d0d62c85c57ce5287071af32e561a565702d966be8022fdaed9b11aa255f27",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.6846578
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.3955631
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64290,11 +70775,11 @@
      "libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629"
     ],
     "verification_method": "sdk-signature",
-    "signature": "3200dfb62f3272d2b390b6d61611f530ab383848",
-    "fingerprint": "ed0c8e231b4174e429741058644f9b6b31946eaa83e74f53a02d0b175e7d4938",
+    "signature": null,
+    "fingerprint": "3bc73eea63c20de2fa2ce9fc8ea5e5999c8ae07447f47eec05d05e571f373dbd",
     "target_sha256": "4f71e3af199ffd7a9fb785efd5698bce7c235bf22a202e2568bb528d4e060fc1",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.864226
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.3999
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64315,11 +70800,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "f88b5120d57558288d08ad476ca8fe77f28cdc19",
-    "fingerprint": "0a98f04639a47634296b3f3361bb3b9a018e766e35d08fc52ca9e97ec8485025",
+    "signature": null,
+    "fingerprint": "de2bcc76c2d6b97bdd7395dab9bbdc9afb263558dbd1b16e3714ddc88c2392b3",
     "target_sha256": "e0675989939c3f310095dcc26530224e2d5a5a8090a7fb396ff0001508d737b4",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.86865
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.4044852
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64340,11 +70825,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "5f736b21411e487e104c122f3d78b1111b4fdb73",
-    "fingerprint": "1e72d2e0422030667ab5d360620c31b2aac50fc60b3d71e712e722ff78d1fbb2",
+    "signature": null,
+    "fingerprint": "52e3df0c18140b07ec7a5b096075a286d0cca57601ef3b06a26a741250c7dbbc",
     "target_sha256": "dfab27e8d94de0d3d67c2b48c68416094016f9f375cd648183c45c4f224a0f46",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.872853
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.414075
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64365,11 +70850,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "3d4e22b141dbd49d3770f3c0f8578b7201d2d839",
-    "fingerprint": "e4f529d6863679b3218c08eee565ba4c3544f2ada8c6df7bbb46dade9b568394",
+    "signature": null,
+    "fingerprint": "ec131501567310fab658610d71ee89e9c245b48be7aa17f5a3c9214a1d95ead3",
     "target_sha256": "f3a27bfeee0c0710c9f00dd440bf48e119939ede6ac05319585460297ceee551",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.877315
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.418098
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64390,11 +70875,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "ac34fad9714cc35a58d11cc0feae052d862f67bd",
-    "fingerprint": "56d08b6c7892ab9a515f69e4f22964e92b4dac008fdac8cd53660fe164fe216c",
+    "signature": null,
+    "fingerprint": "67454990f044369be9b078d43b5d613ccf1e880109b8f2c9fc8a67f54a83957c",
     "target_sha256": "6e420898e5ca2e155dcc8f2ee43a0ae8a7697c78f93f3925601249596f9fb3b4",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.883256
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.422063
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64415,11 +70900,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "8820e4a3c52b1c614158b9b283cada49a63204d4",
-    "fingerprint": "96267397fc78995e38364b6253bb6c2cf0ee7a10d2d5143cee63ba428092a59c",
+    "signature": null,
+    "fingerprint": "8f5ace78d7a64cf6ffa32283027de40ea2f27c1501be046194de4b4893b74a44",
     "target_sha256": "e6016760de6763aa298b0d9f855ef64445a0d3f655151ab8dd2e6a04365a0638",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.8865001
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.425579
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64440,11 +70925,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "efcb3924c02c25f7ee9cc3a7b294929e1216ba6c",
-    "fingerprint": "e66dc0a3fd9d304700139c3bc3d01c5a0b7f75d8a46b07fca9b0703cf74adb60",
+    "signature": null,
+    "fingerprint": "e7f313ea746eca7f7b5aba2481d40a35ef3b873e814d9cc1294391269fb00f21",
     "target_sha256": "81630bbc423d24106fc13b987de5bc46f68d0c4c2fc0d1e30b9f716565120c6f",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.888982
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.429132
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64465,11 +70950,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "f11221b9c50879806b04233972ee2cfbb033829e",
-    "fingerprint": "1dd8bb98614dfcfe23432d6f49b5366f50defe65e6905203b7d158b5050b3e78",
+    "signature": null,
+    "fingerprint": "855179424096a24cf930c3393133f518197b3642dd7dfc7856e3330660978cdb",
     "target_sha256": "1d6c0a0f58d1e08ba4e141f1d7479d242238e5d9988a2e2a584f57c64dd6b7cb",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.897269
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.43308
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64538,11 +71023,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "307c91a68e807c9cbfad1eeddc1d8281b0c73c5b",
-    "fingerprint": "5524b2ddf7af4876644a19c915ef7adc0ae9f0480c9b530b7a9fed842bc58928",
+    "signature": null,
+    "fingerprint": "1d59a44e0402d1dd04e88b90ddccf9e968557592492b4d6421c10ff432c66255",
     "target_sha256": "889f64a331747a67dd124b163433ae56fa5be7ae1660f85680163e8206dc6dfa",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.903129
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.4372532
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64563,11 +71048,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "a93229b877187131576b5e31abd61b825adc53f2",
-    "fingerprint": "b0d108bc5eccb399d37d170160ae338e97c37259b3f497a3243e4e59faed8a4f",
+    "signature": null,
+    "fingerprint": "cd026220e0a3c26d57ee69e79e5618b67802c435a7855949c9c58bc7e5cbaed5",
     "target_sha256": "b4b511c727f0b7cf606aeef38f8d54fc81664477565d1df0b54d07453136c0cf",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.910332
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.441346
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64584,7 +71069,27 @@
   {
    "name": "__osEnqueueAndYield",
    "vram": 2147817804,
-   "asm_code": "uses coprocessor 0 (the system's: mfc0, mtc0, rfe, eret): no C compiler emits it"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "verified": false,
+    "kind": "sdk",
+    "from_c": false,
+    "alias_schema": 1,
+    "name": "__osEnqueueAndYield",
+    "names": [
+     "__osEnqueueAndYield"
+    ],
+    "corpus": "built in / libultra 2.0D",
+    "corpora": [
+     "built in / libultra 2.0D"
+    ],
+    "verification_method": "sdk-signature",
+    "signature": "5b45c5d7a790e6ed556c9d3cd16f0bc4c0b2b434",
+    "fingerprint": "2ee83d654853112203881b54f55af97e374a574eeb071ec9f0d05ef5e7f00314",
+    "target_sha256": "14f2d4edf79c1a74aa4b6cce52fddeedd9bd1d78d8759ba633e7656c4eadad18",
+    "evidence": "exact relocation-normalized SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.4453619
+   }
   },
   {
    "name": "__osEnqueueThread",
@@ -64861,11 +71366,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "e635b3f2480ccc681467e8b52467928d7242e208",
-    "fingerprint": "30569cfaddba1312db1de0d40a50e18125958c9cc50819d84428f7eb6dbb082a",
+    "signature": null,
+    "fingerprint": "b783c0b1229fc290287314baed1a5d9bce3adecdfd588ccd75ce8a459f31e923",
     "target_sha256": "b402cf780fe3148d4bf751b841d436962263650e5a89487594a3073a339c2c67",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.9157498
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.449616
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64932,11 +71437,11 @@
      "built in / decompals/ultralib e24c836796df"
     ],
     "verification_method": "sdk-signature",
-    "signature": "f361b301746c6cfa222d6a085cc4ec0c5ac5198d",
-    "fingerprint": "4bdf0fdf62619548881aead012cbb456b1ab6b7350707dee351da18c4d5c328f",
+    "signature": null,
+    "fingerprint": "3356160574d564a2d84a3cc0650ab9271bef80506dda3df45e9acd17b2045709",
     "target_sha256": "fc4d9ac29c43b3d81e6176f88cb7c3209f48e853a47127969b158d2677e8a607",
-    "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1795860019.921171
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.453831
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -64953,12 +71458,48 @@
   {
    "name": "func_80055818",
    "vram": 2147833880,
-   "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "name": "__udivdi3_by_64",
+    "names": [
+     "__udivdi3_by_64"
+    ],
+    "corpus": "KMC handwritten runtime",
+    "bytes": 252,
+    "target_sha256": "be608ee68542bf24aafdc1b4fe16eb2e549efefbf48a5db73733b7cd6e85f7c3",
+    "reference": "",
+    "variant": "KMC libgcc 64-bit divide",
+    "evidence": "KMC libgcc's handwritten __udivdi3: every instruction but the jump targets matches; no C coverage.",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "ccf78f6f27fc658962ac108a2cc392c2199c196acdef90b7d92bae3ac94ecb9d",
+    "at": 1798110483.074532
+   }
   },
   {
    "name": "func_80055914",
    "vram": 2147834132,
-   "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "name": "__udivdi3_by_32",
+    "names": [
+     "__udivdi3_by_32"
+    ],
+    "corpus": "KMC handwritten runtime",
+    "bytes": 200,
+    "target_sha256": "21fb03614c764ec160a1e97cd4ac0fd0123e5ef03a9aa0ef3f5b562dae8ed687",
+    "reference": "",
+    "variant": "KMC libgcc 64-bit divide",
+    "evidence": "KMC libgcc's handwritten __udivdi3: every instruction but the jump targets matches; no C coverage.",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "dd77b8b32627c78420263aee803329aa261fe20a0836aef5bc512272c4264f26",
+    "at": 1798110483.083925
+   }
   },
   {
    "name": "func_800559E0",
@@ -64985,7 +71526,25 @@
      "t": 1796591413.925892
     }
    },
-   "asm_code": "3 agents (manual-3022c182904a4499, manual-6cd9341694484e7d, manual-cfaab91957344560) found no C makes it: opus-rip-3 agrees: libgcc 64-bit divide front (bare j tail calls, unfilled slots), SDK; KMC 2.7.2 never emits a sibling j."
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "name": "__udivdi3",
+    "names": [
+     "__udivdi3"
+    ],
+    "corpus": "KMC handwritten runtime",
+    "bytes": 24,
+    "target_sha256": "739ffc0062404d59ba719827c6c648735f5be5c27c648a066e0b0faae5cc6ce9",
+    "reference": "",
+    "variant": "KMC libgcc 64-bit divide",
+    "evidence": "KMC libgcc's handwritten __udivdi3: every instruction but the jump targets matches; no C coverage.",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "842c2f010157be7dc85899a3aebb0d4048bb77830108129d67f1212370d8f61b",
+    "at": 1798110483.0892758
+   }
   },
   {
    "name": "func_80055B70",
@@ -64995,12 +71554,52 @@
   {
    "name": "doubleToFixedBits",
    "vram": 2147834800,
-   "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "verified": false,
+    "kind": "sdk",
+    "from_c": false,
+    "alias_schema": 1,
+    "name": "f64ToFixed60",
+    "names": [
+     "f64ToFixed60"
+    ],
+    "corpus": "built in / n64-runtime-assembly 1",
+    "corpora": [
+     "built in / n64-runtime-assembly 1"
+    ],
+    "verification_method": "sdk-signature",
+    "signature": "f64ec533751ca2ae4112612fcab3415d83edc29a",
+    "fingerprint": "93a428edda623319c38bbdb2edfde3cb2e787b2d00e5e649383aebec99d8ac1c",
+    "target_sha256": "23acca7c27559f45445cbe4f67f0756cc1ed04bfaa432e14cc316f993fa30f36",
+    "evidence": "exact relocation-normalized SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.457729
+   }
   },
   {
    "name": "func_80055CD0",
    "vram": 2147835088,
-   "asm_code": "clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly"
+   "asm_code": "Verified SDK assembly; excluded from C matching.",
+   "verified_assembly": {
+    "verified": false,
+    "kind": "sdk",
+    "from_c": false,
+    "alias_schema": 1,
+    "name": "fixed60ToF64",
+    "names": [
+     "fixed60ToF64"
+    ],
+    "corpus": "built in / n64-runtime-assembly 1",
+    "corpora": [
+     "built in / n64-runtime-assembly 1"
+    ],
+    "verification_method": "sdk-signature",
+    "signature": "c946e308e7007deb0f26cd36113fa76ee470b897",
+    "fingerprint": "ba178a59534ce2424c2ffcc88614a300f81ff9b966de20bcbd9fed62892a29f2",
+    "target_sha256": "cf9ea64f9f4fec118a4f54ebb84770158921808ce08a49ffbd83cde67645fa5a",
+    "evidence": "exact relocation-normalized SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797722608.4613361
+   }
   },
   {
    "name": "func_80055DD0",

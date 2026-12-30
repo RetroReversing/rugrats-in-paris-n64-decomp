@@ -19,6 +19,6 @@ extern f32 m2c_fbits;
 
 M2C_UNK heapFree();                            /* extern */
 
-/* Forwards to heapFree, releasing the heap block it was given. */ void heapFreeThunk(void) {
+/* Forwards to heapFree, releasing the heap block it was given. */ void heapFreeThunk(s32 arg0) {
     heapFree();
 }

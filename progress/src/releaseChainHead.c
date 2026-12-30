@@ -2,7 +2,7 @@
 void returnChainNodeToPool(void *, void **); /* matched callee */
 void **findChainHeadLink();                             /* extern */
 
-/* Returns the head node of the list to the pool; returns 1 if a node was released, 0 if the list was empty. */ s32 releaseChainHead(void *list) {
+/* Returns the head node of the list to the pool; returns 1 if a node was released, 0 if the list was empty. */ s32 releaseChainHead(void * list, void * arg1) {
     s32 released;
     void **link;
 

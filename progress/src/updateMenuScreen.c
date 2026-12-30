@@ -26,7 +26,7 @@ extern s8 gSfxVariant;
 extern u8 gMenuCloseFrame;
 extern void setSpriteLayerFromStored(void);
 
-/* Runs one frame of the menu state machine: 0 opens the menu and sets up the cursor, 1 handles selection and callbacks, 2 waits for the fade-out, 3 requests exit (returns 1). */ s32 updateMenuScreen(void) {
+/* Runs one frame of the menu state machine: 0 opens the menu and sets up the cursor, 1 handles selection and callbacks, 2 waits for the fade-out, 3 requests exit (returns 1). */ u8 updateMenuScreen(void) {
     Menu *prevMenu = NULL;
     s32 selectionCount;
 

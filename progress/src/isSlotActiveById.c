@@ -17,7 +17,7 @@ static inline s32 find_active_slot(s32 id) {
 }
 
 /* Looks up the data bank slot (0x1228 bytes each, 2 slots) with the given id and returns whether it is active. */
-/* Returns whether the data bank slot with the given id is active. Always 0 while gDataBankUpdateEnabled is clear. */ s32 isSlotActiveById(s32 id) {
+/* Returns whether the data bank slot with the given id is active. Always 0 while gDataBankUpdateEnabled is clear. */ u8 isSlotActiveById(s32 id) {
     s32 slotByteOffset;
     if (gDataBankUpdateEnabled != 0) {
         register s32 wantedId = id;

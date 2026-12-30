@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void **findChainLink();                             /* extern */
 
-/* Returns the word at +8 of the chain node that findChainLink finds, or 0 if there is no such link. */ s32 getChainLinkValue(void) {
+/* Returns the word at +8 of the chain node that findChainLink finds, or 0 if there is no such link. */ s32 getChainLinkValue(s32 arg0, s32 arg1) {
     void **link;
 
     link = findChainLink();

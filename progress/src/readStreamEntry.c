@@ -21,7 +21,7 @@ extern u8 gStreamDmaIoMesg;
 extern s32 gStreamErrorFlag;
 extern M2C_UNK gStreamDmaMesgQueue;
 
-/* Reads size bytes from the stream's current position into dest over DMA, after checking the request is aligned and in range; sets gStreamErrorFlag on failure. */ s32 readStreamEntry(void *stream, s32 dest, s32 size) {
+/* Reads size bytes from the stream's current position into dest over DMA, after checking the request is aligned and in range; sets gStreamErrorFlag on failure. */ u8 readStreamEntry(void * stream, s32 dest, s32 size) {
     s32 streamPos;
 
     streamPos = M2C_FIELD(stream, s32 *, 0xC);

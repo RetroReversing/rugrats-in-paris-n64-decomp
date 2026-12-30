@@ -23,7 +23,7 @@ extern M2C_UNK *gResourcePendingFreeList;
 extern M2C_UNK *gCachedSecondaryHead;
 extern M2C_UNK *gPendingFreeList;
 
-/* Frees every block still queued on the five pending-free lists, emptying each list as it goes. */ s32 freePendingBlockLists(void) {
+/* Frees every block still queued on the five pending-free lists, emptying each list as it goes. */ s32 freePendingBlockLists(s32 arg0) {
     M2C_UNK *block;
     M2C_UNK *blockB;
     M2C_UNK *blockC;

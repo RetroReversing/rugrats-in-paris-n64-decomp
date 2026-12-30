@@ -26,7 +26,7 @@ M2C_UNK multiplyMtx4(f32 *, s32, s32);
 f64 atan2(f64, f64);
 extern void *gLinkedActors[2];
 
-/* Per-frame update for one linked actor: integrates its motion, slides it along a hit wall, and keeps it about 1241 units from its linked partner. */ void stepLinkedActor(void *actor) {
+/* Per-frame update for one linked actor: integrates its motion, slides it along a hit wall, and keeps it about 1241 units from its linked partner. */ void stepLinkedActor(s8 * actor, s32 arg1) {
     f32 sp18[3];
     f32 sp28[3];
     f32 sp38[3];

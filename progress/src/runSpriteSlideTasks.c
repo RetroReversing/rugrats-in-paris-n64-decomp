@@ -13,7 +13,7 @@ s32 hasFlaggedSprite();
 void *createEffectTask(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 extern M2C_UNK slideSpritesMatchingTask;
 
-/* For each present sprite id (the three UI ids first, then 0x101-0x1FD), starts a slide task for it 6 frames apart, then waits until no flagged sprite is left. */ void runSpriteSlideTasks(void) {
+/* For each present sprite id (the three UI ids first, then 0x101-0x1FD), starts a slide task for it 6 frames apart, then waits until no flagged sprite is left. */ void runSpriteSlideTasks(void * arg0, u16 arg1) {
     s16 spriteId;
     s32 *taskSpriteId;
 
